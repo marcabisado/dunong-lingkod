@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Certificate Maker · Dunong Lingkod</title>
+<title>Free Certificate Maker for Churches and Schools · Dunong Lingkod</title>
 <meta name="description" content="Free certificate maker for churches, schools and organizations. Type the names, add your logo and signers, then print or download one certificate per person.">
+<link rel="canonical" href="https://lingkod.dunong.org/certificate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dunong Lingkod">
+<meta property="og:title" content="Free Certificate Maker: one certificate per name, print or PDF">
+<meta property="og:description" content="Type the names, add your logo, date, place and signers, then print or download a certificate for each person. Free, no sign-up.">
+<meta property="og:url" content="https://lingkod.dunong.org/certificate/">
+<meta property="og:image" content="https://lingkod.dunong.org/certificate/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Certificate Maker", "alternateName": "Dunong Lingkod Certificate Maker", "url": "https://lingkod.dunong.org/certificate/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["en", "tl"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"}, "description": "Free certificate maker for churches, schools and organizations. Type a list of names and get one certificate per person, with your logo, date, place and up to four signers. Print or download as PDF or PNG.", "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Certificate Maker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use, with no sign-up and no watermark."}}, {"@type": "Question", "name": "How do I make certificates for many people at once?", "acceptedAnswer": {"@type": "Answer", "text": "Type or paste the names in the Names box, one name per line. The maker creates one certificate for each name, and you can download them all as one PDF or print them all at once."}}, {"@type": "Question", "name": "Can I add our church or school logo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Upload your logo in the Organization section. If you have no logo, only your organization's name is shown."}}, {"@type": "Question", "name": "Are the names and logo I enter uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and stays on your device."}}, {"@type": "Question", "name": "Which paper sizes are available?", "acceptedAnswer": {"@type": "Answer", "text": "Letter (short bond, 11 × 8.5 in), A4, and long bond (13 × 8.5 in), all in landscape."}}, {"@type": "Question", "name": "Can I write the certificate in Tagalog?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every line can be typed in your own words, and there are ready-made Tagalog options such as \"Sertipiko ng Pagkilala\" and a Tagalog date line."}}, {"@type": "Question", "name": "How many signers can a certificate have?", "acceptedAnswer": {"@type": "Answer", "text": "From one to four signers, each with a name and a title or designation shown under the name."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;700&family=Dancing+Script:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400;500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -67,6 +77,12 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:8px 0;min-height:4
 .tg:has(input:checked){background:var(--ink);color:var(--bg)}
 .tg:has(input:focus-visible){outline:3px solid var(--acd)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.about{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line);max-width:1240px}
+.about h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
+.about h3{font-size:18px;margin:22px 0 4px}
+.about p,.about li{max-width:68ch;color:var(--soft)}
+.about ol{padding-left:1.3em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
 #printArea{display:none}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static;min-height:0}}
 @media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.acts button{flex:1 1 45%}}
@@ -77,7 +93,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:8px 0;min-height:4
 <body>
 <header class="top">
   <a class="back" href="/">‹ Dunong Lingkod</a>
-  <h1>Certificate Maker</h1>
+  <h1>Free Certificate Maker</h1>
   <p>Fill in the details once, list the names, and get one certificate per person to print or download.</p>
 </header>
 <main class="wrap">
@@ -176,6 +192,42 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:8px 0;min-height:4
     <p class="hint">Sample entries are filled in to show how it works. Your entries stay on this device.</p>
   </form>
 </main>
+<section class="about" aria-labelledby="how">
+  <div class="cols">
+    <div>
+      <h2 id="how">How to make certificates for a whole group</h2>
+      <ol>
+        <li>Type or paste the names, one per line. Each name gets its own certificate.</li>
+        <li>Choose the title and the achievement, or type your own words. Tagalog works too.</li>
+        <li>Add your church, school or company name and upload your logo.</li>
+        <li>Set the date and place the certificates are given.</li>
+        <li>Add up to four signers with their titles or designations.</li>
+        <li>Change the fonts, sizes, colors, border and paper size if you like.</li>
+        <li>Print them all, print one, or download them as a PDF or PNG.</li>
+      </ol>
+      <h3>Made for church and school events</h3>
+      <p>Use it for certificates of appreciation, completion, recognition, participation and attendance: Vacation Bible School (VBS), Sunday school, Bible study and discipleship classes, seminars and workshops, volunteers and ministry workers, reading programs, recognition days and graduations.</p>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <h3>Is the Certificate Maker free?</h3>
+      <p>Yes. It is free to use, with no sign-up and no watermark.</p>
+      <h3>How do I make certificates for many people at once?</h3>
+      <p>Type or paste the names in the Names box, one name per line. The maker creates one certificate for each name, and you can download them all as one PDF or print them all at once.</p>
+      <h3>Can I add our church or school logo?</h3>
+      <p>Yes. Upload your logo in the Organization section. If you have no logo, only your organization's name is shown.</p>
+      <h3>Are the names and logo I enter uploaded anywhere?</h3>
+      <p>No. Everything runs in your browser and stays on your device.</p>
+      <h3>Which paper sizes are available?</h3>
+      <p>Letter (short bond, 11 × 8.5 in), A4, and long bond (13 × 8.5 in), all in landscape.</p>
+      <h3>Can I write the certificate in Tagalog?</h3>
+      <p>Yes. Every line can be typed in your own words, and there are ready-made Tagalog options such as "Sertipiko ng Pagkilala" and a Tagalog date line.</p>
+      <h3>How many signers can a certificate have?</h3>
+      <p>From one to four signers, each with a name and a title or designation shown under the name.</p>
+    </div>
+  </div>
+  <p style="margin-top:28px"><a href="/" style="color:var(--acd);font-weight:600">More free tools from Dunong Lingkod ›</a></p>
+</section>
 <div id="printArea"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
