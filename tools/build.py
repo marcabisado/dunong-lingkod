@@ -281,7 +281,7 @@ def build(t):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>'''
-    picker = '<nav class="tpl" aria-label="Certificate templates"><span>Templates:</span><ul>' + ''.join(
+    picker = '<nav class="tpl" aria-label="Certificate templates"><span>Choose a template</span><ul>' + ''.join(
         f'<li><a href="/{o.get("path") or "certificate/" + o["slug"] + "/"}"{" aria-current=\"page\"" if o is t else ""}>{e(o["link"])}</a></li>' for o in TYPES) + '</ul></nav>'
     about = f'''<section class="about" aria-labelledby="how">
   <div class="cols">

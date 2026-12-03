@@ -83,15 +83,14 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:8px 0;min-height:4
 .about p,.about li{max-width:68ch;color:var(--soft)}
 .about ol{padding-left:1.3em}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
-.tpl{display:flex;align-items:center;gap:10px;padding:0 max(4vw,16px) 14px}
-.tpl span{font-weight:600;font-size:14px;color:var(--soft);flex:none}
-.tpl ul{display:flex;gap:8px;list-style:none;margin:0;padding:2px 2px 6px;overflow-x:auto;scrollbar-width:thin}
-.tpl li{flex:none}
-.tpl a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.tpl{padding:0 max(4vw,16px) 16px}
+.tpl span{display:block;font-weight:600;font-size:14px;color:var(--soft);margin-bottom:8px}
+.tpl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:52px;max-width:1100px;gap:8px}
+.tpl a{display:flex;align-items:center;justify-content:center;height:100%;padding:4px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;line-height:1.2;text-align:center;background:var(--card)}
 .tpl a:hover{border-color:var(--acd)}.tpl a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tpl a:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
-@media(min-width:701px){.tpl{align-items:flex-start}.tpl span{padding-top:10px}.tpl ul{flex-wrap:wrap;overflow:visible}}
-@media(max-width:600px){.tpl span{display:none}}
+@media(max-width:900px){.tpl ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.tpl ul{grid-template-columns:none;grid-template-rows:56px 56px;grid-auto-flow:column;grid-auto-columns:180px;overflow-x:auto;padding-bottom:6px}.tpl a{font-size:13.5px}}
 .types{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 20px}
 .types a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
 .types a:hover{border-color:var(--acd)}.types a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -108,7 +107,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px;padding:8px 0;min-height:4
   <h1>VBS Certificate Maker</h1>
   <p>Make Vacation Bible School certificates for every child, with your VBS theme on its own line that you can style.</p>
 </header>
-<nav class="tpl" aria-label="Certificate templates"><span>Templates:</span><ul><li><a href="/certificate/">Generic Certificate</a></li><li><a href="/certificate/baptismal-certificate/">Baptismal Certificate</a></li><li><a href="/certificate/child-dedication-certificate/">Child Dedication Certificate</a></li><li><a href="/certificate/bible-class-graduation-certificate/">Bible Class Graduation Certificate</a></li><li><a href="/certificate/vbs-certificate/" aria-current="page">VBS Certificate</a></li><li><a href="/certificate/sunday-school-certificate/">Sunday School Certificate</a></li><li><a href="/certificate/certificate-of-appreciation/">Certificate of Appreciation</a></li><li><a href="/certificate/church-membership-certificate/">Church Membership Certificate</a></li><li><a href="/certificate/seminar-certificate/">Seminar and Training Certificate</a></li><li><a href="/certificate/certificate-of-recognition/">Certificate of Recognition</a></li><li><a href="/certificate/perfect-attendance-certificate/">Perfect Attendance Certificate</a></li><li><a href="/certificate/church-wedding-certificate/">Church Wedding Certificate</a></li></ul></nav>
+<nav class="tpl" aria-label="Certificate templates"><span>Choose a template</span><ul><li><a href="/certificate/">Generic Certificate</a></li><li><a href="/certificate/baptismal-certificate/">Baptismal Certificate</a></li><li><a href="/certificate/child-dedication-certificate/">Child Dedication Certificate</a></li><li><a href="/certificate/bible-class-graduation-certificate/">Bible Class Graduation Certificate</a></li><li><a href="/certificate/vbs-certificate/" aria-current="page">VBS Certificate</a></li><li><a href="/certificate/sunday-school-certificate/">Sunday School Certificate</a></li><li><a href="/certificate/certificate-of-appreciation/">Certificate of Appreciation</a></li><li><a href="/certificate/church-membership-certificate/">Church Membership Certificate</a></li><li><a href="/certificate/seminar-certificate/">Seminar and Training Certificate</a></li><li><a href="/certificate/certificate-of-recognition/">Certificate of Recognition</a></li><li><a href="/certificate/perfect-attendance-certificate/">Perfect Attendance Certificate</a></li><li><a href="/certificate/church-wedding-certificate/">Church Wedding Certificate</a></li></ul></nav>
 <main class="wrap">
   <section class="pv" aria-label="Preview">
     <div class="stage"><canvas id="cv" role="img" aria-label="Certificate preview"></canvas></div>
