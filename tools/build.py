@@ -308,6 +308,7 @@ def build(t):
 </section>'''
     preset = {k: t[k] for k in ('slug', 'values', 'st', 'extraLabel', 'titleOpts', 'presOpts', 'achOpts', 'extraOpts') if k in t}
     out = T
+    out = out.replace('id="extraLab">Theme or verse line<', 'id="extraLab">' + e(t['extraLabel']) + ' (optional)<')
     for k, v in {'{{HEAD}}': head, '{{TITLE}}': e(t['title']), '{{DESC}}': e(t['desc']), '{{H1}}': e(t['h1']),
                  '{{INTRO}}': e(t['intro']), '{{ABOUT}}': about,
                  '{{PRESET}}': json.dumps(preset, ensure_ascii=False).replace('<', '\\u003c')}.items():
