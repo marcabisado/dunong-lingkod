@@ -49,10 +49,10 @@
 <style>
 /* VOICE: calm, tidy tool for church and school volunteers; the certificate is the star.
    IDEA: a print shop counter: the proof sits on a coloured mat, the order form beside it.
-   PICTURE: the live certificate itself, large, on a full-width teal mat.
-   COLOUR and TYPE: Dunong teal #63cccb mat, deep teal ink, white paper; Outfit for the interface.
+   PICTURE: the live certificate itself, large, on a full-width gold mat.
+   COLOUR and TYPE: Dunong Lingkod gold #e3c786 mat, deep warm-brown ink, white paper; Outfit for the interface.
    LAYOUT: proof first (sticky on wide screens), form column beside; stacks on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1b1f);--ink:light-dark(#0f2e36,#e6f4f4);--soft:light-dark(#5a7378,#9fb9bd);--line:light-dark(#d5e6e7,#24414a);--card:light-dark(#f6fbfb,#11272d);--ac:#63cccb;--acd:light-dark(#2f8f8e,#7fdad9);--mat:light-dark(#63cccb,#17484c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
@@ -62,24 +62,24 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;fo
 .back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
 .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;align-items:start}
 .pv{background:var(--mat);padding:clamp(16px,3vw,36px);position:sticky;top:0;min-height:60vh}
-.stage canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 40px -12px rgba(8,40,44,.45);border-radius:2px}
+.stage canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 40px -12px rgba(58,46,18,.45);border-radius:2px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
-.nav span{font-weight:600;color:#0b2a30}:root[data-theme=dark] .nav span{color:#e6f4f4}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav span{color:#e6f4f4}}
+.nav span{font-weight:600;color:#2b2414}:root[data-theme=dark] .nav span{color:#f4eee0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav span{color:#f4eee0}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;max-height:112px;overflow:auto;margin-bottom:14px}
-.chips button{min-height:34px;padding:4px 12px;font-size:14px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(8,40,44,.15);color:#0b2a30}
-.chips button[aria-current=true]{background:#0f2e36;color:#fff;border-color:#0f2e36}
+.chips button{min-height:34px;padding:4px 12px;font-size:14px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(58,46,18,.15);color:#2b2414}
+.chips button[aria-current=true]{background:#3a2e12;color:#fff;border-color:#3a2e12}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
-.pv button{border-color:rgba(8,40,44,.2);background:#fff;color:#0f2e36}
-.pv .pri{background:#0f2e36;color:#fff;border-color:#0f2e36;font-weight:600}
+.pv button{border-color:rgba(58,46,18,.2);background:#fff;color:#3a2e12}
+.pv .pri{background:#3a2e12;color:#fff;border-color:#3a2e12;font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
-.msg{min-height:1.5em;margin:10px 0 0;font-size:14px;color:#0b2a30;font-weight:500}
+.msg{min-height:1.5em;margin:10px 0 0;font-size:14px;color:#2b2414;font-weight:500}
 .form{padding:clamp(16px,3vw,32px) max(3vw,16px) 60px}
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 20px}
 fieldset:first-child{border-top:0;padding-top:0}
 legend{font-weight:700;font-size:18px;padding:0;display:flex;gap:10px;align-items:center}
-legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#0b2a30;font-size:14px}
+legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#2b2414;font-size:14px}
 label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(--soft)}
 input:not([type=checkbox]):not([type=color]),select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 textarea{min-height:150px;resize:vertical;line-height:1.5}
@@ -584,6 +584,6 @@ fillOpts();fillForm();syncSel();refresh();
 document.fonts.ready.then(refresh);
 }
 </script>
-<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#2f8f8e"><div aria-current="page"><b>⛪ Dunong Lingkod</b><span>Libreng tools para sa church at ministry</span><em>Nandito ka</em></div></li></ul></div></nav><!-- /dunong-family -->
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⛪ Dunong Lingkod</b><span>Libreng tools para sa church at ministry</span><em>Nandito ka</em></div></li></ul></div></nav><!-- /dunong-family -->
 </body>
 </html>
