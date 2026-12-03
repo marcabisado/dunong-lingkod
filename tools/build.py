@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Builds every certificate page from tools/template.html.
+Run from the repository root:  python3 tools/build.py
+To add a certificate type, add an entry to TYPES and run again."""
+import json, html, os
+
+B = 'https://lingkod.dunong.org'
+TODAY = '2026-12-03'
+T = open('tools/template.html', encoding='utf-8').read()
+
+def kjv(text, ref):
+    return f'\u201c{text}\u201d\n{ref} (KJV)'
+
+V = {
+ 'gal327': kjv('For as many of you as have been baptized into Christ have put on Christ.', 'Galatians 3:27'),
+ 'mk1616': kjv('He that believeth and is baptized shall be saved.', 'Mark 16:16'),
+ 'rom64': kjv('Therefore we are buried with him by baptism into death: that like as Christ was raised up from the dead by the glory of the Father, even so we also should walk in newness of life.', 'Romans 6:4'),
+ 'mt2819': kjv('Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost.', 'Matthew 28:19'),
+ 'sam127': kjv('For this child I prayed; and the LORD hath given me my petition which I asked of him.', '1 Samuel 1:27'),
+ 'pr226': kjv('Train up a child in the way he should go: and when he is old, he will not depart from it.', 'Proverbs 22:6'),
+ 'mk1014': kjv('Suffer the little children to come unto me, and forbid them not: for of such is the kingdom of God.', 'Mark 10:14'),
+ 'tim215': kjv('Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.', '2 Timothy 2:15'),
+ 'ps119': kjv('Thy word is a lamp unto my feet, and a light unto my path.', 'Psalm 119:105'),
+ 'gal69': kjv('And let us not be weary in well doing: for in due season we shall reap, if we faint not.', 'Galatians 6:9'),
+ 'col323': kjv('And whatsoever ye do, do it heartily, as to the Lord, and not unto men.', 'Colossians 3:23'),
+ 'cor1558': kjv('Your labour is not in vain in the Lord.', '1 Corinthians 15:58'),
+ 'eph219': kjv('Now therefore ye are no more strangers and foreigners, but fellowcitizens with the saints, and of the household of God.', 'Ephesians 2:19'),
+ 'ps1221': kjv('I was glad when they said unto me, Let us go into the house of the LORD.', 'Psalm 122:1'),
+ 'mk109': kjv('What therefore God hath joined together, let not man put asunder.', 'Mark 10:9'),
+ 'ecc412': kjv('A threefold cord is not quickly broken.', 'Ecclesiastes 4:12'),
+ 'pr35': kjv('Trust in the LORD with all thine heart; and lean not unto thine own understanding.', 'Proverbs 3:5'),
+ 'mt514': kjv('Ye are the light of the world.', 'Matthew 5:14'),
+}
+
+PASTOR = {'n': 'Rev. Antonio Cruz', 't': 'Senior Pastor'}
+
+TYPES = [
+ dict(slug='', path='certificate/', short='Any certificate', h1='Free Certificate Maker',
+  title='Free Certificate Maker for Churches and Schools · Dunong Lingkod',
+  desc='Free certificate maker for churches, schools and organizations. Type the names, add your logo and signers, then print or download one certificate per person.',
+  intro='Fill in the details once, list the names, and get one certificate per person to print or download.',
+  about='Use this general maker for any occasion: appreciation, completion, recognition, participation or attendance. Type your own wording or pick from ready-made lines, add your logo and up to four signers, and make a certificate for every name on your list in one go.',
+  values={}, extraLabel='Theme, event or Bible verse', extraOpts=[V['ps119'], V['col323'], V['mt514']],
+  faq=[]),
+
+ dict(slug='baptism', short='Baptism', h1='Baptismal Certificate Maker',
+  title='Free Baptismal Certificate Maker (Certificate of Baptism) · Dunong Lingkod',
+  desc='Make Certificates of Baptism for your church for free. Type the names of everyone baptized, add a Bible verse, your logo and the officiating minister, then print or download.',
+  intro='Make a Certificate of Baptism for everyone baptized on the same day, with a Bible verse, your church logo and the officiating minister.',
+  about='A baptism service often has several candidates at once. Type each name on its own line and the maker prepares a matching Certificate of Baptism for every person, with the date and place of the baptism, a verse such as Galatians 3:27 or Romans 6:4, and the signatures of the officiating minister and church secretary. The wording can be changed to fit your church, and Tagalog wording is included.',
+  values=dict(title='Certificate of Baptism', pres='This is to certify that',
+   ach='was baptized in water in the name of the Father, and of the Son, and of the Holy Spirit, upon confession of faith in the Lord Jesus Christ',
+   extra=V['gal327'], border='classic', bc='#3d6e8f',
+   signers=[{'n': 'Rev. Antonio Cruz', 't': 'Officiating Minister'}, {'n': 'Ana Lopez', 't': 'Church Secretary'}]),
+  st=dict(name={'c': '#2a5b7d'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#3d6e8f', 'b': 0, 'i': 1}, title={'c': '#1f3b57'}),
+  extraLabel='Bible verse',
+  titleOpts=['Certificate of Baptism', 'Certificate of Water Baptism', 'Baptismal Certificate', 'Sertipiko ng Bautismo'],
+  presOpts=['This is to certify that', 'This certifies that', 'Ito ay nagpapatunay na si'],
+  achOpts=['was baptized in water in the name of the Father, and of the Son, and of the Holy Spirit, upon confession of faith in the Lord Jesus Christ',
+   'was baptized by immersion in obedience to the command of the Lord Jesus Christ',
+   'having confessed Jesus Christ as Lord and Savior, was baptized in water',
+   'ay bininyagan sa tubig sa pangalan ng Ama, at ng Anak, at ng Espiritu Santo, matapos ipahayag ang pananampalataya sa Panginoong Hesukristo'],
+  extraOpts=[V['gal327'], V['rom64'], V['mk1616'], V['mt2819']],
+  faq=[('Is this an official or legal document?', 'It is a church certificate that your church issues and signs. Keep a record of each baptism in your church files, since requirements for other official records can vary.'),
+       ('Can I put a Bible verse on the baptismal certificate?', 'Yes. Pick one of the verses provided (Galatians 3:27, Romans 6:4, Mark 16:16 or Matthew 28:19, in the King James Version) or type your own. The verse line has its own font, size and color.')]),
+
+ dict(slug='child-dedication', short='Child dedication', h1='Child Dedication Certificate Maker',
+  title='Free Child Dedication Certificate Maker · Dunong Lingkod',
+  desc='Make Certificates of Child Dedication for free, with each child\u2019s parents, a Bible verse, your church logo and the officiating minister. Print or download as PDF.',
+  intro='Make a Certificate of Child Dedication for each child, with the parents\u2019 names, a Bible verse and the officiating minister.',
+  about='When several families dedicate their children on the same Sunday, write each child on a line followed by the parents after a | sign, for example \u201cGabriel Santos | Mark and Joy Santos\u201d. The {2} in the wording is replaced by each child\u2019s parents, so every certificate is personal while you type the wording only once.',
+  values=dict(title='Certificate of Child Dedication', pres='This certifies that',
+   ach='was presented and dedicated to the Lord by the parents, {2}, who promised to raise this child in the nurture and admonition of the Lord',
+   extra=V['sam127'], names='Gabriel Santos | Mark and Joy Santos\nSofia Reyes | Paolo and Grace Reyes\nElijah Cruz | Daniel and Ruth Cruz',
+   border='ornate', bc='#c48b9f',
+   signers=[{'n': 'Rev. Antonio Cruz', 't': 'Officiating Minister'}]),
+  st=dict(name={'c': '#9b5a72'}, title={'c': '#6b4a5a'}, org={'c': '#6b4a5a'}, sn={'c': '#6b4a5a'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#9b5a72', 'b': 0, 'i': 1}),
+  extraLabel='Bible verse',
+  titleOpts=['Certificate of Child Dedication', 'Certificate of Dedication', 'Sertipiko ng Pagtatalaga sa Panginoon'],
+  presOpts=['This certifies that', 'This is to certify that', 'Ito ay nagpapatunay na si'],
+  achOpts=['was presented and dedicated to the Lord by the parents, {2}, who promised to raise this child in the nurture and admonition of the Lord',
+   'was dedicated to the Lord in a service of thanksgiving by the parents, {2}',
+   'ay itinalaga sa Panginoon ng kanyang mga magulang na sina {2}'],
+  extraOpts=[V['sam127'], V['pr226'], V['mk1014']],
+  faq=[('How do I put different parents on each certificate?', 'Type each child as \u201cChild\u2019s name | Parents\u2019 names\u201d, one per line. The {2} in the achievement line is replaced by the parents for each child.')]),
+
+ dict(slug='bible-class', short='Bible class graduation', h1='Bible Class Graduation Certificate Maker',
+  title='Free Bible Class Graduation Certificate Maker · Dunong Lingkod',
+  desc='Make Bible class, Bible study and discipleship graduation certificates for free. Type your graduates\u2019 names, the course and a Bible verse, then print or download.',
+  intro='Make graduation and completion certificates for your Bible class, Bible study or discipleship course graduates.',
+  about='Celebrate the members who finished a Bible class, a book study or a discipleship course. Name the course in the achievement line, add a verse such as 2 Timothy 2:15, and sign as the teacher and the pastor. All graduates get matching certificates in one download, ready for the graduation service.',
+  values=dict(title='Certificate of Completion', pres='This certificate is proudly presented to',
+   ach='for faithfully completing the Bible Class on the Book of Jeremiah', extra=V['tim215'], bc='#7a5c2e',
+   signers=[{'n': 'Ana Lopez', 't': 'Bible Class Teacher'}, PASTOR]),
+  st=dict(extra={'f': 'EB Garamond', 's': 14, 'c': '#7a5c2e', 'b': 0, 'i': 1}),
+  extraLabel='Bible verse or class name',
+  titleOpts=['Certificate of Completion', 'Certificate of Graduation', 'Certificate of Achievement', 'Sertipiko ng Pagtatapos'],
+  achOpts=['for faithfully completing the Bible Class on the Book of Jeremiah', 'for successfully completing the Bible Study Course',
+   'for completing the Discipleship Course', 'for graduating from the Basic Bible Doctrines Class', 'for completing the New Believers\u2019 Class',
+   'for completing the Leadership Training Course', 'sa matagumpay na pagtatapos ng Bible Class'],
+  extraOpts=[V['tim215'], V['ps119'], V['pr35']],
+  faq=[('Can I use it for a discipleship or new believers\u2019 class?', 'Yes. Pick one of the ready-made lines or type the exact name of your course in the achievement line.')]),
+
+ dict(slug='vbs', short='VBS', h1='VBS Certificate Maker',
+  title='Free VBS Certificate Maker (Vacation Bible School) · Dunong Lingkod',
+  desc='Make Vacation Bible School certificates for every child and teacher, with your VBS theme on its own colorful line. Free, print or download as PDF.',
+  intro='Make Vacation Bible School certificates for every child, with your VBS theme on its own line that you can style.',
+  about='Every VBS has a theme, so this maker gives the theme its own line under the achievement, with its own font, size and color. Make certificates of completion for the kids, perfect attendance and memory verse awards, and appreciation certificates for teachers and helpers, all with the same theme and look.',
+  values=dict(title='Certificate of Completion', pres='This certificate is proudly presented to',
+   ach='for joyfully completing Vacation Bible School 2026', extra='Shine Bright: Jesus, the Light of the World',
+   border='modern', bc='#f2a23a',
+   signers=[{'n': 'Ana Lopez', 't': 'VBS Director'}, PASTOR]),
+  st=dict(name={'f': 'Dancing Script', 's': 54, 'c': '#1f6f8b', 'b': 1}, title={'f': 'Poppins', 's': 34, 'c': '#1f6f8b', 'b': 1},
+   org={'f': 'Poppins', 'c': '#1f6f8b'}, extra={'f': 'Poppins', 's': 24, 'c': '#e0601f', 'b': 1, 'i': 0},
+   pres={'f': 'Poppins', 's': 14, 'i': 0}, ach={'f': 'Poppins', 's': 16}, sn={'f': 'Poppins', 'c': '#1f6f8b'}, st={'f': 'Poppins'}),
+  extraLabel='VBS theme',
+  titleOpts=['Certificate of Completion', 'Certificate of Participation', 'Certificate of Attendance', 'Certificate of Perfect Attendance', 'Certificate of Achievement', 'Certificate of Appreciation'],
+  achOpts=['for joyfully completing Vacation Bible School 2026', 'for perfect attendance in Vacation Bible School 2026',
+   'for memorizing all the Bible verses in Vacation Bible School 2026', 'for being the most helpful camper in Vacation Bible School 2026',
+   'for faithfully serving as a VBS teacher', 'for joyfully serving as a VBS helper',
+   'sa masayang pagtatapos ng Vacation Bible School 2026'],
+  extraOpts=[],
+  faq=[('Can I change the font and color of the VBS theme?', 'Yes. The VBS theme is its own line. Open \u201cFonts, sizes and colors\u201d and change the VBS theme row to any font, size and color, separately from the rest.'),
+       ('Can I make certificates for VBS teachers too?', 'Yes. Choose \u201cCertificate of Appreciation\u201d as the title and \u201cfor faithfully serving as a VBS teacher\u201d as the achievement, then list the teachers\u2019 names.')]),
+
+ dict(slug='sunday-school', short='Sunday school', h1='Sunday School Certificate Maker',
+  title='Free Sunday School Certificate Maker (Promotion and Attendance) · Dunong Lingkod',
+  desc='Make Sunday School promotion and attendance certificates for free, with each child\u2019s class on the certificate. Print or download as PDF.',
+  intro='Make Sunday School promotion, attendance and achievement certificates, with each child\u2019s class filled in for you.',
+  about='On Promotion Sunday, type each child as \u201cName | Class\u201d, for example \u201cAna Reyes | Beginners\u201d, and every certificate names the right class. It also works for attendance awards, memory verse champions and outstanding Sunday School pupils.',
+  values=dict(title='Certificate of Promotion', pres='This certifies that',
+   ach='has faithfully completed the {2} class of our Sunday School and is hereby promoted to the next class',
+   extra=V['pr226'], names='Ana Reyes | Beginners\nCarlo Mendoza | Primary\nBea Villanueva | Juniors', bc='#4f8a3c',
+   signers=[{'n': 'Ana Lopez', 't': 'Sunday School Superintendent'}, PASTOR]),
+  st=dict(name={'c': '#3c6e2e'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#4f8a3c', 'b': 0, 'i': 1}),
+  extraLabel='Bible verse',
+  titleOpts=['Certificate of Promotion', 'Certificate of Attendance', 'Certificate of Perfect Attendance', 'Certificate of Achievement', 'Certificate of Recognition'],
+  achOpts=['has faithfully completed the {2} class of our Sunday School and is hereby promoted to the next class',
+   'for faithful attendance in Sunday School this year', 'for memorizing the most Bible verses in Sunday School',
+   'for being an outstanding Sunday School pupil', 'for faithfully serving as a Sunday School teacher'],
+  extraOpts=[V['pr226'], V['mk1014'], V['ps119']],
+  faq=[('How do I put each child\u2019s class on the certificate?', 'Type each child as \u201cName | Class\u201d, one per line. The {2} in the achievement line is replaced by that child\u2019s class.')]),
+
+ dict(slug='appreciation', short='Appreciation', h1='Certificate of Appreciation Maker',
+  title='Free Certificate of Appreciation Maker for Churches and Ministries · Dunong Lingkod',
+  desc='Thank your volunteers, speakers, sponsors and ministry workers with a Certificate of Appreciation. Free, one per name, print or download.',
+  intro='Thank your volunteers, guest speakers, sponsors and ministry workers with a Certificate of Appreciation.',
+  about='Ministries run on people who give their time and gifts. Use this maker for guest speakers, choir and music ministry members, outreach and medical mission volunteers, teachers, sponsors and partners. Pick a ready-made line of thanks or write your own, then sign as the pastor or ministry head.',
+  values=dict(title='Certificate of Appreciation', pres='This certificate is gratefully presented to',
+   ach='in grateful appreciation of your faithful service and generous support to the ministry', extra=V['gal69'], bc='#2f6f6e',
+   signers=[PASTOR]),
+  st=dict(name={'c': '#2f6f6e'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#2f6f6e', 'b': 0, 'i': 1}),
+  extraLabel='Bible verse or event',
+  titleOpts=['Certificate of Appreciation', 'Certificate of Recognition', 'Certificate of Gratitude', 'Sertipiko ng Pasasalamat'],
+  presOpts=['This certificate is gratefully presented to', 'In grateful recognition, this is presented to', 'This certificate is presented to'],
+  achOpts=['in grateful appreciation of your faithful service and generous support to the ministry',
+   'for sharing the Word of God as our guest speaker', 'for faithfully serving in the music ministry',
+   'for your selfless service as a volunteer in our medical and dental mission', 'for your generous support as a sponsor of our outreach',
+   'for your faithful service as a Sunday School teacher', 'for your years of faithful service to the church',
+   'bilang pasasalamat sa inyong tapat na paglilingkod sa ministeryo'],
+  extraOpts=[V['gal69'], V['cor1558'], V['col323']],
+  faq=[('Who can I give a Certificate of Appreciation to?', 'Anyone who served or helped: guest speakers, volunteers, choir members, teachers, sponsors, partner churches and staff.')]),
+
+ dict(slug='membership', short='Church membership', h1='Church Membership Certificate Maker',
+  title='Free Church Membership Certificate Maker · Dunong Lingkod',
+  desc='Make Certificates of Membership for new church members for free, with a Bible verse, your church logo and the pastor\u2019s signature. Print or download.',
+  intro='Welcome new members with a Certificate of Membership signed by the pastor and church clerk.',
+  about='When new members are received into the church, give each one a certificate they can keep. The default wording confirms their confession of faith and fellowship with the congregation; change it to match your church\u2019s membership covenant.',
+  values=dict(title='Certificate of Membership', pres='This certifies that',
+   ach='has been received as a member of this church, having confessed faith in the Lord Jesus Christ and agreed to walk in fellowship with this congregation',
+   extra=V['eph219'], border='classic', bc='#5b4a8a',
+   signers=[PASTOR, {'n': 'Ana Lopez', 't': 'Church Clerk'}]),
+  st=dict(name={'c': '#5b4a8a'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#5b4a8a', 'b': 0, 'i': 1}),
+  extraLabel='Bible verse',
+  titleOpts=['Certificate of Membership', 'Certificate of Church Membership', 'Sertipiko ng Pagiging Kaanib'],
+  achOpts=['has been received as a member of this church, having confessed faith in the Lord Jesus Christ and agreed to walk in fellowship with this congregation',
+   'has been received into the membership of this church by baptism', 'has been received into the membership of this church by transfer of letter'],
+  extraOpts=[V['eph219'], V['ps1221']],
+  faq=[]),
+
+ dict(slug='seminar', short='Seminar and training', h1='Seminar and Training Certificate Maker',
+  title='Free Seminar and Training Certificate Maker (Participation, Speaker) · Dunong Lingkod',
+  desc='Make certificates of participation, completion and appreciation for seminars, trainings and workshops, with the seminar title on its own line. Free.',
+  intro='Make certificates for seminar participants and speakers, with the seminar title on its own line.',
+  about='For teachers\u2019 trainings, leadership seminars, marriage enrichment, youth camps and workshops. The seminar title sits on its own line so it can stand out, and the same page makes appreciation certificates for your speakers and facilitators.',
+  values=dict(title='Certificate of Participation', pres='This certificate is awarded to',
+   ach='for actively participating in the', extra='Teachers\u2019 Training Seminar 2026', bc='#1f5f8b', border='simple',
+   signers=[{'n': 'Ana Lopez', 't': 'Seminar Coordinator'}, PASTOR]),
+  st=dict(extra={'f': 'Montserrat', 's': 22, 'c': '#1f5f8b', 'b': 1, 'i': 0}, name={'c': '#1f3b57'}),
+  extraLabel='Seminar title',
+  titleOpts=['Certificate of Participation', 'Certificate of Attendance', 'Certificate of Completion', 'Certificate of Appreciation', 'Certificate of Recognition'],
+  presOpts=['This certificate is awarded to', 'This certificate is presented to', 'This is to certify that'],
+  achOpts=['for actively participating in the', 'for attending the', 'for successfully completing the',
+   'for sharing his or her knowledge and expertise as a resource speaker in the', 'for serving as a facilitator in the'],
+  extraOpts=[],
+  faq=[('Can I make certificates for the speakers too?', 'Yes. Change the title to \u201cCertificate of Appreciation\u201d and choose the resource speaker line, then list the speakers\u2019 names.')]),
+
+ dict(slug='recognition', short='Recognition and honors', h1='Recognition Day Certificate Maker',
+  title='Free Recognition Day and Honors Certificate Maker for Schools · Dunong Lingkod',
+  desc='Make Certificates of Recognition for honor students and awardees, with each student\u2019s award filled in. For Christian schools, tutorials and reading programs. Free.',
+  intro='Make Certificates of Recognition for honor students and awardees, with each student\u2019s award filled in.',
+  about='For Christian schools, tutorial centers, learning programs and church scholars. Type each student as \u201cName | Award\u201d, such as \u201cMaria Santos | With High Honors\u201d, and the award appears in the right place on each certificate. Sign as the class adviser and principal.',
+  values=dict(title='Certificate of Recognition', pres='This certificate is awarded to',
+   ach='for earning {2} in the First Quarter of School Year 2026\u20132027', extra='',
+   names='Maria Santos | With Highest Honors\nPaolo Garcia | With High Honors\nLiza Tan | With Honors', bc='#b08d3c',
+   signers=[{'n': 'Ana Lopez', 't': 'Class Adviser'}, {'n': 'Dr. Ramon Cruz', 't': 'School Principal'}]),
+  st={}, extraLabel='Bible verse or event',
+  titleOpts=['Certificate of Recognition', 'Certificate of Achievement', 'Certificate of Excellence', 'Certificate of Merit', 'Sertipiko ng Pagkilala'],
+  presOpts=['This certificate is awarded to', 'This certificate is proudly presented to', 'Ang sertipikong ito ay ipinagkakaloob kay'],
+  achOpts=['for earning {2} in the First Quarter of School Year 2026\u20132027', 'for being {2} for School Year 2026\u20132027',
+   'for outstanding performance in {2}', 'for improving the most in reading', 'bilang pagkilala sa pagkamit ng {2}'],
+  extraOpts=[V['col323'], V['pr35']],
+  faq=[('How do I put a different award on each certificate?', 'Type each student as \u201cName | Award\u201d, one per line. The {2} in the achievement line is replaced by each student\u2019s award.')]),
+
+ dict(slug='perfect-attendance', short='Perfect attendance', h1='Perfect Attendance Certificate Maker',
+  title='Free Perfect Attendance Certificate Maker · Dunong Lingkod',
+  desc='Make perfect attendance certificates for Sunday School, Bible class, choir, school and programs. Free, one per name, print or download as PDF.',
+  intro='Reward faithful attendance at Sunday School, Bible class, choir, school or any program.',
+  about='Faithfulness is worth celebrating. Choose where the perfect attendance was earned, from Sunday School and Bible class to choir practice, Saturday reading classes or school, and give every faithful attendee a certificate.',
+  values=dict(title='Certificate of Perfect Attendance', pres='This certificate is presented to',
+   ach='for perfect attendance in Sunday School for the year 2026', extra=V['ps1221'], bc='#c0563b',
+   signers=[{'n': 'Ana Lopez', 't': 'Sunday School Superintendent'}, PASTOR]),
+  st=dict(name={'c': '#a3442c'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#a3442c', 'b': 0, 'i': 1}),
+  extraLabel='Bible verse',
+  titleOpts=['Certificate of Perfect Attendance', 'Certificate of Attendance', 'Certificate of Faithful Attendance'],
+  achOpts=['for perfect attendance in Sunday School for the year 2026', 'for perfect attendance in our Bible Class',
+   'for perfect attendance at choir practice', 'for perfect attendance in our Saturday reading class',
+   'for perfect attendance for the School Year 2026\u20132027'],
+  extraOpts=[V['ps1221'], V['col323']],
+  faq=[]),
+
+ dict(slug='wedding', short='Wedding keepsake', h1='Church Wedding Certificate Maker (Keepsake)',
+  title='Free Church Wedding Certificate Maker (Holy Matrimony Keepsake) · Dunong Lingkod',
+  desc='Make a keepsake Certificate of Holy Matrimony for couples married in your church, with a Bible verse, the solemnizing officer and witnesses. Free.',
+  intro='Make a keepsake Certificate of Holy Matrimony for the couple, signed by the solemnizing officer and witnesses.',
+  about='A beautiful keepsake for the couple to frame. Type the couple on one line, such as \u201cJuan Dela Cruz and Maria Santos\u201d, add a verse like Mark 10:9, and include the solemnizing officer and up to three witnesses. For several weddings, put each couple on its own line.',
+  values=dict(title='Certificate of Holy Matrimony', pres='This certifies that',
+   ach='were united in Holy Matrimony before God and these witnesses', extra=V['mk109'],
+   names='Juan Dela Cruz and Maria Santos', border='ornate', bc='#b08d3c', dfmt='on',
+   signers=[{'n': 'Rev. Antonio Cruz', 't': 'Solemnizing Officer'}, {'n': 'Ana Lopez', 't': 'Witness'}, {'n': 'Ramon Garcia', 't': 'Witness'}]),
+  st=dict(name={'s': 46}, extra={'f': 'EB Garamond', 's': 14, 'c': '#8a6a1f', 'b': 0, 'i': 1}),
+  extraLabel='Bible verse',
+  titleOpts=['Certificate of Holy Matrimony', 'Certificate of Marriage', 'Wedding Certificate'],
+  presOpts=['This certifies that', 'This is to certify that'],
+  achOpts=['were united in Holy Matrimony before God and these witnesses', 'were joined together in Holy Matrimony according to the ordinance of God',
+   'ay pinag-isa sa Banal na Pag-aasawa sa harap ng Diyos at ng mga saksi'],
+  extraOpts=[V['mk109'], V['ecc412']],
+  faq=[('Is this the official marriage certificate?', 'No. It is a keepsake from the church. The official marriage certificate is the one filed with the Local Civil Registrar.')]),
+]
+
+COMMON_FAQ = [
+ ('Is it free?', 'Yes. It is free to use, with no sign-up and no watermark.'),
+ ('How do I make certificates for many people at once?', 'Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once.'),
+ ('Are the names and logo I enter uploaded anywhere?', 'No. Everything runs in your browser and stays on your device.'),
+ ('Which paper sizes are available?', 'Letter (short bond, 11 \u00d7 8.5 in), A4, and long bond (13 \u00d7 8.5 in), all in landscape.'),
+]
+
+def url(t): return f"{B}/{t.get('path') or 'certificate/' + t['slug'] + '/'}"
+
+def build(t):
+    u = url(t)
+    faq = t['faq'] + COMMON_FAQ
+    ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": t['h1'], "url": u,
+           "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["en", "tl"],
+           "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
+           "description": t['desc'], "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Dunong Lingkod", "item": B + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Certificate Maker", "item": B + "/certificate/"}] +
+              ([{"@type": "ListItem", "position": 3, "name": t['h1'], "item": u}] if t['slug'] else [])}]
+    e = html.escape
+    head = f'''<link rel="canonical" href="{u}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dunong Lingkod">
+<meta property="og:title" content="{e(t['h1'])}: free, one certificate per name">
+<meta property="og:description" content="{e(t['desc'])}">
+<meta property="og:url" content="{u}">
+<meta property="og:image" content="{B}/certificate/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>'''
+    others = ''.join(f'<li><a href="/{o.get("path") or "certificate/" + o["slug"] + "/"}"{" aria-current=page" if o is t else ""}>{e(o["short"])}</a></li>' for o in TYPES)
+    about = f'''<section class="about" aria-labelledby="how">
+  <div class="cols">
+    <div>
+      <h2 id="how">About this certificate</h2>
+      <p>{e(t['about'])}</p>
+      <h3>How to make them</h3>
+      <ol>
+        <li>Type or paste the names, one per line. Each name gets its own certificate.</li>
+        <li>Keep the ready-made wording or type your own. Tagalog works too.</li>
+        <li>Add your church, school or company name and upload your logo.</li>
+        <li>Set the date and place, and add up to four signers with their titles.</li>
+        <li>Change the fonts, sizes, colors, border and paper size if you like.</li>
+        <li>Print them all, print one, or download them as a PDF or PNG.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Questions</h2>
+''' + '\n'.join(f'      <h3>{e(q)}</h3>\n      <p>{e(a)}</p>' for q, a in faq) + f'''
+    </div>
+  </div>
+  <h2 style="margin-top:32px">More certificate makers</h2>
+  <ul class="types">{others}</ul>
+  <p><a href="/" style="color:var(--acd);font-weight:600">More free tools from Dunong Lingkod \u203a</a></p>
+</section>'''
+    preset = {k: t[k] for k in ('slug', 'values', 'st', 'extraLabel', 'titleOpts', 'presOpts', 'achOpts', 'extraOpts') if k in t}
+    out = T
+    for k, v in {'{{HEAD}}': head, '{{TITLE}}': e(t['title']), '{{DESC}}': e(t['desc']), '{{H1}}': e(t['h1']),
+                 '{{INTRO}}': e(t['intro']), '{{ABOUT}}': about,
+                 '{{PRESET}}': json.dumps(preset, ensure_ascii=False).replace('<', '\\u003c')}.items():
+        out = out.replace(k, v)
+    path = t.get('path') or f"certificate/{t['slug']}/"
+    os.makedirs(path, exist_ok=True)
+    open(path + 'index.html', 'w', encoding='utf-8').write(out)
+
+for t in TYPES:
+    build(t)
+
+open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + f'  <url><loc>{B}/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
+json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['short'], 'h1': t['h1']} for t in TYPES],
+          open('tools/types.json', 'w'), ensure_ascii=False, indent=1)
+print('built', len(TYPES))

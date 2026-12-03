@@ -1,0 +1,62 @@
+[
+ {
+  "href": "/certificate/",
+  "name": "Any certificate",
+  "h1": "Free Certificate Maker"
+ },
+ {
+  "href": "/certificate/baptism/",
+  "name": "Baptism",
+  "h1": "Baptismal Certificate Maker"
+ },
+ {
+  "href": "/certificate/child-dedication/",
+  "name": "Child dedication",
+  "h1": "Child Dedication Certificate Maker"
+ },
+ {
+  "href": "/certificate/bible-class/",
+  "name": "Bible class graduation",
+  "h1": "Bible Class Graduation Certificate Maker"
+ },
+ {
+  "href": "/certificate/vbs/",
+  "name": "VBS",
+  "h1": "VBS Certificate Maker"
+ },
+ {
+  "href": "/certificate/sunday-school/",
+  "name": "Sunday school",
+  "h1": "Sunday School Certificate Maker"
+ },
+ {
+  "href": "/certificate/appreciation/",
+  "name": "Appreciation",
+  "h1": "Certificate of Appreciation Maker"
+ },
+ {
+  "href": "/certificate/membership/",
+  "name": "Church membership",
+  "h1": "Church Membership Certificate Maker"
+ },
+ {
+  "href": "/certificate/seminar/",
+  "name": "Seminar and training",
+  "h1": "Seminar and Training Certificate Maker"
+ },
+ {
+  "href": "/certificate/recognition/",
+  "name": "Recognition and honors",
+  "h1": "Recognition Day Certificate Maker"
+ },
+ {
+  "href": "/certificate/perfect-attendance/",
+  "name": "Perfect attendance",
+  "h1": "Perfect Attendance Certificate Maker"
+ },
+ {
+  "href": "/certificate/wedding/",
+  "name": "Wedding keepsake",
+  "h1": "Church Wedding Certificate Maker (Keepsake)"
+ }
+]

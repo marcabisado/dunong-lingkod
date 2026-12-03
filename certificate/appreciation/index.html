@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Certificate of Appreciation Maker for Churches and Ministries · Dunong Lingkod</title>
+<meta name="description" content="Thank your volunteers, speakers, sponsors and ministry workers with a Certificate of Appreciation. Free, one per name, print or download.">
+<link rel="canonical" href="https://lingkod.dunong.org/certificate/appreciation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dunong Lingkod">
+<meta property="og:title" content="Certificate of Appreciation Maker: free, one certificate per name">
+<meta property="og:description" content="Thank your volunteers, speakers, sponsors and ministry workers with a Certificate of Appreciation. Free, one per name, print or download.">
+<meta property="og:url" content="https://lingkod.dunong.org/certificate/appreciation/">
+<meta property="og:image" content="https://lingkod.dunong.org/certificate/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Certificate of Appreciation Maker", "url": "https://lingkod.dunong.org/certificate/appreciation/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["en", "tl"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"}, "description": "Thank your volunteers, speakers, sponsors and ministry workers with a Certificate of Appreciation. Free, one per name, print or download.", "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who can I give a Certificate of Appreciation to?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone who served or helped: guest speakers, volunteers, choir members, teachers, sponsors, partner churches and staff."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use, with no sign-up and no watermark."}}, {"@type": "Question", "name": "How do I make certificates for many people at once?", "acceptedAnswer": {"@type": "Answer", "text": "Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once."}}, {"@type": "Question", "name": "Are the names and logo I enter uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and stays on your device."}}, {"@type": "Question", "name": "Which paper sizes are available?", "acceptedAnswer": {"@type": "Answer", "text": "Letter (short bond, 11 × 8.5 in), A4, and long bond (13 × 8.5 in), all in landscape."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dunong Lingkod", "item": "https://lingkod.dunong.org/"}, {"@type": "ListItem", "position": 2, "name": "Certificate Maker", "item": "https://lingkod.dunong.org/certificate/"}, {"@type": "ListItem", "position": 3, "name": "Certificate of Appreciation Maker", "item": "https://lingkod.dunong.org/certificate/appreciation/"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;700&family=Dancing+Script:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400;500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tidy tool for church and school volunteers; the certificate is the star.
+   IDEA: a print shop counter: the proof sits on a coloured mat, the order form beside it.
+   PICTURE: the live certificate itself, large, on a full-width teal mat.
+   COLOUR and TYPE: Dunong teal #63cccb mat, deep teal ink, white paper; Outfit for the interface.
+   LAYOUT: proof first (sticky on wide screens), form column beside; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1b1f);--ink:light-dark(#0f2e36,#e6f4f4);--soft:light-dark(#5a7378,#9fb9bd);--line:light-dark(#d5e6e7,#24414a);--card:light-dark(#f6fbfb,#11272d);--ac:#63cccb;--acd:light-dark(#2f8f8e,#7fdad9);--mat:light-dark(#63cccb,#17484c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.top{padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.top p{margin:0;color:var(--soft)}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;align-items:start}
+.pv{background:var(--mat);padding:clamp(16px,3vw,36px);position:sticky;top:0;min-height:60vh}
+.stage canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 40px -12px rgba(8,40,44,.45);border-radius:2px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
+.nav span{font-weight:600;color:#0b2a30}:root[data-theme=dark] .nav span{color:#e6f4f4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav span{color:#e6f4f4}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:112px;overflow:auto;margin-bottom:14px}
+.chips button{min-height:34px;padding:4px 12px;font-size:14px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(8,40,44,.15);color:#0b2a30}
+.chips button[aria-current=true]{background:#0f2e36;color:#fff;border-color:#0f2e36}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+.pv button{border-color:rgba(8,40,44,.2);background:#fff;color:#0f2e36}
+.pv .pri{background:#0f2e36;color:#fff;border-color:#0f2e36;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
+.msg{min-height:1.5em;margin:10px 0 0;font-size:14px;color:#0b2a30;font-weight:500}
+.form{padding:clamp(16px,3vw,32px) max(3vw,16px) 60px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 20px}
+fieldset:first-child{border-top:0;padding-top:0}
+legend{font-weight:700;font-size:18px;padding:0;display:flex;gap:10px;align-items:center}
+legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#0b2a30;font-size:14px}
+label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(--soft)}
+input:not([type=checkbox]):not([type=color]),select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.drop{display:flex;align-items:center;gap:14px;margin-top:8px;padding:12px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.drop.over{border-color:var(--acd)}
+.drop img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:8px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.sg{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin-top:10px;background:var(--card)}
+.sgh{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.sg input{background:var(--bg)!important}
+.x{min-height:34px;padding:2px 10px;font-size:13px}
+.add{margin-top:10px;border-style:dashed;width:100%}
+details{margin-top:4px}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:8px 0;min-height:44px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 64px 44px 44px 44px;gap:6px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow .lab{grid-column:1/-1;font-size:14px;font-weight:600}
+.srow select,.srow input[type=number]{margin-top:0!important;padding:8px!important}
+.srow input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--card)}
+.tg{position:relative;display:grid;place-items:center;height:44px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card)}
+.tg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.tg:has(input:checked){background:var(--ink);color:var(--bg)}
+.tg:has(input:focus-visible){outline:3px solid var(--acd)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.about{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line);max-width:1240px}
+.about h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
+.about h3{font-size:18px;margin:22px 0 4px}
+.about p,.about li{max-width:68ch;color:var(--soft)}
+.about ol{padding-left:1.3em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+.types{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 20px}
+.types a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+.types a:hover{border-color:var(--acd)}.types a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#printArea{display:none}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static;min-height:0}}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.acts button{flex:1 1 45%}}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea img{display:block;width:100vw;height:100vh;object-fit:contain;break-after:page}}
+</style>
+<style id="pageSize"></style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">‹ Dunong Lingkod</a>
+  <h1>Certificate of Appreciation Maker</h1>
+  <p>Thank your volunteers, guest speakers, sponsors and ministry workers with a Certificate of Appreciation.</p>
+</header>
+<main class="wrap">
+  <section class="pv" aria-label="Preview">
+    <div class="stage"><canvas id="cv" role="img" aria-label="Certificate preview"></canvas></div>
+    <div class="nav">
+      <button type="button" id="prev">‹ Previous</button>
+      <span id="count" aria-live="polite">1 of 1</span>
+      <button type="button" id="next">Next ›</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="acts">
+      <button type="button" class="pri" id="pdfAll">Download all (PDF)</button>
+      <button type="button" id="printAll">Print all</button>
+      <button type="button" id="printOne">Print this one</button>
+      <button type="button" id="pdfOne">This one (PDF)</button>
+      <button type="button" id="pngOne">This one (PNG)</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <form class="form" id="form" onsubmit="return false">
+    <fieldset>
+      <legend><b>1</b>Names</legend>
+      <label class="f" for="names">One name per line</label>
+      <textarea id="names" data-k="names" spellcheck="false"></textarea>
+      <p class="hint" id="nameCount"></p>
+      <p class="hint">Tip: add a detail after a | sign, like <b>Ana Reyes | Grade 3</b>, then type <b>{2}</b> in the achievement where that detail should appear.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>2</b>Wording</legend>
+      <label class="f" for="title">Certificate title</label>
+      <select data-fill="title" id="optTitle" aria-label="Choose a certificate title"><option value="">Choose a title, or type your own below…</option></select>
+      <input id="title" data-k="title">
+      <label class="f" for="pres">Line before the name</label>
+      <select data-fill="pres" id="optPres" aria-label="Choose a line before the name"><option value="">Choose a line, or type your own below…</option></select>
+      <input id="pres" data-k="pres">
+      <label class="f" for="ach">Achievement</label>
+      <select data-fill="ach" id="optAch" aria-label="Choose an achievement"><option value="">Choose an achievement, or type your own below…</option></select>
+      <textarea id="ach" data-k="ach" style="min-height:76px"></textarea>
+      <label class="f" for="extra" id="extraLab">Theme or verse line</label>
+      <select data-fill="extra" id="optExtra" aria-label="Choose a line"><option value="">Choose one, or type your own below…</option></select>
+      <textarea id="extra" data-k="extra" style="min-height:64px"></textarea>
+      <p class="hint">This line has its own font, size and color under "Fonts, sizes and colors". Leave it empty to hide it.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>3</b>Organization</legend>
+      <label class="f" for="org">Church, school or company name</label>
+      <input id="org" data-k="org">
+      <label class="f" id="logoLab">Logo (optional)</label>
+      <label class="drop" id="drop" aria-labelledby="logoLab">
+        <img id="logoPrev" alt="" hidden>
+        <span id="dropTxt">Tap to upload a logo, or drop an image here. Without a logo, only the name above shows.</span>
+        <input type="file" id="logo" accept="image/*">
+      </label>
+      <div class="row"><button type="button" id="rmLogo" hidden>Remove logo</button></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>4</b>Date and place</legend>
+      <div class="pair">
+        <label class="f">Date given<input type="date" id="date" data-k="date"></label>
+        <label class="f">Wording<select id="dfmt" data-k="dfmt"><option value="day">Given this 3rd day of December 2026</option><option value="on">Given on December 3, 2026</option><option value="plain">December 3, 2026</option><option value="tl">Ibinigay ngayong ika-3 ng Disyembre 2026</option><option value="none">Don't show the date</option></select></label>
+      </div>
+      <label class="f" for="place">Place given</label>
+      <input id="place" data-k="place">
+      <p class="hint" id="givenPrev"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>5</b>Signers</legend>
+      <div id="signers"></div>
+      <button type="button" class="add" id="addSg">+ Add a signer (up to 4)</button>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>6</b>Paper and border</legend>
+      <div class="pair">
+        <label class="f">Paper size (landscape)<select id="paper" data-k="paper"><option value="letter">Letter / short bond (11 × 8.5 in)</option><option value="a4">A4 (297 × 210 mm)</option><option value="long">Long bond (13 × 8.5 in)</option></select></label>
+        <label class="f">Border<select id="border" data-k="border"><option value="ornate">Classic with corners</option><option value="classic">Classic double line</option><option value="modern">Modern bands</option><option value="simple">Simple line</option><option value="none">No border</option></select></label>
+        <label class="f">Border color<input type="color" id="bc" data-k="bc" style="height:44px;width:100%"></label>
+        <label class="f">Paper color<input type="color" id="bg" data-k="bg" style="height:44px;width:100%"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <details id="styles">
+        <summary>Fonts, sizes and colors</summary>
+        <p class="hint">Each line has its own font, size (in points), color, bold (B) and italic (I). Long text shrinks by itself to fit.</p>
+        <div id="srows"></div>
+        <div class="row"><button type="button" id="rsStyles">Reset fonts and colors</button></div>
+      </details>
+    </fieldset>
+
+    <div class="row">
+      <button type="button" id="blank">Start blank</button>
+      <button type="button" id="sample">Load sample</button>
+    </div>
+    <p class="hint">Sample entries are filled in to show how it works. Your entries stay on this device.</p>
+  </form>
+</main>
+<section class="about" aria-labelledby="how">
+  <div class="cols">
+    <div>
+      <h2 id="how">About this certificate</h2>
+      <p>Ministries run on people who give their time and gifts. Use this maker for guest speakers, choir and music ministry members, outreach and medical mission volunteers, teachers, sponsors and partners. Pick a ready-made line of thanks or write your own, then sign as the pastor or ministry head.</p>
+      <h3>How to make them</h3>
+      <ol>
+        <li>Type or paste the names, one per line. Each name gets its own certificate.</li>
+        <li>Keep the ready-made wording or type your own. Tagalog works too.</li>
+        <li>Add your church, school or company name and upload your logo.</li>
+        <li>Set the date and place, and add up to four signers with their titles.</li>
+        <li>Change the fonts, sizes, colors, border and paper size if you like.</li>
+        <li>Print them all, print one, or download them as a PDF or PNG.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <h3>Who can I give a Certificate of Appreciation to?</h3>
+      <p>Anyone who served or helped: guest speakers, volunteers, choir members, teachers, sponsors, partner churches and staff.</p>
+      <h3>Is it free?</h3>
+      <p>Yes. It is free to use, with no sign-up and no watermark.</p>
+      <h3>How do I make certificates for many people at once?</h3>
+      <p>Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once.</p>
+      <h3>Are the names and logo I enter uploaded anywhere?</h3>
+      <p>No. Everything runs in your browser and stays on your device.</p>
+      <h3>Which paper sizes are available?</h3>
+      <p>Letter (short bond, 11 × 8.5 in), A4, and long bond (13 × 8.5 in), all in landscape.</p>
+    </div>
+  </div>
+  <h2 style="margin-top:32px">More certificate makers</h2>
+  <ul class="types"><li><a href="/certificate/">Any certificate</a></li><li><a href="/certificate/baptism/">Baptism</a></li><li><a href="/certificate/child-dedication/">Child dedication</a></li><li><a href="/certificate/bible-class/">Bible class graduation</a></li><li><a href="/certificate/vbs/">VBS</a></li><li><a href="/certificate/sunday-school/">Sunday school</a></li><li><a href="/certificate/appreciation/" aria-current=page>Appreciation</a></li><li><a href="/certificate/membership/">Church membership</a></li><li><a href="/certificate/seminar/">Seminar and training</a></li><li><a href="/certificate/recognition/">Recognition and honors</a></li><li><a href="/certificate/perfect-attendance/">Perfect attendance</a></li><li><a href="/certificate/wedding/">Wedding keepsake</a></li></ul>
+  <p><a href="/" style="color:var(--acd);font-weight:600">More free tools from Dunong Lingkod ›</a></p>
+</section>
+<div id="printArea"></div>
+
+<script>window.CERT_PRESET={"slug": "appreciation", "values": {"title": "Certificate of Appreciation", "pres": "This certificate is gratefully presented to", "ach": "in grateful appreciation of your faithful service and generous support to the ministry", "extra": "“And let us not be weary in well doing: for in due season we shall reap, if we faint not.”\nGalatians 6:9 (KJV)", "bc": "#2f6f6e", "signers": [{"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "st": {"name": {"c": "#2f6f6e"}, "extra": {"f": "EB Garamond", "s": 14, "c": "#2f6f6e", "b": 0, "i": 1}}, "extraLabel": "Bible verse or event", "titleOpts": ["Certificate of Appreciation", "Certificate of Recognition", "Certificate of Gratitude", "Sertipiko ng Pasasalamat"], "presOpts": ["This certificate is gratefully presented to", "In grateful recognition, this is presented to", "This certificate is presented to"], "achOpts": ["in grateful appreciation of your faithful service and generous support to the ministry", "for sharing the Word of God as our guest speaker", "for faithfully serving in the music ministry", "for your selfless service as a volunteer in our medical and dental mission", "for your generous support as a sponsor of our outreach", "for your faithful service as a Sunday School teacher", "for your years of faithful service to the church", "bilang pasasalamat sa inyong tapat na paglilingkod sa ministeryo"], "extraOpts": ["“And let us not be weary in well doing: for in due season we shall reap, if we faint not.”\nGalatians 6:9 (KJV)", "“Your labour is not in vain in the Lord.”\n1 Corinthians 15:58 (KJV)", "“And whatsoever ye do, do it heartily, as to the Lord, and not unto men.”\nColossians 3:23 (KJV)"]};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const FONTS=['Cinzel','Playfair Display','EB Garamond','Lora','Merriweather','Montserrat','Poppins','Great Vibes','Pinyon Script','Alex Brush','Dancing Script'];
+const PRESET=window.CERT_PRESET||{};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const LINES=[['org','Organization name'],['title','Certificate title'],['pres','Line before the name'],['name','Recipient name'],['ach','Achievement'],['extra',PRESET.extraLabel||'Theme or verse line'],['given','Date and place'],['sn','Signer names'],['st','Signer titles']];
+const DEF0={extra:{f:'Playfair Display',s:18,c:'#2f6f8f',b:0,i:1},org:{f:'Cinzel',s:17,c:'#1f3b57',b:1,i:0},title:{f:'Cinzel',s:36,c:'#1f3b57',b:1,i:0},pres:{f:'EB Garamond',s:16,c:'#4a4a4a',b:0,i:1},name:{f:'Great Vibes',s:54,c:'#8a6a1f',b:0,i:0},ach:{f:'EB Garamond',s:17,c:'#2b2b2b',b:0,i:0},given:{f:'EB Garamond',s:14,c:'#4a4a4a',b:0,i:1},sn:{f:'Lora',s:14,c:'#1f3b57',b:1,i:0},st:{f:'Lora',s:11,c:'#555555',b:0,i:0}};
+const DEF=clone(DEF0);for(const k in (PRESET.st||{}))Object.assign(DEF[k],PRESET.st[k]);
+const PAPER={letter:[792,612,'letter'],a4:[842,595,'a4'],long:[936,612,'long']};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MTL=['Enero','Pebrero','Marso','Abril','Mayo','Hunyo','Hulyo','Agosto','Setyembre','Oktubre','Nobyembre','Disyembre'];
+const KEY='certmaker-v1'+(PRESET.slug?'-'+PRESET.slug:''),LKEY='certmaker-logo';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const GEN={titleOpts:['Certificate of Achievement','Certificate of Completion','Certificate of Appreciation','Certificate of Recognition','Certificate of Participation','Certificate of Attendance','Certificate of Excellence','Certificate of Award','Sertipiko ng Pagkilala','Sertipiko ng Pagtatapos'],presOpts:['This certificate is proudly presented to','This certificate is awarded to','This is to certify that','In grateful recognition, this is presented to','Ang sertipikong ito ay ipinagkakaloob kay'],achOpts:['for successfully completing the Reading Fluency Program','for outstanding performance and dedication','for perfect attendance','for faithfully completing Vacation Bible School','for faithful service and dedication to the ministry','in recognition of exemplary leadership','for active participation in the seminar-workshop','for memorizing Scripture with excellence','for graduating with honors','has successfully completed the course requirements'],extraOpts:[]};
+const opt=k=>PRESET[k]&&PRESET[k].length?PRESET[k]:GEN[k];
+const P0=PRESET.values||{};
+const sample=()=>Object.assign({names:'Juan Dela Cruz\nMaria Clara Santos\nJose Miguel Reyes',title:'Certificate of Achievement',pres:'This certificate is proudly presented to',ach:'for successfully completing the Reading Fluency Program',extra:'',org:'Grace Community Church',date:today(),dfmt:'day',place:'Quezon City',signers:[{n:'Rev. Antonio Cruz',t:'Senior Pastor'},{n:'Ana Lopez',t:'Program Coordinator'}],paper:'letter',border:'ornate',bc:'#b08d3c',bg:'#ffffff'},clone(P0),{st:clone(DEF)});
+
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.st)S=sample();
+for(const k in DEF)if(!S.st[k])S.st[k]=clone(DEF[k]);
+if(S.extra==null)S.extra=P0.extra||'';
+let logoImg=null,logoData=null,idx=0,tm;
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function msg(t){$('msg').textContent=t}
+function names(){return S.names.split('\n').map(s=>s.trim()).filter(Boolean)}
+const parts=l=>String(l||'').split('|').map(x=>x.trim());
+const nameOf=l=>parts(l)[0];
+const fill=(t,pp)=>String(t).replace(/\{(\d)\}/g,(m,n)=>pp[n-1]||'');
+function ord(d){const v=d%100;if(v>=11&&v<=13)return d+'th';return d+(['th','st','nd','rd'][d%10]||'th')}
+function given(){
+  const p=S.place.trim();
+  if(!S.date||S.dfmt==='none')return p?(S.dfmt==='tl'?'Sa '+p:'Given at '+p)+'.':'';
+  const[y,m,d]=S.date.split('-').map(Number);
+  let t;
+  if(S.dfmt==='day')t='Given this '+ord(d)+' day of '+MON[m-1]+' '+y+(p?' at '+p:'')+'.';
+  else if(S.dfmt==='on')t='Given on '+MON[m-1]+' '+d+', '+y+(p?' at '+p:'')+'.';
+  else if(S.dfmt==='tl')t='Ibinigay ngayong ika-'+d+' ng '+MTL[m-1]+' '+y+(p?' sa '+p:'')+'.';
+  else t=(p?p+' · ':'')+MON[m-1]+' '+d+', '+y;
+  return t;
+}
+function font(k,size){const o=S.st[k];return (o.i?'italic ':'')+(o.b?'700 ':'400 ')+size+'px "'+o.f+'", Georgia, serif'}
+function fontsReady(){return Promise.all(Object.keys(S.st).map(k=>document.fonts.load(font(k,20)).catch(()=>0)))}
+
+function dims(){const p=PAPER[S.paper]||PAPER.letter,sc=2.78;return[Math.round(p[0]*sc),Math.round(p[1]*sc),p]}
+
+function border(ctx,W,H,P){
+  if(S.border==='none')return;
+  ctx.save();ctx.strokeStyle=S.bc;ctx.fillStyle=S.bc;
+  const m=P(20);
+  if(S.border==='simple'){ctx.lineWidth=P(2);ctx.strokeRect(m,m,W-2*m,H-2*m)}
+  else if(S.border==='modern'){ctx.fillRect(0,0,W,P(16));ctx.fillRect(0,H-P(16),W,P(16));ctx.lineWidth=P(1.2);ctx.strokeRect(m+P(6),m+P(6),W-2*m-P(12),H-2*m-P(12))}
+  else{
+    ctx.lineWidth=P(7);ctx.strokeRect(m,m,W-2*m,H-2*m);
+    const m2=m+P(11);ctx.lineWidth=P(1.5);ctx.strokeRect(m2,m2,W-2*m2,H-2*m2);
+    if(S.border==='ornate'){
+      const m3=m2+P(5);ctx.lineWidth=P(.7);ctx.strokeRect(m3,m3,W-2*m3,H-2*m3);
+      [[m2,m2,1,1,0],[W-m2,m2,-1,1,.5],[W-m2,H-m2,-1,-1,1],[m2,H-m2,1,-1,1.5]].forEach(([x,y,sx,sy,a])=>{
+        ctx.lineWidth=P(1.2);
+        for(const r of[P(30),P(38)]){ctx.beginPath();ctx.arc(x,y,r,a*Math.PI,(a+.5)*Math.PI);ctx.stroke()}
+        const cx=x+sx*P(16),cy=y+sy*P(16),d=P(6);
+        ctx.beginPath();ctx.moveTo(cx,cy-d);ctx.lineTo(cx+d,cy);ctx.lineTo(cx,cy+d);ctx.lineTo(cx-d,cy);ctx.closePath();ctx.fill();
+      });
+    }
+  }
+  ctx.restore();
+}
+
+function fit(ctx,k,str,maxW,P){let s=S.st[k].s;ctx.font=font(k,P(s));while(s>6&&ctx.measureText(str).width>maxW){s-=1;ctx.font=font(k,P(s))}return P(s)}
+function wrap(ctx,str,maxW){
+  const out=[];for(const para of String(str).split('\n')){let line='';
+    for(const w of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}
+    if(line)out.push(line)}
+  return out;
+}
+
+function render(ctx,W,H,lineIn,P){
+  const pp=parts(lineIn),name=pp[0],cx=W/2,st=S.st;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
+  ctx.fillStyle=S.bg;ctx.fillRect(0,0,W,H);
+  border(ctx,W,H,P);
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  const B=[];
+  if(logoImg){const r=logoImg.width/logoImg.height;let h=H*.12,w=h*r;if(w>W*.35){w=W*.35;h=w/r}
+    B.push({h:h+P(8),d:t=>ctx.drawImage(logoImg,cx-w/2,t,w,h)})}
+  const line=(k,str,maxW,gap)=>{if(!str)return;const s=P(st[k].s);
+    B.push({h:s*1.25+gap,d:t=>{const f=fit(ctx,k,str,maxW,P);ctx.fillStyle=st[k].c;ctx.fillText(str,cx,t+s*.95+(s-f)*.3)}})};
+  line('org',S.org.trim(),W*.8,P(10));
+  line('title',fill(S.title,pp).trim(),W*.8,P(6));
+  line('pres',S.pres.trim(),W*.75,P(4));
+  {const s=P(st.name.s),nm=name||'Recipient Name';
+   B.push({h:s*1.3+P(16),d:t=>{const f=fit(ctx,'name',nm,W*.72,P);ctx.fillStyle=st.name.c;ctx.globalAlpha=name?1:.35;
+     const by=t+s*1.02;ctx.fillText(nm,cx,by-(s-f)*.2);ctx.globalAlpha=1;
+     const lw=Math.min(Math.max(ctx.measureText(nm).width+P(70),W*.35),W*.66);
+     ctx.strokeStyle=S.bc;ctx.lineWidth=P(1);ctx.beginPath();ctx.moveTo(cx-lw/2,by+P(10));ctx.lineTo(cx+lw/2,by+P(10));ctx.stroke()}})}
+  const para=(k,txt,maxW,mx,gap)=>{if(!txt)return;const s=P(st[k].s);ctx.font=font(k,s);const ls=wrap(ctx,txt,maxW).slice(0,mx);
+    B.push({h:ls.length*s*1.35+gap,d:t=>{ctx.font=font(k,s);ctx.fillStyle=st[k].c;ls.forEach((l,i)=>ctx.fillText(l,cx,t+s*1.05+i*s*1.35))}})};
+  para('ach',fill(S.ach,pp).trim(),W*.7,4,P(8));
+  para('extra',fill(S.extra||'',pp).trim(),W*.68,5,P(8));
+  line('given',given(),W*.8,0);
+
+  const sg=S.signers.filter(x=>x.n.trim()||x.t.trim());
+  const lineY=H*.785;
+  const top=logoImg?H*.085:H*.1,bottom=sg.length?lineY-P(st.sn.s)-P(34):H*.88;
+  const total=B.reduce((a,b)=>a+b.h,0);
+  let y=top+Math.max(0,(bottom-top-total)/2);
+  for(const b of B){b.d(y);y+=b.h}
+
+  if(sg.length){const n=sg.length,colW=W*.78/n,x0=W*.11;
+    sg.forEach((g,i)=>{const x=x0+colW*(i+.5),lw=Math.min(colW*.8,W*.28);
+      ctx.strokeStyle=st.sn.c;ctx.globalAlpha=.7;ctx.lineWidth=P(1);ctx.beginPath();ctx.moveTo(x-lw/2,lineY);ctx.lineTo(x+lw/2,lineY);ctx.stroke();ctx.globalAlpha=1;
+      let yy=lineY;
+      if(g.n.trim()){const f=fit(ctx,'sn',g.n.trim(),colW*.92,P);yy+=f+P(7);ctx.fillStyle=st.sn.c;ctx.fillText(g.n.trim(),x,yy)}
+      if(g.t.trim()){const s=P(st.st.s);ctx.font=font('st',s);ctx.fillStyle=st.st.c;
+        wrap(ctx,g.t.trim(),colW*.92).slice(0,3).forEach(l=>{yy+=s*1.3;ctx.fillText(l,x,yy)})}
+    })}
+}
+
+function draw(canvas,name){const[W,H,p]=dims();canvas.width=W;canvas.height=H;const P=v=>v*W/p[0];render(canvas.getContext('2d'),W,H,name,P)}
+
+async function refresh(){
+  const list=names();
+  if(idx>=list.length)idx=Math.max(0,list.length-1);
+  $('count').textContent=list.length?(idx+1)+' of '+list.length+(list.length>1?' certificates':' certificate'):'No names yet';
+  $('nameCount').textContent=list.length?list.length+(list.length>1?' names, ':' name, ')+'one certificate each':'Type at least one name.';
+  $('givenPrev').textContent=given()?'Shows as: '+given():'';
+  const ch=$('chips');ch.textContent='';
+  list.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=nameOf(n);b.setAttribute('aria-current',i===idx);b.onclick=()=>{idx=i;refresh()};ch.append(b)});
+  $('prev').disabled=idx<=0;$('next').disabled=idx>=list.length-1;
+  await fontsReady();
+  draw($('cv'),list[idx]||'');
+  $('cv').setAttribute('aria-label','Certificate preview for '+(nameOf(list[idx])||'no name yet'));
+}
+function schedule(){clearTimeout(tm);tm=setTimeout(()=>{save();refresh()},120)}
+
+/* form */
+function fillOpts(){
+  [['optTitle','titleOpts'],['optPres','presOpts'],['optAch','achOpts'],['optExtra','extraOpts']].forEach(([id,k])=>{const el=$(id),o=opt(k);
+    el.length=1;o.forEach(v=>{const e=document.createElement('option');e.value=v;e.textContent=v.length>90?v.slice(0,88)+'…':v;el.append(e)});el.hidden=!o.length});
+  $('extraLab').textContent=(PRESET.extraLabel||'Theme or verse line')+' (optional)';
+}
+function fillForm(){
+  document.querySelectorAll('[data-k]').forEach(el=>{el.value=S[el.dataset.k]??''});
+  renderSigners();renderStyles();
+}
+function renderSigners(){
+  $('signers').innerHTML=S.signers.map((g,i)=>'<div class="sg"><div class="sgh">Signer '+(i+1)+(S.signers.length>1?'<button type="button" class="x" data-rm="'+i+'">Remove</button>':'')+'</div>'+
+    '<input data-si="'+i+'" data-sf="n" aria-label="Signer '+(i+1)+' name" placeholder="Full name" value="'+esc(g.n)+'">'+
+    '<input data-si="'+i+'" data-sf="t" aria-label="Signer '+(i+1)+' title or designation" placeholder="Title or designation" value="'+esc(g.t)+'"></div>').join('');
+  $('addSg').hidden=S.signers.length>=4;
+}
+function renderStyles(){
+  $('srows').innerHTML=LINES.map(([k,lab])=>{const o=S.st[k];return '<div class="srow"><span class="lab">'+lab+'</span>'+
+    '<select data-s="'+k+'" data-p="f" aria-label="'+lab+' font">'+FONTS.map(f=>'<option'+(f===o.f?' selected':'')+' style="font-family:\''+f+'\'">'+f+'</option>').join('')+'</select>'+
+    '<input type="number" min="6" max="120" data-s="'+k+'" data-p="s" aria-label="'+lab+' size" value="'+o.s+'">'+
+    '<input type="color" data-s="'+k+'" data-p="c" aria-label="'+lab+' color" value="'+o.c+'">'+
+    '<label class="tg" title="Bold"><input type="checkbox" data-s="'+k+'" data-p="b" aria-label="'+lab+' bold"'+(o.b?' checked':'')+'><b>B</b></label>'+
+    '<label class="tg" title="Italic"><input type="checkbox" data-s="'+k+'" data-p="i" aria-label="'+lab+' italic"'+(o.i?' checked':'')+'><i>I</i></label></div>'}).join('');
+}
+$('form').addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.k)S[d.k]=t.value;
+  else if(d.si!==undefined)S.signers[+d.si][d.sf]=t.value;
+  else if(d.s){S.st[d.s][d.p]=d.p==='s'?Math.max(6,Math.min(120,+t.value||DEF[d.s].s)):(t.type==='checkbox'?(t.checked?1:0):t.value)}
+  else return;
+  schedule();
+});
+$('form').addEventListener('change',e=>{const t=e.target;if(t.dataset.fill&&t.value){S[t.dataset.fill]=t.value;$(t.dataset.fill).value=t.value;t.value='';schedule()}});
+$('form').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){S.signers.splice(+r.dataset.rm,1);renderSigners();schedule()}});
+$('addSg').onclick=()=>{if(S.signers.length<4){S.signers.push({n:'',t:''});renderSigners();schedule();document.querySelector('[data-si="'+(S.signers.length-1)+'"]').focus()}};
+$('rsStyles').onclick=()=>{S.st=clone(DEF);renderStyles();schedule()};
+$('blank').onclick=()=>{const keep={st:S.st,paper:S.paper,border:S.border,bc:S.bc,bg:S.bg,title:S.title,pres:S.pres,ach:S.ach,extra:S.extra,dfmt:S.dfmt};S=Object.assign(sample(),{names:'',org:'',place:'',signers:[{n:'',t:''}],date:today()},keep);setLogo(null);idx=0;fillForm();schedule();msg('Cleared names, organization, place and signers. Your wording and design were kept.')};
+$('sample').onclick=()=>{S=sample();idx=0;fillForm();schedule();msg('Sample loaded.')};
+$('prev').onclick=()=>{if(idx>0){idx--;refresh()}};
+$('next').onclick=()=>{if(idx<names().length-1){idx++;refresh()}};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
+
+/* logo */
+function setLogo(data){
+  logoData=data;
+  if(!data){logoImg=null;$('logoPrev').hidden=true;$('rmLogo').hidden=true;$('dropTxt').textContent='Tap to upload a logo, or drop an image here. Without a logo, only the name above shows.';try{localStorage.removeItem(LKEY)}catch(e){}schedule();return}
+  const im=new Image();im.onload=()=>{logoImg=im;$('logoPrev').src=data;$('logoPrev').hidden=false;$('rmLogo').hidden=false;$('dropTxt').textContent='Logo added. Tap to change it.';schedule()};im.src=data;
+  try{localStorage.setItem(LKEY,data)}catch(e){}
+}
+function readLogo(file){
+  if(!file||!/^image\//.test(file.type))return msg('Please choose an image file (PNG, JPG or SVG).');
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const mx=900,sc=Math.min(1,mx/Math.max(im.width||mx,im.height||mx));const c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round((im.width||mx)*sc));c.height=Math.max(1,Math.round((im.height||mx)*sc));
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);setLogo(c.toDataURL('image/png'))};im.onerror=()=>msg('That image could not be read.');im.src=r.result};
+  r.readAsDataURL(file);
+}
+$('logo').onchange=e=>{readLogo(e.target.files[0]);e.target.value=''};
+$('rmLogo').onclick=()=>setLogo(null);
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>readLogo(e.dataTransfer.files[0]));
+
+/* output */
+let dlP=null;
+function getDl(){if(!dlP){try{dlP=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null)}catch(e){dlP=Promise.resolve(null)}}return dlP}
+getDl();
+const fname=(n,ext)=>(('Certificate - '+n).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()||'Certificate')+'.'+ext;
+async function saveFile(name,blob){
+  const dl=await getDl();
+  if(dl){try{const r=await dl.save({filename:name,data:blob});msg(r.status==='saved'?'Saved '+name:'Sent.')}
+    catch(e){const c=e&&e.code;msg(c==='declined'?'Download cancelled.':c==='host_unavailable'?'This app cannot save files. Open the page in a browser or on a computer.':c==='rate_limited'?'One moment, then try again.':'The file could not be saved here.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg('Downloaded '+name);
+}
+let busy=false;
+async function pdf(list,name){
+  if(busy)return;if(!list.length)return msg('Add at least one name first.');
+  if(!window.jspdf)return msg('The PDF tool did not load. Check your internet connection and reload the page.');
+  busy=true;
+  try{
+    await fontsReady();
+    const[W,H,p]=dims(),doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:[p[0],p[1]],compress:true});
+    const c=document.createElement('canvas');
+    for(let i=0;i<list.length;i++){
+      if(i)doc.addPage([p[0],p[1]],'landscape');
+      draw(c,list[i]);doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,p[0],p[1]);
+      msg('Making certificate '+(i+1)+' of '+list.length+'…');await new Promise(r=>setTimeout(r,0));
+    }
+    await saveFile(name,doc.output('blob'));
+  }catch(e){msg('Something went wrong while making the PDF.')}
+  busy=false;
+}
+$('pdfAll').onclick=()=>{const l=names();pdf(l,l.length>1?'Certificates ('+l.length+').pdf':fname(nameOf(l[0]),'pdf'))};
+$('pdfOne').onclick=()=>{const n=names()[idx];if(!n)return msg('Add at least one name first.');pdf([n],fname(nameOf(n),'pdf'))};
+$('pngOne').onclick=async()=>{const n=names()[idx];if(!n)return msg('Add at least one name first.');await fontsReady();const c=document.createElement('canvas');draw(c,n);c.toBlob(b=>b?saveFile(fname(nameOf(n),'png'),b):msg('Could not make the image.'),'image/png')};
+async function printList(l,pdfName){
+  if(!l.length)return msg('Add at least one name first.');
+  if(inFrame){msg('Printing works from a saved PDF here. Making it now; open the file and print.');return pdf(l,pdfName)}
+  await fontsReady();const pa=$('printArea');pa.textContent='';const c=document.createElement('canvas');
+  l.forEach(n=>{draw(c,n);const im=document.createElement('img');im.src=c.toDataURL('image/jpeg',.95);im.alt='';pa.append(im)});
+  const p=dims()[2];$('pageSize').textContent='@page{size:'+(S.paper==='a4'?'A4':(p[0]/72)+'in '+(p[1]/72)+'in')+' landscape;margin:0}';
+  if(S.paper!=='a4')$('pageSize').textContent='@page{size:'+(p[0]/72)+'in '+(p[1]/72)+'in;margin:0}';
+  setTimeout(()=>{window.print();msg('')},200);
+}
+$('printAll').onclick=()=>printList(names(),'Certificates for printing.pdf');
+$('printOne').onclick=()=>{const n=names()[idx];printList(n?[n]:[],fname(nameOf(n),'pdf'))};
+
+try{const lg=localStorage.getItem(LKEY);if(lg)setLogo(lg)}catch(e){}
+fillOpts();fillForm();refresh();
+document.fonts.ready.then(refresh);
+}
+</script>
+</body>
+</html>
