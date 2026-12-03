@@ -1,62 +1,62 @@
 [
  {
   "href": "/certificate/",
-  "name": "Any certificate",
+  "name": "Generic Certificate",
   "h1": "Free Certificate Maker"
  },
  {
-  "href": "/certificate/baptism/",
-  "name": "Baptism",
+  "href": "/certificate/baptismal-certificate/",
+  "name": "Baptismal Certificate",
   "h1": "Baptismal Certificate Maker"
  },
  {
-  "href": "/certificate/child-dedication/",
-  "name": "Child dedication",
+  "href": "/certificate/child-dedication-certificate/",
+  "name": "Child Dedication Certificate",
   "h1": "Child Dedication Certificate Maker"
  },
  {
-  "href": "/certificate/bible-class/",
-  "name": "Bible class graduation",
+  "href": "/certificate/bible-class-graduation-certificate/",
+  "name": "Bible Class Graduation Certificate",
   "h1": "Bible Class Graduation Certificate Maker"
  },
  {
-  "href": "/certificate/vbs/",
-  "name": "VBS",
+  "href": "/certificate/vbs-certificate/",
+  "name": "VBS Certificate",
   "h1": "VBS Certificate Maker"
  },
  {
-  "href": "/certificate/sunday-school/",
-  "name": "Sunday school",
+  "href": "/certificate/sunday-school-certificate/",
+  "name": "Sunday School Certificate",
   "h1": "Sunday School Certificate Maker"
  },
  {
-  "href": "/certificate/appreciation/",
-  "name": "Appreciation",
+  "href": "/certificate/certificate-of-appreciation/",
+  "name": "Certificate of Appreciation",
   "h1": "Certificate of Appreciation Maker"
  },
  {
-  "href": "/certificate/membership/",
-  "name": "Church membership",
+  "href": "/certificate/church-membership-certificate/",
+  "name": "Church Membership Certificate",
   "h1": "Church Membership Certificate Maker"
  },
  {
-  "href": "/certificate/seminar/",
-  "name": "Seminar and training",
+  "href": "/certificate/seminar-certificate/",
+  "name": "Seminar and Training Certificate",
   "h1": "Seminar and Training Certificate Maker"
  },
  {
-  "href": "/certificate/recognition/",
-  "name": "Recognition and honors",
+  "href": "/certificate/certificate-of-recognition/",
+  "name": "Certificate of Recognition",
   "h1": "Recognition Day Certificate Maker"
  },
  {
-  "href": "/certificate/perfect-attendance/",
-  "name": "Perfect attendance",
+  "href": "/certificate/perfect-attendance-certificate/",
+  "name": "Perfect Attendance Certificate",
   "h1": "Perfect Attendance Certificate Maker"
  },
  {
-  "href": "/certificate/wedding/",
-  "name": "Wedding keepsake",
+  "href": "/certificate/church-wedding-certificate/",
+  "name": "Church Wedding Certificate",
   "h1": "Church Wedding Certificate Maker (Keepsake)"
  }
 ]

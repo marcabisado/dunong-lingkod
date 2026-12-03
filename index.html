@@ -33,11 +33,14 @@ a.tool:focus-visible{outline:3px solid var(--acd);outline-offset:3px}
 .tool p{margin:0;color:var(--soft);font-size:16px}
 .tool .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--acd)}
 .tool.soon{box-shadow:none;border-style:dashed;background:transparent}
+.tool.main{grid-column:1/-1}
+.tool h2 a{color:inherit;text-decoration:none}.tool h2 a:hover{text-decoration:underline}
+.tool h2 a:focus-visible{outline:3px solid var(--acd);outline-offset:3px}
+.tlist{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.tlist a{display:flex;align-items:center;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500}
+.tlist li:first-child a{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tlist a:hover{border-color:var(--acd)}.tlist a:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
 .ic{width:56px;height:42px}
-.more{max-width:1240px;margin-top:40px}.more h2{font-size:clamp(24px,3vw,30px);margin:0 0 6px}.more p{margin:0 0 14px;color:var(--soft)}
-.more ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
-.more a{display:flex;align-items:center;min-height:52px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;background:var(--card)}
-.more a:hover{border-color:var(--acd)}.more a:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
 footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 footer a{color:var(--acd)}
 @media(prefers-reduced-motion:reduce){a.tool{transition:none}}
@@ -51,22 +54,17 @@ footer a{color:var(--acd)}
 </header>
 <main>
   <div class="grid">
-    <a class="tool" href="/certificate/">
+    <div class="tool main">
       <svg class="ic" viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="2" fill="#fff" stroke="#b08d3c" stroke-width="2.5"/><rect x="6" y="6" width="44" height="30" fill="none" stroke="#b08d3c" stroke-width=".8"/><rect x="16" y="11" width="24" height="3" rx="1.5" fill="#1f3b57"/><rect x="12" y="18" width="32" height="4" rx="2" fill="#8a6a1f"/><rect x="18" y="25" width="20" height="2" rx="1" fill="#9aa"/><rect x="11" y="31" width="12" height="1.2" fill="#1f3b57"/><rect x="33" y="31" width="12" height="1.2" fill="#1f3b57"/></svg>
-      <h2>Free Certificate Maker</h2>
-      <p>List the names once and get one certificate per person, with your logo, date, place and up to four signers. Print or download as PDF. Ready-made versions for baptism, VBS, Bible class graduation and more are below.</p>
-      <span class="go">Open the Certificate Maker ›</span>
-    </a>
+      <h2><a href="/certificate/">Free Certificate Maker</a></h2>
+      <p>List the names once and get one certificate per person, with your logo, date, place and up to four signers. Print or download as PDF. Pick a template:</p>
+      <ul class="tlist"><li><a href="/certificate/">Generic Certificate</a></li><li><a href="/certificate/baptismal-certificate/">Baptismal Certificate</a></li><li><a href="/certificate/child-dedication-certificate/">Child Dedication Certificate</a></li><li><a href="/certificate/bible-class-graduation-certificate/">Bible Class Graduation Certificate</a></li><li><a href="/certificate/vbs-certificate/">VBS Certificate</a></li><li><a href="/certificate/sunday-school-certificate/">Sunday School Certificate</a></li><li><a href="/certificate/certificate-of-appreciation/">Certificate of Appreciation</a></li><li><a href="/certificate/church-membership-certificate/">Church Membership Certificate</a></li><li><a href="/certificate/seminar-certificate/">Seminar and Training Certificate</a></li><li><a href="/certificate/certificate-of-recognition/">Certificate of Recognition</a></li><li><a href="/certificate/perfect-attendance-certificate/">Perfect Attendance Certificate</a></li><li><a href="/certificate/church-wedding-certificate/">Church Wedding Certificate</a></li></ul>
+    </div>
     <div class="tool soon">
       <h2>More tools coming</h2>
       <p>New tools for church work will be added here.</p>
     </div>
   </div>
-  <section class="more" aria-labelledby="ready">
-    <h2 id="ready">Ready-made certificates</h2>
-    <p>Each one opens the Certificate Maker with the right wording already filled in.</p>
-    <ul><li><a href="/certificate/baptism/">Baptismal Certificate</a></li><li><a href="/certificate/child-dedication/">Child Dedication Certificate</a></li><li><a href="/certificate/bible-class/">Bible Class Graduation Certificate</a></li><li><a href="/certificate/vbs/">VBS Certificate</a></li><li><a href="/certificate/sunday-school/">Sunday School Certificate</a></li><li><a href="/certificate/appreciation/">Certificate of Appreciation</a></li><li><a href="/certificate/membership/">Church Membership Certificate</a></li><li><a href="/certificate/seminar/">Seminar and Training Certificate</a></li><li><a href="/certificate/recognition/">Recognition Day Certificate</a></li><li><a href="/certificate/perfect-attendance/">Perfect Attendance Certificate</a></li><li><a href="/certificate/wedding/">Church Wedding Certificate (keepsake)</a></li></ul>
-  </section>
 </main>
 <footer>Part of <a href="https://dunong.org">Dunong</a> · lingkod.dunong.org</footer>
 </body>

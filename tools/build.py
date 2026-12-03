@@ -35,7 +35,7 @@ V = {
 PASTOR = {'n': 'Rev. Antonio Cruz', 't': 'Senior Pastor'}
 
 TYPES = [
- dict(slug='', path='certificate/', short='Any certificate', h1='Free Certificate Maker',
+ dict(slug='', path='certificate/', link='Generic Certificate', short='Any certificate', h1='Free Certificate Maker',
   title='Free Certificate Maker for Churches and Schools · Dunong Lingkod',
   desc='Free certificate maker for churches, schools and organizations. Type the names, add your logo and signers, then print or download one certificate per person.',
   intro='Fill in the details once, list the names, and get one certificate per person to print or download.',
@@ -43,7 +43,7 @@ TYPES = [
   values={}, extraLabel='Theme, event or Bible verse', extraOpts=[V['ps119'], V['col323'], V['mt514']],
   faq=[]),
 
- dict(slug='baptism', short='Baptism', h1='Baptismal Certificate Maker',
+ dict(slug='baptismal-certificate', old='baptism', link='Baptismal Certificate', short='Baptism', h1='Baptismal Certificate Maker',
   title='Free Baptismal Certificate Maker (Certificate of Baptism) · Dunong Lingkod',
   desc='Make Certificates of Baptism for your church for free. Type the names of everyone baptized, add a Bible verse, your logo and the officiating minister, then print or download.',
   intro='Make a Certificate of Baptism for everyone baptized on the same day, with a Bible verse, your church logo and the officiating minister.',
@@ -64,7 +64,7 @@ TYPES = [
   faq=[('Is this an official or legal document?', 'It is a church certificate that your church issues and signs. Keep a record of each baptism in your church files, since requirements for other official records can vary.'),
        ('Can I put a Bible verse on the baptismal certificate?', 'Yes. Pick one of the verses provided (Galatians 3:27, Romans 6:4, Mark 16:16 or Matthew 28:19, in the King James Version) or type your own. The verse line has its own font, size and color.')]),
 
- dict(slug='child-dedication', short='Child dedication', h1='Child Dedication Certificate Maker',
+ dict(slug='child-dedication-certificate', old='child-dedication', link='Child Dedication Certificate', short='Child dedication', h1='Child Dedication Certificate Maker',
   title='Free Child Dedication Certificate Maker · Dunong Lingkod',
   desc='Make Certificates of Child Dedication for free, with each child\u2019s parents, a Bible verse, your church logo and the officiating minister. Print or download as PDF.',
   intro='Make a Certificate of Child Dedication for each child, with the parents\u2019 names, a Bible verse and the officiating minister.',
@@ -84,7 +84,7 @@ TYPES = [
   extraOpts=[V['sam127'], V['pr226'], V['mk1014']],
   faq=[('How do I put different parents on each certificate?', 'Type each child as \u201cChild\u2019s name | Parents\u2019 names\u201d, one per line. The {2} in the achievement line is replaced by the parents for each child.')]),
 
- dict(slug='bible-class', short='Bible class graduation', h1='Bible Class Graduation Certificate Maker',
+ dict(slug='bible-class-graduation-certificate', old='bible-class', link='Bible Class Graduation Certificate', short='Bible class graduation', h1='Bible Class Graduation Certificate Maker',
   title='Free Bible Class Graduation Certificate Maker · Dunong Lingkod',
   desc='Make Bible class, Bible study and discipleship graduation certificates for free. Type your graduates\u2019 names, the course and a Bible verse, then print or download.',
   intro='Make graduation and completion certificates for your Bible class, Bible study or discipleship course graduates.',
@@ -101,7 +101,7 @@ TYPES = [
   extraOpts=[V['tim215'], V['ps119'], V['pr35']],
   faq=[('Can I use it for a discipleship or new believers\u2019 class?', 'Yes. Pick one of the ready-made lines or type the exact name of your course in the achievement line.')]),
 
- dict(slug='vbs', short='VBS', h1='VBS Certificate Maker',
+ dict(slug='vbs-certificate', old='vbs', link='VBS Certificate', short='VBS', h1='VBS Certificate Maker',
   title='Free VBS Certificate Maker (Vacation Bible School) · Dunong Lingkod',
   desc='Make Vacation Bible School certificates for every child and teacher, with your VBS theme on its own colorful line. Free, print or download as PDF.',
   intro='Make Vacation Bible School certificates for every child, with your VBS theme on its own line that you can style.',
@@ -123,7 +123,7 @@ TYPES = [
   faq=[('Can I change the font and color of the VBS theme?', 'Yes. The VBS theme is its own line. Open \u201cFonts, sizes and colors\u201d and change the VBS theme row to any font, size and color, separately from the rest.'),
        ('Can I make certificates for VBS teachers too?', 'Yes. Choose \u201cCertificate of Appreciation\u201d as the title and \u201cfor faithfully serving as a VBS teacher\u201d as the achievement, then list the teachers\u2019 names.')]),
 
- dict(slug='sunday-school', short='Sunday school', h1='Sunday School Certificate Maker',
+ dict(slug='sunday-school-certificate', old='sunday-school', link='Sunday School Certificate', short='Sunday school', h1='Sunday School Certificate Maker',
   title='Free Sunday School Certificate Maker (Promotion and Attendance) · Dunong Lingkod',
   desc='Make Sunday School promotion and attendance certificates for free, with each child\u2019s class on the certificate. Print or download as PDF.',
   intro='Make Sunday School promotion, attendance and achievement certificates, with each child\u2019s class filled in for you.',
@@ -141,7 +141,7 @@ TYPES = [
   extraOpts=[V['pr226'], V['mk1014'], V['ps119']],
   faq=[('How do I put each child\u2019s class on the certificate?', 'Type each child as \u201cName | Class\u201d, one per line. The {2} in the achievement line is replaced by that child\u2019s class.')]),
 
- dict(slug='appreciation', short='Appreciation', h1='Certificate of Appreciation Maker',
+ dict(slug='certificate-of-appreciation', old='appreciation', link='Certificate of Appreciation', short='Appreciation', h1='Certificate of Appreciation Maker',
   title='Free Certificate of Appreciation Maker for Churches and Ministries · Dunong Lingkod',
   desc='Thank your volunteers, speakers, sponsors and ministry workers with a Certificate of Appreciation. Free, one per name, print or download.',
   intro='Thank your volunteers, guest speakers, sponsors and ministry workers with a Certificate of Appreciation.',
@@ -161,7 +161,7 @@ TYPES = [
   extraOpts=[V['gal69'], V['cor1558'], V['col323']],
   faq=[('Who can I give a Certificate of Appreciation to?', 'Anyone who served or helped: guest speakers, volunteers, choir members, teachers, sponsors, partner churches and staff.')]),
 
- dict(slug='membership', short='Church membership', h1='Church Membership Certificate Maker',
+ dict(slug='church-membership-certificate', old='membership', link='Church Membership Certificate', short='Church membership', h1='Church Membership Certificate Maker',
   title='Free Church Membership Certificate Maker · Dunong Lingkod',
   desc='Make Certificates of Membership for new church members for free, with a Bible verse, your church logo and the pastor\u2019s signature. Print or download.',
   intro='Welcome new members with a Certificate of Membership signed by the pastor and church clerk.',
@@ -178,7 +178,7 @@ TYPES = [
   extraOpts=[V['eph219'], V['ps1221']],
   faq=[]),
 
- dict(slug='seminar', short='Seminar and training', h1='Seminar and Training Certificate Maker',
+ dict(slug='seminar-certificate', old='seminar', link='Seminar and Training Certificate', short='Seminar and training', h1='Seminar and Training Certificate Maker',
   title='Free Seminar and Training Certificate Maker (Participation, Speaker) · Dunong Lingkod',
   desc='Make certificates of participation, completion and appreciation for seminars, trainings and workshops, with the seminar title on its own line. Free.',
   intro='Make certificates for seminar participants and speakers, with the seminar title on its own line.',
@@ -195,7 +195,7 @@ TYPES = [
   extraOpts=[],
   faq=[('Can I make certificates for the speakers too?', 'Yes. Change the title to \u201cCertificate of Appreciation\u201d and choose the resource speaker line, then list the speakers\u2019 names.')]),
 
- dict(slug='recognition', short='Recognition and honors', h1='Recognition Day Certificate Maker',
+ dict(slug='certificate-of-recognition', old='recognition', link='Certificate of Recognition', short='Recognition and honors', h1='Recognition Day Certificate Maker',
   title='Free Recognition Day and Honors Certificate Maker for Schools · Dunong Lingkod',
   desc='Make Certificates of Recognition for honor students and awardees, with each student\u2019s award filled in. For Christian schools, tutorials and reading programs. Free.',
   intro='Make Certificates of Recognition for honor students and awardees, with each student\u2019s award filled in.',
@@ -212,7 +212,7 @@ TYPES = [
   extraOpts=[V['col323'], V['pr35']],
   faq=[('How do I put a different award on each certificate?', 'Type each student as \u201cName | Award\u201d, one per line. The {2} in the achievement line is replaced by each student\u2019s award.')]),
 
- dict(slug='perfect-attendance', short='Perfect attendance', h1='Perfect Attendance Certificate Maker',
+ dict(slug='perfect-attendance-certificate', old='perfect-attendance', link='Perfect Attendance Certificate', short='Perfect attendance', h1='Perfect Attendance Certificate Maker',
   title='Free Perfect Attendance Certificate Maker · Dunong Lingkod',
   desc='Make perfect attendance certificates for Sunday School, Bible class, choir, school and programs. Free, one per name, print or download as PDF.',
   intro='Reward faithful attendance at Sunday School, Bible class, choir, school or any program.',
@@ -229,7 +229,7 @@ TYPES = [
   extraOpts=[V['ps1221'], V['col323']],
   faq=[]),
 
- dict(slug='wedding', short='Wedding keepsake', h1='Church Wedding Certificate Maker (Keepsake)',
+ dict(slug='church-wedding-certificate', old='wedding', link='Church Wedding Certificate', short='Wedding keepsake', h1='Church Wedding Certificate Maker (Keepsake)',
   title='Free Church Wedding Certificate Maker (Holy Matrimony Keepsake) · Dunong Lingkod',
   desc='Make a keepsake Certificate of Holy Matrimony for couples married in your church, with a Bible verse, the solemnizing officer and witnesses. Free.',
   intro='Make a keepsake Certificate of Holy Matrimony for the couple, signed by the solemnizing officer and witnesses.',
@@ -281,7 +281,8 @@ def build(t):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>'''
-    others = ''.join(f'<li><a href="/{o.get("path") or "certificate/" + o["slug"] + "/"}"{" aria-current=page" if o is t else ""}>{e(o["short"])}</a></li>' for o in TYPES)
+    picker = '<nav class="tpl" aria-label="Certificate templates"><span>Templates:</span><ul>' + ''.join(
+        f'<li><a href="/{o.get("path") or "certificate/" + o["slug"] + "/"}"{" aria-current=\"page\"" if o is t else ""}>{e(o["link"])}</a></li>' for o in TYPES) + '</ul></nav>'
     about = f'''<section class="about" aria-labelledby="how">
   <div class="cols">
     <div>
@@ -302,15 +303,13 @@ def build(t):
 ''' + '\n'.join(f'      <h3>{e(q)}</h3>\n      <p>{e(a)}</p>' for q, a in faq) + f'''
     </div>
   </div>
-  <h2 style="margin-top:32px">More certificate makers</h2>
-  <ul class="types">{others}</ul>
   <p><a href="/" style="color:var(--acd);font-weight:600">More free tools from Dunong Lingkod \u203a</a></p>
 </section>'''
     preset = {k: t[k] for k in ('slug', 'values', 'st', 'extraLabel', 'titleOpts', 'presOpts', 'achOpts', 'extraOpts') if k in t}
     out = T
     out = out.replace('id="extraLab">Theme or verse line<', 'id="extraLab">' + e(t['extraLabel']) + ' (optional)<')
     for k, v in {'{{HEAD}}': head, '{{TITLE}}': e(t['title']), '{{DESC}}': e(t['desc']), '{{H1}}': e(t['h1']),
-                 '{{INTRO}}': e(t['intro']), '{{ABOUT}}': about,
+                 '{{INTRO}}': e(t['intro']), '{{PICKER}}': picker, '{{ABOUT}}': about,
                  '{{PRESET}}': json.dumps(preset, ensure_ascii=False).replace('<', '\\u003c')}.items():
         out = out.replace(k, v)
     path = t.get('path') or f"certificate/{t['slug']}/"
@@ -320,9 +319,14 @@ def build(t):
 for t in TYPES:
     build(t)
 
+for t in TYPES:
+    if t.get('old'):
+        os.makedirs('certificate/' + t['old'], exist_ok=True)
+        n = url(t)
+        open('certificate/' + t['old'] + '/index.html', 'w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{n}"><meta http-equiv="refresh" content="0; url={n}"></head><body><a href="{n}">This page moved here.</a></body></html>')
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + f'  <url><loc>{B}/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
-json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['short'], 'h1': t['h1']} for t in TYPES],
+json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)
 print('built', len(TYPES))
