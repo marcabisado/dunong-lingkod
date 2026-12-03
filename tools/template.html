@@ -75,6 +75,9 @@ label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(-
 input:not([type=checkbox]):not([type=color]),select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 textarea{min-height:150px;resize:vertical;line-height:1.5}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--acd)}
+select[data-fill]:not(:has(option[value='']:checked)){border-color:var(--acd);background:light-dark(#e9f7f7,#123339);font-weight:500}
+@keyframes fl{from{background:light-dark(#c9eeee,#1d4a50)}}.flash{animation:fl .9s ease-out}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
 .drop{display:flex;align-items:center;gap:14px;margin-top:8px;padding:12px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
@@ -384,7 +387,8 @@ function schedule(){clearTimeout(tm);tm=setTimeout(()=>{save();refresh()},120)}
 /* form */
 function fillOpts(){
   [['optTitle','titleOpts'],['optPres','presOpts'],['optAch','achOpts'],['optExtra','extraOpts']].forEach(([id,k])=>{const el=$(id),o=opt(k);
-    el.length=1;o.forEach(v=>{const e=document.createElement('option');e.value=v;e.textContent=v.length>90?v.slice(0,88)+'…':v;el.append(e)});el.hidden=!o.length});
+    el.length=1;{const e=document.createElement('option');e.value='__own';e.textContent='Your own wording (typed below)';e.disabled=true;e.hidden=true;el.append(e)}
+    o.forEach(v=>{const e=document.createElement('option');e.value=v;e.textContent=v.length>90?v.slice(0,88)+'…':v;el.append(e)});el.hidden=!o.length});
   $('extraLab').textContent=(PRESET.extraLabel||'Theme or verse line')+' (optional)';
 }
 function fillForm(){
@@ -410,7 +414,7 @@ function renderStyles(){
 }
 $('form').addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
-  if(d.k)S[d.k]=t.type==='checkbox'?t.checked:t.value;
+  if(d.k){S[d.k]=t.type==='checkbox'?t.checked:t.value;if(document.querySelector('select[data-fill="'+d.k+'"]'))syncSel()}
   else if(d.si!==undefined)S.signers[+d.si][d.sf]=t.value;
   else if(d.s){const o=S.st[d.s];
     if(d.p==='s')o.s=Math.max(6,Math.min(120,+t.value||DEF[d.s].s));
@@ -421,12 +425,16 @@ $('form').addEventListener('input',e=>{
   else return;
   schedule();
 });
-$('form').addEventListener('change',e=>{const t=e.target;if(t.dataset.fill&&t.value){S[t.dataset.fill]=t.value;$(t.dataset.fill).value=t.value;t.value='';schedule()}});
+function syncSel(){document.querySelectorAll('select[data-fill]').forEach(sel=>{const v=(S[sel.dataset.fill]||'').trim();let hit=false;
+  for(const o of sel.options)if(o.value&&o.value!=='__own'&&o.value.trim()===v){o.selected=true;hit=true;break}
+  const own=sel.querySelector('option[value="__own"]');own.hidden=!(v&&!hit);
+  if(!hit)sel.value=v?'__own':''})}
+$('form').addEventListener('change',e=>{const t=e.target,k=t.dataset.fill;if(k&&t.value&&t.value!=='__own'){S[k]=t.value;const f=$(k);f.value=t.value;f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');schedule()}else if(k)syncSel()});
 $('form').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){S.signers.splice(+r.dataset.rm,1);renderSigners();schedule()}});
 $('addSg').onclick=()=>{if(S.signers.length<4){S.signers.push({n:'',t:''});renderSigners();schedule();document.querySelector('[data-si="'+(S.signers.length-1)+'"]').focus()}};
 $('rsStyles').onclick=()=>{S.st=clone(DEF);renderStyles();schedule()};
-$('blank').onclick=()=>{const keep={st:S.st,paper:S.paper,border:S.border,bc:S.bc,bg:S.bg,title:S.title,pres:S.pres,ach:S.ach,extra:S.extra,dfmt:S.dfmt};S=Object.assign(sample(),{names:'',org:'',place:'',signers:[{n:'',t:''}],date:today()},keep);setLogo(null);idx=0;fillForm();schedule();msg('Cleared names, organization, place and signers. Your wording and design were kept.')};
-$('sample').onclick=()=>{S=sample();idx=0;fillForm();schedule();msg('Sample loaded.')};
+$('blank').onclick=()=>{const keep={st:S.st,paper:S.paper,border:S.border,bc:S.bc,bg:S.bg,title:S.title,pres:S.pres,ach:S.ach,extra:S.extra,dfmt:S.dfmt};S=Object.assign(sample(),{names:'',org:'',place:'',signers:[{n:'',t:''}],date:today()},keep);setLogo(null);idx=0;fillForm();syncSel();schedule();msg('Cleared names, organization, place and signers. Your wording and design were kept.')};
+$('sample').onclick=()=>{S=sample();idx=0;fillForm();syncSel();schedule();msg('Sample loaded.')};
 $('prev').onclick=()=>{if(idx>0){idx--;refresh()}};
 $('next').onclick=()=>{if(idx<names().length-1){idx++;refresh()}};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
@@ -532,7 +540,7 @@ $('printAll').onclick=()=>printList(names(),'Certificates for printing.pdf');
 $('printOne').onclick=()=>{const n=names()[idx];printList(n?[n]:[],fname(nameOf(n),'pdf'))};
 
 try{const lg=localStorage.getItem(LKEY);if(lg)setLogo(lg)}catch(e){}
-fillOpts();fillForm();refresh();
+fillOpts();fillForm();syncSel();refresh();
 {const a=document.querySelector('.tpl a[aria-current]'),u=a&&a.closest('ul');if(u&&u.scrollWidth>u.clientWidth)u.scrollLeft=a.offsetLeft-u.offsetLeft-(u.clientWidth-a.offsetWidth)/2}
 document.fonts.ready.then(refresh);
 }
