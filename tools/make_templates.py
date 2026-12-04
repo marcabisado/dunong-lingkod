@@ -12,12 +12,12 @@ SETS = {
           ('Contact number', 17), ('Church', 22), ('Allergies or health notes', 28), ('Agreed to privacy notice', 14), ('Photo permission', 14)],
     classes='Primary,Middlers,Juniors,Teens',
     note='Para sa VBS, Sunday School, Bible class ng mga bata at iba pang event ng mga bata.'),
-  'adults': dict(
-    title='Registration list (adults)',
+  'general': dict(
+    title='Registration list (general)',
     cols=[('No.', 6), ('Date and time', 18), ('Class', 14), ('Full name', 28), ('Contact number', 17), ('Church', 22),
           ('Agreed to privacy notice', 14), ('Photo permission', 14)],
     classes='Adults,Youth,Children',
-    note='Para sa Christmas party, raffle, Bible class, seminar at iba pang event.'),
+    note='Para sa lahat ng edad: adults, youth at children. Halimbawa sa Christmas party, raffle, Bible class, seminar at iba pang event.'),
 }
 HOW = [
   'Paano gamitin ang listahang ito',
