@@ -1,0 +1,29 @@
+{
+ "name": "Sermon Verse Slides · Dunong Agapay",
+ "short_name": "Verse Slides",
+ "description": "Turn the Bible verses and main points of your sermon into slides. Works offline.",
+ "start_url": "/sermon-slides/",
+ "scope": "/sermon-slides/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#e3c786",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
