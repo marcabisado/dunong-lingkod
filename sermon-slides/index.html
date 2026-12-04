@@ -299,6 +299,10 @@ const VERS={
   kjv:{a:'KJV',n:'King James Version',f:'kjv',tl:false,credit:'King James Version (public domain)'},
   bsb:{a:'BSB',n:'Berean Standard Bible',f:'bsb',tl:false,credit:'Berean Standard Bible (public domain)'},
   ab:{a:'Ang Biblia',n:'Ang Biblia 1905',f:'abtag1905',tl:true,credit:'Ang Biblia 1905, Philippine Bible Society (public domain)'}};
+/* Licensed versions come through the Dunong Bible proxy (workers/bible-proxy). Empty = hidden. */
+const BIBLE_API='';
+const APIV={nkjv:{a:'NKJV',n:'New King James Version',tl:false},nasb:{a:'NASB',n:'New American Standard Bible',tl:false},mbb:{a:'MBB',n:'Magandang Balita Biblia',tl:true}};
+const USFM='GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
 const NKJV_CREDIT='Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.';
 
 /* ---------- Books: English name | Tagalog name | number | aliases (_ = space) ---------- */
@@ -490,8 +494,13 @@ const def=()=>({mode:'sermon',text:'',bold:[],heads:[],ital:[],boldOn:true,italO
   titleOn:false,tTitle:'',tSpk:'',tDate:'',ownName:'NKJV',ownCredit:NKJV_CREDIT});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign(def(),S||{});
-if(!VERS[S.ver])S.ver='kjv';
+if(!VERS[S.ver]&&!(BIBLE_API&&APIV[S.ver]))S.ver='kjv';
 let bgData=null;try{bgData=localStorage.getItem(BKEY)}catch(e){}
+/* licensed versions this proxy offers (remembered for offline starts) */
+let APIOK=[];try{APIOK=JSON.parse(localStorage.getItem('sermonslides-apiv')||'[]')}catch(e){}
+const addApiVers=()=>APIOK.forEach(k=>{if(APIV[k]&&!VERS[k])VERS[k]={...APIV[k],api:true,credit:''}});
+if(BIBLE_API)addApiVers();
+if(!VERS[S.ver])S.ver='kjv';if(S.ver2&&!VERS[S.ver2])S.ver2='';
 let bgImg=null;
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)};
 const msg=t=>{$('msg').textContent=t||''};
@@ -512,6 +521,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  mSermon:'Sermon',mSermonS:'Bible verses and main points',mLec:'Lecture or Bible class',mLecS:'Big bold headers stay on top while points and verses change below',
  lecH:'Headers are the bold text in a bigger font size (or Word headings) in your file. Each header gets its own slide, then stays at the top, smaller, while the points and verses under it show one by one. A new header replaces it.',
  header:'Header',headBig:'big and bold in your file',makeHead:'Make this a header',
+ apiGroup:'Needs internet when making slides',apiErr:v=>'Couldn’t get some '+v+' verses. Check your internet and try again.',
  italOn:'Use italic text as the verse words',italH:'If the verses are typed or pasted in italics next to their references, those exact words go on the slides, in regular letters. Good for NKJV and other versions that aren’t built in. Write the version after the reference, like “John 3:16 (NKJV)”.',
  fromItal:v=>'Italic text from your sermon'+(v?' ('+v+')':''),ownVerL:'Version of this text',
  point:'Main point',pointBold:'bold in your sermon',addPL:'Add a main point',addPP:'e.g. Love never gives up',foundP:(n,k)=>n+(n===1?' main point':' main points')+', '+k+' shown',clear:'Clear',
@@ -549,6 +559,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  mSermon:'Sermon',mSermonS:'Bible verses at main points',mLec:'Lecture o Bible class',mLecS:'Nasa itaas ang malalaking bold na header habang nagbabago ang points at verses sa ilalim',
  lecH:'Ang header ay ang bold na text na mas malaki ang font size (o Word headings) sa file mo. May sariling slide ang bawat header, tapos mananatili ito sa itaas, mas maliit, habang isa-isang lumalabas ang points at verses sa ilalim nito. Papalitan ito ng susunod na header.',
  header:'Header',headBig:'malaki at bold sa file mo',makeHead:'Gawing header',
+ apiGroup:'Kailangan ng internet habang gumagawa ng slides',apiErr:v=>'Hindi nakuha ang ilang '+v+' verses. Tingnan ang internet mo at subukan ulit.',
  italOn:'Gamitin ang naka-italic na text bilang verse',italH:'Kung naka-italic ang verses na tinype o kinopya mo katabi ng reference, ang mismong mga salitang iyon ang ilalagay sa slides, sa regular na letra. Maganda ito para sa NKJV at iba pang version na wala sa tool. Isulat ang version pagkatapos ng reference, gaya ng “John 3:16 (NKJV)”.',
  fromItal:v=>'Naka-italic na text mula sa sermon mo'+(v?' ('+v+')':''),ownVerL:'Version ng text na ito',
  point:'Main point',pointBold:'naka-bold sa sermon mo',addPL:'Magdagdag ng main point',addPP:'hal. Ang pag-ibig ay hindi nagkukulang kailanman',foundP:(n,k)=>n+' main point'+(n===1?'':'s')+', '+k+' ang ipapakita',clear:'Burahin',
@@ -579,6 +590,7 @@ const t=k=>TX[LANG][k];
 const BIB={};
 function bible(id){
   if(!id||!VERS[id])return Promise.resolve(null);
+  if(VERS[id].api)return Promise.resolve(LOADED[id]||Array.from({length:66},()=>[]));
   if(!BIB[id])BIB[id]=fetch(bibleUrl(id)).then(r=>{if(!r.ok)throw new Error('http');keepBible(id);return r.json()}).catch(e=>{delete BIB[id];throw e});
   return BIB[id];
 }
@@ -591,9 +603,9 @@ async function offUI(){
   const st=$('offState');if(!st)return;
   if(!('serviceWorker' in navigator)||!hasCache){st.textContent=t('offNo');$('offSave').hidden=true;return}
   const ready=!!navigator.serviceWorker.controller||!!(await navigator.serviceWorker.getRegistration('/sermon-slides/').catch(()=>null)||{}).active;
-  let have=[];try{const c=await caches.open(BIBC);for(const k of Object.keys(VERS))if(await c.match(bibleUrl(k)))have.push(k)}catch(e){}
+  let have=[];try{const c=await caches.open(BIBC);for(const k of Object.keys(VERS).filter(k=>!VERS[k].api))if(await c.match(bibleUrl(k)))have.push(k)}catch(e){}
   st.textContent=ready?t('offState')(have.map(k=>VERS[k].n)):t('offNotYet');
-  $('offSave').hidden=have.length===Object.keys(VERS).length;
+  $('offSave').hidden=have.length===Object.keys(VERS).filter(k=>!VERS[k].api).length;
 }
 let instEv=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('installBtn').hidden=false});
@@ -601,7 +613,7 @@ addEventListener('appinstalled',()=>{instEv=null;$('installBtn').hidden=true});
 $('installBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('installBtn').hidden=true};
 $('offSave').onclick=async()=>{
   msg(t('offSaving'));$('offSave').disabled=true;
-  try{const c=await caches.open(BIBC);for(const k of Object.keys(VERS)){if(!(await c.match(bibleUrl(k))))await c.add(bibleUrl(k))}msg(t('offDone'))}
+  try{const c=await caches.open(BIBC);for(const k of Object.keys(VERS).filter(k=>!VERS[k].api)){if(!(await c.match(bibleUrl(k))))await c.add(bibleUrl(k))}msg(t('offDone'))}
   catch(e){msg(t('offErr'))}finally{$('offSave').disabled=false;offUI()}
 };
 {const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -614,8 +626,40 @@ async function ensureBibles(){
   const ids=[S.ver,S.ver2].filter(Boolean);
   const need=ids.filter(i=>!LOADED[i]);
   if(need.length)msg(t('loading'));
-  try{for(const i of ids){LOADED[i]=await bible(i)}DATA=LOADED[S.ver];if(need.length)msg('');return true}
+  try{for(const i of ids){LOADED[i]=await bible(i)}
+    if(VERS[S.ver].api&&!LOADED.kjv)LOADED.kjv=await bible('kjv');
+    DATA=VERS[S.ver].api?LOADED.kjv:LOADED[S.ver];if(need.length)msg('');return true}
   catch(e){msg(t('netErr'));return false}
+}
+/* ---------- licensed versions through the proxy ---------- */
+const APICOPY={},FUMSDONE=new Set();
+window.fumsData=window.fumsData||[];window.fums=window.fums||function(){window.fumsData.push(arguments)};
+function fumsTrack(tok){if(!tok||FUMSDONE.has(tok))return;FUMSDONE.add(tok);load('https://pkg.api.bible/fumsV3.min.js').catch(()=>{});try{fums('trackView',tok)}catch(e){}}
+async function apiPassage(id,sg){
+  const B=LOADED[id];const pid=USFM[sg.b]+'.'+sg.c1+'.'+sg.v1+'-'+USFM[sg.b]+'.'+sg.c2+'.'+sg.v2;const ck='ssv:'+id+':'+pid;
+  let d=null;try{const c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<29*864e5)d=c}catch(e){}
+  if(!d){const r=await fetch(BIBLE_API+'/passage?v='+id+'&p='+pid);if(!r.ok)throw new Error('api');const j=await r.json();
+    d={x:j.text||'',c:j.copyright||'',f:j.fums||'',t:Date.now()};try{localStorage.setItem(ck,JSON.stringify(d))}catch(e){}}
+  if(d.c)APICOPY[id]=d.c.replace(/\s+/g,' ').trim();fumsTrack(d.f);
+  const parts=d.x.replace(/¶/g,' ').split(/\[(\d{1,3})\]/);let c=sg.c1,prev=0;
+  for(let i=1;i<parts.length;i+=2){const n=+parts[i];if(n<prev)c++;prev=n;(B[sg.b][c-1]=B[sg.b][c-1]||[])[n-1]=parts[i+1].replace(/\s+/g,' ').trim()}
+  if(parts.length===1&&sg.c1===sg.c2&&sg.v1===sg.v2)(B[sg.b][sg.c1-1]=B[sg.b][sg.c1-1]||[])[sg.v1-1]=d.x.replace(/\s+/g,' ').trim();
+  versesOf([sg]).forEach(x=>{const a=B[x.b][x.c-1]=B[x.b][x.c-1]||[];if(a[x.v-1]===undefined)a[x.v-1]=''});
+}
+async function ensureApi(){
+  const ids=[S.ver,S.ver2].filter(v=>v&&VERS[v]&&VERS[v].api);if(!ids.length||!BIBLE_API)return false;
+  let got=false;const bad=new Set();
+  for(const id of ids){const B=LOADED[id];if(!B)continue;
+    for(const it of S.items){if(!it.on||it.kind==='pt'||it.badq||!it.segs)continue;if(id===S.ver&&it.useOwn&&it.own.trim())continue;
+      for(const sg of it.segs){if(versesOf([sg]).every(x=>B[x.b][x.c-1]&&B[x.b][x.c-1][x.v-1]!==undefined))continue;
+        try{await apiPassage(id,sg);got=true}catch(e){bad.add(VERS[id].a)}}}}
+  if(bad.size)msg(t('apiErr')([...bad].join(', ')));
+  return got;
+}
+async function loadApiVersions(){
+  if(!BIBLE_API)return;
+  try{const r=await fetch(BIBLE_API+'/versions');if(!r.ok)return;const v=await r.json();APIOK=v.map(x=>x.key).filter(k=>APIV[k]);
+    try{localStorage.setItem('sermonslides-apiv',JSON.stringify(APIOK))}catch(e){}addApiVers();buildOpts()}catch(e){}
 }
 const vtext=(id,b,c,v)=>{const B=LOADED[id];return B&&B[b]&&B[b][c-1]?(B[b][c-1][v-1]||''):''};
 
@@ -844,7 +888,7 @@ function renderList(){
     if(it.chOnly)tag(t('whole')(versesOf(it.segs).length));
     if(it.dup)tag(t('rep'));
     if(it.same)tag(t('same'));
-    if(it.tag&&!['KJV','BSB'].includes(it.tag)&&!(it.tag==='ABTAG'&&S.ver==='ab')){if(!(it.useOwn&&it.own.trim()))tag(t('said')(it.tag),true)}
+    if(it.tag&&!['KJV','BSB'].includes(it.tag)&&it.tag!==VERS[S.ver].a&&!(it.tag==='ABTAG'&&S.ver==='ab')){if(!(it.useOwn&&it.own.trim()))tag(t('said')(it.tag),true)}
     if(it.useOwn&&it.own.trim())tag(it.fromItal?t('fromItal')(it.ownVer||S.ownName):t('ownOn')(it.ownVer||S.ownName||'own'));
     if(tags.childNodes.length)mid.append(tags);
     if(it.badq){const b=document.createElement('p');b.className='bad';b.textContent=t('bad');mid.append(b)}
@@ -916,8 +960,10 @@ const KNOWN_CREDIT={NKJV:NKJV_CREDIT,
 const credits=()=>{
   const used=new Set(),own=new Set();
   slides.forEach(s=>{if(s.type==='v'){if(s.ver)used.add(s.ver);if(s.ver2)used.add(s.ver2);if(s.own)own.add(s.ownVer||S.ownName||'')}});
-  if(!own.size)return[];
+  const apiUsed=[...used].filter(v=>VERS[v]&&VERS[v].api);
+  if(!own.size&&!apiUsed.length)return[];
   const out=[];
+  apiUsed.forEach(v=>{const l=APICOPY[v]||KNOWN_CREDIT[VERS[v].a]||(v==='mbb'?'Scripture texts are from the Magandang Balita Biblia © 2012 Philippine Bible Society, used with permission.':VERS[v].n);if(!out.includes(l))out.push(l)});
   own.forEach(v=>{const k=v.toUpperCase().replace(/[^A-Z]/g,'');const b=Object.keys(VERS).find(x=>VERS[x].a.toUpperCase().replace(/[^A-Z]/g,'')===k);
     let line='';
     if(b)used.add(b);
@@ -1102,7 +1148,7 @@ function thumbs(){
     const c=document.createElement('canvas');sizeCanvas(c,224);drawSlide(c.getContext('2d'),s,224/BW());b.append(c);b.onclick=()=>{idx=i;draw()};box.append(b)});
 }
 let rb;
-function rebuild(){clearTimeout(rb);rb=setTimeout(async()=>{if(S.items.some(i=>i.on))await ensureBibles();await fontsReady();buildSlides();thumbs();draw();upCount()},60)}
+function rebuild(){clearTimeout(rb);rb=setTimeout(async()=>{if(S.items.some(i=>i.on)){await ensureBibles();if(await ensureApi())renderList()}await fontsReady();buildSlides();thumbs();draw();upCount()},60)}
 async function fontsReady(){
   const F=FONTS[S.font]||FONTS.serif;
   try{await Promise.all([F.w,F.h,F.s].map(w=>document.fonts.load(w+' 40px "'+F.f+'"')).concat([document.fonts.load('500 28px "Outfit"'),document.fonts.load('600 40px "Outfit"')]))}catch(e){}
@@ -1266,7 +1312,9 @@ function opts(box,list,key,lab){const el=$(box);el.textContent='';list.forEach(v
 function buildOpts(){
   const vs=$('ver'),v2=$('ver2');vs.textContent='';v2.textContent='';
   const lab={kjv:'KJV · King James Version',bsb:'BSB · Berean Standard Bible (modern English)',ab:'Ang Biblia 1905 (Tagalog)'};
-  Object.keys(VERS).forEach(k=>{vs.append(new Option(lab[k],k,false,S.ver===k));v2.append(new Option(lab[k],k,false,S.ver2===k))});
+  const free=Object.keys(VERS).filter(k=>!VERS[k].api),lic=Object.keys(VERS).filter(k=>VERS[k].api);
+  free.forEach(k=>{vs.append(new Option(lab[k],k,false,S.ver===k));v2.append(new Option(lab[k],k,false,S.ver2===k))});
+  if(lic.length)[vs,v2].forEach((sel,j)=>{const g=document.createElement('optgroup');g.label=t('apiGroup');lic.forEach(k=>g.append(new Option(VERS[k].a+' · '+VERS[k].n,k,false,(j?S.ver2:S.ver)===k)));sel.append(g)});
   v2.prepend(new Option(t('none2'),'',false,!S.ver2));
   opts('sizeOpts',['big','normal','more'],'size',t('sz'));
   opts('fontOpts',['serif','sans','bold'],'font',t('fonts'));
@@ -1322,6 +1370,7 @@ if(TVMODE){
   loadBg().then(()=>{stx.fillStyle='#000';send({type:'hello'})});
 }else{
   syncForm();
+  loadApiVersions();
   loadBg().then(async()=>{applyLang();if(S.items.length&&await ensureBibles()){renderList();rebuild()}});
 }
 }
