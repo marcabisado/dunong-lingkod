@@ -14,3 +14,11 @@ After changing either file, run `python3 tools/build.py` from this folder. It re
 ## Dunong sites strip
 
 The "Bahagi ng Dunong" block just before `</body>` (between `<!-- dunong-family -->` comments) links Balitang Panalo, Dunong Basa and Dunong Lingkod. The same block is on all three sites; change it in all three repos together. Here it lives in `tools/template.html` (and `index.html`), so rerun `python3 tools/build.py` after editing.
+
+## Site settings
+
+At the top of `tools/build.py`:
+- `FEEDBACK_URL`: link for "Send feedback" (empty hides it)
+- `ANALYTICS_TOKEN`: Cloudflare Web Analytics token (empty adds no analytics)
+
+Run `python3 tools/build.py` after changing them. The privacy page is built from `tools/parts/privacy.html`.

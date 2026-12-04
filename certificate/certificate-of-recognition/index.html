@@ -143,6 +143,7 @@ html[data-mode=simple] body{padding-bottom:96px}
 .sm-lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .sm-lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
 .sm-lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sm h2:focus{outline:none}
 .sm h2{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:6px 0 6px}
 .sm-p{margin:0 0 16px;color:var(--soft)}
 .sm-step{display:none}.sm-step.on{display:block}
@@ -202,12 +203,16 @@ html[data-mode=simple] .about{margin-top:48px}
 @media(max-width:520px){.sm-two{grid-template-columns:minmax(0,1fr)}.sm-dots span{display:none}.sm-dots li{padding:4px}
   .sm-row,.sm-sg{grid-template-columns:minmax(0,1fr) 44px;padding:10px;border:1px solid var(--line);border-radius:14px;margin-top:10px}.sm-row .rd,.sm-sg [data-sf=t]{grid-column:1;grid-row:2}.sm-row .sm-x,.sm-sg .sm-x{grid-column:2;grid-row:1/3}.sm-rowhead{display:none}
   .sm-row .rd::placeholder{color:var(--soft)}}
+.iab{margin:0 max(4vw,16px) 14px;padding:14px 16px;border:2px solid #b5651d;border-radius:14px;background:light-dark(#fff3e6,#2a1c0e);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.iab[hidden]{display:none}.iab p{margin:0;flex:1 1 260px;font-size:16px;line-height:1.45;font-weight:500}
+.lfoot{padding:22px max(4vw,16px);text-align:center;font-size:15px;color:var(--soft)}.lfoot a{color:var(--acd);font-weight:600;margin:0 6px}
+html[data-mode=simple] .lfoot{padding-bottom:8px}
 #printArea{display:none}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static;min-height:0}}
 @media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.acts button{flex:1 1 45%}}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea img{display:block;width:100vw;height:100vh;object-fit:contain;break-after:page}}
 </style>
 <style id="pageSize"></style>
+
 </head>
 <body>
 <header class="top">
@@ -215,6 +220,10 @@ html[data-mode=simple] .about{margin-top:48px}
   <h1>Recognition Day Certificate Maker</h1>
   <p>Make Certificates of Recognition for honor students and awardees, with each student’s award filled in.</p>
 </header>
+<div class="iab" id="iab" hidden role="status">
+  <p id="iabTxt">You're viewing this inside an app like Facebook or Messenger, where downloads often don't work. Tap ⋯ or ⋮ at the top, then "Open in browser" (Chrome or Safari).</p>
+  <button type="button" id="iabCopy">Copy link</button>
+</div>
 <section id="simple" class="sm" aria-label="Simple mode">
   <div class="sm-top">
     <ol class="sm-dots" aria-label="Steps">
@@ -800,7 +809,7 @@ async function saveFile(name,blob){
   if(dl){try{const r=await dl.save({filename:name,data:blob});msg(r.status==='saved'?'Saved '+name:'Sent.')}
     catch(e){const c=e&&e.code;msg(c==='declined'?'Download cancelled.':c==='host_unavailable'?'This app cannot save files. Open the page in a browser or on a computer.':c==='rate_limited'?'One moment, then try again.':'The file could not be saved here.')}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg('Downloaded '+name);
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg(INAPP?iabT(3):'Downloaded '+name);
 }
 let busy=false;
 async function pdf(list,name){
@@ -846,6 +855,14 @@ $('printAll').onclick=()=>printList(names(),'Certificates for printing.pdf');
 $('printOne').onclick=()=>{const n=names()[idx];printList(n?[n]:[],fname(nameOf(n),'pdf'))};
 
 try{const lg=localStorage.getItem(LKEY);if(lg)setLogo(lg)}catch(e){}
+/* in-app browser notice */
+const INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent||'');
+const IAB={en:['You\u2019re viewing this inside an app like Facebook or Messenger, where downloads often don\u2019t work. Tap \u22ef or \u22ee at the top, then \u201cOpen in browser\u201d (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.','If nothing downloaded, open this page in Chrome or Safari: tap \u22ef or \u22ee at the top, then \u201cOpen in browser\u201d.'],
+ tl:['Nasa loob ka ng app gaya ng Facebook o Messenger, kung saan madalas hindi gumagana ang download. I-tap ang \u22ef o \u22ee sa itaas, tapos \u201cOpen in browser\u201d (Chrome o Safari).','Kopyahin ang link','Na-copy na ang link. I-paste sa Chrome o Safari.','Kung walang na-download, buksan ang page na ito sa Chrome o Safari: i-tap ang \u22ef o \u22ee sa itaas, tapos \u201cOpen in browser\u201d.']};
+const iabT=i=>IAB[(typeof LANG!=='undefined'&&LANG==='tl')?'tl':'en'][i];
+function iabUI(){if(!INAPP)return;$('iab').hidden=false;$('iabTxt').textContent=iabT(0);$('iabCopy').textContent=iabT(1)}
+$('iabCopy').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);msg(iabT(2))}catch(e){msg(u)}};
+
 /* simple mode */
 const TX={
  en:{d1:'Certificate',d2:'Names',d3:'Church',d4:'Download',s1:'Choose the certificate',s1p:'Tap the kind of certificate you need.',openQ:'Made certificates here before?',open:'Open a saved design (PDF)',openNote:'Only PDF files downloaded from this Certificate Maker can be opened. Pictures, screenshots and printed copies cannot.',
@@ -871,7 +888,7 @@ function applyLang(){
   document.querySelectorAll('#simple [data-t],.fullbar [data-t]').forEach(el=>{const v=tx(el.dataset.t);if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('#simple [data-tp]').forEach(el=>{el.placeholder=tx(el.dataset.tp)});
   document.querySelectorAll('.sm-lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-  document.documentElement.lang=LANG==='tl'?'tl':'en';
+  document.documentElement.lang=LANG==='tl'?'tl':'en';iabUI();
   $('smNames').placeholder=tx('namesPh');
   $('smNamesHelp').textContent=tx(DETAIL?'s2pd':'s2p');
   $('smDetailHead').textContent=lab(DETAIL);
@@ -949,7 +966,7 @@ function smUpdateBar(){
   $('smSee').hidden=step===4;
   $('simple').querySelector('.sm-bar').style.gridTemplateColumns=step===4?'1fr 2fr':'1fr 1.2fr 1.2fr';
 }
-function smGo(n){
+function smGo(n,first){
   step=Math.max(1,Math.min(4,n));
   document.querySelectorAll('.sm-step').forEach(s=>s.classList.toggle('on',+s.dataset.step===step));
   document.querySelectorAll('.sm-dots li').forEach(li=>{const d=+li.dataset.d;li.toggleAttribute('aria-current',d===step);if(d===step)li.setAttribute('aria-current','step');li.classList.toggle('done',d<step)});
@@ -957,6 +974,7 @@ function smGo(n){
   if(step===3){$('smOrg').value=S.org||'';$('smPlace').value=S.place||'';$('smDate').value=S.date||'';smFields();smSigners();smLogoUI()}
   if(step===4){smStep4()}
   smUpdateBar();smPreview();$('smMsg').textContent='';
+  if(first)return;
   const h=document.querySelector('.sm-step.on h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
   window.scrollTo({top:Math.max(0,$('simple').offsetTop-8),behavior:'instant'});
 }
@@ -978,11 +996,12 @@ $('toSimple').onclick=()=>setMode('simple');
 $('dlSee').onclick=()=>{document.querySelector('.pv').scrollIntoView({behavior:'smooth'})};
 $('dlAll').onclick=()=>$('pdfAll').click();
 addEventListener('hashchange',()=>{if(location.hash==='#names'&&document.documentElement.dataset.mode==='simple')smGo(2)});
-fillOpts();fillForm();syncSel();applyLang();smGo(location.hash==='#names'?2:1);refresh();
+fillOpts();fillForm();syncSel();applyLang();smGo(location.hash==='#names'?2:1,true);refresh();
 {const a=document.querySelector('.tpl a[aria-current]'),u=a&&a.closest('ul');if(u&&u.scrollWidth>u.clientWidth)u.scrollLeft=a.offsetLeft-u.offsetLeft-(u.clientWidth-a.offsetWidth)/2}
 document.fonts.ready.then(refresh);
 }
 </script>
+<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/privacy/" style="font-weight:600">Privacy</a></footer>
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⛪ Dunong Lingkod</b><span>Libreng tools para sa church at ministry</span><em>Nandito ka</em></div></li></ul></div></nav><!-- /dunong-family -->
 </body>
 </html>

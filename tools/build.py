@@ -5,7 +5,22 @@ To add a certificate type, add an entry to TYPES and run again."""
 import json, html, os
 
 B = 'https://lingkod.dunong.org'
-TODAY = '2026-12-03'
+TODAY = '2026-12-04'
+TODAY_LONG = 'December 4, 2026'
+
+# Site settings. Fill these in, then run this script again.
+FEEDBACK_URL = ''          # e.g. the Facebook page link. Empty hides the "Send feedback" link.
+FEEDBACK_NAME = 'our Facebook page'
+ANALYTICS_TOKEN = ''       # Cloudflare Web Analytics token. Empty adds no analytics.
+
+def footer():
+    fb = f' \u00b7 <a href="{html.escape(FEEDBACK_URL)}" rel="noopener">Send feedback</a>' if FEEDBACK_URL else ''
+    return f'<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/privacy/" style="font-weight:600">Privacy</a>{fb}</footer>'
+
+def analytics():
+    if not ANALYTICS_TOKEN: return ''
+    return "<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='" + json.dumps({'token': ANALYTICS_TOKEN}) + "'></script>"
+
 T = open('tools/template.html', encoding='utf-8').read()
 
 def kjv(text, ref):
@@ -314,6 +329,7 @@ def build(t):
     out = T
     out = out.replace('id="extraLab">Theme or verse line<', 'id="extraLab">' + e(t['extraLabel']) + ' (optional)<')
     for k, v in {'{{HEAD}}': head, '{{TITLE}}': e(t['title']), '{{DESC}}': e(t['desc']), '{{H1}}': e(t['h1']),
+                 '{{FOOTER}}': footer(), '{{ANALYTICS}}': analytics(),
                  '{{INTRO}}': e(t['intro']), '{{PICKER}}': picker, '{{ABOUT}}': about,
                  '{{PRESET}}': json.dumps(preset, ensure_ascii=False).replace('<', '\\u003c')}.items():
         out = out.replace(k, v)
@@ -329,8 +345,28 @@ for t in TYPES:
         os.makedirs('certificate/' + t['old'], exist_ok=True)
         n = url(t)
         open('certificate/' + t['old'] + '/index.html', 'w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{n}"><meta http-equiv="refresh" content="0; url={n}"></head><body><a href="{n}">This page moved here.</a></body></html>')
+# privacy page
+pv = open('tools/parts/privacy.html', encoding='utf-8').read()
+fbl = (f'Send us a message on <a href="{html.escape(FEEDBACK_URL)}" rel="noopener">{html.escape(FEEDBACK_NAME)}</a>.' if FEEDBACK_URL else 'Use the feedback link on the Certificate Maker.')
+fbl_tl = (f'Mag-message sa <a href="{html.escape(FEEDBACK_URL)}" rel="noopener">{html.escape(FEEDBACK_NAME)}</a>.' if FEEDBACK_URL else 'Gamitin ang feedback link sa Certificate Maker.')
+cf = ', and counts visits without cookies or tracking you as a person' if ANALYTICS_TOKEN else ''
+cf_tl = ', at nagbibilang ng bisita nang walang cookies at hindi ka sinusundan' if ANALYTICS_TOKEN else ''
+for k, v in {'{{ANALYTICS}}': analytics(), '{{FOOTER}}': footer(), '{{FEEDBACK_LINE}}': fbl, '{{FEEDBACK_LINE_TL}}': fbl_tl,
+             '{{CF_NOTE}}': cf, '{{CF_NOTE_TL}}': cf_tl, '{{TODAY_LONG}}': TODAY_LONG}.items():
+    pv = pv.replace(k, v)
+os.makedirs('privacy', exist_ok=True)
+open('privacy/index.html', 'w', encoding='utf-8').write(pv)
+
+# home page: footer and analytics between markers
+import re as _re
+hp = open('index.html', encoding='utf-8').read()
+hp = _re.sub(r'<!--lfoot-->.*?<!--/lfoot-->', lambda m: '<!--lfoot-->' + footer() + '<!--/lfoot-->', hp, flags=_re.S)
+hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
+open('index.html', 'w', encoding='utf-8').write(hp)
+
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + f'  <url><loc>{B}/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + f'  <url><loc>{B}/privacy/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)
