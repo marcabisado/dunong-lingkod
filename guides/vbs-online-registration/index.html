@@ -53,6 +53,7 @@ footer.lfoot a{color:var(--acd)}
 @media print{.hero .nav,.cta,.dfam,.lfoot{display:none!important}}
 </style>
 <style>.warn{border:2px solid var(--mat);border-radius:14px;padding:14px 18px;margin:16px 0;background:var(--card)}.warn b{display:block;margin-bottom:2px}code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.92em}</style>
+<style>.shot{margin:14px 0 22px;max-width:640px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -14px rgba(58,46,18,.45)}.shot figcaption{font-size:14px;color:var(--soft);margin-top:6px}</style>
 <!--lan--><!--/lan-->
 </head>
 <body>
@@ -101,38 +102,40 @@ footer.lfoot a{color:var(--acd)}
 
 <h2 id="code">3. I-paste ang code</h2>
 <ol>
-<li>Sa sheet, i-click ang <b>Extensions › Apps Script</b>. Magbubukas ang bagong tab.</li>
+<li>Sa sheet, i-click ang <b>Extensions › Apps Script</b>. Magbubukas ang bagong tab.<figure class="shot"><img src="img/01-extensions.webp" width="1000" height="360" alt="Extensions menu sa Google Sheets na may Apps Script" loading="lazy"><figcaption>Nasa Extensions menu ng sheet ang Apps Script.</figcaption></figure></li>
 <li>Burahin ang lahat ng nasa code box (<code>function myFunction() { }</code>).</li>
 <li>Bumalik sa Registration Form, i-click ang <b>Copy the code</b> sa step 3, at i-paste sa code box.</li>
 <li>I-click ang Save icon (💾).</li>
 </ol>
+<figure class="shot"><img src="img/02-paste-code.webp" width="1200" height="576" alt="Apps Script editor na may naka-paste na registration code" loading="lazy"><figcaption>Ganito ang itsura pagka-paste ng code: nagsisimula sa /** at may @OnlyCurrentDoc sa ilalim.</figcaption></figure>
 
 <h2 id="deploy">4. I-deploy bilang Web app</h2>
 <ol>
-<li>I-click ang asul na <b>Deploy</b> sa kanang itaas, tapos <b>New deployment</b>.</li>
-<li>I-click ang gear (⚙) sa tabi ng “Select type” at piliin ang <b>Web app</b>.</li>
+<li>I-click ang asul na <b>Deploy</b> sa kanang itaas, tapos <b>New deployment</b>.<figure class="shot"><img src="img/03-new-deployment.webp" width="1138" height="380" alt="Deploy menu na may New deployment" loading="lazy"><figcaption>Deploy › New deployment</figcaption></figure></li>
+<li>I-click ang gear (⚙) sa tabi ng “Select type” at piliin ang <b>Web app</b>.<figure class="shot"><img src="img/04-select-web-app.webp" width="980" height="775" alt="Select type na may Web app" loading="lazy"><figcaption>I-click ang gear, tapos Web app.</figcaption></figure></li>
 <li>Sa <b>Execute as</b>, piliin ang <b>Me</b>.</li>
-<li>Sa <b>Who has access</b>, piliin ang <b>Anyone</b>. Mahalaga ito: kapag hindi Anyone, hindi makakapag-register ang ibang tao.</li>
+<li>Sa <b>Who has access</b>, piliin ang <b>Anyone</b>, ang pinakahuli sa listahan. Mahalaga ito: kapag iba ang napili (halimbawa “Anyone within” ang pangalan ng church ninyo, o “Anyone with Google account”), hindi makakapag-register ang ibang tao.<figure class="shot"><img src="img/05-who-has-access.webp" width="980" height="770" alt="Who has access na listahan, nakaturo sa Anyone" loading="lazy"><figcaption>Piliin ang Anyone, hindi ang ibang option.</figcaption></figure></li>
 <li>I-click ang <b>Deploy</b>.</li>
 </ol>
+<figure class="shot"><img src="img/06-settings.webp" width="1200" height="954" alt="New deployment na naka-set sa Web app, Execute as Me at Who has access Anyone" loading="lazy"><figcaption>Ganito dapat bago i-click ang Deploy.</figcaption></figure>
 
 <h2 id="permission">5. Payagan ang permission</h2>
 <p>Sa unang deploy, hihingi ng permission ang Google.</p>
 <ol>
-<li>I-click ang <b>Authorize access</b> at piliin ang Google account mo.</li>
-<li>Kung lumabas ang <b>“Google hasn’t verified this app”</b>, i-click ang <b>Advanced</b> sa kaliwang ibaba.</li>
-<li>I-click ang <b>Go to Untitled project (unsafe)</b> (o kung ano ang pangalan ng project mo).</li>
-<li>I-click ang <b>Allow</b>.</li>
+<li>I-click ang <b>Authorize access</b>.<figure class="shot"><img src="img/07-authorize.webp" width="980" height="775" alt="Authorize access button" loading="lazy"></figure></li>
+<li>Piliin ang Google account mo. Lalabas ang “<b>Untitled project wants access to your Google Account</b>”. Ang hinihingi lang nito ay buksan ang spreadsheet kung saan naka-install ang script, ibig sabihin ang isang sheet na ito lang.<figure class="shot"><img src="img/08-consent.webp" width="820" height="910" alt="Untitled project wants access to your Google Account" loading="lazy"><figcaption>Ang tanging hinihingi: “View and manage spreadsheets that this application has been installed in.”</figcaption></figure></li>
+<li>Mag-scroll pababa at i-click ang <b>Continue</b> (o <b>Allow</b>).<figure class="shot"><img src="img/09-continue.webp" width="815" height="910" alt="Continue button sa ibaba ng permission page" loading="lazy"><figcaption>I-click ang Continue.</figcaption></figure></li>
 </ol>
-<p class="note">Hindi laging lumalabas ang babalang ito. Sa ilang account, lalo na kung church o school Google Workspace account ang gamit mo, diretso na sa Allow. Ayos lang iyon.</p>
-<div class="warn"><b>Ligtas ba ito?</b>Nakakatakot ang salitang “unsafe”, pero lumalabas ito sa bawat script na ikaw mismo ang gumawa at hindi pa nire-review ng Google. Ang code ay may linyang <code>@OnlyCurrentDoc</code>, kaya ang isang sheet lang na ito ang kaya nitong buksan: hindi ang ibang files mo, hindi ang Gmail mo. Puwede mo ring basahin ang buong code bago i-paste; maikli lang ito.</div>
+<p class="note">Tip: Para hindi “Untitled project” ang nakasulat, i-click muna ang “Untitled project” sa itaas ng Apps Script at palitan ng pangalan gaya ng “VBS Registration” bago mag-deploy.</p>
+<div class="warn"><b>Kung may “Google hasn’t verified this app”</b>Sa ilang account, lalo na sa personal na Gmail, may dagdag na babala bago ang page na ito. I-click ang <b>Advanced</b>, tapos <b>Go to … (unsafe)</b>, tapos Continue o Allow. Nakakatakot ang salitang “unsafe”, pero lumalabas ito sa bawat script na ikaw mismo ang gumawa at hindi pa nire-review ng Google. Dahil sa linyang <code>@OnlyCurrentDoc</code> sa code, ang isang sheet lang na ito ang kaya nitong buksan: hindi ang ibang files mo, hindi ang Gmail mo. Sa church o school Google Workspace account, kadalasang hindi lumalabas ang babalang ito.</div>
 
 <h2 id="test">6. Ikonekta at i-test</h2>
 <ol>
-<li>Pagkatapos mag-deploy, kopyahin ang <b>Web app URL</b>. Nagsisimula ito sa <code>https://script.google.com/macros/s/</code> at nagtatapos sa <code>/exec</code>.</li>
+<li>Pagkatapos mag-deploy, kopyahin ang <b>Web app URL</b>. Nagsisimula ito sa <code>https://script.google.com/macros/s/</code> at nagtatapos sa <code>/exec</code>. I-click ang <b>Copy</b> sa ilalim ng URL, hindi ang nasa ilalim ng Deployment ID.<figure class="shot"><img src="img/10-web-app-url.webp" width="980" height="775" alt="Deployment successfully updated, may Web app URL at Copy button" loading="lazy"><figcaption>Ang Copy sa ilalim ng Web app URL ang gamitin. (Tinakpan namin dito ang sariling URL.)</figcaption></figure></li>
 <li>Bumalik sa Registration Form at i-paste ito sa step 3.</li>
 <li>I-click ang <b>Test connection</b>. Kapag lumabas ang “Connected to your sheet”, tapos na ang setup.</li>
 </ol>
+<figure class="shot"><img src="img/11-connected.webp" width="832" height="330" alt="Connected to your sheet message sa Registration Form" loading="lazy"><figcaption>Kapag ganito ang lumabas, handa na ang form.</figcaption></figure>
 <p class="note">Kung “Could not reach your sheet” ang lumabas, tingnan kung Anyone ang nasa Who has access, at kung ang URL na nagtatapos sa /exec ang na-paste mo, hindi ang address ng code editor.</p>
 
 <h2 id="share">7. I-share ang link o QR code</h2>
