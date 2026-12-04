@@ -69,4 +69,4 @@ The templates have their own page, `templates/index.html` (hand-written), a card
 
 ## Free Bible Illustrations for Kids
 
-`bible-illustrations/` is built by `tools/illustrations.py`, which holds every scene (title, verse, Taglish caption, gospel hint, alt text). To add a picture, save it as `bible-illustrations/genesis/img/genesis-NN-<slug>.jpg` using the slug listed for that scene, then run `python3 tools/illustrations.py && python3 tools/build.py`. The script makes the .webp preview, the "download all" zip and both pages; scenes without a picture show under "Paparating pa".
+`bible-illustrations/` is built by `tools/illustrations.py`, which holds every scene (title, verse, English and Taglish caption and gospel hint, alt text). To add a picture, save it as `bible-illustrations/genesis/img/genesis-NN-<slug>.jpg` using the slug listed for that scene, then run `python3 tools/illustrations.py && python3 tools/build.py`. The script makes the .webp preview, the "download all" zip and both pages; scenes without a picture show under "Coming soon".

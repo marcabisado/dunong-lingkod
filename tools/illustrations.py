@@ -189,8 +189,63 @@ GENESIS = [
   'Joseph comforting his brothers, families gathered in golden light'),
 ]
 
-BOOKS = [dict(slug='genesis', name='Genesis', tl='Genesis', scenes=GENESIS,
-              blurb='Mula sa paglikha hanggang kay Jose: 49 na kuwento.')]
+# English caption and gospel hint for each scene, by number (the Taglish ones are in GENESIS above)
+GENESIS_EN = {
+ 1: ('In the beginning everything was dark. Then God said, “Let there be light,” and there was light.', 'Jesus is the Light of the world (John 8:12).'),
+ 2: ('God made the sky, the sea and the dry land. He made plants and trees grow, full of flowers and fruit.', ''),
+ 3: ('God put the sun in the sky for the day, and the moon and stars for the night. He made every light in the sky!', ''),
+ 4: ('God filled the sea with fish, dolphins and whales, and the sky with all kinds of birds.', ''),
+ 5: ('God made the animals, and then the first man and woman.', 'We are made in God’s image, so every person matters to Him.'),
+ 6: ('God brought the animals to Adam, and Adam gave each one its name.', ''),
+ 7: ('God placed Adam and Eve in the beautiful Garden of Eden. They were the first husband and wife, joined together by God.', ''),
+ 8: ('The serpent tricked Eve. She ate the fruit God had forbidden, and she gave some to Adam too.', ''),
+ 9: ('Adam and Eve hid when they heard God in the garden. But God still came looking for them, because He loved them.', 'God seeks the lost (Luke 19:10).'),
+ 10: ('God made clothes from animal skins for Adam and Eve. He also promised that a Savior would come.', 'This is the first promise of the Savior, Jesus.'),
+ 11: ('Adam and Eve had to leave Eden. An angel with a flaming sword guarded the way back.', 'Jesus opened the way back to God (John 14:6).'),
+ 12: ('Abel offered the best of his lambs in faith, and God accepted it. Cain’s offering was not accepted.', 'It points to Jesus, the Lamb of God (John 1:29).'),
+ 13: ('In anger, Cain attacked and killed his brother Abel. God asked him, “Where is your brother?”', ''),
+ 14: ('Enoch walked with God every day. One day God took him, and he was seen no more.', 'Heaven waits for those who walk with God.'),
+ 15: ('God told Noah to build a huge ark. Even when people laughed at him, Noah did everything God commanded.', ''),
+ 16: ('The animals went into the ark two by two. Then God Himself shut the door.', 'Jesus is the door to safety (John 10:9).'),
+ 17: ('The rain poured down and the whole world flooded. But Noah and his family were safe inside the ark.', 'We are safe in Jesus.'),
+ 18: ('Noah sent out a dove. It came back with an olive leaf. The flood was going down!', ''),
+ 19: ('Noah and his family worshiped God. God set a rainbow in the sky as the sign of His promise.', 'God keeps His promises.'),
+ 20: ('People built a tall tower to make a name for themselves. God mixed up their language so they could no longer understand each other.', 'At Pentecost, people heard the Good News in their own languages (Acts 2).'),
+ 21: ('God called Abram to leave his homeland. Abram obeyed, even though he did not know where he was going.', 'True faith obeys (Hebrews 11:8).'),
+ 22: ('To keep the peace, Abram let Lot choose where to live. Lot chose the green valley.', ''),
+ 23: ('Melchizedek, a king and priest, met Abram with bread and wine and blessed him.', 'Jesus is our High Priest (Hebrews 7).'),
+ 24: ('God told Abram to count the stars: that is how many his descendants would be. Abram believed God.', 'He was counted righteous because of his faith (Romans 4:3).'),
+ 25: ('Hagar was crying in the desert. The angel of the Lord came and comforted her. God sees us!', ''),
+ 26: ('Abraham served three visitors. They said Sarah would have a son, and Sarah laughed inside the tent.', ''),
+ 27: ('Abraham pleaded with God for the city of Sodom, so that the righteous people there would not be destroyed.', 'Jesus prays for us (Hebrews 7:25).'),
+ 28: ('The angels took Lot and his family by the hand and led them out of the city before it was destroyed.', 'God rescues the righteous (2 Peter 2:7–9).'),
+ 29: ('God kept His promise. Even in her old age, Sarah had a son: Isaac, whose name means “laughter.”', 'Isaac is the promised child.'),
+ 30: ('Hagar and Ishmael ran out of water in the desert. God showed Hagar a well.', ''),
+ 31: ('God tested Abraham’s faith. On the mountain, God provided a ram to offer in Isaac’s place.', 'Jesus is the Lamb who died in our place.'),
+ 32: ('Rebekah gave water to Abraham’s servant and to all his camels too. God chose her to be Isaac’s wife.', ''),
+ 33: ('Esau came home from hunting very hungry. He traded his rights as the firstborn son for a bowl of Jacob’s stew.', ''),
+ 34: ('Jacob pretended to be Esau, with goat skins on his arms, to get the blessing of his blind father Isaac.', ''),
+ 35: ('Jacob dreamed of a stairway reaching up to heaven, with angels going up and down. God promised to be with him.', 'Jesus is the way to heaven (John 1:51).'),
+ 36: ('Jacob rolled the heavy stone off the well so Rachel’s sheep could drink.', ''),
+ 37: ('Jacob wrestled all night and would not let go until he was blessed. God gave him a new name: Israel.', ''),
+ 38: ('Esau ran to meet Jacob. The two brothers hugged and cried.', 'God wants us to make peace with each other.'),
+ 39: ('Jacob gave Joseph a colorful coat. Joseph’s brothers became jealous.', ''),
+ 40: ('Joseph dreamed that sheaves of grain bowed down to him, and also the sun, the moon and eleven stars.', ''),
+ 41: ('Joseph’s brothers sold him to traders going to Egypt for twenty pieces of silver.', 'Jesus was also sold for silver.'),
+ 42: ('Joseph became a servant in Potiphar’s house. He was faithful, and God blessed everything he did.', ''),
+ 43: ('Even in prison, Joseph helped the king’s cupbearer and baker understand their dreams.', ''),
+ 44: ('Joseph explained Pharaoh’s dream: seven years of plenty, then seven years of famine.', ''),
+ 45: ('Pharaoh made Joseph ruler over all Egypt. Joseph stored up grain for the famine to come.', 'He was lifted up after suffering, like Jesus.'),
+ 46: ('Joseph’s brothers came to buy food and bowed down to him. They did not recognize him.', ''),
+ 47: ('Joseph told his brothers who he was, wept and hugged them. He forgave them.', 'God forgives us too, because of Jesus.'),
+ 48: ('Jacob and Joseph saw each other again after many years. They hugged for a long time and cried for joy.', ''),
+ 49: ('Joseph told his brothers: you meant it for evil, but God meant it for good.', 'God has a good plan in everything (Romans 8:28).'),
+}
+assert set(GENESIS_EN) == {s[0] for s in GENESIS}
+
+BOOKS = [dict(slug='genesis', name='Genesis', scenes=GENESIS, en=GENESIS_EN,
+              blurb=('From Creation to Joseph: 49 stories.', 'Mula sa paglikha hanggang kay Jose: 49 na kuwento.'))]
+
 
 E = lambda s: html.escape(s, quote=True)
 FAM = open('templates/index.html', encoding='utf-8').read()
@@ -238,12 +293,15 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:44px 0 12px;text-wrap:
 .bk.ns{box-shadow:none;border-style:dashed;background:transparent}
 .note{color:var(--soft);font-size:15px}
 footer.lfoot a{color:var(--acd)}
+html:not(.tl) .tl,html.tl .en{display:none!important}
+.lsw{display:inline-flex;border:1px solid rgba(43,36,20,.35);border-radius:999px;overflow:hidden;margin:4px 0 14px}.lsw button{font:inherit;font-size:15px;border:0;background:transparent;color:#2b2414;min-height:40px;padding:4px 16px;cursor:pointer}.lsw button[aria-pressed=true]{background:#2b2414;color:#fbf3dc}html:not(.js) .lsw{display:none}
+@media(prefers-color-scheme:dark){.lsw{border-color:rgba(244,238,224,.4)}.lsw button{color:#f4eee0}.lsw button[aria-pressed=true]{background:#f4eee0;color:#2b2414}}
 @media print{.hero .nav,.acts,.dfam,.lfoot{display:none!important}}"""
 
 HEAD = """<!DOCTYPE html>
 <!-- Made by Dunong (https://dunong.org). Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
 <!-- Built by tools/illustrations.py: edit the scenes there, not this file. -->
-<html lang="fil">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
@@ -258,13 +316,29 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}</style>
+<script>(function(){{var L='en';try{{L=localStorage.getItem('register-lang')||(/^(tl|fil)/i.test(navigator.language)?'tl':'en')}}catch(e){{}}if(L==='tl')document.documentElement.classList.add('tl');document.documentElement.classList.add('js')}})();</script>
 <!--lan--><!--/lan-->
 </head>
 <body>
 """
 TAIL = '\n<!--lfoot--><!--/lfoot-->\n' + FAM + '\n</body>\n</html>\n'
-LICENSE_URL = B + '/bible-illustrations/#libre'
+LICENSE_URL = B + '/bible-illustrations/#use'
 DL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+
+def T(en, tl, tag='span'):
+    """English and Tagalog side by side; the page shows one of them."""
+    return f'<{tag} class="en">{en}</{tag}><{tag} class="tl" lang="fil">{tl}</{tag}>'
+
+
+LSW = ('<div class="lsw" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button>'
+       '<button type="button" data-l="tl" aria-pressed="false">Tagalog</button></div>')
+LSW_JS = ("<script>(function(){var h=document.documentElement;function set(l){h.classList.toggle('tl',l==='tl');"
+          "document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});"
+          "try{localStorage.setItem('register-lang',l)}catch(e){}}document.querySelectorAll('.lsw button').forEach(function(b){"
+          "b.onclick=function(){set(b.dataset.l)}});set(h.classList.contains('tl')?'tl':'en')})();</script>")
+COVER_ALT = 'Bible illustration cover: a family in an ancient village looking up at light from heaven'
 
 
 def fname(book, s): return f"{book}-{s[0]:02d}-{s[1]}"
@@ -279,7 +353,7 @@ def thumb(src, dst, w):
 
 
 def book_page(bk):
-    slug = bk['slug']; d = f'bible-illustrations/{slug}'; img = f'{d}/img'
+    slug = bk['slug']; d = f'bible-illustrations/{slug}'; img = f'{d}/img'; en = bk['en']
     have, soon = [], []
     for s in bk['scenes']:
         (have if os.path.exists(f'{img}/{fname(slug, s)}.jpg') else soon).append(s)
@@ -288,7 +362,6 @@ def book_page(bk):
     cover = f'{img}/{slug}-00-cover.jpg'
     if os.path.exists(cover):
         thumb(cover, f'{img}/{slug}-00-cover.webp', 1000)
-    # zip of every picture
     zname = f'{slug}-bible-illustrations-dunong.zip'
     with zipfile.ZipFile(f'{d}/{zname}', 'w', zipfile.ZIP_STORED) as z:
         for f in ([cover] if os.path.exists(cover) else []) + [f'{img}/{fname(slug, s)}.jpg' for s in have]:
@@ -298,15 +371,15 @@ def book_page(bk):
     url = f'{B}/{d}/'
     n, total = len(have), len(bk['scenes'])
     title = f'Free Bible Illustrations for Kids: {bk["name"]} · Sunday School Pictures · Dunong Agapay'
-    desc = (f'Libreng Bible illustrations ng {bk["tl"]} para sa Sunday School, VBS at Bible class: {n} cartoon na larawan '
-            'na may Bible verse at maikling kuwento. I-download, i-print o ipakita sa TV. Walang sign-up.')
+    desc = (f'Free {bk["name"]} Bible illustrations for Sunday School, VBS and Bible class: {n} colorful cartoon pictures, '
+            'each with its Bible verse and a short story in English and Tagalog. Download, print or show on TV. No sign-up.')
     imgs = [{"@type": "ImageObject", "contentUrl": f'{B}/{img}/{fname(slug, s)}.jpg', "thumbnailUrl": f'{B}/{img}/{fname(slug, s)}.webp',
-             "name": f'{s[2]} ({s[3]})', "caption": s[4], "description": s[6], "license": LICENSE_URL,
+             "name": f'{s[2]} ({s[3]})', "caption": en[s[0]][0], "description": s[6], "license": LICENSE_URL,
              "acquireLicensePage": LICENSE_URL, "creditText": "Dunong Agapay", "creator": {"@type": "Organization", "name": "Dunong"},
-             "copyrightNotice": "Dunong Agapay. Libreng gamitin, huwag ibenta."} for s in have]
+             "copyrightNotice": "Dunong Agapay. Free to use, not for sale."} for s in have]
     ld = json.dumps([
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": f'Free Bible Illustrations for Kids: {bk["name"]}',
-         "description": desc, "url": url, "inLanguage": "fil", "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"},
+         "description": desc, "url": url, "inLanguage": ["en", "fil"], "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"},
          "mainEntity": {"@type": "ImageGallery", "name": f'{bk["name"]} Bible illustrations', "image": imgs}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Dunong Agapay", "item": B + '/'},
@@ -318,37 +391,47 @@ def book_page(bk):
  <div class="nav"><a href="/bible-illustrations/">‹ Free Bible Illustrations</a><a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></div>
  <div class="hin"><div>
  <small>Dunong Agapay · Free Bible Illustrations for Kids</small>
- <h1>{E(bk["name"])}: Bible illustrations para sa Sunday School</h1>
- <p>Mga makukulay na larawan ng mga kuwento sa {E(bk["tl"])}, may Bible verse at maikling kuwento sa ilalim ng bawat isa. I-download nang libre at gamitin sa Sunday School, VBS, Bible class o family devotion.</p>
- <div class="acts"><a class="btn" href="{zname}" download>{DL_ICON} I-download lahat ({n} larawan, ZIP)</a><span class="note">{zmb:.0f} MB · Walang sign-up</span></div>
- </div><img src="img/{slug}-00-cover.webp" width="1000" height="558" alt="Bible illustration cover: a family in an ancient village looking up at light from heaven"></div>
+ <h1>{E(bk["name"])} Bible illustrations for Sunday School</h1>
+ {LSW}
+ {T(f"Colorful pictures of the stories in {E(bk['name'])}, each with its Bible verse and a short story to read to the children. Download them free for Sunday School, VBS, Bible class or family devotions.",
+    f"Mga makukulay na larawan ng mga kuwento sa {E(bk['name'])}, may Bible verse at maikling kuwento sa ilalim ng bawat isa. I-download nang libre at gamitin sa Sunday School, VBS, Bible class o family devotion.", 'p')}
+ <div class="acts"><a class="btn" href="{zname}" download>{DL_ICON} {T(f"Download all ({n} pictures, ZIP)", f"I-download lahat ({n} larawan, ZIP)")}</a><span class="note">{zmb:.0f} MB · {T("No sign-up", "Walang sign-up")}</span></div>
+ </div><img src="img/{slug}-00-cover.webp" width="1000" height="558" alt="{COVER_ALT}"></div>
 </header>
 <main><div class="wrap">
-<h2 id="larawan">{n} sa {total} na larawan</h2>
+<h2 id="pictures">{T(f"{n} of {total} pictures", f"{n} sa {total} na larawan")}</h2>
 <div class="gal">
 '''
     for i, s in enumerate(have):
         f = fname(slug, s)
         lazy = '' if i < 2 else ' loading="lazy"'
-        gh = f'<p class="gh">{E(s[5])}</p>' if s[5] else ''
+        ce, he = en[s[0]]
+        gh = f'<p class="gh">{T(E(he), E(s[5]))}</p>' if he else ''
         o += (f'<article class="sc" id="{s[0]}-{s[1]}"><a href="img/{f}.jpg" target="_blank" rel="noopener">'
               f'<img src="img/{f}.webp" width="720" height="402"{lazy} alt="{E(s[6])}"></a>'
-              f'<div class="tx"><h3>{s[0]}. {E(s[2])}</h3><p class="rf">{E(s[3])}</p><p>{E(s[4])}</p>{gh}'
-              f'<div class="acts"><a class="btn lt" href="img/{f}.jpg" download>{DL_ICON} I-download</a></div></div></article>\n')
+              f'<div class="tx"><h3>{s[0]}. {E(s[2])}</h3><p class="rf">{E(s[3])}</p><p>{T(E(ce), E(s[4]))}</p>{gh}'
+              f'<div class="acts"><a class="btn lt" href="img/{f}.jpg" download>{DL_ICON} {T("Download", "I-download")}</a></div></div></article>\n')
     o += '</div>\n'
     if soon:
-        o += ('<h2 id="paparating">Paparating pa</h2><p class="note">Idinadagdag namin ang mga ito isa-isa. Balikan ang page na ito.</p><ol class="soon">'
+        o += (f'<h2 id="coming">{T("Coming soon", "Paparating pa")}</h2><p class="note">{T("We are adding these one by one. Check back soon.", "Idinadagdag namin ang mga ito isa-isa. Balikan ang page na ito.")}</p><ol class="soon">'
               + ''.join(f'<li value="{s[0]}">{E(s[2])} <span>({E(s[3])})</span></li>' for s in soon) + '</ol>\n')
-    o += f'''<h2>Paano gamitin sa Sunday School</h2>
-<div class="ex"><ul>
+    o += f'''<h2>{T("How to use them in Sunday School", "Paano gamitin sa Sunday School")}</h2>
+<div class="ex"><ul class="en">
+<li><b>On a TV or projector:</b> open the picture on a phone or laptop and show it while you tell the Bible story.</li>
+<li><b>Print it:</b> the pictures stay sharp on A4 or short bond. Glue them on cardboard to use as flash cards.</li>
+<li><b>In worksheets or slides:</b> add them to activity sheets, lesson slides or memory verse cards.</li>
+<li><b>Ask the children first:</b> “What do you see?” before reading the story, so they listen closely.</li>
+</ul><ul class="tl" lang="fil">
 <li><b>Sa TV o projector:</b> buksan ang larawan sa phone o laptop at ipakita habang ikinukuwento ang Bible story.</li>
 <li><b>I-print:</b> malinaw ang larawan kahit sa A4 o short bond. Puwedeng idikit sa cartolina bilang flash card.</li>
 <li><b>Sa worksheet o slides:</b> ilagay sa activity sheet, lesson slides o memory verse card.</li>
-<li><b>Itanong sa mga bata:</b> “Ano ang nakikita ninyo?” bago basahin ang kuwento, para makinig sila nang mabuti.</li>
+<li><b>Itanong muna sa mga bata:</b> “Ano ang nakikita ninyo?” bago basahin ang kuwento, para makinig sila nang mabuti.</li>
 </ul></div>
-<p class="note">Kailangan ng certificate para sa Sunday School o VBS? Gamitin ang libreng <a href="/certificate/sunday-school-certificate/">Certificate Maker</a> at <a href="/id/">ID Maker</a>.</p>
-<p><a href="/bible-illustrations/#libre">Puwede bang gamitin? Basahin ang paalala tungkol sa paggamit ›</a></p>
-</div></main>'''
+<p class="note">{T('Need certificates or name IDs for Sunday School or VBS? Use the free <a href="/certificate/sunday-school-certificate/">Certificate Maker</a> and <a href="/id/">ID Maker</a>.',
+ 'Kailangan ng certificate o ID para sa Sunday School o VBS? Gamitin ang libreng <a href="/certificate/sunday-school-certificate/">Certificate Maker</a> at <a href="/id/">ID Maker</a>.')}</p>
+<p><a href="/bible-illustrations/#use">{T("Can I use these? Read the terms of use ›", "Puwede bang gamitin? Basahin ang paalala sa paggamit ›")}</a></p>
+</div></main>
+{LSW_JS}'''
     o += TAIL
     os.makedirs(d, exist_ok=True)
     open(f'{d}/index.html', 'w', encoding='utf-8').write(o)
@@ -358,13 +441,13 @@ def book_page(bk):
 def hub(info):
     url = B + '/bible-illustrations/'
     title = 'Free Bible Illustrations for Kids · Sunday School Pictures · Dunong Agapay'
-    desc = ('Libreng Bible illustrations para sa Sunday School, VBS at Bible class. Makukulay na cartoon na larawan ng mga Bible story, '
-            'may Bible verse at maikling kuwento. I-download, i-print o ipakita sa TV. Walang sign-up.')
+    desc = ('Free Bible illustrations for Sunday School, VBS and Bible class: colorful cartoon pictures of Bible stories, '
+            'each with its Bible verse and a short story in English and Tagalog. Download, print or show on TV. No sign-up.')
     ld = json.dumps([{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free Bible Illustrations for Kids", "description": desc,
-                      "url": url, "inLanguage": "fil", "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}},
+                      "url": url, "inLanguage": ["en", "fil"], "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}},
                      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-                         {"@type": "Question", "name": "Libre ba talaga?", "acceptedAnswer": {"@type": "Answer", "text": "Oo. Walang bayad, walang sign-up at walang watermark."}},
-                         {"@type": "Question", "name": "Puwede ko bang i-print o ilagay sa slides at worksheets?", "acceptedAnswer": {"@type": "Answer", "text": "Oo. Puwede sa Sunday School, VBS, Bible class, church, school at bahay. Huwag lang ibenta ang mga larawan."}}]}],
+                         {"@type": "Question", "name": "Are the Bible illustrations really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No payment, no sign-up and no watermark."}},
+                         {"@type": "Question", "name": "Can I print them or use them in slides and worksheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can use them in Sunday School, VBS, Bible class, church, school and at home. Just do not sell the pictures."}}]}],
                     ensure_ascii=False)
     first = info[0]
     o = HEAD.format(title=E(title), desc=E(desc), url=url, ogt='Free Bible Illustrations for Kids', img=f'{B}/bible-illustrations/{first["slug"]}/img/{first["slug"]}-00-cover.jpg',
@@ -374,28 +457,38 @@ def hub(info):
  <div class="hin"><div>
  <small>Dunong Agapay</small>
  <h1>Free Bible Illustrations for Kids</h1>
- <p>Makukulay na larawan ng mga Bible story para sa Sunday School teachers, VBS workers at magulang. Bawat larawan ay may Bible verse at maikling kuwento. I-download nang libre, walang sign-up.</p>
- <div class="acts"><a class="btn" href="/bible-illustrations/{first["slug"]}/">Tingnan ang {E(first["name"])} ›</a></div>
- </div><img src="/bible-illustrations/{first["slug"]}/img/{first["slug"]}-00-cover.webp" width="1000" height="558" alt="Bible illustration cover: a family in an ancient village looking up at light from heaven"></div>
+ {LSW}
+ {T("Colorful pictures of Bible stories for Sunday School teachers, VBS workers and parents. Each picture comes with its Bible verse and a short story. Download them free, with no sign-up.",
+    "Makukulay na larawan ng mga Bible story para sa Sunday School teachers, VBS workers at magulang. Bawat larawan ay may Bible verse at maikling kuwento. I-download nang libre, walang sign-up.", 'p')}
+ <div class="acts"><a class="btn" href="/bible-illustrations/{first["slug"]}/">{T(f"See {E(first['name'])} ›", f"Tingnan ang {E(first['name'])} ›")}</a></div>
+ </div><img src="/bible-illustrations/{first["slug"]}/img/{first["slug"]}-00-cover.webp" width="1000" height="558" alt="{COVER_ALT}"></div>
 </header>
 <main><div class="wrap">
-<h2>Mga aklat ng Biblia</h2>
+<h2>{T("Books of the Bible", "Mga aklat ng Biblia")}</h2>
 <div class="books">
 '''
     for b in info:
         o += (f'<a class="bk" href="/bible-illustrations/{b["slug"]}/"><img src="/bible-illustrations/{b["slug"]}/img/{b["slug"]}-00-cover.webp" width="1000" height="558" loading="lazy" alt="">'
-              f'<div><h3>{E(b["name"])}</h3><p>{E(b["blurb"])} {b["n"]} na ang puwedeng i-download.</p><span>Tingnan ang mga larawan ›</span></div></a>\n')
-    o += '''<div class="bk ns"><div><h3>Exodus at iba pa</h3><p>Susunod ang iba pang aklat ng Biblia.</p></div></div>
+              f'<div><h3>{E(b["name"])}</h3><p>{T(E(b["blurb"][0]) + f" {b["n"]} ready to download.", E(b["blurb"][1]) + f" {b["n"]} na ang puwedeng i-download.")}</p>'
+              f'<span>{T("See the pictures ›", "Tingnan ang mga larawan ›")}</span></div></a>\n')
+    o += f'''<div class="bk ns"><div><h3>{T("Exodus and more", "Exodus at iba pa")}</h3><p>{T("More books of the Bible are coming.", "Susunod ang iba pang aklat ng Biblia.")}</p></div></div>
 </div>
-<h2 id="libre">Paalala sa paggamit</h2>
-<div class="ex"><ul>
+<h2 id="use">{T("Terms of use", "Paalala sa paggamit")}</h2>
+<div class="ex"><ul class="en">
+<li><b>Free:</b> no payment, no sign-up and no watermark.</li>
+<li><b>You may:</b> print them, put them in slides, worksheets, lesson guides and your church’s social media, and use them in Sunday School, VBS, Bible class, school or at home.</li>
+<li><b>Please do not:</b> sell the pictures, or print them and sell them as a product.</li>
+<li><b>Posting online?</b> We’d be grateful if you add “Picture from Dunong Agapay (agapay.dunong.org)”.</li>
+</ul><ul class="tl" lang="fil">
 <li><b>Libre:</b> walang bayad, walang sign-up at walang watermark.</li>
 <li><b>Puwede:</b> i-print, ilagay sa slides, worksheets, lesson guides at social media ng church, at gamitin sa Sunday School, VBS, Bible class, school o bahay.</li>
 <li><b>Huwag:</b> ibenta ang mga larawan, o i-print at ibenta bilang produkto.</li>
 <li><b>Kung ipo-post online:</b> salamat kung ilalagay ninyo ang “Larawan mula sa Dunong Agapay (agapay.dunong.org)”.</li>
 </ul></div>
-<p class="note">Ginawa ang mga larawan sa tulong ng AI image tools, at sinuri ang bawat isa para tumugma sa kuwento sa Biblia.</p>
-</div></main>'''
+<p class="note">{T("The pictures were made with the help of AI image tools, and each one was checked against the Bible story.",
+ "Ginawa ang mga larawan sa tulong ng AI image tools, at sinuri ang bawat isa para tumugma sa kuwento sa Biblia.")}</p>
+</div></main>
+{LSW_JS}'''
     o += TAIL
     open('bible-illustrations/index.html', 'w', encoding='utf-8').write(o)
 
