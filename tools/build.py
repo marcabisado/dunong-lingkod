@@ -5,8 +5,8 @@ To add a certificate type, add an entry to TYPES and run again."""
 import json, html, os
 
 B = 'https://agapay.dunong.org'
-TODAY = '2026-12-04'
-TODAY_LONG = 'December 4, 2026'
+TODAY = '2026-12-05'
+TODAY_LONG = 'December 5, 2026'
 
 # Site settings. Fill these in, then run this script again.
 FEEDBACK_URL = ''          # e.g. the Facebook page link. Empty hides the "Send feedback" link.
@@ -391,7 +391,7 @@ open('privacy/index.html', 'w', encoding='utf-8').write(pv)
 
 # home page and hand-written tool pages: footer and analytics between markers
 import re as _re
-for page in ['index.html', 'raffle/index.html', 'id/index.html', 'register/index.html', 'templates/index.html', 'guides/index.html', 'guides/online-registration/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html', 'bible-illustrations/index.html', 'bible-illustrations/genesis/index.html']:
+for page in ['index.html', 'raffle/index.html', 'id/index.html', 'sermon-slides/index.html', 'register/index.html', 'templates/index.html', 'guides/index.html', 'guides/online-registration/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html', 'bible-illustrations/index.html', 'bible-illustrations/genesis/index.html']:
     hp = open(page, encoding='utf-8').read()
     hp = _re.sub(r'<!--lfoot-->.*?<!--/lfoot-->', lambda m: '<!--lfoot-->' + footer() + '<!--/lfoot-->', hp, flags=_re.S)
     hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
@@ -403,6 +403,7 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     + f'  <url><loc>{B}/privacy/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/raffle/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/id/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + f'  <url><loc>{B}/sermon-slides/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/register/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/templates/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/</loc><lastmod>{TODAY}</lastmod></url>\n'

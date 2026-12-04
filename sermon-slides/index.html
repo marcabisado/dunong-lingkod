@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<!-- Sermon Verse Slides · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/sermon-slides/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Sermon Verse Slides: Turn Your Sermon's Bible Verses into Slides · Dunong Agapay</title>
+<meta name="description" content="Upload your sermon (Word, PDF or text) and get a slide for every Bible verse in it, in order. Verses are found automatically. KJV, Berean Standard Bible and Ang Biblia 1905 (Tagalog). Present on the church TV or download PowerPoint or PDF. No sign-up.">
+<link rel="canonical" href="https://agapay.dunong.org/sermon-slides/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Free Sermon Verse Slides: your sermon's Bible verses on the church screen">
+<meta property="og:description" content="Upload your sermon and get a slide for every Bible verse in it, in order. Present on the church TV or download PowerPoint or PDF.">
+<meta property="og:url" content="https://agapay.dunong.org/sermon-slides/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Sermon Verse Slides","url":"https://agapay.dunong.org/sermon-slides/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free tool that reads a sermon file, finds every Bible verse reference in it and makes projector slides of those verses in KJV, Berean Standard Bible or Ang Biblia 1905. Present full screen or download PowerPoint or PDF. No sign-up.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to sign up or make an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up, no account and no password to remember. Open the page, upload or paste your sermon, and the slides are made right away."}},{"@type":"Question","name":"Which Bible versions are included?","acceptedAnswer":{"@type":"Answer","text":"The King James Version (KJV), the Berean Standard Bible (BSB, modern English) and Ang Biblia 1905 (Tagalog). All three are free to use. You can also show two versions on one slide, for example English above and Tagalog below."}},{"@type":"Question","name":"Can I use the NKJV, NIV or another version?","acceptedAnswer":{"@type":"Answer","text":"Yes. Those versions are copyrighted, so they are not built in, but you can paste the verse text from your own Bible for any reference and the slides will use it. Add the version's copyright line (the NKJV line is filled in for you) and it appears on the last slide. Churches may show a limited number of NKJV verses in a service without asking permission, as long as the copyright line is shown."}},{"@type":"Question","name":"What files can I upload?","acceptedAnswer":{"@type":"Answer","text":"Word (.docx), PDF, OpenDocument (.odt) and plain text. From Google Docs, choose File, Download, Microsoft Word (.docx), or copy the whole sermon and paste it. Old .doc files and scanned PDFs cannot be read."}},{"@type":"Question","name":"How does it find the verses?","acceptedAnswer":{"@type":"Answer","text":"It looks for Bible references in English and Tagalog, like John 3:16, 1 Cor. 13:4-7, Rom 8:28, 31, Juan 3:16 and Mga Gawa 2:38, and also short ones like v. 17 that follow a reference. You can untick, fix, reorder or add verses before showing them."}},{"@type":"Question","name":"Is my sermon uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Your file is read inside your own browser and stays on your device."}},{"@type":"Question","name":"Can I show the slides on a TV or projector?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap Present for full screen, or TV screen to open the slides in a second window you can drag to the TV while you control them from the laptop. Arrow keys, Space and most presentation clickers work. There is also a 4:3 shape for older projectors."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Agapay","item":"https://agapay.dunong.org/"},{"@type":"ListItem","position":2,"name":"Sermon Verse Slides","item":"https://agapay.dunong.org/sermon-slides/"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm helper for a busy pastor on a Saturday night; the verses are the star.
+   IDEA: a church sound-booth desk: the screen preview on the gold mat, the run sheet beside it.
+   COLOUR and TYPE: Dunong Agapay gold #e3c786 mat, deep warm-brown ink; Outfit for the interface, Lora for Scripture.
+   LAYOUT: preview first (sticky on wide screens), steps column beside; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17);--bad:light-dark(#a3261b,#ff9b8f)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.top p{margin:0;color:var(--soft);flex:1 1 320px}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}.made:hover{color:var(--acd)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}.nosign li::before{content:'\2713';font-weight:800;color:light-dark(#2f7a3a,#8fd39a)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static!important;min-height:0!important}}
+.pv{background:var(--mat);padding:clamp(16px,3vw,32px);position:sticky;top:0;min-height:60vh}
+#pvc{display:block;width:100%;height:auto;background:#000;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 40px -12px rgba(58,46,18,.55);cursor:pointer}
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 10px}
+.nav span{font-weight:600;color:#2b2414;min-width:8em;text-align:center}
+.thumbs{position:relative;display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.thumbs button{flex:none;padding:0;min-height:0;border:2px solid transparent;border-radius:5px;background:none;scroll-snap-align:center;line-height:0}
+.thumbs button[aria-current=true]{border-color:#2b2414}
+.thumbs canvas{width:112px;height:auto;border-radius:3px;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+button:disabled{opacity:.5;cursor:default}
+.pv button{border-color:rgba(58,46,18,.2);background:#fff;color:#3a2e12}
+.pv .pri,.form .pri{background:#3a2e12;color:#fff;border-color:#3a2e12;font-weight:600}
+@media(prefers-color-scheme:dark){.form .pri{background:var(--ac);color:#2b2414;border-color:var(--ac)}.nav span,.msg,.tip{color:#f4eee0!important}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
+.msg{min-height:1.5em;margin:10px 0 0;font-size:14.5px;color:#2b2414;font-weight:600;text-align:center}
+.tip{margin:8px auto 0;max-width:52ch;font-size:13.5px;color:#3a2e12;text-align:center}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#14563c}.live::before{content:'';width:9px;height:9px;border-radius:50%;background:#1f9d55}
+.form{padding:clamp(16px,3vw,32px) max(3vw,16px) 60px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 22px}
+fieldset:first-child{border-top:0;padding-top:0}
+legend{font-weight:700;font-size:18px;padding:0;display:flex;gap:10px;align-items:center}
+legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#2b2414;font-size:14px}
+label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(--soft)}
+input:not([type=checkbox]):not([type=color]):not([type=radio]):not([type=file]),select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--acd)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13.5px;color:var(--soft);margin:6px 0 0}
+.drop{position:relative;display:flex;align-items:center;gap:14px;margin-top:8px;padding:16px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;background:var(--card);font-weight:600}
+.drop.over{border-color:var(--acd);background:light-dark(#fbf3df,#2a2214)}
+.drop svg{width:40px;height:40px;flex:none}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.count{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.empty{margin:12px 0 0;color:var(--soft)}
+ol.items{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.it.off{opacity:.62}
+.it>input[type=checkbox]{width:24px;height:24px;margin:11px 0 0;accent-color:var(--acd)}
+.it .q{margin-top:0!important;font-weight:700;font-size:17px!important;padding:8px 10px!important;min-height:40px!important}
+.it .q.badq{border-color:var(--bad)!important}
+.it .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.it .tags span{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#5a4512,#f1dfb2)}
+.it .tags span.warn{background:light-dark(#fde6e3,#4a1f1a);color:var(--bad)}
+.it .ptx{margin:6px 0 0;font:15px/1.45 Lora,Georgia,serif;color:var(--ink)}
+.it .ctx{margin:4px 0 0;font-size:13px;color:var(--soft)}
+.it .ctx mark{background:light-dark(#f3dfa8,#5a4818);color:inherit;border-radius:3px;padding:0 2px}
+.it details{margin-top:6px}
+.it summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--acd);min-height:32px;display:flex;align-items:center}
+.it details textarea{min-height:110px;font:15px/1.45 Lora,Georgia,serif}
+.it details a{color:var(--acd);font-weight:600;font-size:14px}
+.it .bad{color:var(--bad);font-size:14px;font-weight:600;margin:6px 0 0}
+.mv{display:flex;flex-direction:column;gap:4px}
+.mv button{min-height:34px;width:38px;padding:0;font-size:16px;line-height:1}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button{font-size:14px;min-height:40px;padding:6px 14px}
+.opts button[aria-pressed=true]{border:2px solid var(--ink);font-weight:700}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.sw button{width:52px;height:34px;min-height:0;padding:0;border-radius:8px;border:2px solid var(--line);font:700 15px Lora,serif}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.bgrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.bgrow img{width:80px;height:45px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.own{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.own h3{margin:0;font-size:15.5px}
+.iab{margin:0 max(4vw,16px) 12px;padding:12px 14px;border:2px solid var(--ac);border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.iab p{margin:0;flex:1 1 260px}
+.about{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line);max-width:1240px}
+.about h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
+.about h3{font-size:18px;margin:22px 0 4px}
+.about p,.about li{max-width:68ch;color:var(--soft)}
+.about ol{padding-left:1.3em}
+.about a{color:var(--acd);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+.lfoot a{color:var(--acd)}
+#stage{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;cursor:none;touch-action:none}
+#stage canvas{display:block}
+#stage .hud{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;opacity:0;transition:opacity .3s;cursor:default}
+#stage:hover .hud,#stage .hud:focus-within{opacity:1}
+#stage .hud button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25);min-height:40px}
+body.tv>*:not(#stage){display:none!important}
+body.tv #stage .hud{display:none}
+.tvwait{position:fixed;inset:0;display:grid;place-items:center;color:#bbb;font:20px/1.5 Outfit,system-ui,sans-serif;text-align:center;padding:24px}
+@media(prefers-reduced-motion:reduce){#stage .hud{transition:none}}
+</style>
+<!--lan--><!--/lan-->
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">‹ Dunong Agapay</a>
+  <h1 data-t="h1">Free Sermon Verse Slides</h1>
+  <p data-t="intro">Upload your sermon and get a slide for every Bible verse in it, in order. The verses are found for you. Show them on the church TV or projector, or download PowerPoint or PDF.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
+  <ul class="nosign" aria-label="No sign-up needed"><li data-t="ns1">No sign-up</li><li data-t="ns2">No account</li><li data-t="ns3">No password to remember</li></ul>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+<div class="iab" id="iab" hidden><p id="iabTxt"></p><button type="button" id="iabCopy"></button></div>
+
+<main class="wrap">
+  <section class="pv" aria-label="Slides preview">
+    <canvas id="pvc" width="960" height="540" aria-label="Preview of the current slide"></canvas>
+    <div class="nav"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="pos"></span><button type="button" id="next" aria-label="Next slide">›</button></div>
+    <div class="thumbs" id="thumbs" aria-label="All slides"></div>
+    <div class="acts">
+      <button type="button" class="pri" id="present" data-t="present">Present</button>
+      <button type="button" id="tvBtn" data-t="tv">TV screen</button>
+      <button type="button" id="pptx" data-t="pptx">Download PowerPoint</button>
+      <button type="button" id="pdf" data-t="pdf">Download PDF</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="tip"><span id="live" class="live" hidden></span> <span data-t="tvH">Laptop connected to a TV? Tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from here or with a clicker.</span></p>
+    <p class="tip" data-t="keys">While presenting: → or Space for next, ← for back, B for a black screen, Esc to stop.</p>
+  </section>
+
+  <form class="form" onsubmit="return false">
+    <fieldset>
+      <legend><b>1</b><span data-t="s1">Your sermon</span></legend>
+      <label class="drop" id="drop">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 4h15l8 8v24H9z" fill="#fff" stroke="#8a6516" stroke-width="2"/><path d="M24 4v8h8" fill="none" stroke="#8a6516" stroke-width="2"/><path d="M14 20h12M14 25h12M14 30h8" stroke="#c9b07a" stroke-width="2"/></svg>
+        <span id="dropTxt" data-t="drop">Choose your sermon file, or drop it here</span>
+        <input type="file" id="file" accept=".docx,.pdf,.odt,.txt,.md,.text,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,text/plain">
+      </label>
+      <p class="hint" data-t="fileH">Word (.docx), PDF, OpenDocument (.odt) or a text file. Using Google Docs? Click File › Download › Microsoft Word (.docx), or copy everything and paste it below.</p>
+      <label class="f" for="text" data-t="pasteL">Or paste your sermon here</label>
+      <textarea id="text" spellcheck="false"></textarea>
+      <div class="row"><button type="button" class="pri" id="findBtn" data-t="find">Find the verses</button><button type="button" id="clearBtn" data-t="clear">Clear</button></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>2</b><span data-t="s2">Check the verses</span></legend>
+      <p class="hint" data-t="listH">Untick any verse you won’t show. Fix a reference by typing over it. They follow the order in your sermon; use ↑ ↓ to move them.</p>
+      <p class="count" id="count" hidden></p>
+      <p class="empty" id="empty" data-t="none">No verses yet. Upload or paste your sermon, then tap “Find the verses”.</p>
+      <ol class="items" id="items"></ol>
+      <div class="add">
+        <div><label class="f" for="addQ" data-t="addL">Add a verse</label><input id="addQ" data-tp="addP" placeholder="e.g. Romans 8:28 or Juan 3:16" autocomplete="off"></div>
+        <button type="button" id="addBtn" data-t="add">Add</button>
+      </div>
+      <p class="bad" id="addBad" hidden></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>3</b><span data-t="s3">Slides</span></legend>
+      <label class="f" for="ver" data-t="verL">Bible version</label>
+      <select id="ver"></select>
+      <label class="f" for="ver2" data-t="ver2L">Second version below (optional)</label>
+      <select id="ver2"></select>
+      <label class="f" data-t="sizeL">Text on each slide</label>
+      <div class="opts" id="sizeOpts"></div>
+      <label class="f" data-t="themeL">Colors</label>
+      <div class="sw" id="themes"></div>
+      <label class="f" data-t="fontL">Letters</label>
+      <div class="opts" id="fontOpts"></div>
+      <div class="pair">
+        <div><label class="f" data-t="alignL">Line up text</label><div class="opts" id="alignOpts"></div></div>
+        <div><label class="f" data-t="ratioL">Screen shape</label><div class="opts" id="ratioOpts"></div></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="nums"><span data-t="nums">Show verse numbers</span></label>
+      <label class="f" data-t="bgL">Background picture (optional)</label>
+      <div class="bgrow"><img id="bgImg" alt="" hidden><button type="button" id="bgBtn" data-t="bgAdd">Choose a picture</button><button type="button" id="bgRm" data-t="bgRm" hidden>Remove picture</button><input type="file" id="bgFile" accept="image/*" hidden></div>
+      <p class="hint" data-t="bgH">A dark layer is added over it so the words stay easy to read.</p>
+
+      <label class="chk"><input type="checkbox" id="titleOn"><span data-t="titleOn">Add a title slide</span></label>
+      <div id="titleBox">
+        <label class="f" for="tTitle" data-t="titleL">Sermon title</label><input id="tTitle">
+        <div class="pair">
+          <div><label class="f" for="tSpk" data-t="spkL">Preacher</label><input id="tSpk"></div>
+          <div><label class="f" for="tDate" data-t="dateL">Date</label><input id="tDate"></div>
+        </div>
+      </div>
+
+      <div class="own">
+        <h3 data-t="ownT">Your own Bible version (NKJV and others)</h3>
+        <p class="hint" data-t="ownP">For any verse in step 2, tap “Use my own text” and paste it from your Bible. Name the version and its copyright line here; the line is shown on the last slide.</p>
+        <label class="f" for="ownName" data-t="ownNameL">Version name</label><input id="ownName" placeholder="NKJV">
+        <label class="f" for="ownCredit" data-t="ownCreditL">Copyright line</label><textarea id="ownCredit" style="min-height:80px"></textarea>
+        <p class="hint" data-t="ownCreditH">For NKJV this line is required, and it is filled in for you.</p>
+      </div>
+      <div class="row"><button type="button" id="resetBtn" data-t="reset">Start over</button></div>
+      <p class="hint" data-t="keep">Your sermon and settings stay on this device only, so they are still here next time.</p>
+    </fieldset>
+  </form>
+</main>
+
+<section class="about" aria-labelledby="ab-h">
+  <h2 id="ab-h">Bible verse slides from your sermon, in a few minutes</h2>
+  <div class="cols">
+    <div>
+      <p>Many small churches have one pastor who also prepares the screen for Sunday. Typing every verse into PowerPoint takes an hour. This tool reads your sermon, finds every Bible reference in it and makes one clean, easy-to-read slide for each, in the same order you will preach them.</p>
+      <h3>How to use it</h3>
+      <ol>
+        <li>Upload your sermon (Word, PDF or text), or paste it.</li>
+        <li>Check the list of verses. Untick the ones you won’t show, fix any reference, or add one that was missed.</li>
+        <li>Pick the Bible version, the colors and the size of the letters.</li>
+        <li>Tap Present on the laptop connected to the TV or projector, or download PowerPoint or PDF.</li>
+      </ol>
+      <h3>Which references are found</h3>
+      <p>English and Tagalog book names and their short forms: John 3:16, Jn 3:16-18, 1 Cor. 13:4-7, Rom 8:28, 31; 12:1-2, Psalm 23, Juan 3:16, Mga Gawa 2:38, 1 Corinto 13:4. A short “v. 17” or “verse 17” right after a reference is found too. Whole chapters are listed but only ticked when they are short.</p>
+    </div>
+    <div>
+      <h3>Bible versions</h3>
+      <p>Built in: the King James Version, the Berean Standard Bible (clear modern English) and Ang Biblia 1905 (Tagalog), all free to use. You can show two at once, for example English with Tagalog below it.</p>
+      <h3>Using the NKJV, NIV or another version</h3>
+      <p>Those versions are copyrighted, so they cannot be built into a free tool. You can still use them: paste the verses from your own Bible for each reference, and add the version’s copyright line. The NKJV publisher lets churches quote a limited number of verses without written permission when its copyright line is shown, and the line is filled in for you.</p>
+      <h3>Is my sermon uploaded?</h3>
+      <p>No. Your file is read inside your browser and never leaves your device. There is no sign-up, no account and no password.</p>
+      <p>Need more tools for Sunday? Try the <a href="/bible-illustrations/">free Bible illustrations for kids</a>, the <a href="/certificate/">Certificate Maker</a> and the <a href="/raffle/">Raffle Draw</a>.</p>
+    </div>
+  </div>
+</section>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+
+<div id="stage" hidden><canvas id="stc"></canvas><div class="tvwait" id="tvWait" hidden></div><div class="hud"><button type="button" id="hPrev">‹</button><button type="button" id="hBlack">B</button><button type="button" id="hNext">›</button><button type="button" id="hExit">✕</button></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='sermonslides-v1',BKEY='sermonslides-bg',LKEY='sermonslides-lang';
+const TVMODE=location.hash==='#tv';
+
+/* ---------- Bible versions ---------- */
+const VERS={
+  kjv:{a:'KJV',n:'King James Version',f:'kjv',tl:false,credit:'King James Version (public domain)'},
+  bsb:{a:'BSB',n:'Berean Standard Bible',f:'bsb',tl:false,credit:'Berean Standard Bible (public domain)'},
+  ab:{a:'Ang Biblia',n:'Ang Biblia 1905',f:'abtag1905',tl:true,credit:'Ang Biblia 1905, Philippine Bible Society (public domain)'}};
+const NKJV_CREDIT='Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.';
+
+/* ---------- Books: English name | Tagalog name | number | aliases (_ = space) ---------- */
+const BK=`Genesis|Genesis||genesis gen ge gn
+Exodus|Exodo||exodus exod exo ex exodo
+Leviticus|Levitico||leviticus lev le lv levitico
+Numbers|Mga Bilang||numbers num nu nm bilang mga_bilang
+Deuteronomy|Deuteronomio||deuteronomy deut deu dt deuteronomio
+Joshua|Josue||joshua josh jos jsh josue
+Judges|Mga Hukom||judges judg jdg jdgs hukom mga_hukom
+Ruth|Ruth||ruth rut ru
+Samuel|Samuel|1|samuel sam sa sm
+Samuel|Samuel|2|samuel sam sa sm
+Kings|Hari|1|kings kgs ki hari mga_hari
+Kings|Hari|2|kings kgs ki hari mga_hari
+Chronicles|Cronica|1|chronicles chron chr cronica cronicas kronika
+Chronicles|Cronica|2|chronicles chron chr cronica cronicas kronika
+Ezra|Ezra||ezra ezr esdras
+Nehemiah|Nehemias||nehemiah neh ne nehemias
+Esther|Ester||esther esth est es ester
+Job|Job||job jb
+Psalm|Awit||psalms psalm psa ps pss psm awit mga_awit salmo salmos
+Proverbs|Kawikaan||proverbs prov pro prv pr kawikaan mga_kawikaan
+Ecclesiastes|Mangangaral||ecclesiastes eccles eccl ecc ec qoh eclesiastes mangangaral ang_mangangaral
+Song of Solomon|Awit ni Solomon||song_of_solomon song_of_songs songs_of_solomon song_of_sol canticles sos awit_ni_solomon awit_ni_salomon awit_ng_mga_awit ang_awit_ng_mga_awit
+Isaiah|Isaias||isaiah isa is isaias
+Jeremiah|Jeremias||jeremiah jer je jr jeremias
+Lamentations|Panaghoy||lamentations lam panaghoy mga_panaghoy
+Ezekiel|Ezekiel||ezekiel ezek eze ezk ezequiel
+Daniel|Daniel||daniel dan da dn
+Hosea|Oseas||hosea hos ho oseas
+Joel|Joel||joel jl
+Amos|Amos||amos am
+Obadiah|Obadias||obadiah obad ob obadias
+Jonah|Jonas||jonah jon jnh jonas
+Micah|Mikas||micah mic mc mikas miqueas
+Nahum|Nahum||nahum nah
+Habakkuk|Habacuc||habakkuk hab hb habacuc
+Zephaniah|Sofonias||zephaniah zeph zep zp sofonias
+Haggai|Hagai||haggai hag hg hagai hageo
+Zechariah|Zacarias||zechariah zech zec zc zacarias
+Malachi|Malakias||malachi mal ml malakias malaquias
+Matthew|Mateo||matthew matt mat mt mateo
+Mark|Marcos||mark mrk mk mr marcos markos
+Luke|Lucas||luke luk lk lucas lukas
+John|Juan||john joh jhn jn juan
+Acts|Mga Gawa||acts act ac mga_gawa gawa gawa_ng_mga_apostol mga_gawa_ng_mga_apostol
+Romans|Roma||romans rom ro rm roma taga-roma mga_taga-roma
+Corinthians|Corinto|1|corinthians cor co corinto korinto taga-corinto mga_taga-corinto
+Corinthians|Corinto|2|corinthians cor co corinto korinto taga-corinto mga_taga-corinto
+Galatians|Galacia||galatians gal ga galacia taga-galacia mga_taga-galacia
+Ephesians|Efeso||ephesians eph ephes efeso taga-efeso mga_taga-efeso
+Philippians|Filipos||philippians phil php filipos taga-filipos mga_taga-filipos
+Colossians|Colosas||colossians col colosas taga-colosas mga_taga-colosas
+Thessalonians|Tesalonica|1|thessalonians thess thes th tesalonica taga-tesalonica mga_taga-tesalonica
+Thessalonians|Tesalonica|2|thessalonians thess thes th tesalonica taga-tesalonica mga_taga-tesalonica
+Timothy|Timoteo|1|timothy tim ti tm timoteo kay_timoteo
+Timothy|Timoteo|2|timothy tim ti tm timoteo kay_timoteo
+Titus|Tito||titus tit tito kay_tito
+Philemon|Filemon||philemon philem phm phlm filemon kay_filemon
+Hebrews|Hebreo||hebrews heb hebreo mga_hebreo
+James|Santiago||james jas jm santiago
+Peter|Pedro|1|peter pet pe pt pedro
+Peter|Pedro|2|peter pet pe pt pedro
+John|Juan|1|john joh jhn jn juan
+John|Juan|2|john joh jhn jn juan
+John|Juan|3|john joh jhn jn juan
+Jude|Judas||jude jud jd judas
+Revelation|Pahayag||revelation revelations rev re rv pahayag apocalipsis apocalypse`;
+const BOOKS=BK.split('\n').map(l=>{const[en,tl,n,al]=l.split('|');return{en,tl,n:+n||0,al:al.split(' ')}});
+const AL={};
+BOOKS.forEach((b,i)=>b.al.forEach(a=>{const k=a.replace(/_/g,' ');const m=AL[k]||(AL[k]={});if(b.n)m[b.n]=i;else m.p=i}));
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const ALT=Object.keys(AL).sort((a,b)=>b.length-a.length).map(k=>esc(k).replace(/ /g,'\\s+').replace(/-/g,'[-\\s]?')).join('|');
+const RX=new RegExp('(?:([123])(?:st|nd|rd)?\\s*|(iii|ii|i|first|second|third|unang|una|ikalawang|ikalawa|ikatlong|ikatlo|ika-?[23])\\s+)?('+ALT+')\\.?(?:\\s*(?:chapter|ch\\.|kabanata|kab\\.))?\\s*(\\d{1,3})(?!\\d)','gi');
+const NUMW={'1':1,'2':2,'3':3,i:1,ii:2,iii:3,first:1,second:2,third:3,una:1,unang:1,ikalawa:2,ikalawang:2,'ika-2':2,ika2:2,ikatlo:3,ikatlong:3,'ika-3':3,ika3:3};
+const NOCH=new Set(['tito','bilang','gawa','hukom','mark','job','numbers','judges','acts','act','amos','joel','song','mga gawa','daniel','ruth','esther','ester','james','jude','judas','santiago']);
+const isL=ch=>!!ch&&/[\p{L}\p{N}]/u.test(ch);
+const R_V=/\s*(?::|\.(?=\d)|,?\s*(?:verses?|vv?\.?|vs\.?|talata|tal\.|t\.)\s*)\s*(\d{1,3})[abcf]?(?!\d)/iy;
+const R_RG=/\s*(?:-|–|—|‐|to\s|hanggang(?:\s+sa)?\s)\s*(\d{1,3})(?:\s*[:.]\s*(\d{1,3}))?[abcf]?(?!\d)/iy;
+const R_CC=/\s*[;,]\s*(\d{1,3})\s*[:.]\s*(\d{1,3})[abcf]?(?!\d)/y;
+const R_VV=/\s*(?:,|&|and\s|at\s)\s*(\d{1,3})[abcf]?(?![\d:]|\.\d|\s*[\p{L}]{2})/iuy;
+const R_TAG=/\s*\(?\s*(NKJV|KJV|NIV|ESV|NLT|NASB|CSB|HCSB|AMP|MSG|BSB|MBB|MBBTAG|ADB|ASND|RTPV|ABTAG|NRSV|RSV|GNT|TLB|NCV|CEV|WEB|ASV)\b\)?/y;
+const R_SV=/(verses?|vv?\.?|vs\.?|talata|tal\.)\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?(?![\d:])/gi;
+
+let DATA=null; /* the loaded primary Bible gives chapter and verse counts; all three have the same shape */
+const NCH=b=>DATA?DATA[b].length:150;
+const NV=(b,c)=>DATA&&DATA[b]&&DATA[b][c-1]?DATA[b][c-1].length:0;
+
+function okSeg(s){
+  if(s.c1<1||s.c1>NCH(s.b)||s.v1<1||s.v1>NV(s.b,s.c1))return false;
+  if(s.c2<s.c1||s.c2>NCH(s.b))return false;
+  if(s.c2===s.c1&&s.v2<s.v1)return false;
+  s.v2=Math.min(s.v2,NV(s.b,s.c2));return s.v2>=1;
+}
+/* parse one book reference starting after its chapter number */
+function spec(tx,p,b,c,single){
+  const at=re=>{re.lastIndex=p;const r=re.exec(tx);if(r)p=re.lastIndex;return r};
+  const segs=[];let cc=c,chOnly=false;
+  let r=at(R_V);
+  if(!r&&single){let v1=c,v2=c;const g=at(R_RG);if(g&&!g[2])v2=+g[1];segs.push({b,c1:1,v1,c2:1,v2});cc=1}
+  else if(!r){chOnly=true;segs.push({b,c1:c,v1:1,c2:c,v2:NV(b,c)||1})}
+  else{let v1=+r[1],c2=c,v2=v1;const g=at(R_RG);if(g){if(g[2]){c2=+g[1];v2=+g[2]}else v2=+g[1]}segs.push({b,c1:c,v1,c2,v2});cc=c2}
+  if(!chOnly)for(;;){
+    const keep=p;
+    let m=at(R_CC);
+    if(m){cc=+m[1];let v1=+m[2],c2=cc,v2=v1;const g=at(R_RG);if(g){if(g[2]){c2=+g[1];v2=+g[2]}else v2=+g[1]}const s={b,c1:cc,v1,c2,v2};if(okSeg(s)){segs.push(s);cc=c2;continue}p=keep;break}
+    m=at(R_VV);
+    if(m){let v1=+m[1],v2=v1;const g=at(R_RG);if(g&&!g[2])v2=+g[1];const s={b,c1:cc,v1,c2:cc,v2};if(v1>segs[segs.length-1].v2||cc!==segs[segs.length-1].c2){if(okSeg(s)){segs.push(s);continue}}p=keep;break}
+    break;
+  }
+  let tag='';R_TAG.lastIndex=p;const tg=R_TAG.exec(tx);if(tg){tag=tg[1];p=R_TAG.lastIndex}
+  return{segs,end:p,chOnly,tag};
+}
+function parseRefs(tx,loose){
+  tx=tx.replace(/[\u00a0\u2009\u202f]/g,' ');
+  const out=[];RX.lastIndex=0;let m;
+  while((m=RX.exec(tx))){
+    const all=m[0];let start=m.index;
+    let pre=m[1]||m[2]||'';let pl=0;
+    if(pre){pl=(m[1]?all.match(/^[123](?:st|nd|rd)?\s*/i):all.match(/^\S+\s+/))[0].length}
+    const key=m[3].toLowerCase().replace(/\s+/g,' ').replace(/taga[-\s]?/,'taga-');
+    const ent=AL[key];if(!ent){RX.lastIndex=m.index+1;continue}
+    let n=pre?NUMW[pre.toLowerCase()]:0,b;
+    if(n&&ent[n]!==undefined){b=ent[n]}
+    else{if(ent.p===undefined){RX.lastIndex=m.index+1;continue}b=ent.p;start+=pl;pre=''}
+    if(isL(tx[start-1])){RX.lastIndex=m.index+1;continue}
+    const aliasTxt=tx.slice(m.index+pl,m.index+pl+m[3].length);
+    const short=key.replace(/[\s-]/g,'').length<=3;
+    if(!loose&&short&&!pre&&aliasTxt[0]!==aliasTxt[0].toUpperCase()){continue}
+    const c=+m[4];const single=NCH(b)===1;
+    const sp=spec(tx,RX.lastIndex,b,c,single);
+    if(sp.chOnly){
+      const cap=pre||aliasTxt[0]===aliasTxt[0].toUpperCase();
+      if(!loose&&(!cap||NOCH.has(key)||(short&&!['ps','psa','pss'].includes(key)))){continue}
+    }
+    if(!okSeg(sp.segs[0])){continue}
+    out.push({segs:sp.segs,start,end:sp.end,chOnly:sp.chOnly,tag:sp.tag});
+    RX.lastIndex=sp.end;
+  }
+  return out;
+}
+function findAll(tx){
+  const refs=parseRefs(tx);
+  /* short follow-ups such as "v. 17" or "verse 17", using the chapter of the reference before them */
+  R_SV.lastIndex=0;let m;const extra=[];
+  while((m=R_SV.exec(tx))){
+    const i=m.index;if(isL(tx[i-1]))continue;
+    if(refs.some(r=>i>=r.start&&i<r.end))continue;
+    let prev=null;for(const r of refs){if(r.start<i)prev=r;else break}
+    if(!prev)continue;
+    const ls=prev.segs[prev.segs.length-1];const s={b:ls.b,c1:ls.c2,v1:+m[2],c2:ls.c2,v2:m[3]?+m[3]:+m[2]};
+    if(!okSeg(s))continue;
+    extra.push({segs:[s],start:i,end:i+m[0].length,same:true});
+  }
+  return refs.concat(extra).sort((a,b)=>a.start-b.start);
+}
+
+/* ---------- references to text ---------- */
+const bname=(b,tl)=>{const B=BOOKS[b];return(B.n?B.n+' ':'')+(tl?B.tl:B.en)};
+function fmtSegs(segs,tl){
+  let out='',lastB=-1,lastC=-1;
+  segs.forEach((s,i)=>{
+    const whole=s.c1===s.c2&&s.v1===1&&s.v2===NV(s.b,s.c1)&&s.whole;
+    let part;
+    if(s.b!==lastB){part=(i?'; ':'')+bname(s.b,tl)+' '+s.c1+(whole?'':':'+s.v1)}
+    else if(s.c1!==lastC){part='; '+s.c1+':'+s.v1}
+    else part=', '+s.v1;
+    if(!whole&&(s.c2!==s.c1||s.v2!==s.v1))part+='-'+(s.c2!==s.c1?s.c2+':':'')+s.v2;
+    out+=part;lastB=s.b;lastC=s.c2;
+  });
+  return out;
+}
+function versesOf(segs){
+  const out=[];
+  segs.forEach(s=>{for(let c=s.c1;c<=s.c2;c++){const a=c===s.c1?s.v1:1,z=c===s.c2?s.v2:NV(s.b,c);for(let v=a;v<=z;v++)out.push({b:s.b,c,v})}});
+  return out;
+}
+/* consecutive verses of one slide back into a short reference */
+function fmtVerses(vs,tl){
+  if(!vs.length)return'';
+  const segs=[];let cur=null;
+  vs.forEach(x=>{if(cur&&x.b===cur.b&&((x.c===cur.c2&&x.v===cur.v2+1)||(x.c===cur.c2&&x.v===cur.v2))){cur.v2=x.v}else if(cur&&x.b===cur.b&&x.c===cur.c2+1&&x.v===1&&cur.v2===NV(cur.b,cur.c2)){cur.c2=x.c;cur.v2=1}else{cur={b:x.b,c1:x.c,v1:x.v,c2:x.c,v2:x.v};segs.push(cur)}});
+  return fmtSegs(segs,tl);
+}
+
+/* ---------- state ---------- */
+const def=()=>({text:'',items:[],ver:'kjv',ver2:'',size:'normal',theme:'night',font:'serif',align:'center',ratio:'16:9',nums:true,
+  titleOn:false,tTitle:'',tSpk:'',tDate:'',ownName:'NKJV',ownCredit:NKJV_CREDIT});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign(def(),S||{});
+if(!VERS[S.ver])S.ver='kjv';
+let bgData=null;try{bgData=localStorage.getItem(BKEY)}catch(e){}
+let bgImg=null;
+let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)};
+const msg=t=>{$('msg').textContent=t||''};
+let uid=Date.now();const nid=()=>'i'+(uid++).toString(36);
+
+/* ---------- text ---------- */
+const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a slide for every Bible verse in it, in order. The verses are found for you. Show them on the church TV or projector, or download PowerPoint or PDF.',
+ ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
+ present:'Present',tv:'TV screen',pptx:'Download PowerPoint',pdf:'Download PDF',
+ tvH:'Laptop connected to a TV? Tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from here or with a clicker.',
+ keys:'While presenting: → or Space for next, ← for back, B for a black screen, Esc to stop.',
+ s1:'Your sermon',drop:'Choose your sermon file, or drop it here',fileH:'Word (.docx), PDF, OpenDocument (.odt) or a text file. Using Google Docs? Click File › Download › Microsoft Word (.docx), or copy everything and paste it below.',
+ pasteL:'Or paste your sermon here',find:'Find the verses',clear:'Clear',
+ s2:'Check the verses',listH:'Untick any verse you won’t show. Fix a reference by typing over it. They follow the order in your sermon; use ↑ ↓ to move them.',
+ none:'No verses yet. Upload or paste your sermon, then tap “Find the verses”.',addL:'Add a verse',addP:'e.g. Romans 8:28 or Juan 3:16',add:'Add',
+ s3:'Slides',verL:'Bible version',ver2L:'Second version below (optional)',none2:'None',sizeL:'Text on each slide',
+ sz:{big:'Less text, bigger letters',normal:'Normal',more:'More text, smaller letters'},themeL:'Colors',fontL:'Letters',fonts:{serif:'Classic',sans:'Clean',bold:'Bold'},
+ alignL:'Line up text',al:{center:'Center',left:'Left'},ratioL:'Screen shape',ratios:{'16:9':'Wide TV (16:9)','4:3':'Projector (4:3)'},
+ nums:'Show verse numbers',bgL:'Background picture (optional)',bgAdd:'Choose a picture',bgRm:'Remove picture',bgH:'A dark layer is added over it so the words stay easy to read.',
+ titleOn:'Add a title slide',titleL:'Sermon title',spkL:'Preacher',dateL:'Date',
+ ownT:'Your own Bible version (NKJV and others)',ownP:'For any verse in step 2, tap “Use my own text” and paste it from your Bible. Name the version and its copyright line here; the line is shown on the last slide.',
+ ownNameL:'Version name',ownCreditL:'Copyright line',ownCreditH:'For NKJV this line is required, and it is filled in for you.',
+ reset:'Start over',keep:'Your sermon and settings stay on this device only, so they are still here next time.',resetQ:'Remove the sermon and all the verses and start over?',
+ found:(n,k)=>n+(n===1?' verse found':' verses found')+' · '+k+' will be shown',whole:n=>'Whole chapter ('+n+' verses)',rep:'Repeated in your sermon',said:v=>'Your sermon says '+v,same:'Same chapter as the verse before',
+ own:'Use my own text (NKJV and other versions)',ownUse:'Show this text on the slide',ownH:'Paste the verses as they are in your Bible. Keep the verse numbers if you can, so each verse goes on the right slide.',gw:v=>'Open in Bible Gateway ('+v+') ›',ownOn:v=>'Your own text ('+v+')',
+ bad:'Can’t find this verse. Check the book, chapter and verse.',up:'Move up',down:'Move down',del:'Remove',
+ pos:(i,n)=>'Slide '+i+' of '+n,empty:'Your verse slides will show here',emptySub:'Upload or paste your sermon to begin',
+ loading:'Loading the Bible…',reading:'Reading your file…',noText:'No text was found in this file. If it is a scanned PDF, copy the text and paste it instead.',
+ docOld:'Old .doc files can’t be read. Open it in Word or Google Docs and save it as .docx, or copy the text and paste it.',err:'Something went wrong. Please try again.',
+ netErr:'Couldn’t load the Bible. Check your internet connection and try again.',saved:n=>'Downloaded '+n,making:'Making the file…',noSlides:'There are no slides yet.',
+ tvOn:'TV screen connected',blocked:'Your browser blocked the new window. Allow pop-ups for this site, then try again.',tvWait:'Waiting for the slides…\nKeep the Sermon Verse Slides page open in the other window.',
+ nothing:'No Bible verses were found. Check that the references look like “John 3:16”, or add them in step 2.',scrip:'Scripture',cont:'(continued)',
+ iab:['You’re viewing this inside an app like Facebook or Messenger, where downloads often don’t work. Tap ⋯ or ⋮ at the top, then “Open in browser” (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.']},
+ tl:{h1:'Libreng Sermon Verse Slides',intro:'I-upload ang sermon mo at may slide na ang bawat Bible verse na nasa sermon, ayon sa pagkakasunod. Kusa nitong hahanapin ang verses. Ipakita sa church TV o projector, o i-download bilang PowerPoint o PDF.',
+ ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',
+ present:'Ipakita',tv:'TV screen',pptx:'I-download ang PowerPoint',pdf:'I-download ang PDF',
+ tvH:'Nakakonekta ang laptop sa TV? I-tap ang “TV screen”, i-drag ang bagong window papunta sa TV at gawing full screen. Kontrolin ang slides dito o gamit ang clicker.',
+ keys:'Habang nagpapakita: → o Space para sa susunod, ← para bumalik, B para sa itim na screen, Esc para huminto.',
+ s1:'Ang sermon mo',drop:'Piliin ang sermon file mo, o i-drop dito',fileH:'Word (.docx), PDF, OpenDocument (.odt) o text file. Google Docs ang gamit mo? I-click ang File › Download › Microsoft Word (.docx), o kopyahin lahat at i-paste sa ibaba.',
+ pasteL:'O i-paste dito ang sermon mo',find:'Hanapin ang verses',clear:'Burahin',
+ s2:'Tingnan ang verses',listH:'Alisin ang check sa verse na hindi mo ipapakita. Para ayusin ang reference, i-type ulit. Sinusunod nila ang ayos sa sermon mo; gamitin ang ↑ ↓ para ilipat.',
+ none:'Wala pang verse. I-upload o i-paste ang sermon mo, tapos i-tap ang “Hanapin ang verses”.',addL:'Magdagdag ng verse',addP:'hal. Roma 8:28 o John 3:16',add:'Idagdag',
+ s3:'Slides',verL:'Bible version',ver2L:'Pangalawang version sa ibaba (kung gusto)',none2:'Wala',sizeL:'Dami ng text sa bawat slide',
+ sz:{big:'Kaunting text, malalaking letra',normal:'Katamtaman',more:'Mas maraming text, mas maliit na letra'},themeL:'Kulay',fontL:'Letra',fonts:{serif:'Classic',sans:'Simple',bold:'Makapal'},
+ alignL:'Ayos ng text',al:{center:'Gitna',left:'Kaliwa'},ratioL:'Hugis ng screen',ratios:{'16:9':'Malapad na TV (16:9)','4:3':'Projector (4:3)'},
+ nums:'Ipakita ang verse numbers',bgL:'Background na larawan (kung gusto)',bgAdd:'Pumili ng larawan',bgRm:'Alisin ang larawan',bgH:'May dagdag na madilim na layer sa ibabaw para madaling mabasa ang mga salita.',
+ titleOn:'Magdagdag ng title slide',titleL:'Pamagat ng sermon',spkL:'Mangangaral',dateL:'Petsa',
+ ownT:'Sarili mong Bible version (NKJV at iba pa)',ownP:'Sa kahit anong verse sa step 2, i-tap ang “Gamitin ang sarili kong text” at i-paste mula sa Bible mo. Ilagay dito ang pangalan ng version at ang copyright line nito; makikita ang line sa huling slide.',
+ ownNameL:'Pangalan ng version',ownCreditL:'Copyright line',ownCreditH:'Kailangan ang line na ito para sa NKJV, at nakalagay na ito para sa iyo.',
+ reset:'Magsimula ulit',keep:'Nasa device mo lang ang sermon at settings mo, kaya nandito pa rin sa susunod.',resetQ:'Burahin ang sermon at lahat ng verses at magsimula ulit?',
+ found:(n,k)=>n+' verse ang nahanap · '+k+' ang ipapakita',whole:n=>'Buong kabanata ('+n+' verses)',rep:'Naulit sa sermon mo',said:v=>v+' ang nakasulat sa sermon mo',same:'Kaparehong kabanata ng naunang verse',
+ own:'Gamitin ang sarili kong text (NKJV at iba pang version)',ownUse:'Ipakita ang text na ito sa slide',ownH:'I-paste ang verses gaya ng nasa Bible mo. Isama ang verse numbers kung kaya, para mapunta sa tamang slide ang bawat verse.',gw:v=>'Buksan sa Bible Gateway ('+v+') ›',ownOn:v=>'Sariling text ('+v+')',
+ bad:'Hindi mahanap ang verse na ito. Tingnan ang aklat, kabanata at talata.',up:'Iakyat',down:'Ibaba',del:'Alisin',
+ pos:(i,n)=>'Slide '+i+' ng '+n,empty:'Dito lalabas ang verse slides mo',emptySub:'I-upload o i-paste ang sermon mo para magsimula',
+ loading:'Kinukuha ang Bible…',reading:'Binabasa ang file mo…',noText:'Walang text na nakita sa file na ito. Kung scanned PDF ito, kopyahin ang text at i-paste na lang.',
+ docOld:'Hindi mabasa ang lumang .doc file. Buksan ito sa Word o Google Docs at i-save bilang .docx, o kopyahin ang text at i-paste.',err:'May nangyaring mali. Pakisubukan ulit.',
+ netErr:'Hindi makuha ang Bible. Tingnan ang internet connection mo at subukan ulit.',saved:n=>'Na-download ang '+n,making:'Ginagawa ang file…',noSlides:'Wala pang slides.',
+ tvOn:'Nakakonekta ang TV screen',blocked:'Hinarang ng browser ang bagong window. Payagan ang pop-ups para sa site na ito, tapos subukan ulit.',tvWait:'Hinihintay ang slides…\nHuwag isara ang Sermon Verse Slides page sa kabilang window.',
+ nothing:'Walang nahanap na Bible verse. Tingnan kung ganito ang ayos ng references: “John 3:16”, o idagdag sila sa step 2.',scrip:'Kasulatan',cont:'(karugtong)',
+ iab:['Nasa loob ka ng app gaya ng Facebook o Messenger, kung saan madalas hindi gumagana ang download. I-tap ang ⋯ o ⋮ sa itaas, tapos “Open in browser” (Chrome o Safari).','Kopyahin ang link','Na-copy na ang link. I-paste sa Chrome o Safari.']}};
+let LANG='en';try{LANG=localStorage.getItem(LKEY)||localStorage.getItem('idmaker-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
+const t=k=>TX[LANG][k];
+
+/* ---------- Bible loading ---------- */
+const BIB={};
+function bible(id){
+  if(!id||!VERS[id])return Promise.resolve(null);
+  if(!BIB[id])BIB[id]=fetch('/sermon-slides/bibles/'+VERS[id].f+'.json').then(r=>{if(!r.ok)throw new Error('http');return r.json()}).catch(e=>{delete BIB[id];throw e});
+  return BIB[id];
+}
+const LOADED={};
+async function ensureBibles(){
+  const ids=[S.ver,S.ver2].filter(Boolean);
+  const need=ids.filter(i=>!LOADED[i]);
+  if(need.length)msg(t('loading'));
+  try{for(const i of ids){LOADED[i]=await bible(i)}DATA=LOADED[S.ver];if(need.length)msg('');return true}
+  catch(e){msg(t('netErr'));return false}
+}
+const vtext=(id,b,c,v)=>{const B=LOADED[id];return B&&B[b]&&B[b][c-1]?(B[b][c-1][v-1]||''):''};
+
+/* ---------- reading files ---------- */
+const LIBS={};
+const load=src=>LIBS[src]||(LIBS[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete LIBS[src];no(new Error('load'))};document.head.append(s)}));
+async function readFile(f){
+  const name=(f.name||'').toLowerCase();
+  if(/\.doc$/.test(name))throw{u:'docOld'};
+  const buf=await f.arrayBuffer();
+  if(/\.docx$/.test(name)||/\.odt$/.test(name)){
+    await load('/sermon-slides/lib/jszip.min.js');
+    const z=await JSZip.loadAsync(buf);
+    const odt=/\.odt$/.test(name);
+    const xf=z.file(odt?'content.xml':'word/document.xml');if(!xf)throw{u:'noText'};
+    const d=new DOMParser().parseFromString(await xf.async('string'),'application/xml');
+    const out=[];
+    if(odt){const T='urn:oasis:names:tc:opendocument:xmlns:text:1.0';
+      for(const p of d.getElementsByTagNameNS(T,'*')){if(p.localName!=='p'&&p.localName!=='h')continue;
+        let s='';const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3)s+=c.nodeValue;else if(c.nodeType===1){if(c.localName==='s')s+=' '.repeat(+(c.getAttributeNS(T,'c')||1));else if(c.localName==='tab')s+='\t';else if(c.localName==='line-break')s+='\n';else if(c.localName!=='p'&&c.localName!=='h'&&c.localName!=='note')walk(c)}}};walk(p);out.push(s)}}
+    else{const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+      for(const p of d.getElementsByTagNameNS(W,'p')){let s='';const walk=n=>{for(const c of n.childNodes){if(c.nodeType!==1)continue;const l=c.localName;
+        if(l==='t')s+=c.textContent;else if(l==='tab')s+='\t';else if(l==='br'||l==='cr')s+='\n';else if(l==='noBreakHyphen')s+='-';else if(l!=='p'&&l!=='delText'&&l!=='instrText')walk(c)}};walk(p);out.push(s)}}
+    return out.join('\n');
+  }
+  if(/\.pdf$/.test(name)||f.type==='application/pdf'){
+    await load('/sermon-slides/lib/pdf.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='/sermon-slides/lib/pdf.worker.min.js';
+    const doc=await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise;let s='';
+    for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();s+=tc.items.map(x=>(x.str||'')+(x.hasEOL?'\n':'')).join('')+'\n'}
+    return s;
+  }
+  return new TextDecoder('utf-8').decode(buf);
+}
+
+/* ---------- finding the verses ---------- */
+function guessTitle(tx){
+  const ls=tx.split(/\n/).map(x=>x.trim()).filter(x=>x.length>1);const l=ls[0];
+  if(!l||ls.length<2||l.length>80||/[.?!,;]$/.test(l)||l.split(/\s+/).length>12)return'';
+  if(parseRefs(l).length)return'';
+  return l.replace(/^(title|pamagat|sermon)\s*:\s*/i,'');
+}
+async function find(){
+  if(!(await ensureBibles()))return;
+  const tx=S.text||'';
+  const found=findAll(tx);
+  const seen=new Set();
+  S.items=found.map(r=>{
+    const segs=r.segs.map(s=>Object.assign({},s,{whole:r.chOnly}));
+    const vk=versesOf(segs).map(x=>x.b+'.'+x.c+'.'+x.v);
+    const dup=vk.every(k=>seen.has(k));vk.forEach(k=>seen.add(k));
+    const n=vk.length;
+    const a=Math.max(0,r.start-70),z=Math.min(tx.length,r.end+70);
+    return{id:nid(),segs,q:fmtSegs(segs,false),on:!dup&&!(r.chOnly&&n>10),dup,chOnly:!!r.chOnly,same:!!r.same,tag:r.tag||'',own:'',useOwn:false,
+      ctx:[(a>0?'…':'')+tx.slice(a,r.start).replace(/\s+/g,' '),tx.slice(r.start,r.end).replace(/\s+/g,' '),tx.slice(r.end,z).replace(/\s+/g,' ')+(z<tx.length?'…':'')]};
+  });
+  if(!S.tTitle){const g=guessTitle(tx);if(g){S.tTitle=g;S.titleOn=true;syncForm()}}
+  idx=0;save();renderList();rebuild();
+  if(!S.items.length&&tx.trim())msg(t('nothing'));else msg('');
+}
+
+/* ---------- step 2 list ---------- */
+function renderList(){
+  const ol=$('items');ol.textContent='';
+  const n=S.items.length,k=S.items.filter(i=>i.on&&!i.badq).length;
+  $('empty').hidden=!!n;$('count').hidden=!n;$('count').textContent=t('found')(n,k);
+  S.items.forEach((it,i)=>{
+    const li=document.createElement('li');li.className='it'+(it.on?'':' off');
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.on;cb.setAttribute('aria-label',it.q);
+    cb.onchange=()=>{it.on=cb.checked;li.classList.toggle('off',!it.on);save();upCount();rebuild()};
+    const mid=document.createElement('div');
+    const q=document.createElement('input');q.className='q'+(it.badq?' badq':'');q.value=it.q;q.setAttribute('aria-label','Reference');q.spellcheck=false;
+    q.onchange=()=>{const r=parseRefs(q.value,true);
+      if(r.length&&okSeg(r[0].segs[0])){const segs=[].concat(...r.map(x=>x.segs.map(s=>Object.assign({},s,{whole:x.chOnly}))));it.segs=segs;it.q=fmtSegs(segs,false);it.badq=false;it.dup=false;it.chOnly=r.some(x=>x.chOnly);it.on=true}
+      else{it.q=q.value;it.badq=true}
+      save();renderList();rebuild()};
+    mid.append(q);
+    const tags=document.createElement('div');tags.className='tags';
+    const tag=(s,w)=>{const e=document.createElement('span');e.textContent=s;if(w)e.className='warn';tags.append(e)};
+    if(it.chOnly)tag(t('whole')(versesOf(it.segs).length));
+    if(it.dup)tag(t('rep'));
+    if(it.same)tag(t('same'));
+    if(it.tag&&!['KJV','BSB'].includes(it.tag)&&!(it.tag==='ABTAG'&&S.ver==='ab'))tag(t('said')(it.tag),!it.useOwn);
+    if(it.useOwn&&it.own.trim())tag(t('ownOn')(S.ownName||'own'));
+    if(tags.childNodes.length)mid.append(tags);
+    if(it.badq){const b=document.createElement('p');b.className='bad';b.textContent=t('bad');mid.append(b)}
+    else{
+      const p=document.createElement('p');p.className='ptx';
+      const vs=versesOf(it.segs);let s=(it.useOwn&&it.own.trim())?it.own.trim():vs.map(x=>vtext(S.ver,x.b,x.c,x.v)).join(' ');
+      p.textContent=s.length>170?s.slice(0,165).replace(/\s+\S*$/,'')+'…':s;mid.append(p);
+    }
+    if(it.ctx&&it.ctx[1]){const c=document.createElement('p');c.className='ctx';const mk=document.createElement('mark');mk.textContent=it.ctx[1];c.append(it.ctx[0],mk,it.ctx[2]);mid.append(c)}
+    const det=document.createElement('details');det.open=!!it.useOwn;
+    const sm=document.createElement('summary');sm.textContent=t('own');det.append(sm);
+    const oc=document.createElement('label');oc.className='chk';oc.style.marginTop='4px';const ocb=document.createElement('input');ocb.type='checkbox';ocb.checked=!!it.useOwn;const ocs=document.createElement('span');ocs.textContent=t('ownUse');oc.append(ocb,ocs);
+    ocb.onchange=()=>{it.useOwn=ocb.checked;save();rebuild()};
+    const ta=document.createElement('textarea');ta.value=it.own||'';ta.setAttribute('aria-label',t('own'));
+    ta.oninput=()=>{it.own=ta.value;if(ta.value.trim()&&!it.useOwn){it.useOwn=true;ocb.checked=true}save();rebuild()};
+    const h=document.createElement('p');h.className='hint';h.textContent=t('ownH');
+    const gv=(S.ownName||'NKJV').trim().replace(/\s+/g,'')||'NKJV';
+    const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(it.q)+'&version='+encodeURIComponent(gv);a.textContent=t('gw')(gv);
+    det.append(oc,ta,h,a);mid.append(det);
+    const mv=document.createElement('div');mv.className='mv';
+    const bt=(s,l,f,dis)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-label',l);b.disabled=!!dis;b.onclick=f;mv.append(b)};
+    bt('↑',t('up'),()=>{S.items.splice(i-1,0,S.items.splice(i,1)[0]);save();renderList();rebuild()},i===0);
+    bt('↓',t('down'),()=>{S.items.splice(i+1,0,S.items.splice(i,1)[0]);save();renderList();rebuild()},i===n-1);
+    bt('✕',t('del'),()=>{S.items.splice(i,1);save();renderList();rebuild()});
+    li.append(cb,mid,mv);ol.append(li);
+  });
+}
+function upCount(){const n=S.items.length,k=S.items.filter(i=>i.on&&!i.badq).length;$('count').textContent=t('found')(n,k)}
+$('addBtn').onclick=async()=>{
+  const v=$('addQ').value.trim();if(!v)return;
+  if(!(await ensureBibles()))return;
+  const r=parseRefs(v,true);
+  if(!r.length){$('addBad').hidden=false;$('addBad').textContent=t('bad');return}
+  $('addBad').hidden=true;
+  const segs=[].concat(...r.map(x=>x.segs.map(s=>Object.assign({},s,{whole:x.chOnly}))));
+  S.items.push({id:nid(),segs,q:fmtSegs(segs,false),on:true,chOnly:r.some(x=>x.chOnly),own:'',useOwn:false,ctx:null});
+  $('addQ').value='';save();renderList();rebuild();
+};
+$('addQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addBtn').click()}};
+
+/* ---------- slides ---------- */
+const LIMIT={big:210,normal:350,more:540};
+const THEMES={
+  night:{bg:'#0d1b2e',bg2:'#1c3a5e',ink:'#ffffff',acc:'#e3c786',soft:'#b9c6d8',sw:'#e3c786'},
+  black:{bg:'#000000',ink:'#ffffff',acc:'#f2d98d',soft:'#a6a6a6',sw:'#ffffff'},
+  maroon:{bg:'#3a0d1c',bg2:'#62203a',ink:'#ffffff',acc:'#f2d98d',soft:'#dcbcc7',sw:'#f2d98d'},
+  green:{bg:'#0c3328',bg2:'#1a5844',ink:'#ffffff',acc:'#f2d98d',soft:'#b7d6c8',sw:'#f2d98d'},
+  gold:{bg:'#e3c786',bg2:'#f1dfb2',ink:'#2b2414',acc:'#7a3d0f',soft:'#5f4e2b',sw:'#2b2414'},
+  light:{bg:'#fbf7ec',ink:'#1f1a10',acc:'#8a6516',soft:'#776b55',sw:'#8a6516'}};
+const FONTS={serif:{f:'Lora',w:600,h:700,s:'italic 500'},sans:{f:'Outfit',w:500,h:700,s:'400'},bold:{f:'Montserrat',w:700,h:800,s:'500'}};
+const PFONT={serif:'Georgia',sans:'Calibri',bold:'Arial'};
+let slides=[],idx=0;
+const credits=()=>{
+  const used=new Set();let own=false;
+  slides.forEach(s=>{if(s.type==='v'){used.add(s.ver);if(s.ver2)used.add(s.ver2);if(s.own)own=true}});
+  const out=[];
+  if(own&&S.ownCredit.trim())out.push(S.ownCredit.trim());
+  if(own&&!S.ownCredit.trim()&&/nkjv/i.test(S.ownName))out.push(NKJV_CREDIT);
+  ['kjv','bsb','ab'].forEach(v=>{if(used.has(v))out.push(VERS[v].credit)});
+  return own?out:[];
+};
+/* split the pasted text of a passage into its verses when the verse numbers are in it */
+function splitOwn(text,vs){
+  const s=text.replace(/\s+/g,' ').trim();
+  if(vs.length>1){
+    const pos=[];let from=0;
+    for(const x of vs){const re=new RegExp('(^|[\\s“"\'(\\[])'+'(?:'+x.c+':)?'+x.v+'(?=\\s*[\\p{L}“"\'‘(\\[])','u');const m=re.exec(s.slice(from));if(!m){pos.length=0;break}const at=from+m.index+m[1].length;pos.push(at);from=at+1}
+    if(pos.length===vs.length)return vs.map((x,i)=>({...x,t:s.slice(pos[i],i+1<pos.length?pos[i+1]:undefined).replace(/^\d+(:\d+)?\s*/,'').trim()}));
+  }
+  return null;
+}
+function sentenceParts(s,limit){
+  if(s.length<=limit*1.15)return[s];
+  const pieces=s.match(/[^.;:!?]+[.;:!?]+["”’)]*\s*|[^.;:!?]+$/g)||[s];
+  const out=[];let cur='';
+  for(const p of pieces){if(cur&&(cur+p).length>limit){out.push(cur.trim());cur=p}else cur+=p}
+  if(cur.trim())out.push(cur.trim());
+  const res=[];
+  out.forEach(x=>{if(x.length<=limit*1.3){res.push(x);return}const w=x.split(' ');let c='';w.forEach(y=>{if(c&&(c+' '+y).length>limit){res.push(c);c=y}else c=c?c+' '+y:y});if(c)res.push(c)});
+  return res;
+}
+function buildSlides(){
+  const out=[];
+  if(S.titleOn&&(S.tTitle.trim()||S.tSpk.trim()))out.push({type:'t',title:S.tTitle.trim(),spk:S.tSpk.trim(),date:S.tDate.trim()});
+  const lim=LIMIT[S.size]||350;
+  const sec=S.ver2&&S.ver2!==S.ver?S.ver2:'';
+  S.items.forEach(it=>{
+    if(!it.on||it.badq)return;
+    const vs=versesOf(it.segs);if(!vs.length)return;
+    const own=it.useOwn&&it.own.trim();
+    let units;
+    if(own){
+      const sp=splitOwn(it.own,vs);
+      if(sp)units=sp.map(x=>({...x,t2:sec?vtext(sec,x.b,x.c,x.v):''}));
+      else{const parts=sentenceParts(it.own.replace(/\s+/g,' ').trim(),lim);
+        units=parts.map((p,i)=>({b:vs[0].b,c:vs[0].c,v:vs[0].v,t:p,t2:'',nonum:true,all:true}));
+        if(sec&&units.length===1)units[0].t2=vs.map(x=>vtext(sec,x.b,x.c,x.v)).join(' ')}
+    }else units=vs.map(x=>({...x,t:vtext(S.ver,x.b,x.c,x.v),t2:sec?vtext(sec,x.b,x.c,x.v):''})).filter(x=>x.t);
+    /* very long verses are split into parts when only one version shows */
+    const u2=[];
+    units.forEach(u=>{if(!sec&&!u.all&&u.t.length>lim*1.15){sentenceParts(u.t,lim).forEach((p,i)=>u2.push({...u,t:p,part:i}))}else u2.push(u)});
+    let cur=[],w=0;
+    const flush=()=>{if(!cur.length)return;const tl=VERS[S.ver].tl&&!own;
+      const ref=cur[0].all?fmtSegs(it.segs,tl):fmtVerses(cur,tl)+(cur[0].part>0?' '+t('cont'):'');
+      out.push({type:'v',ref,vs:cur,ver:own?'':S.ver,ver2:sec,own:!!own,label:(own?(S.ownName||'').trim():VERS[S.ver].a)+(sec?' · '+VERS[sec].a:'')});cur=[];w=0};
+    u2.forEach(u=>{const uw=u.t.length+(u.t2?u.t2.length*0.8:0);if(cur.length&&(w+uw>lim||u.part>0))flush();cur.push(u);w+=uw;if(u.part!==undefined)flush()});
+    flush();
+  });
+  slides=out;
+  const cr=credits();if(cr.length)slides.push({type:'c',lines:cr});
+  return slides;
+}
+
+/* ---------- drawing (base size 1920 or 1440 × 1080) ---------- */
+const BW=()=>S.ratio==='4:3'?1440:1920,BH=1080,LH=1.3;
+function col(){const th=THEMES[S.theme]||THEMES.night;return bgImg?{bg:'#000',ink:'#ffffff',acc:'#f2d98d',soft:'#e2e2e2'}:th}
+function paintBg(x,W,H){
+  const c=col();
+  if(bgImg){x.fillStyle='#000';x.fillRect(0,0,W,H);const r=Math.max(W/bgImg.width,H/bgImg.height);const w=bgImg.width*r,h=bgImg.height*r;x.drawImage(bgImg,(W-w)/2,(H-h)/2,w,h);x.fillStyle='rgba(0,0,0,.56)';x.fillRect(0,0,W,H);return}
+  if(c.bg2){const g=x.createRadialGradient(W/2,H*0.42,H*0.05,W/2,H*0.5,W*0.75);g.addColorStop(0,c.bg2);g.addColorStop(1,c.bg);x.fillStyle=g}else x.fillStyle=c.bg;
+  x.fillRect(0,0,W,H);
+}
+function tokens(units,useNums,key){
+  const out=[];
+  units.forEach((u,i)=>{const s=(u[key]||'').trim();if(!s)return;const w=s.split(/\s+/);
+    if(useNums&&!u.nonum&&!(u.part>0)){out.push({t:String(u.v),num:true,glue:true})}
+    w.forEach(x=>out.push({t:x}))});
+  return out;
+}
+function lay(x,toks,size,maxW,font){
+  const F=FONTS[S.font]||FONTS.serif;
+  const main=font+' '+size+'px "'+F.f+'"',small=(S.font==='serif'?700:800)+' '+Math.round(size*0.55)+'px "'+F.f+'"';
+  x.font=main;const sp=x.measureText(' ').width;
+  const units=[];let pend=null;
+  toks.forEach(k=>{x.font=k.num?small:main;const w=x.measureText(k.t).width+(k.num?size*0.12:0);
+    if(pend){pend.parts.push(k);pend.w+=w;pend=null;return}
+    const u={parts:[k],w};units.push(u);if(k.glue)pend=u});
+  const lines=[];let cur=null,widest=0;
+  units.forEach(u=>{if(cur&&cur.w+sp+u.w>maxW){lines.push(cur);cur=null}if(!cur)cur={u:[u],w:u.w};else{cur.u.push(u);cur.w+=sp+u.w}});
+  if(cur)lines.push(cur);
+  lines.forEach(l=>widest=Math.max(widest,l.w));
+  return{lines,size,sp,main,small,h:lines.length*size*LH,widest};
+}
+function fitBody(x,s,boxW,boxH){
+  const F=FONTS[S.font]||FONTS.serif;
+  const t1=tokens(s.vs,S.nums&&!s.vs[0].all,'t'),t2=s.ver2?tokens(s.vs,S.nums&&!s.vs[0].all,'t2'):[];
+  const ok=sz=>{const a=lay(x,t1,sz,boxW,F.w);let b=null,h=a.h;if(t2.length){b=lay(x,t2,Math.round(sz*0.68),boxW,F.s);h+=sz*0.7+b.h}return{a,b,h,fit:h<=boxH&&a.widest<=boxW&&(!b||b.widest<=boxW)}};
+  let lo=22,hi=S.size==='big'?120:S.size==='more'?84:104,best=ok(lo);
+  while(lo<=hi){const m=(lo+hi)>>1;const r=ok(m);if(r.fit){best=r;lo=m+1}else hi=m-1}
+  return best;
+}
+function drawLines(x,L,top,left,boxW,color,numColor){
+  L.lines.forEach((l,i)=>{
+    const base=top+i*L.size*LH+L.size*(LH-1)/2+L.size*0.82;
+    let px=S.align==='left'?left:left+(boxW-l.w)/2;
+    l.u.forEach((u,j)=>{if(j)px+=L.sp;u.parts.forEach(k=>{
+      if(k.num){x.font=L.small;x.fillStyle=numColor;x.fillText(k.t,px,base-L.size*0.36);px+=x.measureText(k.t).width+L.size*0.12}
+      else{x.font=L.main;x.fillStyle=color;x.fillText(k.t,px,base);px+=x.measureText(k.t).width}})});
+  });
+}
+function fitText(x,str,font,fam,maxW,maxSize,minSize){let sz=maxSize;for(;sz>minSize;sz-=2){x.font=font+' '+sz+'px "'+fam+'"';if(x.measureText(str).width<=maxW)break}return sz}
+function drawSlide(x,s,scale){
+  const W=BW(),H=BH;x.save();x.setTransform(scale,0,0,scale,0,0);x.textBaseline='alphabetic';x.textAlign='left';
+  paintBg(x,W,H);const c=col(),F=FONTS[S.font]||FONTS.serif;
+  const pad=W*0.075,boxW=W-pad*2;
+  if(!s){x.fillStyle=c.soft;x.textAlign='center';x.font='600 54px "Outfit"';x.fillText(t('empty'),W/2,H/2-10);x.font='400 36px "Outfit"';x.fillText(t('emptySub'),W/2,H/2+50);x.restore();return}
+  if(s.type==='t'){
+    x.textAlign='center';
+    const T=lay(x,s.title.split(/\s+/).filter(Boolean).map(w=>({t:w})),Math.min(118,Math.max(48,fitTitle(x,s.title,boxW))),boxW,F.h);
+    const subH=(s.spk?70:0)+(s.date?60:0);const top=(H-T.h-subH-(T.lines.length?40:0))/2;
+    x.textAlign='left';const sv=S.align;S.align='center';drawLines(x,T,top,pad,boxW,c.ink,c.acc);S.align=sv;x.textAlign='center';
+    let y=top+T.h+(T.lines.length?40:0);
+    x.fillStyle=c.acc;x.fillRect(W/2-60,y-14,120,5);
+    if(s.spk){x.font='500 50px "Outfit"';x.fillStyle=c.ink;x.fillText(s.spk,W/2,y+60);y+=70}
+    if(s.date){x.font='400 40px "Outfit"';x.fillStyle=c.soft;x.fillText(s.date,W/2,y+60)}
+    x.restore();return}
+  if(s.type==='c'){
+    const Ls=s.lines.map(l=>lay(x,l.split(/\s+/).map(w=>({t:w})),32,boxW*0.86,'400'));
+    let y=(H-(90+Ls.reduce((a,L)=>a+L.h+26,0)))/2;
+    x.textAlign='center';x.fillStyle=c.acc;x.font=F.h+' 48px "'+F.f+'"';x.fillText(t('scrip'),W/2,y+50);y+=90;
+    Ls.forEach(L=>{x.textAlign='left';const sv=S.align;S.align='center';drawLines(x,L,y,pad+boxW*0.07,boxW*0.86,c.soft,c.soft);S.align=sv;y+=L.h+26});
+    x.restore();return}
+  /* verse slide */
+  const refSz=fitText(x,s.ref,F.h,F.f,boxW,58,30);
+  x.font=F.h+' '+refSz+'px "'+F.f+'"';x.fillStyle=c.acc;x.textAlign=S.align==='left'?'left':'center';
+  x.fillText(s.ref,S.align==='left'?pad:W/2,112);
+  x.fillStyle=c.acc;x.globalAlpha=.55;x.fillRect(S.align==='left'?pad:W/2-48,138,96,4);x.globalAlpha=1;
+  x.font='500 28px "Outfit"';x.fillStyle=c.soft;x.textAlign='center';x.fillText(s.label,W/2,H-46);
+  x.textAlign='left';
+  const top=186,bot=H-104,boxH=bot-top;
+  const R=fitBody(x,s,boxW,boxH);s.fs=R.a.size;s.fs2=R.b?R.b.size:0;
+  let y=top+(boxH-R.h)/2;
+  drawLines(x,R.a,y,pad,boxW,c.ink,c.acc);
+  if(R.b){y+=R.a.h+R.a.size*0.35;x.fillStyle=c.acc;x.globalAlpha=.35;x.fillRect(S.align==='left'?pad:W/2-36,y-2,72,3);x.globalAlpha=1;y+=R.a.size*0.35;drawLines(x,R.b,y,pad,boxW,c.soft,c.soft)}
+  x.restore();
+}
+function fitTitle(x,s,boxW){const F=FONTS[S.font]||FONTS.serif;for(let sz=118;sz>48;sz-=4){const L=lay(x,s.split(/\s+/).map(w=>({t:w})),sz,boxW,F.h);if(L.lines.length<=3&&L.widest<=boxW)return sz}return 48}
+
+/* ---------- preview ---------- */
+const pv=$('pvc'),pvx=pv.getContext('2d');
+function sizeCanvas(cv,w){const W=BW();cv.width=w;cv.height=Math.round(w*BH/W)}
+function draw(){
+  sizeCanvas(pv,960);
+  idx=Math.max(0,Math.min(idx,slides.length-1));
+  drawSlide(pvx,slides[idx]||null,960/BW());
+  $('pos').textContent=slides.length?t('pos')(idx+1,slides.length):'';
+  $('prev').disabled=idx<=0;$('next').disabled=idx>=slides.length-1;
+  const tb=$('thumbs');[...tb.children].forEach((b,i)=>{b.setAttribute('aria-current',i===idx);if(i===idx&&(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth))tb.scrollLeft=b.offsetLeft-tb.clientWidth/2+b.offsetWidth/2});
+  if(stageOpen)drawStage();
+  broadcast();
+}
+function thumbs(){
+  const box=$('thumbs');box.textContent='';
+  slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(s.ref||s.title||t('scrip'))+'');
+    const c=document.createElement('canvas');sizeCanvas(c,224);drawSlide(c.getContext('2d'),s,224/BW());b.append(c);b.onclick=()=>{idx=i;draw()};box.append(b)});
+}
+let rb;
+function rebuild(){clearTimeout(rb);rb=setTimeout(async()=>{if(S.items.some(i=>i.on))await ensureBibles();await fontsReady();buildSlides();thumbs();draw();upCount()},60)}
+async function fontsReady(){
+  const F=FONTS[S.font]||FONTS.serif;
+  try{await Promise.all([F.w,F.h,F.s].map(w=>document.fonts.load(w+' 40px "'+F.f+'"')).concat([document.fonts.load('500 28px "Outfit"'),document.fonts.load('600 40px "Outfit"')]))}catch(e){}
+}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+pv.onclick=e=>{const r=pv.getBoundingClientRect();go(e.clientX-r.left<r.width/3?-1:1)};
+function go(d){if(!slides.length)return;idx=Math.max(0,Math.min(slides.length-1,idx+d));black=false;draw()}
+
+/* ---------- presenting ---------- */
+let stageOpen=false,black=false;
+const stc=$('stc'),stx=stc.getContext('2d');
+function drawStage(){
+  const dpr=window.devicePixelRatio||1,vw=innerWidth,vh=innerHeight,W=BW();
+  const sc=Math.min(vw/W,vh/BH);const cw=Math.round(W*sc),ch=Math.round(BH*sc);
+  stc.style.width=cw+'px';stc.style.height=ch+'px';stc.width=Math.round(cw*dpr);stc.height=Math.round(ch*dpr);
+  if(black){stx.fillStyle='#000';stx.fillRect(0,0,stc.width,stc.height);return}
+  drawSlide(stx,slides[idx]||null,sc*dpr);
+}
+function present(){
+  if(!slides.length)return msg(t('noSlides'));
+  stageOpen=true;$('stage').hidden=false;black=false;drawStage();
+  const el=$('stage');try{(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)}catch(e){}
+}
+function stopPresent(){stageOpen=false;$('stage').hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+$('present').onclick=present;
+$('hPrev').onclick=e=>{e.stopPropagation();go(-1)};$('hNext').onclick=e=>{e.stopPropagation();go(1)};
+$('hBlack').onclick=e=>{e.stopPropagation();black=!black;draw()};$('hExit').onclick=e=>{e.stopPropagation();stopPresent()};
+$('stage').addEventListener('click',e=>{if(TVMODE)return send({k:'next'});go(e.clientX<innerWidth/3?-1:1)});
+let tx0=null;$('stage').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>40){e.preventDefault();TVMODE?send({k:dx<0?'next':'prev'}):go(dx<0?1:-1)}});
+let fsIn=false;document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){fsIn=true;return}if(fsIn&&stageOpen&&!TVMODE)stopPresent();fsIn=false;if(stageOpen)drawStage()});
+addEventListener('resize',()=>{if(stageOpen)drawStage()});
+const KEYMAP={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',Enter:'next',n:'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',Backspace:'prev',p:'prev',b:'black',B:'black','.':'black',Home:'first',End:'last',Escape:'exit'};
+document.addEventListener('keydown',e=>{
+  const tvOn=(tvWin&&!tvWin.closed)||Date.now()-tvSeen<10000;
+  if(!stageOpen&&!TVMODE&&!tvOn)return;
+  if(!stageOpen&&/^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test((e.target&&e.target.tagName)||''))return;
+  const k=KEYMAP[e.key];if(!k)return;e.preventDefault();
+  if(TVMODE){if(k==='exit'){try{document.exitFullscreen()}catch(_){}}else send({k});return}
+  act(k);
+});
+function act(k){if(k==='next')go(1);else if(k==='prev')go(-1);else if(k==='black'){black=!black;draw()}else if(k==='first'){idx=0;black=false;draw()}else if(k==='last'){idx=slides.length-1;black=false;draw()}else if(k==='exit')stopPresent()}
+
+/* TV window: this page with #tv; the two windows talk through a BroadcastChannel */
+let bc=null;try{bc=new BroadcastChannel('sermon-slides-sync')}catch(e){}
+const send=o=>{try{bc&&bc.postMessage(o)}catch(e){}};
+let tvSeen=0,tvWin=null;
+function broadcast(){if(TVMODE||!bc||(!(tvWin&&!tvWin.closed)&&Date.now()-tvSeen>10000))return;send({type:'state',slides,idx,black,S:{theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,size:S.size,lang:LANG},bg:bgData||null})}
+if(bc)bc.onmessage=async e=>{const d=e.data||{};
+  if(TVMODE){if(d.type==='state'){Object.assign(S,d.S);LANG=d.S.lang||LANG;slides=d.slides||[];idx=d.idx||0;black=!!d.black;
+      if((d.bg||null)!==bgData){bgData=d.bg||null;await loadBg()}await fontsReady();$('tvWait').hidden=true;drawStage()}
+    return}
+  if(d.type==='hello'){tvSeen=Date.now();liveUI();broadcast()}
+  else if(d.k){tvSeen=Date.now();liveUI();act(d.k==='exit'?'black':d.k)}
+};
+function liveUI(){const on=Date.now()-tvSeen<8000||(tvWin&&!tvWin.closed);$('live').hidden=!on;$('live').textContent=on?t('tvOn'):''}
+setInterval(()=>{if(!TVMODE)liveUI();else send({type:'hello'})},4000);
+$('tvBtn').onclick=()=>{
+  if(!slides.length)return msg(t('noSlides'));
+  tvWin=window.open(location.pathname+'#tv','sermon-slides-tv','popup,width=960,height=560');
+  if(!tvWin)return msg(t('blocked'));
+  setTimeout(()=>{broadcast();liveUI()},600);
+};
+
+/* ---------- downloads ---------- */
+const INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent||'');
+function iabUI(){if(!INAPP)return;$('iab').hidden=false;$('iabTxt').textContent=t('iab')[0];$('iabCopy').textContent=t('iab')[1]}
+$('iabCopy').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);msg(t('iab')[2])}catch(e){msg(u)}};
+function saveFile(name,blob){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),8000);msg(INAPP?t('iab')[0]:t('saved')(name));
+}
+const fileBase=()=>{const s=(S.titleOn&&S.tTitle.trim())?S.tTitle:'Sermon verses';return s.replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,60)||'Sermon verses'};
+let busy=false;
+$('pdf').onclick=async()=>{
+  if(busy)return;if(!slides.length)return msg(t('noSlides'));busy=true;msg(t('making'));
+  try{
+    await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');await fontsReady();
+    const W=BW(),wi=W/144,hi=7.5;const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'in',format:[wi,hi],compress:true});
+    const c=document.createElement('canvas');sizeCanvas(c,W);const x=c.getContext('2d');
+    slides.forEach((s,i)=>{if(i)doc.addPage([wi,hi],'landscape');drawSlide(x,s,c.width/W);doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,wi,hi)});
+    saveFile(fileBase()+'.pdf',doc.output('blob'));
+  }catch(e){msg(t('err'))}finally{busy=false}
+};
+const hex=s=>s.replace('#','').toUpperCase();
+$('pptx').onclick=async()=>{
+  if(busy)return;if(!slides.length)return msg(t('noSlides'));busy=true;msg(t('making'));
+  try{
+    await load('/sermon-slides/lib/pptxgen.bundle.js');await fontsReady();
+    const P=new PptxGenJS();const W=BW(),wi=W/144;P.layout=S.ratio==='4:3'?'LAYOUT_4x3':'LAYOUT_WIDE';P.title=fileBase();P.company='Made with Dunong Agapay';
+    const c=col(),face=PFONT[S.font],bold=S.font!=='sans';
+    const meas=document.createElement('canvas');sizeCanvas(meas,W);const mx=meas.getContext('2d');
+    let bgPng=null;
+    if(bgImg||(THEMES[S.theme]||{}).bg2){const bc2=document.createElement('canvas');sizeCanvas(bc2,W);paintBg(bc2.getContext('2d'),W,BH);bgPng=bc2.toDataURL('image/jpeg',.88)}
+    const pin=v=>v/144,pt=v=>Math.max(10,Math.round(v*0.5*0.94));
+    const pad=W*0.075,boxW=W-pad*2,al=S.align==='left'?'left':'center';
+    slides.forEach(s=>{
+      const sl=P.addSlide();sl.background=bgPng?{data:bgPng}:{color:hex(c.bg)};
+      if(s.type==='t'){
+        sl.addText([{text:s.title,options:{fontSize:pt(Math.min(118,fitTitle(mx,s.title,boxW))),bold:true,color:hex(c.ink),breakLine:true}}].concat(s.spk?[{text:s.spk,options:{fontSize:26,color:hex(c.ink),breakLine:true}}]:[]).concat(s.date?[{text:s.date,options:{fontSize:20,color:hex(c.soft)}}]:[]),
+          {x:pin(pad),y:0.6,w:pin(boxW),h:6.3,align:'center',valign:'middle',fontFace:face,paraSpaceAfter:10});
+        return}
+      if(s.type==='c'){
+        sl.addText([{text:t('scrip'),options:{fontSize:23,bold:true,color:hex(c.acc),breakLine:true}}].concat(s.lines.map((l,i)=>({text:l,options:{fontSize:15,color:hex(c.soft),breakLine:i<s.lines.length-1}}))),
+          {x:pin(pad),y:0.8,w:pin(boxW),h:5.9,align:'center',valign:'middle',fontFace:face,paraSpaceAfter:12});
+        return}
+      const R=fitBody(mx,s,boxW,BH-104-186);
+      sl.addText(s.ref,{x:pin(pad),y:pin(60),w:pin(boxW),h:pin(80),fontFace:face,fontSize:pt(fitText(mx,s.ref,FONTS[S.font].h,FONTS[S.font].f,boxW,58,30)),bold:true,color:hex(c.acc),align:al,valign:'middle'});
+      const runs=[];const nums=S.nums&&!s.vs[0].all;
+      s.vs.forEach((u,i)=>{if(nums&&!u.nonum&&!(u.part>0))runs.push({text:String(u.v)+' ',options:{superscript:true,color:hex(c.acc),bold:true}});runs.push({text:u.t+(i<s.vs.length-1?' ':''),options:{color:hex(c.ink),bold:S.font==='bold'}})});
+      if(s.ver2){runs[runs.length-1].options.breakLine=true;
+        s.vs.forEach((u,i)=>{if(nums&&!u.nonum&&!(u.part>0))runs.push({text:String(u.v)+' ',options:{superscript:true,color:hex(c.soft),fontSize:pt(R.b?R.b.size:R.a.size*0.68)}});runs.push({text:(u.t2||'')+(i<s.vs.length-1?' ':''),options:{color:hex(c.soft),italic:S.font==='serif',fontSize:pt(R.b?R.b.size:R.a.size*0.68)}})})}
+      sl.addText(runs,{x:pin(pad),y:pin(186),w:pin(boxW),h:pin(BH-104-186),fontFace:face,fontSize:pt(R.a.size),align:al,valign:'middle',lineSpacingMultiple:1.12,paraSpaceAfter:pt(R.a.size)*0.5,fit:'shrink'});
+      sl.addText(s.label,{x:pin(pad),y:pin(BH-84),w:pin(boxW),h:pin(56),fontFace:'Calibri',fontSize:14,color:hex(c.soft),align:'center',valign:'middle'});
+    });
+    const blob=await P.write({outputType:'blob'});saveFile(fileBase()+'.pptx',blob);
+  }catch(e){console.error(e);msg(t('err'))}finally{busy=false}
+};
+
+/* ---------- step 1 ---------- */
+const dz=$('drop');
+['dragenter','dragover'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)takeFile(f)});
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)takeFile(f)};
+async function takeFile(f){
+  msg(t('reading'));
+  try{const tx=await readFile(f);if(!tx||!tx.trim())throw{u:'noText'};
+    S.text=tx.replace(/\r\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();$('text').value=S.text;S.tTitle='';
+    $('dropTxt').textContent=f.name;await find();if(S.items.length)msg('')}
+  catch(e){msg(e&&e.u?t(e.u):t('err'))}
+}
+$('text').oninput=()=>{S.text=$('text').value;save()};
+$('text').addEventListener('paste',()=>setTimeout(()=>{S.text=$('text').value;if(S.text.trim().length>40){S.tTitle='';find()}},30));
+$('findBtn').onclick=()=>{S.text=$('text').value;find()};
+$('clearBtn').onclick=()=>{S.text='';$('text').value='';$('dropTxt').textContent=t('drop');save();$('text').focus()};
+$('resetBtn').onclick=()=>{if(!confirm(t('resetQ')))return;const keep={ver:S.ver,ver2:S.ver2,size:S.size,theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,ownName:S.ownName,ownCredit:S.ownCredit};
+  S=Object.assign(def(),keep);save();syncForm();$('dropTxt').textContent=t('drop');renderList();rebuild()};
+
+/* ---------- step 3 ---------- */
+function opts(box,list,key,lab){const el=$(box);el.textContent='';list.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=lab[v];b.setAttribute('aria-pressed',S[key]===v);b.onclick=()=>{S[key]=v;save();buildOpts();rebuild()};el.append(b)})}
+function buildOpts(){
+  const vs=$('ver'),v2=$('ver2');vs.textContent='';v2.textContent='';
+  const lab={kjv:'KJV · King James Version',bsb:'BSB · Berean Standard Bible (modern English)',ab:'Ang Biblia 1905 (Tagalog)'};
+  Object.keys(VERS).forEach(k=>{vs.append(new Option(lab[k],k,false,S.ver===k));v2.append(new Option(lab[k],k,false,S.ver2===k))});
+  v2.prepend(new Option(t('none2'),'',false,!S.ver2));
+  opts('sizeOpts',['big','normal','more'],'size',t('sz'));
+  opts('fontOpts',['serif','sans','bold'],'font',t('fonts'));
+  opts('alignOpts',['center','left'],'align',t('al'));
+  opts('ratioOpts',['16:9','4:3'],'ratio',t('ratios'));
+  const th=$('themes');th.textContent='';
+  Object.entries(THEMES).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.textContent='Aa';b.style.background=v.bg2?`radial-gradient(circle at 50% 45%,${v.bg2},${v.bg})`:v.bg;b.style.color=v.sw;b.setAttribute('aria-label',k);b.setAttribute('aria-pressed',S.theme===k&&!bgImg);b.onclick=()=>{S.theme=k;save();buildOpts();rebuild()};th.append(b)});
+}
+$('ver').onchange=()=>{S.ver=$('ver').value;if(S.ver2===S.ver)S.ver2='';save();buildOpts();renderAfterLoad()};
+$('ver2').onchange=()=>{S.ver2=$('ver2').value;save();renderAfterLoad()};
+async function renderAfterLoad(){await ensureBibles();renderList();rebuild()}
+$('nums').onchange=()=>{S.nums=$('nums').checked;save();rebuild()};
+$('titleOn').onchange=()=>{S.titleOn=$('titleOn').checked;$('titleBox').hidden=!S.titleOn;save();rebuild()};
+['tTitle','tSpk','tDate','ownName','ownCredit'].forEach(k=>$(k).oninput=()=>{S[k]=$(k).value;if(k==='ownName'&&/^\s*nkjv\s*$/i.test(S[k])&&!S.ownCredit.trim()){S.ownCredit=NKJV_CREDIT;$('ownCredit').value=S.ownCredit}save();rebuild()});
+$('ownName').onchange=()=>renderList();
+function syncForm(){
+  $('text').value=S.text;$('nums').checked=S.nums;$('titleOn').checked=S.titleOn;$('titleBox').hidden=!S.titleOn;
+  ['tTitle','tSpk','tDate','ownName','ownCredit'].forEach(k=>$(k).value=S[k]||'');
+}
+async function loadBg(){
+  if(!bgData){bgImg=null}else{bgImg=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=bgData})}
+  if(!TVMODE){$('bgImg').hidden=!bgImg;if(bgImg)$('bgImg').src=bgData;$('bgRm').hidden=!bgImg;buildOpts()}
+}
+$('bgBtn').onclick=()=>$('bgFile').click();
+$('bgFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=async()=>{
+  const c=document.createElement('canvas');const sc=Math.min(1,1920/i.width,1080/i.height*1.4);c.width=Math.round(i.width*sc);c.height=Math.round(i.height*sc);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  bgData=c.toDataURL('image/jpeg',.82);try{localStorage.setItem(BKEY,bgData)}catch(e){}await loadBg();rebuild()};i.src=r.result};r.readAsDataURL(f)};
+$('bgRm').onclick=async()=>{bgData=null;try{localStorage.removeItem(BKEY)}catch(e){}await loadBg();rebuild()};
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=t(el.dataset.tp)});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+  document.documentElement.lang=LANG;iabUI();buildOpts();renderList();liveUI();rebuild();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem(LKEY,LANG)}catch(e){}applyLang()});
+
+/* ---------- start ---------- */
+if(TVMODE){
+  document.body.classList.add('tv');stageOpen=true;$('stage').hidden=false;$('tvWait').hidden=false;$('tvWait').textContent=t('tvWait');
+  document.title='TV · Sermon Verse Slides';
+  $('stage').addEventListener('dblclick',()=>{try{$('stage').requestFullscreen()}catch(e){}});
+  loadBg().then(()=>{stx.fillStyle='#000';send({type:'hello'})});
+}else{
+  syncForm();
+  loadBg().then(async()=>{applyLang();if(S.items.length&&await ensureBibles()){renderList();rebuild()}});
+}
+}
+</script>
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li></ul></div></nav><!-- /dunong-family -->
+</body>
+</html>

@@ -21,6 +21,16 @@ TV screen: the "TV screen" button opens the same page with `#tv` in a second win
 
 `id/index.html` is one hand-written page, like the Raffle Draw. Names go one per line; `Name | Level` (or two pasted Excel columns) gives a person their own level. It fits as many IDs as it can on Letter, Long bond (8.5 × 13) or A4, turning the page sideways when more fit, and draws dashed cut lines or edge marks. The PDF puts each ID in at 300 dpi with vector cut lines. It reuses the Certificate Maker's saved logo if no ID logo is set. `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
 
+## Sermon Verse Slides
+
+`sermon-slides/index.html` is one hand-written page. It reads a sermon (.docx and .odt through JSZip, PDF through pdf.js, or pasted text) in the browser, finds Bible references in English and Tagalog (book names and short forms are in the `BK` list near the top of the script), lets the pastor check, fix, reorder or add them, and draws the slides on a canvas (preview, full-screen Present, and a `#tv` window synced through the BroadcastChannel `sermon-slides-sync`, like the Raffle Draw). Downloads: PowerPoint (PptxGenJS) and PDF (jsPDF from cdnjs).
+
+- `sermon-slides/bibles/`: `kjv.json`, `bsb.json` (Berean Standard Bible) and `abtag1905.json` (Ang Biblia 1905), all public domain, from scrollmapper/bible_databases. Each is `[book][chapter][verse]` text in KJV book order. They are loaded only when needed.
+- `sermon-slides/lib/`: self-hosted JSZip, pdf.js 3.11.174 and PptxGenJS 4.0.1 (MIT / Apache-2.0; licenses alongside).
+- Copyrighted versions (NKJV and others) are not built in. The pastor can paste their own text for any verse; the version name and copyright line (NKJV's is filled in) go on a last "Scripture" slide.
+
+`tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
+
 ## Registration Form
 
 `register/index.html` is one hand-written page with two modes. Without a `#r=` hash it is the set-up page: the worker picks the event, questions and color, connects a Google Sheet, and gets a link, QR code and printable poster. With `#r=…` it shows the live form: the hash is the form settings as base64url JSON (`e` event, `g` organization, `m` message, `d` last day, `l` language, `c` color, `k` agreement line, `a` = `k` when parents or guardians register children (parent wording and consent), `p` privacy contact, `ph` = 1 to ask photo permission, `f` questions as `[type, label, required, choices, key]` or, for a ready-made question with its standard wording, just its key (`"age*"`, `*` = required), `s` Apps Script deployment id or `u` full Workspace URL). Nothing is stored on our side.
