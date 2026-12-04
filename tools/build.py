@@ -264,7 +264,8 @@ TYPES = [
 ]
 
 COMMON_FAQ = [
- ('Is it free?', 'Yes. It is free to use, with no sign-up and no watermark.'),
+ ('Do I need to sign up or make an account?', 'No. There is no sign-up, no account and no password to remember. Just open the page and start. Your work is saved on the device you use. To continue on another phone or computer, open a certificate PDF you downloaded from here.'),
+ ('Is it free?', 'Yes. It is free to use, with no watermark.'),
  ('Is it easy to use on a phone?', 'Yes. Simple mode walks you through 4 steps on one screen at a time: choose the certificate, type the names, add your church and signers, then download the PDF. It works in English or Tagalog, and the full editor is one tap away for fonts, borders and Excel import.'),
  ('How do I make certificates for many people at once?', 'Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once.'),
  ('Can I reopen a certificate I made before?', 'Yes. Open a certificate PDF downloaded from this maker: it carries its design inside, so new certificates match the old ones. You can also save the design as a file or on your device. Pictures (PNG), screenshots and printed copies cannot be opened, so keep the PDF.'),
@@ -282,7 +283,7 @@ def build(t):
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": t['h1'], "url": u,
            "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["en", "tl"],
            "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
-           "description": t['desc'], "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}},
+           "description": t['desc'] + ' No sign-up, no account, no password.', "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -294,7 +295,7 @@ def build(t):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dunong Lingkod">
 <meta property="og:title" content="{e(t['h1'])}: free, one certificate per name">
-<meta property="og:description" content="{e(t['desc'])}">
+<meta property="og:description" content="{e(t['desc'] + ' No sign-up needed.')}">
 <meta property="og:url" content="{u}">
 <meta property="og:image" content="{B}/certificate/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
