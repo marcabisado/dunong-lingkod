@@ -32,7 +32,7 @@ HOW = [
   '',
   'Ingatan ang listahan: i-share lang sa workers na kailangan ito, at burahin kapag tapos na ang event.',
   '',
-  'Libreng template mula sa Dunong Lingkod · lingkod.dunong.org · Made by Dunong',
+  'Libreng template mula sa Dunong Agapay · lingkod.dunong.org · Made by Dunong',
 ]
 for key, c in SETS.items():
     wb = Workbook(); ws = wb.active; ws.title = 'List'
@@ -57,6 +57,6 @@ for key, c in SETS.items():
     for i, t in enumerate([HOW[0], c['note']] + HOW[1:], 1):
         x = h.cell(row=i, column=1, value=t); x.alignment = Alignment(wrap_text=True, vertical='top')
         if i == 1: x.font = Font(bold=True, size=14)
-    wb.properties.title = c['title']; wb.properties.creator = 'Dunong Lingkod'
+    wb.properties.title = c['title']; wb.properties.creator = 'Dunong Agapay'
     wb.save(f'register/templates/registration-list-{key}.xlsx')
 print('ok')

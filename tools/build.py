@@ -51,7 +51,7 @@ PASTOR = {'n': 'Rev. Antonio Cruz', 't': 'Senior Pastor'}
 
 TYPES = [
  dict(slug='', path='certificate/', simple=[dict(k='title', en='Certificate title', tl='Pamagat ng certificate'), dict(k='ach', en='What is it for?', tl='Para saan ito?')], link='Generic Certificate', short='Any certificate', h1='Free Certificate Maker',
-  title='Free Certificate Maker for Churches and Schools · Dunong Lingkod',
+  title='Free Certificate Maker for Churches and Schools · Dunong Agapay',
   desc='Free certificate maker for churches, schools and organizations. Type the names, add your logo and signers, then print or download one certificate per person.',
   intro='Fill in the details once, list the names, and get one certificate per person to print or download.',
   about='Use this general maker for any occasion: appreciation, completion, recognition, participation or attendance. Type your own wording or pick from ready-made lines, add your logo and up to four signers, and make a certificate for every name on your list in one go.',
@@ -59,7 +59,7 @@ TYPES = [
   faq=[]),
 
  dict(slug='baptismal-certificate', old='baptism', link='Baptismal Certificate', short='Baptism', h1='Baptismal Certificate Maker',
-  title='Free Baptismal Certificate Maker (Certificate of Baptism) · Dunong Lingkod',
+  title='Free Baptismal Certificate Maker (Certificate of Baptism) · Dunong Agapay',
   desc='Make Certificates of Baptism for your church for free. Type the names of everyone baptized, add a Bible verse, your logo and the officiating minister, then print or download.',
   intro='Make a Certificate of Baptism for everyone baptized on the same day, with a Bible verse, your church logo and the officiating minister.',
   about='A baptism service often has several candidates at once. Type each name on its own line and the maker prepares a matching Certificate of Baptism for every person, with the date and place of the baptism, a verse such as Galatians 3:27 or Romans 6:4, and the signatures of the officiating minister and church secretary. The wording can be changed to fit your church, and Tagalog wording is included.',
@@ -80,7 +80,7 @@ TYPES = [
        ('Can I put a Bible verse on the baptismal certificate?', 'Yes. Pick one of the verses provided (Galatians 3:27, Romans 6:4, Mark 16:16 or Matthew 28:19, in the King James Version) or type your own. The verse line has its own font, size and color.')]),
 
  dict(slug='child-dedication-certificate', detail=dict(en='Parents\u2019 names', tl='Pangalan ng magulang', ph=dict(en='e.g. Mark and Joy Santos', tl='hal. Mark at Joy Santos')), old='child-dedication', link='Child Dedication Certificate', short='Child dedication', h1='Child Dedication Certificate Maker',
-  title='Free Child Dedication Certificate Maker · Dunong Lingkod',
+  title='Free Child Dedication Certificate Maker · Dunong Agapay',
   desc='Make Certificates of Child Dedication for free, with each child\u2019s parents, a Bible verse, your church logo and the officiating minister. Print or download as PDF.',
   intro='Make a Certificate of Child Dedication for each child, with the parents\u2019 names, a Bible verse and the officiating minister.',
   about='When several families dedicate their children on the same Sunday, write each child on a line followed by the parents after a | sign, for example \u201cGabriel Santos | Mark and Joy Santos\u201d. The {2} in the wording is replaced by each child\u2019s parents, so every certificate is personal while you type the wording only once.',
@@ -100,7 +100,7 @@ TYPES = [
   faq=[('How do I put different parents on each certificate?', 'Type each child as \u201cChild\u2019s name | Parents\u2019 names\u201d, one per line. The {2} in the achievement line is replaced by the parents for each child.')]),
 
  dict(slug='bible-class-graduation-certificate', simple=[dict(k='ach', en='Which class or course?', tl='Anong class o course?')], old='bible-class', link='Bible Class Graduation Certificate', short='Bible class graduation', h1='Bible Class Graduation Certificate Maker',
-  title='Free Bible Class Graduation Certificate Maker · Dunong Lingkod',
+  title='Free Bible Class Graduation Certificate Maker · Dunong Agapay',
   desc='Make Bible class, Bible study and discipleship graduation certificates for free. Type your graduates\u2019 names, the course and a Bible verse, then print or download.',
   intro='Make graduation and completion certificates for your Bible class, Bible study or discipleship course graduates.',
   about='Celebrate the members who finished a Bible class, a book study or a discipleship course. Name the course in the achievement line, add a verse such as 2 Timothy 2:15, and sign as the teacher and the pastor. All graduates get matching certificates in one download, ready for the graduation service.',
@@ -117,7 +117,7 @@ TYPES = [
   faq=[('Can I use it for a discipleship or new believers\u2019 class?', 'Yes. Pick one of the ready-made lines or type the exact name of your course in the achievement line.')]),
 
  dict(slug='vbs-certificate', simple=[dict(k='extra', en='VBS theme', tl='Tema ng VBS'), dict(k='ach', en='What is it for?', tl='Para saan ito?')], old='vbs', link='VBS Certificate', short='VBS', h1='VBS Certificate Maker',
-  title='Free VBS Certificate Maker (Vacation Bible School) · Dunong Lingkod',
+  title='Free VBS Certificate Maker (Vacation Bible School) · Dunong Agapay',
   desc='Make Vacation Bible School certificates for every child and teacher, with your VBS theme on its own colorful line. Free, print or download as PDF.',
   intro='Make Vacation Bible School certificates for every child, with your VBS theme on its own line that you can style.',
   about='Every VBS has a theme, so this maker gives the theme its own line under the achievement, with its own font, size and color. Make certificates of completion for the kids, perfect attendance and memory verse awards, and appreciation certificates for teachers and helpers, all with the same theme and look.',
@@ -139,7 +139,7 @@ TYPES = [
        ('Can I make certificates for VBS teachers too?', 'Yes. Choose \u201cCertificate of Appreciation\u201d as the title and \u201cfor faithfully serving as a VBS teacher\u201d as the achievement, then list the teachers\u2019 names.')]),
 
  dict(slug='sunday-school-certificate', simple=[dict(k='title', en='Certificate title', tl='Pamagat ng certificate')], detail=dict(en='Class', tl='Klase', ph=dict(en='e.g. Primary', tl='hal. Primary')), old='sunday-school', link='Sunday School Certificate', short='Sunday school', h1='Sunday School Certificate Maker',
-  title='Free Sunday School Certificate Maker (Promotion and Attendance) · Dunong Lingkod',
+  title='Free Sunday School Certificate Maker (Promotion and Attendance) · Dunong Agapay',
   desc='Make Sunday School promotion and attendance certificates for free, with each child\u2019s class on the certificate. Print or download as PDF.',
   intro='Make Sunday School promotion, attendance and achievement certificates, with each child\u2019s class filled in for you.',
   about='On Promotion Sunday, type each child as \u201cName | Class\u201d, for example \u201cAna Reyes | Beginners\u201d, and every certificate names the right class. It also works for attendance awards, memory verse champions and outstanding Sunday School pupils.',
@@ -157,7 +157,7 @@ TYPES = [
   faq=[('How do I put each child\u2019s class on the certificate?', 'Type each child as \u201cName | Class\u201d, one per line. The {2} in the achievement line is replaced by that child\u2019s class.')]),
 
  dict(slug='certificate-of-appreciation', simple=[dict(k='ach', en='What are you thanking them for?', tl='Para saan ang pasasalamat?')], old='appreciation', link='Certificate of Appreciation', short='Appreciation', h1='Certificate of Appreciation Maker',
-  title='Free Certificate of Appreciation Maker for Churches and Ministries · Dunong Lingkod',
+  title='Free Certificate of Appreciation Maker for Churches and Ministries · Dunong Agapay',
   desc='Thank your volunteers, speakers, sponsors and ministry workers with a Certificate of Appreciation. Free, one per name, print or download.',
   intro='Thank your volunteers, guest speakers, sponsors and ministry workers with a Certificate of Appreciation.',
   about='Ministries run on people who give their time and gifts. Use this maker for guest speakers, choir and music ministry members, outreach and medical mission volunteers, teachers, sponsors and partners. Pick a ready-made line of thanks or write your own, then sign as the pastor or ministry head.',
@@ -177,7 +177,7 @@ TYPES = [
   faq=[('Who can I give a Certificate of Appreciation to?', 'Anyone who served or helped: guest speakers, volunteers, choir members, teachers, sponsors, partner churches and staff.')]),
 
  dict(slug='church-membership-certificate', old='membership', link='Church Membership Certificate', short='Church membership', h1='Church Membership Certificate Maker',
-  title='Free Church Membership Certificate Maker · Dunong Lingkod',
+  title='Free Church Membership Certificate Maker · Dunong Agapay',
   desc='Make Certificates of Membership for new church members for free, with a Bible verse, your church logo and the pastor\u2019s signature. Print or download.',
   intro='Welcome new members with a Certificate of Membership signed by the pastor and church clerk.',
   about='When new members are received into the church, give each one a certificate they can keep. The default wording confirms their confession of faith and fellowship with the congregation; change it to match your church\u2019s membership covenant.',
@@ -194,7 +194,7 @@ TYPES = [
   faq=[]),
 
  dict(slug='seminar-certificate', simple=[dict(k='extra', en='Seminar title', tl='Pamagat ng seminar'), dict(k='title', en='Certificate title', tl='Pamagat ng certificate')], old='seminar', link='Seminar and Training Certificate', short='Seminar and training', h1='Seminar and Training Certificate Maker',
-  title='Free Seminar and Training Certificate Maker (Participation, Speaker) · Dunong Lingkod',
+  title='Free Seminar and Training Certificate Maker (Participation, Speaker) · Dunong Agapay',
   desc='Make certificates of participation, completion and appreciation for seminars, trainings and workshops, with the seminar title on its own line. Free.',
   intro='Make certificates for seminar participants and speakers, with the seminar title on its own line.',
   about='For teachers\u2019 trainings, leadership seminars, marriage enrichment, youth camps and workshops. The seminar title sits on its own line so it can stand out, and the same page makes appreciation certificates for your speakers and facilitators.',
@@ -211,7 +211,7 @@ TYPES = [
   faq=[('Can I make certificates for the speakers too?', 'Yes. Change the title to \u201cCertificate of Appreciation\u201d and choose the resource speaker line, then list the speakers\u2019 names.')]),
 
  dict(slug='certificate-of-recognition', simple=[dict(k='ach', en='What is it for?', tl='Para saan ito?')], detail=dict(en='Award', tl='Award o karangalan', ph=dict(en='e.g. With Honors', tl='hal. With Honors')), old='recognition', link='Certificate of Recognition', short='Recognition and honors', h1='Recognition Day Certificate Maker',
-  title='Free Recognition Day and Honors Certificate Maker for Schools · Dunong Lingkod',
+  title='Free Recognition Day and Honors Certificate Maker for Schools · Dunong Agapay',
   desc='Make Certificates of Recognition for honor students and awardees, with each student\u2019s award filled in. For Christian schools, tutorials and reading programs. Free.',
   intro='Make Certificates of Recognition for honor students and awardees, with each student\u2019s award filled in.',
   about='For Christian schools, tutorial centers, learning programs and church scholars. Type each student as \u201cName | Award\u201d, such as \u201cMaria Santos | With High Honors\u201d, and the award appears in the right place on each certificate. Sign as the class adviser and principal.',
@@ -228,7 +228,7 @@ TYPES = [
   faq=[('How do I put a different award on each certificate?', 'Type each student as \u201cName | Award\u201d, one per line. The {2} in the achievement line is replaced by each student\u2019s award.')]),
 
  dict(slug='perfect-attendance-certificate', simple=[dict(k='ach', en='Attendance in what?', tl='Attendance saan?')], old='perfect-attendance', link='Perfect Attendance Certificate', short='Perfect attendance', h1='Perfect Attendance Certificate Maker',
-  title='Free Perfect Attendance Certificate Maker · Dunong Lingkod',
+  title='Free Perfect Attendance Certificate Maker · Dunong Agapay',
   desc='Make perfect attendance certificates for Sunday School, Bible class, choir, school and programs. Free, one per name, print or download as PDF.',
   intro='Reward faithful attendance at Sunday School, Bible class, choir, school or any program.',
   about='Faithfulness is worth celebrating. Choose where the perfect attendance was earned, from Sunday School and Bible class to choir practice, Saturday reading classes or school, and give every faithful attendee a certificate.',
@@ -245,7 +245,7 @@ TYPES = [
   faq=[]),
 
  dict(slug='church-wedding-certificate', old='wedding', link='Church Wedding Certificate', short='Wedding keepsake', h1='Church Wedding Certificate Maker (Keepsake)',
-  title='Free Church Wedding Certificate Maker (Holy Matrimony Keepsake) · Dunong Lingkod',
+  title='Free Church Wedding Certificate Maker (Holy Matrimony Keepsake) · Dunong Agapay',
   desc='Make a keepsake Certificate of Holy Matrimony for couples married in your church, with a Bible verse, the solemnizing officer and witnesses. Free.',
   intro='Make a keepsake Certificate of Holy Matrimony for the couple, signed by the solemnizing officer and witnesses.',
   about='A beautiful keepsake for the couple to frame. Type the couple on one line, such as \u201cJuan Dela Cruz and Maria Santos\u201d, add a verse like Mark 10:9, and include the solemnizing officer and up to three witnesses. For several weddings, put each couple on its own line.',
@@ -287,13 +287,13 @@ def build(t):
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-              {"@type": "ListItem", "position": 1, "name": "Dunong Lingkod", "item": B + "/"},
+              {"@type": "ListItem", "position": 1, "name": "Dunong Agapay", "item": B + "/"},
               {"@type": "ListItem", "position": 2, "name": "Certificate Maker", "item": B + "/certificate/"}] +
               ([{"@type": "ListItem", "position": 3, "name": t['h1'], "item": u}] if t['slug'] else [])}]
     e = html.escape
     head = f'''<link rel="canonical" href="{u}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dunong Lingkod">
+<meta property="og:site_name" content="Dunong Agapay">
 <meta property="og:title" content="{e(t['h1'])}: free, one certificate per name">
 <meta property="og:description" content="{e(t['desc'] + ' No sign-up needed.')}">
 <meta property="og:url" content="{u}">
@@ -325,7 +325,7 @@ def build(t):
 ''' + '\n'.join(f'      <h3>{e(q)}</h3>\n      <p>{e(a)}</p>' for q, a in faq) + f'''
     </div>
   </div>
-  <p><a href="/" style="color:var(--acd);font-weight:600">More free tools from Dunong Lingkod \u203a</a></p>
+  <p><a href="/" style="color:var(--acd);font-weight:600">More free tools from Dunong Agapay \u203a</a></p>
 </section>'''
     preset = {k: t[k] for k in ('slug', 'values', 'st', 'extraLabel', 'titleOpts', 'presOpts', 'achOpts', 'extraOpts', 'simple', 'detail') if k in t}
     preset['types'] = [{'href': '/' + (o.get('path') or 'certificate/' + o['slug'] + '/'), 'link': o['link'], 'slug': o['slug']} for o in TYPES]
