@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<!-- ID Maker · Made by Dunong (https://dunong.org) · https://lingkod.dunong.org/id/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free ID Maker for Churches, VBS and Schools: Print Name IDs · Dunong Lingkod</title>
+<meta name="description" content="Free name ID maker: type the names once and get one ID per person with your logo, organization and grade or level. Prints many IDs on Letter, Long bond (8.5 × 13) or A4 with cut lines.">
+<link rel="canonical" href="https://lingkod.dunong.org/id/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Lingkod">
+<meta property="og:title" content="Free ID Maker: name IDs for VBS, Sunday School and events">
+<meta property="og:description" content="Type the names once and get one ID per person with your logo, organization and grade or level. Prints on Letter, Long bond or A4 with cut lines.">
+<meta property="og:url" content="https://lingkod.dunong.org/id/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"ID Maker","url":"https://lingkod.dunong.org/id/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free name ID maker: one ID per name with logo, organization and grade or level, printed many per page on Letter, Long bond or A4 with cut lines.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many IDs fit on one page?","acceptedAnswer":{"@type":"Answer","text":"With the standard ID card size (2.13 × 3.38 in), 9 fit on Letter or A4 and 10 on Long bond (8.5 × 13). The maker turns the page sideways by itself when more IDs fit that way, and shows the count before you print."}},{"@type":"Question","name":"Can each person have a different grade or level?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the level for everyone in the Level box, or write it after the name with a | sign, for example “Ana Reyes | Grade 3”. You can also paste two columns (names and levels) from Excel or Google Sheets."}},{"@type":"Question","name":"Why did my IDs print smaller than the size I chose?","acceptedAnswer":{"@type":"Answer","text":"The print window was set to Fit to page. Set Scale to 100% or Actual size, then print again."}},{"@type":"Question","name":"Are the names uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is made in your browser and stays on your device."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no ads, no watermark."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Lingkod","item":"https://lingkod.dunong.org/"},{"@type":"ListItem","position":2,"name":"ID Maker","item":"https://lingkod.dunong.org/id/"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@600;700&family=Cinzel:wght@700&family=Fredoka:wght@600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, tidy tool for church and school volunteers; the ID is the star.
+   IDEA: a print shop counter: the proof sits on a coloured mat, the order form beside it.
+   PICTURE: the live ID card itself, and the sheet it will print on.
+   COLOUR and TYPE: Dunong Lingkod gold #e3c786 mat, deep warm-brown ink, white paper; Outfit for the interface.
+   LAYOUT: proof first (sticky on wide screens), form column beside; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.top p{margin:0;color:var(--soft);flex:1 1 320px}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}.made:hover{color:var(--acd)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static!important;min-height:0!important}}
+.pv{background:var(--mat);padding:clamp(16px,3vw,36px);position:sticky;top:0;min-height:60vh}
+.views{display:flex;flex-wrap:wrap;gap:clamp(14px,2.5vw,32px);align-items:flex-start;justify-content:center}
+.views figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.views figcaption{font-size:14px;font-weight:600;color:#2b2414;text-align:center}
+@media(prefers-color-scheme:dark){.views figcaption,.nav span,.msg{color:#f4eee0!important}}
+#card{display:block;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 40px -12px rgba(58,46,18,.5);border-radius:3px;max-width:100%;height:auto}
+#sheet{display:block;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.06),0 14px 30px -12px rgba(58,46,18,.45);max-width:100%;height:auto}
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 12px}
+.nav span{font-weight:600;color:#2b2414;min-width:7em;text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+.pv button{border-color:rgba(58,46,18,.2);background:#fff;color:#3a2e12}
+.pv .pri{background:#3a2e12;color:#fff;border-color:#3a2e12;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
+.msg{min-height:1.5em;margin:10px 0 0;font-size:14px;color:#2b2414;font-weight:500;text-align:center}
+.tip{margin:8px auto 0;max-width:46ch;font-size:13.5px;color:#3a2e12;text-align:center}
+.form{padding:clamp(16px,3vw,32px) max(3vw,16px) 60px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 20px}
+fieldset:first-child{border-top:0;padding-top:0}
+legend{font-weight:700;font-size:18px;padding:0;display:flex;gap:10px;align-items:center}
+legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#2b2414;font-size:14px}
+label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(--soft)}
+input:not([type=checkbox]):not([type=color]):not([type=radio]),select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--acd)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.drop{position:relative;display:flex;align-items:center;gap:14px;margin-top:8px;padding:12px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.drop.over{border-color:var(--acd)}
+.drop img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:8px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.sw button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--card);cursor:pointer}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+.opts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;font-size:13.5px;line-height:1.2}
+.opts button[aria-pressed=true]{border:2px solid var(--ink);font-weight:700}
+.opts svg{width:34px;height:46px}
+.count{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.iab{margin:0 max(4vw,16px) 12px;padding:12px 14px;border:2px solid var(--ac);border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.iab p{margin:0;flex:1 1 260px}
+.about{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line);max-width:1240px}
+.about h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
+.about h3{font-size:18px;margin:22px 0 4px}
+.about p,.about li{max-width:68ch;color:var(--soft)}
+.about ol{padding-left:1.3em}
+.about a{color:var(--acd);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+.lfoot a{color:var(--acd)}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  #printArea img{display:block;width:100vw;height:100vh;object-fit:contain;page-break-after:always;break-after:page}
+  #printArea img:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+<style id="pageSize">@page{size:8.5in 11in;margin:0}</style>
+<!--lan--><!--/lan-->
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">‹ Dunong Lingkod</a>
+  <h1 data-t="h1">Free ID Maker</h1>
+  <p data-t="intro">Type the names once and get a name ID for every person, with your logo, organization and grade or level. Many IDs print on one page, with cut lines.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+<div class="iab" id="iab" hidden><p id="iabTxt"></p><button type="button" id="iabCopy"></button></div>
+
+<main class="wrap">
+  <section class="pv" aria-label="Preview">
+    <div class="views">
+      <figure><canvas id="card" width="400" height="636" aria-label="Preview of the ID"></canvas><figcaption data-t="capCard">The ID</figcaption></figure>
+      <figure><canvas id="sheet" width="220" height="285" aria-label="Preview of the printed page"></canvas><figcaption id="sheetCap"></figcaption></figure>
+    </div>
+    <div class="nav"><button type="button" id="prev" aria-label="Previous name">‹</button><span id="pos">1 of 1</span><button type="button" id="next" aria-label="Next name">›</button></div>
+    <div class="acts">
+      <button type="button" class="pri" id="pdfAll" data-t="pdf">Download PDF</button>
+      <button type="button" id="printAll" data-t="print">Print</button>
+    </div>
+    <p class="tip" data-t="tip">When printing, set Scale to 100% (Actual size), not “Fit to page”, so the IDs come out the right size.</p>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <form class="form" onsubmit="return false">
+    <fieldset>
+      <legend><b>1</b><span data-t="s1">Names</span></legend>
+      <label class="f" for="names" data-t="namesL">Names, one per line</label>
+      <textarea id="names" spellcheck="false"></textarea>
+      <p class="hint" data-t="namesH">Different level for each person? Write it after a | sign, for example “Ana Reyes | Grade 3”. You can also paste two columns from Excel or Google Sheets.</p>
+      <label class="chk"><input type="checkbox" id="caps"><span data-t="caps">Write the names in ALL CAPS</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>2</b><span data-t="s2">Organization and level</span></legend>
+      <label class="f" for="org" data-t="orgL">Name of the organization</label>
+      <input id="org" maxlength="90" data-tp="orgP" placeholder="e.g. Grace Bible Church VBS 2026">
+      <label class="f" for="lvl" data-t="lvlL">Level for everyone (optional)</label>
+      <input id="lvl" maxlength="40" data-tp="lvlP" placeholder="e.g. Grade 3, Teen, Teacher, Visitor">
+      <label class="f" id="logoLab" data-t="logoL">Logo (optional)</label>
+      <label class="drop" id="drop" aria-labelledby="logoLab">
+        <img id="logoPrev" alt="" hidden>
+        <span id="dropTxt"></span>
+        <input type="file" id="logo" accept="image/*">
+      </label>
+      <div class="row"><button type="button" id="rmLogo" hidden data-t="logoRm">Remove logo</button></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>3</b><span data-t="s3">Look</span></legend>
+      <label class="f" data-t="borderL">Border</label>
+      <div class="opts" id="borders" role="group" aria-label="Border"></div>
+      <label class="f" data-t="colorL">Color</label>
+      <div class="sw" id="colors" role="group" aria-label="Color"></div>
+      <label class="f" for="font" data-t="fontL">Letter style</label>
+      <select id="font">
+        <option value="Montserrat">Montserrat (bold and clear)</option>
+        <option value="Poppins">Poppins (round and modern)</option>
+        <option value="Cinzel">Cinzel (classic)</option>
+        <option value="Lora">Lora (book style)</option>
+        <option value="Fredoka">Fredoka (fun, for kids)</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>4</b><span data-t="s4">Size and paper</span></legend>
+      <label class="f" for="size" data-t="sizeL">ID size</label>
+      <select id="size">
+        <option value="cr80" data-t="szCard">ID card (2.13 × 3.38 in), same as an ATM card</option>
+        <option value="badge" data-t="szBadge">Badge (3 × 4 in)</option>
+        <option value="big" data-t="szBig">Big badge (4 × 6 in)</option>
+        <option value="custom" data-t="szCustom">My own size</option>
+      </select>
+      <div class="pair" id="customRow" hidden>
+        <label class="f"><span data-t="wL">Width (inches)</span><input id="cw" type="number" min="1" max="8" step="0.05" inputmode="decimal"></label>
+        <label class="f"><span data-t="hL">Height (inches)</span><input id="ch" type="number" min="1" max="12" step="0.05" inputmode="decimal"></label>
+      </div>
+      <div class="pair">
+        <label class="f"><span data-t="oriL">Direction</span>
+          <select id="ori"><option value="p" data-t="oriP">Standing (portrait)</option><option value="l" data-t="oriLs">Lying down (landscape)</option></select></label>
+        <label class="f"><span data-t="paperL">Paper</span>
+          <select id="paper"><option value="letter" data-t="pLetter">Short bond (Letter, 8.5 × 11)</option><option value="long" data-t="pLong">Long bond (8.5 × 13)</option><option value="a4">A4</option></select></label>
+      </div>
+      <label class="f" for="cut" data-t="cutL">Cut lines</label>
+      <select id="cut"><option value="dash" data-t="cutDash">Dashed cut lines</option><option value="marks" data-t="cutMarks">Small marks at the edges only</option><option value="none" data-t="cutNone">No cut lines</option></select>
+      <p class="count" id="count"></p>
+    </fieldset>
+    <div class="row">
+      <button type="button" id="blank" data-t="blank">Start blank</button>
+      <button type="button" id="sample" data-t="sample">Load sample</button>
+    </div>
+    <p class="hint" data-t="keep">Your entries stay on this device, so they are still here next time.</p>
+  </form>
+</main>
+
+<section class="about" aria-labelledby="how">
+  <div class="cols">
+    <div>
+      <h2 id="how">Name IDs for VBS, Sunday School, camps and events</h2>
+      <p>Name IDs help teachers learn the children's names quickly, show which class each child belongs to, and make it easy to spot visitors. This maker makes one ID for every name on your list, all in the same design, and fits as many as possible on each sheet so you use less paper. It works for Vacation Bible School, Sunday School classes, youth camps, seminars, church anniversaries, school events and company gatherings.</p>
+      <h3>How to make them</h3>
+      <ol>
+        <li>Type or paste the names, one per line. Each name gets its own ID.</li>
+        <li>Type the name of your church, school or organization and upload your logo.</li>
+        <li>Type a level such as Grade 3 or Teacher for everyone, or write each person's level after a | sign.</li>
+        <li>Choose a border, a color and a letter style.</li>
+        <li>Choose the ID size and the paper: short bond, long bond (8.5 × 13) or A4.</li>
+        <li>Download the PDF or print. Print at 100% size, then cut along the lines.</li>
+      </ol>
+      <h3>Tips for printing and cutting</h3>
+      <p>Print one page first to check the size against your ID holders. Thicker paper such as cardstock or photo paper lasts longer. A paper cutter makes straight cuts quickly; with scissors, the dashed lines show where to cut. For lanyards without a holder, punch a hole near the top, above the name.</p>
+      <p>Need certificates for the same event? Use the <a href="/certificate/">free Certificate Maker</a>.</p>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <h3>How many IDs fit on one page?</h3>
+      <p>With the standard ID card size (2.13 × 3.38 in), 9 fit on Letter or A4 and 10 on Long bond (8.5 × 13). The maker turns the page sideways by itself when more IDs fit that way, and shows the count before you print.</p>
+      <h3>Can each person have a different grade or level?</h3>
+      <p>Yes. Type the level for everyone in the Level box, or write it after the name with a | sign, for example “Ana Reyes | Grade 3”. You can also paste two columns (names and levels) from Excel or Google Sheets.</p>
+      <h3>Why did my IDs print smaller than the size I chose?</h3>
+      <p>The print window was set to Fit to page. Set Scale to 100% or Actual size, then print again.</p>
+      <h3>Are the names uploaded anywhere?</h3>
+      <p>No. Everything is made in your browser and stays on your device.</p>
+      <h3>Is it free?</h3>
+      <p>Yes. No sign-up, no ads, no watermark.</p>
+    </div>
+  </div>
+  <p><a href="/">More free tools from Dunong Lingkod ›</a></p>
+</section>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<div id="printArea"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='idmaker-v1',LKEY='idmaker-logo';
+const SIZES={cr80:[2.125,3.375],badge:[3,4],big:[4,6]};
+const PAPER={letter:[8.5,11],long:[8.5,13],a4:[8.27,11.69]};
+const MARGIN=0.3;
+const COLORS=['#1f3b57','#b08d3c','#14563c','#b3202c','#5b3a8c','#1f7a7a','#d9661f','#222222'];
+const BORDERS=['line','double','round','band','none'];
+const WT={Montserrat:[800,700],Poppins:[700,600],Cinzel:[700,700],Lora:[700,600],Fredoka:[700,600]};
+const sample=()=>({names:'Juan Dela Cruz\nMaria Clara Santos | Grade 4\nJose Miguel Reyes\nAna Reyes | Teacher\nGabriel Santos',org:'Born in Zion Community Church · VBS 2026',lvl:'Grade 3',caps:false,border:'band',color:'#1f3b57',font:'Montserrat',size:'cr80',cw:2.5,ch:3.5,ori:'p',paper:'letter',cut:'dash'});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign(sample(),S||{});
+let logoImg=null,logoData=null,idx=0,tm;
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const msg=t=>{$('msg').textContent=t};
+
+/* text */
+const TX={en:{h1:'Free ID Maker',intro:'Type the names once and get a name ID for every person, with your logo, organization and grade or level. Many IDs print on one page, with cut lines.',capCard:'The ID',pdf:'Download PDF',print:'Print',tip:'When printing, set Scale to 100% (Actual size), not “Fit to page”, so the IDs come out the right size.',
+ s1:'Names',namesL:'Names, one per line',namesH:'Different level for each person? Write it after a | sign, for example “Ana Reyes | Grade 3”. You can also paste two columns from Excel or Google Sheets.',caps:'Write the names in ALL CAPS',
+ s2:'Organization and level',orgL:'Name of the organization',orgP:'e.g. Grace Bible Church VBS 2026',lvlL:'Level for everyone (optional)',lvlP:'e.g. Grade 3, Teen, Teacher, Visitor',logoL:'Logo (optional)',logoRm:'Remove logo',logoNo:'Tap to upload a logo, or drop an image here.',logoYes:'Logo added. Tap to change it.',
+ s3:'Look',borderL:'Border',colorL:'Color',fontL:'Letter style',b_line:'Simple line',b_double:'Double line',b_round:'Rounded',b_band:'Color band',b_none:'No border',custom:'Pick any color',
+ s4:'Size and paper',sizeL:'ID size',szCard:'ID card (2.13 × 3.38 in), same as an ATM card',szBadge:'Badge (3 × 4 in)',szBig:'Big badge (4 × 6 in)',szCustom:'My own size',wL:'Width (inches)',hL:'Height (inches)',oriL:'Direction',oriP:'Standing (portrait)',oriLs:'Lying down (landscape)',paperL:'Paper',pLetter:'Short bond (Letter, 8.5 × 11)',pLong:'Long bond (8.5 × 13)',
+ cutL:'Cut lines',cutDash:'Dashed cut lines',cutMarks:'Small marks at the edges only',cutNone:'No cut lines',blank:'Start blank',sample:'Load sample',keep:'Your entries stay on this device, so they are still here next time.',
+ of:(a,b)=>a+' of '+b,perPage:(n,p,side)=>n+' IDs per page'+(side?', page turned sideways':'')+' · '+p+(p===1?' page':' pages'),sheetCap:(n)=>'Page 1 ('+n+' per page)',tooBig:'This ID is too big for the paper. Choose a smaller size or bigger paper.',
+ noNames:'Add at least one name first.',making:(i,n)=>'Making page '+i+' of '+n+'…',saved:n=>'Downloaded '+n,noPdf:'The PDF tool did not load. Check your internet connection and reload the page.',err:'Something went wrong while making the PDF.',frame:'Printing works from a saved PDF here. Making it now; open the file and print.',badImg:'Please choose an image file (PNG, JPG or SVG).',cleared:'Cleared the names. Your organization, logo and design were kept.',
+ iab:['You’re viewing this inside an app like Facebook or Messenger, where downloads often don’t work. Tap ⋯ or ⋮ at the top, then “Open in browser” (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.']},
+ tl:{h1:'Libreng ID Maker',intro:'I-type ang names nang isang beses at may name ID na ang bawat tao, kasama ang logo, pangalan ng organization at grade o level. Maraming ID ang kasya sa isang papel, may cut lines pa.',capCard:'Ang ID',pdf:'I-download ang PDF',print:'I-print',tip:'Sa pag-print, gawing 100% (Actual size) ang Scale, hindi “Fit to page”, para tama ang laki ng IDs.',
+ s1:'Names',namesL:'Names, isa bawat linya',namesH:'Iba-iba ang level? Isulat pagkatapos ng | sign, halimbawa “Ana Reyes | Grade 3”. Puwede ring mag-paste ng dalawang column mula sa Excel o Google Sheets.',caps:'Gawing ALL CAPS ang names',
+ s2:'Organization at level',orgL:'Pangalan ng organization',orgP:'hal. Grace Bible Church VBS 2026',lvlL:'Level para sa lahat (optional)',lvlP:'hal. Grade 3, Teen, Teacher, Visitor',logoL:'Logo (optional)',logoRm:'Alisin ang logo',logoNo:'I-tap para maglagay ng logo, o i-drop dito ang picture.',logoYes:'May logo na. I-tap para palitan.',
+ s3:'Itsura',borderL:'Border',colorL:'Kulay',fontL:'Istilo ng letra',b_line:'Simpleng linya',b_double:'Dobleng linya',b_round:'Bilugan',b_band:'May kulay sa itaas',b_none:'Walang border',custom:'Pumili ng ibang kulay',
+ s4:'Laki at papel',sizeL:'Laki ng ID',szCard:'ID card (2.13 × 3.38 in), kasinlaki ng ATM card',szBadge:'Badge (3 × 4 in)',szBig:'Malaking badge (4 × 6 in)',szCustom:'Sariling sukat',wL:'Lapad (inches)',hL:'Taas (inches)',oriL:'Direksyon',oriP:'Nakatayo (portrait)',oriLs:'Nakahiga (landscape)',paperL:'Papel',pLetter:'Short bond (Letter, 8.5 × 11)',pLong:'Long bond (8.5 × 13)',
+ cutL:'Cut lines',cutDash:'Putol-putol na cut lines',cutMarks:'Maliit na marka sa gilid lang',cutNone:'Walang cut lines',blank:'Magsimula ulit',sample:'Ipakita ang halimbawa',keep:'Nasa device mo lang ang mga tinype mo, kaya nandito pa rin sa susunod.',
+ of:(a,b)=>a+' sa '+b,perPage:(n,p,side)=>n+' IDs bawat papel'+(side?', nakahiga ang papel':'')+' · '+p+' papel',sheetCap:(n)=>'Papel 1 ('+n+' bawat papel)',tooBig:'Masyadong malaki ang ID para sa papel. Pumili ng mas maliit na sukat o mas malaking papel.',
+ noNames:'Maglagay muna ng kahit isang pangalan.',making:(i,n)=>'Ginagawa ang papel '+i+' sa '+n+'…',saved:n=>'Na-download ang '+n,noPdf:'Hindi nag-load ang PDF tool. I-check ang internet at i-reload ang page.',err:'May nangyaring mali sa paggawa ng PDF.',frame:'Dito, sa PDF dumadaan ang pag-print. Ginagawa na ito; buksan ang file at i-print.',badImg:'Pumili ng picture (PNG, JPG o SVG).',cleared:'Binura ang names. Naiwan ang organization, logo at design.',
+ iab:['Nasa loob ka ng app gaya ng Facebook o Messenger, kung saan madalas hindi gumagana ang download. I-tap ang ⋯ o ⋮ sa itaas, tapos “Open in browser” (Chrome o Safari).','Kopyahin ang link','Na-copy na ang link. I-paste sa Chrome o Safari.']}};
+let LANG='en';try{LANG=localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
+const t=k=>TX[LANG][k];
+function applyLang(){
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=t(el.dataset.tp)});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+  document.documentElement.lang=LANG;
+  $('dropTxt').textContent=logoImg?t('logoYes'):t('logoNo');
+  buildOpts();iabUI();render();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('idmaker-lang',LANG)}catch(e){}applyLang()});
+
+/* data */
+function people(){
+  return S.names.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const p=l.split(/\s*\|\s*|\t+/);const n=(p[0]||'').trim();const lv=(p.slice(1).join(' ').trim())||S.lvl.trim();
+    return{n:S.caps?n.toLocaleUpperCase():n,l:lv}}).filter(p=>p.n);
+}
+function cardSize(){
+  let[w,h]=S.size==='custom'?[Math.min(8,Math.max(1,+S.cw||2.5)),Math.min(12,Math.max(1,+S.ch||3.5))]:SIZES[S.size]||SIZES.cr80;
+  if(S.size==='custom')return[w,h];
+  return S.ori==='l'?[Math.max(w,h),Math.min(w,h)]:[Math.min(w,h),Math.max(w,h)];
+}
+function layout(){
+  const[cw,ch]=cardSize(),[pw0,ph0]=PAPER[S.paper]||PAPER.letter;
+  const fit=(pw,ph)=>{const c=Math.floor((pw-2*MARGIN+1e-6)/cw),r=Math.floor((ph-2*MARGIN+1e-6)/ch);return{c,r,n:c*r,pw,ph}};
+  const a=fit(pw0,ph0),b=fit(ph0,pw0),L=b.n>a.n?b:a;L.side=b.n>a.n;
+  L.cw=cw;L.ch=ch;L.x0=(L.pw-L.c*cw)/2;L.y0=(L.ph-L.r*ch)/2;return L;
+}
+
+/* drawing (units: px, u = px per inch) */
+function rrect(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath()}
+function fnt(w,s){return w+' '+s+'px "'+S.font+'", system-ui, sans-serif'}
+function wrap2(x,text,maxW){
+  const words=text.split(/\s+/);if(words.length<2||x.measureText(text).width<=maxW)return[text];
+  let best=null;for(let i=1;i<words.length;i++){const a=words.slice(0,i).join(' '),b=words.slice(i).join(' ');const m=Math.max(x.measureText(a).width,x.measureText(b).width);if(!best||m<best.m)best={m,l:[a,b]}}
+  return best.l;
+}
+function fitLines(x,text,w,maxS,maxLines,maxH,lh,wt){
+  // returns {lines,size}: largest size where text fits width in <= maxLines lines and height
+  const base=100;x.font=fnt(wt||WT[S.font][0],base);
+  const one=x.measureText(text).width;let s1=Math.min(maxS,base*w/one,maxH/lh);
+  let res={lines:[text],size:s1};
+  if(maxLines>1){const l=wrap2(x,text,w*base/maxS);if(l.length===2){const m=Math.max(x.measureText(l[0]).width,x.measureText(l[1]).width);const s2=Math.min(maxS,base*w/m,maxH/(lh*2));if(s2>s1*1.18)res={lines:l,size:s2}}}
+  return res;
+}
+const W1=()=>WT[S.font][0];
+function drawCard(x,W,H,p){
+  const u=Math.min(W,H),col=S.color,pad=u*(W>H*1.05?0.11:0.085),bw=S.border,orgWt=WT[S.font][1];
+  x.save();x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  const inset=u*0.04,lw=u*0.014;
+  x.strokeStyle=col;x.fillStyle=col;
+  if(bw==='line'){x.lineWidth=lw;x.strokeRect(inset,inset,W-2*inset,H-2*inset)}
+  else if(bw==='double'){x.lineWidth=lw*1.6;x.strokeRect(inset,inset,W-2*inset,H-2*inset);x.lineWidth=lw*.6;const i2=inset+u*0.035;x.strokeRect(i2,i2,W-2*i2,H-2*i2)}
+  else if(bw==='round'){x.lineWidth=lw*1.3;rrect(x,inset,inset,W-2*inset,H-2*inset,u*0.08);x.stroke()}
+  const land=W>H*1.05,cx=W/2;
+  const org=(S.org||'').trim();
+  const orgMax=u*(land?0.085:0.075);
+  // header
+  let top=pad+(bw==='band'?0:inset*.4),headBottom=top;
+  const hasLogo=!!logoImg;
+  x.textAlign='center';x.textBaseline='alphabetic';
+  if(land&&hasLogo){
+    const lh=Math.min(H*0.24,u*0.28),lwid=Math.min(lh*logoImg.width/logoImg.height,W*0.28);const lhh=lwid*logoImg.height/logoImg.width;
+    const avail=W-2*pad-lwid-u*0.05;
+    x.font=fnt(WT[S.font][1],100);const o=org?fitLines(x,org,avail,orgMax,2,lhh*1.1,1.15,WT[S.font][1]):{lines:[],size:0};
+    x.font=fnt(WT[S.font][1],o.size);let tw=0;o.lines.forEach(l=>tw=Math.max(tw,x.measureText(l).width));
+    const gw=lwid+(org?u*0.05+tw:0),gx=(W-gw)/2,rowH=Math.max(lhh,o.lines.length*o.size*1.15);
+    if(bw==='band'){x.fillStyle=col;x.fillRect(0,0,W,top+rowH+pad*.8)}
+    if(bw==='band'){x.fillStyle='#fff';rrect(x,gx-u*0.015,top+(rowH-lhh)/2-u*0.015,lwid+u*0.03,lhh+u*0.03,u*0.03);x.fill()}
+    x.drawImage(logoImg,gx,top+(rowH-lhh)/2,lwid,lhh);
+    x.fillStyle=bw==='band'?'#fff':col;x.textAlign='left';
+    const ty=top+(rowH-o.lines.length*o.size*1.15)/2;
+    o.lines.forEach((l,i)=>x.fillText(l,gx+lwid+u*0.05,ty+o.size*(0.92+i*1.15)));
+    headBottom=top+rowH;
+  }else{
+    let lhh=0,lwid=0;
+    if(hasLogo){const lh=land?H*0.2:H*0.17;lwid=Math.min(lh*logoImg.width/logoImg.height,W*0.5);lhh=lwid*logoImg.height/logoImg.width}
+    x.font=fnt(WT[S.font][1],100);const o=org?fitLines(x,org,W-2*pad-(bw==='band'?0:inset),orgMax,2,orgMax*2.4,1.15,WT[S.font][1]):{lines:[],size:0};
+    const gap=hasLogo&&org?u*0.03:0,hh=lhh+gap+o.lines.length*o.size*1.15;
+    if(bw==='band'){x.fillStyle=col;x.fillRect(0,0,W,top+Math.max(hh,u*0.06)+pad*.7)}
+    if(hasLogo){if(bw==='band'){x.fillStyle='#fff';rrect(x,cx-lwid/2-u*0.015,top-u*0.015,lwid+u*0.03,lhh+u*0.03,u*0.03);x.fill()}x.drawImage(logoImg,cx-lwid/2,top,lwid,lhh)}
+    x.font=fnt(WT[S.font][1],o.size);x.fillStyle=bw==='band'?'#fff':col;
+    o.lines.forEach((l,i)=>x.fillText(l,cx,top+lhh+gap+o.size*(0.92+i*1.15)));
+    headBottom=top+hh;
+  }
+  if(bw==='band')headBottom+=pad*.7;
+  // bottom: level pill
+  let bottom=H-pad-(bw==='band'?u*0.05:inset*.4);
+  if(bw==='band'){x.fillStyle=col;x.fillRect(0,H-u*0.045,W,u*0.045)}
+  if(p.l){
+    const ls=u*(land?0.085:0.075);x.font=fnt(WT[S.font][1],ls);let tw=x.measureText(p.l).width,s=ls;
+    const maxW=W-2*pad-u*0.1;if(tw>maxW){s=ls*maxW/tw;x.font=fnt(WT[S.font][1],s);tw=maxW}
+    const ph=s*1.75,pw=tw+s*1.6,py=bottom-ph;
+    x.fillStyle=col;rrect(x,cx-pw/2,py,pw,ph,ph/2);x.fill();
+    x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(p.l,cx,py+ph/2+s*0.04);x.textBaseline='alphabetic';
+    bottom=py;
+  }
+  // name in the middle
+  const zt=headBottom+u*0.04,zb=bottom-u*0.04,zh=Math.max(10,zb-zt);
+  x.font=fnt(W1(),100);const nm=fitLines(x,p.n,W-2*pad-u*0.02,u*(land?0.2:0.19),2,zh,1.08);
+  x.font=fnt(W1(),nm.size);x.fillStyle='#1b1813';x.textAlign='center';
+  const blockH=nm.lines.length*nm.size*1.08,y0=zt+(zh-blockH)/2;
+  nm.lines.forEach((l,i)=>x.fillText(l,cx,y0+nm.size*(0.86+i*1.08)));
+  x.restore();
+}
+function cutLines(x,L,u,ox,oy){ // draws on a canvas page; ox/oy offset px
+  if(S.cut==='none')return;
+  x.save();x.strokeStyle='#8a8a8a';x.lineWidth=Math.max(1,u*0.008);
+  const X=i=>ox+(L.x0+i*L.cw)*u,Y=j=>oy+(L.y0+j*L.ch)*u,PW=L.pw*u,PH=L.ph*u;
+  if(S.cut==='dash'){x.setLineDash([u*0.06,u*0.05]);
+    for(let i=0;i<=L.c;i++){x.beginPath();x.moveTo(X(i),oy);x.lineTo(X(i),oy+PH);x.stroke()}
+    for(let j=0;j<=L.r;j++){x.beginPath();x.moveTo(ox,Y(j));x.lineTo(ox+PW,Y(j));x.stroke()}}
+  else{const g=u*0.04,len=u*0.2;
+    for(let i=0;i<=L.c;i++){x.beginPath();x.moveTo(X(i),Y(0)-g);x.lineTo(X(i),Y(0)-g-len);x.moveTo(X(i),Y(L.r)+g);x.lineTo(X(i),Y(L.r)+g+len);x.stroke()}
+    for(let j=0;j<=L.r;j++){x.beginPath();x.moveTo(X(0)-g,Y(j));x.lineTo(X(0)-g-len,Y(j));x.moveTo(X(L.c)+g,Y(j));x.lineTo(X(L.c)+g+len,Y(j));x.stroke()}}
+  x.restore();
+}
+function drawPage(cv,L,list,u){
+  cv.width=Math.round(L.pw*u);cv.height=Math.round(L.ph*u);const x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+  list.forEach((p,k)=>{const i=k%L.c,j=Math.floor(k/L.c);x.save();x.translate((L.x0+i*L.cw)*u,(L.y0+j*L.ch)*u);
+    x.beginPath();x.rect(0,0,L.cw*u,L.ch*u);x.clip();drawCard(x,L.cw*u,L.ch*u,p);x.restore()});
+  cutLines(x,L,u,0,0);
+}
+const demo=()=>({n:S.caps?'JUAN DELA CRUZ':'Juan Dela Cruz',l:S.lvl.trim()});
+
+/* render */
+function render(){
+  const L=layout(),ps=people(),n=ps.length;
+  if(idx>=n)idx=Math.max(0,n-1);
+  const p=ps[idx]||demo(),[cw,ch]=cardSize();
+  const cv=$('card'),sm=innerWidth<600,dispW=Math.min(cw/ch>1?(sm?320:420):(sm?190:300),cv.parentElement.parentElement.clientWidth-20||300),u=Math.ceil(dispW/cw*Math.min(2,window.devicePixelRatio||1)*1.2);
+  cv.width=Math.round(cw*u);cv.height=Math.round(ch*u);cv.style.width=Math.round(dispW)+'px';drawCard(cv.getContext('2d'),cv.width,cv.height,p);
+  const sv=$('sheet'),sw=sm?(L.side?220:140):(L.side?280:200);
+  if(L.n<1){sv.width=10;sv.height=10;$('sheetCap').textContent='';$('count').textContent=t('tooBig');$('pos').textContent=t('of')(n?idx+1:0,n);return}
+  const su=sw/L.pw*Math.min(2,window.devicePixelRatio||1);
+  const first=(n?ps:[p]).slice(0,L.n);drawPage(sv,L,first,su);sv.style.width=sw+'px';
+  $('sheetCap').textContent=t('sheetCap')(L.n);
+  $('count').textContent=t('perPage')(L.n,Math.max(1,Math.ceil(n/L.n)),L.side);
+  $('pos').textContent=t('of')(n?idx+1:0,n);
+  $('prev').disabled=idx<=0;$('next').disabled=idx>=n-1;
+}
+function fontsReady(){return Promise.all(WT[S.font].map(w=>document.fonts.load(w+' 40px "'+S.font+'"').catch(()=>0)))}
+const schedule=()=>{clearTimeout(tm);tm=setTimeout(()=>{save();fontsReady().then(render)},120)};
+
+/* form */
+function fillForm(){
+  $('names').value=S.names;$('org').value=S.org;$('lvl').value=S.lvl;$('caps').checked=!!S.caps;$('font').value=S.font;
+  $('size').value=S.size;$('cw').value=S.cw;$('ch').value=S.ch;$('ori').value=S.ori;$('paper').value=S.paper;$('cut').value=S.cut;
+  $('customRow').hidden=S.size!=='custom';$('ori').disabled=S.size==='custom';buildOpts();
+}
+function buildOpts(){
+  const ic={line:'<rect x="3" y="3" width="28" height="40" fill="#fff" stroke="currentColor" stroke-width="2"/>',double:'<rect x="2" y="2" width="30" height="42" fill="#fff" stroke="currentColor" stroke-width="2.5"/><rect x="6" y="6" width="22" height="34" fill="none" stroke="currentColor" stroke-width="1"/>',round:'<rect x="3" y="3" width="28" height="40" rx="6" fill="#fff" stroke="currentColor" stroke-width="2.2"/>',band:'<rect x="1" y="1" width="32" height="44" fill="#fff" stroke="#ccc"/><rect x="1" y="1" width="32" height="13" fill="currentColor"/><rect x="1" y="42" width="32" height="3" fill="currentColor"/>',none:'<rect x="1" y="1" width="32" height="44" fill="#fff" stroke="#ccc" stroke-dasharray="3 3"/>'};
+  $('borders').innerHTML=BORDERS.map(b=>`<button type="button" data-b="${b}" aria-pressed="${S.border===b}"><svg viewBox="0 0 34 46" style="color:${S.color}" aria-hidden="true">${ic[b]}<rect x="9" y="22" width="16" height="3" rx="1.5" fill="#333"/></svg>${t('b_'+b)}</button>`).join('');
+  $('borders').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.border=b.dataset.b;buildOpts();schedule()});
+  $('colors').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${S.color.toLowerCase()===c}"></button>`).join('')+`<input type="color" id="cpick" value="${S.color}" title="${t('custom')}" aria-label="${t('custom')}">`;
+  $('colors').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.color=b.dataset.c;buildOpts();schedule()});
+  $('cpick').oninput=e=>{S.color=e.target.value;$('colors').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.color.toLowerCase()));$('borders').querySelectorAll('svg').forEach(s=>s.style.color=S.color);schedule()};
+}
+[['names','names'],['org','org'],['lvl','lvl'],['cw','cw'],['ch','ch']].forEach(([id,k])=>$(id).addEventListener('input',e=>{S[k]=e.target.value;schedule()}));
+$('caps').onchange=e=>{S.caps=e.target.checked;schedule()};
+['font','ori','paper','cut'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.value;schedule()});
+$('size').onchange=e=>{S.size=e.target.value;$('customRow').hidden=S.size!=='custom';$('ori').disabled=S.size==='custom';schedule()};
+$('prev').onclick=()=>{if(idx>0){idx--;render()}};
+$('next').onclick=()=>{if(idx<people().length-1){idx++;render()}};
+$('sample').onclick=()=>{S=sample();idx=0;fillForm();schedule()};
+$('blank').onclick=()=>{S.names='';idx=0;$('names').value='';schedule();msg(t('cleared'));$('names').focus()};
+addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setTimeout(render,150)});
+
+/* logo */
+function setLogo(data){
+  logoData=data;
+  if(!data){logoImg=null;$('logoPrev').hidden=true;$('rmLogo').hidden=true;$('dropTxt').textContent=t('logoNo');try{localStorage.removeItem(LKEY)}catch(e){}schedule();return}
+  const im=new Image();im.onload=()=>{logoImg=im;$('logoPrev').src=data;$('logoPrev').hidden=false;$('rmLogo').hidden=false;$('dropTxt').textContent=t('logoYes');schedule()};im.src=data;
+  try{localStorage.setItem(LKEY,data)}catch(e){}
+}
+function readLogo(file){
+  if(!file||!/^image\//.test(file.type))return msg(t('badImg'));
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const mx=900,sc=Math.min(1,mx/Math.max(im.width||mx,im.height||mx));const c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round((im.width||mx)*sc));c.height=Math.max(1,Math.round((im.height||mx)*sc));
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);setLogo(c.toDataURL('image/png'))};im.onerror=()=>msg(t('badImg'));im.src=r.result};
+  r.readAsDataURL(file);
+}
+$('logo').onchange=e=>{readLogo(e.target.files[0]);e.target.value=''};
+$('rmLogo').onclick=()=>setLogo(null);
+const dz=$('drop');
+['dragenter','dragover'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>readLogo(e.dataTransfer.files[0]));
+
+/* output */
+const INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent||'');
+function iabUI(){if(!INAPP)return;$('iab').hidden=false;$('iabTxt').textContent=t('iab')[0];$('iabCopy').textContent=t('iab')[1]}
+$('iabCopy').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);msg(t('iab')[2])}catch(e){msg(u)}};
+let dlP=null;
+function getDl(){if(!dlP){try{dlP=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null)}catch(e){dlP=Promise.resolve(null)}}return dlP}
+getDl();
+async function saveFile(name,blob){
+  const dl=await getDl();
+  if(dl){try{await dl.save({filename:name,data:blob});msg(t('saved')(name))}catch(e){msg(e&&e.code==='declined'?'':t('err'))}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg(INAPP?t('iab')[0]:t('saved')(name));
+}
+const fileName=()=>{const o=(S.org||'').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,50);return(o?'IDs - '+o:'IDs')+'.pdf'};
+let busy=false;
+async function makePdf(){
+  if(busy)return;const ps=people(),L=layout();
+  if(!ps.length)return msg(t('noNames'));if(L.n<1)return msg(t('tooBig'));
+  if(!window.jspdf)return msg(t('noPdf'));
+  busy=true;
+  try{
+    await fontsReady();
+    const ori=L.pw>L.ph?'landscape':'portrait',pages=Math.ceil(ps.length/L.n);
+    const doc=new window.jspdf.jsPDF({orientation:ori,unit:'in',format:[L.pw,L.ph],compress:true});
+    try{doc.setProperties({title:'IDs',creator:'Dunong Lingkod ID Maker'})}catch(e){}
+    const c=document.createElement('canvas'),u=300;c.width=Math.round(L.cw*u);c.height=Math.round(L.ch*u);const x=c.getContext('2d');
+    for(let pg=0;pg<pages;pg++){
+      if(pg)doc.addPage([L.pw,L.ph],ori);
+      ps.slice(pg*L.n,(pg+1)*L.n).forEach((p,k)=>{const i=k%L.c,j=Math.floor(k/L.c);drawCard(x,c.width,c.height,p);
+        doc.addImage(c.toDataURL('image/jpeg',.93),'JPEG',L.x0+i*L.cw,L.y0+j*L.ch,L.cw,L.ch)});
+      if(S.cut!=='none'){doc.setDrawColor(138);doc.setLineWidth(0.008);
+        const X=i=>L.x0+i*L.cw,Y=j=>L.y0+j*L.ch;
+        if(S.cut==='dash'){doc.setLineDashPattern([0.06,0.05],0);
+          for(let i=0;i<=L.c;i++)doc.line(X(i),0,X(i),L.ph);for(let j=0;j<=L.r;j++)doc.line(0,Y(j),L.pw,Y(j));doc.setLineDashPattern([],0)}
+        else{const g=0.04,len=0.2;
+          for(let i=0;i<=L.c;i++){doc.line(X(i),Y(0)-g,X(i),Y(0)-g-len);doc.line(X(i),Y(L.r)+g,X(i),Y(L.r)+g+len)}
+          for(let j=0;j<=L.r;j++){doc.line(X(0)-g,Y(j),X(0)-g-len,Y(j));doc.line(X(L.c)+g,Y(j),X(L.c)+g+len,Y(j))}}}
+      msg(t('making')(pg+1,pages));await new Promise(r=>setTimeout(r,0));
+    }
+    await saveFile(fileName(),doc.output('blob'));
+  }catch(e){console.error(e);msg(t('err'))}
+  busy=false;
+}
+$('pdfAll').onclick=makePdf;
+$('printAll').onclick=async()=>{
+  const ps=people(),L=layout();
+  if(!ps.length)return msg(t('noNames'));if(L.n<1)return msg(t('tooBig'));
+  if(inFrame){msg(t('frame'));return makePdf()}
+  await fontsReady();const pa=$('printArea');pa.textContent='';const c=document.createElement('canvas');
+  for(let pg=0;pg*L.n<ps.length;pg++){drawPage(c,L,ps.slice(pg*L.n,(pg+1)*L.n),200);const im=document.createElement('img');im.src=c.toDataURL('image/jpeg',.92);im.alt='';pa.append(im)}
+  $('pageSize').textContent='@page{size:'+L.pw+'in '+L.ph+'in;margin:0}';
+  setTimeout(()=>{window.print();msg('')},250);
+};
+
+/* start */
+fillForm();
+try{const lg=localStorage.getItem(LKEY)||localStorage.getItem('certmaker-logo');if(lg)setLogo(lg)}catch(e){}
+applyLang();
+fontsReady().then(render);document.fonts&&document.fonts.ready.then(render);
+}
+</script>
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Lingkod</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li></ul></div></nav><!-- /dunong-family -->
+</body>
+</html>
