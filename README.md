@@ -39,4 +39,4 @@ Free to use, copy, host and embed, as long as the visible "Made by Dunong" credi
 
 ## Tab icon
 
-`favicon.svg` is the source (gold #e3c786 square, dark-brown church). `favicon.ico`, `apple-touch-icon.png` (180), `icon-192.png` and `icon-512.png` are made from it. The `<link rel="icon">` tags are in `tools/template.html`, `tools/parts/privacy.html` and each hand-written page; add them to any new page.
+`favicon.svg` is the source (gold #e3c786 square, dark-brown helping hand holding a heart). `favicon.ico`, `apple-touch-icon.png` (180), `icon-192.png` and `icon-512.png` are made from it. The `<link rel="icon">` tags are in `tools/template.html`, `tools/parts/privacy.html` and each hand-written page; add them to any new page.
