@@ -62,3 +62,5 @@ Free to use, copy, host and embed, as long as the visible "Made by Dunong" credi
 ## Sheet templates
 
 `register/templates/registration-list-children.xlsx` and `registration-list-adults.xlsx` have the same column names as the registration sheet, a Class dropdown and a Taglish "Paano gamitin" tab. Rebuild them with `python3 tools/make_templates.py`.
+
+The same templates live as Google Sheets in the owner's Drive (msabisado@borninzion.org), shared as "anyone with the link can view", and the site links to their `/copy` address ("Make a copy"): children `1F4EwCnmX7Wwix04bK-eNaUpekTAjZAD5VPEGzFw5aJU`, adults `1gp1QIQZNSWfmFx8ybr8VvvxJCQZLiYqfLOu-gKnRZPA`. Don't delete or unshare them, or the links break.
