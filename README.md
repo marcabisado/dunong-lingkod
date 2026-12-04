@@ -21,13 +21,21 @@ TV screen: the "TV screen" button opens the same page with `#tv` in a second win
 
 `id/index.html` is one hand-written page, like the Raffle Draw. Names go one per line; `Name | Level` (or two pasted Excel columns) gives a person their own level. It fits as many IDs as it can on Letter, Long bond (8.5 × 13) or A4, turning the page sideways when more fit, and draws dashed cut lines or edge marks. The PDF puts each ID in at 300 dpi with vector cut lines. It reuses the Certificate Maker's saved logo if no ID logo is set. `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
 
+## Registration Form
+
+`register/index.html` is one hand-written page with two modes. Without a `#r=` hash it is the set-up page: the worker picks the event, questions and color, connects a Google Sheet, and gets a link, QR code and printable poster. With `#r=…` it shows the live form: the hash is the form settings as base64url JSON (`e` event, `g` organization, `m` message, `d` last day, `l` language, `c` color, `k` agreement line, `f` questions as `[type, label, required, choices, key]` or, for a ready-made question with its standard wording, just its key (`"age*"`, `*` = required), `s` Apps Script deployment id or `u` full Workspace URL). Nothing is stored on our side.
+
+`register/code.gs` is the Google Apps Script the worker pastes into their sheet (the page fetches it for the "Copy the code" button). It is `@OnlyCurrentDoc`, makes one tab per event, adds a column for each new question, numbers registrations, keeps answers as text (no formulas, leading zeros kept), and ignores a repeated submission id for 6 hours so a retry never makes a second row. If you change it, bump `VERSION`; workers who want the change must paste it again and pick Deploy › Manage deployments › Edit › New version.
+
+`register/qrcode.js` is Kazuhiko Arase's QR Code Generator 1.4.4 (MIT), minified. `tools/build.py` fills the page's footer and analytics markers and lists it in `sitemap.xml`.
+
 ## Guides
 
-`guides/` holds hand-written Taglish guide pages (`church-christmas-raffle/`, `certificate-wording/`) and an index. Edit the HTML directly. `tools/build.py` fills their footer and analytics markers and lists them in `sitemap.xml`. The footer on every page links to `/guides/`.
+`guides/` holds hand-written Taglish guide pages (`church-christmas-raffle/`, `certificate-wording/`, `vbs-online-registration/`) and an index. Edit the HTML directly. `tools/build.py` fills their footer and analytics markers and lists them in `sitemap.xml`. The footer on every page links to `/guides/`.
 
 ## Dunong sites strip
 
-The "Bahagi ng Dunong" block just before `</body>` (between `<!-- dunong-family -->` comments) links Balitang Panalo, Dunong Basa and Dunong Lingkod. The same block is on all three sites; change it in all three repos together. Here it lives in `tools/template.html`, `index.html`, `raffle/index.html` and `id/index.html`, so rerun `python3 tools/build.py` after editing.
+The "Bahagi ng Dunong" block just before `</body>` (between `<!-- dunong-family -->` comments) links Balitang Panalo, Dunong Basa and Dunong Lingkod. The same block is on all three sites; change it in all three repos together. Here it lives in `tools/template.html`, `index.html`, `raffle/index.html`, `id/index.html`, `register/index.html` and the guide pages, so rerun `python3 tools/build.py` after editing.
 
 ## Site settings
 

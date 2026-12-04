@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<!-- Registration Form · Made by Dunong (https://dunong.org) · https://lingkod.dunong.org/register/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Online Registration Form with QR Code for VBS and Church Events · Dunong Lingkod</title>
+<meta name="description" content="Make a free sign-up form for VBS, camps and church events. Share a link or QR code, and every registration goes straight into your own Google Sheet. No sign-up needed.">
+<link rel="canonical" href="https://lingkod.dunong.org/register/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Lingkod">
+<meta property="og:title" content="Free Registration Form with QR Code: sign-ups go to your Google Sheet">
+<meta property="og:description" content="Make a sign-up form for VBS, camps and church events. People scan the QR code, and every registration lands in your own Google Sheet.">
+<meta property="og:url" content="https://lingkod.dunong.org/register/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Registration Form with QR Code","url":"https://lingkod.dunong.org/register/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free event registration form, no sign-up or account needed: share a link or QR code and every registration goes straight into the organizer's own Google Sheet.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to sign up or make an account?","acceptedAnswer":{"@type":"Answer","text":"No Dunong account is needed. You only need a Google account for your own Google Sheet, which most people already have. The people who register need no account at all."}},{"@type":"Question","name":"Where do the registrations go?","acceptedAnswer":{"@type":"Answer","text":"Straight from the person's phone into your own Google Sheet. Dunong never receives, sees or keeps them."}},{"@type":"Question","name":"Why does Google say the app isn't verified?","acceptedAnswer":{"@type":"Answer","text":"Google shows this for any script that a person makes for themselves. The script you paste can only open the one sheet it is in. Click Advanced, then Go to (your project name), then Allow."}},{"@type":"Question","name":"Can I use one sheet for many events?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each event name gets its own tab in the same sheet, so you set up the sheet only once."}},{"@type":"Question","name":"How do I close registration?","acceptedAnswer":{"@type":"Answer","text":"Set a last day to register before you share the link. To stop it right away, open Apps Script, click Deploy, Manage deployments, and archive the deployment."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The form is free, and Google Sheets and Apps Script are free with a Google account."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Lingkod","item":"https://lingkod.dunong.org/"},{"@type":"ListItem","position":2,"name":"Registration Form","item":"https://lingkod.dunong.org/register/"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm helper for church volunteers; the form people will fill in is the star.
+   IDEA: a sign-up table at the church door: the clipboard sits on a coloured mat, the set-up steps beside it.
+   PICTURE: the live registration form itself, exactly as people will see it on their phones.
+   COLOUR and TYPE: Dunong Lingkod gold #e3c786 mat, deep warm-brown ink, white paper; Outfit for the interface.
+   LAYOUT: preview first (sticky on wide screens), steps beside; stacks on phones. In form mode only the form shows. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17);--ok:light-dark(#2f7a3a,#8fd39a);--bad:light-dark(#a32020,#ff9b9b)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.top p{margin:0;color:var(--soft);flex:1 1 320px}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}.made:hover{color:var(--acd)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}.nosign li::before{content:'\2713';font-weight:800;color:var(--ok)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static!important;max-height:none!important}}
+.pv{background:var(--mat);padding:clamp(16px,3vw,36px);position:sticky;top:0;max-height:100vh;overflow:auto}
+.pv>p{margin:0 0 10px;font-size:14px;font-weight:600;color:#2b2414;text-align:center}
+@media(prefers-color-scheme:dark){.pv>p{color:#f4eee0}}
+.phone{max-width:420px;margin:0 auto;border-radius:22px;background:var(--bg);box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 40px -12px rgba(58,46,18,.5);overflow:hidden}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+button:disabled{opacity:.5;cursor:not-allowed}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
+.form{padding:clamp(16px,3vw,32px) max(3vw,16px) 60px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 22px}
+fieldset:first-child{border-top:0;padding-top:0}
+legend{font-weight:700;font-size:18px;padding:0;display:flex;gap:10px;align-items:center}
+legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#2b2414;font-size:14px}
+label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(--soft)}
+.form input:not([type=checkbox]):not([type=color]),.form select,.form textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.form textarea{min-height:80px;resize:vertical}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13.5px;color:var(--soft);margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.sw button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--card);cursor:pointer}
+.qs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.qs li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.qs .qh{display:flex;gap:8px;align-items:center}
+.qs .qh input{margin-top:0!important;flex:1}
+.qs .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.qs .tools button{min-height:36px;padding:4px 10px;font-size:14px}
+.qs .ty{font-size:12.5px;color:var(--soft);margin-right:auto}
+.qs label.chk{margin:0}
+.chk{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer}.chk input{width:20px;height:20px;flex:none;accent-color:var(--acd)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{min-height:38px;padding:5px 12px;border-radius:999px;font-size:14px}
+.chips button::before{content:'+ ';font-weight:700;color:var(--acd)}
+.steps{margin:10px 0 0;padding-left:1.4em}
+.steps li{margin:0 0 10px}
+.steps code,.code-n{background:light-dark(#f6ecd2,#3a2f18);padding:1px 6px;border-radius:6px;font-size:.95em}
+.status{margin:10px 0 0;padding:10px 14px;border-radius:10px;font-weight:500;font-size:15px;border:1px solid var(--line);background:var(--card)}
+.status.ok{border-color:var(--ok);color:var(--ok)}.status.bad{border-color:var(--bad);color:var(--bad)}
+.share{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
+@media(max-width:520px){.share{grid-template-columns:minmax(0,1fr)}}
+#qr{display:block;width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;image-rendering:pixelated}
+.lock{opacity:.45;pointer-events:none}
+.iab{margin:0 max(4vw,16px) 12px;padding:12px 14px;border:2px solid var(--ac);border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.iab p{margin:0;flex:1 1 260px}
+.about{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line);max-width:1240px}
+.about h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
+.about h3{font-size:18px;margin:22px 0 4px}
+.about p,.about li{max-width:68ch;color:var(--soft)}
+.about ol{padding-left:1.3em}
+.about a,.form a{color:var(--acd);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+.lfoot a{color:var(--acd)}
+
+/* the registration form (preview and live) */
+.rf{--c:#1f3b57;--on:#fff;font-size:16px}
+.rf .band{background:var(--c);color:var(--on);padding:22px 20px 20px}
+.rf .band small{display:block;font-weight:600;opacity:.9;font-size:14px}
+.rf .band h2{margin:4px 0 0;font:800 clamp(24px,6vw,30px)/1.1 Montserrat,Outfit,sans-serif;text-wrap:balance}
+.rf .msg{margin:10px 0 0;white-space:pre-line;opacity:.95}
+.rf .body{padding:18px 20px 22px}
+.rf .q{margin:0 0 16px;border:0;padding:0}
+.rf .q>label,.rf .q>legend{display:block;font-weight:600;margin:0 0 6px;font-size:16px;padding:0}
+.rf .q .r{color:var(--bad);margin-left:3px}
+.rf input:not([type=checkbox]):not([type=radio]),.rf select,.rf textarea{display:block;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px;margin:0}
+.rf textarea{min-height:84px;resize:vertical}
+.rf input:focus,.rf select:focus,.rf textarea:focus{border-color:var(--c);outline:2px solid var(--c);outline-offset:0}
+.rf .opts{display:flex;flex-wrap:wrap;gap:8px}
+.rf .opts label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card);min-height:46px}
+.rf .opts input{width:20px;height:20px;margin:0;accent-color:var(--c)}
+.rf .opts label:has(input:checked){border-color:var(--c);font-weight:600}
+.rf .agree{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;font-size:15px}
+.rf .agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--c)}
+.rf .send{display:block;width:100%;margin-top:18px;min-height:54px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--c);color:var(--on)}
+.rf .note{margin:12px 0 0;font-size:13.5px;color:var(--soft);text-align:center}
+.rf .err{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1.5px solid var(--bad);color:var(--bad);font-weight:500}
+.rf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rf .done{padding:28px 20px 26px;text-align:center}
+.rf .done .ck{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font-size:40px;font-weight:800}
+.rf .done h3{margin:0;font:800 26px/1.15 Montserrat,Outfit,sans-serif}
+.rf .done .no{display:inline-block;margin:14px 0 6px;padding:8px 18px;border-radius:12px;border:2px dashed var(--c);font-size:22px;font-weight:700}
+.rf .done p{color:var(--soft);margin:8px auto 0;max-width:36ch}
+.rf .done button{margin-top:18px}
+.rf .foot{padding:12px 20px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);text-align:center}
+.rf .foot a{color:var(--soft)}
+body.live{background:light-dark(#f7f1e3,#100d07)}
+body.live>*:not(#live){display:none!important}
+#live{max-width:620px;margin:0 auto;min-height:100vh;background:var(--bg)}
+@media(min-width:660px){#live{margin:24px auto;min-height:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(58,46,18,.35)}}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  #printArea img{display:block;width:100vw;height:100vh;object-fit:contain}
+}
+</style>
+<style id="pageSize">@page{size:8.5in 11in;margin:0}</style>
+<!--lan--><!--/lan-->
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">‹ Dunong Lingkod</a>
+  <h1 data-t="h1">Free Registration Form with QR Code</h1>
+  <p data-t="intro">Make a sign-up form for VBS, camps and church events. People scan the QR code or open the link, and every registration goes straight into your own Google Sheet.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
+  <ul class="nosign" aria-label="No sign-up needed"><li data-t="ns1">No sign-up</li><li data-t="ns2">No account</li><li data-t="ns3">No password to remember</li></ul>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+<div class="iab" id="iab" hidden><p id="iabTxt"></p><button type="button" id="iabCopy"></button></div>
+
+<main class="wrap" id="setup">
+  <section class="pv" aria-labelledby="pvCap">
+    <p id="pvCap" data-t="pvCap">What people will see on their phones</p>
+    <div class="phone" id="preview"></div>
+  </section>
+
+  <form class="form" onsubmit="return false">
+    <fieldset>
+      <legend><b>1</b><span data-t="s1">Event</span></legend>
+      <label class="f" for="event" data-t="evL">Name of the event</label>
+      <input id="event" maxlength="90" data-tp="evP" placeholder="e.g. Vacation Bible School 2027">
+      <label class="f" for="org" data-t="orgL">Church or organization</label>
+      <input id="org" maxlength="90" data-tp="orgP" placeholder="e.g. Grace Bible Church">
+      <label class="f" for="msg" data-t="msgL">Short message (optional)</label>
+      <textarea id="msg" maxlength="300" data-tp="msgP" placeholder="e.g. July 7 to 11, 8 AM to 12 NN, at the church. Free for kids ages 4 to 17!"></textarea>
+      <div class="pair">
+        <label class="f"><span data-t="closeL">Last day to register (optional)</span><input id="close" type="date"></label>
+        <label class="f"><span data-t="flangL">Language of the form</span>
+          <select id="flang"><option value="en">English</option><option value="tl">Tagalog</option></select></label>
+      </div>
+      <label class="f" data-t="colorL">Color</label>
+      <div class="sw" id="colors" role="group" aria-label="Color"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>2</b><span data-t="s2">Questions</span></legend>
+      <p class="hint" data-t="qH">Change the wording of any question, make it required, or move it up and down.</p>
+      <ul class="qs" id="qs"></ul>
+      <label class="f" data-t="addL">Add a question</label>
+      <div class="chips" id="chips"></div>
+      <label class="f" for="consent" data-t="consentL">Agreement line (always shown and must be ticked)</label>
+      <textarea id="consent" maxlength="300"></textarea>
+      <p class="hint" data-t="consentH">Leave blank to use the standard line about keeping their details private.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>3</b><span data-t="s3">Connect your Google Sheet</span></legend>
+      <p class="hint" data-t="s3i">Registrations go to a Google Sheet in your own Google account. Dunong never sees them. You do this only once, and it takes about 5 minutes. One sheet can hold many events, each in its own tab.</p>
+      <ol class="steps" id="steps"></ol>
+      <div class="row"><button type="button" id="copyCode" data-t="copyCode">Copy the code</button><a href="/guides/vbs-online-registration/" data-t="guideL">Full step-by-step guide</a></div>
+      <label class="f" for="url" data-t="urlL">Paste your Web app URL here</label>
+      <input id="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+      <div class="row"><button type="button" class="pri" id="test" data-t="test">Test connection</button></div>
+      <p class="status" id="conn" role="status" aria-live="polite" hidden></p>
+    </fieldset>
+
+    <fieldset id="shareBox">
+      <legend><b>4</b><span data-t="s4">Share the link or QR code</span></legend>
+      <p class="hint" id="lockMsg" data-t="s4lock">Connect your Google Sheet first (step 3).</p>
+      <div id="shareIn">
+        <label class="f" for="link" data-t="linkL">Registration link</label>
+        <input id="link" readonly>
+        <div class="row">
+          <button type="button" class="pri" id="copyLink" data-t="copyLink">Copy link</button>
+          <button type="button" id="openForm" data-t="openForm">Open the form</button>
+          <button type="button" id="shareBtn" data-t="share" hidden>Share</button>
+        </div>
+        <div class="share">
+          <canvas id="qr" width="400" height="400" aria-label="QR code of the registration link"></canvas>
+          <div>
+            <div class="row" style="margin-top:0">
+              <button type="button" id="qrPng" data-t="qrPng">Download QR code</button>
+              <button type="button" id="poster" data-t="poster">Print poster</button>
+            </div>
+            <div class="row"><button type="button" id="count" data-t="count">How many have registered?</button></div>
+            <p class="hint" data-t="changeNote">Changed the questions? Share the new link or QR code. Old links still work, with the old questions.</p>
+          </div>
+        </div>
+        <p class="status" id="shareMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </fieldset>
+    <div class="row">
+      <button type="button" id="blank" data-t="blank">Start a new form</button>
+      <button type="button" id="sample" data-t="sample">Load sample</button>
+    </div>
+    <p class="hint" data-t="keep">Your form stays on this device, so it is still here next time.</p>
+  </form>
+</main>
+
+<section class="about" aria-labelledby="how">
+  <div class="cols">
+    <div>
+      <h2 id="how">Online registration for VBS, camps and church events</h2>
+      <p>Paper sign-up sheets get lost, handwriting is hard to read, and someone has to type everything again. With this free form, parents and guests register on their own phones by scanning a QR code or tapping a link, and each registration appears as a new row in your Google Sheet within seconds. It works for Vacation Bible School, Sunday School enrollment, youth camps, seminars, outreach, church anniversaries, school events and any gathering where you need a list of names.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>Type the event name, your church or organization, and a short message with the date and place.</li>
+        <li>Choose the questions: name, age, age group, parent or guardian, contact number, allergies and more, or write your own.</li>
+        <li>Connect a Google Sheet in your own Google account by pasting a short piece of code. You do this only once.</li>
+        <li>Share the link in your group chat, or print the poster with the QR code and put it at the church door.</li>
+        <li>Watch the names come in on your Google Sheet. Each event gets its own tab.</li>
+      </ol>
+      <h3>Why a Google Sheet?</h3>
+      <p>Your list stays in your own Google account, not on our website. You can sort it by age group, share it with your teachers, print it as an attendance sheet, or copy the names and age groups into the <a href="/id/">free ID Maker</a> to print name IDs. At the end of VBS, the same names can go into the <a href="/certificate/vbs-certificate/">VBS Certificate Maker</a>.</p>
+      <p>Need the full steps? Read <a href="/guides/vbs-online-registration/">Paano gumawa ng online registration para sa VBS</a>.</p>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <h3>Do I need to sign up or make an account?</h3>
+      <p>No Dunong account is needed. You only need a Google account for your own Google Sheet, which most people already have. The people who register need no account at all.</p>
+      <h3>Where do the registrations go?</h3>
+      <p>Straight from the person's phone into your own Google Sheet. Dunong never receives, sees or keeps them.</p>
+      <h3>Why does Google say the app isn't verified?</h3>
+      <p>Google shows this for any script that a person makes for themselves. The script you paste can only open the one sheet it is in. Click Advanced, then Go to (your project name), then Allow.</p>
+      <h3>“Anyone” is missing from “Who has access”. What do I do?</h3>
+      <p>Some church or school Google accounts (Google Workspace) only allow people inside the organization. Ask your Workspace admin to allow sharing outside, or make the sheet with a personal Gmail account instead.</p>
+      <h3>Can I use one sheet for many events?</h3>
+      <p>Yes. Each event name gets its own tab in the same sheet, so you set up the sheet only once.</p>
+      <h3>How do I close registration?</h3>
+      <p>Set a last day to register before you share the link. To stop it right away, open Apps Script, click Deploy, Manage deployments, and archive the deployment.</p>
+      <h3>What if the internet is weak?</h3>
+      <p>The answers stay on the phone while the person is typing. If sending fails, they can tap Register again when the signal comes back, and they will not be registered twice.</p>
+      <h3>Is it free?</h3>
+      <p>Yes. The form is free, and Google Sheets and Apps Script are free with a Google account.</p>
+    </div>
+  </div>
+  <p><a href="/">More free tools from Dunong Lingkod ›</a></p>
+</section>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<div id="live" hidden></div>
+<div id="printArea"></div>
+
+<script src="qrcode.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='register-v1';
+const CANON='https://lingkod.dunong.org/register/';
+const COLORS=['#1f3b57','#b08d3c','#14563c','#b3202c','#5b3a8c','#1f7a7a','#d9661f','#c2185b'];
+
+/* question types and ready-made questions */
+const P={
+ name:{t:'text',en:'Full name',tl:'Buong pangalan'},
+ nick:{t:'text',en:'Nickname',tl:'Palayaw'},
+ age:{t:'number',en:'Age',tl:'Edad'},
+ bday:{t:'date',en:'Birthday',tl:'Kaarawan'},
+ sex:{t:'choice',en:'Boy or girl',tl:'Lalaki o babae',oen:'Boy, Girl',otl:'Lalaki, Babae'},
+ group:{t:'choice',en:'Age group',tl:'Age group',oen:'Primary, Middlers, Juniors, Teens',otl:'Primary, Middlers, Juniors, Teens'},
+ school:{t:'text',en:'Grade and school',tl:'Grade at school'},
+ parent:{t:'text',en:'Parent or guardian',tl:'Magulang o guardian'},
+ phone:{t:'tel',en:'Contact number',tl:'Contact number'},
+ email:{t:'email',en:'Email',tl:'Email'},
+ addr:{t:'text',en:'Address',tl:'Address'},
+ church:{t:'text',en:'Church',tl:'Church'},
+ health:{t:'long',en:'Allergies or health notes',tl:'Allergies o health notes'},
+ shirt:{t:'choice',en:'T-shirt size',tl:'T-shirt size',oen:'XS, S, M, L, XL',otl:'XS, S, M, L, XL'},
+ invite:{t:'text',en:'Who invited you?',tl:'Sino ang nag-imbita sa iyo?'},
+ x:{t:'text',en:'Your question',tl:'Ang tanong mo',custom:1},
+ y:{t:'choice',en:'Your question',tl:'Ang tanong mo',oen:'Choice 1, Choice 2',otl:'Choice 1, Choice 2',custom:1}
+};
+/* kept when someone taps "Register another person" */
+const KEEP=['parent','phone','email','addr','church','invite'];
+const TYPES=['text','number','date','choice','tel','email','long'];
+
+/* text for the registration form, in the form's own language */
+const FL={en:{req:'Required',submit:'Register',sending:'Sending…',done:'You are registered!',no:n=>'Registration No. '+n,shot:'Take a screenshot of this page to keep your registration number.',shotNoNo:'Take a screenshot of this page as your proof of registration.',another:'Register another person',closed:'Registration is closed.',lastDay:d=>'Last day to register: '+d,offline:'No internet connection. Your answers are still here. Tap Register again when you have signal.',fail:'Your registration was not sent. Please tap Register again.',badLink:'This registration link is incomplete. Please ask the organizer to send the link again.',choose:'Choose…',privacy:'Your answers go straight to the organizer’s Google Sheet.',made:'Free registration form by Dunong Lingkod',preview:'This is only a preview. Share the link in step 4 to receive registrations.',consent:(o,e)=>'I agree that '+(o||'the organizers')+' will keep these details only for '+(e||'this event')+' and will not share them with others.',agreed:'Agreed to privacy line',yes:'Yes'},
+ tl:{req:'Kailangan',submit:'I-register',sending:'Pinapadala…',done:'Registered ka na!',no:n=>'Registration No. '+n,shot:'I-screenshot ang page na ito para may kopya ka ng registration number mo.',shotNoNo:'I-screenshot ang page na ito bilang patunay na nag-register ka.',another:'Mag-register ng iba pa',closed:'Sarado na ang registration.',lastDay:d=>'Huling araw ng registration: '+d,offline:'Walang internet. Nandito pa rin ang mga sagot mo. I-tap ulit ang I-register pag may signal na.',fail:'Hindi naipadala ang registration mo. Pakitap ulit ang I-register.',badLink:'Kulang ang registration link na ito. Pakihingi ulit ang link sa organizer.',choose:'Pumili…',privacy:'Diretso sa Google Sheet ng organizer ang mga sagot mo.',made:'Libreng registration form mula sa Dunong Lingkod',preview:'Preview lang ito. I-share ang link sa step 4 para makatanggap ng registrations.',consent:(o,e)=>'Pumapayag ako na itago ng '+(o||'organizers')+' ang mga detalyeng ito para lang sa '+(e||'event na ito')+' at hindi ibabahagi sa iba.',agreed:'Agreed to privacy line',yes:'Yes'}};
+
+/* text for the set-up page */
+const TX={en:{h1:'Free Registration Form with QR Code',intro:'Make a sign-up form for VBS, camps and church events. People scan the QR code or open the link, and every registration goes straight into your own Google Sheet.',ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',pvCap:'What people will see on their phones',
+ s1:'Event',evL:'Name of the event',evP:'e.g. Vacation Bible School 2027',orgL:'Church or organization',orgP:'e.g. Grace Bible Church',msgL:'Short message (optional)',msgP:'e.g. July 7 to 11, 8 AM to 12 NN, at the church. Free for kids ages 4 to 17!',closeL:'Last day to register (optional)',flangL:'Language of the form',colorL:'Color',custom:'Pick any color',
+ s2:'Questions',qH:'Change the wording of any question, make it required, or move it up and down.',addL:'Add a question',req:'Required',up:'Move up',down:'Move down',rm:'Remove',optsL:'Choices, separated by commas',consentL:'Agreement line (always shown and must be ticked)',consentH:'Leave blank to use the standard line about keeping their details private.',qLabel:'Question',
+ ty:{text:'Short answer',number:'Number',date:'Date',choice:'Choices',tel:'Phone number',email:'Email',long:'Long answer'},chipX:'My own question',chipY:'My own question with choices',
+ s3:'Connect your Google Sheet',s3i:'Registrations go to a Google Sheet in your own Google account. Dunong never sees them. You do this only once, and it takes about 5 minutes. One sheet can hold many events, each in its own tab.',
+ steps:['Open <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> to make a new Google Sheet. Give it a name, like <span class="code-n">VBS Registrations</span>.','In the sheet, click <b>Extensions › Apps Script</b>.','Delete everything in the code box. Tap <b>Copy the code</b> below, then paste it in the code box.','Click the Save icon (💾). Then click <b>Deploy › New deployment</b>.','Click the gear (⚙) beside “Select type” and choose <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Click <b>Deploy</b>.','Click <b>Authorize access</b> and choose your Google account. If you see “Google hasn’t verified this app”, click <b>Advanced</b>, then <b>Go to … (unsafe)</b>, then <b>Allow</b>. This warning is normal for your own script: it can only open this one sheet.','Copy the <b>Web app URL</b> (it ends with <code>/exec</code>) and paste it below.'],
+ copyCode:'Copy the code',codeCopied:'Code copied. Paste it in the Apps Script code box.',codeFail:'Could not load the code. Check your internet connection and reload the page.',guideL:'Full step-by-step guide',urlL:'Paste your Web app URL here',test:'Test connection',testing:'Checking…',
+ okConn:n=>'Connected to your sheet “'+n+'”. You are ready to share (step 4).',badUrl:'This does not look like a Web app URL. It should start with https://script.google.com/ and end with /exec.',devUrl:'This is a test URL that ends with /dev. Use the URL from Deploy › New deployment, which ends with /exec.',editUrl:'This is the address of the code editor. Use the Web app URL from Deploy › New deployment, which ends with /exec.',failConn:'Could not reach your sheet. Check that “Who has access” is set to Anyone, and that you pasted the Web app URL that ends with /exec.',wrongApp:'This Web app is not the registration code. Paste the code from step 3 again, then make a new deployment.',
+ s4:'Share the link or QR code',s4lock:'Connect your Google Sheet first (step 3).',linkL:'Registration link',copyLink:'Copy link',openForm:'Open the form',share:'Share',qrPng:'Download QR code',poster:'Print poster',count:'How many have registered?',changeNote:'Changed the questions? Share the new link or QR code. Old links still work, with the old questions.',
+ linkCopied:'Link copied. Paste it in your group chat or post.',counting:'Counting…',countN:n=>n===1?'1 person has registered so far.':n+' people have registered so far.',noEvent:'Type the name of the event first (step 1).',noQs:'Add at least one question (step 2).',
+ blank:'Start a new form',sample:'Load sample',keep:'Your form stays on this device, so it is still here next time.',newOk:'Start a new form? Your questions will be cleared. Your connected Google Sheet stays.',saved:n=>'Downloaded '+n,scan:'Scan to register',orOpen:'Open your phone camera and point it at the code.',frame:'Printing works from a saved picture here. Downloading the poster now.',
+ iab:['You’re viewing this inside an app like Facebook or Messenger, where downloads often don’t work. Tap ⋯ or ⋮ at the top, then “Open in browser” (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.']},
+ tl:{h1:'Libreng Registration Form na may QR Code',intro:'Gumawa ng sign-up form para sa VBS, camp at church events. I-scan lang ang QR code o buksan ang link, at diretso sa sarili mong Google Sheet ang bawat registration.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',pvCap:'Ito ang makikita nila sa phone',
+ s1:'Event',evL:'Pangalan ng event',evP:'hal. Vacation Bible School 2027',orgL:'Church o organization',orgP:'hal. Grace Bible Church',msgL:'Maikling mensahe (optional)',msgP:'hal. July 7 hanggang 11, 8 AM hanggang 12 NN, sa church. Libre para sa kids edad 4 hanggang 17!',closeL:'Huling araw ng registration (optional)',flangL:'Wika ng form',colorL:'Kulay',custom:'Pumili ng ibang kulay',
+ s2:'Mga tanong',qH:'Puwedeng palitan ang wording ng bawat tanong, gawing required, o iakyat at ibaba.',addL:'Magdagdag ng tanong',req:'Required',up:'Iakyat',down:'Ibaba',rm:'Alisin',optsL:'Choices, hiwalay sa comma',consentL:'Pangungusap ng pagpayag (laging nakalagay at kailangang i-check)',consentH:'Iwanang blangko para gamitin ang standard na pangungusap tungkol sa pag-iingat ng kanilang detalye.',qLabel:'Tanong',
+ ty:{text:'Maikling sagot',number:'Numero',date:'Petsa',choice:'Choices',tel:'Phone number',email:'Email',long:'Mahabang sagot'},chipX:'Sariling tanong',chipY:'Sariling tanong na may choices',
+ s3:'Ikonekta ang Google Sheet mo',s3i:'Pupunta ang registrations sa Google Sheet na nasa sarili mong Google account. Hindi ito nakikita ng Dunong. Isang beses mo lang ito gagawin, mga 5 minuto lang. Puwedeng maglaman ang isang sheet ng maraming event, bawat isa may sariling tab.',
+ steps:['Buksan ang <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> para gumawa ng bagong Google Sheet. Pangalanan ito, halimbawa <span class="code-n">VBS Registrations</span>.','Sa sheet, i-click ang <b>Extensions › Apps Script</b>.','Burahin ang lahat ng nasa code box. I-tap ang <b>Kopyahin ang code</b> sa ibaba, tapos i-paste sa code box.','I-click ang Save icon (💾). Tapos i-click ang <b>Deploy › New deployment</b>.','I-click ang gear (⚙) sa tabi ng “Select type” at piliin ang <b>Web app</b>. Gawing <b>Execute as: Me</b> at <b>Who has access: Anyone</b>. I-click ang <b>Deploy</b>.','I-click ang <b>Authorize access</b> at piliin ang Google account mo. Kung lumabas ang “Google hasn’t verified this app”, i-click ang <b>Advanced</b>, tapos <b>Go to … (unsafe)</b>, tapos <b>Allow</b>. Normal ang babalang ito sa sarili mong script: ang isang sheet lang na ito ang kaya nitong buksan.','Kopyahin ang <b>Web app URL</b> (nagtatapos sa <code>/exec</code>) at i-paste sa ibaba.'],
+ copyCode:'Kopyahin ang code',codeCopied:'Na-copy na ang code. I-paste sa code box ng Apps Script.',codeFail:'Hindi ma-load ang code. Tingnan ang internet mo at i-reload ang page.',guideL:'Buong step-by-step na gabay',urlL:'I-paste dito ang Web app URL mo',test:'Subukan ang koneksyon',testing:'Tinitingnan…',
+ okConn:n=>'Konektado na sa sheet mong “'+n+'”. Puwede mo na itong i-share (step 4).',badUrl:'Mukhang hindi ito Web app URL. Dapat nagsisimula ito sa https://script.google.com/ at nagtatapos sa /exec.',devUrl:'Test URL ito na nagtatapos sa /dev. Gamitin ang URL mula sa Deploy › New deployment, na nagtatapos sa /exec.',editUrl:'Address ito ng code editor. Gamitin ang Web app URL mula sa Deploy › New deployment, na nagtatapos sa /exec.',failConn:'Hindi maabot ang sheet mo. Tingnan kung Anyone ang nakalagay sa “Who has access”, at kung ang Web app URL na nagtatapos sa /exec ang na-paste mo.',wrongApp:'Hindi registration code ang laman ng Web app na ito. I-paste ulit ang code mula sa step 3, tapos gumawa ng bagong deployment.',
+ s4:'I-share ang link o QR code',s4lock:'Ikonekta muna ang Google Sheet mo (step 3).',linkL:'Registration link',copyLink:'Kopyahin ang link',openForm:'Buksan ang form',share:'I-share',qrPng:'I-download ang QR code',poster:'I-print ang poster',count:'Ilan na ang nag-register?',changeNote:'Binago mo ang mga tanong? I-share ang bagong link o QR code. Gumagana pa rin ang lumang links, pero luma ang mga tanong.',
+ linkCopied:'Na-copy na ang link. I-paste sa group chat o post mo.',counting:'Binibilang…',countN:n=>n+' na ang nag-register.',noEvent:'I-type muna ang pangalan ng event (step 1).',noQs:'Magdagdag ng kahit isang tanong (step 2).',
+ blank:'Gumawa ng bagong form',sample:'Ipakita ang halimbawa',keep:'Nasa device mo lang ang form mo, kaya nandito pa rin sa susunod.',newOk:'Gumawa ng bagong form? Mabubura ang mga tanong. Hindi mawawala ang naka-connect na Google Sheet.',saved:n=>'Na-download ang '+n,scan:'I-scan para mag-register',orOpen:'Buksan ang camera ng phone at itapat sa code.',frame:'Dito, gumagana ang pag-print mula sa na-save na picture. Dina-download na ang poster.',
+ iab:['Nasa loob ka ng app gaya ng Facebook o Messenger, kung saan madalas hindi gumagana ang download. I-tap ang ⋯ o ⋮ sa itaas, tapos “Open in browser” (Chrome o Safari).','Kopyahin ang link','Na-copy na ang link. I-paste sa Chrome o Safari.']}};
+
+/* small helpers */
+const el=(tag,props,...kids)=>{const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e[k]=v;else if(k in e&&typeof v!=='string')e[k]=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.filter(k=>k!=null&&k!==false));return e};
+const onColor=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};return .2126*L(r)+.7152*L(g)+.0722*L(b)>.42?'#2b2414':'#ffffff'};
+const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#1f3b57';
+const b64e=s=>{const b=new TextEncoder().encode(s);let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const t=atob(s);return new TextDecoder().decode(Uint8Array.from(t,c=>c.charCodeAt(0)))};
+const opts=s=>String(s||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean).slice(0,30);
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const niceDate=(iso,lang)=>{try{return new Date(iso+'T00:00').toLocaleDateString(lang==='tl'?'fil-PH':'en-US',{month:'long',day:'numeric',year:'numeric'})}catch(e){return iso}};
+const rid=()=>{const a=new Uint8Array(12);(crypto||msCrypto).getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')};
+const hashStr=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+function fetchT(url,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||20000);return fetch(url,Object.assign({signal:c.signal,redirect:'follow',cache:'no-store'},o)).finally(()=>clearTimeout(t))}
+
+/* Web app address: short id in links when possible */
+function parseUrl(u){
+  u=String(u||'').trim();
+  let m=u.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]{20,})\/(exec|dev)\b/);
+  if(m)return m[2]==='dev'?{err:'devUrl'}:{s:m[1],url:'https://script.google.com/macros/s/'+m[1]+'/exec'};
+  m=u.match(/^https:\/\/script\.google\.com\/a\/(?:macros\/)?([\w.-]+)\/macros\/s\/([\w-]{20,})\/(exec|dev)\b/)||u.match(/^https:\/\/script\.google\.com\/a\/macros\/([\w.-]+)\/s\/([\w-]{20,})\/(exec|dev)\b/);
+  if(m)return m[3]==='dev'?{err:'devUrl'}:{u:'https://script.google.com/a/macros/'+m[1]+'/s/'+m[2]+'/exec',url:'https://script.google.com/a/macros/'+m[1]+'/s/'+m[2]+'/exec'};
+  if(/^https:\/\/script\.google\.com\/(home|d\/|u\/)/.test(u))return{err:'editUrl'};
+  return{err:'badUrl'};
+}
+const targetOf=c=>{if(c.s&&/^[\w-]{20,}$/.test(c.s))return'https://script.google.com/macros/s/'+c.s+'/exec';if(c.u&&/^https:\/\/script\.google\.com\/a\/macros\/[\w.-]+\/s\/[\w-]{20,}\/exec$/.test(c.u))return c.u;return''};
+
+/* ---------- the registration form (used by the preview and the live link) ---------- */
+function renderForm(cfg,root,preview){
+  const L=FL[cfg.l==='tl'?'tl':'en'],c=okColor(cfg.c),on=onColor(c);
+  root.textContent='';
+  const box=el('div',{class:'rf',lang:cfg.l==='tl'?'tl':'en'});box.style.setProperty('--c',c);box.style.setProperty('--on',on);
+  const band=el('div',{class:'band'},cfg.g?el('small',{text:cfg.g}):null,el('h2',{text:cfg.e||' '}),cfg.m?el('p',{class:'msg',text:cfg.m}):null,cfg.d?el('p',{class:'msg',text:L.lastDay(niceDate(cfg.d,cfg.l))}):null);
+  box.append(band);
+  const body=el('div',{class:'body'});box.append(body);
+  const foot=el('div',{class:'foot'},L.privacy+' ',el('br'),el('a',{href:CANON,target:'_blank',rel:'noopener',text:L.made}));
+  root.append(box);
+  if(!preview&&cfg.d&&todayISO()>cfg.d){body.append(el('p',{class:'err',text:L.closed}));box.append(foot);return}
+  const target=preview?'':targetOf(cfg);
+  if(!preview&&!target){body.append(el('p',{class:'err',text:L.badLink}));box.append(foot);return}
+  const draftKey='register-draft-'+hashStr(JSON.stringify(cfg));
+  let draft={};if(!preview)try{draft=JSON.parse(localStorage.getItem(draftKey))||{}}catch(e){}
+  const form=el('form',{novalidate:true});body.append(form);
+  const lg=cfg.l==='tl'?'tl':'en';
+  const qs=(Array.isArray(cfg.f)?cfg.f:[]).slice(0,40).map(x=>{if(typeof x!=='string')return Array.isArray(x)?x:null;const k=x.replace('*',''),p=P[k];return p&&!p.custom?[p.t,p[lg],x.endsWith('*')?1:0,p['o'+lg]||'',k]:null}).filter(Boolean);
+  const inputs=[];
+  qs.forEach((q,i)=>{
+    const [t,label,req,o,k]=q,id='q'+i,need=!!req;
+    const star=need?el('span',{class:'r','aria-hidden':'true',text:'*'}):null;
+    let wrap,get,set;
+    if(t==='choice'){
+      const list=opts(o);
+      if(list.length<=6){
+        wrap=el('fieldset',{class:'q'},el('legend',{},label,star));
+        const g=el('div',{class:'opts',role:'radiogroup'});
+        list.forEach((v,j)=>g.append(el('label',{},el('input',{type:'radio',name:id,value:v,required:need&&j===0?true:null}),v)));
+        wrap.append(g);
+        get=()=>{const r=wrap.querySelector('input:checked');return r?r.value:''};
+        set=v=>{wrap.querySelectorAll('input').forEach(r=>r.checked=r.value===v)};
+      }else{
+        const s=el('select',{id,required:need},el('option',{value:'',text:L.choose}),...list.map(v=>el('option',{value:v,text:v})));
+        wrap=el('div',{class:'q'},el('label',{for:id},label,star),s);get=()=>s.value;set=v=>s.value=v;
+      }
+    }else{
+      const a={id,name:id,required:need,maxlength:t==='long'?1000:200};
+      let f;
+      if(t==='long')f=el('textarea',a);
+      else if(t==='number')f=el('input',Object.assign(a,{type:'text',inputmode:'numeric',pattern:'[0-9]{1,3}',maxlength:3}));
+      else if(t==='date')f=el('input',Object.assign(a,{type:'date'}));
+      else if(t==='tel')f=el('input',Object.assign(a,{type:'tel',autocomplete:'tel',inputmode:'tel'}));
+      else if(t==='email')f=el('input',Object.assign(a,{type:'email',autocomplete:'email'}));
+      else f=el('input',Object.assign(a,{type:'text',autocomplete:k==='name'?'name':k==='addr'?'street-address':'off',autocapitalize:'words'}));
+      wrap=el('div',{class:'q'},el('label',{for:id},label,star),f);get=()=>f.value.trim();set=v=>f.value=v;
+    }
+    form.append(wrap);inputs.push({label,k,get,set,wrap,need});
+    if(draft[i]!=null)set(draft[i]);
+  });
+  const agree=el('input',{type:'checkbox',required:true});
+  form.append(el('label',{class:'agree'},agree,el('span',{text:cfg.k||L.consent(cfg.g,cfg.e)})));
+  const hp=el('input',{type:'text',name:'website',tabindex:'-1',autocomplete:'off'});
+  form.append(el('div',{class:'hp','aria-hidden':'true'},hp));
+  const err=el('p',{class:'err',role:'alert',hidden:true});
+  const send=el('button',{type:'submit',class:'send',text:L.submit});
+  form.append(err,send);
+  if(preview)form.append(el('p',{class:'note',text:L.preview}));
+  box.append(foot);
+  const saveDraft=()=>{if(preview)return;const d={};inputs.forEach((x,i)=>{const v=x.get();if(v)d[i]=v});try{localStorage.setItem(draftKey,JSON.stringify(d))}catch(e){}};
+  form.addEventListener('input',saveDraft);form.addEventListener('change',saveDraft);
+  let subId=null,busy=false;
+  form.onsubmit=async ev=>{
+    ev.preventDefault();err.hidden=true;
+    if(preview){err.textContent=L.preview;err.hidden=false;return}
+    if(busy)return;
+    if(!form.checkValidity()){form.reportValidity();return}
+    if(hp.value){showDone(null);return}
+    busy=true;send.disabled=true;send.textContent=L.sending;
+    subId=subId||rid();
+    const payload={event:cfg.e,id:subId,fields:inputs.map(x=>({label:x.label,value:x.get()})).concat([{label:L.agreed,value:L.yes}])};
+    try{
+      const r=await submit(target,payload);
+      try{localStorage.removeItem(draftKey)}catch(e){}
+      showDone(r.no);
+    }catch(e){
+      err.textContent=e==='offline'?L.offline:L.fail;err.hidden=false;
+      send.disabled=false;send.textContent=L.submit;busy=false;
+    }
+  };
+  function showDone(no){
+    const keep={};inputs.forEach(x=>{if(KEEP.includes(x.k))keep[x.label]=x.get()});
+    body.textContent='';
+    body.append(el('div',{class:'done',role:'status'},
+      el('div',{class:'ck','aria-hidden':'true',text:'✓'}),
+      el('h3',{text:L.done}),
+      no?el('div',{class:'no',text:L.no(no)}):null,
+      el('p',{text:cfg.e}),
+      el('p',{text:no?L.shot:L.shotNoNo}),
+      el('button',{type:'button',class:'send',text:L.another,onclick:()=>{
+        const d={};inputs.forEach((x,i)=>{if(keep[x.label])d[i]=keep[x.label]});
+        try{localStorage.setItem(draftKey,JSON.stringify(d))}catch(e){}
+        renderForm(cfg,root,false);window.scrollTo(0,0);
+      }})));
+    window.scrollTo(0,0);
+  }
+}
+async function submit(url,payload){
+  const body=JSON.stringify(payload);
+  if(navigator.onLine===false)throw'offline';
+  try{
+    const r=await fetchT(url,{method:'POST',body},30000);
+    const j=await r.json();
+    if(j&&j.ok)return j;
+    throw'fail';
+  }catch(e){
+    if(e==='fail')throw e;
+    if(navigator.onLine===false)throw'offline';
+    /* the answer could not be read (some browsers): send again without reading it.
+       The same id is used, so the sheet does not get a second row. */
+    try{await fetchT(url,{method:'POST',body,mode:'no-cors'},30000);return{ok:true}}
+    catch(e2){throw navigator.onLine===false?'offline':'fail'}
+  }
+}
+
+/* ---------- live form from a link ---------- */
+const H=location.hash;
+if(H.startsWith('#r=')){
+  let cfg=null;try{cfg=JSON.parse(b64d(H.slice(3)))}catch(e){}
+  document.body.classList.add('live');$('live').hidden=false;
+  if(cfg&&cfg.e)document.title=cfg.e+(cfg.g?' · '+cfg.g:'')+' · Registration';
+  document.querySelector('meta[name=robots]')||document.head.append(el('meta',{name:'robots',content:'noindex'}));
+  renderForm(cfg||{l:/^tl|^fil/i.test(navigator.language)?'tl':'en'},$('live'),false);
+  window.addEventListener('hashchange',()=>location.reload());
+}else{
+/* ---------- set-up page ---------- */
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+let LANG='en';try{LANG=localStorage.getItem('register-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
+const t=k=>TX[LANG][k];
+const q=(k,lang,req)=>{const p=P[k];return{k,t:p.t,l:p[lang],r:!!req,o:p.t==='choice'?p['o'+lang]:''}};
+const starter=(lang,full)=>({event:full?'Vacation Bible School 2027':'',org:full?'Grace Bible Church':'',msg:full?(lang==='tl'?'July 7 hanggang 11, 8 AM hanggang 12 NN, sa church. Libre para sa kids edad 4 hanggang 17!':'July 7 to 11, 8 AM to 12 NN, at the church. Free for kids ages 4 to 17!'):'',close:'',flang:lang,color:'#1f3b57',consent:'',
+  fields:[q('name',lang,1),q('age',lang,1),q('group',lang,1),q('parent',lang,1),q('phone',lang,1),q('church',lang),q('health',lang)]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.fields))S=Object.assign(starter(LANG,true),{url:'',sheet:''});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const status=(id,txt,kind)=>{const p=$(id);p.hidden=!txt;p.textContent=txt||'';p.className='status'+(kind?' '+kind:'')};
+
+function cfgOf(){
+  const seen={};
+  const f=S.fields.map(x=>{let l=(x.l||'').trim()||t('qLabel');let n=l,i=2;while(seen[n.toLowerCase()])n=l+' ('+(i++)+')';seen[n.toLowerCase()]=1;
+    const pr=P[x.k],lg=S.flang;
+    if(pr&&!pr.custom&&n===pr[lg]&&(pr.t!=='choice'||opts(x.o).join(', ')===pr['o'+lg]))return x.k+(x.r?'*':'');
+    const a=[TYPES.includes(x.t)?x.t:'text',n,x.r?1:0,x.t==='choice'?opts(x.o).join(', '):'',KEEP.includes(x.k)||x.k==='name'?x.k:''];
+    while(a.length>3&&a[a.length-1]==='')a.pop();return a});
+  const c={v:1,e:S.event.trim(),l:S.flang,f};
+  if(S.org.trim())c.g=S.org.trim();if(S.msg.trim())c.m=S.msg.trim();if(S.close)c.d=S.close;if(S.color!=='#1f3b57')c.c=S.color;if(S.consent.trim())c.k=S.consent.trim();
+  const p=parseUrl(S.url);if(p.s)c.s=p.s;else if(p.u)c.u=p.u;
+  return c;
+}
+const base=()=>location.protocol==='file:'?CANON:location.origin+location.pathname;
+const linkOf=()=>base()+'#r='+b64e(JSON.stringify(cfgOf()));
+
+/* form fields */
+function fillForm(){$('event').value=S.event;$('org').value=S.org;$('msg').value=S.msg;$('close').value=S.close||'';$('flang').value=S.flang;$('consent').value=S.consent;$('url').value=S.url||''}
+['event','org','msg','consent'].forEach(id=>$(id).addEventListener('input',e=>{S[id]=e.target.value;changed()}));
+$('close').addEventListener('change',e=>{S.close=e.target.value;changed()});
+$('flang').addEventListener('change',e=>{
+  const from=S.flang,to=e.target.value;S.flang=to;
+  S.fields.forEach(x=>{const p=P[x.k];if(!p)return;if(x.l===p[from])x.l=p[to];if(p.t==='choice'&&x.o===p['o'+from])x.o=p['o'+to]});
+  buildQs();changed();
+});
+$('url').addEventListener('input',e=>{S.url=e.target.value.trim();S.sheet='';status('conn','');changed()});
+
+function buildColors(){
+  const box=$('colors');box.textContent='';
+  COLORS.forEach(c=>{const b=el('button',{type:'button','aria-label':c,'aria-pressed':String(S.color===c)});b.style.background=c;b.onclick=()=>{S.color=c;buildColors();changed()};box.append(b)});
+  const ci=el('input',{type:'color',value:S.color,'aria-label':t('custom'),title:t('custom')});ci.oninput=()=>{S.color=ci.value;changed()};ci.onchange=buildColors;box.append(ci);
+}
+function buildQs(){
+  const ul=$('qs');ul.textContent='';
+  S.fields.forEach((x,i)=>{
+    const lab=el('input',{value:x.l,maxlength:100,'aria-label':t('qLabel')+' '+(i+1)});lab.oninput=()=>{x.l=lab.value;changed()};
+    const li=el('li',{},el('div',{class:'qh'},lab));
+    if(x.t==='choice'){const o=el('input',{value:x.o||'',maxlength:400,'aria-label':t('optsL')});o.oninput=()=>{x.o=o.value;changed()};li.append(el('label',{class:'f',style:'margin-top:8px'},t('optsL'),o))}
+    const rq=el('input',{type:'checkbox',checked:!!x.r});rq.onchange=()=>{x.r=rq.checked;changed()};
+    const mv=(d)=>{const j=i+d;if(j<0||j>=S.fields.length)return;[S.fields[i],S.fields[j]]=[S.fields[j],S.fields[i]];buildQs();changed();ul.children[j]&&ul.children[j].querySelector(d<0?'[data-up]':'[data-down]')?.focus()};
+    li.append(el('div',{class:'tools'},el('span',{class:'ty',text:t('ty')[x.t]}),el('label',{class:'chk'},rq,t('req')),
+      el('button',{type:'button','data-up':'',disabled:i===0,'aria-label':t('up'),title:t('up'),text:'↑',onclick:()=>mv(-1)}),
+      el('button',{type:'button','data-down':'',disabled:i===S.fields.length-1,'aria-label':t('down'),title:t('down'),text:'↓',onclick:()=>mv(1)}),
+      el('button',{type:'button',text:t('rm'),onclick:()=>{S.fields.splice(i,1);buildQs();changed()}})));
+    ul.append(li);
+  });
+  const chips=$('chips');chips.textContent='';
+  Object.keys(P).forEach(k=>{
+    if(!P[k].custom&&S.fields.some(x=>x.k===k))return;
+    const name=k==='x'?t('chipX'):k==='y'?t('chipY'):P[k][LANG];
+    chips.append(el('button',{type:'button',text:name,onclick:()=>{if(S.fields.length>=40)return;S.fields.push(q(k,S.flang,k==='name'));buildQs();changed();const ins=$('qs').lastElementChild?.querySelector('input');ins&&ins.focus();ins&&P[k].custom&&ins.select()}}));
+  });
+}
+
+/* preview and share */
+let tm;
+function changed(){save();clearTimeout(tm);tm=setTimeout(refresh,120)}
+function refresh(){
+  renderForm(cfgOf(),$('preview'),true);
+  const p=parseUrl(S.url),ready=!p.err&&S.event.trim()&&S.fields.length;
+  $('shareIn').classList.toggle('lock',!ready);$('shareIn').inert=!ready;
+  $('lockMsg').hidden=!!ready;
+  $('lockMsg').textContent=p.err?t('s4lock'):!S.event.trim()?t('noEvent'):!S.fields.length?t('noQs'):'';
+  if(ready){const link=linkOf();$('link').value=link;drawQr($('qr'),link,400,2)}else{$('link').value=''}
+}
+function qrModules(text){const qr=qrcode(0,text.length>900?'L':'M');qr.addData(text);qr.make();return qr}
+function drawQr(cv,text,px,quiet){
+  const qr=qrModules(text),n=qr.getModuleCount(),tot=n+quiet*2,s=Math.floor(px/tot)||1,size=s*tot;
+  cv.width=cv.height=size;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,size,size);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))x.fillRect((c+quiet)*s,(r+quiet)*s,s,s);
+  return cv;
+}
+const fileBase=()=>(S.event||'Registration').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,50)||'Registration';
+async function saveFile(name,blob){
+  const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);status('shareMsg',INAPP?t('iab')[0]:t('saved')(name));
+}
+const toBlob=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
+$('qrPng').onclick=async()=>{
+  const W=1200,cv=el('canvas');cv.width=W;cv.height=W+150;const x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,cv.height);
+  const q=drawQr(el('canvas'),linkOf(),W,4);x.imageSmoothingEnabled=false;x.drawImage(q,(W-q.width)/2,0);
+  await fontsReady();x.fillStyle='#2b2414';x.textAlign='center';fitText(x,S.event,W-120,64,'800','Montserrat',W/2,W+90);
+  saveFile('QR - '+fileBase()+'.png',await toBlob(cv));
+};
+function wrapLines(x,text,maxW){const words=String(text).split(/\s+/).filter(Boolean),lines=[];let cur='';words.forEach(w=>{const tt=cur?cur+' '+w:w;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt});if(cur)lines.push(cur);return lines}
+function fitText(x,text,maxW,size,weight,font,cx,y){let s=size;do{x.font=weight+' '+s+'px '+font+',Outfit,sans-serif';s-=2}while(x.measureText(text).width>maxW&&s>20);x.fillText(text,cx,y)}
+function drawPoster(){
+  const W=1700,Hh=2200,cv=el('canvas');cv.width=W;cv.height=Hh;const x=cv.getContext('2d'),c=okColor(S.color),on=onColor(c),L=FL[S.flang==='tl'?'tl':'en'],T=TX[S.flang==='tl'?'tl':'en'];
+  x.fillStyle='#fff';x.fillRect(0,0,W,Hh);x.textAlign='center';
+  x.fillStyle=c;x.fillRect(0,0,W,250);
+  x.fillStyle=on;if(S.org.trim())fitText(x,S.org.trim(),W-200,70,'600','Outfit',W/2,150);
+  let y=410;x.fillStyle='#2b2414';
+  let s=130,lines;do{x.font='800 '+s+'px Montserrat,Outfit,sans-serif';lines=wrapLines(x,S.event,W-200);s-=6}while(lines.length>3&&s>50);
+  lines.forEach(l=>{x.fillText(l,W/2,y);y+=s*1.12});
+  if(S.msg.trim()){x.font='500 52px Outfit,sans-serif';x.fillStyle='#5a4f3b';const ml=S.msg.trim().split('\n').flatMap(p=>wrapLines(x,p,W-260)).slice(0,4);y+=10;ml.forEach(l=>{x.fillText(l,W/2,y);y+=66})}
+  if(S.close){x.font='600 50px Outfit,sans-serif';x.fillStyle=c;x.fillText(L.lastDay(niceDate(S.close,S.flang)),W/2,y+20);y+=80}
+  y+=40;x.fillStyle=c;x.font='800 96px Montserrat,Outfit,sans-serif';x.fillText(T.scan,W/2,y+70);y+=120;
+  const room=Math.min(1000,Hh-y-200),q=drawQr(el('canvas'),linkOf(),room,3);x.imageSmoothingEnabled=false;x.drawImage(q,(W-q.width)/2,y);y+=q.width+70;
+  x.fillStyle='#5a4f3b';x.font='500 44px Outfit,sans-serif';x.fillText(T.orOpen,W/2,y);
+  x.font='500 34px Outfit,sans-serif';x.fillStyle='#8a7f6a';x.fillText('lingkod.dunong.org · Made by Dunong',W/2,Hh-60);
+  return cv;
+}
+const fontsReady=()=>document.fonts?Promise.all(['800 40px Montserrat','600 40px Outfit','500 40px Outfit'].map(f=>document.fonts.load(f).catch(()=>{}))):Promise.resolve();
+$('poster').onclick=async()=>{
+  await fontsReady();const cv=drawPoster();
+  if(inFrame||INAPP){status('shareMsg',t('frame'));return saveFile('Poster - '+fileBase()+'.png',await toBlob(cv))}
+  const pa=$('printArea');pa.textContent='';pa.append(el('img',{src:cv.toDataURL('image/png'),alt:''}));
+  setTimeout(()=>window.print(),250);
+};
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('link').value);status('shareMsg',t('linkCopied'),'ok')}catch(e){$('link').select();document.execCommand&&document.execCommand('copy');status('shareMsg',t('linkCopied'),'ok')}};
+$('openForm').onclick=()=>window.open($('link').value,'_blank','noopener');
+if(navigator.share){$('shareBtn').hidden=false;$('shareBtn').onclick=()=>navigator.share({title:S.event,url:$('link').value}).catch(()=>{})}
+$('count').onclick=async()=>{
+  const p=parseUrl(S.url);if(p.err)return;status('shareMsg',t('counting'));
+  try{const r=await fetchT(p.url+'?event='+encodeURIComponent(S.event.trim()),{},20000);const j=await r.json();status('shareMsg',t('countN')(j.count||0),'ok')}
+  catch(e){status('shareMsg',t('failConn'),'bad')}
+};
+
+/* connection */
+let CODE='';
+fetch('code.gs',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(s=>{CODE=s}).catch(()=>{});
+$('copyCode').onclick=async()=>{
+  if(!CODE)try{CODE=await (await fetch('code.gs')).text()}catch(e){}
+  if(!CODE)return status('conn',t('codeFail'),'bad');
+  try{await navigator.clipboard.writeText(CODE);status('conn',t('codeCopied'),'ok')}
+  catch(e){const ta=el('textarea',{style:'position:fixed;opacity:0'});ta.value=CODE;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();status('conn',t('codeCopied'),'ok')}
+};
+$('test').onclick=async()=>{
+  const p=parseUrl($('url').value);S.url=$('url').value.trim();save();
+  if(p.err)return status('conn',t(p.err),'bad');
+  $('test').disabled=true;status('conn',t('testing'));
+  try{
+    const r=await fetchT(p.url,{},25000);const j=await r.json();
+    if(j&&j.app==='dunong-register'){S.sheet=j.sheet||'';save();status('conn',t('okConn')(S.sheet),'ok');refresh();$('shareBox').scrollIntoView({behavior:'smooth',block:'start'})}
+    else status('conn',t('wrongApp'),'bad');
+  }catch(e){status('conn',t('failConn'),'bad')}
+  $('test').disabled=false;
+};
+
+$('blank').onclick=()=>{if(!confirm(t('newOk')))return;const keep={url:S.url,sheet:S.sheet,color:S.color};S=Object.assign(starter(S.flang,false),keep);S.fields=[q('name',S.flang,1)];fillForm();buildQs();buildColors();changed()};
+$('sample').onclick=()=>{const keep={url:S.url,sheet:S.sheet};S=Object.assign(starter(LANG,true),keep);fillForm();buildQs();buildColors();changed()};
+
+/* language of the page */
+const INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent||'');
+function applyLang(){
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+  document.documentElement.lang=LANG;
+  $('consent').placeholder=FL[S.flang==='tl'?'tl':'en'].consent(S.org.trim(),S.event.trim());
+  const ol=$('steps');ol.textContent='';t('steps').forEach(h=>{const li=el('li');li.innerHTML=h;ol.append(li)});
+  if(INAPP){$('iab').hidden=false;$('iabTxt').textContent=t('iab')[0];$('iabCopy').textContent=t('iab')[1]}
+  if(S.sheet&&!parseUrl(S.url).err)status('conn',t('okConn')(S.sheet),'ok');
+  buildColors();buildQs();refresh();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('register-lang',LANG)}catch(e){}applyLang()});
+$('iabCopy').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);status('shareMsg',t('iab')[2])}catch(e){status('shareMsg',u)}};
+['event','org','flang'].forEach(id=>$(id).addEventListener('input',()=>{$('consent').placeholder=FL[S.flang==='tl'?'tl':'en'].consent(S.org.trim(),S.event.trim())}));
+
+fillForm();applyLang();
+document.fonts&&document.fonts.ready.then(refresh);
+}
+}
+</script>
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Lingkod</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li></ul></div></nav><!-- /dunong-family -->
+</body>
+</html>
