@@ -53,7 +53,7 @@ footer.lfoot a{color:var(--acd)}
 @media print{.hero .nav,.cta,.dfam,.lfoot{display:none!important}}
 </style>
 <style>.warn{border:2px solid var(--mat);border-radius:14px;padding:14px 18px;margin:16px 0;background:var(--card)}.warn b{display:block;margin-bottom:2px}code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.92em}</style>
-<style>.shot{margin:14px 0 22px;max-width:640px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -14px rgba(58,46,18,.45)}.shot figcaption{font-size:14px;color:var(--soft);margin-top:6px}</style>
+<style>.shot{margin:14px 0 22px;max-width:640px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -14px rgba(58,46,18,.45)}.shot.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.shot.pair figcaption{grid-column:1/-1}.shot figcaption{font-size:14px;color:var(--soft);margin-top:6px}</style>
 <!--lan--><!--/lan-->
 </head>
 <body>
@@ -144,7 +144,10 @@ footer.lfoot a{color:var(--acd)}
 <li><b>Download QR code</b>: ilagay sa slides tuwing announcement, o sa tarpaulin.</li>
 <li><b>Print poster</b>: poster na may pangalan ng event, petsa at malaking QR code. Idikit sa pinto ng church o sa bulletin board.</li>
 </ul>
-<p>Bago i-share, subukan muna: buksan ang form at mag-register bilang test. Dapat may lumabas na bagong row sa sheet mo. Burahin na lang ang test row pagkatapos.</p>
+<p>Bago i-share, subukan muna: buksan ang form at mag-register bilang test. Ilang segundo bago lumabas ang “You are registered!”, kaya hintayin lang habang nakasulat ang “Sending…”.</p>
+<figure class="shot pair"><img src="img/12-filled-form.webp" width="640" height="1108" alt="Registration form sa phone na may sagot na" loading="lazy"><img src="img/13-registered.webp" width="640" height="1108" alt="You are registered, Registration No. 1" loading="lazy"><figcaption>Kaliwa: ang form na may sagot. Kanan: pagkatapos i-click ang Register, may sariling registration number ang bawat isa.</figcaption></figure>
+<p>Pagbalik mo sa sheet, may bagong tab na ang pangalan ay ang event, at isang row para sa bawat nag-register. Burahin na lang ang test row pagkatapos.</p>
+<figure class="shot" style="max-width:none"><img src="img/14-sheet-row.webp" width="1521" height="103" alt="Google Sheet na may headers at isang registration" loading="lazy"><figcaption>Kusang nagawa ang mga column: No., Date and time, at isa para sa bawat tanong. Naiwan ang 0 sa unahan ng contact number.</figcaption></figure>
 <div class="cta"><p>Handa ka na? Gawin ang registration form ng VBS ninyo ngayon.</p><a class="btn" href="/register/">Buksan ang Registration Form</a></div>
 
 <h2 id="pagkatapos">Pagkatapos ng registration</h2>
