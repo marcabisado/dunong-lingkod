@@ -15,7 +15,7 @@ ANALYTICS_TOKEN = ''       # Cloudflare Web Analytics token. Empty adds no analy
 
 def footer():
     fb = f' \u00b7 <a href="{html.escape(FEEDBACK_URL)}" rel="noopener">Send feedback</a>' if FEEDBACK_URL else ''
-    return f'<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/privacy/" style="font-weight:600">Privacy</a>{fb}</footer>'
+    return f'<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> \u00b7 <a href="/privacy/" style="font-weight:600">Privacy</a>{fb}</footer>'
 
 def analytics():
     if not ANALYTICS_TOKEN: return ''
@@ -316,6 +316,7 @@ def build(t):
         <li>Change the fonts, sizes, colors, border and paper size if you like.</li>
         <li>Print them all, print one, or download them as a PDF or PNG.</li>
       </ol>
+      <p>Need ideas for the wording? See our <a href="/guides/certificate-wording/">certificate wording examples for churches</a>, in English and Tagalog with Bible verses.</p>
     </div>
     <div>
       <h2>Questions</h2>
@@ -359,7 +360,7 @@ open('privacy/index.html', 'w', encoding='utf-8').write(pv)
 
 # home page and hand-written tool pages: footer and analytics between markers
 import re as _re
-for page in ['index.html', 'raffle/index.html']:
+for page in ['index.html', 'raffle/index.html', 'guides/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html']:
     hp = open(page, encoding='utf-8').read()
     hp = _re.sub(r'<!--lfoot-->.*?<!--/lfoot-->', lambda m: '<!--lfoot-->' + footer() + '<!--/lfoot-->', hp, flags=_re.S)
     hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
@@ -369,6 +370,7 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     + f'  <url><loc>{B}/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/privacy/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/raffle/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['', 'church-christmas-raffle/', 'certificate-wording/'])
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)
