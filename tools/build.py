@@ -357,16 +357,18 @@ for k, v in {'{{ANALYTICS}}': analytics(), '{{FOOTER}}': footer(), '{{FEEDBACK_L
 os.makedirs('privacy', exist_ok=True)
 open('privacy/index.html', 'w', encoding='utf-8').write(pv)
 
-# home page: footer and analytics between markers
+# home page and hand-written tool pages: footer and analytics between markers
 import re as _re
-hp = open('index.html', encoding='utf-8').read()
-hp = _re.sub(r'<!--lfoot-->.*?<!--/lfoot-->', lambda m: '<!--lfoot-->' + footer() + '<!--/lfoot-->', hp, flags=_re.S)
-hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
-open('index.html', 'w', encoding='utf-8').write(hp)
+for page in ['index.html', 'raffle/index.html']:
+    hp = open(page, encoding='utf-8').read()
+    hp = _re.sub(r'<!--lfoot-->.*?<!--/lfoot-->', lambda m: '<!--lfoot-->' + footer() + '<!--/lfoot-->', hp, flags=_re.S)
+    hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
+    open(page, 'w', encoding='utf-8').write(hp)
 
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + f'  <url><loc>{B}/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/privacy/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + f'  <url><loc>{B}/raffle/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)

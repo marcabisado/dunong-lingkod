@@ -11,9 +11,13 @@ All certificate pages are generated from one template:
 
 After changing either file, run `python3 tools/build.py` from this folder. It rewrites every page under `certificate/` and `sitemap.xml`.
 
+## Raffle Draw
+
+`raffle/index.html` is one hand-written page (no build step for its content). It holds the app, its SEO text and the Dunong sites strip. `tools/build.py` only fills its footer and analytics markers and lists it in `sitemap.xml`, so still run the build after changing site settings.
+
 ## Dunong sites strip
 
-The "Bahagi ng Dunong" block just before `</body>` (between `<!-- dunong-family -->` comments) links Balitang Panalo, Dunong Basa and Dunong Lingkod. The same block is on all three sites; change it in all three repos together. Here it lives in `tools/template.html` (and `index.html`), so rerun `python3 tools/build.py` after editing.
+The "Bahagi ng Dunong" block just before `</body>` (between `<!-- dunong-family -->` comments) links Balitang Panalo, Dunong Basa and Dunong Lingkod. The same block is on all three sites; change it in all three repos together. Here it lives in `tools/template.html`, `index.html` and `raffle/index.html`, so rerun `python3 tools/build.py` after editing.
 
 ## Site settings
 

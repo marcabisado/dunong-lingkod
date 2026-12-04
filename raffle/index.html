@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Raffle Draw for Church Christmas Parties · Dunong Lingkod</title>
+<meta name="description" content="Free raffle draw for church Christmas parties: roulette wheel, slot reel or name flash, up to 3 draws at once, drum roll and winner sounds, full screen for the stage TV.">
+<link rel="canonical" href="https://lingkod.dunong.org/raffle/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Lingkod">
+<meta property="og:title" content="Free Raffle Draw: wheel, slot reel and name flash for the church TV">
+<meta property="og:description" content="Free raffle draw for church Christmas parties: roulette wheel, slot reel or name flash, up to 3 draws at once, drum roll and winner sounds, full screen for the stage TV.">
+<meta property="og:url" content="https://lingkod.dunong.org/raffle/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Raffle Draw", "url": "https://lingkod.dunong.org/raffle/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"}, "description": "Free raffle draw for church Christmas parties: roulette wheel, slot reel or name flash, up to 3 draws at once, drum roll and winner sounds, full screen for the stage TV.", "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the raffle draw really random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The winner is picked the moment you press Draw, using your device's secure random number generator, with an equal chance for every name still in the list. The wheel, reel or flash only shows that result."}}, {"@type": "Question", "name": "Can we run separate draws for adults, youth and children?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Up to three draws run side by side, each with its own names, prize, style and winners. Draw all starts them together."}}, {"@type": "Question", "name": "Can I show it on the church TV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open it on a laptop or phone connected to the TV and tap Full screen. The winner's name fills the screen so the whole church can read it."}}, {"@type": "Question", "name": "Will the same person win twice?", "acceptedAnswer": {"@type": "Answer", "text": "Not unless you allow it. Winners are removed from the list by default. Undo puts a winner back."}}, {"@type": "Question", "name": "Are the names uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and stays on your device."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No sign-up, no ads, no watermark."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dunong Lingkod", "item": "https://lingkod.dunong.org/"}, {"@type": "ListItem", "position": 2, "name": "Raffle Draw", "item": "https://lingkod.dunong.org/raffle/"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive church Christmas party, read from the back pew.
+   IDEA: a stage raffle drum under church lights.
+   PICTURE: the draw itself — wheel, reel or flashing name — filling each panel.
+   COLOUR+TYPE: evergreen night, Dunong Lingkod gold #e3c786, carol red; Cinzel titles, Outfit names.
+   LAYOUT: 1–3 panels side by side filling the TV; stacked on phones. */
+:root{color-scheme:dark;--bg:#0b2419;--bg2:#123526;--gold:#e3c786;--red:#c0303a;--ink:#f6efdd;--mut:#b6c6b9;--line:rgba(227,199,134,.3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(1200px 600px at 50% -10%,#1f5b40 0%,transparent 70%),radial-gradient(2px 2px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 78% 12%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 70%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 64%,#fff5 50%,transparent 51%),var(--bg)}
+button{font:inherit;cursor:pointer}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+body.stage{overflow:hidden}body.stage .below{display:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!--lan--><!--/lan-->
+</head>
+<body>
+<div class="app">
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px max(2vw,12px);border-bottom:1px solid var(--line)}
+.brand{font:800 22px Cinzel,serif;color:var(--gold);margin:0 6px 0 0;white-space:nowrap}.home{color:var(--mut);font-size:14px;text-decoration:none;white-space:nowrap}.home:hover{color:var(--gold)}
+#title{flex:1 1 200px;background:transparent;border:1px solid transparent;color:var(--ink);font:600 20px Outfit,sans-serif;padding:7px 10px;border-radius:10px}
+#title:hover,#title:focus{border-color:var(--line);outline:none}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(227,199,134,.55);background:rgba(227,199,134,.08);color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+.btn:hover{background:rgba(227,199,134,.18)}
+.btn.pri{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
+.btn[disabled]{opacity:.4;cursor:default}
+.fsx{position:fixed;top:10px;right:10px;z-index:15;display:none;opacity:.35}
+.fsx:hover,.fsx:focus{opacity:1}
+body.stage .top{display:none}body.stage .fsx{display:inline-flex;align-items:center}
+</style>
+<header class="top">
+ <a class="home" href="/">‹ Dunong Lingkod</a>
+ <h1 class="brand">Raffle Draw</h1>
+ <input id="title" aria-label="Event title" maxlength="80">
+ <button class="btn pri" id="all">Draw all</button>
+ <button class="btn" id="setup">Names &amp; setup</button>
+ <button class="btn" id="sounds">Sounds</button>
+ <button class="btn" id="fs">Full screen</button>
+</header>
+<button class="btn fsx" id="fsx" title="Exit full screen (F)">Exit full screen</button>
+
+<style>
+#stage{flex:1;min-height:0;display:grid;gap:clamp(10px,1.3vw,24px);padding:clamp(10px,1.3vw,24px);grid-template-columns:repeat(var(--n,1),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+body.stage #stage{grid-template-rows:auto minmax(0,1fr)}
+.evt{display:none;grid-column:1/-1;text-align:center;font:800 clamp(22px,2.6vw,56px)/1.1 Cinzel,serif;color:var(--gold);margin:0}
+body.stage .evt{display:block}
+.pnl{position:relative;display:flex;flex-direction:column;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);padding:clamp(12px,1.3vw,26px);min-height:0;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.ph h2{font:800 clamp(24px,2.5vw,56px)/1.05 Cinzel,serif;color:var(--gold);margin:0}
+.pz{margin:0;font-size:clamp(15px,1.25vw,28px);font-weight:600}
+.ct{margin-left:auto;color:var(--mut);font-size:clamp(13px,.95vw,20px)}
+.viz{flex:1;position:relative;min-height:240px;margin:12px 0}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%}
+.reel{position:absolute;inset:0;overflow:hidden;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.reel::before{content:"";position:absolute;left:0;right:0;top:33.333%;height:33.334%;border-block:3px solid var(--gold);background:rgba(227,199,134,.12);z-index:1;pointer-events:none}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg) 0,transparent 30%,transparent 70%,var(--bg) 100%);opacity:.85;pointer-events:none;z-index:2}
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.row{height:var(--rh);display:flex;align-items:center;justify-content:center;font-weight:800;white-space:nowrap;overflow:hidden;padding:0 4%;line-height:1}
+.flash{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border-radius:18px;padding:4%;font-weight:800;line-height:1.05;overflow-wrap:normal;background:radial-gradient(closest-side,rgba(227,199,134,.18),transparent);border:1px solid var(--line)}
+.flash.hit,.row.hit{color:var(--gold)}
+.idle{color:var(--mut)}
+.pb{display:flex;gap:10px;align-items:center}
+.go{flex:1;min-height:clamp(48px,4.6vw,84px);border-radius:999px;border:0;background:linear-gradient(180deg,#f0d9a0,var(--gold) 55%,#c9a95e);color:#2a1d05;font:800 clamp(18px,1.7vw,36px) Outfit,sans-serif;box-shadow:0 6px 0 #8f7536,0 10px 24px rgba(0,0,0,.4)}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #8f7536}
+.go[disabled]{opacity:.45;cursor:default}
+.wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:30px;max-height:clamp(30px,9vh,120px);overflow:hidden}
+.chip{padding:3px 12px;border-radius:999px;background:rgba(192,48,58,.35);border:1px solid rgba(255,255,255,.15);font-size:clamp(13px,.95vw,20px);white-space:nowrap}
+.won{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5%;background:radial-gradient(circle at 50% 42%,#21684a 0%,#0e2e20 62%,#0a2118 100%);animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
+.won[hidden]{display:none}
+.wg{font:800 clamp(18px,2.1vw,48px) Cinzel,serif;color:var(--gold);margin:0}
+.wn{width:100%;font-weight:800;line-height:1.02;color:#fff;overflow-wrap:normal;text-shadow:0 4px 30px rgba(227,199,134,.55);margin:3% 0}
+.wp{color:var(--gold);font-size:clamp(16px,1.9vw,44px);font-weight:600;margin:0 0 4%}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:12}
+@media(max-width:760px){.app{height:auto}#stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none}body.stage #stage{grid-template-rows:none}.viz{flex:none;height:min(88vw,440px)}.won{position:absolute}}
+</style>
+<main id="stage" aria-live="polite"></main>
+<canvas id="cf" aria-hidden="true"></canvas>
+
+<style>
+.mod{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:12px}
+.mod[hidden]{display:none}
+.sheet{width:min(880px,100%);max-height:94dvh;overflow:auto;background:#10301f;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,30px)}
+.sh{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.sh h2{font:800 26px Cinzel,serif;color:var(--gold);margin:0;flex:1}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px}
+.f{display:block;font-weight:600;margin:0 0 12px}
+.f span{display:block;font-size:14px;color:var(--mut);font-weight:400}
+.f input[type=text],.f input[type=number],.f select,textarea{display:block;width:100%;margin-top:4px;font:16px Outfit,sans-serif;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:230px;resize:vertical;line-height:1.45}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 6px}
+.tools input{width:90px;font:16px Outfit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);padding:0 10px}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.res h3{font:800 20px Cinzel,serif;color:var(--gold);margin:18px 0 6px}
+.res ol{margin:0;padding-left:1.4em}.res li{padding:4px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.res li small{color:var(--mut)}
+.lnk{background:none;border:0;color:var(--gold);text-decoration:underline;min-height:32px;padding:0 4px}
+.fair{margin-top:20px;padding:14px 16px;border-radius:14px;background:rgba(227,199,134,.08);border:1px solid var(--line);font-size:15px}
+</style>
+<div class="mod" id="mod" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="sheet">
+  <div class="sh"><h2 id="mt">Setup</h2><button class="btn pri" id="close">Done</button></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="pane"></div>
+ </div>
+</div>
+
+</div>
+<div class="below">
+<style>
+.info{max-width:860px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.info h2{font:800 clamp(26px,3vw,36px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 14px}
+.info h3{font-size:18px;margin:22px 0 4px}.info p{margin:0;color:var(--mut)}.info a,.lfoot a{color:var(--gold)}
+</style>
+<section class="info">
+ <h2>A fair raffle for your church Christmas party</h2>
+ <p>Type or paste the names for each group, set the prize, and press Draw. Show it on the church TV in full screen so everyone sees the winner at the same time. It also works on a phone for a small fellowship.</p>
+<h3>Is the raffle draw really random?</h3><p>Yes. The winner is picked the moment you press Draw, using your device's secure random number generator, with an equal chance for every name still in the list. The wheel, reel or flash only shows that result.</p><h3>Can we run separate draws for adults, youth and children?</h3><p>Yes. Up to three draws run side by side, each with its own names, prize, style and winners. Draw all starts them together.</p><h3>Can I show it on the church TV?</h3><p>Yes. Open it on a laptop or phone connected to the TV and tap Full screen. The winner's name fills the screen so the whole church can read it.</p><h3>Will the same person win twice?</h3><p>Not unless you allow it. Winners are removed from the list by default. Undo puts a winner back.</p><h3>Are the names uploaded anywhere?</h3><p>No. Everything runs in your browser and stays on your device.</p><h3>Is it free?</h3><p>Yes. No sign-up, no ads, no watermark.</p>
+ <p style="margin-top:22px">Need certificates for your VBS, Bible class or volunteers? Try the free <a href="/certificate/">Certificate Maker</a>.</p>
+</section>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="/" aria-current="page"><b>⛪ Dunong Lingkod</b><span>Libreng tools para sa church at ministry</span><em>Nandito ka</em></a></li></ul></div></nav><!-- /dunong-family -->
+</div>
+<script>
+{
+const KEY='raffle-draw-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- fair randomness: crypto RNG, rejection sampling (no modulo bias) ---------- */
+function rint(n){
+  if(n<=1)return 0;
+  const lim=0x100000000-(0x100000000%n),a=new Uint32Array(1);
+  let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);
+  return x%n;
+}
+function rfloat(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/0x100000000}
+
+/* ---------- state ---------- */
+const SAMPLE={
+ a:'Maria Santos\nJose Reyes\nAna Dela Cruz\nPedro Garcia\nRosa Mendoza\nJuan Bautista\nCarmen Villanueva\nRamon Aquino\nLuz Fernandez\nEduardo Ramos\nTeresita Cruz\nManuel Navarro\nGloria Castillo\nAntonio Morales\nLorna Pascual\nErnesto Domingo',
+ y:'Joshua Santos\nPrincess Reyes\nMark Anthony Cruz\nAngel Mae Garcia\nKevin Mendoza\nJasmine Bautista\nCarlo Villanueva\nNicole Aquino\nPaolo Fernandez\nErika Ramos\nDaniel Navarro\nBea Castillo',
+ c:'Gabriel\nSofia\nNathan\nAlthea\nElijah\nChloe\nMiguel\nHannah\nSamuel\nZoe'};
+const DEF={title:'Christmas Party '+new Date().getFullYear(),
+ groups:[
+  {id:'a',name:'Adults',on:true,names:SAMPLE.a,prize:'',style:'wheel',remove:true,winners:[]},
+  {id:'y',name:'Youth',on:true,names:SAMPLE.y,prize:'',style:'reel',remove:true,winners:[]},
+  {id:'c',name:'Children',on:true,names:SAMPLE.c,prize:'',style:'flash',remove:true,winners:[]}],
+ snd:{drum:'snare',win:'fanfare',ticks:true,dur:7,vol:.8}};
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.groups)||S.groups.length!==3)S=JSON.parse(JSON.stringify(DEF));
+S.snd=Object.assign({},DEF.snd,S.snd||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const G=id=>S.groups.find(g=>g.id===id);
+const active=()=>S.groups.filter(g=>g.on);
+const parse=g=>g.names.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+function pool(g){const l=parse(g);for(const w of g.winners){if(!w.rm)continue;const i=l.indexOf(w.n);if(i>-1)l.splice(i,1)}return l}
+const R={};S.groups.forEach(g=>R[g.id]={busy:false,rot:0});
+
+/* custom sounds (kept in this browser if small enough) */
+const custom={drum:null,win:null};
+try{custom.drum=localStorage.getItem(KEY+'-drum');custom.win=localStorage.getItem(KEY+'-win')}catch(e){}
+
+/* ---------- audio (all generated, no downloads) ---------- */
+let AC,M,NB;
+function ac(){
+  if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.connect(AC.destination);
+    NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(AC.state==='suspended')AC.resume();
+  M.gain.value=S.snd.vol;return AC;
+}
+function noise(t,len,dest){const s=AC.createBufferSource();s.buffer=NB;s.connect(dest);s.start(t,Math.random()*1.5,len);return s}
+function env(t,peak,att,dec,dest){const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec);g.connect(dest||M);return g}
+function filt(type,f,q,dest){const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;b.connect(dest||M);return b}
+function osc(type,f,t,len,dest){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.connect(dest);o.start(t);o.stop(t+len+.05);return o}
+function crash(t){noise(t,2,env(t,.7,.005,1.8,filt('highpass',4500)));boom(t)}
+function boom(t){const o=AC.createOscillator();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);o.connect(env(t,.9,.005,.6));o.start(t);o.stop(t+.8)}
+let lastTick=0;
+function tick(){if(!AC)return;const t=AC.currentTime;if(t-lastTick<.028)return;lastTick=t;
+  noise(t,.02,env(t,.5,.001,.025,filt('highpass',2500)));osc('square',1900,t,.02,env(t,.12,.001,.02))}
+const DRUMS={
+  snare:{label:'Snare drum roll',run(d){const out=AC.createGain();out.gain.value=.55;out.connect(M);const bp=filt('bandpass',2300,.7,out);
+    const t0=AC.currentTime+.02;let t=t0;while(t<t0+d){const p=(t-t0)/d;noise(t,.1,env(t,.25+.75*p,.003,.08,bp));t+=.066-.032*p+Math.random()*.006}
+    return{stop(fin){out.gain.setTargetAtTime(0,AC.currentTime,.015);if(fin)crash(AC.currentTime)}}}},
+  timpani:{label:'Timpani rumble',run(d){const t=AC.currentTime,out=AC.createGain();out.connect(M);out.gain.setValueAtTime(.05,t);out.gain.linearRampToValueAtTime(.9,t+d);
+    const am=AC.createGain();am.gain.value=.55;am.connect(out);const lfo=AC.createOscillator();lfo.frequency.value=15;const lg=AC.createGain();lg.gain.value=.45;lfo.connect(lg);lg.connect(am.gain);lfo.start(t);
+    const os=[osc('sine',65,t,d+1,am),osc('sine',98,t,d+1,am)];const lp=filt('lowpass',260,0,am);const n=AC.createBufferSource();n.buffer=NB;n.loop=true;n.connect(lp);n.start(t);
+    return{stop(fin){const s=AC.currentTime;out.gain.cancelScheduledValues(s);out.gain.setTargetAtTime(0,s,.03);[lfo,n,...os].forEach(o=>{try{o.stop(s+.3)}catch(e){}});if(fin)boom(s)}}}},
+  rise:{label:'Rising suspense',run(d){const t=AC.currentTime,out=AC.createGain();out.connect(M);out.gain.setValueAtTime(.04,t);out.gain.linearRampToValueAtTime(.28,t+d);
+    const lp=filt('lowpass',700,4,out);lp.frequency.setValueAtTime(700,t);lp.frequency.exponentialRampToValueAtTime(3800,t+d);
+    const os=[osc('sawtooth',110,t,d+1,lp),osc('sawtooth',110.8,t,d+1,lp),osc('square',55,t,d+1,lp)];os.forEach(o=>o.frequency.exponentialRampToValueAtTime(o.frequency.value*4,t+d));
+    return{stop(fin){const s=AC.currentTime;out.gain.cancelScheduledValues(s);out.gain.setTargetAtTime(0,s,.02);os.forEach(o=>{try{o.stop(s+.2)}catch(e){}});if(fin)crash(s)}}}},
+  ticks:{label:'Clicks only',run(){return{stop(){}}}},
+  custom:{label:'My own sound file',run(){if(!custom.drum)return{stop(){}};const a=new Audio(custom.drum);a.loop=true;a.volume=S.snd.vol;a.play().catch(()=>{});return{stop(){a.pause()}}}},
+  none:{label:'No drum roll',run(){return{stop(){}}}}
+};
+function brass(t,f,len,v){const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.04);g.gain.setValueAtTime(v,t+len*.7);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(M);
+  const lp=filt('lowpass',900,1.5,g);lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(3200,t+.08);
+  osc('sawtooth',f,t,len,lp);osc('sawtooth',f*1.004,t,len,lp)}
+function bell(t,f,v){[[1,1],[2,.45],[2.76,.3],[5.4,.15]].forEach(([m,a])=>osc('sine',f*m,t,2.6,env(t,v*a,.003,2.4)))}
+const WINS={
+  fanfare:{label:'Trumpet fanfare',run(){const t=AC.currentTime+.03;[[392,0,.14],[523.25,.15,.14],[659.25,.3,.14],[783.99,.45,.32],[659.25,.8,.13],[783.99,.95,1.5]].forEach(([f,o,l])=>brass(t+o,f,l,.16));
+    [523.25,659.25,1046.5].forEach(f=>brass(t+.95,f,1.5,.09));crash(t+.95)}},
+  tada:{label:'Ta-da!',run(){const t=AC.currentTime+.03;[523.25,659.25,783.99].forEach(f=>brass(t,f,.18,.12));[523.25,659.25,783.99,1046.5].forEach(f=>brass(t+.22,f,1.6,.11));crash(t+.22)}},
+  bells:{label:'Christmas bells',run(){const t=AC.currentTime+.03;[1318.5,1174.7,1046.5,987.8,880,783.99,659.25,523.25].forEach((f,i)=>bell(t+i*.11,f,.18));
+    [523.25,659.25,783.99,1046.5].forEach(f=>bell(t+1,f,.14));for(let i=0;i<16;i++)noise(t+i*.14,.06,env(t+i*.14,.18,.004,.05,filt('bandpass',8000,1.2)))}},
+  applause:{label:'Applause & cheers',run(){const t=AC.currentTime+.03,d=4;const out=AC.createGain();out.gain.value=.7;out.connect(M);
+    for(let i=0;i<420;i++){const p=Math.random();const at=t+(p<.15?p/.15*.35:.35+Math.pow(Math.random(),1.6)*(d-.35));const bp=filt('bandpass',900+Math.random()*2200,1.4,out);noise(at,.03,env(at,.15+Math.random()*.35,.002,.03,bp))}
+    const sw=AC.createGain();sw.connect(out);sw.gain.setValueAtTime(.0001,t);sw.gain.exponentialRampToValueAtTime(.12,t+.4);sw.gain.exponentialRampToValueAtTime(.0001,t+d);noise(t,d,filt('bandpass',1400,.6,sw))}},
+  custom:{label:'My own sound file',run(){if(!custom.win)return;const a=new Audio(custom.win);a.volume=S.snd.vol;a.play().catch(()=>{})}},
+  none:{label:'No winner sound',run(){}}
+};
+
+/* ---------- stage ---------- */
+const stage=$('#stage');
+function render(){
+  const gs=active();stage.style.setProperty('--n',Math.max(1,gs.length));
+  $('#all').hidden=gs.length<2;
+  stage.innerHTML=`<p class="evt">${esc(S.title)}</p>`+(gs.length?gs.map(g=>`
+  <section class="pnl" id="p-${g.id}">
+   <header class="ph"><h2>${esc(g.name)}</h2><p class="pz">${g.prize?'Prize: '+esc(g.prize):''}</p><span class="ct"></span></header>
+   <div class="viz"></div>
+   <div class="pb"><button class="go" data-go="${g.id}">Draw ${esc(g.name)} winner</button></div>
+   <div class="wl"></div>
+   <div class="won" hidden><p class="wg"></p><div class="wn"></div><p class="wp"></p><button class="btn" data-ok="${g.id}">Next draw</button></div>
+  </section>`).join(''):`<section class="pnl"><h2 class="ph">No draws turned on</h2><p>Open Names &amp; setup and turn on at least one draw.</p></section>`);
+  gs.forEach(g=>{setupViz(g);info(g)});
+}
+const P=id=>document.getElementById('p-'+id);
+function info(g){
+  const p=P(g.id);if(!p)return;const n=pool(g).length,sample=Object.values(SAMPLE).includes(g.names);
+  p.querySelector('.ct').textContent=`${n} ${n===1?'name':'names'} left${sample?' (sample names)':''}`;
+  p.querySelector('.go').disabled=!n||R[g.id].busy;
+  p.querySelector('.wl').innerHTML=g.winners.slice(-8).reverse().map(w=>`<span class="chip">${esc(w.n)}</span>`).join('');
+}
+function setupViz(g){
+  const v=P(g.id).querySelector('.viz'),r=R[g.id],list=pool(g);
+  if(r.ro){r.ro.disconnect();r.ro=null}
+  if(g.style==='wheel'){
+    v.innerHTML='<canvas></canvas>';r.cv=v.firstChild;r.list=list;buildWheel(g);
+    r.ro=new ResizeObserver(()=>{buildWheel(g)});r.ro.observe(v);
+  }else if(g.style==='reel'){
+    v.innerHTML='<div class="reel"><div class="strip"></div></div>';
+    const box=v.firstChild;r.ro=new ResizeObserver(()=>{if(!r.busy)idleReel(g,box)});r.ro.observe(box);
+  }else{
+    v.innerHTML=`<div class="flash idle"></div>`;const f=v.firstChild;
+    const show=()=>{if(!r.busy){f.textContent=list.length?'Ready!':'No names left';fitFlash(f)}};r.ro=new ResizeObserver(show);r.ro.observe(f);
+  }
+}
+/* wheel */
+const COLS=['#b3202c','#14563c','#e3c786','#f3ead6','#7c1621','#0f4430'];
+function buildWheel(g){
+  const r=R[g.id],cv=r.cv;if(!cv)return;const list=r.list;
+  const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);if(!W||!H)return;
+  cv.width=W*dpr;cv.height=H*dpr;
+  const R0=Math.max(40,Math.min(W,H)/2-Math.max(14,Math.min(W,H)*.06));r.R=R0;
+  const off=document.createElement('canvas');off.width=off.height=Math.ceil(R0*2*dpr);const c=off.getContext('2d');c.scale(dpr,dpr);c.translate(R0,R0);
+  const n=list.length;
+  if(!n){c.fillStyle='#173d2c';c.beginPath();c.arc(0,0,R0,0,7);c.fill();c.fillStyle='#b6c6b9';c.font=`600 ${R0*.1}px Outfit`;c.textAlign='center';c.fillText('No names left',0,R0*.35)}
+  const a=2*Math.PI/n;
+  for(let i=0;i<n;i++){const k=n%COLS.length===1&&i===n-1?1:i%COLS.length;c.fillStyle=COLS[k];c.beginPath();c.moveTo(0,0);c.arc(0,0,R0,i*a,(i+1)*a);c.closePath();c.fill();
+    if(n<=160){const fs=Math.min(R0*.085,R0*a*.62);if(fs>=7){c.save();c.rotate((i+.5)*a);c.fillStyle=(k===2||k===3)?'#2a1d05':'#fff';c.font=`700 ${fs}px Outfit,sans-serif`;c.textAlign='right';c.textBaseline='middle';
+      let s=list[i];const max=R0*.74;while(s.length>3&&c.measureText(s).width>max)s=s.slice(0,-2);if(s!==list[i])s=s.trim()+'…';c.fillText(s,R0-R0*.06,0);c.restore()}}}
+  if(n>1&&n<=160){c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1;for(let i=0;i<n;i++){c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(i*a)*R0,Math.sin(i*a)*R0);c.stroke()}}
+  r.off=off;paintWheel(g);
+}
+function paintWheel(g){
+  const r=R[g.id],cv=r.cv,c=cv.getContext('2d'),dpr=cv.width/cv.clientWidth,W=cv.clientWidth,H=cv.clientHeight,R0=r.R;
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);const cx=W/2,cy=H/2+Math.min(10,R0*.04);
+  c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=30;c.fillStyle='#e3c786';c.beginPath();c.arc(cx,cy,R0+Math.max(6,R0*.035),0,7);c.fill();c.restore();
+  c.save();c.translate(cx,cy);c.rotate(r.rot-Math.PI/2);c.drawImage(r.off,-R0,-R0,R0*2,R0*2);c.restore();
+  // lights on the rim
+  const L=24;for(let i=0;i<L;i++){const an=i/L*2*Math.PI;c.fillStyle=i%2?'#fff6d8':'#c0303a';c.beginPath();c.arc(cx+Math.cos(an)*(R0+Math.max(3,R0*.018)),cy+Math.sin(an)*(R0+Math.max(3,R0*.018)),Math.max(2,R0*.012),0,7);c.fill()}
+  c.fillStyle='#e3c786';c.beginPath();c.arc(cx,cy,R0*.13,0,7);c.fill();c.fillStyle='#0b2419';c.beginPath();c.arc(cx,cy,R0*.08,0,7);c.fill();
+  const pw=Math.max(14,R0*.09),ph=Math.max(24,R0*.16),py=cy-R0-Math.max(6,R0*.035)-4;
+  c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=8;c.fillStyle='#fff3cf';c.beginPath();c.moveTo(cx-pw,py);c.lineTo(cx+pw,py);c.lineTo(cx,py+ph);c.closePath();c.fill();c.strokeStyle='#8f7536';c.lineWidth=2;c.stroke();c.restore();
+}
+const TAU=2*Math.PI;
+function spinWheel(g,list,wi,dur){return new Promise(res=>{
+  const r=R[g.id];r.list=list;buildWheel(g);const n=list.length,a=TAU/n,start=r.rot;
+  const target=-(wi+.5)*a+(rfloat()-.5)*a*.7;
+  const delta=(((target-start)%TAU)+TAU)%TAU,total=delta+TAU*Math.max(3,Math.round(dur/1000*.9));
+  const t0=performance.now();let last=null;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur);r.rot=start+total*(1-Math.pow(1-p,4));paintWheel(g);
+    const seg=Math.floor(((((-r.rot)%TAU)+TAU)%TAU)/a);if(seg!==last){if(last!==null&&S.snd.ticks)tick();last=seg}
+    p<1?requestAnimationFrame(step):res()};
+  requestAnimationFrame(step)})}
+/* reel */
+function rowFont(box,s){const rh=box.clientHeight/3;return Math.max(12,Math.min(rh*.5,box.clientWidth*.92/(Math.max(4,s.length)*.56)))}
+function fillStrip(box,seq){const rh=box.clientHeight/3;box.style.setProperty('--rh',rh+'px');
+  box.firstChild.innerHTML=seq.map(s=>`<div class="row" style="font-size:${rowFont(box,s)}px">${esc(s)}</div>`).join('')}
+function idleReel(g,box){const l=pool(g),s=box.firstChild;fillStrip(box,['',l.length?'? ? ?':'No names left','']);s.style.transform='none';s.children[1].classList.add('idle')}
+function spinReel(g,list,wi,dur){return new Promise(res=>{
+  const box=P(g.id).querySelector('.reel'),s=box.firstChild,L=Math.round(24+dur/1000*6),seq=[];
+  for(let i=0;i<L;i++)seq.push(list[rint(list.length)]);seq[L-2]=list[wi];fillStrip(box,seq);
+  const rh=box.clientHeight/3,end=(L-3)*rh,t0=performance.now();let last=0;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur),y=end*(1-Math.pow(1-p,3));s.style.transform=`translateY(${-y}px)`;
+    const k=Math.floor(y/rh);if(k!==last){last=k;if(S.snd.ticks)tick()}
+    if(p<1)requestAnimationFrame(step);else{s.children[L-2].classList.add('hit');res()}};
+  requestAnimationFrame(step)})}
+/* flash */
+function fitFlash(f){const s=f.textContent,W=f.clientWidth*.9,H=f.clientHeight*.8;const lw=Math.max(3,...s.split(/\s+/).map(w=>w.length));f.style.fontSize=Math.max(14,Math.min(H*.42,W/(lw*.62)))+'px'}
+function spinFlash(g,list,wi,dur){return new Promise(res=>{
+  const f=P(g.id).querySelector('.flash');f.classList.remove('idle','hit');const t0=performance.now();let next=0;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur);
+    if(p>=1){f.textContent=list[wi];f.classList.add('hit');fitFlash(f);return res()}
+    if(now>=next){f.textContent=list[rint(list.length)];fitFlash(f);if(S.snd.ticks)tick();next=now+45+560*p*p*p}
+    requestAnimationFrame(step)};
+  requestAnimationFrame(step)})}
+const SPIN={wheel:spinWheel,reel:spinReel,flash:spinFlash};
+
+/* ---------- draw ---------- */
+function draw(id){
+  const g=G(id),r=R[id],p=P(id);if(!g||!p||r.busy)return;
+  const list=pool(g);if(!list.length)return;
+  try{ac()}catch(e){}
+  p.querySelector('.won').hidden=true;
+  const wi=rint(list.length),winner=list[wi];       // winner decided here, fairly, before any animation
+  r.busy=true;p.querySelector('.go').disabled=true;
+  const dur=S.snd.dur*1000;let drum={stop(){}};
+  try{if(AC)drum=DRUMS[S.snd.drum].run(dur/1000+.4)}catch(e){}
+  SPIN[g.style](g,list,wi,dur).then(()=>{try{drum.stop(true)}catch(e){}setTimeout(()=>reveal(g,winner),S.snd.drum==='none'?0:250)});
+}
+function reveal(g,winner){
+  const r=R[g.id],p=P(g.id);
+  g.winners.push({n:winner,p:g.prize,t:Date.now(),rm:g.remove});save();
+  try{if(AC)WINS[S.snd.win].run()}catch(e){}
+  confetti();
+  const o=p.querySelector('.won');o.querySelector('.wg').textContent=g.name+' winner';
+  const wn=o.querySelector('.wn');wn.textContent=winner;o.querySelector('.wp').textContent=g.prize?'wins '+g.prize:'';
+  o.hidden=false;fitName(wn,o);r.busy=false;info(g);p.querySelector('.go').disabled=true;
+  o.querySelector('[data-ok]').focus({preventScroll:true});
+}
+function fitName(el,box){
+  const W=box.clientWidth*.9,H=box.clientHeight*.52;const lw=Math.max(...el.textContent.split(/\s+/).map(w=>w.length));let fs=Math.min(H*.48,W/Math.max(2.5,lw*.56));
+  el.style.fontSize=fs+'px';let k=0;while((el.scrollWidth>el.clientWidth+1||el.scrollHeight>H)&&fs>16&&k++<40){fs*=.93;el.style.fontSize=fs+'px'}
+}
+function dismiss(id){const p=P(id);if(!p)return;const o=p.querySelector('.won');if(o.hidden)return;o.hidden=true;setupViz(G(id));info(G(id))}
+stage.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ok]');if(!b)return;b.dataset.go?draw(b.dataset.go):dismiss(b.dataset.ok)});
+$('#all').onclick=()=>active().forEach(g=>{dismiss(g.id);draw(g.id)});
+
+/* ---------- confetti ---------- */
+const cf=$('#cf'),cx=cf.getContext('2d');let parts=[],cfOn=false;
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  cf.width=innerWidth;cf.height=innerHeight;const C=['#e3c786','#c0303a','#2f8f5f','#ffffff','#f3d27a'];
+  for(let i=0;i<220;i++)parts.push({x:Math.random()*cf.width,y:-20-Math.random()*cf.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6,s:5+Math.random()*8,c:C[i%C.length],life:0});
+  if(!cfOn){cfOn=true;requestAnimationFrame(cfStep)}
+}
+function cfStep(){cx.clearRect(0,0,cf.width,cf.height);
+  parts=parts.filter(q=>q.y<cf.height+20&&q.life<400);
+  for(const q of parts){q.life++;q.x+=q.vx+Math.sin(q.life/12);q.y+=q.vy;q.r+=.1;cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);cx.fillStyle=q.c;cx.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);cx.restore()}
+  if(parts.length)requestAnimationFrame(cfStep);else{cfOn=false;cx.clearRect(0,0,cf.width,cf.height)}}
+
+/* ---------- full screen ---------- */
+function toggleFS(){
+  const on=!document.body.classList.contains('stage');document.body.classList.toggle('stage',on);
+  try{if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+      if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+  setTimeout(()=>active().forEach(g=>{const o=P(g.id).querySelector('.won');if(!o.hidden)fitName(o.querySelector('.wn'),o)}),300);
+}
+$('#fs').onclick=toggleFS;$('#fsx').onclick=toggleFS;
+let wasFS=false;document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)wasFS=true;else if(wasFS){wasFS=false;document.body.classList.remove('stage')}});
+
+/* ---------- keyboard: Space/Enter = draw all or next, 1-3 = that draw, F = full screen ---------- */
+document.addEventListener('keydown',e=>{
+  if(!$('#mod').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const gs=active();
+  if(e.key==='f'||e.key==='F'){toggleFS();return}
+  if(/^[1-3]$/.test(e.key)&&gs[e.key-1]){const id=gs[e.key-1].id;const o=P(id).querySelector('.won');o.hidden?draw(id):dismiss(id);return}
+  if(e.key===' '||(e.key==='Enter'&&e.target===document.body)){e.preventDefault();
+    const open=gs.filter(g=>!P(g.id).querySelector('.won').hidden);
+    if(open.length)open.forEach(g=>dismiss(g.id));else gs.forEach(g=>draw(g.id))}
+});
+
+/* ---------- title ---------- */
+const ti=$('#title');ti.value=S.title;ti.oninput=()=>{S.title=ti.value;save();const e=stage.querySelector('.evt');if(e)e.textContent=S.title};
+
+/* ---------- setup dialog ---------- */
+const mod=$('#mod'),pane=$('#pane'),tabs=$('#tabs');let tab='a';
+const TABS=()=>[...S.groups.map(g=>[g.id,g.name+(g.on?'':' (off)')]),['snd','Sounds & timing'],['res','Winners']];
+function openSetup(t){if(active().some(g=>R[g.id].busy))return;tab=t||tab;mod.hidden=false;drawSetup();$('#close').focus()}
+function closeSetup(){mod.hidden=true;save();render()}
+$('#setup').onclick=()=>openSetup(tab==='snd'?'a':tab);$('#sounds').onclick=()=>openSetup('snd');$('#close').onclick=closeSetup;
+mod.addEventListener('click',e=>{if(e.target===mod)closeSetup()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mod.hidden)closeSetup()});
+tabs.onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;drawSetup()}};
+function drawSetup(){
+  tabs.innerHTML=TABS().map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${esc(l)}</button>`).join('');
+  const g=G(tab);
+  if(g){
+    const sample=Object.values(SAMPLE).includes(g.names);
+    pane.innerHTML=`
+    <label class="chk"><input type="checkbox" id="s-on" ${g.on?'checked':''}> Use this draw</label>
+    <div class="grid2">
+     <label class="f">Draw name<input type="text" id="s-name" value="${esc(g.name)}" maxlength="30"></label>
+     <label class="f">Prize now being drawn <span>Shown on screen with the winner. Change it before each draw.</span><input type="text" id="s-prize" value="${esc(g.prize)}" maxlength="60" placeholder="e.g. Rice cooker"></label>
+     <label class="f">Draw style<select id="s-style">
+       <option value="wheel" ${g.style==='wheel'?'selected':''}>Roulette wheel</option>
+       <option value="reel" ${g.style==='reel'?'selected':''}>Slot reel</option>
+       <option value="flash" ${g.style==='flash'?'selected':''}>Name flash</option></select></label>
+     <label class="chk"><input type="checkbox" id="s-rm" ${g.remove?'checked':''}> Remove each winner from the list (no repeat winners)</label>
+    </div>
+    <label class="f" for="s-names">Names — one per line <span>Paste straight from Excel, Google Sheets or Messenger. Writing a name twice gives that person two entries.</span></label>
+    <textarea id="s-names" spellcheck="false">${esc(g.names)}</textarea>
+    ${sample?'<p class="note">These are sample names. Replace them with your own list.</p>':''}
+    <div class="tools"><strong id="s-count"></strong>
+     <button class="btn" id="s-dup">Remove duplicates</button>
+     <button class="btn" id="s-sort">Sort A–Z</button>
+     <button class="btn" id="s-clear">Clear list</button>
+     <span>Ticket numbers 1 to</span><input type="number" id="s-num" min="1" max="5000" value="100" aria-label="Last ticket number"><button class="btn" id="s-fill">Fill</button></div>
+    <div class="tools"><button class="btn" id="s-reset">Reset winners of this draw</button></div>`;
+    const cnt=()=>{const all=parse(g).length,left=pool(g).length;$('#s-count').textContent=`${all} entries, ${left} still in the draw`};cnt();
+    const ta=$('#s-names');
+    $('#s-on').onchange=e=>{g.on=e.target.checked;save();drawSetup()};
+    $('#s-name').oninput=e=>{g.name=e.target.value.trim()||'Draw';save();tabs.querySelector(`[data-t="${g.id}"]`).textContent=g.name+(g.on?'':' (off)')};
+    $('#s-prize').oninput=e=>{g.prize=e.target.value.trim();save()};
+    $('#s-style').onchange=e=>{g.style=e.target.value;save()};
+    $('#s-rm').onchange=e=>{g.remove=e.target.checked;save();cnt()};
+    ta.oninput=()=>{g.names=ta.value;save();cnt()};
+    const set=v=>{g.names=v;ta.value=v;save();cnt()};
+    $('#s-dup').onclick=()=>set([...new Set(parse(g))].join('\n'));
+    $('#s-sort').onclick=()=>set(parse(g).sort((x,y)=>x.localeCompare(y)).join('\n'));
+    $('#s-clear').onclick=()=>{set('');ta.focus()};
+    $('#s-fill').onclick=()=>{const n=Math.max(1,Math.min(5000,parseInt($('#s-num').value)||0));set(Array.from({length:n},(_,i)=>String(i+1)).join('\n'))};
+    $('#s-reset').onclick=e=>{if(e.target.dataset.sure){g.winners=[];save();cnt();e.target.textContent='Winners cleared';delete e.target.dataset.sure}else{e.target.dataset.sure=1;e.target.textContent='Tap again to clear '+g.winners.length+' winners'}};
+  }else if(tab==='snd'){
+    const opt=(o,v)=>Object.entries(o).map(([k,x])=>`<option value="${k}" ${k===v?'selected':''}>${x.label}</option>`).join('');
+    pane.innerHTML=`
+    <div class="grid2">
+     <div><label class="f">Drum roll<select id="d-drum">${opt(DRUMS,S.snd.drum)}</select></label>
+      <div class="tools"><button class="btn" id="t-drum">Play drum roll</button></div>
+      <label class="f">Your drum roll file <span>MP3 or WAV. Loops until the winner shows.</span><input type="file" id="f-drum" accept="audio/*"></label><p class="note" id="n-drum">${custom.drum?'A file is loaded.':''}</p></div>
+     <div><label class="f">Winner sound<select id="d-win">${opt(WINS,S.snd.win)}</select></label>
+      <div class="tools"><button class="btn" id="t-win">Play winner sound</button></div>
+      <label class="f">Your winner sound file <span>MP3 or WAV.</span><input type="file" id="f-win" accept="audio/*"></label><p class="note" id="n-win">${custom.win?'A file is loaded.':''}</p></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="d-tick" ${S.snd.ticks?'checked':''}> Clicking sound as the wheel or names pass by</label>
+    <div class="grid2">
+     <label class="f">Draw length: <output id="o-dur">${S.snd.dur}</output> seconds<input type="range" id="d-dur" min="3" max="20" step="1" value="${S.snd.dur}" style="width:100%;min-height:44px;accent-color:#e3c786"></label>
+     <label class="f">Volume<input type="range" id="d-vol" min="0" max="1" step=".05" value="${S.snd.vol}" style="width:100%;min-height:44px;accent-color:#e3c786"></label>
+    </div>
+    <p class="note">All sounds are made inside the app, so it works even with no internet once the page is open. Connect the laptop or phone to the church sound system for the best effect.</p>`;
+    $('#d-drum').onchange=e=>{S.snd.drum=e.target.value;if(e.target.value==='ticks')S.snd.ticks=true;save()};
+    $('#d-win').onchange=e=>{S.snd.win=e.target.value;save()};
+    $('#d-tick').onchange=e=>{S.snd.ticks=e.target.checked;save()};
+    $('#d-dur').oninput=e=>{S.snd.dur=+e.target.value;$('#o-dur').textContent=S.snd.dur;save()};
+    $('#d-vol').oninput=e=>{S.snd.vol=+e.target.value;if(M)M.gain.value=S.snd.vol;save()};
+    let tst=null;
+    $('#t-drum').onclick=()=>{try{ac();if(tst){tst.stop(false)}const d=DRUMS[S.snd.drum].run(3);tst=d;setTimeout(()=>{d.stop(true);if(tst===d)tst=null},3000)}catch(e){}};
+    $('#t-win').onclick=()=>{try{ac();WINS[S.snd.win].run()}catch(e){}};
+    const load=(k,id,sel)=>$(id).onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{custom[k]=rd.result;S.snd[k]='custom';
+      let kept=true;try{localStorage.setItem(KEY+'-'+k,rd.result)}catch(x){kept=false}
+      save();$('#n-'+k).textContent=kept?`“${f.name}” loaded and remembered on this device.`:`“${f.name}” loaded for this session (too big to remember).`;$(sel).value='custom'};rd.readAsDataURL(f)};
+    load('drum','#f-drum','#d-drum');load('win','#f-win','#d-win');
+  }else{
+    const t=x=>new Date(x).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+    pane.innerHTML=`<div class="res">${S.groups.map(g=>`<h3>${esc(g.name)}</h3>${g.winners.length?`<ol>${g.winners.map((w,i)=>`<li><strong>${esc(w.n)}</strong>${w.p?' — '+esc(w.p):''} <small>${t(w.t)}</small><button class="lnk" data-undo="${g.id}:${i}">Undo — put back in the draw</button></li>`).join('')}</ol>`:'<p class="note">No winners yet.</p>'}`).join('')}
+     <div class="tools" style="margin-top:16px"><button class="btn pri" id="r-copy">Copy all results</button><span id="r-msg" class="note"></span></div>
+     <textarea id="r-txt" hidden readonly></textarea></div>
+     <div class="fair"><strong>How the draw stays fair.</strong> The winner is picked the moment you press Draw, by your device’s secure random number generator (the same kind used for passwords), with an equal chance for every entry still in the list. The wheel, reel or flash only shows that result. Nothing is weighted, and no name is favored by its place in the list.</div>`;
+    pane.onclick=e=>{const b=e.target.closest('[data-undo]');if(!b)return;const[id,i]=b.dataset.undo.split(':');G(id).winners.splice(+i,1);save();drawSetup()};
+    $('#r-copy').onclick=()=>{const txt=S.title+'\n\n'+S.groups.filter(g=>g.winners.length).map(g=>g.name.toUpperCase()+'\n'+g.winners.map((w,i)=>`${i+1}. ${w.n}${w.p?' — '+w.p:''}`).join('\n')).join('\n\n');
+      const fb=()=>{const r=$('#r-txt');r.hidden=false;r.value=txt;r.select();$('#r-msg').textContent='Select all and copy this text.'};
+      try{navigator.clipboard.writeText(txt).then(()=>$('#r-msg').textContent='Copied — paste it in Messenger or a document.',fb)}catch(e){fb()}};
+  }
+  if(tab!=='res')pane.onclick=null;
+}
+
+render();
+}
+</script>
+</body>
+</html>
