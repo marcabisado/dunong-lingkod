@@ -52,7 +52,7 @@ ul,ol{padding-left:1.3em}li{margin:4px 0}
 footer.lfoot a{color:var(--acd)}
 @media print{.hero .nav,.cta,.dfam,.lfoot{display:none!important}}
 </style>
-<style>.hero .ic{display:block;margin-bottom:10px}.tcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:8px 0 10px}.tc{border:2px solid var(--mat);border-radius:18px;padding:20px 22px;background:var(--card)}.tc h2{margin:0 0 6px;font-size:24px}.tc p{margin:6px 0}.tc .cols{font-size:15px;color:var(--soft)}.tc .acts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}.tc .acts a:not(.btn){font-weight:600}</style>
+<style>.hero .ic{display:block;margin-bottom:10px}.tcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:8px 0 10px}.tc{border:2px solid var(--mat);border-radius:18px;padding:20px 22px;background:var(--card)}.tc h2{margin:0 0 6px;font-size:24px}.tc p{margin:6px 0}.tc .cols{font-size:15px;color:var(--soft)}.tc .acts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}.tc .acts a:not(.btn){font-weight:600}.lsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 18px}.lsw button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);min-height:42px;padding:6px 16px;cursor:pointer}.lsw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}html:not(.js) .lsw{display:none}html.js .nojs{display:none}[hidden]{display:none!important}</style>
 <!--lan--><!--/lan-->
 </head>
 <body>
@@ -65,15 +65,17 @@ footer.lfoot a{color:var(--acd)}
 </header>
 <main>
 <article class="art" style="max-width:980px">
+<div class="lsw" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="tl" aria-pressed="false">Tagalog</button></div>
+<div class="lang-en" lang="en">
 <div class="tcs">
 <div class="tc"><h2>Children’s list</h2><p>For VBS, Sunday School, children’s Bible class and other events for kids. A parent or guardian gives the details.</p>
 <p class="cols"><b>Columns:</b> No., Date and time, Class, Full name, Age, Parent or guardian, Contact number, Church, Allergies or health notes, Agreed to privacy notice, Photo permission</p><p class="cols"><b>Class dropdown:</b> Primary, Middlers, Juniors, Teens (or type your own)</p>
-<p class="acts"><a class="btn" href="https://docs.google.com/spreadsheets/d/155UAHQLeBN7lKovj152W911QZsZ8SCryEmlAILjsKLk/copy" target="_blank" rel="noopener">Make a copy in Google Sheets</a> <a href="/register/templates/registration-list-children.xlsx" download>Download as Excel</a></p></div>
+<p class="acts"><a class="btn" href="https://docs.google.com/spreadsheets/d/1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k/copy" target="_blank" rel="noopener">Make a copy in Google Sheets</a> <a href="/register/templates/registration-list-children.xlsx" download>Download as Excel</a></p></div>
 <div class="tc"><h2>General list, all ages</h2><p>For Christmas parties, raffles, Bible classes, seminars and any event with adults, youth and children.</p>
 <p class="cols"><b>Columns:</b> No., Date and time, Class, Full name, Contact number, Church, Agreed to privacy notice, Photo permission</p><p class="cols"><b>Class dropdown:</b> Adults, Youth, Children (or type your own)</p>
-<p class="acts"><a class="btn" href="https://docs.google.com/spreadsheets/d/19BbLPRSr99aqnzzsz9PY0HA_12ilEIcXOSre2qJvnkY/copy" target="_blank" rel="noopener">Make a copy in Google Sheets</a> <a href="/register/templates/registration-list-general.xlsx" download>Download as Excel</a></p></div>
+<p class="acts"><a class="btn" href="https://docs.google.com/spreadsheets/d/1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8/copy" target="_blank" rel="noopener">Make a copy in Google Sheets</a> <a href="/register/templates/registration-list-general.xlsx" download>Download as Excel</a></p></div>
 </div>
-<p class="note">Both have a “Paano gamitin” tab with the steps in Taglish.</p>
+<p class="note">Each template has a “How to use” tab in English and a “Paano gamitin” tab in Tagalog.</p>
 
 <h2>How to use a template</h2>
 <ol>
@@ -82,6 +84,7 @@ footer.lfoot a{color:var(--acd)}
 <li>Use <b>Class</b> for each person’s class or group. Your workers fill this in, not the people registering.</li>
 <li>Share it only with the workers who need it, and delete it when the event is over.</li>
 </ol>
+<p>Using Excel instead? Download the Excel file and open it in Excel. To move it to Google Sheets later, go to drive.google.com, click <b>New › File upload</b>, choose the file, then open it.</p>
 
 <h2>Use the list in the other tools</h2>
 <p>In Google Sheets, click <b>File › Download › Microsoft Excel (.xlsx)</b>. Then open a tool and click <b>Import from Google Sheets or Excel</b>. The Full name and Class columns are found by themselves:</p>
@@ -102,7 +105,50 @@ footer.lfoot a{color:var(--acd)}
 <p>You can add columns at the end. Keep the names of Full name and Class as they are, so the ID Maker, Certificate Maker and Raffle Draw can find them.</p>
 <h3>Is it free?</h3>
 <p>Yes. No sign-up on our side, no ads, no watermark.</p>
+</div>
+<div class="lang-tl" lang="tl"><hr class="nojs"><div class="tcs">
+<div class="tc"><h2>Listahan para sa mga bata</h2><p>Para sa VBS, Sunday School, Bible class ng mga bata at iba pang event para sa kids. Ang magulang o guardian ang nagbibigay ng detalye.</p>
+<p class="cols"><b>Columns:</b> No., Date and time, Class, Full name, Age, Parent or guardian, Contact number, Church, Allergies or health notes, Agreed to privacy notice, Photo permission</p><p class="cols"><b>Class dropdown:</b> Primary, Middlers, Juniors, Teens (o mag-type ng sarili)</p>
+<p class="acts"><a class="btn" href="https://docs.google.com/spreadsheets/d/1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k/copy" target="_blank" rel="noopener">Gumawa ng kopya sa Google Sheets</a> <a href="/register/templates/registration-list-children.xlsx" download>I-download bilang Excel</a></p></div>
+<div class="tc"><h2>General na listahan, lahat ng edad</h2><p>Para sa Christmas party, raffle, Bible class, seminar at anumang event na may adults, youth at children.</p>
+<p class="cols"><b>Columns:</b> No., Date and time, Class, Full name, Contact number, Church, Agreed to privacy notice, Photo permission</p><p class="cols"><b>Class dropdown:</b> Adults, Youth, Children (o mag-type ng sarili)</p>
+<p class="acts"><a class="btn" href="https://docs.google.com/spreadsheets/d/1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8/copy" target="_blank" rel="noopener">Gumawa ng kopya sa Google Sheets</a> <a href="/register/templates/registration-list-general.xlsx" download>I-download bilang Excel</a></p></div>
+</div>
+<p class="note">May “How to use” (English) at “Paano gamitin” (Tagalog) na tab ang bawat template.</p>
+
+<h2>Paano gamitin ang template</h2>
+<ol>
+<li>I-click ang <b>Gumawa ng kopya sa Google Sheets</b>, mag-sign in sa Google kung hihingin, tapos i-click ang <b>Make a copy</b>. Mapupunta ang kopya sa sarili mong Google Drive.</li>
+<li>Palitan ang pangalan, halimbawa “VBS 2027 list”, at isulat ang isang tao bawat row. Huwag baguhin ang row 1 (ang column names).</li>
+<li>Gamitin ang <b>Class</b> para sa klase o grupo ng bawat tao. Ang workers ang naglalagay nito, hindi ang nagre-register.</li>
+<li>I-share lang sa workers na kailangan ito, at burahin kapag tapos na ang event.</li>
+</ol>
+<p>Excel ang gamit mo? I-download ang Excel file at buksan sa Excel. Para ilipat sa Google Sheets, pumunta sa drive.google.com, i-click ang <b>New › File upload</b>, piliin ang file, tapos buksan.</p>
+
+<h2>Gamitin ang listahan sa ibang tools</h2>
+<p>Sa Google Sheets, i-click ang <b>File › Download › Microsoft Excel (.xlsx)</b>. Tapos buksan ang tool at i-click ang <b>Import from Google Sheets or Excel</b>. Kusang makikita ang Full name at Class:</p>
+<ul>
+<li><a href="/id/">ID Maker</a>: isang ID bawat tao, kasama ang class nila.</li>
+<li><a href="/certificate/">Certificate Maker</a>: isang certificate bawat tao, halimbawa ang <a href="/certificate/vbs-certificate/">VBS certificate</a>.</li>
+<li><a href="/raffle/">Raffle Draw</a>: kapag Adults, Youth at Children ang nasa Class, may sariling draw ang bawat grupo.</li>
+</ul>
+<p>Puwede ring piliin ang buong table sa Google Sheets, kopyahin, at i-paste sa names box ng alinman sa tools na ito.</p>
+<p>Gusto mong mag-register ang mga tao mula sa sarili nilang phone? Kusang pinupuno ng <a href="/register/">Registration Form</a> ang isang sheet na pareho ang columns. Basahin ang <a href="/guides/online-registration/">step-by-step na gabay</a>.</p>
+
+<h2>Mga tanong</h2>
+<h3>Nakikita ba ninyo ang isinusulat ko sa kopya ko?</h3>
+<p>Hindi. Napupunta sa sarili mong Google Drive ang kopya. Ikaw lang, at ang mga taong pinag-share-an mo, ang makakakita nito.</p>
+<h3>Kailangan ba ng Google account?</h3>
+<p>Oo, para makagawa ng kopya sa Google Sheets. Kung wala, i-download na lang ang Excel version.</p>
+<h3>Puwede bang magdagdag o magpalit ng columns?</h3>
+<p>Puwedeng magdagdag ng columns sa dulo. Huwag palitan ang pangalan ng Full name at Class, para makita pa rin ito ng ID Maker, Certificate Maker at Raffle Draw.</p>
+<h3>Libre ba?</h3>
+<p>Oo. Walang sign-up sa amin, walang ads, walang watermark.</p>
+</div>
 </article>
+<script>(function(){var L='en';try{L=localStorage.getItem('register-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||(/^(tl|fil)/i.test(navigator.language)?'tl':'en')}catch(e){}
+function set(l){L=l==='tl'?'tl':'en';document.documentElement.classList.add('js');document.querySelector('.lang-en').hidden=L!=='en';document.querySelector('.lang-tl').hidden=L!=='tl';document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});try{localStorage.setItem('register-lang',L)}catch(e){}}
+document.querySelectorAll('.lsw button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});set(L)})();</script>
 </main>
 <!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="/"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></a></li></ul></div></nav><!-- /dunong-family -->

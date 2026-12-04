@@ -19,8 +19,8 @@ def footer():
 
 
 # Google Sheets templates (owner's Drive, "anyone with the link can view"; the site links to /copy)
-TPL_CHILDREN = '155UAHQLeBN7lKovj152W911QZsZ8SCryEmlAILjsKLk'
-TPL_GENERAL = '19BbLPRSr99aqnzzsz9PY0HA_12ilEIcXOSre2qJvnkY'
+TPL_CHILDREN = '1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k'
+TPL_GENERAL = '1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8'
 def tpl_copy(i): return f'https://docs.google.com/spreadsheets/d/{i}/copy'
 SHEET_ICON = ('<svg class="tplx-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#e3c786"/>'
   '<rect x="16" y="11" width="32" height="42" rx="4" fill="#fff"/><rect x="16" y="11" width="32" height="10" rx="4" fill="#1f7a4d"/><rect x="16" y="17" width="32" height="4" fill="#1f7a4d"/>'
