@@ -23,7 +23,7 @@ TV screen: the "TV screen" button opens the same page with `#tv` in a second win
 
 ## Sermon Verse Slides
 
-`sermon-slides/index.html` is one hand-written page. It reads a sermon (.docx and .odt through JSZip, PDF through pdf.js, or pasted text) in the browser, finds Bible references in English and Tagalog (book names and short forms are in the `BK` list near the top of the script), lets the pastor check, fix, reorder or add them, and draws the slides on a canvas (preview, full-screen Present, and a `#tv` window synced through the BroadcastChannel `sermon-slides-sync`, like the Raffle Draw). Downloads: PowerPoint (PptxGenJS) and PDF (jsPDF from cdnjs).
+`sermon-slides/index.html` is one hand-written page. It reads a sermon (.docx and .odt through JSZip, PDF through pdf.js, or pasted text) in the browser, finds Bible references in English and Tagalog (book names and short forms are in the `BK` list near the top of the script), lets the pastor check, fix, reorder or add them, turns bold text and headings into main point slides (docx run/heading styles, ODT bold styles, PDF bold font names, bold in pasted HTML, or `**markdown**`), and draws the slides on a canvas (preview, full-screen Present, and a `#tv` window synced through the BroadcastChannel `sermon-slides-sync`, like the Raffle Draw). Downloads: PowerPoint (PptxGenJS) and PDF (jsPDF from cdnjs).
 
 - `sermon-slides/bibles/`: `kjv.json`, `bsb.json` (Berean Standard Bible) and `abtag1905.json` (Ang Biblia 1905), all public domain, from scrollmapper/bible_databases. Each is `[book][chapter][verse]` text in KJV book order. They are loaded only when needed.
 - `sermon-slides/lib/`: self-hosted JSZip, pdf.js 3.11.174 and PptxGenJS 4.0.1 (MIT / Apache-2.0; licenses alongside).
@@ -43,7 +43,7 @@ Every form shows a short privacy notice (who collects, why, who sees it, removal
 
 ## Guides
 
-`guides/` holds hand-written Taglish guide pages (`church-christmas-raffle/`, `certificate-wording/`, `online-registration/` (the old `vbs-online-registration/` address only redirects there)) and an index. Edit the HTML directly. `tools/build.py` fills their footer and analytics markers and lists them in `sitemap.xml`. The footer on every page links to `/guides/`.
+`guides/` holds hand-written Taglish guide pages (`church-christmas-raffle/`, `certificate-wording/`, `sermon-verse-slides/`, `online-registration/` (the old `vbs-online-registration/` address only redirects there)) and an index. Edit the HTML directly. `tools/build.py` fills their footer and analytics markers and lists them in `sitemap.xml`. The footer on every page links to `/guides/`.
 
 ## Dunong sites strip
 
