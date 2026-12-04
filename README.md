@@ -64,3 +64,5 @@ Free to use, copy, host and embed, as long as the visible "Made by Dunong" credi
 `register/templates/registration-list-children.xlsx` and `registration-list-general.xlsx` have the same column names as the registration sheet, a Class dropdown and a Taglish "Paano gamitin" tab. Rebuild them with `python3 tools/make_templates.py`.
 
 The same templates live as Google Sheets in the owner's Drive (msabisado@borninzion.org), shared as "anyone with the link can view", and the site links to their `/copy` address ("Make a copy"): children `155UAHQLeBN7lKovj152W911QZsZ8SCryEmlAILjsKLk`, general `19BbLPRSr99aqnzzsz9PY0HA_12ilEIcXOSre2qJvnkY`. Don't delete or unshare them, or the links break.
+
+The templates have their own page, `templates/index.html` (hand-written), a card on the home page, and a shared "Free Google Sheets templates" block (icon, heading, Make a copy buttons) that `tools/build.py` puts into every tool: between `<!--tpl-->` markers in the ID Maker, Raffle Draw and Registration Form, and at `{{TEMPLATES}}` in the certificate template. The template IDs live at the top of `tools/build.py` (`TPL_CHILDREN`, `TPL_GENERAL`).

@@ -17,6 +17,35 @@ def footer():
     fb = f' \u00b7 <a href="{html.escape(FEEDBACK_URL)}" rel="noopener">Send feedback</a>' if FEEDBACK_URL else ''
     return f'<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> \u00b7 <a href="/privacy/" style="font-weight:600">Privacy</a>{fb}</footer>'
 
+
+# Google Sheets templates (owner's Drive, "anyone with the link can view"; the site links to /copy)
+TPL_CHILDREN = '155UAHQLeBN7lKovj152W911QZsZ8SCryEmlAILjsKLk'
+TPL_GENERAL = '19BbLPRSr99aqnzzsz9PY0HA_12ilEIcXOSre2qJvnkY'
+def tpl_copy(i): return f'https://docs.google.com/spreadsheets/d/{i}/copy'
+SHEET_ICON = ('<svg class="tplx-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#e3c786"/>'
+  '<rect x="16" y="11" width="32" height="42" rx="4" fill="#fff"/><rect x="16" y="11" width="32" height="10" rx="4" fill="#1f7a4d"/><rect x="16" y="17" width="32" height="4" fill="#1f7a4d"/>'
+  '<path d="M16 29h32M16 37h32M16 45h32M27 21v32M38 21v32" stroke="#9fc9b0" stroke-width="1.6"/>'
+  '<path d="M44 44l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.4-4.4 2.4.8-5-3.6-3.5 5-.7z" fill="#3a2e12" stroke="#fff" stroke-width="1.2"/></svg>')
+def tpl_block():
+    return ('<section class="tplx" aria-labelledby="tplx-h"><style>'
+      '.tplx{padding:clamp(20px,3vw,32px) max(4vw,16px);border-top:1px solid rgba(127,140,150,.28);font:16px/1.5 Outfit,system-ui,sans-serif;color:inherit}'
+      '.tplx-in{max-width:1100px;margin:0 auto;display:flex;gap:18px 22px;align-items:flex-start;padding:20px 22px;border-radius:18px;border:2px solid #e3c786;background:rgba(227,199,134,.12)}'
+      '.tplx-ic{width:64px;height:64px;flex:none}.tplx-t{flex:1}'
+      '.tplx h2{margin:0 0 4px;font-size:clamp(21px,2.6vw,26px);line-height:1.15}'
+      '.tplx p{margin:0;opacity:.88;max-width:62ch}'
+      '.tplx-b{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}'
+      '.tplx-b a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:999px;background:#e3c786;color:#2b2414!important;font-weight:700;text-decoration:none}'
+      '.tplx-b a:hover{background:#ecd59f}.tplx-b a span{font-weight:500;opacity:.8}'
+      '.tplx .tplx-s{font-size:14px}.tplx .tplx-s a{color:inherit;font-weight:600}'
+      '@media(max-width:560px){.tplx-in{flex-direction:column}}@media print{.tplx{display:none!important}}'
+      '</style><div class="tplx-in">' + SHEET_ICON + '<div class="tplx-t">'
+      '<h2 id="tplx-h">Free Google Sheets templates</h2>'
+      '<p>Ready-made lists for registration, attendance, IDs, certificates and raffles. Make your own copy in one click. The columns match every Dunong Agapay tool, so a filled-in list imports straight into the ID Maker, Certificate Maker and Raffle Draw.</p>'
+      f'<div class="tplx-b"><a href="{tpl_copy(TPL_CHILDREN)}" target="_blank" rel="noopener">Children’s list <span>Make a copy</span></a>'
+      f'<a href="{tpl_copy(TPL_GENERAL)}" target="_blank" rel="noopener">General list, all ages <span>Make a copy</span></a></div>'
+      '<p class="tplx-s"><a href="/templates/">How to use them</a> · Excel: <a href="/register/templates/registration-list-children.xlsx" download>children</a>, <a href="/register/templates/registration-list-general.xlsx" download>general</a></p>'
+      '</div></div></section>')
+
 def analytics():
     if not ANALYTICS_TOKEN: return ''
     return "<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='" + json.dumps({'token': ANALYTICS_TOKEN}) + "'></script>"
@@ -332,7 +361,7 @@ def build(t):
     out = T
     out = out.replace('id="extraLab">Theme or verse line<', 'id="extraLab">' + e(t['extraLabel']) + ' (optional)<')
     for k, v in {'{{HEAD}}': head, '{{TITLE}}': e(t['title']), '{{DESC}}': e(t['desc']), '{{H1}}': e(t['h1']),
-                 '{{FOOTER}}': footer(), '{{ANALYTICS}}': analytics(),
+                 '{{FOOTER}}': footer(), '{{ANALYTICS}}': analytics(), '{{TEMPLATES}}': tpl_block(),
                  '{{INTRO}}': e(t['intro']), '{{PICKER}}': picker, '{{ABOUT}}': about,
                  '{{PRESET}}': json.dumps(preset, ensure_ascii=False).replace('<', '\\u003c')}.items():
         out = out.replace(k, v)
@@ -362,10 +391,11 @@ open('privacy/index.html', 'w', encoding='utf-8').write(pv)
 
 # home page and hand-written tool pages: footer and analytics between markers
 import re as _re
-for page in ['index.html', 'raffle/index.html', 'id/index.html', 'register/index.html', 'guides/index.html', 'guides/online-registration/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html']:
+for page in ['index.html', 'raffle/index.html', 'id/index.html', 'register/index.html', 'templates/index.html', 'guides/index.html', 'guides/online-registration/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html']:
     hp = open(page, encoding='utf-8').read()
     hp = _re.sub(r'<!--lfoot-->.*?<!--/lfoot-->', lambda m: '<!--lfoot-->' + footer() + '<!--/lfoot-->', hp, flags=_re.S)
     hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
+    hp = _re.sub(r'<!--tpl-->.*?<!--/tpl-->', lambda m: '<!--tpl-->' + tpl_block() + '<!--/tpl-->', hp, flags=_re.S)
     open(page, 'w', encoding='utf-8').write(hp)
 
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -374,6 +404,7 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     + f'  <url><loc>{B}/raffle/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/id/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/register/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + f'  <url><loc>{B}/templates/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['', 'church-christmas-raffle/', 'certificate-wording/', 'online-registration/'])
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
