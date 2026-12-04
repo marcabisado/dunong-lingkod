@@ -1,0 +1,93 @@
+<section id="simple" class="sm" aria-label="Simple mode">
+  <div class="sm-top">
+    <ol class="sm-dots" aria-label="Steps">
+      <li data-d="1"><b>1</b><span data-t="d1">Certificate</span></li>
+      <li data-d="2"><b>2</b><span data-t="d2">Names</span></li>
+      <li data-d="3"><b>3</b><span data-t="d3">Church</span></li>
+      <li data-d="4"><b>4</b><span data-t="d4">Download</span></li>
+    </ol>
+    <div class="sm-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button>
+    </div>
+  </div>
+
+  <div class="sm-step" data-step="1">
+    <h2 data-t="s1">Choose the certificate</h2>
+    <p class="sm-p" data-t="s1p">Tap the kind of certificate you need.</p>
+    <ul class="sm-types" id="smTypes"></ul>
+    <div class="sm-open">
+      <p><b data-t="openQ">Made certificates here before?</b></p>
+      <label class="sm-btn" for="smOpen" data-t="open">Open a saved design (PDF)</label>
+      <input type="file" id="smOpen" accept=".pdf,.json,application/pdf,application/json" hidden>
+      <p class="sm-note" data-t="openNote">Only PDF files downloaded from this Certificate Maker can be opened. Pictures, screenshots and printed copies cannot.</p>
+    </div>
+  </div>
+
+  <div class="sm-step" data-step="2">
+    <h2 data-t="s2">Type the names</h2>
+    <p class="sm-p" id="smNamesHelp" data-t="s2p">One name per line. You can also paste a list.</p>
+    <textarea id="smNames" class="sm-in" rows="8" spellcheck="false" aria-labelledby="smNamesHelp"></textarea>
+    <div id="smRows" hidden>
+      <div class="sm-rowhead"><span data-t="sname">Name</span><span id="smDetailHead"></span></div>
+      <div id="smRowList"></div>
+      <button type="button" class="sm-btn sm-add" id="smAddRow" data-t="addrow">+ Add another</button>
+    </div>
+    <p class="sm-count" id="smCount" aria-live="polite"></p>
+  </div>
+
+  <div class="sm-step" data-step="3">
+    <h2 data-t="s3">Church and signers</h2>
+    <label class="sm-l" for="smOrg" data-t="org">Name of your church</label>
+    <input id="smOrg" class="sm-in" data-tp="orgPh" placeholder="e.g. Grace Bible Church">
+    <div class="sm-logo">
+      <img id="smLogoImg" alt="" hidden>
+      <label class="sm-btn" for="smLogo" id="smLogoBtn" data-t="logoBtn">Add church logo (optional)</label>
+      <input type="file" id="smLogo" accept="image/*" hidden>
+      <button type="button" class="sm-btn" id="smLogoRm" hidden data-t="logoRm">Remove logo</button>
+    </div>
+    <div id="smFields"></div>
+    <div class="sm-two">
+      <div><label class="sm-l" for="smPlace" data-t="place">Where it was given</label><input id="smPlace" class="sm-in" data-tp="placePh" placeholder="e.g. Quezon City"></div>
+      <div><label class="sm-l" for="smDate" data-t="date">Date given</label><input id="smDate" class="sm-in" type="date"></div>
+    </div>
+    <p class="sm-l" data-t="signers">Who will sign</p>
+    <div id="smSigners"></div>
+    <button type="button" class="sm-btn sm-add" id="smAddSg" data-t="addsg">+ Add a signer</button>
+  </div>
+
+  <div class="sm-step" data-step="4">
+    <h2 data-t="s4">Check and download</h2>
+    <p class="sm-p" data-t="s4p">Check the certificate, then download them all as one PDF.</p>
+    <div class="sm-prev"><canvas id="smcv" role="img" aria-label="Certificate preview"></canvas></div>
+    <div class="sm-nav"><button type="button" class="sm-btn" id="smPrev" aria-label="Previous">‹</button><span id="smWho"></span><button type="button" class="sm-btn" id="smNext" aria-label="Next">›</button></div>
+    <label class="sm-l" for="smPaper" data-t="paper">Paper size</label>
+    <select id="smPaper" class="sm-in">
+      <option value="letter" data-t="pLetter">Short bond (Letter, 11 × 8.5 in)</option>
+      <option value="a4">A4</option>
+      <option value="long" data-t="pLong">Long bond (13 × 8.5 in)</option>
+      <option value="half" data-t="pHalf">Half short bond (8.5 × 5.5 in)</option>
+    </select>
+    <label class="sm-chk" id="smTwoRow"><input type="checkbox" id="smTwo"> <span data-t="twoup">Print 2 on one short bond sheet, then cut in half</span></label>
+    <button type="button" class="sm-btn sm-big" id="smDl" data-t="dl">Download PDF</button>
+    <button type="button" class="sm-btn" id="smPrint" data-t="print">Print</button>
+    <p class="sm-keep" data-t="keep">Keep the PDF. Next time, open it with "Open a saved design" to make matching certificates.</p>
+    <button type="button" class="sm-btn" id="smAgain" data-t="again">Make another batch</button>
+  </div>
+
+  <p class="sm-msg" id="smMsg" aria-live="polite"></p>
+  <p class="sm-full"><button type="button" class="sm-link" id="toFull" data-t="full">More options: fonts, borders, Excel import (full editor)</button></p>
+
+  <div class="sm-bar">
+    <button type="button" class="sm-btn" id="smBack" data-t="back">Back</button>
+    <button type="button" class="sm-btn" id="smSee" data-t="see">See certificate</button>
+    <button type="button" class="sm-btn sm-go" id="smGo" data-t="next">Next</button>
+  </div>
+
+  <div class="sm-ov" id="smOv" hidden role="dialog" aria-modal="true" aria-label="Certificate preview">
+    <div class="sm-ovbox">
+      <canvas id="smov"></canvas>
+      <button type="button" class="sm-btn sm-go" id="smOvClose" data-t="close">Close</button>
+    </div>
+  </div>
+</section>
+<div class="fullbar"><span data-t="fullNow">Full editor</span><button type="button" class="sm-link" id="toSimple" data-t="toSimple">Back to Simple mode</button></div>
