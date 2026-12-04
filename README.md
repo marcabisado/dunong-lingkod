@@ -66,3 +66,7 @@ Free to use, copy, host and embed, as long as the visible "Made by Dunong" credi
 The same templates live as Google Sheets in the owner's Drive (msabisado@borninzion.org), shared as "anyone with the link can view", and the site links to their `/copy` address ("Make a copy"): children `1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k`, general `1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8`. Don't delete or unshare them, or the links break.
 
 The templates have their own page, `templates/index.html` (hand-written), a card on the home page, and a shared "Free Google Sheets templates" block (icon, heading, Make a copy buttons) that `tools/build.py` puts into every tool: between `<!--tpl-->` markers in the ID Maker, Raffle Draw and Registration Form, and at `{{TEMPLATES}}` in the certificate template. The template IDs live at the top of `tools/build.py` (`TPL_CHILDREN`, `TPL_GENERAL`).
+
+## Free Bible Illustrations for Kids
+
+`bible-illustrations/` is built by `tools/illustrations.py`, which holds every scene (title, verse, Taglish caption, gospel hint, alt text). To add a picture, save it as `bible-illustrations/genesis/img/genesis-NN-<slug>.jpg` using the slug listed for that scene, then run `python3 tools/illustrations.py && python3 tools/build.py`. The script makes the .webp preview, the "download all" zip and both pages; scenes without a picture show under "Paparating pa".
