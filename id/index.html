@@ -14,7 +14,7 @@
 <meta property="og:description" content="Type the names once and get one ID per person with your logo, organization and grade or level. Prints on Letter, Long bond or A4 with cut lines.">
 <meta property="og:url" content="https://lingkod.dunong.org/id/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"ID Maker","url":"https://lingkod.dunong.org/id/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free name ID maker: one ID per name with logo, organization and grade or level, printed many per page on Letter, Long bond or A4 with cut lines.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many IDs fit on one page?","acceptedAnswer":{"@type":"Answer","text":"With the standard ID card size (2.13 × 3.38 in), 9 fit on Letter or A4 and 10 on Long bond (8.5 × 13). The maker turns the page sideways by itself when more IDs fit that way, and shows the count before you print."}},{"@type":"Question","name":"Can each person have a different grade or level?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the level for everyone in the Level box, or write it after the name with a | sign, for example “Ana Reyes | Grade 3”. You can also paste two columns (names and levels) from Excel or Google Sheets."}},{"@type":"Question","name":"Why did my IDs print smaller than the size I chose?","acceptedAnswer":{"@type":"Answer","text":"The print window was set to Fit to page. Set Scale to 100% or Actual size, then print again."}},{"@type":"Question","name":"Are the names uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is made in your browser and stays on your device."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no ads, no watermark."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Lingkod","item":"https://lingkod.dunong.org/"},{"@type":"ListItem","position":2,"name":"ID Maker","item":"https://lingkod.dunong.org/id/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"ID Maker","url":"https://lingkod.dunong.org/id/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free name ID maker: one ID per name with logo, organization and grade or level, printed many per page on Letter, Long bond or A4 with cut lines.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many IDs fit on one page?","acceptedAnswer":{"@type":"Answer","text":"With the standard ID card size (2.13 × 3.38 in), 9 fit on Letter and 10 on Long bond (8.5 × 13) or A4. Big 4 × 6 badges fit 4 on Long bond. The maker turns the page sideways by itself when more IDs fit that way, and shows the count before you print."}},{"@type":"Question","name":"Can each person have a different grade or level?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the level for everyone in the Level box, or write it after the name with a | sign, for example “Ana Reyes | Grade 3”. You can also paste two columns (names and levels) from Excel or Google Sheets."}},{"@type":"Question","name":"Why did my IDs print smaller than the size I chose?","acceptedAnswer":{"@type":"Answer","text":"The print window was set to Fit to page. Set Scale to 100% or Actual size, then print again."}},{"@type":"Question","name":"Are the names uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is made in your browser and stays on your device."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no ads, no watermark."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Lingkod","item":"https://lingkod.dunong.org/"},{"@type":"ListItem","position":2,"name":"ID Maker","item":"https://lingkod.dunong.org/id/"}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@600;700&family=Cinzel:wght@700&family=Fredoka:wght@600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -215,7 +215,7 @@ textarea{min-height:170px;resize:vertical;line-height:1.5}
     <div>
       <h2>Questions</h2>
       <h3>How many IDs fit on one page?</h3>
-      <p>With the standard ID card size (2.13 × 3.38 in), 9 fit on Letter or A4 and 10 on Long bond (8.5 × 13). The maker turns the page sideways by itself when more IDs fit that way, and shows the count before you print.</p>
+      <p>With the standard ID card size (2.13 × 3.38 in), 9 fit on Letter and 10 on Long bond (8.5 × 13) or A4. Big 4 × 6 badges fit 4 on Long bond. The maker turns the page sideways by itself when more IDs fit that way, and shows the count before you print.</p>
       <h3>Can each person have a different grade or level?</h3>
       <p>Yes. Type the level for everyone in the Level box, or write it after the name with a | sign, for example “Ana Reyes | Grade 3”. You can also paste two columns (names and levels) from Excel or Google Sheets.</p>
       <h3>Why did my IDs print smaller than the size I chose?</h3>
@@ -238,7 +238,7 @@ const $=id=>document.getElementById(id);
 const KEY='idmaker-v1',LKEY='idmaker-logo';
 const SIZES={cr80:[2.125,3.375],badge:[3,4],big:[4,6]};
 const PAPER={letter:[8.5,11],long:[8.5,13],a4:[8.27,11.69]};
-const MARGIN=0.3;
+const MARGIN=0.25;
 const COLORS=['#1f3b57','#b08d3c','#14563c','#b3202c','#5b3a8c','#1f7a7a','#d9661f','#222222'];
 const BORDERS=['line','double','round','band','none'];
 const WT={Montserrat:[800,700],Poppins:[700,600],Cinzel:[700,700],Lora:[700,600],Fredoka:[700,600]};
@@ -382,9 +382,9 @@ function cutLines(x,L,u,ox,oy){ // draws on a canvas page; ox/oy offset px
   if(S.cut==='dash'){x.setLineDash([u*0.06,u*0.05]);
     for(let i=0;i<=L.c;i++){x.beginPath();x.moveTo(X(i),oy);x.lineTo(X(i),oy+PH);x.stroke()}
     for(let j=0;j<=L.r;j++){x.beginPath();x.moveTo(ox,Y(j));x.lineTo(ox+PW,Y(j));x.stroke()}}
-  else{const g=u*0.04,len=u*0.2;
+  else{const g=u*0.04,lx=u*Math.max(0.06,Math.min(0.2,L.x0-0.06)),ly=u*Math.max(0.06,Math.min(0.2,L.y0-0.06)),len=ly;
     for(let i=0;i<=L.c;i++){x.beginPath();x.moveTo(X(i),Y(0)-g);x.lineTo(X(i),Y(0)-g-len);x.moveTo(X(i),Y(L.r)+g);x.lineTo(X(i),Y(L.r)+g+len);x.stroke()}
-    for(let j=0;j<=L.r;j++){x.beginPath();x.moveTo(X(0)-g,Y(j));x.lineTo(X(0)-g-len,Y(j));x.moveTo(X(L.c)+g,Y(j));x.lineTo(X(L.c)+g+len,Y(j));x.stroke()}}
+    for(let j=0;j<=L.r;j++){x.beginPath();x.moveTo(X(0)-g,Y(j));x.lineTo(X(0)-g-lx,Y(j));x.moveTo(X(L.c)+g,Y(j));x.lineTo(X(L.c)+g+lx,Y(j));x.stroke()}}
   x.restore();
 }
 function drawPage(cv,L,list,u){
@@ -495,9 +495,9 @@ async function makePdf(){
         const X=i=>L.x0+i*L.cw,Y=j=>L.y0+j*L.ch;
         if(S.cut==='dash'){doc.setLineDashPattern([0.06,0.05],0);
           for(let i=0;i<=L.c;i++)doc.line(X(i),0,X(i),L.ph);for(let j=0;j<=L.r;j++)doc.line(0,Y(j),L.pw,Y(j));doc.setLineDashPattern([],0)}
-        else{const g=0.04,len=0.2;
+        else{const g=0.04,len=Math.max(0.06,Math.min(0.2,L.y0-0.06)),lx=Math.max(0.06,Math.min(0.2,L.x0-0.06));
           for(let i=0;i<=L.c;i++){doc.line(X(i),Y(0)-g,X(i),Y(0)-g-len);doc.line(X(i),Y(L.r)+g,X(i),Y(L.r)+g+len)}
-          for(let j=0;j<=L.r;j++){doc.line(X(0)-g,Y(j),X(0)-g-len,Y(j));doc.line(X(L.c)+g,Y(j),X(L.c)+g+len,Y(j))}}}
+          for(let j=0;j<=L.r;j++){doc.line(X(0)-g,Y(j),X(0)-g-lx,Y(j));doc.line(X(L.c)+g,Y(j),X(L.c)+g+lx,Y(j))}}}
       msg(t('making')(pg+1,pages));await new Promise(r=>setTimeout(r,0));
     }
     await saveFile(fileName(),doc.output('blob'));
