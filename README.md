@@ -39,4 +39,4 @@ Free to use, copy, host and embed, as long as the visible "Made by Dunong" credi
 
 ## Tab icon
 
-`icon-full.svg` is the source (gold #e3c786 square, dark-brown open-palm hand outline with palm lines); `favicon.svg` is the simpler tab version (thicker lines, no palm lines). `favicon.ico`, `apple-touch-icon.png` (180), `icon-192.png` and `icon-512.png` are made from it. The `<link rel="icon">` tags are in `tools/template.html`, `tools/parts/privacy.html` and each hand-written page; add them to any new page.
+`favicon.svg` is the source (gold #e3c786 square, dark-brown star with a cream inner star, same flat style as the Dunong Basa and Balitang Panalo icons). `favicon.ico`, `apple-touch-icon.png` (180), `icon-192.png` and `icon-512.png` are made from it. The `<link rel="icon">` tags are in `tools/template.html`, `tools/parts/privacy.html` and each hand-written page; add them to any new page.
