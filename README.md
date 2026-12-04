@@ -23,9 +23,11 @@ TV screen: the "TV screen" button opens the same page with `#tv` in a second win
 
 ## Registration Form
 
-`register/index.html` is one hand-written page with two modes. Without a `#r=` hash it is the set-up page: the worker picks the event, questions and color, connects a Google Sheet, and gets a link, QR code and printable poster. With `#r=…` it shows the live form: the hash is the form settings as base64url JSON (`e` event, `g` organization, `m` message, `d` last day, `l` language, `c` color, `k` agreement line, `f` questions as `[type, label, required, choices, key]` or, for a ready-made question with its standard wording, just its key (`"age*"`, `*` = required), `s` Apps Script deployment id or `u` full Workspace URL). Nothing is stored on our side.
+`register/index.html` is one hand-written page with two modes. Without a `#r=` hash it is the set-up page: the worker picks the event, questions and color, connects a Google Sheet, and gets a link, QR code and printable poster. With `#r=…` it shows the live form: the hash is the form settings as base64url JSON (`e` event, `g` organization, `m` message, `d` last day, `l` language, `c` color, `k` agreement line, `a` = `k` when parents or guardians register children (parent wording and consent), `p` privacy contact, `ph` = 1 to ask photo permission, `f` questions as `[type, label, required, choices, key]` or, for a ready-made question with its standard wording, just its key (`"age*"`, `*` = required), `s` Apps Script deployment id or `u` full Workspace URL). Nothing is stored on our side.
 
-`register/code.gs` is the Google Apps Script the worker pastes into their sheet (the page fetches it for the "Copy the code" button). It is `@OnlyCurrentDoc`, makes one tab per event, adds a column for each new question, numbers registrations, keeps answers as text (no formulas, leading zeros kept), and ignores a repeated submission id for 6 hours so a retry never makes a second row. If you change it, bump `VERSION`; workers who want the change must paste it again and pick Deploy › Manage deployments › Edit › New version.
+Every form shows a short privacy notice (who collects, why, who sees it, removal on request, Dunong keeps nothing). The answers end with "Agreed to privacy notice" and, if asked, "Photo permission".
+
+`register/code.gs` is the Google Apps Script the worker pastes into their sheet (the page fetches it for the "Copy the code" button). It is `@OnlyCurrentDoc`, makes one tab per event with `No.`, `Date and time` and an empty `Class` column for workers (version 2 also adds Class to older tabs), adds a column for each new question, numbers registrations, keeps answers as text (no formulas, leading zeros kept), and ignores a repeated submission id for 6 hours so a retry never makes a second row. If you change it, bump `VERSION` and `CODE_V` in `register/index.html` (the set-up page tells workers with older code how to update); workers who want the change must paste it again and pick Deploy › Manage deployments › Edit › New version.
 
 `register/qrcode.js` is Kazuhiko Arase's QR Code Generator 1.4.4 (MIT), minified. `tools/build.py` fills the page's footer and analytics markers and lists it in `sitemap.xml`.
 
@@ -52,3 +54,11 @@ Free to use, copy, host and embed, as long as the visible "Made by Dunong" credi
 ## Tab icon
 
 `favicon.svg` is the source (gold #e3c786 square, dark-brown star with a cream inner star, same flat style as the Dunong Basa and Balitang Panalo icons). `favicon.ico`, `apple-touch-icon.png` (180), `icon-192.png` and `icon-512.png` are made from it. The `<link rel="icon">` tags are in `tools/template.html`, `tools/parts/privacy.html` and each hand-written page; add them to any new page.
+
+## Importing a sheet into the ID Maker, Raffle Draw and Certificate Maker
+
+`assets/import.js` (`window.DunongImport`) reads .xlsx/.xls/.ods (SheetJS from cdnjs, loaded only when needed), .csv/.tsv, or a table pasted from Google Sheets or Excel. It finds the header row and the `Full name` (or Name, Pangalan, First name + Last name) and `Class` (or Level, Grade, Group) columns, and asks which tab to use when a file has several. All three tools have an "Import from Google Sheets or Excel" button and recognise a pasted table with headers. The ID Maker and Certificate Maker get `Name | Class` lines; the Raffle Draw offers to split names into its 2 or 3 draws by Class.
+
+## Sheet templates
+
+`register/templates/registration-list-children.xlsx` and `registration-list-adults.xlsx` have the same column names as the registration sheet, a Class dropdown and a Taglish "Paano gamitin" tab. Rebuild them with `python3 tools/make_templates.py`.

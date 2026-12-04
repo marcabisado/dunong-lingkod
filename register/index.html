@@ -70,6 +70,7 @@ label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(-
 .qs .ty{font-size:12.5px;color:var(--soft);margin-right:auto}
 .qs label.chk{margin:0}
 .chk{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer}.chk input{width:20px;height:20px;flex:none;accent-color:var(--acd)}
+.sub{font-size:16px;margin:22px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips button{min-height:38px;padding:5px 12px;border-radius:999px;font-size:14px}
 .chips button::before{content:'+ ';font-weight:700;color:var(--acd)}
@@ -109,6 +110,11 @@ label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(-
 .rf .opts label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card);min-height:46px}
 .rf .opts input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 .rf .opts label:has(input:checked){border-color:var(--c);font-weight:600}
+.rf .who{margin:0 0 16px;padding:10px 12px;border-radius:10px;background:var(--card);border-left:4px solid var(--c);font-weight:500}
+.rf .pn{margin:0 0 12px;font-size:14.5px;color:var(--soft)}
+.rf .pn summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0}
+.rf .pn p{margin:6px 0 0}
+.rf .agree+.agree{margin-top:10px}
 .rf .agree{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;font-size:15px}
 .rf .agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--c)}
 .rf .send{display:block;width:100%;margin-top:18px;min-height:54px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--c);color:var(--on)}
@@ -178,6 +184,13 @@ body.live>*:not(#live){display:none!important}
       <ul class="qs" id="qs"></ul>
       <label class="f" data-t="addL">Add a question</label>
       <div class="chips" id="chips"></div>
+      <h3 class="sub" data-t="pvT">Privacy</h3>
+      <p class="hint" data-t="pvH">The form always shows a short privacy notice. For children, it asks a parent or guardian to fill it in and agree for them.</p>
+      <label class="f" for="who" data-t="whoL">Who fills in the form?</label>
+      <select id="who"><option value="k" data-t="whoK">Parents or guardians, for children under 18</option><option value="a" data-t="whoA">The people attending (18 and older)</option></select>
+      <label class="f" for="pc" data-t="pcL">Who to ask about their details (optional)</label>
+      <input id="pc" maxlength="80" data-tp="pcP" placeholder="e.g. Church office, 0917 123 4567">
+      <label class="chk" style="margin-top:14px"><input type="checkbox" id="photo"><span data-t="photoL">Also ask permission to post photos taken at the event</span></label>
       <label class="f" for="consent" data-t="consentL">Agreement line (always shown and must be ticked)</label>
       <textarea id="consent" maxlength="300"></textarea>
       <p class="hint" data-t="consentH">Leave blank to use the standard line about keeping their details private.</p>
@@ -224,6 +237,7 @@ body.live>*:not(#live){display:none!important}
       <button type="button" id="sample" data-t="sample">Load sample</button>
     </div>
     <p class="hint" data-t="keep">Your form stays on this device, so it is still here next time.</p>
+    <p class="hint"><span data-t="tplH">Need a list with the same columns but no online form, for walk-ins?</span> <a href="templates/registration-list-children.xlsx" download data-t="tplK">Template for children (.xlsx)</a> · <a href="templates/registration-list-adults.xlsx" download data-t="tplA">Template for adults (.xlsx)</a></p>
   </form>
 </main>
 
@@ -242,6 +256,7 @@ body.live>*:not(#live){display:none!important}
       </ol>
       <h3>Why a Google Sheet?</h3>
       <p>Your list stays in your own Google account, not on our website. You can add a Class column and assign each child a class, share it with your teachers, print it as an attendance sheet, or copy the names into the <a href="/id/">free ID Maker</a> to print name IDs. For a Christmas party, paste the names into the <a href="/raffle/">Raffle Draw</a>. At the end of VBS or a Bible class, the same names can go into the <a href="/certificate/">Certificate Maker</a>.</p>
+      <p>Each event tab gets a Class column for your workers to fill in. To make IDs, certificates or a raffle, download the sheet as Excel (File › Download › Microsoft Excel) and use Import in the ID Maker, Certificate Maker or Raffle Draw: the Full name and Class columns are found by themselves. Need a list without the online form? Download the <a href="templates/registration-list-children.xlsx" download>children</a> or <a href="templates/registration-list-adults.xlsx" download>adults</a> template.</p>
       <p>Need the full steps? Read <a href="/guides/online-registration/">Paano gumawa ng online registration para sa VBS at church events</a>.</p>
     </div>
     <div>
@@ -275,6 +290,7 @@ body.live>*:not(#live){display:none!important}
 {
 const $=id=>document.getElementById(id);
 const KEY='register-v1';
+const CODE_V=2; /* VERSION in code.gs */
 const CANON='https://lingkod.dunong.org/register/';
 const COLORS=['#1f3b57','#b08d3c','#14563c','#b3202c','#5b3a8c','#1f7a7a','#d9661f','#c2185b'];
 
@@ -303,33 +319,43 @@ const KEEP=['parent','phone','email','addr','church','invite'];
 const TYPES=['text','number','date','choice','tel','email','long'];
 
 /* text for the registration form, in the form's own language */
-const FL={en:{req:'Required',submit:'Register',sending:'Sending…',done:'You are registered!',no:n=>'Registration No. '+n,shot:'Take a screenshot of this page to keep your registration number.',shotNoNo:'Take a screenshot of this page as your proof of registration.',another:'Register another person',closed:'Registration is closed.',lastDay:d=>'Last day to register: '+d,offline:'No internet connection. Your answers are still here. Tap Register again when you have signal.',fail:'Your registration was not sent. Please tap Register again.',badLink:'This registration link is incomplete. Please ask the organizer to send the link again.',choose:'Choose…',privacy:'Your answers go straight to the organizer’s Google Sheet.',made:'Free registration form by Dunong Lingkod',preview:'This is only a preview. Share the link in step 4 to receive registrations.',consent:(o,e)=>'I agree that '+(o||'the organizers')+' will keep these details only for '+(e||'this event')+' and will not share them with others.',agreed:'Agreed to privacy line',yes:'Yes'},
- tl:{req:'Kailangan',submit:'I-register',sending:'Pinapadala…',done:'Registered ka na!',no:n=>'Registration No. '+n,shot:'I-screenshot ang page na ito para may kopya ka ng registration number mo.',shotNoNo:'I-screenshot ang page na ito bilang patunay na nag-register ka.',another:'Mag-register ng iba pa',closed:'Sarado na ang registration.',lastDay:d=>'Huling araw ng registration: '+d,offline:'Walang internet. Nandito pa rin ang mga sagot mo. I-tap ulit ang I-register pag may signal na.',fail:'Hindi naipadala ang registration mo. Pakitap ulit ang I-register.',badLink:'Kulang ang registration link na ito. Pakihingi ulit ang link sa organizer.',choose:'Pumili…',privacy:'Diretso sa Google Sheet ng organizer ang mga sagot mo.',made:'Libreng registration form mula sa Dunong Lingkod',preview:'Preview lang ito. I-share ang link sa step 4 para makatanggap ng registrations.',consent:(o,e)=>'Pumapayag ako na itago ng '+(o||'organizers')+' ang mga detalyeng ito para lang sa '+(e||'event na ito')+' at hindi ibabahagi sa iba.',agreed:'Agreed to privacy line',yes:'Yes'}};
+const FL={en:{req:'Required',submit:'Register',sending:'Sending…',done:'You are registered!',no:n=>'Registration No. '+n,shot:'Take a screenshot of this page to keep your registration number.',shotNoNo:'Take a screenshot of this page as your proof of registration.',another:'Register another person',closed:'Registration is closed.',lastDay:d=>'Last day to register: '+d,offline:'No internet connection. Your answers are still here. Tap Register again when you have signal.',fail:'Your registration was not sent. Please tap Register again.',badLink:'This registration link is incomplete. Please ask the organizer to send the link again.',choose:'Choose…',privacy:'Your answers go straight to the organizer’s Google Sheet.',made:'Free registration form by Dunong Lingkod',preview:'This is only a preview. Share the link in step 4 to receive registrations.',consent:(o,e)=>'I agree that '+(o||'the organizers')+' will keep these details only for '+(e||'this event')+' and will not share them with others.',agreed:'Agreed to privacy notice',yes:'Yes',photoCol:'Photo permission',noAns:'No',
+ forParents:'For parents or guardians: please fill in this form for your child.',pnT:'How your details are used',
+ pn:(o,e,k)=>(o?o+' collects':'The organizers collect')+' the details on this form only for '+(e||'this event')+': to know who is coming, to prepare, and to contact you if needed. Only the event workers can see the list. It is kept in the organizer’s own Google Sheet and deleted when it is no longer needed. You can ask for your details to be corrected or removed at any time.'+(k?' Because the person being registered is a child, a parent or guardian fills in this form and agrees for them.':'')+' Dunong, which made this form, does not receive or keep your answers.',
+ pnQ:p=>'Questions about your details: '+p,
+ consentK:(o,e)=>'I am the parent or guardian of the child named above. I agree that '+(o||'the organizers')+' will keep these details only for '+(e||'this event')+' and will not share them with others.',
+ photo:(k,o)=>'I allow '+(o||'the organizers')+' to post photos of '+(k?'my child':'me')+' taken at this event, for example on their Facebook page. (Optional)'},
+ tl:{req:'Kailangan',submit:'I-register',sending:'Pinapadala…',done:'Registered ka na!',no:n=>'Registration No. '+n,shot:'I-screenshot ang page na ito para may kopya ka ng registration number mo.',shotNoNo:'I-screenshot ang page na ito bilang patunay na nag-register ka.',another:'Mag-register ng iba pa',closed:'Sarado na ang registration.',lastDay:d=>'Huling araw ng registration: '+d,offline:'Walang internet. Nandito pa rin ang mga sagot mo. I-tap ulit ang I-register pag may signal na.',fail:'Hindi naipadala ang registration mo. Pakitap ulit ang I-register.',badLink:'Kulang ang registration link na ito. Pakihingi ulit ang link sa organizer.',choose:'Pumili…',privacy:'Diretso sa Google Sheet ng organizer ang mga sagot mo.',made:'Libreng registration form mula sa Dunong Lingkod',preview:'Preview lang ito. I-share ang link sa step 4 para makatanggap ng registrations.',consent:(o,e)=>'Pumapayag ako na itago ng '+(o||'organizers')+' ang mga detalyeng ito para lang sa '+(e||'event na ito')+' at hindi ibabahagi sa iba.',agreed:'Agreed to privacy notice',yes:'Yes',photoCol:'Photo permission',noAns:'No',
+ forParents:'Para sa magulang o guardian: pakisagutan ang form na ito para sa inyong anak.',pnT:'Paano gagamitin ang inyong detalye',
+ pn:(o,e,k)=>'Gagamitin ng '+(o||'organizers')+' ang mga detalye sa form na ito para lang sa '+(e||'event na ito')+': para malaman kung sino ang dadalo, makapaghanda, at ma-contact kayo kung kailangan. Ang event workers lang ang makakakita ng listahan. Nakatago ito sa sariling Google Sheet ng organizer at buburahin kapag hindi na kailangan. Puwede ninyong ipaayos o ipabura ang inyong detalye anumang oras.'+(k?' Dahil bata ang nire-register, ang magulang o guardian ang sumasagot at pumapayag para sa kanya.':'')+' Hindi natatanggap o itinatago ng Dunong, na gumawa ng form na ito, ang inyong mga sagot.',
+ pnQ:p=>'Para sa tanong tungkol sa inyong detalye: '+p,
+ consentK:(o,e)=>'Ako ang magulang o guardian ng batang nakasulat sa itaas. Pumapayag ako na itago ng '+(o||'organizers')+' ang mga detalyeng ito para lang sa '+(e||'event na ito')+' at hindi ibabahagi sa iba.',
+ photo:(k,o)=>'Pumapayag ako na i-post ng '+(o||'organizers')+' ang mga litrato '+(k?'ng aking anak':'ko')+' na kinuha sa event na ito, halimbawa sa kanilang Facebook page. (Optional)'}};
 
 /* text for the set-up page */
 const TX={en:{h1:'Free Registration Form with QR Code',intro:'Make a sign-up form for VBS, Christmas parties, raffles, Bible classes and other events. People scan the QR code or open the link, and every registration goes straight into your own Google Sheet.',ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',pvCap:'What people will see on their phones',
  s1:'Event',evL:'Name of the event',evP:'e.g. Vacation Bible School 2027',orgL:'Church or organization',orgP:'e.g. Grace Bible Church',msgL:'Short message (optional)',msgP:'e.g. July 7 to 11, 8 AM to 12 NN, at the church. Free for kids ages 4 to 17!',closeL:'Last day to register (optional)',flangL:'Language of the form',colorL:'Color',custom:'Pick any color',
- s2:'Questions',qH:'Change the wording of any question, make it required, or move it up and down.',addL:'Add a question',req:'Required',up:'Move up',down:'Move down',rm:'Remove',optsL:'Choices, separated by commas',consentL:'Agreement line (always shown and must be ticked)',consentH:'Leave blank to use the standard line about keeping their details private.',qLabel:'Question',
+ s2:'Questions',qH:'Change the wording of any question, make it required, or move it up and down.',addL:'Add a question',req:'Required',up:'Move up',down:'Move down',rm:'Remove',optsL:'Choices, separated by commas',pvT:'Privacy',pvH:'The form always shows a short privacy notice. For children, it asks a parent or guardian to fill it in and agree for them.',whoL:'Who fills in the form?',whoK:'Parents or guardians, for children under 18',whoA:'The people attending (18 and older)',pcL:'Who to ask about their details (optional)',pcP:'e.g. Church office, 0917 123 4567',photoL:'Also ask permission to post photos taken at the event',consentL:'Agreement line (always shown and must be ticked)',consentH:'Leave blank to use the standard line. For children it is written for the parent or guardian.',qLabel:'Question',
  ty:{text:'Short answer',number:'Number',date:'Date',choice:'Choices',tel:'Phone number',email:'Email',long:'Long answer'},chipX:'My own question',chipY:'My own question with choices',
  s3:'Connect your Google Sheet',s3i:'Registrations go to a Google Sheet in your own Google account. Dunong never sees them. You do this only once, and it takes about 5 minutes. One sheet can hold many events, each in its own tab.',
  steps:['Open <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> to make a new Google Sheet. Give it a name, like <span class="code-n">VBS Registrations</span>.','In the sheet, click <b>Extensions › Apps Script</b>.','Delete everything in the code box. Tap <b>Copy the code</b> below, then paste it in the code box.','Click the Save icon (💾). Then click <b>Deploy › New deployment</b>.','Click the gear (⚙) beside “Select type” and choose <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Click <b>Deploy</b>.','Click <b>Authorize access</b>, choose your Google account, then click <b>Continue</b> (or <b>Allow</b>). If you first see “Google hasn’t verified this app”, click <b>Advanced</b>, then <b>Go to … (unsafe)</b>, then <b>Allow</b>. This warning is normal for your own script: it can only open this one sheet.','Copy the <b>Web app URL</b> (it ends with <code>/exec</code>) and paste it below.'],
  copyCode:'Copy the code',codeCopied:'Code copied. Paste it in the Apps Script code box.',codeFail:'Could not load the code. Check your internet connection and reload the page.',guideL:'Full step-by-step guide',urlL:'Paste your Web app URL here',test:'Test connection',testing:'Checking…',
- okConn:n=>'Connected to your sheet “'+n+'”. You are ready to share (step 4).',badUrl:'This does not look like a Web app URL. It should start with https://script.google.com/ and end with /exec.',devUrl:'This is a test URL that ends with /dev. Use the URL from Deploy › New deployment, which ends with /exec.',editUrl:'This is the address of the code editor. Use the Web app URL from Deploy › New deployment, which ends with /exec.',failConn:'Could not reach your sheet. Check that “Who has access” is set to Anyone, and that you pasted the Web app URL that ends with /exec.',wrongApp:'This Web app is not the registration code. Paste the code from step 3 again, then make a new deployment.',
+ okConn:n=>'Connected to your sheet “'+n+'”. You are ready to share (step 4).',oldCode:'Your sheet still has the older code, which does not add the Class column. To update it: tap Copy the code, open Apps Script, replace all the code and save. Then click Deploy › Manage deployments, the pencil (✎), Version: New version, and Deploy. The Web app URL stays the same. Then test again.',badUrl:'This does not look like a Web app URL. It should start with https://script.google.com/ and end with /exec.',devUrl:'This is a test URL that ends with /dev. Use the URL from Deploy › New deployment, which ends with /exec.',editUrl:'This is the address of the code editor. Use the Web app URL from Deploy › New deployment, which ends with /exec.',failConn:'Could not reach your sheet. Check that “Who has access” is set to Anyone, and that you pasted the Web app URL that ends with /exec.',wrongApp:'This Web app is not the registration code. Paste the code from step 3 again, then make a new deployment.',
  s4:'Share the link or QR code',s4lock:'Connect your Google Sheet first (step 3).',linkL:'Registration link',copyLink:'Copy link',openForm:'Open the form',share:'Share',qrPng:'Download QR code',poster:'Print poster',count:'How many have registered?',changeNote:'Changed the questions? Share the new link or QR code. Old links still work, with the old questions.',
  linkCopied:'Link copied. Paste it in your group chat or post.',counting:'Counting…',countN:n=>n===1?'1 person has registered so far.':n+' people have registered so far.',noEvent:'Type the name of the event first (step 1).',noQs:'Add at least one question (step 2).',
- blank:'Start a new form',sample:'Load sample',keep:'Your form stays on this device, so it is still here next time.',newOk:'Start a new form? Your questions will be cleared. Your connected Google Sheet stays.',saved:n=>'Downloaded '+n,scan:'Scan to register',orOpen:'Open your phone camera and point it at the code.',frame:'Printing works from a saved picture here. Downloading the poster now.',
+ blank:'Start a new form',sample:'Load sample',keep:'Your form stays on this device, so it is still here next time.',tplH:'Need a list with the same columns but no online form, for walk-ins?',tplK:'Template for children (.xlsx)',tplA:'Template for adults (.xlsx)',newOk:'Start a new form? Your questions will be cleared. Your connected Google Sheet stays.',saved:n=>'Downloaded '+n,scan:'Scan to register',orOpen:'Open your phone camera and point it at the code.',frame:'Printing works from a saved picture here. Downloading the poster now.',
  iab:['You’re viewing this inside an app like Facebook or Messenger, where downloads often don’t work. Tap ⋯ or ⋮ at the top, then “Open in browser” (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.']},
  tl:{h1:'Libreng Registration Form na may QR Code',intro:'Gumawa ng sign-up form para sa VBS, Christmas party, raffle, Bible class at iba pang event. I-scan lang ang QR code o buksan ang link, at diretso sa sarili mong Google Sheet ang bawat registration.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',pvCap:'Ito ang makikita nila sa phone',
  s1:'Event',evL:'Pangalan ng event',evP:'hal. Vacation Bible School 2027',orgL:'Church o organization',orgP:'hal. Grace Bible Church',msgL:'Maikling mensahe (optional)',msgP:'hal. July 7 hanggang 11, 8 AM hanggang 12 NN, sa church. Libre para sa kids edad 4 hanggang 17!',closeL:'Huling araw ng registration (optional)',flangL:'Wika ng form',colorL:'Kulay',custom:'Pumili ng ibang kulay',
- s2:'Mga tanong',qH:'Puwedeng palitan ang wording ng bawat tanong, gawing required, o iakyat at ibaba.',addL:'Magdagdag ng tanong',req:'Required',up:'Iakyat',down:'Ibaba',rm:'Alisin',optsL:'Choices, hiwalay sa comma',consentL:'Pangungusap ng pagpayag (laging nakalagay at kailangang i-check)',consentH:'Iwanang blangko para gamitin ang standard na pangungusap tungkol sa pag-iingat ng kanilang detalye.',qLabel:'Tanong',
+ s2:'Mga tanong',qH:'Puwedeng palitan ang wording ng bawat tanong, gawing required, o iakyat at ibaba.',addL:'Magdagdag ng tanong',req:'Required',up:'Iakyat',down:'Ibaba',rm:'Alisin',optsL:'Choices, hiwalay sa comma',pvT:'Privacy',pvH:'Laging may maikling privacy notice ang form. Para sa mga bata, magulang o guardian ang pinasasagot at pinapapayag para sa kanila.',whoL:'Sino ang sasagot sa form?',whoK:'Magulang o guardian, para sa batang wala pang 18',whoA:'Ang mismong dadalo (18 pataas)',pcL:'Sino ang puwedeng tanungin tungkol sa kanilang detalye (optional)',pcP:'hal. Church office, 0917 123 4567',photoL:'Humingi rin ng pahintulot na i-post ang mga litratong kinuha sa event',consentL:'Pangungusap ng pagpayag (laging nakalagay at kailangang i-check)',consentH:'Iwanang blangko para gamitin ang standard na pangungusap tungkol sa pag-iingat ng kanilang detalye.',qLabel:'Tanong',
  ty:{text:'Maikling sagot',number:'Numero',date:'Petsa',choice:'Choices',tel:'Phone number',email:'Email',long:'Mahabang sagot'},chipX:'Sariling tanong',chipY:'Sariling tanong na may choices',
  s3:'Ikonekta ang Google Sheet mo',s3i:'Pupunta ang registrations sa Google Sheet na nasa sarili mong Google account. Hindi ito nakikita ng Dunong. Isang beses mo lang ito gagawin, mga 5 minuto lang. Puwedeng maglaman ang isang sheet ng maraming event, bawat isa may sariling tab.',
  steps:['Buksan ang <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> para gumawa ng bagong Google Sheet. Pangalanan ito, halimbawa <span class="code-n">VBS Registrations</span>.','Sa sheet, i-click ang <b>Extensions › Apps Script</b>.','Burahin ang lahat ng nasa code box. I-tap ang <b>Kopyahin ang code</b> sa ibaba, tapos i-paste sa code box.','I-click ang Save icon (💾). Tapos i-click ang <b>Deploy › New deployment</b>.','I-click ang gear (⚙) sa tabi ng “Select type” at piliin ang <b>Web app</b>. Gawing <b>Execute as: Me</b> at <b>Who has access: Anyone</b>. I-click ang <b>Deploy</b>.','I-click ang <b>Authorize access</b>, piliin ang Google account mo, tapos i-click ang <b>Continue</b> (o <b>Allow</b>). Kung may lumabas munang “Google hasn’t verified this app”, i-click ang <b>Advanced</b>, tapos <b>Go to … (unsafe)</b>, tapos <b>Allow</b>. Normal ang babalang ito sa sarili mong script: ang isang sheet lang na ito ang kaya nitong buksan.','Kopyahin ang <b>Web app URL</b> (nagtatapos sa <code>/exec</code>) at i-paste sa ibaba.'],
  copyCode:'Kopyahin ang code',codeCopied:'Na-copy na ang code. I-paste sa code box ng Apps Script.',codeFail:'Hindi ma-load ang code. Tingnan ang internet mo at i-reload ang page.',guideL:'Buong step-by-step na gabay',urlL:'I-paste dito ang Web app URL mo',test:'Subukan ang koneksyon',testing:'Tinitingnan…',
- okConn:n=>'Konektado na sa sheet mong “'+n+'”. Puwede mo na itong i-share (step 4).',badUrl:'Mukhang hindi ito Web app URL. Dapat nagsisimula ito sa https://script.google.com/ at nagtatapos sa /exec.',devUrl:'Test URL ito na nagtatapos sa /dev. Gamitin ang URL mula sa Deploy › New deployment, na nagtatapos sa /exec.',editUrl:'Address ito ng code editor. Gamitin ang Web app URL mula sa Deploy › New deployment, na nagtatapos sa /exec.',failConn:'Hindi maabot ang sheet mo. Tingnan kung Anyone ang nakalagay sa “Who has access”, at kung ang Web app URL na nagtatapos sa /exec ang na-paste mo.',wrongApp:'Hindi registration code ang laman ng Web app na ito. I-paste ulit ang code mula sa step 3, tapos gumawa ng bagong deployment.',
+ okConn:n=>'Konektado na sa sheet mong “'+n+'”. Puwede mo na itong i-share (step 4).',oldCode:'Luma pa ang code sa sheet mo, kaya hindi nito idinadagdag ang Class column. Para i-update: i-tap ang Kopyahin ang code, buksan ang Apps Script, palitan ang buong code at i-save. Tapos i-click ang Deploy › Manage deployments, ang lapis (✎), Version: New version, at Deploy. Hindi magbabago ang Web app URL. Tapos i-test ulit.',badUrl:'Mukhang hindi ito Web app URL. Dapat nagsisimula ito sa https://script.google.com/ at nagtatapos sa /exec.',devUrl:'Test URL ito na nagtatapos sa /dev. Gamitin ang URL mula sa Deploy › New deployment, na nagtatapos sa /exec.',editUrl:'Address ito ng code editor. Gamitin ang Web app URL mula sa Deploy › New deployment, na nagtatapos sa /exec.',failConn:'Hindi maabot ang sheet mo. Tingnan kung Anyone ang nakalagay sa “Who has access”, at kung ang Web app URL na nagtatapos sa /exec ang na-paste mo.',wrongApp:'Hindi registration code ang laman ng Web app na ito. I-paste ulit ang code mula sa step 3, tapos gumawa ng bagong deployment.',
  s4:'I-share ang link o QR code',s4lock:'Ikonekta muna ang Google Sheet mo (step 3).',linkL:'Registration link',copyLink:'Kopyahin ang link',openForm:'Buksan ang form',share:'I-share',qrPng:'I-download ang QR code',poster:'I-print ang poster',count:'Ilan na ang nag-register?',changeNote:'Binago mo ang mga tanong? I-share ang bagong link o QR code. Gumagana pa rin ang lumang links, pero luma ang mga tanong.',
  linkCopied:'Na-copy na ang link. I-paste sa group chat o post mo.',counting:'Binibilang…',countN:n=>n+' na ang nag-register.',noEvent:'I-type muna ang pangalan ng event (step 1).',noQs:'Magdagdag ng kahit isang tanong (step 2).',
- blank:'Gumawa ng bagong form',sample:'Ipakita ang halimbawa',keep:'Nasa device mo lang ang form mo, kaya nandito pa rin sa susunod.',newOk:'Gumawa ng bagong form? Mabubura ang mga tanong. Hindi mawawala ang naka-connect na Google Sheet.',saved:n=>'Na-download ang '+n,scan:'I-scan para mag-register',orOpen:'Buksan ang camera ng phone at itapat sa code.',frame:'Dito, gumagana ang pag-print mula sa na-save na picture. Dina-download na ang poster.',
+ blank:'Gumawa ng bagong form',sample:'Ipakita ang halimbawa',keep:'Nasa device mo lang ang form mo, kaya nandito pa rin sa susunod.',tplH:'Kailangan ng listahang pareho ang columns pero walang online form, para sa walk-ins?',tplK:'Template para sa mga bata (.xlsx)',tplA:'Template para sa adults (.xlsx)',newOk:'Gumawa ng bagong form? Mabubura ang mga tanong. Hindi mawawala ang naka-connect na Google Sheet.',saved:n=>'Na-download ang '+n,scan:'I-scan para mag-register',orOpen:'Buksan ang camera ng phone at itapat sa code.',frame:'Dito, gumagana ang pag-print mula sa na-save na picture. Dina-download na ang poster.',
  iab:['Nasa loob ka ng app gaya ng Facebook o Messenger, kung saan madalas hindi gumagana ang download. I-tap ang ⋯ o ⋮ sa itaas, tapos “Open in browser” (Chrome o Safari).','Kopyahin ang link','Na-copy na ang link. I-paste sa Chrome o Safari.']}};
 
 /* small helpers */
@@ -372,7 +398,9 @@ function renderForm(cfg,root,preview){
   if(!preview&&!target){body.append(el('p',{class:'err',text:L.badLink}));box.append(foot);return}
   const draftKey='register-draft-'+hashStr(JSON.stringify(cfg));
   let draft={};if(!preview)try{draft=JSON.parse(localStorage.getItem(draftKey))||{}}catch(e){}
+  const kids=cfg.a==='k';
   const form=el('form',{novalidate:true});body.append(form);
+  if(kids)form.append(el('p',{class:'who',text:L.forParents}));
   const lg=cfg.l==='tl'?'tl':'en';
   const qs=(Array.isArray(cfg.f)?cfg.f:[]).slice(0,40).map(x=>{if(typeof x!=='string')return Array.isArray(x)?x:null;const k=x.replace('*',''),p=P[k];return p&&!p.custom?[p.t,p[lg],x.endsWith('*')?1:0,p['o'+lg]||'',k]:null}).filter(Boolean);
   const inputs=[];
@@ -407,8 +435,11 @@ function renderForm(cfg,root,preview){
     form.append(wrap);inputs.push({label,k,get,set,wrap,need});
     if(draft[i]!=null)set(draft[i]);
   });
+  form.append(el('details',{class:'pn'},el('summary',{text:L.pnT}),el('p',{text:L.pn(cfg.g,cfg.e,kids)}),cfg.p?el('p',{text:L.pnQ(cfg.p)}):null));
   const agree=el('input',{type:'checkbox',required:true});
-  form.append(el('label',{class:'agree'},agree,el('span',{text:cfg.k||L.consent(cfg.g,cfg.e)})));
+  form.append(el('label',{class:'agree'},agree,el('span',{text:cfg.k||(kids?L.consentK:L.consent)(cfg.g,cfg.e)})));
+  const photo=cfg.ph?el('input',{type:'checkbox'}):null;
+  if(photo)form.append(el('label',{class:'agree'},photo,el('span',{text:L.photo(kids,cfg.g)})));
   const hp=el('input',{type:'text',name:'website',tabindex:'-1',autocomplete:'off'});
   form.append(el('div',{class:'hp','aria-hidden':'true'},hp));
   const err=el('p',{class:'err',role:'alert',hidden:true});
@@ -427,7 +458,7 @@ function renderForm(cfg,root,preview){
     if(hp.value){showDone(null);return}
     busy=true;send.disabled=true;send.textContent=L.sending;
     subId=subId||rid();
-    const payload={event:cfg.e,id:subId,fields:inputs.map(x=>({label:x.label,value:x.get()})).concat([{label:L.agreed,value:L.yes}])};
+    const payload={event:cfg.e,id:subId,fields:inputs.map(x=>({label:x.label,value:x.get()})).concat([{label:L.agreed,value:L.yes}]).concat(photo?[{label:L.photoCol,value:photo.checked?L.yes:L.noAns}]:[])};
     try{
       const r=await submit(target,payload);
       try{localStorage.removeItem(draftKey)}catch(e){}
@@ -503,7 +534,7 @@ function cfgOf(){
     const a=[TYPES.includes(x.t)?x.t:'text',n,x.r?1:0,x.t==='choice'?opts(x.o).join(', '):'',KEEP.includes(x.k)||x.k==='name'?x.k:''];
     while(a.length>3&&a[a.length-1]==='')a.pop();return a});
   const c={v:1,e:S.event.trim(),l:S.flang,f};
-  if(S.org.trim())c.g=S.org.trim();if(S.msg.trim())c.m=S.msg.trim();if(S.close)c.d=S.close;if(S.color!=='#1f3b57')c.c=S.color;if(S.consent.trim())c.k=S.consent.trim();
+  if(S.org.trim())c.g=S.org.trim();if(S.msg.trim())c.m=S.msg.trim();if(S.close)c.d=S.close;if(S.color!=='#1f3b57')c.c=S.color;if(S.consent.trim())c.k=S.consent.trim();if((S.who||'k')==='k')c.a='k';if((S.pc||'').trim())c.p=S.pc.trim();if(S.photo)c.ph=1;
   const p=parseUrl(S.url);if(p.s)c.s=p.s;else if(p.u)c.u=p.u;
   return c;
 }
@@ -511,9 +542,12 @@ const base=()=>location.protocol==='file:'?CANON:location.origin+location.pathna
 const linkOf=()=>base()+'#r='+b64e(JSON.stringify(cfgOf()));
 
 /* form fields */
-function fillForm(){$('event').value=S.event;$('org').value=S.org;$('msg').value=S.msg;$('close').value=S.close||'';$('flang').value=S.flang;$('consent').value=S.consent;$('url').value=S.url||''}
+function fillForm(){$('event').value=S.event;$('org').value=S.org;$('msg').value=S.msg;$('close').value=S.close||'';$('flang').value=S.flang;$('consent').value=S.consent;$('who').value=S.who||'k';$('pc').value=S.pc||'';$('photo').checked=!!S.photo;$('url').value=S.url||''}
 ['event','org','msg','consent'].forEach(id=>$(id).addEventListener('input',e=>{S[id]=e.target.value;changed()}));
 $('close').addEventListener('change',e=>{S.close=e.target.value;changed()});
+$('who').addEventListener('change',e=>{S.who=e.target.value;consentPh();changed()});
+$('pc').addEventListener('input',e=>{S.pc=e.target.value;changed()});
+$('photo').addEventListener('change',e=>{S.photo=e.target.checked;changed()});
 $('flang').addEventListener('change',e=>{
   const from=S.flang,to=e.target.value;S.flang=to;
   S.fields.forEach(x=>{const p=P[x.k];if(!p)return;if(x.l===p[from])x.l=p[to];if(p.t==='choice'&&x.o===p['o'+from])x.o=p['o'+to]});
@@ -628,7 +662,7 @@ $('test').onclick=async()=>{
   $('test').disabled=true;status('conn',t('testing'));
   try{
     const r=await fetchT(p.url,{},25000);const j=await r.json();
-    if(j&&j.app==='dunong-register'){S.sheet=j.sheet||'';save();status('conn',t('okConn')(S.sheet),'ok');refresh();$('shareBox').scrollIntoView({behavior:'smooth',block:'start'})}
+    if(j&&j.app==='dunong-register'){S.sheet=j.sheet||'';S.v=j.v||1;save();status('conn',t('okConn')(S.sheet)+((j.v||1)<CODE_V?' '+t('oldCode'):''),(j.v||1)<CODE_V?'bad':'ok');refresh();if((j.v||1)>=CODE_V)$('shareBox').scrollIntoView({behavior:'smooth',block:'start'})}
     else status('conn',t('wrongApp'),'bad');
   }catch(e){status('conn',t('failConn'),'bad')}
   $('test').disabled=false;
@@ -644,15 +678,16 @@ function applyLang(){
   document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
   document.documentElement.lang=LANG;
-  $('consent').placeholder=FL[S.flang==='tl'?'tl':'en'].consent(S.org.trim(),S.event.trim());
+  consentPh();
   const ol=$('steps');ol.textContent='';t('steps').forEach(h=>{const li=el('li');li.innerHTML=h;ol.append(li)});
   if(INAPP){$('iab').hidden=false;$('iabTxt').textContent=t('iab')[0];$('iabCopy').textContent=t('iab')[1]}
-  if(S.sheet&&!parseUrl(S.url).err)status('conn',t('okConn')(S.sheet),'ok');
+  if(S.sheet&&!parseUrl(S.url).err)status('conn',t('okConn')(S.sheet)+((S.v||1)<CODE_V?' '+t('oldCode'):''),(S.v||1)<CODE_V?'bad':'ok');
   buildColors();buildQs();refresh();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('register-lang',LANG)}catch(e){}applyLang()});
 $('iabCopy').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);status('shareMsg',t('iab')[2])}catch(e){status('shareMsg',u)}};
-['event','org','flang'].forEach(id=>$(id).addEventListener('input',()=>{$('consent').placeholder=FL[S.flang==='tl'?'tl':'en'].consent(S.org.trim(),S.event.trim())}));
+function consentPh(){const F=FL[S.flang==='tl'?'tl':'en'];$('consent').placeholder=((S.who||'k')==='k'?F.consentK:F.consent)(S.org.trim(),S.event.trim())}
+['event','org','flang'].forEach(id=>$(id).addEventListener('input',consentPh));
 
 fillForm();applyLang();
 document.fonts&&document.fonts.ready.then(refresh);

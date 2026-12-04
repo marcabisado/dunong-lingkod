@@ -1,0 +1,62 @@
+"""Makes the downloadable registration list templates in register/templates/.
+Run: python3 tools/make_templates.py   (needs openpyxl)"""
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment
+from openpyxl.worksheet.datavalidation import DataValidation
+
+GOLD = PatternFill('solid', fgColor='E3C786')
+SETS = {
+  'children': dict(
+    title='Registration list (children)',
+    cols=[('No.', 6), ('Date and time', 18), ('Class', 14), ('Full name', 28), ('Age', 7), ('Parent or guardian', 26),
+          ('Contact number', 17), ('Church', 22), ('Allergies or health notes', 28), ('Agreed to privacy notice', 14), ('Photo permission', 14)],
+    classes='Primary,Middlers,Juniors,Teens',
+    note='Para sa VBS, Sunday School, Bible class ng mga bata at iba pang event ng mga bata.'),
+  'adults': dict(
+    title='Registration list (adults)',
+    cols=[('No.', 6), ('Date and time', 18), ('Class', 14), ('Full name', 28), ('Contact number', 17), ('Church', 22),
+          ('Agreed to privacy notice', 14), ('Photo permission', 14)],
+    classes='Adults,Youth,Children',
+    note='Para sa Christmas party, raffle, Bible class, seminar at iba pang event.'),
+}
+HOW = [
+  'Paano gamitin ang listahang ito',
+  '',
+  '1. Isulat ang bawat tao sa sariling row, simula sa row 2. Huwag baguhin ang headers sa row 1.',
+  '2. Class: pumili mula sa listahan o mag-type ng sarili (halimbawa Primary o Adults). Ang workers ang naglalagay nito, hindi ang nagre-register.',
+  '3. Agreed to privacy notice: isulat ang Yes kapag pumayag na ang tao (o ang magulang o guardian, kung bata) na itago ang kanilang detalye para sa event.',
+  '4. Photo permission: Yes o No kung puwedeng i-post ang kanilang litrato.',
+  '',
+  'Para gamitin sa Google Sheets: sa drive.google.com, i-click ang New › File upload, piliin ang file na ito, tapos buksan.',
+  'Para gumawa ng IDs, certificates o raffle: sa Google Sheets, i-click ang File › Download › Microsoft Excel, tapos i-import ang file sa ID Maker, Certificate Maker o Raffle Draw sa lingkod.dunong.org. Kusang makikita ang Full name at Class.',
+  '',
+  'Ingatan ang listahan: i-share lang sa workers na kailangan ito, at burahin kapag tapos na ang event.',
+  '',
+  'Libreng template mula sa Dunong Lingkod · lingkod.dunong.org · Made by Dunong',
+]
+for key, c in SETS.items():
+    wb = Workbook(); ws = wb.active; ws.title = 'List'
+    for i, (h, w) in enumerate(c['cols'], 1):
+        cell = ws.cell(row=1, column=i, value=h)
+        cell.font = Font(bold=True, color='2B2414'); cell.fill = GOLD
+        cell.alignment = Alignment(vertical='center', wrap_text=True)
+        ws.column_dimensions[cell.column_letter].width = w
+    ws.row_dimensions[1].height = 32
+    ws.freeze_panes = 'A2'
+    names = [h for h, _ in c['cols']]
+    L = lambda h: ws.cell(row=1, column=names.index(h) + 1).column_letter
+    for r in range(2, 502):
+        ws[f"{L('Contact number')}{r}"].number_format = '@'
+        ws[f"{L('Date and time')}{r}"].number_format = 'm/d/yyyy h:mm'
+    dv = DataValidation(type='list', formula1='"%s"' % c['classes'], allow_blank=True, showErrorMessage=False)
+    dv.add(f"{L('Class')}2:{L('Class')}501"); ws.add_data_validation(dv)
+    yn = DataValidation(type='list', formula1='"Yes,No"', allow_blank=True, showErrorMessage=False)
+    yn.add(f"{L('Agreed to privacy notice')}2:{L('Photo permission')}501"); ws.add_data_validation(yn)
+    h = wb.create_sheet('Paano gamitin')
+    h.column_dimensions['A'].width = 110
+    for i, t in enumerate([HOW[0], c['note']] + HOW[1:], 1):
+        x = h.cell(row=i, column=1, value=t); x.alignment = Alignment(wrap_text=True, vertical='top')
+        if i == 1: x.font = Font(bold=True, size=14)
+    wb.properties.title = c['title']; wb.properties.creator = 'Dunong Lingkod'
+    wb.save(f'register/templates/registration-list-{key}.xlsx')
+print('ok')

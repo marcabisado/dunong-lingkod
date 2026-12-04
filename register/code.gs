@@ -4,8 +4,9 @@
  * Paste all of this in Extensions > Apps Script of your Google Sheet,
  * then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  * Each event gets its own tab. Answers go straight into this sheet only.
+ * The Class column is for the workers: type each person's class or group there.
  */
-var VERSION = 1;
+var VERSION = 2;
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -37,11 +38,17 @@ function doPost(e) {
     var sh = ss.getSheetByName(name);
     if (!sh) {
       sh = ss.insertSheet(name);
-      sh.getRange(1, 1, 1, 2).setValues([['No.', 'Date and time']]).setFontWeight('bold');
+      sh.getRange(1, 1, 1, 3).setValues([['No.', 'Date and time', 'Class']]).setFontWeight('bold');
       sh.setFrozenRows(1);
     }
     var width = Math.max(sh.getLastColumn(), 2);
     var headers = sh.getRange(1, 1, 1, width).getValues()[0].map(String);
+    if (headers.indexOf('Class') < 0) {
+      // tabs made by version 1: put Class right after Date and time
+      sh.insertColumnAfter(2);
+      sh.getRange(1, 3).setValue('Class').setFontWeight('bold');
+      headers.splice(2, 0, 'Class');
+    }
     var row = headers.map(function () { return ''; });
     fields.forEach(function (f) {
       var label = safe_(clean_(f && f.label, 100) || 'Answer');

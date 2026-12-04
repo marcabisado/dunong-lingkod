@@ -266,6 +266,7 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
       <button type="button" class="sm-btn sm-add" id="smAddRow" data-t="addrow">+ Add another</button>
     </div>
     <p class="sm-count" id="smCount" aria-live="polite"></p>
+    <p style="margin:4px 0 0"><button type="button" class="sm-link" id="smImp" data-t="smImp">Import from Google Sheets or Excel</button><input type="file" id="smImpFile" accept=".xlsx,.xls,.ods,.csv,.tsv,.txt" hidden></p>
   </div>
 
   <div class="sm-step" data-step="3">
@@ -504,6 +505,7 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
 
 <script>window.CERT_PRESET={"slug": "vbs-certificate", "values": {"title": "Certificate of Completion", "pres": "This certificate is proudly presented to", "ach": "for joyfully completing Vacation Bible School 2026", "extra": "Shine Bright: Jesus, the Light of the World", "border": "modern", "bc": "#f2a23a", "paper": "half", "signers": [{"n": "Ana Lopez", "t": "VBS Director"}, {"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "st": {"name": {"f": "Dancing Script", "s": 54, "c": "#1f6f8b", "w": 700}, "title": {"f": "Baloo 2", "s": 38, "c": "#1f6f8b", "w": 800}, "org": {"f": "Baloo 2", "c": "#1f6f8b", "w": 600}, "extra": {"f": "Baloo 2", "s": 26, "c": "#e0601f", "w": 800, "i": 0}, "pres": {"f": "Nunito", "s": 14, "i": 0}, "ach": {"f": "Nunito", "s": 16, "w": 600}, "given": {"f": "Nunito", "i": 0}, "sn": {"f": "Nunito", "c": "#1f6f8b", "w": 800}, "st": {"f": "Nunito"}}, "extraLabel": "VBS theme", "titleOpts": ["Certificate of Completion", "Certificate of Participation", "Certificate of Attendance", "Certificate of Perfect Attendance", "Certificate of Achievement", "Certificate of Appreciation"], "achOpts": ["for joyfully completing Vacation Bible School 2026", "for perfect attendance in Vacation Bible School 2026", "for memorizing all the Bible verses in Vacation Bible School 2026", "for being the most helpful camper in Vacation Bible School 2026", "for faithfully serving as a VBS teacher", "for joyfully serving as a VBS helper", "sa masayang pagtatapos ng Vacation Bible School 2026"], "extraOpts": [], "simple": [{"k": "extra", "en": "VBS theme", "tl": "Tema ng VBS"}, {"k": "ach", "en": "What is it for?", "tl": "Para saan ito?"}], "types": [{"href": "/certificate/", "link": "Generic Certificate", "slug": ""}, {"href": "/certificate/baptismal-certificate/", "link": "Baptismal Certificate", "slug": "baptismal-certificate"}, {"href": "/certificate/child-dedication-certificate/", "link": "Child Dedication Certificate", "slug": "child-dedication-certificate"}, {"href": "/certificate/bible-class-graduation-certificate/", "link": "Bible Class Graduation Certificate", "slug": "bible-class-graduation-certificate"}, {"href": "/certificate/vbs-certificate/", "link": "VBS Certificate", "slug": "vbs-certificate"}, {"href": "/certificate/sunday-school-certificate/", "link": "Sunday School Certificate", "slug": "sunday-school-certificate"}, {"href": "/certificate/certificate-of-appreciation/", "link": "Certificate of Appreciation", "slug": "certificate-of-appreciation"}, {"href": "/certificate/church-membership-certificate/", "link": "Church Membership Certificate", "slug": "church-membership-certificate"}, {"href": "/certificate/seminar-certificate/", "link": "Seminar and Training Certificate", "slug": "seminar-certificate"}, {"href": "/certificate/certificate-of-recognition/", "link": "Certificate of Recognition", "slug": "certificate-of-recognition"}, {"href": "/certificate/perfect-attendance-certificate/", "link": "Perfect Attendance Certificate", "slug": "perfect-attendance-certificate"}, {"href": "/certificate/church-wedding-certificate/", "link": "Church Wedding Certificate", "slug": "church-wedding-certificate"}]};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/assets/import.js"></script>
 <script>
 {
 const FS={"Cinzel":{"w":[400,500,600,700,800,900],"g":"Classic and elegant"},"Cinzel Decorative":{"w":[400,700,900],"g":"Classic and elegant"},"Playfair Display":{"w":[400,500,600,700,800,900],"g":"Classic and elegant"},"EB Garamond":{"w":[400,500,600,700,800],"g":"Classic and elegant"},"Cormorant Garamond":{"w":[300,400,500,600,700],"g":"Classic and elegant"},"Lora":{"w":[400,500,600,700],"g":"Classic and elegant"},"Merriweather":{"w":[300,400,700,900],"g":"Classic and elegant"},"Libre Baskerville":{"w":[400,700],"g":"Classic and elegant"},"Montserrat":{"w":[100,200,300,400,500,600,700,800,900],"g":"Clean and modern"},"Poppins":{"w":[100,200,300,400,500,600,700,800,900],"g":"Clean and modern"},"Raleway":{"w":[100,200,300,400,500,600,700,800,900],"g":"Clean and modern"},"Lato":{"w":[100,300,400,700,900],"g":"Clean and modern"},"Nunito":{"w":[200,300,400,500,600,700,800,900],"g":"Clean and modern"},"Oswald":{"w":[200,300,400,500,600,700],"g":"Clean and modern"},"Bebas Neue":{"w":[400],"g":"Clean and modern"},"Great Vibes":{"w":[400],"g":"Script and handwriting"},"Pinyon Script":{"w":[400],"g":"Script and handwriting"},"Alex Brush":{"w":[400],"g":"Script and handwriting"},"Parisienne":{"w":[400],"g":"Script and handwriting"},"Allura":{"w":[400],"g":"Script and handwriting"},"Sacramento":{"w":[400],"g":"Script and handwriting"},"Tangerine":{"w":[400,700],"g":"Script and handwriting"},"Dancing Script":{"w":[400,500,600,700],"g":"Script and handwriting"},"Baloo 2":{"w":[400,500,600,700,800],"g":"Fun, for kids"},"Fredoka":{"w":[300,400,500,600,700],"g":"Fun, for kids"},"Comfortaa":{"w":[300,400,500,600,700],"g":"Fun, for kids"},"Pacifico":{"w":[400],"g":"Fun, for kids"},"Luckiest Guy":{"w":[400],"g":"Fun, for kids"}};
@@ -768,7 +770,8 @@ renderLocal();
 
 /* bulk names */
 const setNames=t=>{S.names=t;$('names').value=t;idx=0;schedule()};
-const rowsToText=rows=>{rows=rows.map(r=>r.map(c=>String(c??'').trim())).filter(r=>r.some(Boolean));
+const rowsToText=rows=>{if(window.DunongImport){const a=DunongImport.analyze(rows);if(a.header)return DunongImport.toLines(a)}
+  rows=rows.map(r=>r.map(c=>String(c??'').trim())).filter(r=>r.some(Boolean));
   if(rows.length&&/^(full\s*)?names?$|^pangalan$/i.test(rows[0][0]))rows.shift();
   return rows.map(r=>r.filter(Boolean).join(' | ')).join('\n')};
 function parseCSV(t){const out=[];let row=[],f='',q=false,d=t.includes('\t')&&!t.includes(',')?'\t':(t.split('\n')[0].includes(';')&&!t.split('\n')[0].includes(',')?';':',');
@@ -778,11 +781,9 @@ function parseCSV(t){const out=[];let row=[],f='',q=false,d=t.includes('\t')&&!t
   row.push(f);out.push(row);return out}
 function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)})}
 $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{let rows;
-    if(/\.(xlsx|xls|ods)$/i.test(f.name)){msg('Reading the spreadsheet…');await loadXLSX();const wb=XLSX.read(await f.arrayBuffer());rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''})}
-    else rows=parseCSV(await f.text());
-    const t=rowsToText(rows);if(!t)return msg('No names were found in that file.');
-    setNames(t);msg('Imported '+t.split('\n').length+' names from '+f.name+'.')}
+  try{msg('Reading the spreadsheet…');const r=await DunongImport.fromFile(f);if(!r)return msg('');
+    const t=r.data.header?DunongImport.toLines(r.data):rowsToText(r.data.rows);if(!t)return msg('No names were found in that file.');
+    setNames(t);smRefreshNames();msg('Imported '+t.split('\n').length+' names from '+r.name+'.')}
   catch(err){msg('That file could not be read. Try saving it as CSV, or copy the names column and paste it.')}};
 $('names').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text/plain'):'';
   if(!t||!t.includes('\t'))return;e.preventDefault();const v=rowsToText(t.split(/\r?\n/).map(l=>l.split('\t')));
@@ -879,6 +880,7 @@ $('iabCopy').onclick=async()=>{const u=location.href.split('#')[0];try{await nav
 /* simple mode */
 const TX={
  en:{d1:'Certificate',d2:'Names',d3:'Church',d4:'Download',s1:'Choose the certificate',s1p:'Tap the kind of certificate you need.',openQ:'Made certificates here before?',open:'Open a saved design (PDF)',openNote:'Only PDF files downloaded from this Certificate Maker can be opened. Pictures, screenshots and printed copies cannot.',
+  smImp:'Import from Google Sheets or Excel',
   s2:'Type the names',s2p:'One name per line. You can also paste a list.',s2pd:'One person per row. You can also paste a list.',sname:'Name',addrow:'+ Add another',
   s3:'Church and signers',org:'Name of your church',orgPh:'e.g. Grace Bible Church',logoBtn:'Add church logo (optional)',logoChg:'Change logo',logoRm:'Remove logo',place:'Where it was given',placePh:'e.g. Quezon City',date:'Date given',signers:'Who will sign',addsg:'+ Add a signer',sgName:'Name',sgTitle:'Title, e.g. Pastor',
   s4:'Check and download',s4p:'Check each certificate. Download them all as one PDF, or just the one you are viewing.',paper:'Paper size',pLetter:'Short bond (Letter, 11 × 8.5 in)',pLong:'Long bond (13 × 8.5 in)',pHalf:'Half short bond (8.5 × 5.5 in)',twoup:'Print 2 on one short bond sheet, then cut in half',
@@ -886,6 +888,7 @@ const TX={
   back:'Back',see:'See certificate',next:'Next',close:'Close',full:'More options: fonts, borders, Excel import (full editor)',fullNow:'Full editor',toSimple:'Back to Simple mode',
   needName:'Type at least one name first.',count:n=>n+(n===1?' name, one certificate':' names, one certificate each'),of:(i,n)=>i+' of '+n,again2:'Names cleared. Type the next batch.',namesPh:'Juan Dela Cruz\nMaria Santos\nJose Reyes',rowPh:'Full name',rm:'Remove',ns1:'No sign-up',ns2:'No account',ns3:'No password to remember'},
  tl:{d1:'Certificate',d2:'Pangalan',d3:'Simbahan',d4:'I-download',s1:'Piliin ang certificate',s1p:'I-tap ang klase ng certificate na kailangan mo.',openQ:'Nakagawa ka na ba dati dito?',open:'Buksan ang dating design (PDF)',openNote:'PDF file lang na na-download sa Certificate Maker na ito ang mabubuksan. Hindi mabubuksan ang picture, screenshot o printed na kopya.',
+  smImp:'I-import mula sa Google Sheets o Excel',
   s2:'I-type ang mga pangalan',s2p:'Isang pangalan bawat linya. Pwede ring i-paste ang listahan.',s2pd:'Isang tao bawat row. Pwede ring i-paste ang listahan.',sname:'Pangalan',addrow:'+ Magdagdag pa',
   s3:'Simbahan at pipirma',org:'Pangalan ng inyong simbahan',orgPh:'hal. Grace Bible Church',logoBtn:'Maglagay ng logo (optional)',logoChg:'Palitan ang logo',logoRm:'Alisin ang logo',place:'Saan ibinigay',placePh:'hal. Quezon City',date:'Petsa ng pagbigay',signers:'Sino ang pipirma',addsg:'+ Magdagdag ng pipirma',sgName:'Pangalan',sgTitle:'Titulo, hal. Pastor',
   s4:'Tingnan at i-download',s4p:'Silipin ang bawat certificate. I-download lahat bilang isang PDF, o ang isang tinitingnan mo lang.',paper:'Laki ng papel',pLetter:'Short bond (Letter, 11 × 8.5 in)',pLong:'Long bond (13 × 8.5 in)',pHalf:'Kalahating short bond (8.5 × 5.5 in)',twoup:'Dalawa sa isang short bond, tapos gupitin sa gitna',
@@ -916,6 +919,11 @@ $('smOpen').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)$('ope
 
 /* step 2: names */
 const smNamesArea=$('smNames');
+function smRefreshNames(){if(DETAIL)smRows();else smNamesArea.value=S.names;smCount()}
+$('smImp').onclick=()=>$('smImpFile').click();
+$('smImpFile').onchange=e=>$('imp').onchange(e);
+smNamesArea.addEventListener('paste',e=>{const a=window.DunongImport&&DunongImport.fromPaste((e.clipboardData||{}).getData?e.clipboardData.getData('text/plain'):'');if(!a)return;
+  e.preventDefault();setNames(DunongImport.toLines(a));smRefreshNames();msg('Imported '+a.people.length+' names from Google Sheets.')});
 smNamesArea.addEventListener('input',()=>{S.names=smNamesArea.value;idx=0;smCount();$('smMsg').textContent='';schedule()});
 function rowsFromNames(){const l=S.names.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>{const p=parts(l);return[p[0]||'',p.slice(1).join(' | ')]});return l.length?l:[['','']]}
 function namesFromRows(){$('smMsg').textContent='';S.names=[...document.querySelectorAll('#smRowList .sm-row')].map(r=>{const n=r.querySelector('.rn').value.trim(),d=r.querySelector('.rd').value.trim();return n?(d?n+' | '+d:n):''}).filter(Boolean).join('\n');idx=0;smCount();schedule()}
@@ -924,6 +932,7 @@ function smRows(){if(!DETAIL)return;$('smRowList').innerHTML=rowsFromNames().map
 $('smRowList').addEventListener('input',namesFromRows);
 $('smRowList').addEventListener('click',e=>{const x=e.target.closest('.sm-x');if(!x)return;const r=x.closest('.sm-row');if($('smRowList').children.length>1)r.remove();else r.querySelectorAll('input').forEach(i=>i.value='');namesFromRows()});
 $('smRowList').addEventListener('paste',e=>{const t=(e.clipboardData||{}).getData?e.clipboardData.getData('text/plain'):'';if(!t||!/[\n\t]/.test(t))return;e.preventDefault();
+  {const im=window.DunongImport&&DunongImport.fromPaste(t);if(im){setNames(DunongImport.toLines(im));smRefreshNames();msg('Imported '+im.people.length+' names from Google Sheets.');return}}
   const rows=t.split(/\r?\n/).map(l=>l.split('\t').map(c=>c.trim())).filter(r=>r.some(Boolean)).map(r=>[r[0]||'',r.slice(1).filter(Boolean).join(' ')]);
   const cur=e.target.closest('.sm-row');let at=cur;rows.forEach((r,i)=>{if(i===0&&cur&&!cur.querySelector('.rn').value){cur.querySelector('.rn').value=r[0];cur.querySelector('.rd').value=r[1]||cur.querySelector('.rd').value;return}
     const w=document.createElement('div');w.innerHTML=rowHTML(r[0],r[1]);const n=w.firstChild;at?at.after(n):$('smRowList').append(n);at=n});namesFromRows()});

@@ -220,6 +220,7 @@ body.tv{overflow:hidden;cursor:none}body.tv #tvgo{cursor:pointer}
 <!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
 </div>
 <div id="prt"></div><style id="pgsz"></style>
+<script src="/assets/import.js"></script>
 <script>
 {
 const KEY='raffle-draw-v1';
@@ -556,6 +557,8 @@ function drawSetup(){
     <label class="f" for="s-names">Names — one per line <span>Paste straight from Excel, Google Sheets or Messenger. Writing a name twice gives that person two entries.</span></label>
     <textarea id="s-names" spellcheck="false">${esc(g.names)}</textarea>
     ${sample?'<p class="note">These are sample names. Replace them with your own list.</p>':''}
+    <div class="tools"><button class="btn" id="s-imp">Import from Google Sheets or Excel</button><input type="file" id="s-impf" accept=".xlsx,.xls,.ods,.csv,.tsv,.txt" hidden></div>
+    <p class="note" id="s-impmsg">Using a registration sheet? In Google Sheets, click File › Download › Microsoft Excel and choose that file, or copy the whole table and paste it in the box. The Full name column is found by itself.</p>
     <div class="tools"><strong id="s-count"></strong>
      <button class="btn" id="s-dup">Remove duplicates</button>
      <button class="btn" id="s-sort">Sort A–Z</button>
@@ -571,6 +574,19 @@ function drawSetup(){
     $('#s-rm').onchange=e=>{g.remove=e.target.checked;save();cnt()};
     ta.oninput=()=>{g.names=ta.value;save();cnt()};
     const set=v=>{g.names=v;ta.value=v;save();cnt()};
+    const impMsg=t=>{$('#s-impmsg').textContent=t};
+    const applyImp=(d,src)=>{
+      if(!d.header){const l=d.rows.map(r=>r.find(Boolean)).filter(Boolean);if(!l.length)return impMsg('No names were found in '+src+'.');set(l.join('\n'));return impMsg('Added '+l.length+' names from '+src+'.')}
+      if(!d.people.length)return impMsg('No names were found. Check that the sheet has a Full name column.');
+      const cl=d.classes,all=d.people.every(p=>p.cls);
+      if(all&&cl.length>=2&&cl.length<=3&&confirm('Split the '+d.people.length+' names into '+cl.length+' draws by Class ('+cl.join(', ')+')?\n\nPress Cancel to put everyone in “'+g.name+'”.')){
+        S.groups.forEach((x,i)=>{if(i<cl.length){x.on=true;x.name=cl[i].slice(0,30);x.names=d.people.filter(p=>p.cls===cl[i]).map(p=>p.name).join('\n')}else x.on=false});
+        save();tab=S.groups[0].id;drawSetup();$('#s-impmsg').textContent='Split '+d.people.length+' names from '+src+' into '+cl.length+' draws: '+cl.map(c=>c+' ('+d.people.filter(p=>p.cls===c).length+')').join(', ')+'.';return}
+      set(d.people.map(p=>p.name).join('\n'));impMsg('Added '+d.people.length+' names from '+src+' to “'+g.name+'”.')};
+    $('#s-imp').onclick=()=>$('#s-impf').click();
+    $('#s-impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+      try{const r=await DunongImport.fromFile(f);if(r)applyImp(r.data,r.name)}catch(err){console.error(err);impMsg('That file could not be read. In Google Sheets, use File › Download › Microsoft Excel (.xlsx) or CSV, and try again.')}};
+    ta.addEventListener('paste',e=>{const a=window.DunongImport&&DunongImport.fromPaste((e.clipboardData||{}).getData?e.clipboardData.getData('text/plain'):'');if(!a)return;e.preventDefault();applyImp(a,'Google Sheets')});
     $('#s-dup').onclick=()=>set([...new Set(parse(g))].join('\n'));
     $('#s-sort').onclick=()=>set(parse(g).sort((x,y)=>x.localeCompare(y)).join('\n'));
     $('#s-clear').onclick=()=>{set('');ta.focus()};
