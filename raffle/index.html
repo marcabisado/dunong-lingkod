@@ -198,9 +198,9 @@ S.snd=Object.assign({},DEF.snd,S.snd||{});if(!S.bg)S.bg='evergreen';
 const TV=location.hash==='#tv';
 const ch=('BroadcastChannel' in window)?new BroadcastChannel('raffle-draw-sync'):null;
 const send=m=>{try{if(ch)ch.postMessage(m)}catch(e){}};
-let tvSeen=0,stT=0;const tvOn=()=>!TV&&Date.now()-tvSeen<6000;
+let tvSeen=0,tvReady=false,stT=0;const tvOn=()=>!TV&&Date.now()-tvSeen<6000;
 const save=()=>{if(TV)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(stT);stT=setTimeout(()=>send({t:'state',S}),150)};
-const quiet=()=>tvOn();   // with a TV window open, sounds play from the TV window only
+const quiet=()=>tvOn()&&tvReady;   // with a TV window open, sounds play from the TV window only
 const BGS={evergreen:['Evergreen','#0b2419','#1f5b40','#21684a'],red:['Christmas red','#2a080d','#7d1a26','#922634'],navy:['Midnight blue','#08142e','#1d3b78','#25478f'],
  purple:['Royal purple','#1a0b2c','#4a2279','#5a2f8c'],brown:['Chocolate gold','#1d1209','#5c3e17','#6e4b1f'],teal:['Deep teal','#06232a','#14586a','#1a6a7d'],black:['Stage black','#050505','#262626','#2e2e2e']};
 function mix(h,t,a){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(t-v)*a));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
@@ -409,16 +409,17 @@ function applyState(x){
   if(mkSig()!==sig)render();else active().forEach(info);
 }
 if(ch)ch.onmessage=e=>{const m=e.data||{};
-  if(TV){if(m.t==='state')applyState(m.S);else if(m.t==='draw')draw(m.id,m);else if(m.t==='dismiss')dismiss(m.id);else if(m.t==='snd'){try{ac();m.k==='win'?WINS[S.snd.win].run():(()=>{const d=DRUMS[S.snd.drum].run(3);setTimeout(()=>d.stop(true),3000)})()}catch(x){}}}
-  else if(m.t==='hello'||m.t==='ping'){const was=tvOn();tvSeen=Date.now();if(m.t==='hello')send({t:'state',S});if(!was)tvUI()}
-  else if(m.t==='bye'){tvSeen=0;tvUI()}};
-function tvUI(){const st=$('#tvst');if(!st)return;const on=tvOn();st.textContent=on?'· connected':'';st.classList.toggle('on',on)}
+  if(TV){if(m.t==='state')applyState(m.S);else if(m.t==='draw'){if(window.tvHide)tvHide();draw(m.id,m)}else if(m.t==='dismiss')dismiss(m.id);else if(m.t==='snd'){try{ac();m.k==='win'?WINS[S.snd.win].run():(()=>{const d=DRUMS[S.snd.drum].run(3);setTimeout(()=>d.stop(true),3000)})()}catch(x){}}}
+  else if(m.t==='hello'||m.t==='ping'){const was=tvOn();tvSeen=Date.now();tvReady=!!m.ready;if(m.t==='hello')send({t:'state',S});if(!was)tvUI()}
+  else if(m.t==='bye'){tvSeen=0;tvReady=false;tvUI()}};
+function tvUI(){const st=$('#tvst');if(!st)return;const on=tvOn();st.textContent=on?(tvReady?'· connected':'· click the TV window once'):'';st.classList.toggle('on',on)}
 if(TV){
   document.body.classList.add('stage','tv');const go=$('#tvgo');go.classList.add('show');
-  const start=()=>{try{ac()}catch(e){}go.classList.remove('show');try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
-  go.onclick=start;go.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')start()};
-  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)go.classList.add('show')});
-  send({t:'hello'});setInterval(()=>send({t:'ping'}),2000);addEventListener('pagehide',()=>send({t:'bye'}));
+  let ready=false;
+  const start=()=>{try{ac()}catch(e){}ready=true;go.classList.remove('show');send({t:'ping',ready});try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+  go.onclick=start;addEventListener('keydown',()=>{if(!ready)start()});addEventListener('pointerdown',()=>{if(!ready)start()});
+  window.tvHide=()=>go.classList.remove('show');   // a draw from the laptop clears the notice even if nobody clicked the TV
+  send({t:'hello',ready});setInterval(()=>send({t:'ping',ready}),2000);addEventListener('pagehide',()=>send({t:'bye'}));
 }else{
   setInterval(tvUI,2000);
   $('#tvb').onclick=async()=>{
