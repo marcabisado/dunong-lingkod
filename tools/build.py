@@ -251,8 +251,9 @@ TYPES = [
 COMMON_FAQ = [
  ('Is it free?', 'Yes. It is free to use, with no sign-up and no watermark.'),
  ('How do I make certificates for many people at once?', 'Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once.'),
- ('Can I reopen a certificate I made before?', 'Yes. Save the design as a file or on your device, or open a certificate PDF made here: it carries its design inside, so new certificates match the old ones.'),
+ ('Can I reopen a certificate I made before?', 'Yes. Open a certificate PDF downloaded from this maker: it carries its design inside, so new certificates match the old ones. You can also save the design as a file or on your device. Pictures (PNG), screenshots and printed copies cannot be opened, so keep the PDF.'),
  ('Are the names and logo I enter uploaded anywhere?', 'No. Everything runs in your browser and stays on your device.'),
+  ('Which borders are available?', 'Ten border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars for kids, modern bands and simple line, each in any color, or no border.'),
  ('Which paper sizes are available?', 'Letter (short bond, 11 \u00d7 8.5 in), A4, long bond (13 \u00d7 8.5 in) and half short bond (8.5 \u00d7 5.5 in), all in landscape. Half-size certificates can print two on one short bond sheet, ready to cut.'),
  ('Can I make 100 certificates at once?', 'Yes. Paste the names from Excel or Google Sheets, or import an Excel or CSV file, then download them all as one PDF or print them all.'),
 ]
