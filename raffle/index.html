@@ -43,20 +43,25 @@ body.stage{overflow:hidden}body.stage .below{display:none}
 .btn:hover{background:rgba(227,199,134,.18)}
 .btn.pri{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
 .btn[disabled]{opacity:.4;cursor:default}
-.fsx{position:fixed;top:10px;right:10px;z-index:15;display:none;opacity:.35}
-.fsx:hover,.fsx:focus{opacity:1}
-body.stage .top{display:none}body.stage .fsx{display:inline-flex;align-items:center}
+.fsx{position:fixed;top:10px;right:10px;z-index:15;display:none;gap:8px;opacity:.55;transition:opacity .2s}
+.fsx:hover,.fsx:focus-within{opacity:1}
+body.stage .top{display:none}body.stage .fsx{display:flex}
+.seg{display:inline-flex;border:1px solid rgba(227,199,134,.55);border-radius:999px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+.seg button+button{border-left:1px solid rgba(227,199,134,.35)}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2a1d05}
 </style>
 <header class="top">
  <a class="home" href="/">‹ Dunong Lingkod</a>
  <h1 class="brand">Raffle Draw</h1>
  <input id="title" aria-label="Event title" maxlength="80">
+ <div class="seg" role="group" aria-label="How many draws side by side"><button data-n="1">1 draw</button><button data-n="2">2 draws</button><button data-n="3">3 draws</button></div>
  <button class="btn pri" id="all">Draw all</button>
  <button class="btn" id="setup">Names &amp; setup</button>
  <button class="btn" id="sounds">Sounds</button>
  <button class="btn" id="fs">Full screen</button>
 </header>
-<button class="btn fsx" id="fsx" title="Exit full screen (F)">Exit full screen</button>
+<div class="fsx"><button class="btn pri" id="fsall" title="Draw all (Space)">Draw all</button><button class="btn" id="fsx" title="Exit full screen (F)">Exit full screen</button></div>
 
 <style>
 #stage{flex:1;min-height:0;display:grid;gap:clamp(10px,1.3vw,24px);padding:clamp(10px,1.3vw,24px);grid-template-columns:repeat(var(--n,1),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
@@ -240,7 +245,8 @@ const WINS={
 const stage=$('#stage');
 function render(){
   const gs=active();stage.style.setProperty('--n',Math.max(1,gs.length));
-  $('#all').hidden=gs.length<2;
+  $('#all').hidden=$('#fsall').hidden=gs.length<2;
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===gs.length)));
   stage.innerHTML=`<p class="evt">${esc(S.title)}</p>`+(gs.length?gs.map(g=>`
   <section class="pnl" id="p-${g.id}">
    <header class="ph"><h2>${esc(g.name)}</h2><p class="pz">${g.prize?'Prize: '+esc(g.prize):''}</p><span class="ct"></span></header>
@@ -362,7 +368,10 @@ function fitName(el,box){
 }
 function dismiss(id){const p=P(id);if(!p)return;const o=p.querySelector('.won');if(o.hidden)return;o.hidden=true;setupViz(G(id));info(G(id))}
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ok]');if(!b)return;b.dataset.go?draw(b.dataset.go):dismiss(b.dataset.ok)});
-$('#all').onclick=()=>active().forEach(g=>{dismiss(g.id);draw(g.id)});
+const drawAll=()=>active().forEach(g=>{dismiss(g.id);draw(g.id)});
+$('#all').onclick=drawAll;$('#fsall').onclick=drawAll;
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b||S.groups.some(g=>R[g.id].busy))return;
+  const n=+b.dataset.n;S.groups.forEach((g,i)=>g.on=i<n);save();render()};
 
 /* ---------- confetti ---------- */
 const cf=$('#cf'),cx=cf.getContext('2d');let parts=[],cfOn=false;
