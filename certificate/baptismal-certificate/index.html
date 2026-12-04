@@ -178,6 +178,7 @@ textarea.sm-in{min-height:240px;line-height:1.55;resize:vertical}
 .sm-chk{display:flex;gap:12px;align-items:flex-start;margin-top:12px;cursor:pointer}
 .sm-chk input{width:26px;height:26px;flex:none;accent-color:var(--acd)}
 #smPrint{width:100%;margin-top:10px}
+.sm-one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}.sm-one .sm-btn{font-size:15px;padding:8px 10px}
 .sm-keep{margin:14px 0;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:16px}
 #smAgain{width:100%}
 .sm-msg{min-height:1.4em;margin:14px 0 0;font-weight:600}
@@ -276,6 +277,7 @@ html[data-mode=simple] .about{margin-top:48px}
     <p class="sm-p" data-t="s4p">Check the certificate, then download them all as one PDF.</p>
     <div class="sm-prev"><canvas id="smcv" role="img" aria-label="Certificate preview"></canvas></div>
     <div class="sm-nav"><button type="button" class="sm-btn" id="smPrev" aria-label="Previous">‹</button><span id="smWho"></span><button type="button" class="sm-btn" id="smNext" aria-label="Next">›</button></div>
+    <div class="sm-one"><button type="button" class="sm-btn" id="smDlOne" data-t="dlOne">Download this one (PDF)</button><button type="button" class="sm-btn" id="smPrintOne" data-t="printOne">Print this one</button></div>
     <label class="sm-l" for="smPaper" data-t="paper">Paper size</label>
     <select id="smPaper" class="sm-in">
       <option value="letter" data-t="pLetter">Short bond (Letter, 11 × 8.5 in)</option>
@@ -284,8 +286,8 @@ html[data-mode=simple] .about{margin-top:48px}
       <option value="half" data-t="pHalf">Half short bond (8.5 × 5.5 in)</option>
     </select>
     <label class="sm-chk" id="smTwoRow"><input type="checkbox" id="smTwo"> <span data-t="twoup">Print 2 on one short bond sheet, then cut in half</span></label>
-    <button type="button" class="sm-btn sm-big" id="smDl" data-t="dl">Download PDF</button>
-    <button type="button" class="sm-btn" id="smPrint" data-t="print">Print</button>
+    <button type="button" class="sm-btn sm-big" id="smDl" data-t="dl">Download all (PDF)</button>
+    <button type="button" class="sm-btn" id="smPrint" data-t="print">Print all</button>
     <p class="sm-keep" data-t="keep">Keep the PDF. Next time, open it with "Open a saved design" to make matching certificates.</p>
     <button type="button" class="sm-btn" id="smAgain" data-t="again">Make another batch</button>
   </div>
@@ -851,15 +853,15 @@ const TX={
  en:{d1:'Certificate',d2:'Names',d3:'Church',d4:'Download',s1:'Choose the certificate',s1p:'Tap the kind of certificate you need.',openQ:'Made certificates here before?',open:'Open a saved design (PDF)',openNote:'Only PDF files downloaded from this Certificate Maker can be opened. Pictures, screenshots and printed copies cannot.',
   s2:'Type the names',s2p:'One name per line. You can also paste a list.',s2pd:'One person per row. You can also paste a list.',sname:'Name',addrow:'+ Add another',
   s3:'Church and signers',org:'Name of your church',orgPh:'e.g. Grace Bible Church',logoBtn:'Add church logo (optional)',logoChg:'Change logo',logoRm:'Remove logo',place:'Where it was given',placePh:'e.g. Quezon City',date:'Date given',signers:'Who will sign',addsg:'+ Add a signer',sgName:'Name',sgTitle:'Title, e.g. Pastor',
-  s4:'Check and download',s4p:'Check the certificate, then download them all as one PDF.',paper:'Paper size',pLetter:'Short bond (Letter, 11 × 8.5 in)',pLong:'Long bond (13 × 8.5 in)',pHalf:'Half short bond (8.5 × 5.5 in)',twoup:'Print 2 on one short bond sheet, then cut in half',
-  dl:'Download PDF',print:'Print',keep:'Keep the PDF. Next time, open it with "Open a saved design" to make matching certificates.',again:'Make another batch',
+  s4:'Check and download',s4p:'Check each certificate. Download them all as one PDF, or just the one you are viewing.',paper:'Paper size',pLetter:'Short bond (Letter, 11 × 8.5 in)',pLong:'Long bond (13 × 8.5 in)',pHalf:'Half short bond (8.5 × 5.5 in)',twoup:'Print 2 on one short bond sheet, then cut in half',
+  dl:'Download all (PDF)',print:'Print all',dlOne:'Download this one (PDF)',printOne:'Print this one',keep:'Keep the PDF. Next time, open it with "Open a saved design" to make matching certificates.',again:'Make another batch',
   back:'Back',see:'See certificate',next:'Next',close:'Close',full:'More options: fonts, borders, Excel import (full editor)',fullNow:'Full editor',toSimple:'Back to Simple mode',
   needName:'Type at least one name first.',count:n=>n+(n===1?' name, one certificate':' names, one certificate each'),of:(i,n)=>i+' of '+n,again2:'Names cleared. Type the next batch.',namesPh:'Juan Dela Cruz\nMaria Santos\nJose Reyes',rowPh:'Full name',rm:'Remove'},
  tl:{d1:'Certificate',d2:'Pangalan',d3:'Simbahan',d4:'I-download',s1:'Piliin ang certificate',s1p:'I-tap ang klase ng certificate na kailangan mo.',openQ:'Nakagawa ka na ba dati dito?',open:'Buksan ang dating design (PDF)',openNote:'PDF file lang na na-download sa Certificate Maker na ito ang mabubuksan. Hindi mabubuksan ang picture, screenshot o printed na kopya.',
   s2:'I-type ang mga pangalan',s2p:'Isang pangalan bawat linya. Pwede ring i-paste ang listahan.',s2pd:'Isang tao bawat row. Pwede ring i-paste ang listahan.',sname:'Pangalan',addrow:'+ Magdagdag pa',
   s3:'Simbahan at pipirma',org:'Pangalan ng inyong simbahan',orgPh:'hal. Grace Bible Church',logoBtn:'Maglagay ng logo (optional)',logoChg:'Palitan ang logo',logoRm:'Alisin ang logo',place:'Saan ibinigay',placePh:'hal. Quezon City',date:'Petsa ng pagbigay',signers:'Sino ang pipirma',addsg:'+ Magdagdag ng pipirma',sgName:'Pangalan',sgTitle:'Titulo, hal. Pastor',
-  s4:'Tingnan at i-download',s4p:'Silipin ang certificate, tapos i-download lahat bilang isang PDF.',paper:'Laki ng papel',pLetter:'Short bond (Letter, 11 × 8.5 in)',pLong:'Long bond (13 × 8.5 in)',pHalf:'Kalahating short bond (8.5 × 5.5 in)',twoup:'Dalawa sa isang short bond, tapos gupitin sa gitna',
-  dl:'I-download ang PDF',print:'I-print',keep:'Itago ang PDF. Sa susunod, buksan ito sa "Buksan ang dating design" para pareho ang itsura ng mga bagong certificate.',again:'Gumawa ulit ng bagong batch',
+  s4:'Tingnan at i-download',s4p:'Silipin ang bawat certificate. I-download lahat bilang isang PDF, o ang isang tinitingnan mo lang.',paper:'Laki ng papel',pLetter:'Short bond (Letter, 11 × 8.5 in)',pLong:'Long bond (13 × 8.5 in)',pHalf:'Kalahating short bond (8.5 × 5.5 in)',twoup:'Dalawa sa isang short bond, tapos gupitin sa gitna',
+  dl:'I-download lahat (PDF)',print:'I-print lahat',dlOne:'I-download ang isang ito (PDF)',printOne:'I-print ang isang ito',keep:'Itago ang PDF. Sa susunod, buksan ito sa "Buksan ang dating design" para pareho ang itsura ng mga bagong certificate.',again:'Gumawa ulit ng bagong batch',
   back:'Bumalik',see:'Tingnan',next:'Susunod',close:'Isara',full:'Iba pang options: font, border, Excel import (full editor)',fullNow:'Full editor',toSimple:'Bumalik sa Simple mode',
   needName:'Mag-type muna ng kahit isang pangalan.',count:n=>n+' pangalan, tig-iisang certificate',of:(i,n)=>i+' sa '+n,again2:'Na-clear na ang mga pangalan. I-type ang susunod na batch.',namesPh:'Juan Dela Cruz\nMaria Santos\nJose Reyes',rowPh:'Buong pangalan',rm:'Alisin'}};
 let LANG='en';try{LANG=localStorage.getItem('certmaker-lang')==='tl'?'tl':'en'}catch(e){}
@@ -927,6 +929,8 @@ $('smPrev').onclick=()=>{if(idx>0){idx--;refresh()}};
 $('smNext').onclick=()=>{if(idx<names().length-1){idx++;refresh()}};
 $('smDl').onclick=()=>$('pdfAll').click();
 $('smPrint').onclick=()=>$('printAll').click();
+$('smDlOne').onclick=()=>$('pdfOne').click();
+$('smPrintOne').onclick=()=>$('printOne').click();
 $('smAgain').onclick=()=>{S.names='';idx=0;schedule();smGo(2);msg(tx('again2'))};
 function smStep4(){$('smPaper').value=PAPER[S.paper]?S.paper:'letter';$('smTwo').checked=!!S.twoUp;$('smTwoRow').hidden=S.paper!=='half'}
 function smPreview(){
