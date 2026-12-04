@@ -31,7 +31,7 @@ TV screen: the "TV screen" button opens the same page with `#tv` in a second win
 
 ## Guides
 
-`guides/` holds hand-written Taglish guide pages (`church-christmas-raffle/`, `certificate-wording/`, `vbs-online-registration/`) and an index. Edit the HTML directly. `tools/build.py` fills their footer and analytics markers and lists them in `sitemap.xml`. The footer on every page links to `/guides/`.
+`guides/` holds hand-written Taglish guide pages (`church-christmas-raffle/`, `certificate-wording/`, `online-registration/` (the old `vbs-online-registration/` address only redirects there)) and an index. Edit the HTML directly. `tools/build.py` fills their footer and analytics markers and lists them in `sitemap.xml`. The footer on every page links to `/guides/`.
 
 ## Dunong sites strip
 

@@ -6,8 +6,8 @@
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Online Registration Form with QR Code for VBS and Church Events · Dunong Lingkod</title>
-<meta name="description" content="Make a free sign-up form for VBS, camps and church events. Share a link or QR code, and every registration goes straight into your own Google Sheet. No sign-up needed.">
+<title>Free Online Registration Form with QR Code for VBS, Christmas Parties and Church Events · Dunong Lingkod</title>
+<meta name="description" content="Make a free sign-up form for VBS, Christmas parties, raffles, Bible classes and other events. Share a link or QR code, and every registration goes straight into your own Google Sheet. No sign-up needed.">
 <link rel="canonical" href="https://lingkod.dunong.org/register/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Lingkod">
 <meta property="og:title" content="Free Registration Form with QR Code: sign-ups go to your Google Sheet">
@@ -141,7 +141,7 @@ body.live>*:not(#live){display:none!important}
 <header class="top">
   <a class="back" href="/">‹ Dunong Lingkod</a>
   <h1 data-t="h1">Free Registration Form with QR Code</h1>
-  <p data-t="intro">Make a sign-up form for VBS, camps and church events. People scan the QR code or open the link, and every registration goes straight into your own Google Sheet.</p>
+  <p data-t="intro">Make a sign-up form for VBS, Christmas parties, raffles, Bible classes and other events. People scan the QR code or open the link, and every registration goes straight into your own Google Sheet.</p>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
   <ul class="nosign" aria-label="No sign-up needed"><li data-t="ns1">No sign-up</li><li data-t="ns2">No account</li><li data-t="ns3">No password to remember</li></ul>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
@@ -187,7 +187,7 @@ body.live>*:not(#live){display:none!important}
       <legend><b>3</b><span data-t="s3">Connect your Google Sheet</span></legend>
       <p class="hint" data-t="s3i">Registrations go to a Google Sheet in your own Google account. Dunong never sees them. You do this only once, and it takes about 5 minutes. One sheet can hold many events, each in its own tab.</p>
       <ol class="steps" id="steps"></ol>
-      <div class="row"><button type="button" id="copyCode" data-t="copyCode">Copy the code</button><a href="/guides/vbs-online-registration/" data-t="guideL">Full step-by-step guide</a></div>
+      <div class="row"><button type="button" id="copyCode" data-t="copyCode">Copy the code</button><a href="/guides/online-registration/" data-t="guideL">Full step-by-step guide</a></div>
       <label class="f" for="url" data-t="urlL">Paste your Web app URL here</label>
       <input id="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
       <div class="row"><button type="button" class="pri" id="test" data-t="test">Test connection</button></div>
@@ -230,19 +230,19 @@ body.live>*:not(#live){display:none!important}
 <section class="about" aria-labelledby="how">
   <div class="cols">
     <div>
-      <h2 id="how">Online registration for VBS, camps and church events</h2>
-      <p>Paper sign-up sheets get lost, handwriting is hard to read, and someone has to type everything again. With this free form, parents and guests register on their own phones by scanning a QR code or tapping a link, and each registration appears as a new row in your Google Sheet within seconds. It works for Vacation Bible School, Sunday School enrollment, youth camps, seminars, outreach, church anniversaries, school events and any gathering where you need a list of names.</p>
+      <h2 id="how">Online registration for VBS, Christmas parties and church events</h2>
+      <p>Paper sign-up sheets get lost, handwriting is hard to read, and someone has to type everything again. With this free form, parents and guests register on their own phones by scanning a QR code or tapping a link, and each registration appears as a new row in your Google Sheet within seconds. It works for Vacation Bible School, Christmas parties and raffles, Bible classes, Sunday School enrollment, youth camps, seminars, outreach, church anniversaries, school events and any gathering where you need a list of names.</p>
       <h3>How it works</h3>
       <ol>
         <li>Type the event name, your church or organization, and a short message with the date and place.</li>
-        <li>Choose the questions: name, age, age group, parent or guardian, contact number, allergies and more, or write your own.</li>
+        <li>Choose the questions: name, age, parent or guardian, contact number, allergies and more, or write your own.</li>
         <li>Connect a Google Sheet in your own Google account by pasting a short piece of code. You do this only once.</li>
         <li>Share the link in your group chat, or print the poster with the QR code and put it at the church door.</li>
         <li>Watch the names come in on your Google Sheet. Each event gets its own tab.</li>
       </ol>
       <h3>Why a Google Sheet?</h3>
-      <p>Your list stays in your own Google account, not on our website. You can sort it by age group, share it with your teachers, print it as an attendance sheet, or copy the names and age groups into the <a href="/id/">free ID Maker</a> to print name IDs. At the end of VBS, the same names can go into the <a href="/certificate/vbs-certificate/">VBS Certificate Maker</a>.</p>
-      <p>Need the full steps? Read <a href="/guides/vbs-online-registration/">Paano gumawa ng online registration para sa VBS</a>.</p>
+      <p>Your list stays in your own Google account, not on our website. You can add a Class column and assign each child a class, share it with your teachers, print it as an attendance sheet, or copy the names into the <a href="/id/">free ID Maker</a> to print name IDs. For a Christmas party, paste the names into the <a href="/raffle/">Raffle Draw</a>. At the end of VBS or a Bible class, the same names can go into the <a href="/certificate/">Certificate Maker</a>.</p>
+      <p>Need the full steps? Read <a href="/guides/online-registration/">Paano gumawa ng online registration para sa VBS at church events</a>.</p>
     </div>
     <div>
       <h2>Questions</h2>
@@ -285,7 +285,7 @@ const P={
  age:{t:'number',en:'Age',tl:'Edad'},
  bday:{t:'date',en:'Birthday',tl:'Kaarawan'},
  sex:{t:'choice',en:'Boy or girl',tl:'Lalaki o babae',oen:'Boy, Girl',otl:'Lalaki, Babae'},
- group:{t:'choice',en:'Age group',tl:'Age group',oen:'Primary, Middlers, Juniors, Teens',otl:'Primary, Middlers, Juniors, Teens'},
+ group:{hidden:1,t:'choice',en:'Age group',tl:'Age group',oen:'Primary, Middlers, Juniors, Teens',otl:'Primary, Middlers, Juniors, Teens'},
  school:{t:'text',en:'Grade and school',tl:'Grade at school'},
  parent:{t:'text',en:'Parent or guardian',tl:'Magulang o guardian'},
  phone:{t:'tel',en:'Contact number',tl:'Contact number'},
@@ -307,7 +307,7 @@ const FL={en:{req:'Required',submit:'Register',sending:'Sending…',done:'You ar
  tl:{req:'Kailangan',submit:'I-register',sending:'Pinapadala…',done:'Registered ka na!',no:n=>'Registration No. '+n,shot:'I-screenshot ang page na ito para may kopya ka ng registration number mo.',shotNoNo:'I-screenshot ang page na ito bilang patunay na nag-register ka.',another:'Mag-register ng iba pa',closed:'Sarado na ang registration.',lastDay:d=>'Huling araw ng registration: '+d,offline:'Walang internet. Nandito pa rin ang mga sagot mo. I-tap ulit ang I-register pag may signal na.',fail:'Hindi naipadala ang registration mo. Pakitap ulit ang I-register.',badLink:'Kulang ang registration link na ito. Pakihingi ulit ang link sa organizer.',choose:'Pumili…',privacy:'Diretso sa Google Sheet ng organizer ang mga sagot mo.',made:'Libreng registration form mula sa Dunong Lingkod',preview:'Preview lang ito. I-share ang link sa step 4 para makatanggap ng registrations.',consent:(o,e)=>'Pumapayag ako na itago ng '+(o||'organizers')+' ang mga detalyeng ito para lang sa '+(e||'event na ito')+' at hindi ibabahagi sa iba.',agreed:'Agreed to privacy line',yes:'Yes'}};
 
 /* text for the set-up page */
-const TX={en:{h1:'Free Registration Form with QR Code',intro:'Make a sign-up form for VBS, camps and church events. People scan the QR code or open the link, and every registration goes straight into your own Google Sheet.',ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',pvCap:'What people will see on their phones',
+const TX={en:{h1:'Free Registration Form with QR Code',intro:'Make a sign-up form for VBS, Christmas parties, raffles, Bible classes and other events. People scan the QR code or open the link, and every registration goes straight into your own Google Sheet.',ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',pvCap:'What people will see on their phones',
  s1:'Event',evL:'Name of the event',evP:'e.g. Vacation Bible School 2027',orgL:'Church or organization',orgP:'e.g. Grace Bible Church',msgL:'Short message (optional)',msgP:'e.g. July 7 to 11, 8 AM to 12 NN, at the church. Free for kids ages 4 to 17!',closeL:'Last day to register (optional)',flangL:'Language of the form',colorL:'Color',custom:'Pick any color',
  s2:'Questions',qH:'Change the wording of any question, make it required, or move it up and down.',addL:'Add a question',req:'Required',up:'Move up',down:'Move down',rm:'Remove',optsL:'Choices, separated by commas',consentL:'Agreement line (always shown and must be ticked)',consentH:'Leave blank to use the standard line about keeping their details private.',qLabel:'Question',
  ty:{text:'Short answer',number:'Number',date:'Date',choice:'Choices',tel:'Phone number',email:'Email',long:'Long answer'},chipX:'My own question',chipY:'My own question with choices',
@@ -319,7 +319,7 @@ const TX={en:{h1:'Free Registration Form with QR Code',intro:'Make a sign-up for
  linkCopied:'Link copied. Paste it in your group chat or post.',counting:'Counting…',countN:n=>n===1?'1 person has registered so far.':n+' people have registered so far.',noEvent:'Type the name of the event first (step 1).',noQs:'Add at least one question (step 2).',
  blank:'Start a new form',sample:'Load sample',keep:'Your form stays on this device, so it is still here next time.',newOk:'Start a new form? Your questions will be cleared. Your connected Google Sheet stays.',saved:n=>'Downloaded '+n,scan:'Scan to register',orOpen:'Open your phone camera and point it at the code.',frame:'Printing works from a saved picture here. Downloading the poster now.',
  iab:['You’re viewing this inside an app like Facebook or Messenger, where downloads often don’t work. Tap ⋯ or ⋮ at the top, then “Open in browser” (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.']},
- tl:{h1:'Libreng Registration Form na may QR Code',intro:'Gumawa ng sign-up form para sa VBS, camp at church events. I-scan lang ang QR code o buksan ang link, at diretso sa sarili mong Google Sheet ang bawat registration.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',pvCap:'Ito ang makikita nila sa phone',
+ tl:{h1:'Libreng Registration Form na may QR Code',intro:'Gumawa ng sign-up form para sa VBS, Christmas party, raffle, Bible class at iba pang event. I-scan lang ang QR code o buksan ang link, at diretso sa sarili mong Google Sheet ang bawat registration.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',pvCap:'Ito ang makikita nila sa phone',
  s1:'Event',evL:'Pangalan ng event',evP:'hal. Vacation Bible School 2027',orgL:'Church o organization',orgP:'hal. Grace Bible Church',msgL:'Maikling mensahe (optional)',msgP:'hal. July 7 hanggang 11, 8 AM hanggang 12 NN, sa church. Libre para sa kids edad 4 hanggang 17!',closeL:'Huling araw ng registration (optional)',flangL:'Wika ng form',colorL:'Kulay',custom:'Pumili ng ibang kulay',
  s2:'Mga tanong',qH:'Puwedeng palitan ang wording ng bawat tanong, gawing required, o iakyat at ibaba.',addL:'Magdagdag ng tanong',req:'Required',up:'Iakyat',down:'Ibaba',rm:'Alisin',optsL:'Choices, hiwalay sa comma',consentL:'Pangungusap ng pagpayag (laging nakalagay at kailangang i-check)',consentH:'Iwanang blangko para gamitin ang standard na pangungusap tungkol sa pag-iingat ng kanilang detalye.',qLabel:'Tanong',
  ty:{text:'Maikling sagot',number:'Numero',date:'Petsa',choice:'Choices',tel:'Phone number',email:'Email',long:'Mahabang sagot'},chipX:'Sariling tanong',chipY:'Sariling tanong na may choices',
@@ -488,9 +488,10 @@ let LANG='en';try{LANG=localStorage.getItem('register-lang')||localStorage.getIt
 const t=k=>TX[LANG][k];
 const q=(k,lang,req)=>{const p=P[k];return{k,t:p.t,l:p[lang],r:!!req,o:p.t==='choice'?p['o'+lang]:''}};
 const starter=(lang,full)=>({event:full?'Vacation Bible School 2027':'',org:full?'Grace Bible Church':'',msg:full?(lang==='tl'?'July 7 hanggang 11, 8 AM hanggang 12 NN, sa church. Libre para sa kids edad 4 hanggang 17!':'July 7 to 11, 8 AM to 12 NN, at the church. Free for kids ages 4 to 17!'):'',close:'',flang:lang,color:'#1f3b57',consent:'',
-  fields:[q('name',lang,1),q('age',lang,1),q('group',lang,1),q('parent',lang,1),q('phone',lang,1),q('church',lang),q('health',lang)]});
+  fields:[q('name',lang,1),q('age',lang,1),q('parent',lang,1),q('phone',lang,1),q('church',lang),q('health',lang)]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.fields))S=Object.assign(starter(LANG,true),{url:'',sheet:''});
+S.fields=S.fields.filter(x=>x.k!=='group');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const status=(id,txt,kind)=>{const p=$(id);p.hidden=!txt;p.textContent=txt||'';p.className='status'+(kind?' '+kind:'')};
 
@@ -541,7 +542,7 @@ function buildQs(){
   });
   const chips=$('chips');chips.textContent='';
   Object.keys(P).forEach(k=>{
-    if(!P[k].custom&&S.fields.some(x=>x.k===k))return;
+    if(P[k].hidden||(!P[k].custom&&S.fields.some(x=>x.k===k)))return;
     const name=k==='x'?t('chipX'):k==='y'?t('chipY'):P[k][LANG];
     chips.append(el('button',{type:'button',text:name,onclick:()=>{if(S.fields.length>=40)return;S.fields.push(q(k,S.flang,k==='name'));buildQs();changed();const ins=$('qs').lastElementChild?.querySelector('input');ins&&ins.focus();ins&&P[k].custom&&ins.select()}}));
   });
