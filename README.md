@@ -28,3 +28,7 @@ At the top of `tools/build.py`:
 - `ANALYTICS_TOKEN`: Cloudflare Web Analytics token (empty adds no analytics)
 
 Run `python3 tools/build.py` after changing them. The privacy page is built from `tools/parts/privacy.html`.
+
+## License
+
+Free to use, copy, host and embed, as long as the visible "Made by Dunong" credit stays and the tools are not sold. See `LICENSE`.
