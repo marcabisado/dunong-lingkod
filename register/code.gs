@@ -1,6 +1,6 @@
 /**
  * @OnlyCurrentDoc
- * Registration Form · Made by Dunong · https://lingkod.dunong.org/register/
+ * Registration Form · Made by Dunong · https://agapay.dunong.org/register/
  * Paste all of this in Extensions > Apps Script of your Google Sheet,
  * then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  * Each event gets its own tab. Answers go straight into this sheet only.

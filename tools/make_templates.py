@@ -28,11 +28,11 @@ HOW = [
   '4. Photo permission: Yes o No kung puwedeng i-post ang kanilang litrato.',
   '',
   'Para gamitin sa Google Sheets: sa drive.google.com, i-click ang New › File upload, piliin ang file na ito, tapos buksan.',
-  'Para gumawa ng IDs, certificates o raffle: sa Google Sheets, i-click ang File › Download › Microsoft Excel, tapos i-import ang file sa ID Maker, Certificate Maker o Raffle Draw sa lingkod.dunong.org. Kusang makikita ang Full name at Class.',
+  'Para gumawa ng IDs, certificates o raffle: sa Google Sheets, i-click ang File › Download › Microsoft Excel, tapos i-import ang file sa ID Maker, Certificate Maker o Raffle Draw sa agapay.dunong.org. Kusang makikita ang Full name at Class.',
   '',
   'Ingatan ang listahan: i-share lang sa workers na kailangan ito, at burahin kapag tapos na ang event.',
   '',
-  'Libreng template mula sa Dunong Agapay · lingkod.dunong.org · Made by Dunong',
+  'Libreng template mula sa Dunong Agapay · agapay.dunong.org · Made by Dunong',
 ]
 for key, c in SETS.items():
     wb = Workbook(); ws = wb.active; ws.title = 'List'

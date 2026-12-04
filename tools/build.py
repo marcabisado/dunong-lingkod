@@ -4,7 +4,7 @@ Run from the repository root:  python3 tools/build.py
 To add a certificate type, add an entry to TYPES and run again."""
 import json, html, os
 
-B = 'https://lingkod.dunong.org'
+B = 'https://agapay.dunong.org'
 TODAY = '2026-12-04'
 TODAY_LONG = 'December 4, 2026'
 

@@ -1,6 +1,6 @@
 # Dunong Agapay
 
-Free tools for churches and ministries, live at https://lingkod.dunong.org
+Free tools for churches and ministries, live at https://agapay.dunong.org
 
 ## Certificate Maker
 
