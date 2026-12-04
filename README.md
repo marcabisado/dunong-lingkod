@@ -15,6 +15,8 @@ After changing either file, run `python3 tools/build.py` from this folder. It re
 
 `raffle/index.html` is one hand-written page (no build step for its content). It holds the app, its SEO text and the Dunong sites strip. `tools/build.py` only fills its footer and analytics markers and lists it in `sitemap.xml`, so still run the build after changing site settings.
 
+TV screen: the "TV screen" button opens the same page with `#tv` in a second window. The two windows talk through a BroadcastChannel (`raffle-draw-sync`): the control window picks each winner and sends it, the TV window only shows it and plays the sounds.
+
 ## Dunong sites strip
 
 The "Bahagi ng Dunong" block just before `</body>` (between `<!-- dunong-family -->` comments) links Balitang Panalo, Dunong Basa and Dunong Lingkod. The same block is on all three sites; change it in all three repos together. Here it lives in `tools/template.html`, `index.html` and `raffle/index.html`, so rerun `python3 tools/build.py` after editing.

@@ -20,10 +20,10 @@
    PICTURE: the draw itself — wheel, reel or flashing name — filling each panel.
    COLOUR+TYPE: evergreen night, Dunong Lingkod gold #e3c786, carol red; Cinzel titles, Outfit names.
    LAYOUT: 1–3 panels side by side filling the TV; stacked on phones. */
-:root{color-scheme:dark;--bg:#0b2419;--bg2:#123526;--gold:#e3c786;--red:#c0303a;--ink:#f6efdd;--mut:#b6c6b9;--line:rgba(227,199,134,.3)}
+:root{color-scheme:dark;--bg:#0b2419;--hi:#1f5b40;--won:#21684a;--bg2:#123526;--gold:#e3c786;--red:#c0303a;--ink:#f6efdd;--mut:#b6c6b9;--line:rgba(227,199,134,.3)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;
- background:radial-gradient(1200px 600px at 50% -10%,#1f5b40 0%,transparent 70%),radial-gradient(2px 2px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 78% 12%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 70%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 64%,#fff5 50%,transparent 51%),var(--bg)}
+ background:radial-gradient(1200px 600px at 50% -10%,var(--hi) 0%,transparent 70%),radial-gradient(2px 2px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 78% 12%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 70%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 64%,#fff5 50%,transparent 51%),var(--bg)}
 button{font:inherit;cursor:pointer}
 .app{height:100vh;height:100dvh;display:flex;flex-direction:column}
 body.stage{overflow:hidden}body.stage .below{display:none}
@@ -58,7 +58,8 @@ body.stage .top{display:none}body.stage .fsx{display:flex}
  <div class="seg" role="group" aria-label="How many draws side by side"><button data-n="1">1 draw</button><button data-n="2">2 draws</button><button data-n="3">3 draws</button></div>
  <button class="btn pri" id="all">Draw all</button>
  <button class="btn" id="setup">Names &amp; setup</button>
- <button class="btn" id="sounds">Sounds</button>
+ <button class="btn" id="sounds">Look &amp; sounds</button>
+ <button class="btn" id="tvb" title="Open a second window for the TV and keep the controls here">TV screen <span class="tvst" id="tvst"></span></button>
  <button class="btn" id="fs">Full screen</button>
 </header>
 <div class="fsx"><button class="btn pri" id="fsall" title="Draw all (Space)">Draw all</button><button class="btn" id="fsx" title="Exit full screen (F)">Exit full screen</button></div>
@@ -89,7 +90,7 @@ body.stage .evt{display:block}
 .go[disabled]{opacity:.45;cursor:default}
 .wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:30px;max-height:clamp(30px,9vh,120px);overflow:hidden}
 .chip{padding:3px 12px;border-radius:999px;background:rgba(192,48,58,.35);border:1px solid rgba(255,255,255,.15);font-size:clamp(13px,.95vw,20px);white-space:nowrap}
-.won{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5%;background:radial-gradient(circle at 50% 42%,#21684a 0%,#0e2e20 62%,#0a2118 100%);animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
+.won{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5%;background:radial-gradient(circle at 50% 42%,var(--won) 0%,var(--bg) 72%);animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
 .won[hidden]{display:none}
 .wg{font:800 clamp(18px,2.1vw,48px) Cinzel,serif;color:var(--gold);margin:0}
 .wn{width:100%;font-weight:800;line-height:1.02;color:#fff;overflow-wrap:normal;text-shadow:0 4px 30px rgba(227,199,134,.55);margin:3% 0}
@@ -100,11 +101,12 @@ body.stage .evt{display:block}
 </style>
 <main id="stage" aria-live="polite"></main>
 <canvas id="cf" aria-hidden="true"></canvas>
+<div id="tvgo" role="button" tabindex="0"><div><h2>TV screen</h2><p>Move this window to the TV (drag it there, or press Windows/Command + Shift + Arrow), then click anywhere here to go full screen. The draws are controlled from the other window.</p></div></div>
 
 <style>
 .mod{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:12px}
 .mod[hidden]{display:none}
-.sheet{width:min(880px,100%);max-height:94dvh;overflow:auto;background:#10301f;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,30px)}
+.sheet{width:min(880px,100%);max-height:94dvh;overflow:auto;background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.05)),var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,30px)}
 .sh{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .sh h2{font:800 26px Cinzel,serif;color:var(--gold);margin:0;flex:1}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
@@ -124,6 +126,19 @@ textarea{min-height:230px;resize:vertical;line-height:1.45}
 .res ol{margin:0;padding-left:1.4em}.res li{padding:4px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .res li small{color:var(--mut)}
 .lnk{background:none;border:0;color:var(--gold);text-decoration:underline;min-height:32px;padding:0 4px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:6px 0 10px}
+.sw button{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);font-weight:600;text-align:left}
+.sw button[aria-pressed=true]{border-color:var(--gold);background:rgba(227,199,134,.14)}
+.sw i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.sw label{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);font-weight:600;cursor:pointer}
+.sw label.on{border-color:var(--gold);background:rgba(227,199,134,.14)}
+.sw input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer}
+.tvst{font-size:14px;color:var(--mut)}.tvst.on{color:#9fe0b4}
+#tvgo{position:fixed;inset:0;z-index:40;display:none;place-items:center;text-align:center;padding:6vw;background:rgba(0,0,0,.78);cursor:pointer}
+body.tv #tvgo.show{display:grid}
+#tvgo h2{font:800 clamp(28px,4vw,64px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 16px}#tvgo p{font-size:clamp(16px,1.8vw,30px);margin:0 auto;max-width:30em}
+body.tv .top,body.tv .fsx,body.tv .pb,body.tv .won .btn,body.tv .below{display:none!important}
+body.tv{overflow:hidden;cursor:none}body.tv #tvgo{cursor:pointer}
 .fair{margin-top:20px;padding:14px 16px;border-radius:14px;background:rgba(227,199,134,.08);border:1px solid var(--line);font-size:15px}
 </style>
 <div class="mod" id="mod" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -179,8 +194,18 @@ const DEF={title:'Christmas Party '+new Date().getFullYear(),
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.groups)||S.groups.length!==3)S=JSON.parse(JSON.stringify(DEF));
-S.snd=Object.assign({},DEF.snd,S.snd||{});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+S.snd=Object.assign({},DEF.snd,S.snd||{});if(!S.bg)S.bg='evergreen';
+const TV=location.hash==='#tv';
+const ch=('BroadcastChannel' in window)?new BroadcastChannel('raffle-draw-sync'):null;
+const send=m=>{try{if(ch)ch.postMessage(m)}catch(e){}};
+let tvSeen=0,stT=0;const tvOn=()=>!TV&&Date.now()-tvSeen<6000;
+const save=()=>{if(TV)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(stT);stT=setTimeout(()=>send({t:'state',S}),150)};
+const quiet=()=>tvOn();   // with a TV window open, sounds play from the TV window only
+const BGS={evergreen:['Evergreen','#0b2419','#1f5b40','#21684a'],red:['Christmas red','#2a080d','#7d1a26','#922634'],navy:['Midnight blue','#08142e','#1d3b78','#25478f'],
+ purple:['Royal purple','#1a0b2c','#4a2279','#5a2f8c'],brown:['Chocolate gold','#1d1209','#5c3e17','#6e4b1f'],teal:['Deep teal','#06232a','#14586a','#1a6a7d'],black:['Stage black','#050505','#262626','#2e2e2e']};
+function mix(h,t,a){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(t-v)*a));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function applyBg(){let b=BGS[S.bg];if(S.bg==='custom'&&/^#[0-9a-f]{6}$/i.test(S.bgc||''))b=['',S.bgc,mix(S.bgc,255,.22),mix(S.bgc,255,.28)];if(!b)b=BGS.evergreen;
+  const r=document.documentElement.style;r.setProperty('--bg',b[1]);r.setProperty('--hi',b[2]);r.setProperty('--won',b[3])}
 const G=id=>S.groups.find(g=>g.id===id);
 const active=()=>S.groups.filter(g=>g.on);
 const parse=g=>g.names.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
@@ -243,8 +268,9 @@ const WINS={
 
 /* ---------- stage ---------- */
 const stage=$('#stage');
+let sig='';const mkSig=()=>JSON.stringify([S.title,S.bg,S.bgc,S.groups.map(g=>[g.on,g.name,g.style,g.prize,g.names])]);
 function render(){
-  const gs=active();stage.style.setProperty('--n',Math.max(1,gs.length));
+  applyBg();sig=mkSig();const gs=active();stage.style.setProperty('--n',Math.max(1,gs.length));
   $('#all').hidden=$('#fsall').hidden=gs.length<2;
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===gs.length)));
   stage.innerHTML=`<p class="evt">${esc(S.title)}</p>`+(gs.length?gs.map(g=>`
@@ -307,9 +333,9 @@ function paintWheel(g){
   c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=8;c.fillStyle='#fff3cf';c.beginPath();c.moveTo(cx-pw,py);c.lineTo(cx+pw,py);c.lineTo(cx,py+ph);c.closePath();c.fill();c.strokeStyle='#8f7536';c.lineWidth=2;c.stroke();c.restore();
 }
 const TAU=2*Math.PI;
-function spinWheel(g,list,wi,dur){return new Promise(res=>{
+function spinWheel(g,list,wi,dur,o){return new Promise(res=>{
   const r=R[g.id];r.list=list;buildWheel(g);const n=list.length,a=TAU/n,start=r.rot;
-  const target=-(wi+.5)*a+(rfloat()-.5)*a*.7;
+  const target=-(wi+.5)*a+(o.jit-.5)*a*.7;
   const delta=(((target-start)%TAU)+TAU)%TAU,total=delta+TAU*Math.max(3,Math.round(dur/1000*.9));
   const t0=performance.now();let last=null;
   const step=now=>{const p=Math.min(1,(now-t0)/dur);r.rot=start+total*(1-Math.pow(1-p,4));paintWheel(g);
@@ -321,12 +347,12 @@ function rowFont(box,s){const rh=box.clientHeight/3;return Math.max(12,Math.min(
 function fillStrip(box,seq){const rh=box.clientHeight/3;box.style.setProperty('--rh',rh+'px');
   box.firstChild.innerHTML=seq.map(s=>`<div class="row" style="font-size:${rowFont(box,s)}px">${esc(s)}</div>`).join('')}
 function idleReel(g,box){const l=pool(g),s=box.firstChild;fillStrip(box,['',l.length?'? ? ?':'No names left','']);s.style.transform='none';s.children[1].classList.add('idle')}
-function spinReel(g,list,wi,dur){return new Promise(res=>{
-  const box=P(g.id).querySelector('.reel'),s=box.firstChild,L=Math.round(24+dur/1000*6),seq=[];
-  for(let i=0;i<L;i++)seq.push(list[rint(list.length)]);seq[L-2]=list[wi];fillStrip(box,seq);
+function reelSeq(list,wi,dur){const L=Math.round(24+dur/1000*6),seq=[];for(let i=0;i<L;i++)seq.push(rint(list.length));seq[L-2]=wi;return seq}
+function spinReel(g,list,wi,dur,o){return new Promise(res=>{
+  const box=P(g.id).querySelector('.reel'),s=box.firstChild,seq=o.seq.map(i=>list[i]),L=seq.length;fillStrip(box,seq);
   const rh=box.clientHeight/3,end=(L-3)*rh,t0=performance.now();let last=0;
   const step=now=>{const p=Math.min(1,(now-t0)/dur),y=end*(1-Math.pow(1-p,3));s.style.transform=`translateY(${-y}px)`;
-    const k=Math.floor(y/rh);if(k!==last){last=k;if(S.snd.ticks)tick()}
+    const k=Math.floor(y/rh);if(k!==last){last=k;if(S.snd.ticks&&!quiet())tick()}
     if(p<1)requestAnimationFrame(step);else{s.children[L-2].classList.add('hit');res()}};
   requestAnimationFrame(step)})}
 /* flash */
@@ -335,41 +361,75 @@ function spinFlash(g,list,wi,dur){return new Promise(res=>{
   const f=P(g.id).querySelector('.flash');f.classList.remove('idle','hit');const t0=performance.now();let next=0;
   const step=now=>{const p=Math.min(1,(now-t0)/dur);
     if(p>=1){f.textContent=list[wi];f.classList.add('hit');fitFlash(f);return res()}
-    if(now>=next){f.textContent=list[rint(list.length)];fitFlash(f);if(S.snd.ticks)tick();next=now+45+560*p*p*p}
+    if(now>=next){f.textContent=list[rint(list.length)];fitFlash(f);if(S.snd.ticks&&!quiet())tick();next=now+45+560*p*p*p}
     requestAnimationFrame(step)};
   requestAnimationFrame(step)})}
 const SPIN={wheel:spinWheel,reel:spinReel,flash:spinFlash};
 
 /* ---------- draw ---------- */
-function draw(id){
+function draw(id,m){
   const g=G(id),r=R[id],p=P(id);if(!g||!p||r.busy)return;
-  const list=pool(g);if(!list.length)return;
-  try{ac()}catch(e){}
+  if(TV&&!m)return;                                  // the TV window only follows the control window
+  const list=m?m.list:pool(g);if(!list.length)return;
+  if(!quiet())try{ac()}catch(e){}
   p.querySelector('.won').hidden=true;
-  const wi=rint(list.length),winner=list[wi];       // winner decided here, fairly, before any animation
+  const dur=S.snd.dur*1000;
+  // winner decided here, fairly, before any animation; the TV window receives the same result
+  const wi=m?m.wi:rint(list.length),winner=list[wi],o=m?m.o:{jit:rfloat(),seq:reelSeq(list,wi,dur)};
+  if(!TV)send({t:'draw',id,list,wi,o});
   r.busy=true;p.querySelector('.go').disabled=true;
-  const dur=S.snd.dur*1000;let drum={stop(){}};
-  try{if(AC)drum=DRUMS[S.snd.drum].run(dur/1000+.4)}catch(e){}
-  SPIN[g.style](g,list,wi,dur).then(()=>{try{drum.stop(true)}catch(e){}setTimeout(()=>reveal(g,winner),S.snd.drum==='none'?0:250)});
+  let drum={stop(){}};
+  try{if(AC&&!quiet())drum=DRUMS[S.snd.drum].run(dur/1000+.4)}catch(e){}
+  SPIN[g.style](g,list,wi,dur,o).then(()=>{try{drum.stop(true)}catch(e){}setTimeout(()=>reveal(g,winner),S.snd.drum==='none'?0:250)});
 }
 function reveal(g,winner){
   const r=R[g.id],p=P(g.id);
-  g.winners.push({n:winner,p:g.prize,t:Date.now(),rm:g.remove});save();
-  try{if(AC)WINS[S.snd.win].run()}catch(e){}
+  if(!TV){g.winners.push({n:winner,p:g.prize,t:Date.now(),rm:g.remove});save()}
+  try{if(AC&&!quiet())WINS[S.snd.win].run()}catch(e){}
   confetti();
   const o=p.querySelector('.won');o.querySelector('.wg').textContent=g.name+' winner';
   const wn=o.querySelector('.wn');wn.textContent=winner;o.querySelector('.wp').textContent=g.prize?'wins '+g.prize:'';
   o.hidden=false;fitName(wn,o);r.busy=false;info(g);p.querySelector('.go').disabled=true;
-  o.querySelector('[data-ok]').focus({preventScroll:true});
+  if(!TV)o.querySelector('[data-ok]').focus({preventScroll:true});
+  if(TV&&pend){const x=pend;pend=null;applyState(x)}
 }
 function fitName(el,box){
   const W=box.clientWidth*.9,H=box.clientHeight*.52;const lw=Math.max(...el.textContent.split(/\s+/).map(w=>w.length));let fs=Math.min(H*.48,W/Math.max(2.5,lw*.56));
   el.style.fontSize=fs+'px';let k=0;while((el.scrollWidth>el.clientWidth+1||el.scrollHeight>H)&&fs>16&&k++<40){fs*=.93;el.style.fontSize=fs+'px'}
 }
-function dismiss(id){const p=P(id);if(!p)return;const o=p.querySelector('.won');if(o.hidden)return;o.hidden=true;setupViz(G(id));info(G(id))}
+function dismiss(id){const p=P(id);if(!p)return;const o=p.querySelector('.won');if(!TV)send({t:'dismiss',id});if(o.hidden)return;o.hidden=true;setupViz(G(id));info(G(id))}
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ok]');if(!b)return;b.dataset.go?draw(b.dataset.go):dismiss(b.dataset.ok)});
 const drawAll=()=>active().forEach(g=>{dismiss(g.id);draw(g.id)});
 $('#all').onclick=drawAll;$('#fsall').onclick=drawAll;
+/* ---------- TV screen (second window, like Quelea's output display) ---------- */
+let pend=null;
+function applyState(x){
+  if(S.groups.some(g=>R[g.id].busy)){pend=x;return}
+  S=x;S.groups.forEach(g=>{if(!R[g.id])R[g.id]={busy:false,rot:0}});
+  if(mkSig()!==sig)render();else active().forEach(info);
+}
+if(ch)ch.onmessage=e=>{const m=e.data||{};
+  if(TV){if(m.t==='state')applyState(m.S);else if(m.t==='draw')draw(m.id,m);else if(m.t==='dismiss')dismiss(m.id);else if(m.t==='snd'){try{ac();m.k==='win'?WINS[S.snd.win].run():(()=>{const d=DRUMS[S.snd.drum].run(3);setTimeout(()=>d.stop(true),3000)})()}catch(x){}}}
+  else if(m.t==='hello'||m.t==='ping'){const was=tvOn();tvSeen=Date.now();if(m.t==='hello')send({t:'state',S});if(!was)tvUI()}
+  else if(m.t==='bye'){tvSeen=0;tvUI()}};
+function tvUI(){const st=$('#tvst');if(!st)return;const on=tvOn();st.textContent=on?'· connected':'';st.classList.toggle('on',on)}
+if(TV){
+  document.body.classList.add('stage','tv');const go=$('#tvgo');go.classList.add('show');
+  const start=()=>{try{ac()}catch(e){}go.classList.remove('show');try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+  go.onclick=start;go.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')start()};
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)go.classList.add('show')});
+  send({t:'hello'});setInterval(()=>send({t:'ping'}),2000);addEventListener('pagehide',()=>send({t:'bye'}));
+}else{
+  setInterval(tvUI,2000);
+  $('#tvb').onclick=async()=>{
+    if(!ch){$('#tvst').textContent='· not supported in this browser';return}
+    let f='popup,width=1280,height=720';
+    try{if('getScreenDetails' in window){const d=await getScreenDetails();const x=d.screens.find(s=>s!==d.currentScreen);if(x)f=`popup,left=${x.availLeft},top=${x.availTop},width=${x.availWidth},height=${x.availHeight}`}}catch(e){}
+    let w=null;try{w=window.open(location.pathname+location.search+'#tv','raffle-tv',f)}catch(e){}
+    if(!w)$('#tvst').textContent='· pop-up blocked: allow pop-ups, or open this page with #tv at the end in a new window';
+  };
+}
+
 document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b||S.groups.some(g=>R[g.id].busy))return;
   const n=+b.dataset.n;S.groups.forEach((g,i)=>g.on=i<n);save();render()};
 
@@ -394,10 +454,11 @@ function toggleFS(){
   setTimeout(()=>active().forEach(g=>{const o=P(g.id).querySelector('.won');if(!o.hidden)fitName(o.querySelector('.wn'),o)}),300);
 }
 $('#fs').onclick=toggleFS;$('#fsx').onclick=toggleFS;
-let wasFS=false;document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)wasFS=true;else if(wasFS){wasFS=false;document.body.classList.remove('stage')}});
+let wasFS=false;document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)wasFS=true;else if(wasFS&&!TV){wasFS=false;document.body.classList.remove('stage')}});
 
 /* ---------- keyboard: Space/Enter = draw all or next, 1-3 = that draw, F = full screen ---------- */
 document.addEventListener('keydown',e=>{
+  if(TV){if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}return}
   if(!$('#mod').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   const gs=active();
   if(e.key==='f'||e.key==='F'){toggleFS();return}
@@ -412,7 +473,7 @@ const ti=$('#title');ti.value=S.title;ti.oninput=()=>{S.title=ti.value;save();co
 
 /* ---------- setup dialog ---------- */
 const mod=$('#mod'),pane=$('#pane'),tabs=$('#tabs');let tab='a';
-const TABS=()=>[...S.groups.map(g=>[g.id,g.name+(g.on?'':' (off)')]),['snd','Sounds & timing'],['res','Winners']];
+const TABS=()=>[...S.groups.map(g=>[g.id,g.name+(g.on?'':' (off)')]),['snd','Look & sounds'],['res','Winners']];
 function openSetup(t){if(active().some(g=>R[g.id].busy))return;tab=t||tab;mod.hidden=false;drawSetup();$('#close').focus()}
 function closeSetup(){mod.hidden=true;save();render()}
 $('#setup').onclick=()=>openSetup(tab==='snd'?'a':tab);$('#sounds').onclick=()=>openSetup('snd');$('#close').onclick=closeSetup;
@@ -461,6 +522,10 @@ function drawSetup(){
   }else if(tab==='snd'){
     const opt=(o,v)=>Object.entries(o).map(([k,x])=>`<option value="${k}" ${k===v?'selected':''}>${x.label}</option>`).join('');
     pane.innerHTML=`
+    <p class="f" style="margin:0">Background color</p>
+    <div class="sw" id="bgs">${Object.entries(BGS).map(([k,b])=>`<button data-bg="${k}" aria-pressed="${S.bg===k}"><i style="background:radial-gradient(circle at 50% 30%,${b[2]},${b[1]})"></i>${b[0]}</button>`).join('')}
+     <label class="${S.bg==='custom'?'on':''}" id="bgcl"><input type="color" id="bgc" value="${/^#[0-9a-f]{6}$/i.test(S.bgc||'')?S.bgc:'#3a1f4f'}"> Your own color</label></div>
+    <p class="note" style="margin-bottom:18px">Darker colors look best on a TV and keep the white names easy to read.</p>
     <div class="grid2">
      <div><label class="f">Drum roll<select id="d-drum">${opt(DRUMS,S.snd.drum)}</select></label>
       <div class="tools"><button class="btn" id="t-drum">Play drum roll</button></div>
@@ -475,14 +540,17 @@ function drawSetup(){
      <label class="f">Volume<input type="range" id="d-vol" min="0" max="1" step=".05" value="${S.snd.vol}" style="width:100%;min-height:44px;accent-color:#e3c786"></label>
     </div>
     <p class="note">All sounds are made inside the app, so it works even with no internet once the page is open. Connect the laptop or phone to the church sound system for the best effect.</p>`;
+    $('#bgs').onclick=e=>{const b=e.target.closest('[data-bg]');if(!b)return;S.bg=b.dataset.bg;applyBg();save();
+      pane.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#bgcl').classList.remove('on')};
+    $('#bgc').oninput=e=>{S.bg='custom';S.bgc=e.target.value;applyBg();save();pane.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed','false'));$('#bgcl').classList.add('on')};
     $('#d-drum').onchange=e=>{S.snd.drum=e.target.value;if(e.target.value==='ticks')S.snd.ticks=true;save()};
     $('#d-win').onchange=e=>{S.snd.win=e.target.value;save()};
     $('#d-tick').onchange=e=>{S.snd.ticks=e.target.checked;save()};
     $('#d-dur').oninput=e=>{S.snd.dur=+e.target.value;$('#o-dur').textContent=S.snd.dur;save()};
     $('#d-vol').oninput=e=>{S.snd.vol=+e.target.value;if(M)M.gain.value=S.snd.vol;save()};
     let tst=null;
-    $('#t-drum').onclick=()=>{try{ac();if(tst){tst.stop(false)}const d=DRUMS[S.snd.drum].run(3);tst=d;setTimeout(()=>{d.stop(true);if(tst===d)tst=null},3000)}catch(e){}};
-    $('#t-win').onclick=()=>{try{ac();WINS[S.snd.win].run()}catch(e){}};
+    $('#t-drum').onclick=()=>{if(quiet()){send({t:'snd',k:'drum'});return}try{ac();if(tst){tst.stop(false)}const d=DRUMS[S.snd.drum].run(3);tst=d;setTimeout(()=>{d.stop(true);if(tst===d)tst=null},3000)}catch(e){}};
+    $('#t-win').onclick=()=>{if(quiet()){send({t:'snd',k:'win'});return}try{ac();WINS[S.snd.win].run()}catch(e){}};
     const load=(k,id,sel)=>$(id).onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{custom[k]=rd.result;S.snd[k]='custom';
       let kept=true;try{localStorage.setItem(KEY+'-'+k,rd.result)}catch(x){kept=false}
       save();$('#n-'+k).textContent=kept?`“${f.name}” loaded and remembered on this device.`:`“${f.name}” loaded for this session (too big to remember).`;$(sel).value='custom'};rd.readAsDataURL(f)};
