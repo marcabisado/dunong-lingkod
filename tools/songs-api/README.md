@@ -16,6 +16,8 @@ That address is set in `songs/index.html` (`window.SONGS_API`) and used by `song
 
 ## Updating the code later
 
+The worker code changed on December 6, 2026 (leading, Google Docs import, song order). If you set it up before then, paste the new `worker.js` once. The new `live` table is made by itself.
+
 Open the worker › Edit code, paste the new `worker.js`, Deploy. Data stays in D1.
 
 ## Or with Wrangler (command line)
@@ -40,5 +42,7 @@ npx wrangler deploy
 - `shares`: read-only links. `set` = one setlist (`/songs/live/#SID`), `book` = all songs.
 - `files`: PDFs in pieces of up to 1.5 MB (6 MB per PDF at most). Bigger PDFs stay on the device that added them.
 - `rate`: at most 20 new teams per internet address per day.
+- `live`: the song and section the leader is on, per setlist link. Followers wait for a change for up to about 25 seconds per request, checking every 2 seconds, and only while the leader is leading.
+- `/api/gdoc` fetches a Google Doc that is shared as "anyone with the link" (as .docx, up to 8 MB) so the app can import it. Nothing is stored.
 
 Free plan limits (checked December 2026): D1 allows 500 MB per database (5 GB per account), 5 million row reads and 100,000 row writes a day; since September 2026 queries simply fail for the rest of the day (until 8 AM Manila time) once a daily limit is reached. Workers allow 100,000 requests a day. Song text is small (a few thousand songs fit in a few MB); PDFs are what fill the 500 MB, so if many teams attach PDFs, watch the database size or move PDFs to R2 later. Each device checks for changes once a minute while the app is open and on screen, and the setlist link checks once a minute while open, so this covers many churches. Check the D1 and Workers usage pages in the dashboard now and then.

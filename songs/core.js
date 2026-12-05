@@ -117,6 +117,7 @@ function parse(body){
       let k=d[1].toLowerCase();k=DIR_ALIAS[k]||k;const v=(d[2]||'').trim();
       if(['title','subtitle','artist','key','capo','tempo','time','copyright','ccli','album','year'].includes(k)){if(!(k in meta))meta[k]=v;continue}
       if(k==='comment'){lines.push({type:'comment',text:v});continue}
+      if(k==='chorus'||k==='repeat'){lines.push({type:'repeat',label:v||'Chorus'});continue}
       let m;
       if((m=/^start_of_(\w+)$/.exec(k))){
         if(m[1]==='tab'){tab=true;if(v)lines.push({type:'section',label:v});continue}
@@ -155,6 +156,65 @@ function guessKey(body){
   return KEYS[best];
 }
 
+
+/* ---------- arrangements: the order of sections ---------- */
+const SEC_ABBR=[[/^pre-?\s*chorus|^pre$/,'pc'],[/^post-?\s*chorus/,'poc'],[/^(verse|berso)/,'v'],[/^(chorus|koro|refrain)/,'c'],[/^(bridge|tulay)/,'b'],[/^(intro|panimula)/,'i'],[/^(outro|ending|end|pangwakas|coda|koda)/,'o'],[/^tag/,'t'],[/^(instrumental|inst|solo|interlude|break|riff|turnaround|vamp)/,'in'],[/^hook/,'h'],[/^channel/,'ch']];
+function secKey(label){
+  let t=String(label||'').toLowerCase().replace(/[\[\]():.]/g,' ').replace(/\b(x\s*\d+|\d+\s*x|repeat.*)$/,'').trim();
+  const m=/^([a-z\- ]*?[a-z])\s*(\d+|[ivx]+)?$/.exec(t);if(!m)return t.replace(/\s+/g,'');
+  let w=m[1].trim(),n=m[2]||'';
+  if(/^[ivx]+$/.test(n))n=String({i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10}[n]||n);
+  for(const [re,ab] of SEC_ABBR)if(re.test(w))return ab+n;
+  /* already short like v1, c, b2, pc */
+  const s=/^(pc|poc|in|ch|[vcbiot h])$/.exec(w.replace(/\s/g,''));if(s)return s[1].trim()+n;
+  return w.replace(/\s+/g,'')+n;
+}
+/* split a body into blocks: [{label,key,text}] (text keeps its own label line) */
+function sections(body){
+  const L=String(body||'').replace(/\r\n?/g,'\n').split('\n');const out=[];let cur={label:'',key:'',lines:[]};
+  const push=()=>{if(cur.lines.some(l=>l.trim())||cur.label)out.push({label:cur.label,key:cur.key,text:cur.lines.join('\n').replace(/\n+$/,''),empty:!cur.lines.slice(cur.label?1:0).some(l=>l.trim())})};
+  let inBlock=false;
+  for(const l of L){
+    const d=/^\s*\{\s*(start_of_\w+|so[cvb])\s*(?::\s*(.*?))?\s*\}\s*$/i.exec(l);
+    if(d){push();const kind=/c$|chorus/i.test(d[1])?'Chorus':/b$|bridge/i.test(d[1])?'Bridge':'Verse';const lab=d[2]||kind;cur={label:lab,key:secKey(lab),lines:[l]};inBlock=true;continue}
+    if(/^\s*\{\s*(end_of_\w+|eo[cvb])\s*\}\s*$/i.test(l)){cur.lines.push(l);inBlock=false;continue}
+    if(!inBlock&&isSection(l)){push();const lab=cleanSection(l);cur={label:lab,key:secKey(lab),lines:[l]};continue}
+    cur.lines.push(l);
+  }
+  push();return out;
+}
+/* list of distinct sections for buttons: [{key, label}] */
+function sectionList(body){const seen=new Set(),r=[];for(const s of sections(body)){if(!s.key||s.empty||seen.has(s.key))continue;seen.add(s.key);r.push({key:s.key,label:s.label})}return r}
+function abbr(key){return String(key||'').toUpperCase()}
+/* opts.compact: repeated sections show their name only */
+function arrange(body,flow,opts){
+  opts=opts||{};const secs=sections(body);
+  const byKey={};for(const s of secs)if(s.key&&!s.empty&&!byKey[s.key])byKey[s.key]=s;
+  const find=k=>{if(byKey[k])return byKey[k];
+    if(!/\d$/.test(k)){const c=Object.keys(byKey).filter(x=>x.replace(/\d+$/,'')===k);if(c.length)return byKey[c[0]]}
+    else{const b=k.replace(/\d+$/,'');if(byKey[b]&&!Object.keys(byKey).some(x=>x!==b&&x.replace(/\d+$/,'')===b))return byKey[b]}
+    return null};
+  const out=[],shown=new Set();
+  const emit=(s,strip)=>{if(opts.compact&&shown.has(s.key))out.push('{repeat: '+s.label+'}');else out.push(strip?s.text.replace(/^\s*\{\s*chorus\s*(?::[^}]*)?\}\s*$/gim,'').replace(/\n+$/,''):s.text);shown.add(s.key)};
+  const toks=String(flow||'').trim()?String(flow).replace(/[,>→|;]+/g,' ').split(/\s+/).filter(Boolean):null;
+  if(toks){
+    for(const t0 of toks){
+      let t=t0,n=1;const m=/^(.*?)(?:[x×*](\d+)|\((\d+)\))$/i.exec(t0);if(m&&m[1]){t=m[1];n=+(m[2]||m[3])}
+      const s=find(secKey(t));if(!s)continue;for(let i=0;i<Math.min(n,8);i++)emit(s,true);
+    }
+    if(out.length)return out.join('\n\n')+'\n';
+  }
+  /* no order: fill in sections that are only named again, and {chorus} */
+  let lastChorus=null;
+  for(const s of secs){
+    if(s.empty&&s.key){const f=find(s.key);if(f&&f!==s){emit(f);continue}}
+    let t=s.text;
+    t=t.replace(/^\s*\{\s*chorus\s*(?::\s*(.*?))?\s*\}\s*$/gim,(m0,lab)=>lastChorus&&!opts.compact?'\n'+lastChorus.text+'\n':'{repeat: '+(lab||(lastChorus&&lastChorus.label)||'Chorus')+'}');
+    if(/^c/.test(s.key))lastChorus=s;
+    if(s.key)shown.add(s.key);out.push(t);
+  }
+  return out.join('\n\n').replace(/\n{3,}/g,'\n\n')+'\n';
+}
 /* ---------- render ---------- */
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 /* opts: {st, flats, chords(bool), nums(bool), key (sounding key, for numbers), capo} */
@@ -174,6 +234,8 @@ function render(body,o){
     const l=lines[i];
     if(l.type==='section'){start(l.label,l.kind||(/chorus|koro|refrain/i.test(l.label)?'chorus':''));continue}
     if(l.type==='blockend'){close();continue}
+    if(l.type==='repeat'){close();h+='<div class="sec rep'+(/chorus|koro|refrain/i.test(l.label)?' chorus':'')+'"><div class="lbl">'+esc(l.label)+' <span aria-hidden="true">↺</span></div></div>';continue}
+    if(l.type==='empty'&&!open)continue;
     if(!open)start('','');
     if(l.type==='empty'){
       /* a blank line ends a block; the next lines start a new one */
@@ -203,6 +265,7 @@ function lyricsText(body){
     if(l.type==='section'){if(out.length&&out[out.length-1]!=='')out.push('');out.push(l.label.toUpperCase());continue}
     if(l.type==='empty'){if(out.length&&out[out.length-1]!=='')out.push('');continue}
     if(l.type==='comment'){out.push('('+l.text+')');continue}
+    if(l.type==='repeat'){if(out.length&&out[out.length-1]!=='')out.push('');out.push('('+l.label.toUpperCase()+')');continue}
     if(l.type==='lyric'||l.type==='text')out.push(l.segs.map(s=>s.t).join('').replace(/\s+/g,' ').trim());
   }
   return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
@@ -214,6 +277,7 @@ function chordSheetText(body,o){
     if(l.type==='section'){if(out.length&&out[out.length-1]!=='')out.push('');out.push(l.label+':');continue}
     if(l.type==='empty'){out.push('');continue}
     if(l.type==='comment'){out.push('('+l.text+')');continue}
+    if(l.type==='repeat'){out.push('('+l.label+')');continue}
     if(l.type==='tab'){out.push(l.text);continue}
     if(l.type==='chords'){out.push(l.segs.map(s=>s.c?chordText(s.c,o):s.t.trim()).filter(Boolean).join('  '));continue}
     if(l.type==='text'){out.push(l.segs.map(s=>s.t).join(''));continue}
@@ -228,6 +292,19 @@ function chordSheetText(body,o){
 }
 
 /* ---------- PDF text → song ---------- */
+/* where each character of a text piece starts, using real letter widths when a canvas is available */
+let MCTX=null;
+function charStarts(str,w,font){
+  const n=str.length,out=new Array(n);
+  try{
+    if(!MCTX&&typeof document!=='undefined'){MCTX=document.createElement('canvas').getContext('2d')}
+    if(MCTX){const bold=/bold|black|heavy/i.test(font||'');const serif=/times|serif|georgia|roman/i.test(font||'')&&!/sans/i.test(font||'');const mono=/courier|mono|consol/i.test(font||'');
+      MCTX.font=(bold?'bold ':'')+'100px '+(mono?'Courier New, monospace':serif?'Times New Roman, serif':'Arial, Helvetica, sans-serif');
+      const ws=[];let tot=0;for(let k=0;k<n;k++){const cw=MCTX.measureText(str[k]).width;ws.push(cw);tot+=cw}
+      const sc=tot>0?w/tot:0;let x=0;for(let k=0;k<n;k++){out[k]=x;x+=ws[k]*sc}return out}
+  }catch(e){}
+  const cw=w/Math.max(1,n);for(let k=0;k<n;k++)out[k]=cw*k;return out;
+}
 /* items: pdf.js text items of one or more pages, each {str, transform, width, height, fontName}, page (number) */
 function pdfToSong(pages){
   /* 1. lines from positioned text */
@@ -269,13 +346,15 @@ function pdfToSong(pages){
       const cw=it.w/Math.max(1,it.s.length);
       if(endX!=null){const gap=it.x-endX;const sp=Math.max(gap>cw*0.3?1:0,Math.round(gap/Math.max(cw,1)));if(sp)s+=' '.repeat(Math.min(sp,60))}
       else if(!s&&it.x>0){/* leading space is ignored */}
-      for(let k=0;k<it.s.length;k++){map.push([it.x+cw*k,s.length]);s+=it.s[k]}
+      const pos=charStarts(it.s,it.w,it.font);for(let k=0;k<it.s.length;k++){map.push([it.x+pos[k],s.length]);s+=it.s[k]}
       endX=it.x+it.w;
     }
     r.text=s.replace(/\s+$/,'');r.map=map;r.x0=r.items[0].x;
   }
   const chordRow=r=>isChordLine(r.text);
-  const idxAt=(r,x)=>{let best=r.text.length;for(const [mx,ci] of r.map){if(mx>=x-1){best=ci;break}}return best};
+  const idxAt=(r,x)=>{/* the character that starts nearest to the chord; past the end of the line, the end */
+    if(!r.map.length)return 0;const last=r.map[r.map.length-1];if(x>last[0]+(r.items[r.items.length-1].w/Math.max(1,r.items[r.items.length-1].s.length))*1.2)return r.text.length;
+    let best=0,bd=1e9;for(const [mx,ci] of r.map){const d=Math.abs(mx-x);if(d<bd-0.01){bd=d;best=ci}}return best};
   /* 3. title, artist, key, footer */
   const p1=all.filter(r=>r.page===0);
   let title='',artist='',key='',tempo='',time='',notes=[],used=new Set();
@@ -304,7 +383,7 @@ function pdfToSong(pages){
   const rows=all.filter(r=>!used.has(r));
   for(let i=0;i<rows.length;i++){
     const r=rows[i];
-    if(prev&&(r.page!==prev.page||prev.y-r.y>prev.size*2.1||r.y>prev.y+2))body.push('');
+    if(prev&&(r.page!==prev.page||prev.y-r.y>prev.size*2.1||r.y>prev.y+2)&&!(body.length&&/:$/.test(body[body.length-1])&&isSection(body[body.length-1])))body.push('');
     if(chordRow(r)){
       const n=rows[i+1];
       if(n&&n.page===r.page&&r.y-n.y>0&&r.y-n.y<r.size*2.2&&n.text.trim()&&!chordRow(n)&&!isSection(n.text)){
@@ -328,5 +407,5 @@ function pdfToSong(pages){
 }
 
 G.Chords={KEYS,MKEYS,SHARP,FLAT,parseChord,isChord,isChordLine,transposeChord,transposeKey,semis,useFlats,keyRoot,isMinorKey,nashville,
-  toChordPro,parse,render,lyricsText,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
+  toChordPro,parse,render,lyricsText,arrange,sections,sectionList,secKey,abbr,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
 })(typeof window!=='undefined'?window:globalThis);

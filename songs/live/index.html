@@ -14,7 +14,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffdf8,#121009);--ink:light-dark(#241e10,#f6f0e2);--soft:light-dark(#6f6450,#b9ad94);--line:light-dark(#ece2c9,#352d1d);--card:light-dark(#fff,#1c1810);--mat:light-dark(#e3c786,#4a3b17);--chord:light-dark(#b5501b,#f0a35e);--fs:22px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
@@ -43,6 +43,8 @@ main{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 30px}
 .bar button{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;padding:0 10px}
 .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .msg{padding:40px 10px;text-align:center;color:var(--soft)}
+.lead[hidden]{display:none}.lead{margin:8px calc(-1 * max(4vw,14px)) -8px;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#b3202c;color:#fff;padding:6px max(4vw,14px);font-size:14.5px;font-weight:600}.lead button{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;min-height:34px;padding:0 12px;font-weight:600;cursor:pointer}.lead.off{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}.lead.off button{color:var(--ink);border-color:var(--line)}
+.sec.cur{background:light-dark(#fff3cf,#3a2e12);box-shadow:0 0 0 6px light-dark(#fff3cf,#3a2e12);border-radius:4px}
 .upd{position:fixed;top:calc(80px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:20;background:#241e10;color:#fbf3dc;padding:8px 14px;border-radius:10px;font-size:14px}
 .search{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;margin:12px 0}
 .list{list-style:none;padding:0;margin:0}.list li{border-bottom:1px solid var(--line)}.list a{display:flex;gap:10px;padding:12px 2px;text-decoration:none}.list a span{flex:1;font-weight:600}.list small{color:var(--soft)}
@@ -53,7 +55,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}foot
 </style>
 </head>
 <body>
-<header><h1 id="h1">…</h1><p id="hp"></p><nav class="chips" id="chips" aria-label="Songs"></nav></header>
+<header><h1 id="h1">…</h1><p id="hp"></p><nav class="chips" id="chips" aria-label="Songs"></nav><div class="lead" id="lead" hidden><span id="leadt"></span><button type="button" id="leadb"></button></div></header>
 <main id="m"><p class="msg" id="msg">Loading songs…</p></main>
 <div class="bar" role="toolbar">
   <button type="button" data-a="sm" aria-label="Smaller text">A−</button>
@@ -69,9 +71,9 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}foot
 const C=window.Chords,esc=C.esc,API=(window.SONGS_API||'https://songs-api.dunong.org');
 const $=s=>document.querySelector(s);
 const TX={en:{load:'Loading songs…',none:'This link is not working anymore. Ask your worship leader for a new link.',off:'No internet. Showing the songs saved on this phone.',offNone:'No internet, and these songs are not saved on this phone yet. Connect to the internet and open the link again.',
-  upd:'The songs were updated.',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',lang:'TL',app:'Awitan'},
+  upd:'The songs were updated.',fol:'Following the worship leader',stop:'Stop following',fol2:'Follow the leader',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',lang:'TL',app:'Awitan'},
  tl:{load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
-  upd:'Na-update ang songs.',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',lang:'EN',app:'Awitan'}};
+  upd:'Na-update ang songs.',fol:'Sinusundan ang worship leader',stop:'Huwag nang sundan',fol2:'Sundan ang leader',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',lang:'EN',app:'Awitan'}};
 let P={fs:22,chords:false,theme:'',lang:''};try{Object.assign(P,JSON.parse(localStorage.getItem('songs-live')||'{}'))}catch(e){}
 if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
 const T=(k,...a)=>{const v=TX[P.lang][k];return typeof v==='function'?v(...a):v};
@@ -81,7 +83,7 @@ function apply(){document.documentElement.style.setProperty('--fs',P.fs+'px');do
 function songHTML(s,i){
   const k=s.setKey||s.key||'';const st=s.key&&k?((C.semis(s.key,k)+6)%12)-6:0;
   const o={st,chords:P.chords,flats:k?C.useFlats(k):undefined};
-  return `<article class="song" id="s${i}"><h2>${esc(s.title)}</h2>${s.artist||(P.chords&&k)?`<p class="by">${esc(s.artist||'')}${P.chords&&k?` · ${T('key')} <span class="k">${esc(k)}</span>`:''}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="sheet">${C.render(s.body,o)}</div></article>`;
+  return `<article class="song" id="s${i}"><h2>${esc(s.title)}</h2>${s.artist||(P.chords&&k)?`<p class="by">${esc(s.artist||'')}${P.chords&&k?` · ${T('key')} <span class="k">${esc(k)}</span>`:''}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="sheet">${C.render(C.arrange(s.body,s.flow||''),o)}</div></article>`;
 }
 function draw(){
   apply();if(!DATA)return;
@@ -113,12 +115,37 @@ function msg(t){$('#m').innerHTML=`<p class="msg">${esc(t)}</p>`}
 async function inflate(b64){b64=b64.replace(/-/g,'+').replace(/_/g,'/');const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
   const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(bin);w.close();return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
 let lastUp=0;
+/* following the worship leader */
+let LIVE={v:0,on:false},FOL=true,looping=false;
+function leadBar(){const b=$('#lead');if(!LIVE.on||!DATA||DATA.kind!=='set'){b.hidden=true;return}b.hidden=false;b.classList.toggle('off',!FOL);$('#leadt').textContent=FOL?'● '+T('fol'):'';$('#leadb').textContent=FOL?T('stop'):T('fol2')}
+function applyLive(){
+  leadBar();if(!LIVE.on||!FOL||!DATA||DATA.kind!=='set')return;
+  let i=DATA.songs.findIndex(s=>s.id&&s.id===LIVE.song);if(i<0)i=LIVE.i||0;
+  const art=document.getElementById('s'+i);if(!art)return;
+  document.querySelectorAll('.sec.cur').forEach(x=>x.classList.remove('cur'));
+  const sec=LIVE.sec>=0?art.querySelectorAll('.sheet .sec')[LIVE.sec]:null;
+  if(sec)sec.classList.add('cur');
+  (sec||art).scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function liveLoop(){
+  if(looping)return;looping=true;
+  while(LIVE.on&&SID){
+    if(document.visibilityState!=='visible'){await new Promise(r=>setTimeout(r,3000));continue}
+    try{const r=await fetch(API+'/api/s/'+encodeURIComponent(SID)+'/live?v='+LIVE.v,{cache:'no-store'});const st=await r.json();
+      const moved=st.v!==LIVE.v;const wasOn=LIVE.on;LIVE=st;if(!st.on){leadBar();break}
+      if(moved||!wasOn){await fetchLive();applyLive()}}
+    catch(e){await new Promise(r=>setTimeout(r,5000))}
+  }
+  looping=false;leadBar();
+}
+$('#leadb').onclick=()=>{FOL=!FOL;leadBar();if(FOL)applyLive()};
 async function fetchLive(first){
   try{
     const r=await fetch(API+'/api/s/'+encodeURIComponent(SID),{cache:'no-store'});
     if(r.status===404){if(first||!DATA){msg(T('none'));$('#h1').textContent=T('app')}return}
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
+    if(d.live){const was=LIVE.on;LIVE=Object.assign({},d.live,{v:Math.max(d.live.v||0,LIVE.v||0)});if(LIVE.on&&!was){setTimeout(applyLive,200);liveLoop()}leadBar()}
     const changed=!DATA||d.updated!==lastUp;
     if(changed){const notice=DATA&&!first;DATA=d;lastUp=d.updated;try{localStorage.setItem('songs-live-'+SID,JSON.stringify(d))}catch(e){}
       const top=nearest();const id=top&&top.id;draw();if(id&&document.getElementById(id)&&!first)document.getElementById(id).scrollIntoView();
@@ -133,7 +160,7 @@ async function start(){
   apply();$('#msg')&&($('#msg').textContent=T('load'));
   const h=location.hash.slice(1);
   if(h.startsWith('d=')){
-    try{const j=JSON.parse(await inflate(h.slice(2)));DATA={kind:'set',name:j.n,date:j.d,songs:j.s.map(a=>({title:a[0],artist:a[1],key:a[2],body:a[3],setKey:a[4]||''}))};draw()}
+    try{const j=JSON.parse(await inflate(h.slice(2)));DATA={kind:'set',name:j.n,date:j.d,songs:j.s.map(a=>({title:a[0],artist:a[1],key:a[2],body:a[3],setKey:a[4]||'',flow:a[5]||''}))};draw()}
     catch(e){msg(T('bad'))}return}
   SID=h.replace(/^s=/,'').replace(/[^A-Za-z0-9]/g,'');
   if(!SID){msg(T('bad'));$('#h1').textContent=T('app');return}

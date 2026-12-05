@@ -11,11 +11,14 @@
      DELETE /api/t/:id/shares/:sid
      PUT    /api/t/:id/f/:fid/:part         raw bytes                           PDF pieces (up to 1.5 MB each)
      GET    /api/t/:id/f/:fid/:part
-     GET    /api/s/:sid                                       -> setlist or song book, read-only, no key
+     POST   /api/t/:id/live                 {sid, state}      -> {v}            leader: which song/section is on now
+     GET    /api/s/:sid                                       -> setlist or song book, read-only, no key (with live state)
+     GET    /api/s/:sid/live?v=N                              -> {v, state}     waits up to 25 s for the leader to move
+     GET    /api/gdoc?id=DOCID                                -> .docx bytes    a Google Doc shared as "anyone with the link"
    Team calls send the team key as "Authorization: Bearer KEY". Only a SHA-256 of the key is stored. */
 
 const ORIGINS = ['https://agapay.dunong.org', 'https://lingkod.dunong.org'];
-const MAX_ITEM = 200000, MAX_CHANGES = 300, MAX_PART = 1600000, MAX_PARTS = 4, TEAMS_PER_IP_DAY = 20;
+const LIVE_TTL = 4 * 3600e3, MAX_ITEM = 200000, MAX_CHANGES = 300, MAX_PART = 1600000, MAX_PARTS = 4, TEAMS_PER_IP_DAY = 20;
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS teams (id TEXT PRIMARY KEY, name TEXT, keyhash TEXT NOT NULL, created INTEGER)`,
@@ -24,7 +27,8 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS shares (sid TEXT PRIMARY KEY, team TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT, created INTEGER)`,
   `CREATE INDEX IF NOT EXISTS shares_team ON shares (team)`,
   `CREATE TABLE IF NOT EXISTS files (team TEXT NOT NULL, fid TEXT NOT NULL, part INTEGER NOT NULL, data BLOB, PRIMARY KEY (team, fid, part))`,
-  `CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL, day TEXT NOT NULL, n INTEGER, PRIMARY KEY (ip, day))`
+  `CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL, day TEXT NOT NULL, n INTEGER, PRIMARY KEY (ip, day))`,
+  `CREATE TABLE IF NOT EXISTS live (sid TEXT PRIMARY KEY, state TEXT, v INTEGER NOT NULL, updated INTEGER)`
 ];
 let ready = false;
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -47,6 +51,15 @@ const fail = (req, msg, status = 400) => json(req, { error: msg }, status);
 const ABC = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function rid(n) { const b = crypto.getRandomValues(new Uint8Array(n)); let s = ''; for (const x of b) s += ABC[x % ABC.length]; return s; }
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+
+async function liveState(db, sid) {
+  const r = await db.prepare('SELECT state, v, updated FROM live WHERE sid = ?').bind(sid).first();
+  if (!r) return { v: 0, on: false };
+  const st = JSON.parse(r.state || '{}');
+  if (Date.now() - r.updated > LIVE_TTL) st.on = false;
+  return { ...st, v: r.v };
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function auth(req, db, id) {
   const h = req.headers.get('Authorization') || '';
@@ -84,12 +97,33 @@ export default {
         return json(req, { id, key, name });
       }
 
+      /* a Google Doc shared as "anyone with the link", fetched as Word so headings and page breaks stay */
+      if (p[1] === 'gdoc' && req.method === 'GET') {
+        const id = url.searchParams.get('id') || '';
+        if (!/^[A-Za-z0-9_-]{20,80}$/.test(id)) return fail(req, 'bad id');
+        const r = await fetch(`https://docs.google.com/document/d/${id}/export?format=docx`, { redirect: 'follow' });
+        const type = r.headers.get('Content-Type') || '';
+        if (!r.ok || /text\/html/.test(type)) return fail(req, 'This Google Doc is not shared. In Google Docs, tap Share and choose "Anyone with the link".', 403);
+        const buf = await r.arrayBuffer();
+        if (buf.byteLength > 8e6) return fail(req, 'This document is too big.', 413);
+        return new Response(buf, { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ...cors(req) } });
+      }
+
+      /* the leader's current song: wait until it changes (long poll) */
+      if (p[1] === 's' && p[3] === 'live' && req.method === 'GET') {
+        const sid = p[2], since = +url.searchParams.get('v') || 0;
+        if (!/^[A-Za-z0-9]{4,20}$/.test(sid)) return fail(req, 'bad link');
+        let st = await liveState(db, sid);
+        for (let i = 0; i < 12 && st.v <= since && st.on !== false; i++) { await sleep(2000); st = await liveState(db, sid); }
+        return json(req, st, 200, { 'Cache-Control': 'no-store' });
+      }
+
       /* public, read-only setlist or song book */
       if (p[1] === 's' && p.length === 3 && req.method === 'GET') {
         const sh = await db.prepare('SELECT team, kind, ref FROM shares WHERE sid = ?').bind(p[2]).first();
         if (!sh) return fail(req, 'not found', 404);
         const team = await db.prepare('SELECT name FROM teams WHERE id = ?').bind(sh.team).first();
-        const pick = s => ({ id: s.id, title: s.title || '', artist: s.artist || '', key: s.key || '', capo: s.capo || 0, body: s.body || '' });
+        const pick = s => ({ id: s.id, title: s.title || '', artist: s.artist || '', key: s.key || '', capo: s.capo || 0, flow: s.flow || '', body: s.body || '' });
         const cache = { 'Cache-Control': 'public, max-age=15' };
         if (sh.kind === 'set') {
           const set = await db.prepare("SELECT data, updated FROM items WHERE team = ? AND kind = 'set' AND id = ? AND deleted = 0").bind(sh.team, sh.ref).first();
@@ -105,7 +139,7 @@ export default {
             set.updated = up;
           }
           const list = (sd.items || []).filter(i => songs[i.song]).map(i => ({ ...songs[i.song], setKey: i.key || '', note: i.note || '' }));
-          return json(req, { kind: 'set', team: team ? team.name : '', name: sd.name || '', date: sd.date || '', songs: list, updated: set.updated }, 200, cache);
+          return json(req, { kind: 'set', team: team ? team.name : '', name: sd.name || '', date: sd.date || '', songs: list, updated: set.updated, live: await liveState(db, p[2]) }, 200, cache);
         }
         const rs = await db.prepare("SELECT data, updated FROM items WHERE team = ? AND kind = 'song' AND deleted = 0").bind(sh.team).all();
         let up = 0; const list = rs.results.map(r => { up = Math.max(up, r.updated); return pick(JSON.parse(r.data)); })
@@ -144,6 +178,18 @@ export default {
           const items = rs.results.map(r => ({ kind: r.kind, id: r.id, data: r.data ? JSON.parse(r.data) : null, updated: r.updated, deleted: !!r.deleted, seq: r.seq }));
           const cursor = items.length ? items[items.length - 1].seq : Math.max(+body.since || 0, 0);
           return json(req, { items, cursor, more: items.length === 2000, name: team.name });
+        }
+
+        if (p[3] === 'live' && req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const sid = String(b.sid || '');
+          const sh = await db.prepare('SELECT team FROM shares WHERE sid = ?').bind(sid).first();
+          if (!sh || sh.team !== id) return fail(req, 'not your link', 403);
+          const st = b.state || {};
+          const clean = JSON.stringify({ on: !!st.on, i: Math.max(0, Math.min(200, +st.i || 0)), song: String(st.song || '').slice(0, 40), sec: Math.max(-1, Math.min(200, st.sec == null ? -1 : +st.sec)), t: Date.now() });
+          await db.prepare('INSERT INTO live (sid, state, v, updated) VALUES (?, ?, 1, ?) ON CONFLICT(sid) DO UPDATE SET state = excluded.state, v = live.v + 1, updated = excluded.updated').bind(sid, clean, Date.now()).run();
+          const r = await db.prepare('SELECT v FROM live WHERE sid = ?').bind(sid).first();
+          return json(req, { v: r.v });
         }
 
         if (p[3] === 'rekey' && req.method === 'POST') {
