@@ -156,6 +156,7 @@ body.tv #stage .hud{display:none}
       <button type="button" id="pdf" data-t="pdf">Download PDF</button>
     </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="tip" id="apiNote" hidden><span data-t="apiNote">NKJV, NASB and MBB slides can be shown with Present or the TV screen but not downloaded, as their license requires.</span> <a href="/sermon-slides/copyright/" data-t="copyLink" style="color:#3a2e12;font-weight:700">Copyright details</a></p>
     <p class="tip"><span id="live" class="live" hidden></span> <span data-t="tvH">Laptop connected to a TV? Tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from here or with a clicker.</span></p>
     <p class="tip" data-t="keys">While presenting: → or Space for next, ← for back, B for a black screen, Esc to stop.</p>
   </section>
@@ -204,6 +205,7 @@ body.tv #stage .hud{display:none}
       <legend><b>3</b><span data-t="s3">Slides</span></legend>
       <label class="f" for="ver" data-t="verL">Bible version</label>
       <select id="ver"></select>
+      <p class="hint" id="apiCopy" hidden><a href="/sermon-slides/copyright/" data-t="copyLink2" style="color:var(--acd);font-weight:600">Copyright details for NKJV, NASB and Magandang Balita</a></p>
       <label class="f" for="ver2" data-t="ver2L">Second version below (optional)</label>
       <select id="ver2"></select>
       <label class="f" data-t="sizeL">Text on each slide</label>
@@ -521,7 +523,9 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  mSermon:'Sermon',mSermonS:'Bible verses and main points',mLec:'Lecture or Bible class',mLecS:'Big bold headers stay on top while points and verses change below',
  lecH:'Headers are the bold text in a bigger font size (or Word headings) in your file. Each header gets its own slide, then stays at the top, smaller, while the points and verses under it show one by one. A new header replaces it.',
  header:'Header',headBig:'big and bold in your file',makeHead:'Make this a header',
- apiGroup:'Needs internet when making slides',apiErr:v=>'Couldn’t get some '+v+' verses. Check your internet and try again.',
+ apiGroup:'Needs internet when making slides',apiNoDl:'NKJV, NASB and MBB slides can’t be downloaded: their license allows showing them, not saving copies. Use Present or TV screen, or choose KJV, BSB or Ang Biblia to download.',
+ apiNote:'NKJV, NASB and MBB slides can be shown with Present or the TV screen but not downloaded, as their license requires.',copyLink:'Copyright details',copyLink2:'Copyright details for NKJV, NASB and Magandang Balita',
+ viaApi:'Scripture provided through API.Bible (api.bible). Full copyright details: agapay.dunong.org/sermon-slides/copyright',apiErr:v=>'Couldn’t get some '+v+' verses. Check your internet and try again.',
  italOn:'Use italic text as the verse words',italH:'If the verses are typed or pasted in italics next to their references, those exact words go on the slides, in regular letters. Good for NKJV and other versions that aren’t built in. Write the version after the reference, like “John 3:16 (NKJV)”.',
  fromItal:v=>'Italic text from your sermon'+(v?' ('+v+')':''),ownVerL:'Version of this text',
  point:'Main point',pointBold:'bold in your sermon',addPL:'Add a main point',addPP:'e.g. Love never gives up',foundP:(n,k)=>n+(n===1?' main point':' main points')+', '+k+' shown',clear:'Clear',
@@ -559,7 +563,9 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  mSermon:'Sermon',mSermonS:'Bible verses at main points',mLec:'Lecture o Bible class',mLecS:'Nasa itaas ang malalaking bold na header habang nagbabago ang points at verses sa ilalim',
  lecH:'Ang header ay ang bold na text na mas malaki ang font size (o Word headings) sa file mo. May sariling slide ang bawat header, tapos mananatili ito sa itaas, mas maliit, habang isa-isang lumalabas ang points at verses sa ilalim nito. Papalitan ito ng susunod na header.',
  header:'Header',headBig:'malaki at bold sa file mo',makeHead:'Gawing header',
- apiGroup:'Kailangan ng internet habang gumagawa ng slides',apiErr:v=>'Hindi nakuha ang ilang '+v+' verses. Tingnan ang internet mo at subukan ulit.',
+ apiGroup:'Kailangan ng internet habang gumagawa ng slides',apiNoDl:'Hindi puwedeng i-download ang NKJV, NASB at MBB slides: pinapayagan ng license nila na ipakita, pero hindi mag-save ng kopya. Gamitin ang Ipakita o TV screen, o piliin ang KJV, BSB o Ang Biblia para makapag-download.',
+ apiNote:'Puwedeng ipakita ang NKJV, NASB at MBB slides gamit ang Ipakita o TV screen, pero hindi ma-download, ayon sa license nila.',copyLink:'Copyright details',copyLink2:'Copyright details ng NKJV, NASB at Magandang Balita',
+ viaApi:'Scripture provided through API.Bible (api.bible). Full copyright details: agapay.dunong.org/sermon-slides/copyright',apiErr:v=>'Hindi nakuha ang ilang '+v+' verses. Tingnan ang internet mo at subukan ulit.',
  italOn:'Gamitin ang naka-italic na text bilang verse',italH:'Kung naka-italic ang verses na tinype o kinopya mo katabi ng reference, ang mismong mga salitang iyon ang ilalagay sa slides, sa regular na letra. Maganda ito para sa NKJV at iba pang version na wala sa tool. Isulat ang version pagkatapos ng reference, gaya ng “John 3:16 (NKJV)”.',
  fromItal:v=>'Naka-italic na text mula sa sermon mo'+(v?' ('+v+')':''),ownVerL:'Version ng text na ito',
  point:'Main point',pointBold:'naka-bold sa sermon mo',addPL:'Magdagdag ng main point',addPP:'hal. Ang pag-ibig ay hindi nagkukulang kailanman',foundP:(n,k)=>n+' main point'+(n===1?'':'s')+', '+k+' ang ipapakita',clear:'Burahin',
@@ -659,6 +665,9 @@ async function ensureApi(){
 async function loadApiVersions(){
   if(!BIBLE_API)return;
   try{const r=await fetch(BIBLE_API+'/versions');if(!r.ok)return;const v=await r.json();APIOK=v.map(x=>x.key).filter(k=>APIV[k]);
+    v.forEach(x=>{if(APIV[x.key]){if(x.abbr)APIV[x.key].a=x.abbr;if(x.copyright&&!APICOPY[x.key])APICOPY[x.key]=String(x.copyright).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}});
+    /* API.Bible terms: remove text of versions we no longer have, and never keep any longer than 30 days */
+    try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(!k||!k.startsWith('ssv:'))continue;const id=k.split(':')[1];let old=true;try{old=Date.now()-JSON.parse(localStorage.getItem(k)).t>29*864e5}catch(e){}if(!APIOK.includes(id)||old)localStorage.removeItem(k)}}catch(e){}
     try{localStorage.setItem('sermonslides-apiv',JSON.stringify(APIOK))}catch(e){}addApiVers();buildOpts()}catch(e){}
 }
 const vtext=(id,b,c,v)=>{const B=LOADED[id];return B&&B[b]&&B[b][c-1]?(B[b][c-1][v-1]||''):''};
@@ -895,7 +904,7 @@ function renderList(){
     else{
       const p=document.createElement('p');p.className='ptx';
       const vs=versesOf(it.segs);let s=(it.useOwn&&it.own.trim())?it.own.trim():vs.map(x=>vtext(S.ver,x.b,x.c,x.v)).join(' ');
-      p.textContent=s.length>170?s.slice(0,165).replace(/\s+\S*$/,'')+'…':s;mid.append(p);
+      p.textContent=s.length>170?s.slice(0,165).replace(/\s+\S*$/,'')+'…':s;if(VERS[S.ver]&&VERS[S.ver].api&&!(it.useOwn&&it.own.trim())){p.style.userSelect='none';p.style.webkitUserSelect='none';p.oncopy=e=>e.preventDefault()}mid.append(p);
     }
     if(it.ctx&&it.ctx[1]){const c=document.createElement('p');c.className='ctx';const mk=document.createElement('mark');mk.textContent=it.ctx[1];c.append(it.ctx[0],mk,it.ctx[2]);mid.append(c)}
     const det=document.createElement('details');det.open=!!it.useOwn;
@@ -972,6 +981,7 @@ const credits=()=>{
     else if(v.trim())line=v.trim()+': used by permission of the copyright holder.';
     if(line&&!out.includes(line))out.push(line)});
   ['kjv','bsb','ab'].forEach(v=>{if(used.has(v))out.push(VERS[v].credit)});
+  if(apiUsed.length)out.push(t('viaApi'));
   return out;
 };
 /* split the pasted text of a passage into its verses when the verse numbers are in it */
@@ -1138,6 +1148,7 @@ function draw(){
   drawSlide(pvx,slides[idx]||null,960/BW());
   $('pos').textContent=slides.length?t('pos')(idx+1,slides.length):'';
   $('prev').disabled=idx<=0;$('next').disabled=idx>=slides.length-1;
+  {const lock=apiInUse();['pptx','pdf'].forEach(k=>{$(k).setAttribute('aria-disabled',lock);$(k).style.opacity=lock?.5:''});$('apiNote').hidden=!lock}
   const tb=$('thumbs');[...tb.children].forEach((b,i)=>{b.setAttribute('aria-current',i===idx);if(i===idx&&(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth))tb.scrollLeft=b.offsetLeft-tb.clientWidth/2+b.offsetWidth/2});
   if(stageOpen)drawStage();
   broadcast();
@@ -1223,8 +1234,10 @@ function saveFile(name,blob){
 }
 const fileBase=()=>{const s=(S.titleOn&&S.tTitle.trim())?S.tTitle:'Sermon verses';return s.replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,60)||'Sermon verses'};
 let busy=false;
+/* NKJV, NASB and MBB come through API.Bible, whose terms do not allow saving copies (section 12), so those slides are shown but not downloaded */
+const apiInUse=()=>slides.some(s=>s.type==='v'&&[s.ver,s.ver2].some(v=>v&&VERS[v]&&VERS[v].api));
 $('pdf').onclick=async()=>{
-  if(busy)return;if(!slides.length)return msg(t('noSlides'));busy=true;msg(t('making'));
+  if(busy)return;if(!slides.length)return msg(t('noSlides'));if(apiInUse())return msg(t('apiNoDl'));busy=true;msg(t('making'));
   try{
     await load('/sermon-slides/lib/jspdf.umd.min.js');await fontsReady();
     const W=BW(),wi=W/144,hi=7.5;const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'in',format:[wi,hi],compress:true});
@@ -1235,7 +1248,7 @@ $('pdf').onclick=async()=>{
 };
 const hex=s=>s.replace('#','').toUpperCase();
 $('pptx').onclick=async()=>{
-  if(busy)return;if(!slides.length)return msg(t('noSlides'));busy=true;msg(t('making'));
+  if(busy)return;if(!slides.length)return msg(t('noSlides'));if(apiInUse())return msg(t('apiNoDl'));busy=true;msg(t('making'));
   try{
     await load('/sermon-slides/lib/pptxgen.bundle.js');await fontsReady();
     const P=new PptxGenJS();const W=BW(),wi=W/144;P.layout=S.ratio==='4:3'?'LAYOUT_4x3':'LAYOUT_WIDE';P.title=fileBase();P.company='Made with Dunong Agapay';
@@ -1314,6 +1327,7 @@ function buildOpts(){
   const lab={kjv:'KJV · King James Version',bsb:'BSB · Berean Standard Bible (modern English)',ab:'Ang Biblia 1905 (Tagalog)'};
   const free=Object.keys(VERS).filter(k=>!VERS[k].api),lic=Object.keys(VERS).filter(k=>VERS[k].api);
   free.forEach(k=>{vs.append(new Option(lab[k],k,false,S.ver===k));v2.append(new Option(lab[k],k,false,S.ver2===k))});
+  $('apiCopy').hidden=!lic.length;
   if(lic.length)[vs,v2].forEach((sel,j)=>{const g=document.createElement('optgroup');g.label=t('apiGroup');lic.forEach(k=>g.append(new Option(VERS[k].a+' · '+VERS[k].n,k,false,(j?S.ver2:S.ver)===k)));sel.append(g)});
   v2.prepend(new Option(t('none2'),'',false,!S.ver2));
   opts('sizeOpts',['big','normal','more'],'size',t('sz'));
