@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- Lyrics & Chords, simple view · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/songs/live/
+     Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Song lyrics · Lyrics & Chords</title>
+<meta name="description" content="Song lyrics for worship, shared by your worship team.">
+<link rel="stylesheet" href="/sermon-slides/fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#121009);--ink:light-dark(#241e10,#f6f0e2);--soft:light-dark(#6f6450,#b9ad94);--line:light-dark(#ece2c9,#352d1d);--card:light-dark(#fff,#1c1810);--mat:light-dark(#e3c786,#4a3b17);--chord:light-dark(#b5501b,#f0a35e);--fs:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--mat);padding:10px max(4vw,14px) 8px;padding-top:calc(10px + env(safe-area-inset-top))}
+header h1{margin:0;font-size:19px;line-height:1.2;color:#241e10}
+header p{margin:0;font-size:13.5px;color:#241e10;opacity:.8}
+:root[data-theme=dark] header h1,:root[data-theme=dark] header p{color:#f6f0e2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header h1,:root:not([data-theme=light]) header p{color:#f6f0e2}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.6);color:#241e10;white-space:nowrap}
+:root[data-theme=dark] .chips a{background:rgba(0,0,0,.3);color:#f6f0e2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips a{background:rgba(0,0,0,.3);color:#f6f0e2}}
+main{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 30px}
+.song{padding:18px 0 26px;border-bottom:1px solid var(--line)}
+.song h2{margin:0;font-size:calc(var(--fs) * 1.2);line-height:1.2}
+.song .by{margin:2px 0 0;color:var(--soft);font-size:15px}
+.song .k{color:var(--chord);font-weight:700}
+.sheet{font-size:var(--fs);margin-top:12px}
+.sec{margin:0 0 1em}.sec.chorus{border-left:3px solid var(--mat);padding-left:.7em}
+.lbl{font-weight:700;font-size:.66em;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.ln{white-space:pre-wrap;line-height:1.4;overflow-wrap:anywhere;padding-left:1em;text-indent:-1em}.cw,.ln.co{text-indent:0}.ln.co{padding-left:0}.ln.wc{line-height:1.25;margin-top:.15em}
+.cw{display:inline-block}.ch{display:block;color:var(--chord);font-weight:700;font-size:.8em;line-height:1.15;padding-right:.4em;white-space:nowrap}.cw .ly{white-space:pre}
+.ln.co{display:flex;flex-wrap:wrap;gap:.2em 1em}.cmt{font-style:italic;color:var(--soft);font-size:.85em}.tab{font-size:.7em;overflow-x:auto}
+.note{color:var(--soft);font-size:15px;font-style:italic}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.bar button{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;padding:0 10px}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.msg{padding:40px 10px;text-align:center;color:var(--soft)}
+.upd{position:fixed;top:calc(80px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:20;background:#241e10;color:#fbf3dc;padding:8px 14px;border-radius:10px;font-size:14px}
+.search{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;margin:12px 0}
+.list{list-style:none;padding:0;margin:0}.list li{border-bottom:1px solid var(--line)}.list a{display:flex;gap:10px;padding:12px 2px;text-decoration:none}.list a span{flex:1;font-weight:600}.list small{color:var(--soft)}
+.back{display:inline-block;margin:12px 0 0;font-weight:600}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}footer a{color:var(--soft)}
+.ad{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+@media print{header .chips,.bar,footer{display:none}body{padding:0}}
+</style>
+</head>
+<body>
+<header><h1 id="h1">…</h1><p id="hp"></p><nav class="chips" id="chips" aria-label="Songs"></nav></header>
+<main id="m"><p class="msg" id="msg">Loading songs…</p></main>
+<div class="bar" role="toolbar">
+  <button type="button" data-a="sm" aria-label="Smaller text">A−</button>
+  <button type="button" data-a="lg" aria-label="Bigger text">A+</button>
+  <button type="button" data-a="ch" aria-pressed="false" id="bch">Chords</button>
+  <button type="button" data-a="dk" aria-label="Dark mode" id="bdk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+  <button type="button" data-a="lang" id="blang">TL</button>
+</div>
+<footer><a href="/songs/" id="fl">Lyrics & Chords</a> · <a href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></footer>
+<script src="/songs/core.js"></script>
+<script>
+'use strict';
+const C=window.Chords,esc=C.esc,API=(window.SONGS_API||'https://songs-api.dunong.org');
+const $=s=>document.querySelector(s);
+const TX={en:{load:'Loading songs…',none:'This link is not working anymore. Ask your worship leader for a new link.',off:'No internet. Showing the songs saved on this phone.',offNone:'No internet, and these songs are not saved on this phone yet. Connect to the internet and open the link again.',
+  upd:'The songs were updated.',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',lang:'TL',app:'Lyrics & Chords'},
+ tl:{load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
+  upd:'Na-update ang songs.',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',lang:'EN',app:'Lyrics & Chords'}};
+let P={fs:22,chords:false,theme:'',lang:''};try{Object.assign(P,JSON.parse(localStorage.getItem('songs-live')||'{}'))}catch(e){}
+if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
+const T=(k,...a)=>{const v=TX[P.lang][k];return typeof v==='function'?v(...a):v};
+const save=()=>{try{localStorage.setItem('songs-live',JSON.stringify(P))}catch(e){}};
+let DATA=null,SID='',view=null;
+function apply(){document.documentElement.style.setProperty('--fs',P.fs+'px');document.documentElement.dataset.theme=P.theme;$('#bch').setAttribute('aria-pressed',P.chords);$('#bch').textContent=T('chords');$('#blang').textContent=T('lang');document.documentElement.lang=P.lang==='tl'?'fil':'en'}
+function songHTML(s,i){
+  const k=s.setKey||s.key||'';const st=s.key&&k?((C.semis(s.key,k)+6)%12)-6:0;
+  const o={st,chords:P.chords,flats:k?C.useFlats(k):undefined};
+  return `<article class="song" id="s${i}"><h2>${esc(s.title)}</h2>${s.artist||(P.chords&&k)?`<p class="by">${esc(s.artist||'')}${P.chords&&k?` · ${T('key')} <span class="k">${esc(k)}</span>`:''}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="sheet">${C.render(s.body,o)}</div></article>`;
+}
+function draw(){
+  apply();if(!DATA)return;
+  const d=DATA;document.title=(d.name||T('app'))+' · '+T('app');
+  $('#h1').textContent=d.name||d.team||T('app');
+  let dt='';if(d.date){try{dt=new Date(d.date+'T00:00').toLocaleDateString(P.lang==='tl'?'fil-PH':'en-PH',{weekday:'long',month:'long',day:'numeric'})}catch(e){dt=d.date}}
+  $('#hp').textContent=[d.kind==='set'&&d.team?d.team:'',dt,T('songs',d.songs.length)].filter(Boolean).join(' · ');
+  if(d.kind==='book'&&view==null){
+    $('#chips').innerHTML='';
+    $('#m').innerHTML=`<input class="search" id="q" type="search" placeholder="${T('search')}" aria-label="${T('search')}"><ul class="list" id="L"></ul>`;
+    const L=q=>{q=(q||'').toLowerCase();$('#L').innerHTML=d.songs.map((s,i)=>[s,i]).filter(([s])=>!q||(s.title+' '+s.artist+' '+s.body.replace(/\[[^\]]*\]/g,'')).toLowerCase().includes(q)).map(([s,i])=>`<li><a href="#" data-i="${i}"><span>${esc(s.title)}</span><small>${esc(s.artist||'')}</small></a></li>`).join('')};
+    L();$('#q').oninput=e=>L(e.target.value);
+    $('#L').onclick=e=>{const a=e.target.closest('[data-i]');if(!a)return;e.preventDefault();view=+a.dataset.i;draw();scrollTo(0,0)};
+    return;
+  }
+  if(d.kind==='book'){$('#chips').innerHTML='';$('#m').innerHTML=`<a href="#" class="back" id="bk">${T('back')}</a>`+songHTML(d.songs[view],0);$('#bk').onclick=e=>{e.preventDefault();view=null;draw()};return}
+  $('#chips').innerHTML=d.songs.map((s,i)=>`<a href="#s${i}" data-j="${i}">${i+1}. ${esc(s.title)}</a>`).join('');
+  $('#m').innerHTML=d.songs.map(songHTML).join('');
+}
+document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){e.preventDefault();const el=document.getElementById('s'+j.dataset.j);el&&el.scrollIntoView({behavior:'smooth'})}});
+$('.bar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  const top=nearest();
+  if(a==='sm')P.fs=Math.max(14,P.fs-2);if(a==='lg')P.fs=Math.min(48,P.fs+2);if(a==='ch')P.chords=!P.chords;
+  if(a==='dk'){const dark=matchMedia('(prefers-color-scheme: dark)').matches;const isDark=P.theme?P.theme==='dark':dark;P.theme=isDark?'light':'dark'}
+  if(a==='lang')P.lang=P.lang==='tl'?'en':'tl';
+  save();draw();if(top)top.scrollIntoView();};
+function nearest(){const s=[...document.querySelectorAll('.song')];return s.find(x=>x.getBoundingClientRect().bottom>90)}
+function msg(t){$('#m').innerHTML=`<p class="msg">${esc(t)}</p>`}
+async function inflate(b64){b64=b64.replace(/-/g,'+').replace(/_/g,'/');const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(bin);w.close();return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
+let lastUp=0;
+async function fetchLive(first){
+  try{
+    const r=await fetch(API+'/api/s/'+encodeURIComponent(SID),{cache:'no-store'});
+    if(r.status===404){if(first||!DATA){msg(T('none'));$('#h1').textContent=T('app')}return}
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    const changed=!DATA||d.updated!==lastUp;
+    if(changed){const notice=DATA&&!first;DATA=d;lastUp=d.updated;try{localStorage.setItem('songs-live-'+SID,JSON.stringify(d))}catch(e){}
+      const top=nearest();const id=top&&top.id;draw();if(id&&document.getElementById(id)&&!first)document.getElementById(id).scrollIntoView();
+      if(notice){const u=document.createElement('div');u.className='upd';u.textContent=T('upd');document.body.appendChild(u);setTimeout(()=>u.remove(),3000)}}
+  }catch(e){
+    if(!DATA){let c=null;try{c=JSON.parse(localStorage.getItem('songs-live-'+SID)||'null')}catch(_){}
+      if(c){DATA=c;lastUp=c.updated;draw();const u=document.createElement('div');u.className='upd';u.textContent=T('off');document.body.appendChild(u);setTimeout(()=>u.remove(),4000)}
+      else msg(T('offNone'))}
+  }
+}
+async function start(){
+  apply();$('#msg')&&($('#msg').textContent=T('load'));
+  const h=location.hash.slice(1);
+  if(h.startsWith('d=')){
+    try{const j=JSON.parse(await inflate(h.slice(2)));DATA={kind:'set',name:j.n,date:j.d,songs:j.s.map(a=>({title:a[0],artist:a[1],key:a[2],body:a[3],setKey:a[4]||''}))};draw()}
+    catch(e){msg(T('bad'))}return}
+  SID=h.replace(/^s=/,'').replace(/[^A-Za-z0-9]/g,'');
+  if(!SID){msg(T('bad'));$('#h1').textContent=T('app');return}
+  /* show the saved copy right away, then get the newest */
+  try{const c=JSON.parse(localStorage.getItem('songs-live-'+SID)||'null');if(c){DATA=c;lastUp=c.updated;draw()}}catch(e){}
+  await fetchLive(true);
+  setInterval(()=>{if(document.visibilityState==="visible")fetchLive()},60000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fetchLive()});
+}
+window.addEventListener('hashchange',()=>{DATA=null;view=null;start()});
+start();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/songs/sw.js',{scope:'/songs/'}).catch(()=>{});
+</script>
+</body>
+</html>

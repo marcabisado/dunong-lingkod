@@ -32,6 +32,22 @@ TV screen: the "TV screen" button opens the same page with `#tv` in a second win
 
 `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
 
+## Lyrics & Chords
+
+`songs/` is a hand-written app for worship teams and cell groups (no build step for its content):
+
+- `songs/index.html`: page, styles, header and the search text below the app. `window.SONGS_API` (top of the page) is the team server address.
+- `songs/app.js`: the team app (songs, editor, setlists, Play, import, team links, backup, English/Tagalog strings in `TX`). Hash routes: `#/songs`, `#/song/ID`, `#/edit/ID|new|draft`, `#/sets`, `#/set/ID`, `#/play/SETID/N`, `#/import`, `#/team`. A team link is `/songs/#join=TEAMID.KEY`.
+- `songs/core.js`: shared by both pages. ChordPro parsing and rendering, chords-above-lyrics to ChordPro, transposing, capo, Nashville numbers, key guessing, and `pdfToSong` (rebuilds lines from pdf.js text positions, finds two-column pages, puts each chord row's chords into the lyric row under it by x position, and picks out title, artist, key, tempo, CCLI/copyright lines).
+- `songs/live/index.html`: the simple view for cell group phones (lyrics only by default, A−/A+, chords, dark mode, English/Tagalog). `#SID` reads a live setlist or song book from the team server and keeps a copy on the phone for offline use; `#d=…` is a one-time link with the songs packed inside (deflate-raw, base64url JSON `{n, d, s:[[title, artist, key, body, setKey]]}`).
+- Data on the device: IndexedDB `dunong-songs` (`data`: one record per library, `blobs`: PDFs). Settings in localStorage (`songs-prefs`, `songs-wslist`, `songs-lang`).
+- Reuses `/sermon-slides/lib/` (pdf.js, JSZip), `/sermon-slides/fonts/` and `/register/qrcode.js`.
+- Offline: `songs/sw.js` (scope `/songs/`). **When you change a file in its `FILES` list other than the pages, `app.js` and `core.js`, bump `VERSION`.**
+- Team server: `tools/songs-api/worker.js` (Cloudflare Worker + D1). Set-up steps are in `tools/songs-api/README.md`. Without it the app still works on each device and makes one-time setlist links.
+- The three sample songs are public domain hymns. Do not add copyrighted lyrics as samples.
+
+`tools/build.py` fills the footer and analytics markers of `songs/index.html` and lists it in `sitemap.xml`. Its guides are `guides/lyrics-and-chords-app/`, `guides/how-to-transpose-chords/` and `guides/worship-without-tv/`.
+
 ## Registration Form
 
 `register/index.html` is one hand-written page with two modes. Without a `#r=` hash it is the set-up page: the worker picks the event, questions and color, connects a Google Sheet, and gets a link, QR code and printable poster. With `#r=…` it shows the live form: the hash is the form settings as base64url JSON (`e` event, `g` organization, `m` message, `d` last day, `l` language, `c` color, `k` agreement line, `a` = `k` when parents or guardians register children (parent wording and consent), `p` privacy contact, `ph` = 1 to ask photo permission, `f` questions as `[type, label, required, choices, key]` or, for a ready-made question with its standard wording, just its key (`"age*"`, `*` = required), `s` Apps Script deployment id or `u` full Workspace URL). Nothing is stored on our side.
@@ -44,11 +60,11 @@ Every form shows a short privacy notice (who collects, why, who sees it, removal
 
 ## Guides
 
-`guides/` holds hand-written Taglish guide pages (`church-christmas-raffle/`, `certificate-wording/`, `sermon-verse-slides/`, `online-registration/` (the old `vbs-online-registration/` address only redirects there)) and an index. Edit the HTML directly. `tools/build.py` fills their footer and analytics markers and lists them in `sitemap.xml`. The footer on every page links to `/guides/`.
+`guides/` holds hand-written Taglish guide pages (`church-christmas-raffle/`, `certificate-wording/`, `sermon-verse-slides/`, `lyrics-and-chords-app/`, `how-to-transpose-chords/`, `worship-without-tv/`, `online-registration/` (the old `vbs-online-registration/` address only redirects there)) and an index. Edit the HTML directly. `tools/build.py` fills their footer and analytics markers and lists them in `sitemap.xml`. The footer on every page links to `/guides/`.
 
 ## Dunong sites strip
 
-The "Bahagi ng Dunong" block just before `</body>` (between `<!-- dunong-family -->` comments) links Balitang Panalo, Dunong Basa and Dunong Agapay. The same block is on all three sites; change it in all three repos together. Here it lives in `tools/template.html`, `index.html`, `raffle/index.html`, `id/index.html`, `register/index.html` and the guide pages, so rerun `python3 tools/build.py` after editing.
+The "Bahagi ng Dunong" block just before `</body>` (between `<!-- dunong-family -->` comments) links Balitang Panalo, Dunong Basa and Dunong Agapay. The same block is on all three sites; change it in all three repos together. Here it lives in `tools/template.html`, `index.html`, `raffle/index.html`, `songs/index.html`, `id/index.html`, `register/index.html` and the guide pages, so rerun `python3 tools/build.py` after editing.
 
 ## Site settings
 

@@ -1,0 +1,44 @@
+# Lyrics & Chords team server (Cloudflare Worker + D1)
+
+`worker.js` keeps team song libraries and the read-only setlist links for `/songs/`. It runs free on Cloudflare (Workers free plan and D1 free plan). The app still works without it: songs stay on each device, and setlist links hold the songs inside the link.
+
+## Set it up once (Cloudflare dashboard, about 10 minutes)
+
+1. Log in to dash.cloudflare.com with the account that has dunong.org.
+2. **Make the database.** Storage & Databases › D1 SQL Database › Create. Name it `dunong-songs`. Leave the rest as is. The tables are made by the worker the first time it runs, so there is nothing to type in the console.
+3. **Make the worker.** Compute (Workers) › Workers & Pages › Create › Start with Hello World. Name it `songs-api` and Deploy.
+4. **Paste the code.** Open the worker › Edit code. Delete everything, paste all of `worker.js`, and Deploy.
+5. **Connect the database.** Worker › Bindings › Add binding › D1 database. Variable name `DB` (capital letters), database `dunong-songs`. Save (it redeploys).
+6. **Give it the address.** Worker › Settings › Domains & Routes › Add › Custom domain › `songs-api.dunong.org`. Cloudflare adds the DNS record by itself because dunong.org is in the same account.
+7. **Check it.** Open https://songs-api.dunong.org/ in a browser. It should show `{"ok":true,"app":"Dunong Lyrics & Chords"}`.
+
+That address is set in `songs/index.html` (`window.SONGS_API`) and used by `songs/live/index.html` through `core.js`'s default. If you use a different address (for example the `songs-api.<name>.workers.dev` one), change `window.SONGS_API` in `songs/index.html` and the `API` default in `songs/live/index.html` and `songs/app.js`.
+
+## Updating the code later
+
+Open the worker › Edit code, paste the new `worker.js`, Deploy. Data stays in D1.
+
+## Or with Wrangler (command line)
+
+```
+npx wrangler d1 create dunong-songs
+# put the printed database_id in wrangler.toml:
+# name = "songs-api"
+# main = "worker.js"
+# compatibility_date = "2025-06-01"
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "dunong-songs"
+# database_id = "…"
+npx wrangler deploy
+```
+
+## How it keeps data
+
+- `teams`: id, name, SHA-256 of the team key (the key itself is only in the team link, after `#join=`, and is never sent in a page address).
+- `items`: every song, setlist and PDF record per team, last change wins by the editor's clock. Deleted items stay as small markers so other devices learn about the delete.
+- `shares`: read-only links. `set` = one setlist (`/songs/live/#SID`), `book` = all songs.
+- `files`: PDFs in pieces of up to 1.5 MB (6 MB per PDF at most). Bigger PDFs stay on the device that added them.
+- `rate`: at most 20 new teams per internet address per day.
+
+Free plan limits (checked December 2026): D1 allows 500 MB per database (5 GB per account), 5 million row reads and 100,000 row writes a day; since September 2026 queries simply fail for the rest of the day (until 8 AM Manila time) once a daily limit is reached. Workers allow 100,000 requests a day. Song text is small (a few thousand songs fit in a few MB); PDFs are what fill the 500 MB, so if many teams attach PDFs, watch the database size or move PDFs to R2 later. Each device checks for changes once a minute while the app is open and on screen, and the setlist link checks once a minute while open, so this covers many churches. Check the D1 and Workers usage pages in the dashboard now and then.

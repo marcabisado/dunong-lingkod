@@ -1,0 +1,332 @@
+/* Lyrics & Chords core (Dunong Agapay). Made by Dunong (https://dunong.org).
+   Shared by the team app (/songs/) and the simple view (/songs/live/).
+   ChordPro parsing, chords-over-lyrics conversion, transposing, Nashville numbers,
+   rendering, and reading songs out of PDF text. No dependencies. */
+(function(G){
+'use strict';
+const SHARP=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const NOTE={C:0,'B#':0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,Fb:4,'E#':5,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11,Cb:11};
+/* keys offered in menus */
+const KEYS=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const MKEYS=KEYS.map(k=>k+'m');
+const FLATKEYS=new Set(['F','Bb','Eb','Ab','Db','Gb','Cb','Dm','Gm','Cm','Fm','Bbm','Ebm','Abm']);
+
+function normAcc(s){return s.replace(/♯/g,'#').replace(/♭/g,'b')}
+const CHORD_RE=/^([A-G][#b♯♭]?)((?:maj|min|mi|m|M|dim|aug|sus|add|no|°|ø|\+|-|Δ|[0-9]|\(|\)|#|b|\/[0-9]|alt)*)(?:\/([A-G][#b♯♭]?))?$/;
+function parseChord(c){
+  const m=CHORD_RE.exec(normAcc(c.trim()));
+  if(!m||!(m[1] in NOTE))return null;
+  if(m[3]&&!(m[3] in NOTE))return null;
+  /* the quality part must not be a plain word like "Bad" or "Am I" */
+  if(/[a-z]{4,}/.test(m[2].replace(/maj|min|dim|aug|sus|add|alt/g,'')))return null;
+  return {root:m[1],q:m[2]||'',bass:m[3]||''};
+}
+function isChord(t){return !!parseChord(t)}
+function semis(a,b){/* steps from key a up to key b */const x=NOTE[keyRoot(a)],y=NOTE[keyRoot(b)];if(x==null||y==null)return 0;return ((y-x)%12+12)%12}
+function keyRoot(k){const m=/^([A-G][#b]?)/.exec(normAcc(k||''));return m?m[1]:''}
+function isMinorKey(k){return /^[A-G][#b]?m(?!aj)/.test(normAcc(k||''))}
+function useFlats(key){key=normAcc(key||'');return FLATKEYS.has(key)||/b/.test(keyRoot(key))}
+function nameNote(n,flats){return (flats?FLAT:SHARP)[((n%12)+12)%12]}
+function transposeKey(k,st){if(!k)return k;const r=keyRoot(k);if(!(r in NOTE))return k;const minor=isMinorKey(k);
+  const n=(NOTE[r]+st+120)%12;
+  /* pick the spelling most players expect */
+  const maj=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],min=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
+  return (minor?min[n]+'m':maj[n])+k.slice(r.length+(minor?1:0)).replace(/^m/,'')}
+function transposeChord(c,st,flats){
+  if(!st&&flats==null)return c;
+  const p=parseChord(c);if(!p)return c;
+  const r=nameNote(NOTE[p.root]+st,flats),b=p.bass?'/'+nameNote(NOTE[p.bass]+st,flats):'';
+  return r+p.q+b;
+}
+const DEG=['1','b2','2','b3','3','4','b5','5','b6','6','b7','7'];
+function nashville(c,key){
+  const p=parseChord(c),kr=keyRoot(key);if(!p||!(kr in NOTE))return c;
+  let base=NOTE[kr];if(isMinorKey(key))base=(base+3)%12;/* number from the relative major */
+  const d=n=>DEG[((NOTE[n]-base)%12+12)%12];
+  let q=p.q.replace(/^(min|mi)/,'m');
+  return d(p.root)+q+(p.bass?'/'+d(p.bass):'');
+}
+
+/* ---------- section labels ---------- */
+const SEC_WORDS='verse|chorus|pre-?chorus|bridge|intro|outro|tag|ending|end|interlude|instrumental|refrain|coda|vamp|turnaround|break|hook|solo|koro|koda|berso|tulay|panimula|pangwakas|pre|post-?chorus|channel|link|riff|spontaneous|reprise';
+const SEC_RE=new RegExp('^\\s*[\\[(]?\\s*(?:('+SEC_WORDS+')(?:\\s*(?:\\d+|[ivx]+|[a-d]))?(?:\\s*(?:x\\s*\\d+|\\d+\\s*x))?|v\\d+|c\\d+|b\\d+)\\s*[\\])]?\\s*:?\\s*(?:\\(?\\s*(?:x\\s*\\d+|\\d+\\s*x|repeat.*)\\s*\\)?)?\\s*$','i');
+function isSection(line){const t=line.trim();if(!t||t.length>32)return false;return SEC_RE.test(t)}
+function cleanSection(line){return line.trim().replace(/^[\[(]\s*|\s*[\])]$/g,'').replace(/\s*:\s*$/,'').trim()}
+
+/* ---------- chords-over-lyrics → ChordPro ---------- */
+const IGNORE_TOK=/^(\||\|\||\/|-|–|%|\.+|:|x\d+|\(x\d+\)|\d+x|\(\d+x\)|\(|\)|N\.?C\.?|riff|\*+)$/i;
+function chordLineTokens(line){
+  const toks=[];const re=/\S+/g;let m;
+  while((m=re.exec(line)))toks.push({t:m[0],i:m.index});
+  return toks;
+}
+function isChordLine(line){
+  if(!line.trim())return false;
+  const toks=chordLineTokens(line);let ch=0,other=0;
+  for(const {t} of toks){
+    const x=t.replace(/^[(\[]+|[)\],]+$/g,'');
+    if(IGNORE_TOK.test(t)||IGNORE_TOK.test(x))continue;
+    if(isChord(x))ch++;else other++;
+  }
+  return ch>0&&ch/(ch+other)>=0.75;
+}
+function hasInlineChords(text){return /\[[A-G][^\]\s]{0,9}\]/.test(text)}
+function mergeChordLine(chordLine,lyric){
+  const toks=chordLineTokens(chordLine).map(o=>({t:o.t.replace(/^\(|\)$/g,'').replace(/^\[|\]$/g,''),i:o.i}));
+  let out='',pos=0;
+  const L=lyric.replace(/\s+$/,'');
+  for(const {t,i} of toks){
+    const at=Math.max(i,pos);
+    if(at>L.length){out+=L.slice(pos)+' '.repeat(Math.max(0,at-Math.max(L.length,pos)));pos=Math.max(L.length,at)}
+    else{out+=L.slice(pos,at);pos=at}
+    out+=IGNORE_TOK.test(t)&&!isChord(t)?'':'['+t+']';
+  }
+  out+=L.slice(pos);
+  return out.replace(/\s+$/,'');
+}
+function chordOnlyLine(line){return chordLineTokens(line).map(o=>{const x=o.t.replace(/^\[|\]$/g,'');return isChord(x.replace(/^\(|\)$/g,''))?'['+x.replace(/^\(|\)$/g,'')+']':x}).join(' ')}
+/* plain text in either style → ChordPro body */
+function toChordPro(text){
+  text=String(text||'').replace(/\r\n?/g,'\n').replace(/\t/g,'    ').replace(/ /g,' ');
+  if(hasInlineChords(text)&&!text.split('\n').some(isChordLine))return text.replace(/\s+$/,'')+'\n';
+  const L=text.split('\n'),out=[];
+  for(let i=0;i<L.length;i++){
+    const l=L[i];
+    if(/^\s*\{.*\}\s*$/.test(l)){out.push(l.trim());continue}
+    if(isSection(l)){out.push(cleanSection(l)+':');continue}
+    if(isChordLine(l)){
+      const n=L[i+1];
+      if(n!=null&&n.trim()&&!isChordLine(n)&&!isSection(n)&&!/^\s*\{/.test(n)){out.push(mergeChordLine(l,n));i++}
+      else out.push(chordOnlyLine(l));
+      continue;
+    }
+    out.push(l.replace(/\s+$/,''));
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\n+|\s+$/g,'')+'\n';
+}
+
+/* ---------- ChordPro parse ---------- */
+const DIR_ALIAS={t:'title',st:'subtitle',su:'subtitle',a:'artist',c:'comment',ci:'comment',cb:'comment',soc:'start_of_chorus',eoc:'end_of_chorus',sov:'start_of_verse',eov:'end_of_verse',sob:'start_of_bridge',eob:'end_of_bridge',sot:'start_of_tab',eot:'end_of_tab',comment_italic:'comment',comment_box:'comment',highlight:'comment',composer:'artist',lyricist:'artist'};
+function parse(body){
+  const meta={},lines=[];let block=null,tab=false;
+  const src=String(body||'').replace(/\r\n?/g,'\n').split('\n');
+  for(const raw of src){
+    const d=/^\s*\{\s*([a-zA-Z_]+)\s*(?::\s*(.*?))?\s*\}\s*$/.exec(raw);
+    if(d){
+      let k=d[1].toLowerCase();k=DIR_ALIAS[k]||k;const v=(d[2]||'').trim();
+      if(['title','subtitle','artist','key','capo','tempo','time','copyright','ccli','album','year'].includes(k)){if(!(k in meta))meta[k]=v;continue}
+      if(k==='comment'){lines.push({type:'comment',text:v});continue}
+      let m;
+      if((m=/^start_of_(\w+)$/.exec(k))){
+        if(m[1]==='tab'){tab=true;if(v)lines.push({type:'section',label:v});continue}
+        block=m[1];lines.push({type:'section',label:v||({chorus:'Chorus',verse:'Verse',bridge:'Bridge'}[block]||block),kind:block});continue}
+      if(/^end_of_/.test(k)){if(k==='end_of_tab')tab=false;block=null;lines.push({type:'blockend'});continue}
+      continue;/* unknown directive: skip */
+    }
+    if(tab){lines.push({type:'tab',text:raw});continue}
+    if(/^\s*#/.test(raw))continue;/* ChordPro comment line */
+    if(!raw.trim()){lines.push({type:'empty'});continue}
+    if(isSection(raw)){const label=cleanSection(raw);lines.push({type:'section',label,kind:/chorus|koro|refrain/i.test(label)?'chorus':''});continue}
+    const segs=[];const re=/\[([^\]]*)\]/g;let last=0,m,chord=null;
+    while((m=re.exec(raw))){
+      const txt=raw.slice(last,m.index);
+      if(txt||chord!==null)segs.push({c:chord,t:txt});
+      chord=m[1];last=re.lastIndex;
+    }
+    segs.push({c:chord,t:raw.slice(last)});
+    const clean=segs.filter(s=>s.c!==null||s.t);
+    const hasC=clean.some(s=>s.c),hasT=clean.some(s=>s.t.trim());
+    lines.push({type:hasC?(hasT?'lyric':'chords'):'text',segs:clean});
+  }
+  return {meta,lines};
+}
+/* chords used, in order of first appearance */
+function chordsIn(body){const s=[],seen=new Set();String(body||'').replace(/\[([^\]]+)\]/g,(_,c)=>{if(isChord(c)&&!seen.has(c)){seen.add(c);s.push(c)}});return s}
+function guessKey(body){
+  const cs=[];String(body||'').replace(/\[([^\]]+)\]/g,(_,c)=>{const p=parseChord(c);if(p)cs.push(p)});
+  if(!cs.length)return '';
+  /* score each major key by how many chords fit it; first and last chords count extra */
+  const MAJ=[0,2,4,5,7,9,11];let best='',bs=-1;
+  for(let k=0;k<12;k++){let s=0;cs.forEach((p,i)=>{const d=((NOTE[p.root]-k)%12+12)%12;if(MAJ.includes(d))s+=1;if(d===0&&(i===0||i===cs.length-1))s+=2});
+    if(s>bs){bs=s;best=k}}
+  const f=cs[0];const fmin=/^m(?!aj)/.test(f.q);const rel=(best+9)%12;
+  if(fmin&&NOTE[f.root]===rel)return ['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'][rel]+'m';
+  return KEYS[best];
+}
+
+/* ---------- render ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* opts: {st, flats, chords(bool), nums(bool), key (sounding key, for numbers), capo} */
+function chordText(c,o){
+  if(!isChord(c))return c;
+  const flats=o.flats;
+  let t=transposeChord(c,(o.st||0)-(o.capo||0),flats);
+  if(o.nums&&o.key)t=nashville(transposeChord(c,o.st||0,flats),transposeKey(o.key,0));
+  return t;
+}
+function render(body,o){
+  o=o||{};const {lines}=parse(body);const showC=o.chords!==false;
+  let h='',open=false,sec='';
+  const close=()=>{if(open){h+='</div>';open=false}};
+  const start=(label,kind)=>{close();h+='<div class="sec'+(kind==='chorus'?' chorus':'')+'">'+(label?'<div class="lbl">'+esc(label)+'</div>':'');open=true};
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i];
+    if(l.type==='section'){start(l.label,l.kind||(/chorus|koro|refrain/i.test(l.label)?'chorus':''));continue}
+    if(l.type==='blockend'){close();continue}
+    if(!open)start('','');
+    if(l.type==='empty'){
+      /* a blank line ends a block; the next lines start a new one */
+      if(lines[i+1]&&lines[i+1].type!=='empty'&&lines[i+1].type!=='section'&&lines[i+1].type!=='blockend'){close();}
+      continue}
+    if(l.type==='comment'){h+='<div class="cmt">'+esc(l.text)+'</div>';continue}
+    if(l.type==='tab'){if(showC)h+='<pre class="tab">'+esc(l.text)+'</pre>';continue}
+    if(l.type==='chords'){if(!showC)continue;h+='<div class="ln co">'+l.segs.map(s=>(s.c?'<b class="ch">'+esc(chordText(s.c,o))+'</b>':'')+(s.t.trim()?'<span class="ly">'+esc(s.t)+'</span>':'')).join(' ')+'</div>';continue}
+    if(l.type==='text'||!showC){h+='<div class="ln">'+esc(l.segs.map(s=>s.t).join('').replace(/\s+/g,' ').trim())+'</div>';continue}
+    let x='<div class="ln wc">';
+    for(const s of l.segs){
+      if(s.c==null){x+=esc(s.t);continue}
+      const m=/^(\S*)(\s*)([\s\S]*)$/.exec(s.t);
+      const first=m[1]||'',gap=m[2],rest=m[3];
+      const glue=first&&!gap&&!rest?'':'';
+      x+='<span class="cw"><b class="ch">'+esc(chordText(s.c,o))+'</b><span class="ly">'+(first?esc(first):'&nbsp;')+'</span></span>'+glue+esc(gap+rest);
+    }
+    h+=x+'</div>';
+  }
+  close();
+  return h;
+}
+/* plain lyrics, for Messenger text and searching */
+function lyricsText(body){
+  const {lines}=parse(body);const out=[];
+  for(const l of lines){
+    if(l.type==='section'){if(out.length&&out[out.length-1]!=='')out.push('');out.push(l.label.toUpperCase());continue}
+    if(l.type==='empty'){if(out.length&&out[out.length-1]!=='')out.push('');continue}
+    if(l.type==='comment'){out.push('('+l.text+')');continue}
+    if(l.type==='lyric'||l.type==='text')out.push(l.segs.map(s=>s.t).join('').replace(/\s+/g,' ').trim());
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+/* chords-over-lyrics text (monospace), for copying to musicians */
+function chordSheetText(body,o){
+  o=o||{};const {lines}=parse(body);const out=[];
+  for(const l of lines){
+    if(l.type==='section'){if(out.length&&out[out.length-1]!=='')out.push('');out.push(l.label+':');continue}
+    if(l.type==='empty'){out.push('');continue}
+    if(l.type==='comment'){out.push('('+l.text+')');continue}
+    if(l.type==='tab'){out.push(l.text);continue}
+    if(l.type==='chords'){out.push(l.segs.map(s=>s.c?chordText(s.c,o):s.t.trim()).filter(Boolean).join('  '));continue}
+    if(l.type==='text'){out.push(l.segs.map(s=>s.t).join(''));continue}
+    let cl='',ly='';
+    for(const s of l.segs){
+      if(s.c!=null){const c=chordText(s.c,o);if(cl.length>ly.length)ly+=' '.repeat(cl.length-ly.length);if(cl.length<ly.length)cl+=' '.repeat(ly.length-cl.length);cl+=c+' ';}
+      ly+=s.t;
+    }
+    out.push(cl.replace(/\s+$/,''));out.push(ly.replace(/\s+$/,''));
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+/* ---------- PDF text → song ---------- */
+/* items: pdf.js text items of one or more pages, each {str, transform, width, height, fontName}, page (number) */
+function pdfToSong(pages){
+  /* 1. lines from positioned text */
+  const all=[];
+  pages.forEach((items,pi)=>{
+    const rows=[];
+    for(const it of items){
+      if(!it.str||!it.str.length)continue;
+      const x=it.transform[4],y=it.transform[5],size=Math.hypot(it.transform[2],it.transform[3])||it.height||10;
+      let row=rows.find(r=>Math.abs(r.y-y)<=Math.max(2,size*0.35));
+      if(!row){row={y,size,items:[]};rows.push(row)}
+      row.items.push({x,w:it.width,s:it.str,size,font:it.fontName||''});
+      row.size=Math.max(row.size,size);
+    }
+    rows.sort((a,b)=>b.y-a.y);
+    rows.forEach(r=>r.items.sort((a,b)=>a.x-b.x));
+    /* two-column pages: find a gutter that many lyric rows jump across, then read the left column first */
+    const right=Math.max(...rows.flatMap(r=>r.items.map(i=>i.x+i.w)),1);
+    const hist={};let lyr=0;
+    for(const r of rows){
+      if(isChordLine(r.items.map(i=>i.s).join(' ')))continue;lyr++;
+      for(let k=1;k<r.items.length;k++){const a=r.items[k-1],b=r.items[k];if(b.x-(a.x+a.w)>Math.max(24,r.size*2.2)&&b.x>right*0.3){const key=Math.round(b.x/12);hist[key]=(hist[key]||0)+1}}
+    }
+    let gx=null,best=0;for(const [k,n] of Object.entries(hist)){const m=n+(hist[+k-1]||0)+(hist[+k+1]||0);if(m>best){best=m;gx=k*12}}
+    if(gx!=null&&best>=3&&best>=lyr*0.2){
+      const L=[],R=[];
+      for(const r of rows){const li=r.items.filter(i=>i.x<gx-14),ri=r.items.filter(i=>i.x>=gx-14);
+        if(li.length)L.push({...r,items:li});if(ri.length)R.push({...r,items:ri})}
+      [...L,...R].forEach(r=>{r.page=pi;all.push(r)});
+    }else rows.forEach(r=>{r.page=pi;all.push(r)});
+  });
+  if(!all.length)return null;
+  /* 2. turn each row into text plus a function that maps x → character index */
+  const sizes=all.map(r=>r.size).sort((a,b)=>a-b);const bodySize=sizes[Math.floor(sizes.length/2)];
+  for(const r of all){
+    let s='',map=[];/* map: [x, charIndex] */
+    let endX=null;
+    for(const it of r.items){
+      const cw=it.w/Math.max(1,it.s.length);
+      if(endX!=null){const gap=it.x-endX;const sp=Math.max(gap>cw*0.3?1:0,Math.round(gap/Math.max(cw,1)));if(sp)s+=' '.repeat(Math.min(sp,60))}
+      else if(!s&&it.x>0){/* leading space is ignored */}
+      for(let k=0;k<it.s.length;k++){map.push([it.x+cw*k,s.length]);s+=it.s[k]}
+      endX=it.x+it.w;
+    }
+    r.text=s.replace(/\s+$/,'');r.map=map;r.x0=r.items[0].x;
+  }
+  const chordRow=r=>isChordLine(r.text);
+  const idxAt=(r,x)=>{let best=r.text.length;for(const [mx,ci] of r.map){if(mx>=x-1){best=ci;break}}return best};
+  /* 3. title, artist, key, footer */
+  const p1=all.filter(r=>r.page===0);
+  let title='',artist='',key='',tempo='',time='',notes=[],used=new Set();
+  const big=p1.slice(0,6).filter(r=>!chordRow(r)&&r.text.trim()).sort((a,b)=>b.size-a.size)[0];
+  if(big&&big.size>=bodySize*1.12){title=big.text.trim();used.add(big)}
+  else{const f=p1.find(r=>r.text.trim()&&!chordRow(r)&&!isSection(r.text));if(f&&f.text.trim().length<60){title=f.text.trim();used.add(f)}}
+  for(const r of all){
+    const t=r.text.trim();let m;
+    if(used.has(r))continue;
+    if((m=/\bkey\s*(?:of)?\s*[:\-–]?\s*([A-G][#b♯♭]?m?)\b/i.exec(t))&&t.length<80){key=normAcc(m[1]);
+      const tm=/\b(?:tempo|bpm)\s*[:\-–]?\s*(\d{2,3})|(\d{2,3})\s*bpm/i.exec(t);if(tm)tempo=tm[1]||tm[2];
+      const ti=/\btime\s*[:\-–]?\s*(\d+\/\d+)|\b(\d\/4|6\/8|12\/8)\b/i.exec(t);if(ti)time=ti[1]||ti[2];
+      used.add(r);continue}
+    if((m=/^\s*(?:tempo|bpm)\s*[:\-–]?\s*(\d{2,3})/i.exec(t))){tempo=m[1];used.add(r);continue}
+    if(/ccli|©|copyright|\(c\)\s*\d{4}|all rights reserved|admin\.? by|used by permission|songselect|terms of use|www\.|\.com\b/i.test(t)){notes.push(t);used.add(r);continue}
+    if(/^(page\s*)?\d+\s*(\/|of)\s*\d+$|^\d+$/i.test(t)){used.add(r);continue}
+  }
+  if(title){
+    const ti=all.indexOf([...used].find(r=>r.text.trim()===title)||big);
+    const nx=all[ti+1];
+    if(nx&&!used.has(nx)&&!chordRow(nx)&&!isSection(nx.text)&&nx.text.trim().length<70&&(nx.size<(all[ti]||{}).size||/^(by|words|music|written|lyrics|artist)\b/i.test(nx.text.trim()))){
+      artist=nx.text.trim().replace(/^(by|words and music by|words & music by|written by|artist)\s*[:\-–]?\s*/i,'');used.add(nx)}
+  }
+  /* 4. body: merge chord rows into the lyric row under them by x position */
+  const body=[];let prev=null;
+  const rows=all.filter(r=>!used.has(r));
+  for(let i=0;i<rows.length;i++){
+    const r=rows[i];
+    if(prev&&(r.page!==prev.page||prev.y-r.y>prev.size*2.1||r.y>prev.y+2))body.push('');
+    if(chordRow(r)){
+      const n=rows[i+1];
+      if(n&&n.page===r.page&&r.y-n.y>0&&r.y-n.y<r.size*2.2&&n.text.trim()&&!chordRow(n)&&!isSection(n.text)){
+        const toks=[];for(const it of r.items){/* an item can hold several chords with spaces */
+          let x=it.x;const cw=it.w/Math.max(1,it.s.length);const re=/\S+/g;let m;while((m=re.exec(it.s)))toks.push({t:m[0],x:x+cw*m.index})}
+        let line=n.text,shift=0;const ins=[];
+        for(const tk of toks){const c=tk.t.replace(/^[(\[]|[)\]]$/g,'');if(!isChord(c))continue;ins.push({at:idxAt(n,tk.x),c})}
+        ins.sort((a,b)=>a.at-b.at);
+        for(const k of ins){let at=k.at+shift;if(at>line.length){line+=' '.repeat(at-line.length)}const tag='['+k.c+']';line=line.slice(0,at)+tag+line.slice(at);shift+=tag.length}
+        body.push(line.replace(/\s+$/,''));prev=n;i++;continue;
+      }
+      body.push(chordOnlyLine(r.text));prev=r;continue;
+    }
+    if(isSection(r.text)){if(body.length&&body[body.length-1]!=='')body.push('');body.push(cleanSection(r.text)+':');prev=r;continue}
+    body.push(r.text.replace(/^\s+/,''));prev=r;
+  }
+  let text=body.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  /* lyric lines with inline [chords] already (PDF printed from ChordPro) need no change */
+  if(!key)key=guessKey(text);
+  return {title,artist,key,tempo,time,notes:notes.join('\n'),body:text?text+'\n':''};
+}
+
+G.Chords={KEYS,MKEYS,SHARP,FLAT,parseChord,isChord,isChordLine,transposeChord,transposeKey,semis,useFlats,keyRoot,isMinorKey,nashville,
+  toChordPro,parse,render,lyricsText,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
+})(typeof window!=='undefined'?window:globalThis);

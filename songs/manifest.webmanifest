@@ -1,0 +1,16 @@
+{
+ "name": "Lyrics & Chords · Dunong Agapay",
+ "short_name": "Lyrics & Chords",
+ "description": "Lyrics and chord charts for worship teams and cell groups. Works offline.",
+ "start_url": "/songs/",
+ "scope": "/songs/",
+ "display": "standalone",
+ "background_color": "#fffdf8",
+ "theme_color": "#e3c786",
+ "lang": "en",
+ "icons": [
+  {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

@@ -391,7 +391,7 @@ open('privacy/index.html', 'w', encoding='utf-8').write(pv)
 
 # home page and hand-written tool pages: footer and analytics between markers
 import re as _re
-for page in ['index.html', 'raffle/index.html', 'id/index.html', 'sermon-slides/index.html', 'register/index.html', 'templates/index.html', 'guides/index.html', 'guides/online-registration/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html', 'guides/sermon-verse-slides/index.html', 'bible-illustrations/index.html', 'bible-illustrations/genesis/index.html']:
+for page in ['index.html', 'raffle/index.html', 'id/index.html', 'sermon-slides/index.html', 'register/index.html', 'templates/index.html', 'guides/index.html', 'guides/online-registration/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html', 'guides/sermon-verse-slides/index.html', 'guides/lyrics-and-chords-app/index.html', 'guides/how-to-transpose-chords/index.html', 'guides/worship-without-tv/index.html', 'songs/index.html', 'bible-illustrations/index.html', 'bible-illustrations/genesis/index.html']:
     hp = open(page, encoding='utf-8').read()
     hp = _re.sub(r'<!--lfoot-->.*?<!--/lfoot-->', lambda m: '<!--lfoot-->' + footer() + '<!--/lfoot-->', hp, flags=_re.S)
     hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
@@ -404,11 +404,12 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     + f'  <url><loc>{B}/raffle/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/id/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/sermon-slides/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + f'  <url><loc>{B}/songs/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/register/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/templates/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/genesis/</loc><lastmod>{TODAY}</lastmod></url>\n'
-    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['', 'church-christmas-raffle/', 'certificate-wording/', 'online-registration/', 'sermon-verse-slides/'])
+    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['', 'church-christmas-raffle/', 'certificate-wording/', 'online-registration/', 'sermon-verse-slides/', 'lyrics-and-chords-app/', 'how-to-transpose-chords/', 'worship-without-tv/'])
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)
