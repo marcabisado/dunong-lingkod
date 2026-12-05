@@ -1,7 +1,0 @@
-name = "dunong-bible"
-main = "worker.js"
-compatibility_date = "2026-12-01"
-
-[vars]
-ALLOWED_ORIGINS = "https://agapay.dunong.org,https://slides.dunong.org"
-# Secret (set in the dashboard or with `wrangler secret put API_BIBLE_KEY`): API_BIBLE_KEY
