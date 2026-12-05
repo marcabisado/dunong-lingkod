@@ -159,6 +159,9 @@ body[data-view=play] .sec>.lbl{cursor:pointer}
 .eg .f4{grid-column:1/-1}.flowchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flowchips .tg{min-height:34px;padding:0 10px}.flowchips .hint{margin:0;width:100%}
 .tg.lead[aria-pressed=true]{background:#b3202c;border-color:#b3202c;color:#fff}
 .fmts{margin:0;font-size:14px}
+.bar.wrap{flex-wrap:wrap}.bar.wrap input{flex:1 1 220px}.libstats{font-size:17px;margin:0 0 10px}.lb{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--hi)}.lb.ok{color:#2f7a3a}.lb.up{color:#b5501b}
+label.chk.inl{margin:0;font-size:15px;color:var(--ink)}.rights{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}label.chk.need{color:#b3202c}
+@media(max-width:520px){.tabs a{font-size:11.5px;padding:8px 2px}}
 /* dialog */
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(560px,94vw);padding:20px 22px;max-height:90vh}
 dialog.wide{width:min(760px,96vw)}dialog::backdrop{background:rgba(20,16,8,.55)}
@@ -205,8 +208,9 @@ noscript p{padding:20px}
 <nav class="tabs" aria-label="Sections">
   <a href="#/songs" data-tab="songs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-t="songs">Songs</span></a>
   <a href="#/sets" data-tab="sets"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-width="3"/></svg><span data-t="sets">Setlists</span></a>
+  <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1zM8 4h4v16H8zM14.5 4.6l3.4-.9 3.6 14.6-3.4.9z"/></svg><span data-t="lib">Library</span></a>
   <a href="#/import" data-tab="import"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span data-t="imp">Import</span></a>
-  <a href="#/team" data-tab="team"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14c2 .6 3 3 3 6"/></svg><span data-t="team">Team & sharing</span></a>
+  <a href="#/team" data-tab="team"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14c2 .6 3 3 3 6"/></svg><span data-t="teamTab">Team</span></a>
 </nav>
 <main id="v"><noscript><p>This app needs JavaScript turned on.</p></noscript></main>
 <div id="toast" role="status" hidden></div>
@@ -219,14 +223,14 @@ noscript p{padding:20px}
   <div><h3>For singers and musicians</h3>
   <ul><li>Chord charts with the chords right above the words</li><li>Transpose, capo, and chords as numbers (1 4 5)</li><li>Setlists with a different key for each song</li><li>Import PDF chord charts: the lyrics and chords are read for you, and the PDF stays attached</li><li>Import ChordPro files from SongBook Pro, OnSong and other apps, Word and Google Docs files, screenshots and photos, or paste a song with chords above the lyrics</li>
   <li>Write the chorus once and set the order (V1 C V2 C B C)</li>
-  <li>Chord diagrams for guitar, ukulele and piano</li><li>One, two or three columns, fit to screen, auto-scroll and full screen</li><li>Sort and filter by title, artist, key and tag</li><li>Backup and restore, and download all songs as ChordPro</li></ul></div>
+  <li>Chord diagrams for guitar, ukulele and piano</li><li>One, two or three columns, fit to screen, auto-scroll and full screen</li><li>Sort and filter by title, artist, key and tag</li><li>The Awitan Library: free public domain hymns and songs shared with permission, added to your songs in one tap</li><li>Backup and restore, and download all songs as ChordPro</li></ul></div>
   <div><h3>For cell group members</h3>
   <ul><li>Open the link sent in the group chat. No app to install, no sign-up</li><li>Lyrics only, big and easy to read, with dark mode and text size buttons</li><li>Tap a song title to jump to it</li><li>With a team link, the setlist link stays the same and shows the latest songs</li></ul>
   <h3>For the worship leader</h3>
   <ul><li>Make a team link and send it to your singers and musicians: everyone shares one song library</li><li>Lead the worship: everyone with the setlist link follows your song and section on their phone</li><li>A read-only song book link for the whole church</li><li>Works offline after the first visit; changes sync when you are back online</li></ul></div>
   </div>
   <h3>A note on song licenses</h3>
-  <p>Most worship songs are copyrighted. Churches usually cover lyrics shown in services and small groups with a church copyright license such as CCLI. Keep each song's CCLI number in its details, and share your links only with your own church and groups. The three sample songs are public domain hymns.</p>
+  <p>The Awitan Library only includes lyrics of public domain songs, churches' own songs and songs shared with the writer's permission; other songs are listed with their details only. Most worship songs are copyrighted. Churches usually cover lyrics shown in services and small groups with a church copyright license such as CCLI. Keep each song's CCLI number in its details, and share your links only with your own church and groups. The three sample songs are public domain hymns.</p>
   <p>Guides: <a href="/guides/lyrics-and-chords-app/">How to use Awitan</a> · <a href="/guides/how-to-transpose-chords/">How to transpose chords</a> · <a href="/guides/worship-without-tv/">Worship in a cell group with only phones</a></p>
 </section>
 <!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->

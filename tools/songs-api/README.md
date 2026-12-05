@@ -10,7 +10,8 @@
 4. **Paste the code.** Open the worker › Edit code. Delete everything, paste all of `worker.js`, and Deploy.
 5. **Connect the database.** Worker › Bindings › Add binding › D1 database. Variable name `DB` (capital letters), database `dunong-songs`. Save (it redeploys).
 6. **Give it the address.** Worker › Settings › Domains & Routes › Add › Custom domain › `songs-api.dunong.org`. Cloudflare adds the DNS record by itself because dunong.org is in the same account.
-7. **Check it.** Open https://songs-api.dunong.org/ in a browser. It should show `{"ok":true,"app":"Dunong Awitan"}`.
+7. **Make yourself the library curator.** In Awitan, open your team's Team & sharing page and copy the Team ID. In the worker: Settings › Variables and Secrets › Add › Type: Text, Name `CURATOR_TEAMS`, Value: your Team ID (for more than one team, put a comma between IDs). Deploy. Only songs from these teams can be published to the public Awitan Library.
+8. **Check it.** Open https://songs-api.dunong.org/ in a browser. It should show `{"ok":true,"app":"Dunong Awitan"}`.
 
 That address is set in `songs/index.html` (`window.SONGS_API`) and used by `songs/live/index.html` through `core.js`'s default. If you use a different address (for example the `songs-api.<name>.workers.dev` one), change `window.SONGS_API` in `songs/index.html` and the `API` default in `songs/live/index.html` and `songs/app.js`.
 
@@ -43,6 +44,7 @@ npx wrangler deploy
 - `files`: PDFs in pieces of up to 1.5 MB (6 MB per PDF at most). Bigger PDFs stay on the device that added them.
 - `rate`: at most 20 new teams per internet address per day.
 - `live`: the song and section the leader is on, per setlist link. Followers wait for a change for up to about 25 seconds per request, checking every 2 seconds, and only while the leader is leading.
+- `lib`: the public Awitan Library. Each song has a rights value: `pd` (public domain), `own` (the church's own song), `permission` (the writer allows it) or `details`. For `details`, the worker throws away the lyrics and notes and keeps only title, artist, key, tempo, tags and CCLI number. Anyone can read the library at `/api/lib`; only `CURATOR_TEAMS` can publish.
 - `/api/gdoc` fetches a Google Doc that is shared as "anyone with the link" (as .docx, up to 8 MB) so the app can import it. Nothing is stored.
 
 Free plan limits (checked December 2026): D1 allows 500 MB per database (5 GB per account), 5 million row reads and 100,000 row writes a day; since September 2026 queries simply fail for the rest of the day (until 8 AM Manila time) once a daily limit is reached. Workers allow 100,000 requests a day. Song text is small (a few thousand songs fit in a few MB); PDFs are what fill the 500 MB, so if many teams attach PDFs, watch the database size or move PDFs to R2 later. Each device checks for changes once a minute while the app is open and on screen, and the setlist link checks once a minute while open, so this covers many churches. Check the D1 and Workers usage pages in the dashboard now and then.

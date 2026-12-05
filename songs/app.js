@@ -55,6 +55,10 @@ en:{songs:'Songs',sets:'Setlists',imp:'Import',team:'Team & sharing',search:'Sea
  follow:'Follow the leader',following:'Following the worship leader',stopFollow:'Stop following',noLeader:'The leader is not leading right now.',
  gdocT:'Import from Google Docs',gdocP:'In Google Docs, tap Share and choose “Anyone with the link”, then paste the link here. Or choose File › Download › Microsoft Word (.docx) and import that file.',gdocBtn:'Import the Google Doc',
  ocrLoad:'Getting the text reader ready (first time only, about 7 MB)…',ocrRun:p=>'Reading the picture… '+p+'%',ocrNote:'Read from a picture. Check the chords and words, since some may be read wrong.',
+ teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Free songs you can add to your own library: public domain hymns, and songs shared with the writer\'s permission. Copyrighted songs are listed with their details only.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' with lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Loading the library…',libOff:'Could not reach the library. Showing the copy saved on this device.',libNone:'The library is not available yet.',
+ allLangs:'All languages',withLy:'With lyrics only',addMine:'Add to my songs',added:'In my songs',updMine:'Update my copy',updAvail:'Updated',openMine:'Open my copy',addAll:'Add all songs with lyrics',addAllQ:n=>'Add '+n+' songs to this library?',addedN:n=>n+' songs added.',
+ rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
+ publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
  shotT:'Screenshot or photo',shotP:'Choose a screenshot or a clear photo of a song with chords. You can also paste a screenshot into the box below.',many:'One file has many songs (one per page, or each song starts with a heading)'},
 tl:{songs:'Songs',sets:'Setlists',imp:'Mag-import',team:'Team at pag-share',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
  sortTitle:'Title A–Z',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
@@ -99,10 +103,87 @@ tl:{songs:'Songs',sets:'Setlists',imp:'Mag-import',team:'Team at pag-share',sear
  follow:'Sundan ang leader',following:'Sinusundan ang worship leader',stopFollow:'Huwag nang sundan',noLeader:'Hindi nagli-lead ang leader ngayon.',
  gdocT:'Mag-import mula sa Google Docs',gdocP:'Sa Google Docs, i-tap ang Share at piliin ang “Anyone with the link”, tapos i-paste dito ang link. O piliin ang File › Download › Microsoft Word (.docx) at i-import ang file na iyon.',gdocBtn:'I-import ang Google Doc',
  ocrLoad:'Inihahanda ang pambasa ng text (sa unang beses lang, mga 7 MB)…',ocrRun:p=>'Binabasa ang larawan… '+p+'%',ocrNote:'Binasa mula sa larawan. I-check ang chords at mga salita, dahil may ilang puwedeng mali ang basa.',
+ teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Libreng songs na puwedeng idagdag sa sarili mong library: public domain hymns, at songs na ibinahagi nang may pahintulot ng sumulat. Details lang ang nakalista para sa copyrighted songs.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' may lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Kinukuha ang library…',libOff:'Hindi maabot ang library. Ang kopyang naka-save sa device na ito ang ipinapakita.',libNone:'Hindi pa bukas ang library.',
+ allLangs:'Lahat ng wika',withLy:'May lyrics lang',addMine:'Idagdag sa songs ko',added:'Nasa songs ko',updMine:'I-update ang kopya ko',updAvail:'May update',openMine:'Buksan ang kopya ko',addAll:'Idagdag lahat ng songs na may lyrics',addAllQ:n=>'Idagdag ang '+n+' songs sa library na ito?',addedN:n=>n+' songs ang naidagdag.',
+ rPd:'Public domain',rOwn:'Sariling song ng church',rPerm:'May pahintulot',rDet:'Details lang',detNote:'Wala ang lyrics dahil copyrighted ang song na ito. Idagdag ang lyrics sa sarili ninyong library, sakop ng license ng church ninyo (halimbawa CCLI).',
+ publish:'I-publish sa Awitan Library',unpublish:'Alisin sa Awitan Library',pubT:'I-publish sa Awitan Library',pubP:'Makikita at mada-download ng kahit sino ang songs sa library. Lyrics lang na puwedeng ibahagi ang i-publish.',rights:'Karapatan',lang2:'Wika',credit:'Credit line (optional)',creditP:'hal. Words and music by Juan dela Cruz. Used with permission.',pubOk:'Kinukumpirma kong puwedeng ibahagi sa publiko ang lyrics na ito.',published:'Na-publish sa library.',unpublished:'Inalis sa library.',teamId:'Team ID',
  shotT:'Screenshot o litrato',shotP:'Pumili ng screenshot o malinaw na litrato ng song na may chords. Puwede ring i-paste ang screenshot sa kahon sa ibaba.',many:'Maraming song sa isang file (isa bawat page, o nagsisimula ang bawat song sa heading)'}};
 let LANG='en';try{LANG=localStorage.getItem('songs-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
 const T=(k,...a)=>{const v=(TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);return typeof v==='function'?v(...a):v};
 
+
+/* ---------------- Awitan Library (public songs) ---------------- */
+let CURATOR={};
+async function checkCurator(){const w=wsMeta();if(!w.team||CURATOR[CUR]!=null)return;try{const r=await api('/api/t/'+w.team.id+'/lib');CURATOR[CUR]=!!r.curator;if(r.curator&&route[0]==='song')render()}catch(e){}}
+const RLBL=r=>({pd:T('rPd'),own:T('rOwn'),permission:T('rPerm'),details:T('rDet')}[r]||r);
+let LIB=null,LF={q:'',key:'',artist:'',lang:'',ly:false};
+try{LIB=JSON.parse(localStorage.getItem('songs-libcache')||'null')}catch(e){}
+function mineFor(libId){return live(D.songs).find(s=>s.libId===libId)}
+async function loadLib(){const r=await fetch(API+'/api/lib');if(!r.ok)throw new Error('HTTP '+r.status);LIB=await r.json();try{localStorage.setItem('songs-libcache',JSON.stringify(LIB))}catch(e){}return LIB}
+function viewLibrary(v){
+  const draw=()=>{
+    if(!LIB){v.innerHTML=`<h2 class="vh">${T('libT')}</h2><p class="lead">${T('libP')}</p><p class="soft" id="lst">${T('libLoad')}</p>`;return}
+    const S=LIB.songs||[];
+    const keys=[...new Set(S.map(s=>s.key).filter(Boolean))].sort(),arts=[...new Set(S.map(s=>s.artist).filter(Boolean))].sort(),langs=[...new Set(S.map(s=>s.lang).filter(Boolean))].sort();
+    v.innerHTML=`<h2 class="vh">📚 ${T('libT')}</h2><p class="lead">${T('libP')}</p>
+    <p class="libstats"><b>${T('libStats',LIB.count||S.length,LIB.withLyrics||0,LIB.artists||0)}</b></p>
+    <div class="bar wrap"><input id="lq" type="search" placeholder="${esc(T('search'))}" value="${esc(LF.q)}" aria-label="${esc(T('search'))}"><button class="btn ghost" data-act="addall"${(LIB.withLyrics||0)?'':' disabled'}>+ ${T('addAll')}</button></div>
+    <div class="filters">
+      <select id="lk2" aria-label="${T('key')}"><option value="">${T('allKeys')}</option>${keys.map(k=>`<option${k===LF.key?' selected':''}>${esc(k)}</option>`).join('')}</select>
+      <select id="la" aria-label="${T('artist')}"><option value="">${T('allArtists')}</option>${arts.map(k=>`<option${k===LF.artist?' selected':''}>${esc(k)}</option>`).join('')}</select>
+      ${langs.length?`<select id="ll" aria-label="${T('lang2')}"><option value="">${T('allLangs')}</option>${langs.map(k=>`<option${k===LF.lang?' selected':''}>${esc(k)}</option>`).join('')}</select>`:''}
+      <label class="chk inl"><input type="checkbox" id="lly"${LF.ly?' checked':''}> ${T('withLy')}</label><span class="soft" id="lcnt"></span>
+    </div><ul class="list" id="ll2"></ul><p class="soft" id="lst"></p>`;
+    const list=()=>{const q=LF.q.toLowerCase().trim();
+      let L=S.filter(s=>(!LF.key||s.key===LF.key)&&(!LF.artist||s.artist===LF.artist)&&(!LF.lang||s.lang===LF.lang)&&(!LF.ly||s.lyrics)&&(!q||(s.title+' '+s.artist+' '+s.tags).toLowerCase().includes(q))).sort(songSort);
+      $('#lcnt').textContent=T('count',L.length);
+      $('#ll2').innerHTML=L.length?L.map(s=>{const m=mineFor(s.id);const st=m?(s.updated>(m.libUpdated||0)?`<span class="lb up">${T('updAvail')}</span>`:`<span class="lb ok">✓</span>`):'';
+        return `<li><a href="#/lib/${esc(s.id)}"><span class="t">${esc(s.title)}</span><span class="a">${esc(s.artist||'')}${s.lyrics?'':' · '+T('rDet')}</span><span class="pdfb">${st||esc(s.lang||'')}</span><span class="k">${esc(s.key||'')}</span></a></li>`}).join(''):`<li class="empty">${S.length?T('noMatch'):T('libNone')}</li>`};
+    list();
+    $('#lq').oninput=e=>{LF.q=e.target.value;list()};$('#lk2').onchange=e=>{LF.key=e.target.value;list()};$('#la').onchange=e=>{LF.artist=e.target.value;list()};
+    if($('#ll'))$('#ll').onchange=e=>{LF.lang=e.target.value;list()};$('#lly').onchange=e=>{LF.ly=e.target.checked;list()};
+  };
+  draw();
+  loadLib().then(()=>{if(route[0]==='library')draw()}).catch(()=>{const el=$('#lst');if(el)el.textContent=LIB?T('libOff'):T('libNone')});
+  v.onclick=async e=>{const b=e.target.closest('[data-act=addall]');if(!b)return;
+    try{const r=await fetch(API+'/api/lib/all');const j=await r.json();const todo=j.songs.filter(x=>!mineFor(x.id));
+      if(!todo.length){toast(T('addedN',0));return}if(!await ask(T('addAllQ',todo.length)))return;
+      todo.forEach(x=>addFromLib(x,true));persist();scheduleSync();toast(T('addedN',todo.length));draw()}catch(err){toast(T('libOff'))}};
+}
+function addFromLib(x,quiet){
+  const ex=mineFor(x.id);const id=ex?ex.id:uid();
+  const song={...(ex||{}),id,title:x.title||'',artist:x.artist||'',key:x.key||'',capo:+x.capo||0,tempo:x.tempo||'',time:x.time||'',tags:x.tags||'',ccli:x.ccli||'',flow:x.flow||'',
+    body:x.rights==='details'?(ex&&ex.body||''):(x.body||''),notes:[x.rights==='details'?'':(x.notes||''),x.credit||''].filter(Boolean).join('\n'),file:ex&&ex.file||'',libId:x.id,libUpdated:x.updated,created:ex?ex.created:now()};
+  D.songs[id]=song;touch('song',id);if(!quiet)toast('✓ '+song.title);return id;
+}
+async function viewLibSong(v,lid){
+  v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/library">‹ ${T('libT')}</a></div><p class="soft">${T('libLoad')}</p>`;
+  let x;try{const r=await fetch(API+'/api/lib/'+encodeURIComponent(lid));if(!r.ok)throw 0;x=await r.json()}catch(e){v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/library">‹ ${T('libT')}</a></div><p class="soft">${T('libOff')}</p>`;return}
+  if(route[0]!=='lib'||route[1]!==lid)return;
+  const draw=()=>{const m=mineFor(x.id);
+    v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/library">‹ ${T('libT')}</a><div class="sp"></div>
+      ${m?`<a class="btn ghost sm" href="#/song/${m.id}">${T('openMine')}</a>${x.updated>(m.libUpdated||0)?`<button class="btn sm" data-act="add">${T('updMine')}</button>`:`<span class="lb ok">✓ ${T('added')}</span>`}`:`<button class="btn sm" data-act="add">+ ${T('addMine')}</button>`}</div>
+      <p class="rights"><span class="lb">${esc(RLBL(x.rights))}</span>${x.lang?` <span class="lb">${esc(x.lang)}</span>`:''}${x.ccli?` <span class="soft">CCLI ${esc(x.ccli)}</span>`:''}</p>
+      ${x.credit?`<p class="soft">${esc(x.credit)}</p>`:''}
+      <article class="song ${colsClass()}" id="song">${sheetHTML({...x,body:x.body||''},0,+x.capo||0)}${x.rights==='details'?`<p class="warn">${T('detNote')}</p>`:''}</article>`};
+  draw();
+  v.onclick=e=>{if(e.target.closest('[data-act=add]')){addFromLib(x);draw()}};
+}
+function publishDialog(id){
+  const s=D.songs[id];const w=wsMeta();
+  modal(`<h2>📚 ${T('pubT')}</h2><p>${T('pubP')}</p><p><b>${esc(s.title)}</b>${s.artist?' · '+esc(s.artist):''}</p>
+    <label>${T('rights')}<select id="pr">${['pd','own','permission','details'].map(r=>`<option value="${r}">${RLBL(r)}</option>`).join('')}</select></label>
+    <label>${T('lang2')}<select id="pl2">${['English','Tagalog','Taglish','Cebuano','Ilocano','Other'].map(l=>`<option>${l}</option>`).join('')}</select></label>
+    <label>${T('credit')}<input id="pc" placeholder="${esc(T('creditP'))}" maxlength="300"></label>
+    <label class="chk" id="pokl"><input type="checkbox" id="pok"> ${T('pubOk')}</label>
+    <p class="soft" id="pnote"></p>
+    <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button><button class="btn" data-a="yes">${T('publish')}</button></div>`);
+  const upd=()=>{const det=$('#pr').value==='details';$('#pokl').hidden=det;$('#pnote').textContent=det?T('detNote'):''};$('#pr').onchange=upd;upd();
+  $('#dlg-in').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return}
+    const rights=$('#pr').value;if(rights!=='details'&&!$('#pok').checked){$('#pokl').classList.add('need');return}
+    try{const lid=s.libId||s.id;await api('/api/t/'+w.team.id+'/lib',{method:'POST',body:{song:{...s,id:lid},rights,lang:$('#pl2').value,credit:$('#pc').value}});
+      s.libId=lid;s.libPub=true;touch('song',id);closeModal();toast(T('published'));LIB=null;render()}catch(err){toast(err.message,6000)}};
+}
 /* ---------------- settings ---------------- */
 const PKEY='songs-prefs';
 let P={size:20,cols:'auto',chords:true,nums:false,compact:false,diag:false,inst:'guitar',theme:'sys',font:'sans',chordColor:'#b5501b',welcome:true,speed:30,fit:false,sort:'title'};
@@ -314,13 +395,15 @@ function render(){
   const r=parseHash();if(!r)return;route=r;
   const v=$('#v');const [a,b,c]=r;
   document.body.dataset.view=a||'songs';
-  $$('.tabs a').forEach(t=>t.setAttribute('aria-current',t.dataset.tab===(['song','edit'].includes(a)?'songs':a==='set'||a==='play'?'sets':a||'songs')?'page':'false'));
+  $$('.tabs a').forEach(t=>t.setAttribute('aria-current',t.dataset.tab===(['song','edit'].includes(a)?'songs':a==='set'||a==='play'?'sets':a==='lib'?'library':a||'songs')?'page':'false'));
   if(a==='song'&&D.songs[b]&&!D.songs[b].deleted)return viewSong(v,b);
   if(a==='edit')return viewEdit(v,b);
   if(a==='sets')return viewSets(v);
   if(a==='set'&&D.sets[b]&&!D.sets[b].deleted)return viewSet(v,b);
   if(a==='play'&&D.sets[b])return viewPlay(v,b,+c||0);
   if(a==='import')return viewImport(v);
+  if(a==='library')return viewLibrary(v);
+  if(a==='lib'&&b)return viewLibSong(v,b);
   if(a==='team')return viewTeam(v);
   return viewSongs(v);
 }
@@ -423,7 +506,7 @@ function viewSong(v,id){
         ${st?`<button data-act="savekey">${T('saveKey')}</button>`:''}
         <button data-act="copyly">${T('copyLyrics')}</button><button data-act="copych">${T('copyChart')}</button>
         <button data-act="cho">${T('exportCho')}</button><button data-act="print">${T('print')}</button>
-        <button data-act="dup">${T('dup')}</button><button data-act="del" class="danger">${T('del')}</button></div></details></div>
+        <button data-act="dup">${T('dup')}</button>${CURATOR[CUR]?`<button data-act="pub">📚 ${T('publish')}</button>${s.libPub?`<button data-act="unpub">${T('unpublish')}</button>`:''}`:''}<button data-act="del" class="danger">${T('del')}</button></div></details></div>
       ${tab==='chart'?toolsHTML(s,st,capo)+`<article class="song ${colsClass()}" id="song">${sheetHTML(s,st,capo)}</article>`:`<div id="pdfv" class="pdfv"><p class="soft">${T('pdfLoading')}</p></div>`}`;
     if(tab==='pdf')showPdf($('#pdfv'),s.file);
   };
@@ -446,6 +529,8 @@ function viewSong(v,id){
     else if(a==='cho'){closeMenus();download(fileSafe(s.title)+'.cho',toChoFile(s),'text/plain')}
     else if(a==='print'){closeMenus();window.print()}
     else if(a==='dup'){closeMenus();const n=uid();D.songs[n]={...s,id:n,title:s.title+' (2)',created:now()};touch('song',n);go('#/edit/'+n)}
+    else if(a==='pub'){closeMenus();publishDialog(id)}
+    else if(a==='unpub'){closeMenus();if(await ask(T('unpublish')+'?')){try{await api('/api/t/'+wsMeta().team.id+'/lib/'+(s.libId||s.id),{method:'DELETE'});s.libPub=false;touch('song',id);toast(T('unpublished'));draw()}catch(e){toast(e.message,5000)}}}
     else if(a==='del'){closeMenus();if(await ask(T('delQ',s.title))){removeItem('song',id);go('#/songs')}}
   };
   v.onchange=e=>{const a=e.target.dataset.act;if(a==='inst'){P.inst=e.target.value;saveP();draw()}if(a==='capo'){capo=+e.target.value;VP[id]={...VP[id],capo};saveVP();draw()}if(a==='cols'){P.cols=e.target.value;saveP();draw()}};
@@ -552,9 +637,9 @@ function viewEdit(v,id){
   </form>`;
   const f=$('#ef'),body=$('#body');
   const cur=()=>({...s,title:f.title.value,artist:f.artist.value,key:f.key.value,capo:+f.capo.value||0,tempo:f.tempo.value,time:f.time.value,body:body.value,notes:f.notes.value});
-  const prev=()=>{const c=cur();c.flow=f.flow.value;$('#pv').innerHTML=sheetHTML(c,0,0,{noMeta:true});
+  const prev=()=>{if(!document.body.contains(f))return;const c=cur();c.flow=f.flow.value;$('#pv').innerHTML=sheetHTML(c,0,0,{noMeta:true});
     const L=C.sectionList(body.value);$('#fchips').innerHTML=L.length>1?`<span class="hint">${T('flowH')}</span> `+L.map(x=>`<button type="button" class="tg" data-addsec="${esc(C.abbr(x.key))}" title="${esc(x.label)}">${esc(C.abbr(x.key))}</button>`).join(' '):''};
-  const chordOpts=()=>{const k=f.key.value||C.guessKey(body.value)||'C';const minor=C.isMinorKey(k);const r=C.keyRoot(k);
+  const chordOpts=()=>{if(!document.body.contains(f))return;const k=f.key.value||C.guessKey(body.value)||'C';const minor=C.isMinorKey(k);const r=C.keyRoot(k);
     const deg=minor?[[0,'m'],[2,'dim'],[3,''],[5,'m'],[7,'m'],[7,''],[8,''],[10,'']]:[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[11,'dim'],[0,'/E']];
     const fl=C.useFlats(k);const used=C.chordsIn(body.value);
     const list=[...new Set([...deg.map(([n,q])=>q==='/E'?C.transposeChord(r+'/'+C.transposeChord(r,4,fl),0,fl):C.transposeChord(r,n,fl)+q),...used])];
@@ -949,7 +1034,7 @@ async function viewTeam(v){
   v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2>
   <section class="card"><h3>${T('yourTeam')}</h3><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" data-act="copy">${T('copy')}</button></div>
     <p class="warn">${T('teamWarn')}</p><div class="row"><button class="btn ghost" data-act="share">${T('shareBtn')}</button><button class="btn ghost" data-act="qr">${T('qr')}</button><button class="btn ghost" data-act="sync">${T('syncNow')}</button></div><div id="qrbox"></div>
-    <p class="soft" id="syt"></p>
+    <p class="soft" id="syt"></p><p class="soft">${T('teamId')}: <code>${esc(w.team.id)}</code></p>
     <label>${T('teamName')}<input id="tn" value="${esc(w.name||'')}" maxlength="80"></label></section>
   <section class="card"><h3>${T('bookT')}</h3><p class="soft">${T('bookP')}</p><div id="book"></div></section>
   <section class="card"><h3>${T('setLinks')}</h3><ul class="pick" id="shl"><li class="soft">…</li></ul></section>
@@ -1000,7 +1085,7 @@ document.addEventListener('click',e=>{
   if(g==='welcome'){}
 });
 document.addEventListener('click',e=>{if(e.target.closest('[data-act=welcome]')){P.welcome=false;saveP();render()}});
-$('#ws').onchange=async e=>{await persistNow();CUR=e.target.value;saveWSL();syncState='';await loadWS();renderHeader();go('#/songs');render();sync()};
+$('#ws').onchange=async e=>{await persistNow();CUR=e.target.value;saveWSL();syncState='';await loadWS();renderHeader();go('#/songs');render();sync();checkCurator()};
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeModal()});
 window.addEventListener('online',()=>scheduleSync(500));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleSync(300);else persistNow()});
@@ -1009,6 +1094,6 @@ setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
   applyTheme();
   await loadWS();renderHeader();
   if(!location.hash)history.replaceState(null,'',location.pathname+'#/songs');
-  render();sync();
+  render();sync();checkCurator();
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/songs/sw.js',{scope:'/songs/'}).catch(()=>{});
 })();

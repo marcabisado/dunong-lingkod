@@ -14,7 +14,14 @@
      POST   /api/t/:id/live                 {sid, state}      -> {v}            leader: which song/section is on now
      GET    /api/s/:sid                                       -> setlist or song book, read-only, no key (with live state)
      GET    /api/s/:sid/live?v=N                              -> {v, state}     waits up to 25 s for the leader to move
+     GET    /api/lib                                          -> {count, songs}  the public Awitan Library (details, no lyrics)
+     GET    /api/lib/:sid                                     -> one library song with lyrics (when allowed)
+     GET    /api/t/:id/lib                                    -> {curator}      can this team publish?
+     POST   /api/t/:id/lib                  {song, rights, lang}               publish or update (curator teams only)
+     DELETE /api/t/:id/lib/:sid                                                remove from the library
      GET    /api/gdoc?id=DOCID                                -> .docx bytes    a Google Doc shared as "anyone with the link"
+   Curators: set the Worker variable CURATOR_TEAMS to one or more team IDs (comma between them).
+   Library rights: pd (public domain), own (the church's own song), permission (the writer allows it), details (no lyrics kept).
    Team calls send the team key as "Authorization: Bearer KEY". Only a SHA-256 of the key is stored. */
 
 const ORIGINS = ['https://agapay.dunong.org', 'https://lingkod.dunong.org'];
@@ -28,7 +35,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS shares_team ON shares (team)`,
   `CREATE TABLE IF NOT EXISTS files (team TEXT NOT NULL, fid TEXT NOT NULL, part INTEGER NOT NULL, data BLOB, PRIMARY KEY (team, fid, part))`,
   `CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL, day TEXT NOT NULL, n INTEGER, PRIMARY KEY (ip, day))`,
-  `CREATE TABLE IF NOT EXISTS live (sid TEXT PRIMARY KEY, state TEXT, v INTEGER NOT NULL, updated INTEGER)`
+  `CREATE TABLE IF NOT EXISTS live (sid TEXT PRIMARY KEY, state TEXT, v INTEGER NOT NULL, updated INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS lib (id TEXT PRIMARY KEY, data TEXT NOT NULL, rights TEXT NOT NULL, team TEXT, added INTEGER, updated INTEGER)`
 ];
 let ready = false;
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -58,6 +66,12 @@ async function liveState(db, sid) {
   const st = JSON.parse(r.state || '{}');
   if (Date.now() - r.updated > LIVE_TTL) st.on = false;
   return { ...st, v: r.v };
+}
+const RIGHTS = ['pd', 'own', 'permission', 'details'];
+const isCurator = (env, id) => String(env.CURATOR_TEAMS || '').split(',').map(x => x.trim()).filter(Boolean).includes(id);
+function libSummary(d, rights, updated) {
+  return { id: d.id, title: d.title || '', artist: d.artist || '', key: d.key || '', tempo: d.tempo || '', time: d.time || '', tags: d.tags || '',
+    lang: d.lang || '', ccli: d.ccli || '', rights, lyrics: rights !== 'details' && !!d.body, updated };
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -107,6 +121,24 @@ export default {
         const buf = await r.arrayBuffer();
         if (buf.byteLength > 8e6) return fail(req, 'This document is too big.', 413);
         return new Response(buf, { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ...cors(req) } });
+      }
+
+      /* the public Awitan Library */
+      if (p[1] === 'lib' && req.method === 'GET') {
+        const cache = { 'Cache-Control': 'public, max-age=60' };
+        if (p.length === 2) {
+          const rs = await db.prepare('SELECT data, rights, updated FROM lib ORDER BY updated DESC').all();
+          const songs = rs.results.map(r => libSummary(JSON.parse(r.data), r.rights, r.updated));
+          const up = songs.reduce((m, x) => Math.max(m, x.updated), 0);
+          return json(req, { count: songs.length, withLyrics: songs.filter(x => x.lyrics).length, artists: new Set(songs.map(x => x.artist).filter(Boolean)).size, updated: up, songs }, 200, cache);
+        }
+        if (p[2] === 'all') {/* every song that has lyrics, for "add all" */
+          const rs = await db.prepare("SELECT data, rights, updated FROM lib WHERE rights != 'details' ORDER BY updated DESC LIMIT 3000").all();
+          return json(req, { songs: rs.results.map(r => ({ ...JSON.parse(r.data), rights: r.rights, updated: r.updated })) }, 200, cache);
+        }
+        const r = await db.prepare('SELECT data, rights, updated FROM lib WHERE id = ?').bind(p[2]).first();
+        if (!r) return fail(req, 'not found', 404);
+        return json(req, { ...JSON.parse(r.data), rights: r.rights, updated: r.updated }, 200, cache);
       }
 
       /* the leader's current song: wait until it changes (long poll) */
@@ -190,6 +222,32 @@ export default {
           await db.prepare('INSERT INTO live (sid, state, v, updated) VALUES (?, ?, 1, ?) ON CONFLICT(sid) DO UPDATE SET state = excluded.state, v = live.v + 1, updated = excluded.updated').bind(sid, clean, Date.now()).run();
           const r = await db.prepare('SELECT v FROM live WHERE sid = ?').bind(sid).first();
           return json(req, { v: r.v });
+        }
+
+        if (p[3] === 'lib') {
+          const cur = isCurator(env, id);
+          if (req.method === 'GET') return json(req, { curator: cur, team: id });
+          if (!cur) return fail(req, 'Only the library curator can publish. Add this team ID to CURATOR_TEAMS in the worker settings.', 403);
+          if (req.method === 'POST') {
+            const b = await req.json().catch(() => ({}));
+            const rights = RIGHTS.includes(b.rights) ? b.rights : 'details';
+            const sg = b.song || {};
+            const sid = String(sg.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+            if (!sid || !String(sg.title || '').trim()) return fail(req, 'The song needs a title.');
+            const d = { id: sid, title: String(sg.title).slice(0, 200), artist: String(sg.artist || '').slice(0, 200), key: String(sg.key || '').slice(0, 8),
+              capo: +sg.capo || 0, tempo: String(sg.tempo || '').slice(0, 8), time: String(sg.time || '').slice(0, 8), tags: String(sg.tags || '').slice(0, 300),
+              ccli: String(sg.ccli || '').slice(0, 20), flow: String(sg.flow || '').slice(0, 200), lang: String(b.lang || sg.lang || '').slice(0, 20),
+              credit: String(b.credit || '').slice(0, 300) };
+            if (rights !== 'details') { d.body = String(sg.body || '').slice(0, 60000); d.notes = String(sg.notes || '').slice(0, 2000); }
+            const now = Date.now();
+            await db.prepare('INSERT INTO lib (id, data, rights, team, added, updated) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, rights = excluded.rights, updated = excluded.updated')
+              .bind(sid, JSON.stringify(d), rights, id, now, now).run();
+            return json(req, { ok: true, id: sid, updated: now });
+          }
+          if (req.method === 'DELETE' && p[4]) {
+            await db.prepare('DELETE FROM lib WHERE id = ?').bind(p[4]).run();
+            return json(req, { ok: true });
+          }
         }
 
         if (p[3] === 'rekey' && req.method === 'POST') {
