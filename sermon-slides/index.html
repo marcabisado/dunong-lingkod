@@ -119,7 +119,18 @@ ol.items{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 .bgrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .bgrow img{width:80px;height:45px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
-.own{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.own{margin-top:14px}
+.fold{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;min-height:52px;font-weight:700;font-size:16px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.fold>summary::after{content:'';flex:none;width:9px;height:9px;border-right:2.5px solid var(--acd);border-bottom:2.5px solid var(--acd);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+.fold[open]>summary::after{transform:rotate(-135deg)}
+.foldIn{padding:0 14px 16px}
+.reset{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;min-height:56px!important;font-size:17px!important;font-weight:700!important;border:2px solid light-dark(#c0392b,#ff8a7a)!important;background:light-dark(#fdecea,#3a1714)!important;color:light-dark(#9b2318,#ffb3a8)!important;border-radius:12px!important}
+.reset svg{width:22px;height:22px}
+.reset:hover{background:light-dark(#fadbd6,#4a1d19)!important}
+@media(prefers-reduced-motion:reduce){.fold>summary::after{transition:none}}
 .own h3{margin:0;font-size:15.5px}
 .iab{margin:0 max(4vw,16px) 12px;padding:12px 14px;border:2px solid var(--ac);border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.iab p{margin:0;flex:1 1 260px}
 .about{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line);max-width:1240px}
@@ -215,6 +226,9 @@ body.tv #stage .hud{display:none}
       <select id="ver"></select>
       <label class="f" for="ver2" data-t="ver2L">Second version below (optional)</label>
       <select id="ver2"></select>
+      <details class="fold" id="lookBox">
+      <summary><span><span data-t="lookT">Slide look</span><small data-t="lookS">Text size, colors, letters, layout, background</small></span></summary>
+      <div class="foldIn">
       <label class="f" data-t="sizeL">Text on each slide</label>
       <div class="opts" id="sizeOpts"></div>
       <label class="f" data-t="themeL">Colors</label>
@@ -229,6 +243,8 @@ body.tv #stage .hud{display:none}
       <label class="f" data-t="bgL">Background picture (optional)</label>
       <div class="bgrow"><img id="bgImg" alt="" hidden><button type="button" id="bgBtn" data-t="bgAdd">Choose a picture</button><button type="button" id="bgRm" data-t="bgRm" hidden>Remove picture</button><input type="file" id="bgFile" accept="image/*" hidden></div>
       <p class="hint" data-t="bgH">A dark layer is added over it so the words stay easy to read.</p>
+      </div>
+      </details>
 
       <label class="chk"><input type="checkbox" id="titleOn"><span data-t="titleOn">Add a title slide</span></label>
       <div id="titleBox">
@@ -239,15 +255,17 @@ body.tv #stage .hud{display:none}
         </div>
       </div>
 
-      <div class="own">
-        <h3 data-t="ownT">Your own Bible version (NKJV and others)</h3>
+      <details class="fold own">
+        <summary><span><span data-t="ownT">Your own Bible version (NKJV and others)</span><small data-t="ownS">Version name and copyright line</small></span></summary>
+        <div class="foldIn">
         <p class="hint" data-t="ownP">Put the verses in italics in your sermon, or for any verse in step 2 tap “Use my own text” and paste it from your Bible. Name the version and its copyright line here; the line is shown on the last slide.</p>
         <label class="f" for="ownName" data-t="ownNameL">Version name</label><input id="ownName" placeholder="NKJV">
         <label class="f" for="ownCredit" data-t="ownCreditL">Copyright line</label><textarea id="ownCredit" style="min-height:80px"></textarea>
         <p class="hint" data-t="ownCreditH">For NKJV this line is required, and it is filled in for you.</p>
         <p class="hint"><a href="/sermon-slides/copyright/" style="color:var(--acd);font-weight:600" data-t="copyLink">Bible versions and copyright lines</a></p>
-      </div>
-      <div class="row"><button type="button" id="resetBtn" data-t="reset">Start over</button></div>
+        </div>
+      </details>
+      <button type="button" id="resetBtn" class="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="reset">Start over</span></button>
       <p class="hint" data-t="keep">Your sermon and settings stay on this device only, so they are still here next time.</p>
     </fieldset>
 
@@ -529,7 +547,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  s2:'Check the verses',listH:'Untick any verse you won’t show. Fix a reference by typing over it. They follow the order in your sermon; use ↑ ↓ to move them.',
  none:'No verses yet. Upload or paste your sermon, then tap “Find the verses”.',addL:'Add a verse',addP:'e.g. Romans 8:28 or Juan 3:16',add:'Add',
  s3:'Slides',verL:'Bible version',ver2L:'Second version below (optional)',none2:'None',sizeL:'Text on each slide',
- sz:{big:'Less text, bigger letters',normal:'Normal',more:'More text, smaller letters'},themeL:'Colors',fontL:'Letters',fonts:{serif:'Classic',sans:'Clean',bold:'Bold'},
+ sz:{big:'Less text, bigger letters',normal:'Normal',more:'More text, smaller letters'},themeL:'Colors',fontL:'Letters',fonts:{serif:'Classic',sans:'Clean',bold:'Bold',merri:'Book',source:'Plain',nunito:'Rounded',playfair:'Elegant',oswald:'Tall'},lookT:'Slide look',lookS:'Text size, colors, letters, layout, background',ownS:'Version name and copyright line',
  alignL:'Line up text',al:{center:'Center',left:'Left'},ratioL:'Screen shape',ratios:{'16:9':'Wide TV (16:9)','4:3':'Projector (4:3)'},
  nums:'Show verse numbers',bgL:'Background picture (optional)',bgAdd:'Choose a picture',bgRm:'Remove picture',bgH:'A dark layer is added over it so the words stay easy to read.',
  titleOn:'Add a title slide',titleL:'Sermon title',spkL:'Preacher',dateL:'Date',
@@ -566,7 +584,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  s2:'Tingnan ang verses',listH:'Alisin ang check sa verse na hindi mo ipapakita. Para ayusin ang reference, i-type ulit. Sinusunod nila ang ayos sa sermon mo; gamitin ang ↑ ↓ para ilipat.',
  none:'Wala pang verse. I-upload o i-paste ang sermon mo, tapos i-tap ang “Hanapin ang verses”.',addL:'Magdagdag ng verse',addP:'hal. Roma 8:28 o John 3:16',add:'Idagdag',
  s3:'Slides',verL:'Bible version',ver2L:'Pangalawang version sa ibaba (kung gusto)',none2:'Wala',sizeL:'Dami ng text sa bawat slide',
- sz:{big:'Kaunting text, malalaking letra',normal:'Katamtaman',more:'Mas maraming text, mas maliit na letra'},themeL:'Kulay',fontL:'Letra',fonts:{serif:'Classic',sans:'Simple',bold:'Makapal'},
+ sz:{big:'Kaunting text, malalaking letra',normal:'Katamtaman',more:'Mas maraming text, mas maliit na letra'},themeL:'Kulay',fontL:'Letra',fonts:{serif:'Classic',sans:'Simple',bold:'Makapal',merri:'Aklat',source:'Payak',nunito:'Bilugan',playfair:'Elegante',oswald:'Matangkad'},lookT:'Itsura ng slides',lookS:'Laki ng text, kulay, letra, ayos, background',ownS:'Pangalan ng version at copyright line',
  alignL:'Ayos ng text',al:{center:'Gitna',left:'Kaliwa'},ratioL:'Hugis ng screen',ratios:{'16:9':'Malapad na TV (16:9)','4:3':'Projector (4:3)'},
  nums:'Ipakita ang verse numbers',bgL:'Background na larawan (kung gusto)',bgAdd:'Pumili ng larawan',bgRm:'Alisin ang larawan',bgH:'May dagdag na madilim na layer sa ibabaw para madaling mabasa ang mga salita.',
  titleOn:'Magdagdag ng title slide',titleL:'Pamagat ng sermon',spkL:'Mangangaral',dateL:'Petsa',
@@ -932,9 +950,16 @@ const THEMES={
   maroon:{bg:'#3a0d1c',bg2:'#62203a',ink:'#ffffff',acc:'#f2d98d',soft:'#dcbcc7',sw:'#f2d98d'},
   green:{bg:'#0c3328',bg2:'#1a5844',ink:'#ffffff',acc:'#f2d98d',soft:'#b7d6c8',sw:'#f2d98d'},
   gold:{bg:'#e3c786',bg2:'#f1dfb2',ink:'#2b2414',acc:'#7a3d0f',soft:'#5f4e2b',sw:'#2b2414'},
-  light:{bg:'#fbf7ec',ink:'#1f1a10',acc:'#8a6516',soft:'#776b55',sw:'#8a6516'}};
-const FONTS={serif:{f:'Lora',w:600,h:700,s:'italic 500'},sans:{f:'Outfit',w:500,h:700,s:'400'},bold:{f:'Montserrat',w:700,h:800,s:'500'}};
-const PFONT={serif:'Georgia',sans:'Calibri',bold:'Arial'};
+  light:{bg:'#fbf7ec',ink:'#1f1a10',acc:'#8a6516',soft:'#776b55',sw:'#8a6516'},
+  royal:{bg:'#24133d',bg2:'#4b2b7a',ink:'#ffffff',acc:'#f2d98d',soft:'#cdbfe3',sw:'#f2d98d'},
+  ocean:{bg:'#05293d',bg2:'#0f5e7f',ink:'#ffffff',acc:'#8fe0e6',soft:'#b4d5e2',sw:'#8fe0e6'},
+  sunrise:{bg:'#4a1606',bg2:'#b4521c',ink:'#ffffff',acc:'#ffe2a3',soft:'#f4cdb3',sw:'#ffe2a3'},
+  slate:{bg:'#1c2026',bg2:'#3a414c',ink:'#ffffff',acc:'#9fd3ff',soft:'#b9c2cc',sw:'#9fd3ff'},
+  sky:{bg:'#e7f1fa',bg2:'#ffffff',ink:'#0f2a44',acc:'#1d5f99',soft:'#4d6278',sw:'#1d5f99'}};
+const FONTS={serif:{f:'Lora',w:600,h:700,s:'italic 500'},sans:{f:'Outfit',w:500,h:700,s:'400'},bold:{f:'Montserrat',w:700,h:800,s:'500'},
+  merri:{f:'Merriweather',w:400,h:700,s:'italic 400'},source:{f:'Source Sans 3',w:600,h:700,s:'italic 400'},nunito:{f:'Nunito',w:600,h:800,s:'500'},
+  playfair:{f:'Playfair Display',w:500,h:700,s:'italic 400'},oswald:{f:'Oswald',w:400,h:600,s:'300'}};
+const PFONT={serif:'Georgia',sans:'Calibri',bold:'Arial',merri:'Georgia',source:'Calibri',nunito:'Calibri',playfair:'Georgia',oswald:'Arial Narrow'};
 let slides=[],idx=0;
 const KNOWN_CREDIT={NKJV:NKJV_CREDIT,
   NIV:'Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.',
@@ -1031,7 +1056,7 @@ function tokens(units,useNums,key){
 }
 function lay(x,toks,size,maxW,font){
   const F=FONTS[S.font]||FONTS.serif;
-  const main=font+' '+size+'px "'+F.f+'"',small=(S.font==='serif'?700:800)+' '+Math.round(size*0.55)+'px "'+F.f+'"';
+  const main=font+' '+size+'px "'+F.f+'"',small=F.h+' '+Math.round(size*0.55)+'px "'+F.f+'"';
   x.font=main;const sp=x.measureText(' ').width;
   const units=[];let pend=null;
   toks.forEach(k=>{x.font=k.num?small:main;const w=x.measureText(k.t).width+(k.num?size*0.12:0);
@@ -1222,7 +1247,7 @@ $('pptx').onclick=async()=>{
   try{
     await load('/sermon-slides/lib/pptxgen.bundle.js');await fontsReady();
     const P=new PptxGenJS();const W=BW(),wi=W/144;P.layout=S.ratio==='4:3'?'LAYOUT_4x3':'LAYOUT_WIDE';P.title=fileBase();P.company='Made with Dunong Agapay';
-    const c=col(),face=PFONT[S.font],bold=S.font!=='sans';
+    const c=col(),face=PFONT[S.font]||'Calibri',bold=S.font!=='sans';
     const meas=document.createElement('canvas');sizeCanvas(meas,W);const mx=meas.getContext('2d');
     let bgPng=null;
     if(bgImg||(THEMES[S.theme]||{}).bg2){const bc2=document.createElement('canvas');sizeCanvas(bc2,W);paintBg(bc2.getContext('2d'),W,BH);bgPng=bc2.toDataURL('image/jpeg',.88)}
@@ -1256,7 +1281,7 @@ $('pptx').onclick=async()=>{
       const runs=[];const nums=S.nums&&!s.vs[0].all;
       s.vs.forEach((u,i)=>{if(nums&&!u.nonum&&!(u.part>0))runs.push({text:String(u.v)+' ',options:{superscript:true,color:hex(c.acc),bold:true}});runs.push({text:u.t+(i<s.vs.length-1?' ':''),options:{color:hex(c.ink),bold:S.font==='bold'}})});
       if(s.ver2){runs[runs.length-1].options.breakLine=true;
-        s.vs.forEach((u,i)=>{if(nums&&!u.nonum&&!(u.part>0))runs.push({text:String(u.v)+' ',options:{superscript:true,color:hex(c.soft),fontSize:pt(R.b?R.b.size:R.a.size*0.68)}});runs.push({text:(u.t2||'')+(i<s.vs.length-1?' ':''),options:{color:hex(c.soft),italic:S.font==='serif',fontSize:pt(R.b?R.b.size:R.a.size*0.68)}})})}
+        s.vs.forEach((u,i)=>{if(nums&&!u.nonum&&!(u.part>0))runs.push({text:String(u.v)+' ',options:{superscript:true,color:hex(c.soft),fontSize:pt(R.b?R.b.size:R.a.size*0.68)}});runs.push({text:(u.t2||'')+(i<s.vs.length-1?' ':''),options:{color:hex(c.soft),italic:/italic/.test((FONTS[S.font]||FONTS.serif).s),fontSize:pt(R.b?R.b.size:R.a.size*0.68)}})})}
       sl.addText(runs,{x:pin(pad),y:pin(186+off),w:pin(boxW),h:pin(BH-104-186-off),fontFace:face,fontSize:pt(R.a.size),align:al,valign:'middle',lineSpacingMultiple:1.12,paraSpaceAfter:pt(R.a.size)*0.5,fit:'shrink'});
       sl.addText(s.label,{x:pin(pad),y:pin(BH-84),w:pin(boxW),h:pin(56),fontFace:'Calibri',fontSize:14,color:hex(c.soft),align:'center',valign:'middle'});
     });
@@ -1298,7 +1323,8 @@ function buildOpts(){
   Object.keys(VERS).forEach(k=>{vs.append(new Option(lab[k],k,false,S.ver===k));v2.append(new Option(lab[k],k,false,S.ver2===k))});
   v2.prepend(new Option(t('none2'),'',false,!S.ver2));
   opts('sizeOpts',['big','normal','more'],'size',t('sz'));
-  opts('fontOpts',['serif','sans','bold'],'font',t('fonts'));
+  opts('fontOpts',Object.keys(FONTS),'font',t('fonts'));
+  [...$('fontOpts').children].forEach((b,i)=>{const F=FONTS[Object.keys(FONTS)[i]];b.style.fontFamily='"'+F.f+'",serif';b.style.fontWeight=F.h});
   opts('alignOpts',['center','left'],'align',t('al'));
   opts('ratioOpts',['16:9','4:3'],'ratio',t('ratios'));
   const th=$('themes');th.textContent='';
