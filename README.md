@@ -11,7 +11,7 @@ All certificate pages are generated from one template:
 
 After changing either file, run `python3 tools/build.py` from this folder. It rewrites every page under `certificate/` and `sitemap.xml`.
 
-## Raffle Draw
+## Raffle Draw Maker
 
 `raffle/index.html` is one hand-written page (no build step for its content). It holds the app, its SEO text and the Dunong sites strip. `tools/build.py` only fills its footer and analytics markers and lists it in `sitemap.xml`, so still run the build after changing site settings.
 
@@ -19,11 +19,11 @@ TV screen: the "TV screen" button opens the same page with `#tv` in a second win
 
 ## ID Maker
 
-`id/index.html` is one hand-written page, like the Raffle Draw. Names go one per line; `Name | Level` (or two pasted Excel columns) gives a person their own level. It fits as many IDs as it can on Letter, Long bond (8.5 × 13) or A4, turning the page sideways when more fit, and draws dashed cut lines or edge marks. The PDF puts each ID in at 300 dpi with vector cut lines. It reuses the Certificate Maker's saved logo if no ID logo is set. `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
+`id/index.html` is one hand-written page, like the Raffle Draw Maker. Names go one per line; `Name | Level` (or two pasted Excel columns) gives a person their own level. It fits as many IDs as it can on Letter, Long bond (8.5 × 13) or A4, turning the page sideways when more fit, and draws dashed cut lines or edge marks. The PDF puts each ID in at 300 dpi with vector cut lines. It reuses the Certificate Maker's saved logo if no ID logo is set. `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
 
 ## Sermon Verse Slides
 
-`sermon-slides/index.html` is one hand-written page. It reads a sermon (.docx and .odt through JSZip, PDF through pdf.js, or pasted text) in the browser, finds Bible references in English and Tagalog (book names and short forms are in the `BK` list near the top of the script), lets the pastor check, fix, reorder or add them, takes italic text next to a reference as that verse's own words (version from a tag like "(NKJV)", else matched against the built-in Bibles, else the own-version name; shown in regular letters), turns bold text and headings into main point slides (in Lecture or Bible class mode, bold text at least 15% bigger than the main text size, or Word/ODT headings, become headers: a header slide, then the header stays on top of the following point and verse slides until the next header) (docx run/heading styles, ODT bold styles, PDF bold font names, bold in pasted HTML, or `**markdown**`), and draws the slides on a canvas (preview, full-screen Present, and a `#tv` window synced through the BroadcastChannel `sermon-slides-sync`, like the Raffle Draw). Downloads: PowerPoint (PptxGenJS) and PDF (jsPDF from cdnjs).
+`sermon-slides/index.html` is one hand-written page. It reads a sermon (.docx and .odt through JSZip, PDF through pdf.js, or pasted text) in the browser, finds Bible references in English and Tagalog (book names and short forms are in the `BK` list near the top of the script), lets the pastor check, fix, reorder or add them, takes italic text next to a reference as that verse's own words (version from a tag like "(NKJV)", else matched against the built-in Bibles, else the own-version name; shown in regular letters), turns bold text and headings into main point slides (in Lecture or Bible class mode, bold text at least 15% bigger than the main text size, or Word/ODT headings, become headers: a header slide, then the header stays on top of the following point and verse slides until the next header) (docx run/heading styles, ODT bold styles, PDF bold font names, bold in pasted HTML, or `**markdown**`), and draws the slides on a canvas (preview, full-screen Present, and a `#tv` window synced through the BroadcastChannel `sermon-slides-sync`, like the Raffle Draw Maker). Downloads: PowerPoint (PptxGenJS) and PDF (jsPDF from cdnjs).
 
 - `sermon-slides/bibles/`: `kjv.json`, `bsb.json` (Berean Standard Bible) and `abtag1905.json` (Ang Biblia 1905), all public domain, from scrollmapper/bible_databases. Each is `[book][chapter][verse]` text in KJV book order. They are loaded only when needed.
 - `sermon-slides/lib/`: self-hosted JSZip, pdf.js 3.11.174, PptxGenJS 4.0.1 and jsPDF 2.5.1 (MIT / Apache-2.0; licenses alongside). `sermon-slides/fonts/`: Outfit, Lora and Montserrat (latin and latin-ext woff2 from Fontsource, OFL) with `fonts.css`, so nothing loads from other sites.
@@ -86,9 +86,9 @@ Free to use, copy, host and embed, as long as the visible "Made by Dunong" credi
 
 `favicon.svg` is the source (gold #e3c786 square, dark-brown star with a cream inner star, same flat style as the Dunong Basa and Balitang Panalo icons). `favicon.ico`, `apple-touch-icon.png` (180), `icon-192.png` and `icon-512.png` are made from it. The `<link rel="icon">` tags are in `tools/template.html`, `tools/parts/privacy.html` and each hand-written page; add them to any new page.
 
-## Importing a sheet into the ID Maker, Raffle Draw and Certificate Maker
+## Importing a sheet into the ID Maker, Raffle Draw Maker and Certificate Maker
 
-`assets/import.js` (`window.DunongImport`) reads .xlsx/.xls/.ods (SheetJS from cdnjs, loaded only when needed), .csv/.tsv, or a table pasted from Google Sheets or Excel. It finds the header row and the `Full name` (or Name, Pangalan, First name + Last name) and `Class` (or Level, Grade, Group) columns, and asks which tab to use when a file has several. All three tools have an "Import from Google Sheets or Excel" button and recognise a pasted table with headers. The ID Maker and Certificate Maker get `Name | Class` lines; the Raffle Draw offers to split names into its 2 or 3 draws by Class.
+`assets/import.js` (`window.DunongImport`) reads .xlsx/.xls/.ods (SheetJS from cdnjs, loaded only when needed), .csv/.tsv, or a table pasted from Google Sheets or Excel. It finds the header row and the `Full name` (or Name, Pangalan, First name + Last name) and `Class` (or Level, Grade, Group) columns, and asks which tab to use when a file has several. All three tools have an "Import from Google Sheets or Excel" button and recognise a pasted table with headers. The ID Maker and Certificate Maker get `Name | Class` lines; the Raffle Draw Maker offers to split names into its 2 or 3 draws by Class.
 
 ## Sheet templates
 
@@ -96,7 +96,7 @@ Free to use, copy, host and embed, as long as the visible "Made by Dunong" credi
 
 The same templates live as Google Sheets in the owner's Drive (msabisado@borninzion.org), shared as "anyone with the link can view", and the site links to their `/copy` address ("Make a copy"): children `1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k`, general `1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8`. Don't delete or unshare them, or the links break.
 
-The templates have their own page, `templates/index.html` (hand-written), a card on the home page, and a shared "Free Google Sheets templates" block (icon, heading, Make a copy buttons) that `tools/build.py` puts into every tool: between `<!--tpl-->` markers in the ID Maker, Raffle Draw and Registration Form, and at `{{TEMPLATES}}` in the certificate template. The template IDs live at the top of `tools/build.py` (`TPL_CHILDREN`, `TPL_GENERAL`).
+The templates have their own page, `templates/index.html` (hand-written), a card on the home page, and a shared "Free Google Sheets templates" block (icon, heading, Make a copy buttons) that `tools/build.py` puts into every tool: between `<!--tpl-->` markers in the ID Maker, Raffle Draw Maker and Registration Form, and at `{{TEMPLATES}}` in the certificate template. The template IDs live at the top of `tools/build.py` (`TPL_CHILDREN`, `TPL_GENERAL`).
 
 ## Free Bible Illustrations for Kids
 

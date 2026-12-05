@@ -1,7 +1,7 @@
 /* Dunong Agapay sheet import · Made by Dunong · https://agapay.dunong.org
    Reads an Excel/CSV file or a pasted table (from Google Sheets or Excel) and finds the
    Name and Class columns, so a registration sheet goes straight into the ID Maker,
-   Raffle Draw and Certificate Maker. Free to use and copy; keep the "Made by Dunong" credit. */
+   Raffle Draw Maker and Certificate Maker. Free to use and copy; keep the "Made by Dunong" credit. */
 window.DunongImport = (function () {
   'use strict';
   var NAME = /^(full\s*name|complete\s*name|name|names|pangalan|buong\s*pangalan|child'?s\s*(full\s*)?name|participant|attendee|student)$/i;

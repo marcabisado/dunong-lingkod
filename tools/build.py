@@ -40,7 +40,7 @@ def tpl_block():
       '@media(max-width:560px){.tplx-in{flex-direction:column}}@media print{.tplx{display:none!important}}'
       '</style><div class="tplx-in">' + SHEET_ICON + '<div class="tplx-t">'
       '<h2 id="tplx-h">Free Google Sheets templates</h2>'
-      '<p>Ready-made lists for registration, attendance, IDs, certificates and raffles. Make your own copy in one click. The columns match every Dunong Agapay tool, so a filled-in list imports straight into the ID Maker, Certificate Maker and Raffle Draw.</p>'
+      '<p>Ready-made lists for registration, attendance, IDs, certificates and raffles. Make your own copy in one click. The columns match every Dunong Agapay tool, so a filled-in list imports straight into the ID Maker, Certificate Maker and Raffle Draw Maker.</p>'
       f'<div class="tplx-b"><a href="{tpl_copy(TPL_CHILDREN)}" target="_blank" rel="noopener">Children’s list <span>Make a copy</span></a>'
       f'<a href="{tpl_copy(TPL_GENERAL)}" target="_blank" rel="noopener">General list, all ages <span>Make a copy</span></a></div>'
       '<p class="tplx-s"><a href="/templates/">How to use them</a> · Excel: <a href="/register/templates/registration-list-children.xlsx" download>children</a>, <a href="/register/templates/registration-list-general.xlsx" download>general</a></p>'
