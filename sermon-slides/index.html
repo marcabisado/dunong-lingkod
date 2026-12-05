@@ -282,6 +282,7 @@ body.tv #stage .hud{display:none}
       <p class="count" id="offState"></p>
       <div class="row"><button type="button" id="offSave" data-t="offSave">Save all 3 Bibles for offline (about 4 MB)</button><button type="button" class="pri" id="installBtn" data-t="offInstall" hidden>Install as an app</button></div>
       <p class="hint" id="iosHint" data-t="offIos" hidden>On iPhone or iPad: tap Share, then “Add to Home Screen”.</p>
+      <p class="hint" id="instHow" data-t="offHow" hidden>In Chrome: tap ⋮ at the top right, then “Install app” or “Add to Home screen”. In Samsung Internet: tap ☰, then “Add page to”, then “Home screen”.</p>
     </fieldset>
   </form>
 </main>
@@ -538,7 +539,7 @@ let uid=Date.now();const nid=()=>'i'+(uid++).toString(36);
 const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a slide for every Bible verse in it, in order. The verses are found for you. Show them on the church TV or projector, or download PowerPoint or PDF.',
  ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
  offT:'Use it without internet',offP:'Once this page has been opened with internet, it keeps working offline on this device: open it, make slides, present and download. Save the Bibles too so they are ready.',
- offSave:'Save all 3 Bibles for offline (about 4 MB)',offInstall:'Install as an app',offIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”.',
+ offSave:'Save all 3 Bibles for offline (about 4 MB)',offInstall:'Install as an app',offIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”.',offHow:'In Chrome: tap ⋮ at the top right, then “Install app” or “Add to Home screen”. In Samsung Internet: tap ☰, then “Add page to”, then “Home screen”.',offInstalled:'Installed: open it from your home screen.',
  offState:l=>'Ready offline: the app'+(l.length?', '+l.join(', '):'. No Bible saved yet; the one you use is saved when you make slides.'),offNotYet:'Getting ready for offline use…',
  offSaving:'Saving the Bibles…',offDone:'All 3 Bibles are saved. You can use this without internet.',offNo:'This browser can’t keep the app for offline use. Try Chrome, Edge or Safari.',offErr:'Couldn’t save the Bibles. Check your internet and try again.',
  present:'Present',tv:'TV screen',pptx:'Download PowerPoint',pdf:'Download PDF',
@@ -575,7 +576,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  tl:{h1:'Libreng Sermon Verse Slides',intro:'I-upload ang sermon mo at may slide na ang bawat Bible verse na nasa sermon, ayon sa pagkakasunod. Kusa nitong hahanapin ang verses. Ipakita sa church TV o projector, o i-download bilang PowerPoint o PDF.',
  ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',
  offT:'Gamitin kahit walang internet',offP:'Kapag nabuksan na ang page na ito nang may internet, gagana na ito offline sa device na ito: buksan, gumawa ng slides, ipakita at i-download. I-save din ang Bibles para handa sila.',
- offSave:'I-save ang 3 Bible para sa offline (mga 4 MB)',offInstall:'I-install bilang app',offIos:'Sa iPhone o iPad: i-tap ang Share, tapos “Add to Home Screen”.',
+ offSave:'I-save ang 3 Bible para sa offline (mga 4 MB)',offInstall:'I-install bilang app',offIos:'Sa iPhone o iPad: i-tap ang Share, tapos “Add to Home Screen”.',offHow:'Sa Chrome: i-tap ang ⋮ sa kanang itaas, tapos “Install app” o “Add to Home screen”. Sa Samsung Internet: i-tap ang ☰, tapos “Add page to”, tapos “Home screen”.',offInstalled:'Naka-install na: buksan ito mula sa home screen mo.',
  offState:l=>'Handa offline: ang app'+(l.length?', '+l.join(', '):'. Wala pang naka-save na Bible; mase-save ang ginagamit mo kapag gumawa ka ng slides.'),offNotYet:'Inihahanda para magamit offline…',
  offSaving:'Sine-save ang Bibles…',offDone:'Naka-save na ang 3 Bible. Magagamit mo na ito kahit walang internet.',offNo:'Hindi kayang itago ng browser na ito ang app para sa offline. Subukan ang Chrome, Edge o Safari.',offErr:'Hindi na-save ang Bibles. Tingnan ang internet mo at subukan ulit.',
  present:'Ipakita',tv:'TV screen',pptx:'I-download ang PowerPoint',pdf:'I-download ang PDF',
@@ -633,9 +634,16 @@ async function offUI(){
   $('offSave').hidden=have.length===Object.keys(VERS).length;
 }
 let instEv=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* the button always shows outside the installed app: with the browser's own prompt when it offers one, else the steps for this phone */
+if(!isStandalone())$('installBtn').hidden=false;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('installBtn').hidden=false});
-addEventListener('appinstalled',()=>{instEv=null;$('installBtn').hidden=true});
-$('installBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('installBtn').hidden=true};
+addEventListener('appinstalled',()=>{instEv=null;$('installBtn').hidden=true;$('instHow').hidden=true;msg(t('offInstalled'))});
+$('installBtn').onclick=async()=>{
+  if(instEv){instEv.prompt();try{const c=await instEv.userChoice;if(c&&c.outcome==='accepted')$('installBtn').hidden=true}catch(e){}instEv=null;return}
+  if(typeof INAPP!=='undefined'&&INAPP){$('iab').hidden=false;$('iab').scrollIntoView({block:'center',behavior:'smooth'});return}
+  const h=isIOS?$('iosHint'):$('instHow');h.hidden=false;h.scrollIntoView({block:'center',behavior:'smooth'})};
 $('offSave').onclick=async()=>{
   msg(t('offSaving'));$('offSave').disabled=true;
   try{const c=await caches.open(BIBC);for(const k of Object.keys(VERS)){if(!(await c.match(bibleUrl(k))))await c.add(bibleUrl(k))}msg(t('offDone'))}
