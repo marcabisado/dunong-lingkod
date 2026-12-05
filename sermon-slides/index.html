@@ -80,6 +80,10 @@ ol.items{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .it .q{margin-top:0!important;font-weight:700;font-size:17px!important;padding:8px 10px!important;min-height:40px!important}
 .it textarea.q{min-height:64px;font-family:inherit;resize:vertical;line-height:1.35}
 .it.pt{border-left:5px solid var(--ac)}
+.it{cursor:pointer}
+.it.cur{box-shadow:0 0 0 2px var(--acd)}
+.sb{display:inline-flex;align-items:center;min-height:30px!important;padding:2px 10px!important;margin:0 0 6px;border-radius:999px!important;font-size:13px!important;font-weight:700;background:light-dark(#2b2414,#f4eee0)!important;color:light-dark(#fff,#2b2414)!important;border:0!important}
+.sb[aria-current=true]{background:var(--acd)!important}
 .it.hd{border-left:8px solid var(--acd);background:light-dark(#fbf3df,#2a2214)}
 .it.hd textarea.q{font-size:19px!important}
 .it.sub{margin-left:22px}
@@ -528,7 +532,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  copyLink:'Bible versions and copyright lines',ownNameL:'Version name',ownCreditL:'Copyright line',ownCreditH:'For NKJV this line is required, and it is filled in for you.',
  reset:'Start over',keep:'Your sermon and settings stay on this device only, so they are still here next time.',resetQ:'Remove the sermon and all the verses and start over?',
  found:(n,k)=>n+(n===1?' verse found':' verses found')+', '+k+' shown',whole:n=>'Whole chapter ('+n+' verses)',rep:'Repeated in your sermon',said:v=>'Your sermon says '+v,same:'Same chapter as the verse before',
- own:'Use my own text (NKJV and other versions)',ownUse:'Show this text on the slide',ownH:'Paste the verses as they are in your Bible. Keep the verse numbers if you can, so each verse goes on the right slide.',gw:v=>'Open in Bible Gateway ('+v+') ›',ownOn:v=>'Your own text ('+v+')',
+ own:'Use my own text (NKJV and other versions)',ownUse:'Use this text instead of the built-in Bible (untick the box at the left to leave the verse out)',slideN:n=>'Slide '+n,slidesN:(a,b)=>'Slides '+a+'–'+b,ownH:'Paste the verses as they are in your Bible. Keep the verse numbers if you can, so each verse goes on the right slide.',gw:v=>'Open in Bible Gateway ('+v+') ›',ownOn:v=>'Your own text ('+v+')',
  bad:'Can’t find this verse. Check the book, chapter and verse.',up:'Move up',down:'Move down',del:'Remove',
  pos:(i,n)=>'Slide '+i+' of '+n,empty:'Your verse slides will show here',emptySub:'Upload or paste your sermon to begin',
  loading:'Loading the Bible…',reading:'Reading your file…',noText:'No text was found in this file. If it is a scanned PDF, copy the text and paste it instead.',
@@ -565,7 +569,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  copyLink:'Bible versions at copyright lines',ownNameL:'Pangalan ng version',ownCreditL:'Copyright line',ownCreditH:'Kailangan ang line na ito para sa NKJV, at nakalagay na ito para sa iyo.',
  reset:'Magsimula ulit',keep:'Nasa device mo lang ang sermon at settings mo, kaya nandito pa rin sa susunod.',resetQ:'Burahin ang sermon at lahat ng verses at magsimula ulit?',
  found:(n,k)=>n+' verse ang nahanap, '+k+' ang ipapakita',whole:n=>'Buong kabanata ('+n+' verses)',rep:'Naulit sa sermon mo',said:v=>v+' ang nakasulat sa sermon mo',same:'Kaparehong kabanata ng naunang verse',
- own:'Gamitin ang sarili kong text (NKJV at iba pang version)',ownUse:'Ipakita ang text na ito sa slide',ownH:'I-paste ang verses gaya ng nasa Bible mo. Isama ang verse numbers kung kaya, para mapunta sa tamang slide ang bawat verse.',gw:v=>'Buksan sa Bible Gateway ('+v+') ›',ownOn:v=>'Sariling text ('+v+')',
+ own:'Gamitin ang sarili kong text (NKJV at iba pang version)',ownUse:'Gamitin ang text na ito sa halip na ang Bible ng tool (alisin ang check sa kaliwa para hindi isama ang verse)',slideN:n=>'Slide '+n,slidesN:(a,b)=>'Slides '+a+'–'+b,ownH:'I-paste ang verses gaya ng nasa Bible mo. Isama ang verse numbers kung kaya, para mapunta sa tamang slide ang bawat verse.',gw:v=>'Buksan sa Bible Gateway ('+v+') ›',ownOn:v=>'Sariling text ('+v+')',
  bad:'Hindi mahanap ang verse na ito. Tingnan ang aklat, kabanata at talata.',up:'Iakyat',down:'Ibaba',del:'Alisin',
  pos:(i,n)=>'Slide '+i+' ng '+n,empty:'Dito lalabas ang verse slides mo',emptySub:'I-upload o i-paste ang sermon mo para magsimula',
  loading:'Kinukuha ang Bible…',reading:'Binabasa ang file mo…',noText:'Walang text na nakita sa file na ito. Kung scanned PDF ito, kopyahin ang text at i-paste na lang.',
@@ -818,7 +822,7 @@ function renderList(){
   const n=S.items.length;
   $('empty').hidden=!!n;$('count').hidden=!n;upCount();
   S.items.forEach((it,i)=>{
-    const li=document.createElement('li');li.className='it'+(it.on?'':' off')+(it.kind==='pt'?' pt':'')+(S.mode==='lecture'&&it.kind==='pt'&&it.head?' hd':'')+(S.mode==='lecture'&&underHead(i)?' sub':'');
+    const li=document.createElement('li');li.dataset.id=it.id||(it.id=nid());li.className='it'+(it.on?'':' off')+(it.kind==='pt'?' pt':'')+(S.mode==='lecture'&&it.kind==='pt'&&it.head?' hd':'')+(S.mode==='lecture'&&underHead(i)?' sub':'');
     if(it.kind==='pt'){
       const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.on;cb.setAttribute('aria-label',t('point'));
       cb.onchange=()=>{it.on=cb.checked;li.classList.toggle('off',!it.on);save();upCount();rebuild()};
@@ -830,7 +834,7 @@ function renderList(){
       mid.append(q,tags);
       if(lec){const hb=document.createElement('label');hb.className='chk';hb.style.marginTop='6px';const hc=document.createElement('input');hc.type='checkbox';hc.checked=!!it.head;const hs=document.createElement('span');hs.textContent=t('makeHead');hb.append(hc,hs);
         hc.onchange=()=>{it.head=hc.checked;if(it.head)it.on=true;save();renderList();rebuild()};mid.append(hb)}
-      li.append(cb,mid,moveBtns(i,n));ol.append(li);return;
+      mid.append(slideBadge(it));li.append(cb,mid,moveBtns(i,n));ol.append(li);return;
     }
     const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.on;cb.setAttribute('aria-label',it.q);
     cb.onchange=()=>{it.on=cb.checked;li.classList.toggle('off',!it.on);save();upCount();rebuild()};
@@ -856,10 +860,10 @@ function renderList(){
       p.textContent=s.length>170?s.slice(0,165).replace(/\s+\S*$/,'')+'…':s;mid.append(p);
     }
     if(it.ctx&&it.ctx[1]){const c=document.createElement('p');c.className='ctx';const mk=document.createElement('mark');mk.textContent=it.ctx[1];c.append(it.ctx[0],mk,it.ctx[2]);mid.append(c)}
-    const det=document.createElement('details');det.open=!!it.useOwn;
+    const det=document.createElement('details');det.open=!!it.useOwn&&!it.fromItal&&!it.own.trim();
     const sm=document.createElement('summary');sm.textContent=t('own');det.append(sm);
     const oc=document.createElement('label');oc.className='chk';oc.style.marginTop='4px';const ocb=document.createElement('input');ocb.type='checkbox';ocb.checked=!!it.useOwn;const ocs=document.createElement('span');ocs.textContent=t('ownUse');oc.append(ocb,ocs);
-    ocb.onchange=()=>{it.useOwn=ocb.checked;save();rebuild()};
+    ocb.onchange=()=>{it.useOwn=ocb.checked;save();renderList();rebuild()};
     const ta=document.createElement('textarea');ta.value=it.own||'';ta.setAttribute('aria-label',t('own'));
     ta.oninput=()=>{it.own=ta.value;if(ta.value.trim()&&!it.useOwn){it.useOwn=true;ocb.checked=true}save();rebuild()};
     const h=document.createElement('p');h.className='hint';h.textContent=t('ownH');
@@ -868,10 +872,21 @@ function renderList(){
     const gv=(it.ownVer||S.ownName||'NKJV').trim().replace(/\s+/g,'')||'NKJV';
     const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(it.q)+'&version='+encodeURIComponent(gv);a.textContent=t('gw')(gv);
     det.append(oc,ta,h,vl,a);mid.append(det);
-    li.append(cb,mid,moveBtns(i,n));ol.append(li);
+    mid.prepend(slideBadge(it));li.append(cb,mid,moveBtns(i,n));ol.append(li);
   });
+  markSlides();
 }
 function underHead(i){if(S.items[i].kind==='pt'&&S.items[i].head)return false;for(let j=i-1;j>=0;j--){const x=S.items[j];if(x.kind==='pt'&&x.head&&x.on)return true}return false}
+/* which slide(s) each item is on; tap to see it in the preview */
+function slideBadge(it){const b=document.createElement('button');b.type='button';b.className='sb';b.dataset.sb=it.id;b.onclick=e=>{e.stopPropagation();goItem(it.id,true)};return b}
+function goItem(id,scroll){const i=slides.findIndex(s=>s.item===id);if(i<0)return;idx=i;black=false;draw();if(scroll&&innerWidth<=900)document.querySelector('.pv').scrollIntoView({behavior:'smooth',block:'start'})}
+function markSlides(){
+  const map={};slides.forEach((s,i)=>{if(s.item)(map[s.item]=map[s.item]||[]).push(i+1)});
+  const cur=slides[idx]&&slides[idx].item;
+  document.querySelectorAll('#items .it').forEach(li=>{const id=li.dataset.id,b=li.querySelector('.sb');const n=map[id];li.classList.toggle('cur',!!cur&&cur===id);
+    if(!b)return;if(!n){b.hidden=true;return}b.hidden=false;b.textContent=n.length>1?t('slidesN')(n[0],n[n.length-1]):t('slideN')(n[0]);b.setAttribute('aria-current',cur===id)});
+}
+document.getElementById('items').addEventListener('click',e=>{if(e.target.closest('input,textarea,button,a,summary,label,select,details'))return;const li=e.target.closest('.it');if(li)goItem(li.dataset.id,false)});
 function moveBtns(i,n){
   const mv=document.createElement('div');mv.className='mv';
   const bt=(s,l,f,dis)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-label',l);b.disabled=!!dis;b.onclick=f;mv.append(b)};
@@ -960,8 +975,8 @@ function buildSlides(){
   S.items.forEach(it=>{
     if(!it.on||it.badq)return;
     if(it.kind==='pt'){const tx=it.text.replace(/\s+/g,' ').trim();if(!tx)return;
-      if(lec&&it.head){head=tx;out.push({type:'h',text:tx});return}
-      out.push(lec&&head?{type:'p',text:tx,head}:{type:'p',text:tx});return}
+      if(lec&&it.head){head=tx;out.push({type:'h',text:tx,item:it.id});return}
+      out.push(lec&&head?{type:'p',text:tx,head,item:it.id}:{type:'p',text:tx,item:it.id});return}
     const vs=versesOf(it.segs);if(!vs.length)return;
     const own=it.useOwn&&it.own.trim();
     let units;
@@ -978,7 +993,7 @@ function buildSlides(){
     let cur=[],w=0;
     const flush=()=>{if(!cur.length)return;const tl=VERS[S.ver].tl&&!own;
       const ref=cur[0].all?fmtSegs(it.segs,tl):fmtVerses(cur,tl)+(cur[0].part>0?' '+t('cont'):'');
-      out.push({type:'v',head:lec?head:'',ref,vs:cur,ver:own?'':S.ver,ver2:sec,own:!!own,ownVer:own?(it.ownVer||S.ownName||'').trim():'',label:(own?(it.ownVer||S.ownName||'').trim():VERS[S.ver].a)+(sec?' · '+VERS[sec].a:'')});cur=[];w=0};
+      out.push({type:'v',item:it.id,head:lec?head:'',ref,vs:cur,ver:own?'':S.ver,ver2:sec,own:!!own,ownVer:own?(it.ownVer||S.ownName||'').trim():'',label:(own?(it.ownVer||S.ownName||'').trim():VERS[S.ver].a)+(sec?' · '+VERS[sec].a:'')});cur=[];w=0};
     u2.forEach(u=>{const uw=u.t.length+(u.t2?u.t2.length*0.8:0);if(cur.length&&(w+uw>lim||u.part>0))flush();cur.push(u);w+=uw;if(u.part!==undefined)flush()});
     flush();
   });
@@ -1096,6 +1111,7 @@ function draw(){
   $('prev').disabled=idx<=0;$('next').disabled=idx>=slides.length-1;
   const tb=$('thumbs');[...tb.children].forEach((b,i)=>{b.setAttribute('aria-current',i===idx);if(i===idx&&(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth))tb.scrollLeft=b.offsetLeft-tb.clientWidth/2+b.offsetWidth/2});
   if(stageOpen)drawStage();
+  markSlides();
   broadcast();
 }
 function thumbs(){
