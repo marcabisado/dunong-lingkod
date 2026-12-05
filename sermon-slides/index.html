@@ -72,6 +72,11 @@ textarea{min-height:150px;resize:vertical;line-height:1.5}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .count{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.tog{display:flex;width:100%;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;text-align:left;cursor:pointer}
+.togL{display:inline-flex;align-items:center;gap:6px;color:var(--acd);font-weight:700;white-space:nowrap}
+.togL svg{width:14px;height:14px;transition:transform .2s}
+.tog[aria-expanded=true] .togL svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.togL svg{transition:none}}
 .empty{margin:12px 0 0;color:var(--soft)}
 ol.items{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
@@ -190,7 +195,7 @@ body.tv #stage .hud{display:none}
     <fieldset>
       <legend><b>2</b><span data-t="s2">Check the verses</span></legend>
       <p class="hint" data-t="listH">Untick any verse you won’t show. Fix a reference by typing over it. They follow the order in your sermon; use ↑ ↓ to move them.</p>
-      <p class="count" id="count" hidden></p>
+      <button type="button" class="count tog" id="count" aria-expanded="true" aria-controls="items" hidden><span id="countTxt"></span><span class="togL"><span id="togTxt"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
       <p class="empty" id="empty" data-t="none">No verses yet. Upload or paste your sermon, then tap “Find the verses”.</p>
       <ol class="items" id="items"></ol>
       <div class="add">
@@ -532,7 +537,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  copyLink:'Bible versions and copyright lines',ownNameL:'Version name',ownCreditL:'Copyright line',ownCreditH:'For NKJV this line is required, and it is filled in for you.',
  reset:'Start over',keep:'Your sermon and settings stay on this device only, so they are still here next time.',resetQ:'Remove the sermon and all the verses and start over?',
  found:(n,k)=>n+(n===1?' verse found':' verses found')+', '+k+' shown',whole:n=>'Whole chapter ('+n+' verses)',rep:'Repeated in your sermon',said:v=>'Your sermon says '+v,same:'Same chapter as the verse before',
- own:'Use my own text (NKJV and other versions)',ownUse:'Use this text instead of the built-in Bible (untick the box at the left to leave the verse out)',slideN:n=>'Slide '+n,slidesN:(a,b)=>'Slides '+a+'–'+b,ownH:'Paste the verses as they are in your Bible. Keep the verse numbers if you can, so each verse goes on the right slide.',gw:v=>'Open in Bible Gateway ('+v+') ›',ownOn:v=>'Your own text ('+v+')',
+ own:'Use my own text (NKJV and other versions)',ownUse:'Use this text instead of the built-in Bible (untick the box at the left to leave the verse out)',slideN:n=>'Slide '+n,slidesN:(a,b)=>'Slides '+a+'–'+b,showList:'Show the list',hideList:'Hide the list',ownH:'Paste the verses as they are in your Bible. Keep the verse numbers if you can, so each verse goes on the right slide.',gw:v=>'Open in Bible Gateway ('+v+') ›',ownOn:v=>'Your own text ('+v+')',
  bad:'Can’t find this verse. Check the book, chapter and verse.',up:'Move up',down:'Move down',del:'Remove',
  pos:(i,n)=>'Slide '+i+' of '+n,empty:'Your verse slides will show here',emptySub:'Upload or paste your sermon to begin',
  loading:'Loading the Bible…',reading:'Reading your file…',noText:'No text was found in this file. If it is a scanned PDF, copy the text and paste it instead.',
@@ -569,7 +574,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  copyLink:'Bible versions at copyright lines',ownNameL:'Pangalan ng version',ownCreditL:'Copyright line',ownCreditH:'Kailangan ang line na ito para sa NKJV, at nakalagay na ito para sa iyo.',
  reset:'Magsimula ulit',keep:'Nasa device mo lang ang sermon at settings mo, kaya nandito pa rin sa susunod.',resetQ:'Burahin ang sermon at lahat ng verses at magsimula ulit?',
  found:(n,k)=>n+' verse ang nahanap, '+k+' ang ipapakita',whole:n=>'Buong kabanata ('+n+' verses)',rep:'Naulit sa sermon mo',said:v=>v+' ang nakasulat sa sermon mo',same:'Kaparehong kabanata ng naunang verse',
- own:'Gamitin ang sarili kong text (NKJV at iba pang version)',ownUse:'Gamitin ang text na ito sa halip na ang Bible ng tool (alisin ang check sa kaliwa para hindi isama ang verse)',slideN:n=>'Slide '+n,slidesN:(a,b)=>'Slides '+a+'–'+b,ownH:'I-paste ang verses gaya ng nasa Bible mo. Isama ang verse numbers kung kaya, para mapunta sa tamang slide ang bawat verse.',gw:v=>'Buksan sa Bible Gateway ('+v+') ›',ownOn:v=>'Sariling text ('+v+')',
+ own:'Gamitin ang sarili kong text (NKJV at iba pang version)',ownUse:'Gamitin ang text na ito sa halip na ang Bible ng tool (alisin ang check sa kaliwa para hindi isama ang verse)',slideN:n=>'Slide '+n,slidesN:(a,b)=>'Slides '+a+'–'+b,showList:'Ipakita ang listahan',hideList:'Itago ang listahan',ownH:'I-paste ang verses gaya ng nasa Bible mo. Isama ang verse numbers kung kaya, para mapunta sa tamang slide ang bawat verse.',gw:v=>'Buksan sa Bible Gateway ('+v+') ›',ownOn:v=>'Sariling text ('+v+')',
  bad:'Hindi mahanap ang verse na ito. Tingnan ang aklat, kabanata at talata.',up:'Iakyat',down:'Ibaba',del:'Alisin',
  pos:(i,n)=>'Slide '+i+' ng '+n,empty:'Dito lalabas ang verse slides mo',emptySub:'I-upload o i-paste ang sermon mo para magsimula',
  loading:'Kinukuha ang Bible…',reading:'Binabasa ang file mo…',noText:'Walang text na nakita sa file na ito. Kung scanned PDF ito, kopyahin ang text at i-paste na lang.',
@@ -749,7 +754,7 @@ async function find(){
     S.items=S.items.concat(pts).sort((a,b)=>pos.get(a)-pos.get(b));
     pts.forEach(p=>delete p.pos);
   }
-  idx=0;save();renderList();rebuild();
+  idx=0;listOpen=null;save();renderList();rebuild();
   if(!S.items.length&&tx.trim())msg(t('nothing'));else msg('');
 }
 
@@ -820,7 +825,9 @@ function findPoints(tx){
 function renderList(){
   const ol=$('items');ol.textContent='';
   const n=S.items.length;
-  $('empty').hidden=!!n;$('count').hidden=!n;upCount();
+  $('empty').hidden=!!n;$('count').hidden=!n;
+  if(listOpen===null)listOpen=n<=6;
+  ol.hidden=!listOpen;$('count').setAttribute('aria-expanded',listOpen);upCount();
   S.items.forEach((it,i)=>{
     const li=document.createElement('li');li.dataset.id=it.id||(it.id=nid());li.className='it'+(it.on?'':' off')+(it.kind==='pt'?' pt':'')+(S.mode==='lecture'&&it.kind==='pt'&&it.head?' hd':'')+(S.mode==='lecture'&&underHead(i)?' sub':'');
     if(it.kind==='pt'){
@@ -895,9 +902,13 @@ function moveBtns(i,n){
   bt('✕',t('del'),()=>{S.items.splice(i,1);save();renderList();rebuild()});
   return mv;
 }
+/* step 2 can be folded so step 3 is easy to reach */
+let listOpen=null;
+$('count').onclick=()=>{listOpen=!listOpen;$('items').hidden=!listOpen;$('count').setAttribute('aria-expanded',listOpen);upCount()};
 function upCount(){
   const vs=S.items.filter(i=>i.kind!=='pt'),ps=S.items.filter(i=>i.kind==='pt');
-  $('count').textContent=t('found')(vs.length,vs.filter(i=>i.on&&!i.badq).length)+(ps.length?' · '+t('foundP')(ps.length,ps.filter(i=>i.on).length):'');
+  $('togTxt').textContent=listOpen?t('hideList'):t('showList');
+  $('countTxt').textContent=t('found')(vs.length,vs.filter(i=>i.on&&!i.badq).length)+(ps.length?' · '+t('foundP')(ps.length,ps.filter(i=>i.on).length):'');
 }
 $('addBtn').onclick=async()=>{
   const v=$('addQ').value.trim();if(!v)return;
@@ -907,10 +918,10 @@ $('addBtn').onclick=async()=>{
   $('addBad').hidden=true;
   const segs=[].concat(...r.map(x=>x.segs.map(s=>Object.assign({},s,{whole:x.chOnly}))));
   S.items.push({id:nid(),segs,q:fmtSegs(segs,false),on:true,chOnly:r.some(x=>x.chOnly),own:'',useOwn:false,ctx:null});
-  $('addQ').value='';save();renderList();rebuild();
+  $('addQ').value='';listOpen=true;save();renderList();rebuild();
 };
 $('addQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addBtn').click()}};
-$('addPBtn').onclick=()=>{const v=$('addP').value.trim();if(!v)return;S.items.push({id:nid(),kind:'pt',text:v,on:true});$('addP').value='';save();renderList();rebuild()};
+$('addPBtn').onclick=()=>{const v=$('addP').value.trim();if(!v)return;S.items.push({id:nid(),kind:'pt',text:v,on:true});$('addP').value='';listOpen=true;save();renderList();rebuild()};
 $('addP').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addPBtn').click()}};
 
 /* ---------- slides ---------- */
