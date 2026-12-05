@@ -108,6 +108,7 @@ ol.items{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .it .ctx{margin:4px 0 0;font-size:13px;color:var(--soft)}
 .it .ctx mark{background:light-dark(#f3dfa8,#5a4818);color:inherit;border-radius:3px;padding:0 2px}
 .it details{margin-top:6px}
+.hideL{display:inline-flex;align-items:center;margin-top:8px;min-height:34px!important;padding:4px 12px!important;font-size:13.5px!important;font-weight:700!important;color:var(--acd)!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:999px!important}
 .it summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--acd);min-height:32px;display:flex;align-items:center}
 .it details textarea{min-height:110px;font:15px/1.45 Lora,Georgia,serif}
 .it details a{color:var(--acd);font-weight:600;font-size:14px}
@@ -866,7 +867,7 @@ function renderList(){
       mid.append(q,tags);
       if(lec){const hb=document.createElement('label');hb.className='chk';hb.style.marginTop='6px';const hc=document.createElement('input');hc.type='checkbox';hc.checked=!!it.head;const hs=document.createElement('span');hs.textContent=t('makeHead');hb.append(hc,hs);
         hc.onchange=()=>{it.head=hc.checked;if(it.head)it.on=true;save();renderList();rebuild()};mid.append(hb)}
-      mid.append(slideBadge(it));li.append(cb,mid,moveBtns(i,n));ol.append(li);return;
+      mid.append(slideBadge(it),hideBtn());li.append(cb,mid,moveBtns(i,n));ol.append(li);return;
     }
     const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.on;cb.setAttribute('aria-label',it.q);
     cb.onchange=()=>{it.on=cb.checked;li.classList.toggle('off',!it.on);save();upCount();rebuild()};
@@ -904,7 +905,7 @@ function renderList(){
     const gv=(it.ownVer||S.ownName||'NKJV').trim().replace(/\s+/g,'')||'NKJV';
     const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(it.q)+'&version='+encodeURIComponent(gv);a.textContent=t('gw')(gv);
     det.append(oc,ta,h,vl,a);mid.append(det);
-    mid.prepend(slideBadge(it));li.append(cb,mid,moveBtns(i,n));ol.append(li);
+    mid.prepend(slideBadge(it));mid.append(hideBtn());li.append(cb,mid,moveBtns(i,n));ol.append(li);
   });
   markSlides();
 }
@@ -930,6 +931,10 @@ function moveBtns(i,n){
 /* step 2 can be folded so step 3 is easy to reach */
 let listOpen=null;
 $('count').onclick=()=>{listOpen=!listOpen;$('items').hidden=!listOpen;$('count').setAttribute('aria-expanded',listOpen);upCount()};
+/* every item has its own "Hide the list" so nobody has to scroll back up */
+function hideBtn(){const b=document.createElement('button');b.type='button';b.className='hideL';b.textContent=t('hideList')+' ▴';
+  b.onclick=e=>{e.stopPropagation();listOpen=false;$('items').hidden=true;$('count').setAttribute('aria-expanded',false);upCount();
+    $('count').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});$('count').focus({preventScroll:true})};return b}
 function upCount(){
   const vs=S.items.filter(i=>i.kind!=='pt'),ps=S.items.filter(i=>i.kind==='pt');
   $('togTxt').textContent=listOpen?t('hideList'):t('showList');
