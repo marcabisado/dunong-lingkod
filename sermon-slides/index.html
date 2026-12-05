@@ -417,7 +417,7 @@ const isL=ch=>!!ch&&/[\p{L}\p{N}]/u.test(ch);
 const R_V=/\s*(?::|\.(?=\d)|,?\s*(?:verses?|vv?\.?|vs\.?|talata|tal\.|t\.)\s*)\s*(\d{1,3})[abcf]?(?!\d)/iy;
 const R_RG=/\s*(?:-|–|—|‐|to\s|hanggang(?:\s+sa)?\s)\s*(\d{1,3})(?:\s*:\s*(\d{1,3})|\.(\d{1,3}))?[abcf]?(?!\d)/iy;
 const R_CC=/\s*[;,]\s*(\d{1,3})(?:\s*:\s*|\.(?=\d))(\d{1,3})[abcf]?(?!\d)/y;
-const R_VV=/\s*(?:,|&|and\s|at\s)\s*(\d{1,3})[abcf]?(?![\d:]|\.\d|\s*[\p{L}]{2})/iuy;
+const R_VV=/\s*(?:,|&|and\s|at\s)\s*(\d{1,3})[abcf]?(?![\d:]|\.\d|(?<=\D[123])\s*[\p{L}]{2})/iuy;
 const R_TAG=/\s*\(?\s*(NKJV|KJV|NIV|ESV|NLT|NASB|CSB|HCSB|AMP|MSG|BSB|MBB|MBBTAG|ADB|ASND|RTPV|ABTAG|NRSV|RSV|GNT|TLB|NCV|CEV|WEB|ASV)\b\)?/y;
 const R_SV=/(verses?|vv?\.?|vs\.?|talata|tal\.)\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?(?![\d:])/gi;
 
