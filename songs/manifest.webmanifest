@@ -1,6 +1,6 @@
 {
- "name": "Lyrics & Chords · Dunong Agapay",
- "short_name": "Lyrics & Chords",
+ "name": "Awitan: Lyrics & Chords",
+ "short_name": "Awitan",
  "description": "Lyrics and chord charts for worship teams and cell groups. Works offline.",
  "start_url": "/songs/",
  "scope": "/songs/",

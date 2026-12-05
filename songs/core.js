@@ -1,4 +1,4 @@
-/* Lyrics & Chords core (Dunong Agapay). Made by Dunong (https://dunong.org).
+/* Awitan: Lyrics & Chords core (Dunong Agapay). Made by Dunong (https://dunong.org).
    Shared by the team app (/songs/) and the simple view (/songs/live/).
    ChordPro parsing, chords-over-lyrics conversion, transposing, Nashville numbers,
    rendering, and reading songs out of PDF text. No dependencies. */

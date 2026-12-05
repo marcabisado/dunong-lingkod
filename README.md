@@ -32,7 +32,7 @@ TV screen: the "TV screen" button opens the same page with `#tv` in a second win
 
 `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
 
-## Lyrics & Chords
+## Awitan: Lyrics & Chords
 
 `songs/` is a hand-written app for worship teams and cell groups (no build step for its content):
 

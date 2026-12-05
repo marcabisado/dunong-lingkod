@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Lyrics & Chords, simple view · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/songs/live/
+<!-- Awitan: Lyrics & Chords, simple view · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/songs/live/
      Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
 <html lang="en">
 <head>
@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Song lyrics · Lyrics & Chords</title>
+<title>Song lyrics · Awitan</title>
 <meta name="description" content="Song lyrics for worship, shared by your worship team.">
 <link rel="stylesheet" href="/sermon-slides/fonts/fonts.css">
 <style>
@@ -62,16 +62,16 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}foot
   <button type="button" data-a="dk" aria-label="Dark mode" id="bdk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
   <button type="button" data-a="lang" id="blang">TL</button>
 </div>
-<footer><a href="/songs/" id="fl">Lyrics & Chords</a> · <a href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></footer>
+<footer><a href="/songs/" id="fl">Awitan: Lyrics &amp; Chords</a> · <a href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></footer>
 <script src="/songs/core.js"></script>
 <script>
 'use strict';
 const C=window.Chords,esc=C.esc,API=(window.SONGS_API||'https://songs-api.dunong.org');
 const $=s=>document.querySelector(s);
 const TX={en:{load:'Loading songs…',none:'This link is not working anymore. Ask your worship leader for a new link.',off:'No internet. Showing the songs saved on this phone.',offNone:'No internet, and these songs are not saved on this phone yet. Connect to the internet and open the link again.',
-  upd:'The songs were updated.',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',lang:'TL',app:'Lyrics & Chords'},
+  upd:'The songs were updated.',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',lang:'TL',app:'Awitan'},
  tl:{load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
-  upd:'Na-update ang songs.',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',lang:'EN',app:'Lyrics & Chords'}};
+  upd:'Na-update ang songs.',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',lang:'EN',app:'Awitan'}};
 let P={fs:22,chords:false,theme:'',lang:''};try{Object.assign(P,JSON.parse(localStorage.getItem('songs-live')||'{}'))}catch(e){}
 if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
 const T=(k,...a)=>{const v=TX[P.lang][k];return typeof v==='function'?v(...a):v};

@@ -1,4 +1,4 @@
-/* Lyrics & Chords team app (Dunong Agapay). Made by Dunong (https://dunong.org).
+/* Awitan: Lyrics & Chords team app (Dunong Agapay). Made by Dunong (https://dunong.org).
    Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. */
 'use strict';
 const C=window.Chords;
@@ -45,7 +45,7 @@ en:{songs:'Songs',sets:'Setlists',imp:'Import',team:'Team & sharing',search:'Sea
  restoreQ:(n,m)=>'This backup has '+n+' songs and '+m+' setlists. Add them to this library? Songs with the same ID are replaced only if the backup copy is newer.',restored:n=>n+' items restored.',
  theme:'Theme',light:'Light',dark:'Dark',sys:'Same as device',font:'Font',chordColor:'Chord color',lang:'Language',
  delQ:t=>'Delete “'+t+'”?',delSetQ:t=>'Delete the setlist “'+t+'”?',saved:'Saved',noKey:'No key',untitled:'Untitled song',
- welcomeT:'Welcome to Lyrics & Chords',welcomeP:'Your songs are saved on this device. To share one library with your worship team, make a team link. To send a setlist to your cell group, open a setlist and tap Share link.',
+ welcomeT:'Welcome to Awitan',welcomeP:'Your songs are saved on this device. To share one library with your worship team, make a team link. To send a setlist to your cell group, open a setlist and tap Share link.',
  welcomeGot:'Got it',samples:'Sample songs (public domain hymns) were added so you can try it.',
  install:'Install as app',offlineOk:'Works without internet after the first visit.',pdfOnly:'PDF only',openPdf:'Open PDF',pdfLoading:'Opening PDF…',pdfMissing:'This PDF is not on this device yet. Connect to the internet to download it from the team.',
  tooBig:'This PDF is bigger than 6 MB, so it was kept on this device only.',made:'Made by Dunong',speed:'Speed',
@@ -83,7 +83,7 @@ tl:{songs:'Songs',sets:'Setlists',imp:'Mag-import',team:'Team at pag-share',sear
  restoreQ:(n,m)=>'May '+n+' songs at '+m+' setlists ang backup na ito. Idagdag sa library na ito? Papalitan lang ang song na may parehong ID kung mas bago ang nasa backup.',restored:n=>n+' na-restore.',
  theme:'Theme',light:'Maliwanag',dark:'Madilim',sys:'Kapareho ng device',font:'Font',chordColor:'Kulay ng chords',lang:'Wika',
  delQ:t=>'Burahin ang “'+t+'”?',delSetQ:t=>'Burahin ang setlist na “'+t+'”?',saved:'Na-save na',noKey:'Walang key',untitled:'Walang title',
- welcomeT:'Welcome sa Lyrics & Chords',welcomeP:'Naka-save ang songs mo sa device na ito. Para iisa ang library ng worship team, gumawa ng team link. Para ipadala ang setlist sa cell group, magbukas ng setlist at i-tap ang I-share ang link.',
+ welcomeT:'Welcome sa Awitan',welcomeP:'Naka-save ang songs mo sa device na ito. Para iisa ang library ng worship team, gumawa ng team link. Para ipadala ang setlist sa cell group, magbukas ng setlist at i-tap ang I-share ang link.',
  welcomeGot:'Sige',samples:'May sample songs (public domain hymns) para masubukan mo.',
  install:'I-install bilang app',offlineOk:'Gumagana kahit walang internet pagkatapos ng unang bukas.',pdfOnly:'PDF lang',openPdf:'Buksan ang PDF',pdfLoading:'Binubuksan ang PDF…',pdfMissing:'Wala pa sa device na ito ang PDF. Mag-internet para ma-download ito mula sa team.',
  tooBig:'Lampas 6 MB ang PDF na ito, kaya sa device na ito lang ito naka-save.',made:'Made by Dunong',speed:'Bilis',
@@ -731,10 +731,10 @@ function backupDialog(){
   $('#dlg-in').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;
     if(a.dataset.a==='dl'){const inc=$('#bkp').checked;const out={app:'dunong-lyrics-chords',v:1,exported:new Date().toISOString(),library:wsName(wsMeta()),songs:live(D.songs),sets:live(D.sets),files:[]};
       if(inc)for(const f of live(D.files)){const b=await getBlob(f.id).catch(()=>null);if(b)out.files.push({...f,up:undefined,data:await blobB64(b)})}
-      download('Lyrics-and-Chords-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out),'application/json')}
+      download('Awitan-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out),'application/json')}
     if(a.dataset.a==='zip'){await loadScript('/sermon-slides/lib/jszip.min.js');const z=new JSZip();const used={};
       for(const s of live(D.songs)){let n=fileSafe(s.title);if(used[n])n+=' '+(++used[n]);else used[n]=1;z.file(n+'.cho',toChoFile(s))}
-      download('Lyrics-and-Chords-ChordPro.zip',await z.generateAsync({type:'blob'}))}};
+      download('Awitan-ChordPro.zip',await z.generateAsync({type:'blob'}))}};
 }
 function blobB64(b){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.readAsDataURL(b)})}
 async function restoreFile(f){

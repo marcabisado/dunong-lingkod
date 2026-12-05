@@ -1,4 +1,4 @@
-/* Lyrics & Chords team links (Dunong Agapay) — Cloudflare Worker + D1.
+/* Awitan: Lyrics & Chords team links (Dunong Agapay) — Cloudflare Worker + D1.
    Made by Dunong (https://dunong.org).
 
    Needs one D1 database bound as DB. The tables are made on the first request.
@@ -62,7 +62,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
-    if (p[0] !== 'api') return json(req, { ok: true, app: 'Dunong Lyrics & Chords' });
+    if (p[0] !== 'api') return json(req, { ok: true, app: 'Dunong Awitan' });
     const db = env.DB;
     if (!db) return fail(req, 'The D1 database is not connected (binding name DB).', 500);
     try {

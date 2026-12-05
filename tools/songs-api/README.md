@@ -1,4 +1,4 @@
-# Lyrics & Chords team server (Cloudflare Worker + D1)
+# Awitan: Lyrics & Chords team server (Cloudflare Worker + D1)
 
 `worker.js` keeps team song libraries and the read-only setlist links for `/songs/`. It runs free on Cloudflare (Workers free plan and D1 free plan). The app still works without it: songs stay on each device, and setlist links hold the songs inside the link.
 
@@ -10,7 +10,7 @@
 4. **Paste the code.** Open the worker › Edit code. Delete everything, paste all of `worker.js`, and Deploy.
 5. **Connect the database.** Worker › Bindings › Add binding › D1 database. Variable name `DB` (capital letters), database `dunong-songs`. Save (it redeploys).
 6. **Give it the address.** Worker › Settings › Domains & Routes › Add › Custom domain › `songs-api.dunong.org`. Cloudflare adds the DNS record by itself because dunong.org is in the same account.
-7. **Check it.** Open https://songs-api.dunong.org/ in a browser. It should show `{"ok":true,"app":"Dunong Lyrics & Chords"}`.
+7. **Check it.** Open https://songs-api.dunong.org/ in a browser. It should show `{"ok":true,"app":"Dunong Awitan"}`.
 
 That address is set in `songs/index.html` (`window.SONGS_API`) and used by `songs/live/index.html` through `core.js`'s default. If you use a different address (for example the `songs-api.<name>.workers.dev` one), change `window.SONGS_API` in `songs/index.html` and the `API` default in `songs/live/index.html` and `songs/app.js`.
 
