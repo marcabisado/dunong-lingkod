@@ -4,7 +4,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
+<link rel="icon" href="/sermon-slides/icon.ico" sizes="48x48"><link rel="icon" href="/sermon-slides/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/sermon-slides/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pangaral: Sermon Verse Slides – free slide maker for sermons and Bible classes</title>
 <meta name="description" content="Upload your sermon (Word, PDF or text) and get a slide for every Bible verse in it, in order. Verses are found automatically. KJV, Berean Standard Bible and Ang Biblia 1905 (Tagalog). Present on the church TV or download PowerPoint or PDF. No sign-up.">
@@ -27,6 +27,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.h1row{display:inline-flex;align-items:center;gap:12px}.applogo{width:1.15em;height:1.15em;flex:none}
 .h1s{display:block;margin-top:6px;font-size:16px;line-height:1.35;font-weight:600;color:var(--acd)}
 .top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
 .top p{margin:0;color:var(--soft);flex:1 1 320px}
@@ -167,7 +168,7 @@ body.tv #stage .hud{display:none}
 <body>
 <header class="top">
   <a class="back" href="/">‹ Dunong Agapay</a>
-  <h1><span data-t="h1">Pangaral</span><small class="h1s"><span data-t="h1s">Sermon Verse Slides</span> · <span data-t="tag">A free slide maker for sermons and Bible classes</span></small></h1>
+  <h1><span class="h1row"><svg class="applogo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#7a2233"/><path d="M256 162c-46-32-106-40-170-34v236c64-6 124 2 170 34 46-32 106-40 170-34V128c-64-6-124 2-170 34z" fill="#fff4d6"/><path d="M256 162v236" stroke="#7a2233" stroke-width="14"/><path d="M118 196c40-2 76 4 106 18M118 246c40-2 76 4 106 18M118 296c40-2 76 4 106 18M288 214c30-14 66-20 106-18M288 264c30-14 66-20 106-18M288 314c30-14 66-20 106-18" stroke="#e3c786" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M256 60v74M222 92h68" stroke="#e3c786" stroke-width="22" stroke-linecap="round"/></svg><span data-t="h1">Pangaral</span></span><small class="h1s"><span data-t="h1s">Sermon Verse Slides</span> · <span data-t="tag">A free slide maker for sermons and Bible classes</span></small></h1>
   <p data-t="intro">Upload your sermon and get a slide for every Bible verse in it, in order. The verses are found for you. Show them on the church TV or projector, or download PowerPoint or PDF.</p>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
   <a class="howto" href="#ab-h" data-t="howto">How to use it ↓</a>
