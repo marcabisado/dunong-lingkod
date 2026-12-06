@@ -183,7 +183,7 @@ function drawScreen(root,S,opt){
     /* measure a copy in a box the size of the space the text may use */
     const holder=doc.createElement('div');holder.style.cssText=`position:absolute;left:0;top:0;visibility:hidden;overflow:hidden;width:${bw}px;height:${bh}px`;
     const probe=tx.cloneNode(true);probe.style.width='fit-content';probe.style.maxWidth=bw+'px';holder.appendChild(probe);sc.appendChild(holder);
-    const max=base*(slide.kind==='bible'?0.82:slide.small?0.32:1);let fs;
+    const max=base*(slide.kind==='bible'?0.82:slide.small?0.32:1)*(slide.size?slide.size/100:1);let fs;
     /* songs: keep each line whole when it can still be read from the back; otherwise let long lines wrap */
     if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);if(fs>=max*0.6||slide.rows)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
     else fs=fit(probe,holder,max,12);

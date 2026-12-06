@@ -42,10 +42,13 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .soft{color:var(--soft)}.hint{color:var(--soft);font-size:13.5px;margin:4px 0 10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* top bar */
-.top{display:flex;align-items:center;gap:10px;padding:7px 12px;background:var(--top);border-bottom:1px solid var(--line);height:52px}
+.top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:7px 12px;background:var(--top);border-bottom:1px solid var(--line);min-height:52px}
+.top>*{flex:none}
+.top .btn{white-space:nowrap}
 .brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
 .brand svg{width:30px;height:30px;flex:none}.brand small{display:block;font-size:11px;color:var(--soft);font-weight:600;line-height:1}
-.top select{width:auto;max-width:230px;min-height:34px;padding:3px 8px;font-weight:600}
+.top select{width:auto;flex:0 1 230px;min-width:120px;max-width:230px;min-height:34px;padding:3px 8px;font-weight:600}
+.top .sp{flex:1 1 0}
 .sync{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);white-space:nowrap;background:none;border:0;cursor:pointer}
 .sync::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--ok)}
 .sync.busy::before{background:#c98a12}.sync.off::before{background:#777}.sync.err::before{background:var(--live)}
@@ -56,7 +59,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .home{padding:0 10px}
 .made{color:var(--soft);font-size:12px;white-space:nowrap}
 /* three panes */
-.app{display:grid;grid-template-columns:minmax(250px,22%) minmax(300px,1fr) minmax(380px,38%);height:calc(100vh - 52px);height:calc(100dvh - 52px)}
+.app{display:grid;grid-template-columns:minmax(250px,22%) minmax(300px,1fr) minmax(380px,38%);height:calc(100vh - var(--toph,52px));height:calc(100dvh - var(--toph,52px))}
 .pane{display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:hidden;background:var(--pane)}
 .pane:last-child{border-right:0}
 .ph{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);min-height:48px;background:var(--pane2)}
@@ -115,6 +118,17 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .ctl .btn{flex:1 1 auto}
 .ctl .big{flex:2 1 120px;min-height:44px;font-size:16px}
 .phq{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}.phq .qrw{background:#fff;border-radius:10px;padding:8px}.phq .qrw svg{width:100%;height:auto;display:block}@media(max-width:640px){.phq{grid-template-columns:1fr}.phq .qrw{max-width:240px}}
+.cuts .cutpart{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;background:var(--pane2)}
+.cutpt{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}.cutpt b{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--link)}
+.cutslide{background:var(--slbg);border:2px solid var(--slb);border-radius:8px;padding:6px 10px 8px}
+.cuth{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--soft);margin-bottom:2px}.cutsz{display:flex;align-items:center;gap:5px}.cutsz b{min-width:38px;text-align:center;color:var(--ink)}
+.cutl{padding:2px 0;font-size:14px}
+.cutgap{display:block;width:100%;height:12px;border:0;background:none;cursor:pointer;position:relative;padding:0;color:var(--link)}
+.cutgap span{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11.5px;font-weight:700;background:var(--pane);border:1px dashed var(--link);border-radius:999px;padding:0 8px;white-space:nowrap}
+.cutgap:hover,.cutgap:focus-visible{background:linear-gradient(var(--link),var(--link)) center/100% 2px no-repeat}.cutgap:hover span,.cutgap:focus-visible span{display:inline-block}
+.cutjoin{display:block;margin:6px auto;border:1px dashed var(--line);background:var(--pane);border-radius:999px;font-size:12px;padding:3px 10px;cursor:pointer;color:var(--soft)}.cutjoin:hover{color:var(--ink);border-color:var(--link)}
+#editCuts.on{border-color:var(--link);color:var(--link)}#editCuts[aria-pressed=true]{background:var(--gold);color:#2b2414;border-color:var(--gold)}
+.sl.sized::after{content:'A';position:absolute;right:6px;bottom:3px;font-size:10px;font-weight:800;color:var(--slsoft)}
 .vbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--pane2)}.vbar #vSeek{flex:1}.vbar #vTime{font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.vvol{display:flex;align-items:center;gap:4px;margin:0;color:var(--ink)}.vvol input{width:80px}
 .mthumb{width:64px;height:36px;flex:none;border-radius:5px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}.mthumb img{max-width:100%;max-height:100%}
 .sl img{display:block;margin:0 auto}
@@ -137,6 +151,11 @@ kbd{display:inline-block;border:1px solid var(--kbdb);border-bottom-width:2px;bo
 table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;background:var(--gold);color:#2b2414;font-weight:600;border-radius:12px;padding:10px 16px;max-width:92vw;box-shadow:0 10px 30px -10px #000}
 /* small screens: stack */
+/* the top bar fits itself to the window (app.js fitTop): 1 = buttons show icons only, 2 = no title text, 3 = TV button icon only too */
+.top[data-fit="1"] .btn.sm:not(#openTV)>span[data-t],.top[data-fit="2"] .btn.sm:not(#openTV)>span[data-t],.top[data-fit="3"] .btn.sm:not(#openTV)>span[data-t]{display:none}
+.top[data-fit="1"] .sync,.top[data-fit="2"] .sync,.top[data-fit="3"] .sync{font-size:0;gap:0}
+.top[data-fit="2"] .brand>span,.top[data-fit="3"] .brand>span{display:none}
+.top[data-fit="3"] #openTV>span[data-t]{display:none}
 @media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.pane{min-height:340px;border-right:0;border-bottom:1px solid var(--line)}.pane.right{order:-1}.look{grid-template-columns:1fr}.top{height:auto;flex-wrap:wrap}.made{display:none}}
 /* about */
 .about{max-width:1120px;margin:0 auto;padding:30px max(3vw,14px) 40px;border-top:1px solid var(--line)}
@@ -181,7 +200,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
     <div class="scroll" id="left"></div>
   </section>
   <section class="pane mid" aria-label="Preview">
-    <div class="ph"><span class="tag pre" data-t="preview">PREVIEW</span><h2 id="pvTitle"></h2><button class="btn sm gold" id="goLive" type="button" disabled>▶ <span data-t="goLive">Show on TV</span></button></div>
+    <div class="ph"><span class="tag pre" data-t="preview">PREVIEW</span><h2 id="pvTitle"></h2><button class="btn sm" id="editCuts" type="button" aria-pressed="false" hidden>✂ <span data-t="editCuts">Edit slides</span></button><button class="btn sm gold" id="goLive" type="button" disabled>▶ <span data-t="goLive">Show on TV</span></button></div>
     <div class="scroll"><div class="slides" id="pv"></div></div>
   </section>
   <section class="pane right" aria-label="Live">
@@ -189,6 +208,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
     <div class="ctl">
       <button class="btn big" id="prev" type="button">◀ <span data-t="prev">Back</span></button>
       <button class="btn big gold" id="next" type="button"><span data-t="next">Next</span> ▶</button>
+      <button class="btn" id="bStop" type="button" title="X">⏹ <span data-t="stop">Stop</span></button>
       <button class="btn warn" id="bBlack" type="button" aria-pressed="false" title="B">⬛ <span data-t="black">Black</span></button>
       <button class="btn warn" id="bClear" type="button" aria-pressed="false" title="H"><span data-t="clear">Hide text</span></button>
       <button class="btn warn" id="bLogo" type="button" aria-pressed="false" title="L"><span data-t="logo">Logo</span></button>
@@ -264,8 +284,8 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
 <script src="/songs/core.js?v=p2"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
-<script src="/presenter/screen.js?v=p10"></script>
-<script src="/presenter/app.js?v=p11f"></script>
+<script src="/presenter/screen.js?v=p11"></script>
+<script src="/presenter/app.js?v=p12f"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>
