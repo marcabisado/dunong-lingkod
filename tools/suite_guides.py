@@ -11,11 +11,11 @@ U=lambda t:f'<span class="ui">{t}</span>'
 
 def links(EN):
     if EN:
-        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
+        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
            ('/guides/en/awitan-faq/','Awitan FAQ'),('/guides/en/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/en/pangaral-faq/','Pangaral FAQ'),
            ('/guides/en/awitan-team-setup/','Start a Team in Awitan'),('/guides/en/awitan-presenter/','Lyrics on the TV, live from the lineup'),('/guides/en/sermon-verse-slides/','Bible verse slides for the Sunday service')]
         return '<aside class="series" aria-label="Guides"><b>📦 Worship Service Suite guides</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
-    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
+    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
        ('/guides/awitan-faq/','Awitan FAQ'),('/guides/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/pangaral-faq/','Pangaral FAQ'),
        ('/guides/awitan-team-setup/','Paano gumawa ng Team sa Awitan'),('/guides/awitan-presenter/','Lyrics sa TV, live mula sa lineup'),('/guides/sermon-verse-slides/','Bible verse slides para sa Sunday service')]
     return '<aside class="series" aria-label="Mga gabay"><b>📦 Gabay sa Worship Service Suite</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
@@ -77,6 +77,7 @@ INTRO_EN=f'''
 <tr><td>Musicians</td><td>Awitan</td><td>Read the chord charts in the lineup’s keys; tap Follow the leader</td></tr>
 <tr><td>Members</td><td>Lineup link</td><td>Read the lyrics and the sermon verses on their phones</td></tr>
 </table>
+<p>See the suite in action in <a href="/guides/en/worship-workflows/">4 real-life workflows</a>, from a cell group with phones only to the whole church.</p>
 <h2 id="version">Versions</h2>
 <p>The three apps are released together as one suite. This is <b>version {VERSION}</b> (December 2026). Bug fixes and small improvements come as 1.1, 1.2 and so on; big changes as 2.0. See <a href="/guides/en/whats-new/">What’s new</a> for what changed in each version. The apps update by themselves: just reload the page.</p>
 '''
@@ -119,6 +120,7 @@ INTRO_FIL=f'''
 <tr><td>Musicians</td><td>Awitan</td><td>Binabasa ang chord charts sa key ng lineup; tina-tap ang Follow the leader</td></tr>
 <tr><td>Members</td><td>Lineup link</td><td>Binabasa ang lyrics at sermon verses sa phones nila</td></tr>
 </table>
+<p>Tingnan ang suite sa totoong buhay sa <a href="/guides/worship-workflows/">4 na workflow</a>, mula sa cell group na phones lang hanggang sa buong church.</p>
 <h2 id="version">Versions</h2>
 <p>Sabay na inilalabas ang tatlong app bilang iisang suite. Ito ang <b>version {VERSION}</b> (December 2026). Ang bug fixes at maliliit na improvements ay 1.1, 1.2 at iba pa; ang malalaking pagbabago ay 2.0. Tingnan ang <a href="/guides/whats-new/">Ano ang bago</a> para sa nagbago sa bawat version. Kusang nag-a-update ang apps: i-reload lang ang page.</p>
 '''
