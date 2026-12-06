@@ -44,7 +44,10 @@ delGroup:'Delete group',delGroupQ:g=>'Delete the group “'+g+'”? Its link sto
 keysOld:'The team server needs the latest update for these links. In Cloudflare, paste the new worker.js (see tools/songs-api/README.md).',cardBtn:'Save the editor link (card)',cardT:'Save your editor link now',cardP:'This link controls your whole team: songs, lineups and every other link. Awitan has no accounts, so if it is lost it cannot be recovered. Save the card (a picture with the link and a QR code), print it or keep it in the church files, and do not post it publicly.',
 cardSaved:t=>'Editor link card saved '+t+'.',cardNot:'You have not saved the editor link yet. If it is lost, it cannot be recovered.',cardSkipQ:'You have not saved the editor link. If it is lost, no one can recover it. Continue anyway?',
 cardTitle:'Awitan editor link',cardKeep:'Keep this safe. Whoever has this link can change or delete all of the team’s songs and links. Do not post it publicly.',cardLost:'If this link is lost, it cannot be recovered. Keep this card with the church records.',cardHow:'To open the team on a new phone or computer, scan the QR code or open the link.',cardDate:'Saved',
-wzInvT:'Invite your singers and musicians',wzInvP:'Send them the worship team link. They can add and change songs and worship team lineups, but not team settings or links.',wzInvBtn:'Send the worship team link',countSets:n=>n+' lineup'+(n===1?'':'s'),perShow:'Show',perAll:'All',pgPrev:'Previous',pgNext:'Next',pgOf:(a,b,n)=>a+'–'+b+' of '+n,join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
+wzInvT:'Invite your singers and musicians',wzInvP:'Send them the worship team link. They can add and change songs and worship team lineups, but not team settings or links.',wzInvBtn:'Send the worship team link',countSets:n=>n+' lineup'+(n===1?'':'s'),perShow:'Show',perAll:'All',pgPrev:'Previous',pgNext:'Next',pgOf:(a,b,n)=>a+'–'+b+' of '+n,shareMsgAdmin:t=>'🔐 '+t+' · Awitan EDITOR link. For the leaders who manage Awitan only: it can change everything. Keep it private.',
+shareMsgTeam:t=>'🎸 '+t+' · Awitan WORSHIP TEAM link. For singers and musicians: songs, chords and worship team lineups. Please don’t share it outside the team.',
+shareMsgGroup:(t,g)=>'🏠 '+t+' · Awitan SMALL GROUP link for '+g+'. For the song leader of '+g+': makes this group’s lineups. Songs are locked.',
+joinedAs:(t,r)=>'You joined '+t+' with the '+r+'.',join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
  copy:'Copy',copied:'Copied',shareBtn:'Share',qr:'QR code',bookT:'Song book link (read-only)',bookP:'All your songs, lyrics only by default, for the whole church. Nobody can change anything with it.',
  makeLink:'Make the link',setLinks:'Lineup links',noLinks:'No lineup links yet. Open a lineup and tap Share link.',revoke:'Stop this link',revokeQ:'Stop this link? People who have it will not see the songs anymore.',
  rekey:'Make a new team link',rekeyQ:'Make a new team link? The old link will stop working, so send the new one to your team.',leave:'Remove this team from this device',leaveQ:'Remove this team from this device? The songs stay with the team; open the team link again to get them back.',
@@ -127,7 +130,10 @@ delGroup:'Burahin ang grupo',delGroupQ:g=>'Burahin ang grupong “'+g+'”? Hind
 keysOld:'Kailangan ng pinakabagong update ng team server para sa links na ito. Sa Cloudflare, i-paste ang bagong worker.js (tingnan ang tools/songs-api/README.md).',cardBtn:'I-save ang editor link (card)',cardT:'I-save na ang editor link',cardP:'Kontrolado ng link na ito ang buong team: songs, lineups at lahat ng ibang link. Walang account ang Awitan, kaya kapag nawala ito, hindi na ito maibabalik. I-save ang card (larawan na may link at QR code), i-print o itago sa files ng church, at huwag i-post sa public.',
 cardSaved:t=>'Na-save ang editor link card '+t+'.',cardNot:'Hindi mo pa nase-save ang editor link. Kapag nawala ito, hindi na ito maibabalik.',cardSkipQ:'Hindi mo pa nase-save ang editor link. Kapag nawala ito, walang makakabawi nito. Ituloy pa rin?',
 cardTitle:'Awitan editor link',cardKeep:'Itago ito nang maingat. Kahit sino ang may hawak ng link na ito ay puwedeng magbago o magbura ng lahat ng songs at links ng team. Huwag itong i-post sa public.',cardLost:'Kapag nawala ang link na ito, hindi na ito maibabalik. Itago ang card na ito kasama ng records ng church.',cardHow:'Para buksan ang team sa bagong phone o computer, i-scan ang QR code o buksan ang link.',cardDate:'Na-save',
-wzInvT:'Imbitahan ang singers at musicians',wzInvP:'Ipadala sa kanila ang worship team link. Puwede silang magdagdag at magbago ng songs at worship team lineups, pero hindi ng team settings o links.',wzInvBtn:'Ipadala ang worship team link',countSets:n=>n+' lineup'+(n===1?'':'s'),perShow:'Ipakita',perAll:'Lahat',pgPrev:'Nakaraan',pgNext:'Susunod',pgOf:(a,b,n)=>a+'–'+b+' sa '+n,join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
+wzInvT:'Imbitahan ang singers at musicians',wzInvP:'Ipadala sa kanila ang worship team link. Puwede silang magdagdag at magbago ng songs at worship team lineups, pero hindi ng team settings o links.',wzInvBtn:'Ipadala ang worship team link',countSets:n=>n+' lineup'+(n===1?'':'s'),perShow:'Ipakita',perAll:'Lahat',pgPrev:'Nakaraan',pgNext:'Susunod',pgOf:(a,b,n)=>a+'–'+b+' sa '+n,shareMsgAdmin:t=>'🔐 '+t+' · Awitan EDITOR link. Para lang sa leaders na nag-aasikaso ng Awitan: kaya nitong baguhin ang lahat. Huwag ipamigay.',
+shareMsgTeam:t=>'🎸 '+t+' · Awitan WORSHIP TEAM link. Para sa singers at musicians: songs, chords at worship team lineups. Pakiusap, huwag i-share sa labas ng team.',
+shareMsgGroup:(t,g)=>'🏠 '+t+' · Awitan SMALL GROUP link ng '+g+'. Para sa song leader ng '+g+': gumagawa ng lineups ng grupong ito. Naka-lock ang songs.',
+joinedAs:(t,r)=>'Sumali ka sa '+t+' gamit ang '+r+'.',join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
  copy:'Kopyahin',copied:'Nakopya na',shareBtn:'I-share',qr:'QR code',bookT:'Song book link (basa lang)',bookP:'Lahat ng songs ninyo, lyrics lang sa simula, para sa buong church. Walang makakapagbago ng kahit ano gamit ito.',
  makeLink:'Gawin ang link',setLinks:'Lineup links',noLinks:'Wala pang lineup link. Magbukas ng lineup at i-tap ang I-share ang link.',revoke:'Itigil ang link',revokeQ:'Itigil ang link na ito? Hindi na makikita ng may hawak nito ang songs.',
  rekey:'Gumawa ng bagong team link',rekeyQ:'Gumawa ng bagong team link? Hindi na gagana ang luma, kaya ipadala ang bago sa team.',leave:'Alisin ang team sa device na ito',leaveQ:'Alisin ang team sa device na ito? Nasa team pa rin ang songs; buksan ulit ang team link para makuha ulit sila.',
@@ -348,9 +354,9 @@ function setupWizard(){
     /* singers and musicians get the worship team link, not the editor link */
     if(w==='send'){const w0=wsMeta();let link='';
       try{const ks=(await api('/api/t/'+w0.team.id+'/keys')).keys||[];let k=ks.find(x=>x.role==='team');
-        if(!k)k=await api('/api/t/'+w0.team.id+'/keys',{method:'POST',body:{role:'team',grp:''}});link=SITE+'/songs/#join='+w0.team.id+'.'+k.key}
+        if(!k)k=await api('/api/t/'+w0.team.id+'/keys',{method:'POST',body:{role:'team',grp:''}});link=linkFor(w0.team.id,k.key,'team')}
       catch(e){toast(T('keysOld'),6000);return}
-      shareLink(link,(w0.name||'Awitan')+' · '+T('roleTeam'));return}
+      shareLink(link,(w0.name||'Awitan')+' · '+T('roleTeam'),T('shareMsgTeam',w0.name||'Awitan'));return}
   };
   draw();
 }
@@ -504,7 +510,7 @@ async function sync(){
       if(D!==D0)return;
       let changed=false;
       /* the link's role (editor, worship team, small group) */
-      if(r.role&&(w.team.role!==r.role||(w.team.grp||'')!==(r.grp||''))){w.team.role=r.role;w.team.grp=r.grp||'';saveWSL();changed=true;renderHeader()}
+      if(r.role&&(w.team.role!==r.role||(w.team.grp||'')!==(r.grp||''))){if(JUSTJOINED===w.id){JUSTJOINED=null;w._joinMsg=1}w.team.role=r.role;w.team.grp=r.grp||'';saveWSL();changed=true;renderHeader()}
       /* changes this link may not make: put back what the server has */
       for(const x of r.rejected||[]){const coll=collOf(x.kind);if(!coll)continue;delete D.dirty[x.kind+':'+x.id];
         if(x.gone)delete coll[x.id];else coll[x.id]=x.deleted?{...(x.data||{}),id:x.id,deleted:true,deletedAt:(x.data&&x.data.deletedAt)||x.updated,updated:x.updated}:{...x.data,updated:x.updated};changed=true}
@@ -521,6 +527,8 @@ async function sync(){
       }
       D.cursor=r.cursor;if(r.name&&r.name!==w.name){w.name=r.name;saveWSL();renderHeader()}
       {const g=w.team.role==='group'&&D.groups[w.team.grp];if(g&&g.name&&g.name!==w.team.grpName){w.team.grpName=g.name;saveWSL();renderHeader()}}
+      /* first sync after opening a team link: say which link it was */
+      if(w._joinMsg){delete w._joinMsg;const rr=w.team.role,g=D.groups[w.team.grp];setTimeout(()=>toast(T('joinedAs',r.name||w.name||'Awitan',rr==='group'?T('roleGroup')+(g&&g.name?' · '+g.name:''):rr==='team'?T('roleTeam'):T('roleAdmin')),6000),300)}
       more=r.more||Object.keys(D.dirty).some(k=>!tried.has(k));
       if(changed)rerenderSoft();
     }
@@ -565,7 +573,7 @@ function closeModal(){const d=$('#dlg');if(d.open)d.close()}
 function ask(msg){return new Promise(ok=>{modal(`<p class="q">${esc(msg)}</p><div class="row end"><button type="button" class="btn ghost" data-a="no">${T('cancel')}</button><button type="button" class="btn" data-a="yes">OK</button></div>`);
   const d=$('#dlg');const f=e=>{const a=e.target.closest('[data-a]');if(!a)return;d.removeEventListener('click',f);closeModal();ok(a.dataset.a==='yes')};d.addEventListener('click',f);d.addEventListener('close',()=>{d.removeEventListener('click',f);ok(false)},{once:true})})}
 async function copyText(s){try{await navigator.clipboard.writeText(s);toast(T('copied'))}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(T('copied'))}}
-async function shareLink(url,title){if(navigator.share){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}copyText(url)}
+async function shareLink(url,title,text){if(navigator.share){try{await navigator.share(text?{title,text,url}:{title,url});return}catch(e){if(e.name==='AbortError')return}}copyText(text?text+'\n'+url:url)}
 function download(name,data,type){const b=data instanceof Blob?data:new Blob([data],{type:type||'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 const fileSafe=s=>(s||'song').replace(/[^\p{L}\p{N} ._-]+/gu,'').trim().slice(0,60)||'song';
 function loadScript(src){return new Promise((ok,no)=>{if($(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
@@ -583,9 +591,11 @@ function parseHash(){
   if(h.startsWith('report=')){const ref=h.slice(7).replace(/[^A-Za-z0-9]/g,'');history.replaceState(null,'',location.pathname+'#/songs');setTimeout(()=>reportDialog('share',ref),50);return parseHash()}
   return h.replace(/^\//,'').replace(/\?.*$/,'').split('/').map(decodeURIComponent);
 }
+let JUSTJOINED=null;
 async function joinFromHash(code){
   history.replaceState(null,'',location.pathname+'#/songs');
-  const [id,key]=code.split('.');if(!id||!key){render();return}
+  const mm=/^([A-Za-z0-9]+)\.([A-Za-z0-9]+)/.exec(code||'');/* anything after the key ("/worship-team") is only a label */
+  const id=mm&&mm[1],key=mm&&mm[2];if(!id||!key){render();return}
   const same=WSL.filter(x=>x.team&&x.team.id===id);
   let w=same.find(x=>x.team.key===key);
   if(!w&&same.length){
@@ -600,7 +610,7 @@ async function joinFromHash(code){
     if(!w){w={id:'t-'+id+'-'+key.slice(0,6),name:same[0].name||'',team:{id,key,...(nw||{})}};WSL.push(w)}
   }
   if(!w){w={id:'t-'+id,name:'',team:{id,key}};WSL.push(w)}
-  CUR=w.id;saveWSL();await loadWS();renderHeader();render();sync();
+  JUSTJOINED=w.id;CUR=w.id;saveWSL();await loadWS();renderHeader();render();sync();
 }
 function render(){
   const r=parseHash();if(!r)return;route=r;
@@ -1537,7 +1547,12 @@ async function restoreFile(f){
 }
 
 /* ---------------- team ---------------- */
-function teamLink(w){return SITE+'/songs/#join='+w.team.id+'.'+w.team.key}
+const slugOf=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+const roleSlug=(role,gname)=>role==='group'?(slugOf(gname)||'small-group'):role==='team'?'worship-team':'editor';
+function linkFor(id,key,role,gname){return SITE+'/songs/#join='+id+'.'+key+'/'+roleSlug(role,gname)}
+function teamLink(w){return linkFor(w.team.id,w.team.key,w.team.role||'admin',w.team.grpName||grpName(w.team.grp||''))}
+/* the message that goes with a shared team link says which link it is and who it is for */
+function shareMsg(role,team,gname){return role==='group'?T('shareMsgGroup',team,gname):role==='team'?T('shareMsgTeam',team):T('shareMsgAdmin',team)}
 async function viewTeam(v){
   const w=wsMeta();
   if(!w.team){
@@ -1582,10 +1597,10 @@ async function viewTeam(v){
   if($('#tn'))$('#tn').onchange=e=>{w.name=e.target.value;saveWSL();renderHeader();teamRename(e.target.value)};
   /* editor: the worship team link and the small group links */
   let KEYS=[];
-  const keyLink=k=>SITE+'/songs/#join='+w.team.id+'.'+k;
-  const keyRow=(role,grp,label,desc)=>{const k=KEYS.find(x=>x.role===role&&(x.grp||'')===grp);
-    return `<div class="keyrow"><h4>${esc(label)}</h4><p class="soft small">${desc}</p>${k?`<div class="linkbox"><input readonly value="${esc(keyLink(k.key))}"><button class="btn" data-act="copyurl" data-u="${esc(keyLink(k.key))}">${T('copy')}</button></div>
-      <div class="row"><button class="btn ghost sm" data-act="kshare" data-u="${esc(keyLink(k.key))}" data-n="${esc(label)}">${T('shareBtn')}</button><button class="btn ghost sm" data-act="kqr" data-u="${esc(keyLink(k.key))}">${T('qr')}</button>
+  const keyLink=(k,role,grp)=>linkFor(w.team.id,k,role,role==='group'?grpName(grp):'');
+  const keyRow=(role,grp,label,desc)=>{const k=KEYS.find(x=>x.role===role&&(x.grp||'')===grp);const U=k?keyLink(k.key,role,grp):'';
+    return `<div class="keyrow"><h4>${esc(label)}</h4><p class="soft small">${desc}</p>${k?`<div class="linkbox"><input readonly value="${esc(U)}"><button class="btn" data-act="copyurl" data-u="${esc(U)}">${T('copy')}</button></div>
+      <div class="row"><button class="btn ghost sm" data-act="kshare" data-u="${esc(U)}" data-n="${esc(label)}" data-role="${role}" data-grp="${esc(grp)}">${T('shareBtn')}</button><button class="btn ghost sm" data-act="kqr" data-u="${esc(U)}">${T('qr')}</button>
       <button class="btn ghost sm" data-act="kmake" data-role="${role}" data-grp="${esc(grp)}" data-renew="1">${T('renewLink')}</button><button class="btn ghost sm danger" data-act="koff" data-role="${role}" data-grp="${esc(grp)}">${T('offLink')}</button>
       ${role==='group'?`<button class="btn ghost sm danger" data-act="gdel" data-grp="${esc(grp)}">${T('delGroup')}</button>`:''}</div><div class="kqr"></div>`
       :`<div class="row"><button class="btn ghost sm" data-act="kmake" data-role="${role}" data-grp="${esc(grp)}">${T('makeLinkBtn')}</button>${role==='group'?`<button class="btn ghost sm danger" data-act="gdel" data-grp="${esc(grp)}">${T('delGroup')}</button>`:''}</div>`}</div>`};
@@ -1614,9 +1629,9 @@ async function viewTeam(v){
     if(a==='rmlib'){if(await ask(T('rmLib')+'?')){await api('/api/t/'+w.team.id+'/lib/'+b.dataset.r,{method:'DELETE'}).catch(()=>toast(T('syncErr')));LIB=null;toast('✓')}return}
     if(a==='offlink'){if(await ask(T('offLink')+'?')){await api('/api/t/'+w.team.id+'/admin/shares/'+b.dataset.r,{method:'DELETE'}).catch(()=>toast(T('syncErr')));toast('✓')}return}
     if(a==='rdone'){await api('/api/t/'+w.team.id+'/reports/'+b.dataset.id,{method:'DELETE'}).catch(()=>{});loadReports();return}
-    if(a==='copy')copyText(link);if(a==='share')shareLink(link,w.name);if(a==='qr')drawQR($('#qrbox'),link);
+    if(a==='copy')copyText(link);if(a==='share')shareLink(link,w.name,shareMsg(ROLE(),w.name||'Awitan',grpName(MYGRP())));if(a==='qr')drawQR($('#qrbox'),link);
     if(a==='card'){await saveEditorCard(w);render();return}
-    if(a==='kshare')shareLink(b.dataset.u,(w.name||'')+' · '+b.dataset.n);
+    if(a==='kshare')shareLink(b.dataset.u,(w.name||'')+' · '+b.dataset.n,shareMsg(b.dataset.role,w.name||'Awitan',grpName(b.dataset.grp||'')));
     if(a==='kqr'){const box=b.closest('.keyrow').querySelector('.kqr');drawQR(box,b.dataset.u)}
     if(a==='kmake'){if(b.dataset.renew&&!await ask(T('renewQ')))return;try{await api('/api/t/'+w.team.id+'/keys',{method:'POST',body:{role:b.dataset.role,grp:b.dataset.grp}});loadKeys();toast('✓')}catch(err){toast(err.code===404?T('keysOld'):T('syncErr'),6000)}}
     if(a==='koff'){if(await ask(T('offKeyQ'))){await api('/api/t/'+w.team.id+'/keys/'+b.dataset.role+'/'+(b.dataset.grp||''),{method:'DELETE'}).catch(()=>toast(T('syncErr')));loadKeys()}}

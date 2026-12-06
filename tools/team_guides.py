@@ -753,6 +753,7 @@ page('awitan-team-links',
 <li>Sa <b>Small groups</b>, i-type ang pangalan ng grupo, halimbawa “Cell Group Tondo (Biyernes)”, at i-tap ang <span class="ui">Magdagdag ng small group</span>. Lalabas agad ang link ng grupong iyon.</li>
 <li>I-tap ang <span class="ui">Share</span> o <span class="ui">QR code</span> at ibigay ang link sa song leader ng grupo. Ulitin para sa bawat grupo.</li>
 </ol>
+<div class="tip">Madaling makita kung aling link ang alin: nagtatapos ang editor link sa <span class="mono">/editor</span>, ang worship team link sa <span class="mono">/worship-team</span>, at ang small group link sa pangalan ng grupo (halimbawa <span class="mono">/cell-tondo-biyernes</span>). Kapag ginamit ang <span class="ui">Share</span>, may kasama itong maikling mensahe kung para kanino ang link, at pagbukas ng link, sasabihin ng Awitan kung anong link ang ginamit.</div>
 <p class="note">Kung dati nang naibigay ang editor link sa buong worship team, i-tap ang “Make a new team link” para palitan ito, tapos ibigay sa kanila ang worship team link.</p>
 
 <h2 id="lineups">Lineups ng bawat grupo</h2>
@@ -802,6 +803,7 @@ page('awitan-team-links',
 <li>Under <b>Small groups</b>, type the group's name, for example “Cell Group Tondo (Friday)”, and tap <span class="ui">Add small group</span>. That group's link appears right away.</li>
 <li>Tap <span class="ui">Share</span> or <span class="ui">QR code</span> and give the link to the group's song leader. Repeat for each group.</li>
 </ol>
+<div class="tip">It's easy to tell the links apart: the editor link ends in <span class="mono">/editor</span>, the worship team link in <span class="mono">/worship-team</span>, and a small group link in the group's name (for example <span class="mono">/cell-tondo-friday</span>). <span class="ui">Share</span> adds a short message saying who the link is for, and when someone opens a link, Awitan tells them which link they joined with.</div>
 <p class="note">If the editor link was given to the whole worship team before, tap “Make a new team link” to replace it, then give them the worship team link instead.</p>
 
 <h2 id="lineups">Each group's lineups</h2>
