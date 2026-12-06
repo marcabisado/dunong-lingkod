@@ -146,7 +146,7 @@ page('awitan-team-setup',
  'Paano gumawa ng Team sa Awitan at pasalihin ang worship team',
  'Limang minuto lang ito. Sa dulo, iisa na ang song library ng buong worship team.',
  'Gabay · Awitan Team · Bahagi 2',
- [('leader','Para sa worship leader'),('padala','Ipadala ang link'),('member','Para sa members'),('sync','Paano malalaman kung synced'),('ayos','Kapag may nagbago'),('checklist','Checklist'),('faq','FAQ')],
+ [('leader','Para sa worship leader'),('padala','Ipadala ang link'),('member','Para sa members'),('device','Sa ibang device'),('doble','Nakagawa ng dobleng team'),('sync','Paano malalaman kung synced'),('ayos','Kapag may nagbago'),('checklist','Checklist'),('faq','FAQ')],
  f'''<p>May dalawang bahagi ang gabay na ito: ang ginagawa ng worship leader (isang beses lang), at ang ginagawa ng bawat member (isang tap lang).</p>
 <h2 id="leader">1. Para sa worship leader: gumawa ng Team</h2>
 <ol class="steps">
@@ -178,14 +178,33 @@ page('awitan-team-setup',
 <div class="tip">Kung binuksan ang link sa loob ng Messenger, i-tap ang ⋮ o ang compass icon at piliin ang “Open in browser” para ma-install ito sa home screen.</div>
 <p>Kung marami kang library, halimbawa ang sarili mong songs at ang songs ng team, makikita ang pangalan ng library sa itaas ng app. I-tap ito para lumipat.</p>
 
-<h2 id="sync">4. Paano malalaman kung synced</h2>
+<h2 id="device">4. Sumali mula sa ibang device (laptop, bagong phone)</h2>
+<p>Gumawa ka ng team sa isang device, at gusto mo itong buksan sa iba, halimbawa sa laptop? <b>Huwag nang gumawa ng bagong team.</b> Ang kailangan lang ay ang <b>team link</b>.</p>
+<ol class="steps">
+<li>Kunin ang team link: sa device na kasali na, pumunta sa <span class="ui">Team</span> at i-tap ang <span class="ui">Copy</span>, <span class="ui">Share</span> o <span class="ui">QR code</span>. Puwede ring hanapin ito sa group chat kung saan ito ipinadala, o hingin sa worship leader.</li>
+<li>Sa bagong device, buksan ang link (o i-scan ang QR code). Puwede ring i-paste ito sa tab na Team, sa ilalim ng <span class="ui">Join a team</span>.</li>
+<li>Lalabas ang pangalan ng team sa itaas, may berdeng tuldok, at darating ang songs at lineups.</li>
+</ol>
+<div class="tip">I-pin ang team link sa group chat ng worship team, o i-save sa notes ng phone. Walang account ang Awitan, kaya kung mawala ang link sa lahat ng device at chat, hindi na ito mababawi.</div>
+
+<h2 id="doble">5. Napindot ang “Start our team library” kahit may team na</h2>
+<p>Walang nasira. Ang nangyari lang, may bagong hiwalay na library na walang kinalaman sa totoong team ninyo. Ganito ito ayusin:</p>
+<ol class="steps">
+<li><b>May naidagdag ka bang songs sa maling team?</b> Kung oo, sa menu (⋯) piliin ang <span class="ui">Share our songs with another church</span> at i-download ang file. Kung wala, laktawan ito.</li>
+<li>Habang nasa maling team, pumunta sa <span class="ui">Team</span> at i-tap ang <span class="ui">Remove this team from this device</span>.</li>
+<li>Buksan ang team link ng totoong team ninyo (tingnan ang Bahagi 4).</li>
+<li>Kung may file ka mula sa hakbang 1, pumunta sa <span class="ui">From files</span> at piliin ito. Naka-uncheck na ang songs na nasa team na, kaya walang doble. I-tap ang <span class="ui">Add songs</span>.</li>
+</ol>
+<p class="note">Hindi na magagamit ang maling team dahil walang ibang may hawak ng link nito. Puwede na itong kalimutan.</p>
+
+<h2 id="sync">6. Paano malalaman kung synced</h2>
 <ul>
 <li>May maliit na <b>berdeng tuldok</b> sa tabi ng pangalan ng team kapag maayos ang sync.</li>
 <li>Sa tab na Team, makikita ang “Up to date just now”. I-tap ang <span class="ui">Update now</span> kung gusto mong kunin agad ang pinakabagong changes.</li>
 <li>Kapag walang internet, sasabihin ng app na naka-save ang changes sa device at magsi-sync mamaya. Hindi mawawala ang ginawa mo.</li>
 </ul>
 
-<h2 id="ayos">5. Kapag may nagbago sa team</h2>
+<h2 id="ayos">7. Kapag may nagbago sa team</h2>
 <ul>
 <li><b>May bagong member:</b> ipadala lang ang parehong team link, o ipa-scan ang QR code.</li>
 <li><b>May umalis, o napunta ang link sa iba:</b> i-tap ang <span class="ui">Make a new team link</span>. Hindi na gagana ang luma, kaya ipadala ang bago sa mga natitirang kasama.</li>
@@ -204,7 +223,9 @@ page('awitan-team-setup',
 </ul>
 {CTA.format('Gawin na ang team ninyo ngayon. Libre at walang sign-up.')}''',
  [('Kailangan bang may account ang members?','Hindi. Bubuksan lang nila ang team link. Walang email, password o sign-up.'),
-  ('Puwede bang sa laptop at phone sabay?','Oo. Buksan ang parehong team link sa bawat device. Pare-pareho ang songs sa lahat.'),
+  ('Puwede bang sa laptop at phone sabay?','Oo. Buksan ang parehong team link sa bawat device. Pare-pareho ang songs sa lahat. Huwag nang gumawa ng bagong team sa pangalawang device.'),
+  ('Ano ang kailangan para sumali sa team ng church namin?','Ang team link lang, mula sa worship leader o sa Team tab ng device na kasali na. Walang account o password.'),
+  ('Paano kung nakagawa ako ng pangalawang team nang hindi sinasadya?','I-tap ang “Remove this team from this device” sa maling team, tapos buksan ang team link ng totoong team. Kung may songs kang naidagdag doon, i-download muna gamit ang “Share our songs with another church” at i-import sa totoong team.'),
   ('Saan nakatago ang songs ng team?','Nasa bawat device na nagbukas ng team link, at may kopya sa team server ng Awitan para makapag-sync. Kaya kahit mawala ang isang phone, nasa team pa rin ang songs.'),
   ('Puwede bang hindi makapag-edit ang ilang members?','Lahat ng may team link ay puwedeng mag-edit. Para sa mga tao na titingin lang, ibigay ang lineup link o ang song book link, na basa lang.')])
 
@@ -399,7 +420,7 @@ page('awitan-team-setup',
  'How to start a Team in Awitan and invite your worship team',
  'It takes five minutes. At the end, your whole worship team shares one song library.',
  'Guide · Awitan Team · Part 2',
- [('leader','For the worship leader'),('send','Send the link'),('member','For team members'),('sync','How to tell it is synced'),('changes','When things change'),('checklist','Checklist'),('faq','FAQ')],
+ [('leader','For the worship leader'),('send','Send the link'),('member','For team members'),('device','On another device'),('duplicate','Made a second team by mistake'),('sync','How to tell it is synced'),('changes','When things change'),('checklist','Checklist'),('faq','FAQ')],
  f'''<p>This guide has two parts: what the worship leader does (once), and what each member does (one tap).</p>
 <h2 id="leader">1. For the worship leader: start the Team</h2>
 <ol class="steps">
@@ -431,14 +452,33 @@ page('awitan-team-setup',
 <div class="tip">If the link opened inside Messenger, tap ⋮ or the compass icon and choose “Open in browser” so you can install it.</div>
 <p>If you have more than one library, for example your own songs and your team's songs, the library name shows at the top of the app. Tap it to switch.</p>
 
-<h2 id="sync">4. How to tell it is synced</h2>
+<h2 id="device">4. Join from another device (laptop, new phone)</h2>
+<p>Made the team on one device and want it on another, like your laptop? <b>Don't make a new team.</b> All you need is the <b>team link</b>.</p>
+<ol class="steps">
+<li>Get the team link: on a device that's already on the team, go to <span class="ui">Team</span> and tap <span class="ui">Copy</span>, <span class="ui">Share</span> or <span class="ui">QR code</span>. You can also find it in the group chat where it was sent, or ask your worship leader.</li>
+<li>On the new device, open the link (or scan the QR code). You can also paste it in the Team tab under <span class="ui">Join a team</span>.</li>
+<li>The team's name appears at the top with a green dot, and the songs and lineups come in.</li>
+</ol>
+<div class="tip">Pin the team link in your worship team's group chat, or save it in your phone's notes. Awitan has no accounts, so if the link is lost from every device and chat, it can't be recovered.</div>
+
+<h2 id="duplicate">5. Tapped “Start our team library” when you already had a team</h2>
+<p>Nothing is broken. You just made a new, separate library that has nothing to do with your real team. Here's how to fix it:</p>
+<ol class="steps">
+<li><b>Did you add songs to the wrong team?</b> If so, in the ⋯ menu choose <span class="ui">Share our songs with another church</span> and download the file. If not, skip this.</li>
+<li>While in the wrong team, go to <span class="ui">Team</span> and tap <span class="ui">Remove this team from this device</span>.</li>
+<li>Open your real team's link (see Part 4).</li>
+<li>If you saved a file in step 1, go to <span class="ui">From files</span> and choose it. Songs the team already has are unticked, so nothing is doubled. Tap <span class="ui">Add songs</span>.</li>
+</ol>
+<p class="note">The wrong team just sits unused, since no one else has its link. You can forget about it.</p>
+
+<h2 id="sync">6. How to tell it is synced</h2>
 <ul>
 <li>A small <b>green dot</b> next to the team name means sync is working.</li>
 <li>The Team tab says “Up to date just now”. Tap <span class="ui">Update now</span> to fetch the newest changes right away.</li>
 <li>With no internet, the app tells you changes are saved on the device and will sync later. Nothing you did is lost.</li>
 </ul>
 
-<h2 id="changes">5. When things change on the team</h2>
+<h2 id="changes">7. When things change on the team</h2>
 <ul>
 <li><b>A new member:</b> send the same team link, or let them scan the QR code.</li>
 <li><b>Someone left, or the link got out:</b> tap <span class="ui">Make a new team link</span>. The old one stops working, so send the new one to everyone still on the team.</li>
@@ -457,7 +497,9 @@ page('awitan-team-setup',
 </ul>
 {CTAE.format('Start your team today. Free, with no sign-up.')}''',
  [('Do members need an account?','No. They just open the team link. No email, password or sign-up.'),
-  ('Can I use it on a phone and a laptop?','Yes. Open the same team link on each device. The songs are the same everywhere.'),
+  ('Can I use it on a phone and a laptop?','Yes. Open the same team link on each device. The songs are the same everywhere. Don\'t make a new team on the second device.'),
+  ('What do we need to join our church\'s team?','Just the team link, from the worship leader or from the Team tab of a device that is already on the team. No account or password.'),
+  ('What if I made a second team by mistake?','Tap “Remove this team from this device” in the wrong team, then open your real team\'s link. If you added songs there, first download them with “Share our songs with another church” and import them into the real team.'),
   ('Where are the team\'s songs kept?','On every device that opened the team link, with a copy on the Awitan team server so they can sync. Even if one phone is lost, the songs are still with the team.'),
   ('Can some members be view-only?','Everyone with the team link can edit. For people who only need to look, give them the lineup link or the song book link, which are read-only.')],lang='en')
 
