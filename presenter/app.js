@@ -481,8 +481,8 @@ let PV=null,LV=null;let MODE='show';let DIR=1;let NOTICE={on:false,text:P.notice
 function setPreview(it){if(!it)return;PV={item:it,slides:slidesFor(it),edit:false};drawPreview();markLists()}
 function goLive(it,i){if(!it)return;const sl=slidesFor(it);LV={item:it,slides:sl,i:Math.max(0,Math.min(i||0,sl.length-1))};if(MODE==='logo'||MODE==='clear')setMode('show',true);
   if(it.type==='countdown'){const s=sl[0];if(s){s.to=it.until?nextTime(it.until):now()+(it.min||5)*60000}}
-  drawLive();sendState();markLists();lead()}
-function liveTo(i){if(!LV)return;const n=LV.slides.length;if(i<0||i>=n)return;DIR=i<LV.i?-1:1;LV.i=i;if(MODE==='clear'||MODE==='logo')setMode('show',true);drawLive();sendState();lead()}
+  sendState();drawLive();markLists();lead()}
+function liveTo(i){if(!LV)return;const n=LV.slides.length;if(i<0||i>=n)return;DIR=i<LV.i?-1:1;LV.i=i;if(MODE==='clear'||MODE==='logo')setMode('show',true);sendState();drawLive();lead()}
 function step(d){
   if(!LV){if(PV)goLive(PV.item,0);return}
   const j=LV.i+d;
@@ -876,7 +876,7 @@ function drawCuts(box){
     h+='</div>'});
   box.innerHTML=`<div class="cuts" style="grid-column:1/-1"><p class="hint">${esc(T('cutsHint'))}</p><p class="hint" style="margin-top:-4px">ⓘ ${esc(T('tvOnly'))}</p>${h}<div class="row" style="justify-content:flex-end;margin-top:10px">${P.cuts[song.id]?`<button class="btn sm" id="cutReset">↺ ${esc(T('resetCuts'))}</button>`:''}<button class="btn sm gold" id="cutDone">${esc(T('cutsDone'))}</button></div></div>`;
   /* the small TVs: the same drawing as the real TV */
-  const sl=PV.slides;$$('.tvt',box).forEach(t=>{const x=sl.find(z=>z.pk===t.dataset.pk&&z.part===+t.dataset.p);if(x)drawThumb(t,x)});
+  const sl=PV.slides;scaleThumbs();$$('.tvt',box).forEach(t=>{const x=sl.find(z=>z.pk===t.dataset.pk&&z.part===+t.dataset.p);if(x)drawThumb(t,x)});
   const entry=pk=>{const c=P.cuts[song.id]||(P.cuts[song.id]={});c.p=c.p||{};c.s=c.s||{};const pl=parts.find(z=>z.pk===pk);
     if(!c.p[pk]||c.p[pk].n!==pl.n)c.p[pk]={n:pl.n,L:null,S:null};if(c.b)delete c.b[pk];return {c,e:c.p[pk],pl}};
   const clearSizes=(c,pk)=>Object.keys(c.s||{}).filter(k=>k.startsWith(pk+'#')).forEach(k=>delete c.s[k]);
@@ -901,13 +901,28 @@ function drawCuts(box){
 /* a small copy of the TV for one slide (Preview, Live and the slide editor) */
 const THUMB_W=640;
 function thumbTheme(){const t={...P.theme,trans:'cut'};if(t.bg&&t.bg.type==='media'&&t.bg.video)t.bg={type:'preset',v:'night'};return t}
+const THUMBS=new Map();/* drawings already made: the same slide in Preview and Live is drawn once */
 function drawThumb(t,slide){const v=t.querySelector('.tvv');const ar=TVSIZE.w/TVSIZE.h>0.5&&TVSIZE.w/TVSIZE.h<4?TVSIZE.w/TVSIZE.h:16/9;
   t.style.aspectRatio=String(ar);v.style.width=THUMB_W+'px';v.style.height=Math.round(THUMB_W/ar)+'px';
-  A.drawScreen(v,{mode:'show',slide:{...slide,stage:undefined},theme:thumbTheme(),logo:P.logo,name:P.name});scaleThumb(t)}
-function scaleThumb(t){const v=t.querySelector('.tvv');if(v&&t.clientWidth)v.style.transform=`scale(${t.clientWidth/THUMB_W})`}
+  const sl={...slide,stage:undefined},th=thumbTheme();
+  const key=JSON.stringify([sl.kind,sl.lines,sl.verses,sl.title,sl.ref,sl.size,sl.label,sl.foot,th,ar,P.name]);
+  const hit=THUMBS.get(key);if(hit!=null){v.innerHTML=hit;return}
+  A.drawScreen(v,{mode:'show',slide:sl,theme:th,logo:P.logo,name:P.name});
+  THUMBS.set(key,v.innerHTML);if(THUMBS.size>400)THUMBS.delete(THUMBS.keys().next().value)}
+/* all small TVs in a pane are the same width: measure one, size them all with one CSS value */
+function scaleThumbs(){for(const q of ['#pv','#lv']){const pane=document.querySelector(q);if(!pane)continue;const t=pane.querySelector('.tvt');if(t&&t.clientWidth)pane.style.setProperty('--ts',String(t.clientWidth/THUMB_W))}}
+function scaleThumb(){scaleThumbs()}
 const THUMB_KINDS=['lyrics','bible','text'];
-function thumbs(root,slides){$$('.sl',root).forEach(el=>{const s=slides[+el.dataset.i];const t=el.querySelector('.tvt');if(s&&t)drawThumb(t,s)})}
-if(window.ResizeObserver){const ro=new ResizeObserver(()=>$$('.tvt').forEach(scaleThumb));['#pv','#lv'].forEach(q=>{const el=document.querySelector(q);if(el)ro.observe(el)})}
+/* the small TVs are drawn a few at a time after the real TV has changed (the TV window shares this page's engine),
+   the highlighted one first; cards that went away are skipped */
+const later=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:250}):setTimeout(f,30);
+function thumbs(root,slides,first){
+  scaleThumbs();
+  const jobs=$$('.sl',root).map(el=>({el,s:slides[+el.dataset.i],t:el.querySelector('.tvt')})).filter(j=>j.s&&j.t);
+  if(first!=null){const k=jobs.findIndex(j=>+j.el.dataset.i===first);if(k>0)jobs.unshift(...jobs.splice(k,1))}
+  const run=()=>{const t0=performance.now();while(jobs.length&&performance.now()-t0<8){const j=jobs.shift();if(j.el.isConnected)drawThumb(j.t,j.s)}if(jobs.length)later(run)};
+  setTimeout(()=>later(run),60)}
+if(window.ResizeObserver){let w0='';const ro=new ResizeObserver(()=>{const w=['#pv','#lv'].map(q=>(document.querySelector(q)||{}).clientWidth).join();if(w!==w0){w0=w;scaleThumbs()}});['#pv','#lv'].forEach(q=>{const el=document.querySelector(q);if(el)ro.observe(el)})}
 function drawPreview(){
   const box=$('#pv');box.onclick=null;
   const ec=$('#editCuts');if(ec){const isSong=!!(PV&&PV.item&&PV.item.type==='song'&&D.songs[PV.item.song]);ec.hidden=!isSong;ec.setAttribute('aria-pressed',!!(PV&&PV.edit));ec.classList.toggle('on',!!(isSong&&P.cuts[PV.item.song]))}
@@ -923,7 +938,7 @@ function drawLive(){
   const it=LV.item;let sub='';if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[k?T('key')+' '+k:'',it.setId&&it.idx>=0?(it.idx+1)+'/'+lineupItems(D.sets[it.setId]).length:''].filter(Boolean).join(' · ')}
   $('#lvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');
   if(box._slides===LV.slides&&box._ar===TVSIZE.w/TVSIZE.h){$$('.sl',box).forEach(el=>{const i=+el.dataset.i;el.classList.toggle('cur',i===LV.i);el.classList.toggle('nxt',i===LV.i+1)})}
-  else{box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box,LV.slides);thumbs(box,LV.slides);box._slides=LV.slides;box._ar=TVSIZE.w/TVSIZE.h}
+  else{box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box,LV.slides);thumbs(box,LV.slides,LV.i);box._slides=LV.slides;box._ar=TVSIZE.w/TVSIZE.h}
   const c=$('.sl.cur',box);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});
   $('#nextItem').hidden=!nextLineupItem();
   drawVbar();
