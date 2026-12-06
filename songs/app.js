@@ -547,7 +547,7 @@ function rerenderSoft(){const a=route[0];if(['songs','sets','set','song','team',
 /* ---------------- header ---------------- */
 function renderHeader(){
   const sel=$('#ws');sel.innerHTML=WSL.map(w=>`<option value="${esc(w.id)}"${w.id===CUR?' selected':''}>${esc(wsName(w))}</option>`).join('');
-  $$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  $$('[data-t]').forEach(e=>{const t=T(e.dataset.t);if(t&&t!==e.dataset.t)e.textContent=t});
   const mb=$('[data-g=mode]');if(mb)mb.textContent=simple()?T('switchFull'):T('switchSimple');
   const lb=$('[data-g=langt]');if(lb)lb.textContent=LANG==='tl'?'🌐 English':'🌐 Tagalog';
   $$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));

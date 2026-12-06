@@ -1,6 +1,7 @@
 /* Awitan: Lyrics & Chords offline support (Dunong Agapay).
-   Bump VERSION when anything in FILES changes, so phones get the new files. */
-const VERSION='2026-12-06n';
+   Bump VERSION when anything in FILES changes, so phones get the new files.
+   Also change the ?v= on the three script tags in index.html to the same value. */
+const VERSION='2026-12-06o';
 const CORE='songs-core-'+VERSION,OCR='songs-ocr-v1';
 const FILES=['/songs/','/songs/live/','/songs/core.js','/songs/app.js','/songs/diagrams.js','/songs/manifest.webmanifest',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',
@@ -20,7 +21,8 @@ self.addEventListener('fetch',e=>{
   const page=r.mode==='navigate'&&u.pathname.startsWith('/songs');
   if(page||u.pathname==='/songs/app.js'||u.pathname==='/songs/core.js'||u.pathname==='/songs/diagrams.js'){
     const key=page?(u.pathname.startsWith('/songs/live')?'/songs/live/':'/songs/'):u.pathname;
-    e.respondWith(timeout(fetch(r),4000).then(res=>{if(res.ok){const cp=res.clone();caches.open(CORE).then(c=>c.put(key,cp))}return res})
+    /* no-cache: ask the server every time (cheap: it answers "not changed"), so the page and its scripts never come from different versions */
+    e.respondWith(timeout(fetch(u.href,{cache:'no-cache',credentials:'same-origin'}),4000).then(res=>{if(res.ok){const cp=res.clone();caches.open(CORE).then(c=>c.put(key,cp))}return res})
       .catch(()=>caches.match(key,{ignoreSearch:true}).then(m=>m||fetch(r))));return}
   e.respondWith(caches.match(u.pathname,{ignoreSearch:true}).then(m=>m||fetch(r)));
 });
