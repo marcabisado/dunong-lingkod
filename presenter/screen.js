@@ -48,8 +48,13 @@ const CSS=`
 .aw-foot{position:absolute;left:6%;right:6%;bottom:3.2%;font-size:min(2.3vw,4.1vh);opacity:.78;text-align:center;font-weight:500;line-height:1.3}
 .aw-scr[data-pos=bottom] .aw-foot{display:none}
 .aw-scr.stream{background:transparent}.aw-scr.stream .aw-bg,.aw-scr.stream .aw-dim,.aw-scr.stream .aw-black{display:none}
-.aw-scr.stream[data-box="0"] .aw-box{background:none}
-.aw-scr.stream .aw-layer{padding-bottom:5.5%}
+.aw-scr.stream .aw-layer{padding-top:var(--off,5%);padding-bottom:var(--off,5%)}
+.aw-scr.stream[data-pos=top] .aw-layer{justify-content:flex-start}.aw-scr.stream[data-pos=bottom] .aw-layer{justify-content:flex-end}
+.aw-scr.stream .aw-box{background:rgba(0,0,0,var(--bo,.6));border-radius:.6em;padding:.4em .9em}
+.aw-scr.stream[data-band=box] .aw-box{width:auto;max-width:100%}
+.aw-scr.stream[data-band=full] .aw-layer{padding-left:0;padding-right:0}.aw-scr.stream[data-band=full] .aw-box{border-radius:0;padding:.45em 6%}
+.aw-scr.stream[data-band=none] .aw-box{background:none}
+.aw-scr.stream .aw-foot{display:none}
 .aw-ref{font-size:.55em;opacity:.85;margin-top:.7em;font-weight:600;letter-spacing:.02em}
 .aw-vn{font-size:.55em;vertical-align:.55em;opacity:.75;margin-right:.15em;font-weight:600}
 .aw-title{font-weight:700;line-height:1.1;margin-bottom:.35em}
@@ -117,7 +122,7 @@ function drawScreen(root,S,opt){
   let sc=root.querySelector(':scope>.aw-scr');
   if(!sc){sc=doc.createElement('div');sc.className='aw-scr';sc.innerHTML='<div class="aw-bg"></div><div class="aw-dim"></div><div class="aw-black"></div><div class="aw-notice"><span></span></div>';root.appendChild(sc);sc._k={}}
   const t={...DEF_THEME,...(S.theme||{})};const K=sc._k;const W=sc.clientWidth||1920,H=sc.clientHeight||1080;
-  sc.dataset.align=t.align;sc.dataset.pos=t.pos;sc.classList.toggle('stream',!!opt.stream);sc.dataset.box=t.box===false?'0':'1';
+  sc.dataset.align=t.align;sc.dataset.pos=t.pos;sc.classList.toggle('stream',!!opt.stream);if(opt.stream){sc.dataset.band=t.band||'box';sc.style.setProperty('--bo',Math.max(0,Math.min(100,t.bandOp==null?60:+t.bandOp))/100);sc.style.setProperty('--off',Math.max(0,Math.min(30,t.offset==null?5:+t.offset))+'%')}
   const tr=trans(t);sc.style.setProperty('--td',tr.ms+'ms');
   /* background: only touched when it changes, so a video keeps playing */
   const slide=S.slide||{kind:'blank'};
@@ -146,7 +151,7 @@ function drawScreen(root,S,opt){
   if(K.cdTimer){clearInterval(K.cdTimer);K.cdTimer=null}
   const lay=doc.createElement('div');lay.className='aw-layer';
   const style=textStyle(t);
-  const base=Math.min(W*0.075,H*0.12)*(t.size||100)/100*(t.pos==='bottom'?0.55:1);
+  const base=Math.min(W*0.075,H*0.12)*(t.size||100)/100*(t.pos==='bottom'||opt.stream?0.55:1);
   let h='',fitIt=true,foot='';
   if(mode==='clear'||slide.kind==='blank'){h='';fitIt=false}
   else if(mode==='logo'){fitIt=false;h=`<div class="aw-box" style="${style}">${S.logo?'<img class="aw-logo" alt="">':''}${S.name?`<div class="aw-name">${esc(S.name)}</div>`:''}</div>`}
@@ -174,13 +179,13 @@ function drawScreen(root,S,opt){
   old.forEach(o=>{const v=o.querySelector('video');if(v){try{v.pause()}catch(e){}}});
   sc.insertBefore(lay,sc.querySelector('.aw-black'));
   if(fitIt){const tx=lay.querySelector('.aw-txt');if(tx){
-    const bw=W*0.88,bh=t.pos==='bottom'?H*0.3:H-W*0.11-(foot?H*0.075:0);
+    const bw=W*0.88,bh=t.pos==='bottom'||opt.stream?H*0.3:H-W*0.11-(foot?H*0.075:0);
     /* measure a copy in a box the size of the space the text may use */
     const holder=doc.createElement('div');holder.style.cssText=`position:absolute;left:0;top:0;visibility:hidden;overflow:hidden;width:${bw}px;height:${bh}px`;
     const probe=tx.cloneNode(true);probe.style.width='fit-content';probe.style.maxWidth=bw+'px';holder.appendChild(probe);sc.appendChild(holder);
     const max=base*(slide.kind==='bible'?0.82:slide.small?0.32:1);let fs;
     /* songs: keep each line whole when it can still be read from the back; otherwise let long lines wrap */
-    if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);if(fs>=max*0.6)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
+    if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);if(fs>=max*0.6||slide.rows)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
     else fs=fit(probe,holder,max,12);
     holder.remove();tx.style.fontSize=fs+'px';if(foot)lay.style.paddingBottom=(H*0.075+W*0.02)+'px'}}
   if(mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}

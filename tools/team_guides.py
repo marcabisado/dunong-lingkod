@@ -354,7 +354,15 @@ page('awitan-livestream-worship',
 <li>Sa OBS, magdagdag ng <span class="ui">+</span> › <span class="ui">Window Capture</span> at piliin ang <b>Awitan Presenter · Livestream</b>.</li>
 <li>I-right-click ang source › <span class="ui">Filters</span> › magdagdag ng <span class="ui">Chroma Key</span> (green). Mawawala ang green at words na lang ang matitira.</li>
 </ol>
-<div class="tip">Pumili sa dialog kung <b>words sa madilim na band</b> (pinakamadaling basahin sa maliit na phone screen) o <b>words lang na may shadow</b>. Gamit nito ang font at kulay mula sa 🎨 Look. Kapag pinindot ang Black o itinago ang words, mawawala rin sila sa livestream.</div>
+<h3>Itsura ng words sa livestream</h3>
+<p>May sariling itsura ang livestream, hiwalay sa TV ng church. Kaya puwedeng malaki at nasa gitna ang words sa TV, pero maliit at nasa ibaba sa camera. Sa 🎥 Livestream window, may preview sa ibabaw ng camera picture habang inaayos mo:</p>
+<ul>
+<li><b>Font, laki at kulay</b>, bold, shadow, outline at ALL CAPS.</li>
+<li><b>Lines sa screen:</b> kapareho ng bawat slide sa TV, <b>dalawang line</b>, o <b>isang line</b>. Pinagdudugtong ang lines ng slide, kaya hindi kailangang pumindot nang mas madalas ang operator. Para sa isang line, gawing 2 ang lines bawat slide sa 🎨 Look para hindi lumiit nang husto ang letters.</li>
+<li><b>Puwesto:</b> ibaba o itaas, at gaano kalayo sa gilid ng screen.</li>
+<li><b>Sa likod ng words:</b> band sa buong lapad, box sa paligid ng words, o wala (shadow lang), at gaano kadilim.</li>
+</ul>
+<div class="tip">Kapag pinindot ang Black o itinago ang words, mawawala rin sila sa livestream. Hindi lumalabas sa livestream ang song credits at label ng verse.</div>
 
 <h2 id="delay">Tungkol sa delay ng livestream</h2>
 <p>Sa Facebook Live at YouTube Live, karaniwang ilang segundo ang huli ng video sa viewers. Ang lyrics naman ay sumusunod agad sa leader, kaya minsan nauuna nang kaunti ang lyrics sa naririnig nila. Kung nakakalito ito sa viewer, puwede niyang i-tap ang <span class="ui">Stop following</span> at mag-scroll mag-isa. Sa Zoom at Meet, halos walang delay.</p>
@@ -648,7 +656,15 @@ page('awitan-livestream-worship',
 <li>In OBS, add <span class="ui">+</span> › <span class="ui">Window Capture</span> and pick <b>Awitan Presenter · Livestream</b>.</li>
 <li>Right-click the source › <span class="ui">Filters</span> › add <span class="ui">Chroma Key</span> (green). The green disappears and only the words stay.</li>
 </ol>
-<div class="tip">In the dialog, choose <b>words on a dark band</b> (easiest to read on a small phone screen) or <b>words only, with a shadow</b>. It uses the font and colors from 🎨 Look. When you press Black or hide the words, they leave the livestream too.</div>
+<h3>The look of the words on the livestream</h3>
+<p>The livestream has its own look, separate from the church TV. So the TV can show big words in the middle while the camera gets small words at the bottom. The 🎥 Livestream window shows a preview over a camera picture as you adjust:</p>
+<ul>
+<li><b>Font, size and color</b>, bold, shadow, outline and ALL CAPS.</li>
+<li><b>Lines on screen:</b> the same as each TV slide, <b>two lines</b>, or <b>one line</b>. The slide's lines are joined together, so the operator does not have to click more often. For one line, set lines per slide to 2 in 🎨 Look so the letters don't get too small.</li>
+<li><b>Place:</b> bottom or top, and how far from the edge of the screen.</li>
+<li><b>Behind the words:</b> a band across the screen, a box around the words, or nothing (shadow only), and how dark.</li>
+</ul>
+<div class="tip">When you press Black or hide the words, they leave the livestream too. Song credits and the verse label stay off the livestream.</div>
 
 <h2 id="delay">About stream delay</h2>
 <p>On Facebook Live and YouTube Live, viewers usually see the video several seconds late. The lyrics follow the leader right away, so they can run slightly ahead of what viewers hear. If that confuses a viewer, they can tap <span class="ui">Stop following</span> and scroll on their own. Zoom and Meet have almost no delay.</p>
