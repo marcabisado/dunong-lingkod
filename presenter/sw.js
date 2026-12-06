@@ -1,6 +1,6 @@
 /* Awitan Presenter offline support (Dunong Agapay).
    Bump VERSION when anything in FILES changes. Pages and scripts are fetched fresh when the internet answers within 4 seconds. */
-const VERSION='2026-12-06ol1';
+const VERSION='2026-12-06ol1-f';
 const CORE='presenter-core-'+VERSION,BIB='ss-bibles-v1';
 const FILES=['/presenter/icon.svg','/presenter/icon-192.png','/presenter/icon-512.png','/presenter/awitan-presenter-icon-192.png','/presenter/awitan-presenter-icon-512.png','/presenter/apple-touch-icon.png','/presenter/','/presenter/screen/','/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js','/presenter/manifest.webmanifest','/sermon-slides/lib/pdf.min.js','/sermon-slides/lib/pdf.worker.min.js',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',
@@ -15,6 +15,10 @@ self.addEventListener('fetch',e=>{
   if(u.pathname.endsWith('.webmanifest')||/icon-\d+\.png$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{if(res.ok){const cp=res.clone();caches.open(CORE).then(c=>c.put(u.pathname,cp))}return res}).catch(()=>caches.match(u.pathname,{ignoreSearch:true})));return}
   /* Bibles: kept once used (same cache as Pangaral) */
   if(u.pathname.startsWith('/sermon-slides/bibles/')){e.respondWith(caches.open(BIB).then(c=>c.match(u.pathname).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(u.pathname,res.clone());return res}))));return}
+  /* scripts with a version in their address (?v=…) never change: use the saved copy at once, so the Presenter opens fast even on a slow connection */
+  if(u.search&&/[?&]v=/.test(u.search)&&['/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js'].includes(u.pathname)){
+    const key=u.pathname+u.search;
+    e.respondWith(caches.open(CORE).then(c=>c.match(key).then(m=>m||fetch(u.href,{cache:'no-cache',credentials:'same-origin'}).then(res=>{if(res.ok){c.put(key,res.clone());c.put(u.pathname,res.clone())}return res}).catch(()=>c.match(u.pathname)))));return}
   const page=r.mode==='navigate'&&u.pathname.startsWith('/presenter');
   if(page||['/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js'].includes(u.pathname)){
     const key=page?(u.pathname.startsWith('/presenter/screen')?'/presenter/screen/':'/presenter/'):u.pathname;

@@ -34,7 +34,7 @@ const TX={en:{
   nextItem:'Next song',send:'Send',clearMsg:'Clear',stageMsg:'Message to singers (stage screen)',openTV:'Open TV screen',stage:'Stage screen',look:'Look',follow:'Phones follow',
   followTip:'Phones that opened this lineup\'s link from Awitan highlight the part on the TV',
   local:'This laptop (Awitan)',addTeam:'+ Add a team library…',synced:t=>'Updated '+t,syncing:'Checking…',offline:'Offline: showing saved songs',syncErr:'Cannot reach the team server: showing saved songs',badLink:'This team link does not work anymore. Ask for the new one.',
-  pickSet:'Lineup',noSets:'No lineups yet',noSetsT:'Make a lineup in Awitan. It will show up here by itself.',openAwitan:'Open Awitan',
+  pickSet:'Lineup',loadingLib:'Loading your team’s songs and lineups… The first time can take a little while; after that it opens at once.',noSets:'No lineups yet',noSetsT:'Make a lineup in Awitan. It will show up here by itself.',openAwitan:'Open Awitan',
   noSongs:'No songs yet',noSongsT:'Add songs in Awitan. They show up here by itself.',search:'Search songs',
   emptyPv:'Click a song, verse or slide on the left to see it here.',emptyLv:'Nothing on the TV yet. Click a slide to show it.',
   deck:'Sermon slides',deckSub:n=>n+' slides · Pangaral',deckGone:'These sermon slides have not arrived yet. Check the internet, or send them again from Pangaral.',deckChanged:'The sermon slides were updated',decks:'Sermon slides',decksT:'Made in Pangaral: send a sermon to a lineup there, or open it in Presenter on this computer.',makeDeck:'Open Pangaral',
@@ -78,7 +78,7 @@ const TX={en:{
   nextItem:'Susunod na kanta',send:'Ipadala',clearMsg:'Alisin',stageMsg:'Message sa singers (stage screen)',openTV:'Buksan ang TV screen',stage:'Stage screen',look:'Itsura',follow:'Sumunod ang phones',
   followTip:'Ang phones na nagbukas ng lineup link mula sa Awitan ay magha-highlight ng bahaging nasa TV',
   local:'Ang laptop na ito (Awitan)',addTeam:'+ Magdagdag ng team library…',synced:t=>'Updated '+t,syncing:'Tinitingnan…',offline:'Offline: naka-save na songs ang ipinapakita',syncErr:'Hindi maabot ang team server: naka-save na songs ang ipinapakita',badLink:'Hindi na gumagana ang team link na ito. Hingin ang bago.',
-  pickSet:'Lineup',noSets:'Wala pang lineup',noSetsT:'Gumawa ng lineup sa Awitan. Lalabas ito rito nang kusa.',openAwitan:'Buksan ang Awitan',
+  pickSet:'Lineup',loadingLib:'Kinukuha ang songs at lineups ng team… Medyo matagal sa unang bukas; pagkatapos noon, mabilis na itong bubukas.',noSets:'Wala pang lineup',noSetsT:'Gumawa ng lineup sa Awitan. Lalabas ito rito nang kusa.',openAwitan:'Buksan ang Awitan',
   noSongs:'Wala pang songs',noSongsT:'Magdagdag ng songs sa Awitan. Lalabas ang mga ito rito nang kusa.',search:'Hanapin ang kanta',
   emptyPv:'I-click ang kanta, verse o slide sa kaliwa para makita rito.',emptyLv:'Wala pang nasa TV. I-click ang slide para ilabas.',
   deck:'Sermon slides',deckSub:n=>n+' slides · Pangaral',deckGone:'Hindi pa dumarating ang sermon slides na ito. Tingnan ang internet, o ipadala ulit mula sa Pangaral.',deckChanged:'Na-update ang sermon slides',decks:'Sermon slides',decksT:'Gawa sa Pangaral: ipadala roon ang sermon sa isang lineup, o buksan ito sa Presenter sa computer na ito.',makeDeck:'Buksan ang Pangaral',
@@ -128,15 +128,19 @@ const dkey=s=>s.local?'local':'team:'+s.id;
 async function loadData(){
   SRC=curSource();if(!SRC.local)P.src=SRC.id;else P.src='local';saveP();
   if(SRC.local)D=await readAwitanLocal()||{songs:{},sets:{},cursor:0,synced:0};
-  else D=await A.idbGet('data',dkey(SRC)).catch(()=>null)||{songs:{},sets:{},cursor:0,synced:0};
+  else D=await A.idbGet('data',dkey(SRC)).catch(()=>null)||await seedFromAwitan(SRC)||{songs:{},sets:{},cursor:0,synced:0};
   D.songs=D.songs||{};D.sets=D.sets||{};D.decks=D.decks||{};D.groups=D.groups||{};
 }
 const persist=debounce(()=>{if(SRC&&!SRC.local)A.idbPut('data',dkey(SRC),D).catch(()=>{})},400);
 
 /* Awitan's own library on this computer (IndexedDB dunong-songs › data › local), read only */
-function readAwitanLocal(){return new Promise(ok=>{let r;try{r=indexedDB.open('dunong-songs',1)}catch(e){ok(null);return}
+function readAwitanLocal(wsid){return new Promise(ok=>{let r;try{r=indexedDB.open('dunong-songs',1)}catch(e){ok(null);return}
   r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('data'))d.createObjectStore('data');if(!d.objectStoreNames.contains('blobs'))d.createObjectStore('blobs')};
-  r.onerror=()=>ok(null);r.onsuccess=()=>{const d=r.result;try{const q=d.transaction('data').objectStore('data').get('local');q.onsuccess=()=>{d.close();ok(q.result?{songs:q.result.songs||{},sets:q.result.sets||{},groups:q.result.groups||{},synced:now()}:null)};q.onerror=()=>{d.close();ok(null)}}catch(e){d.close();ok(null)}}})}
+  r.onerror=()=>ok(null);r.onsuccess=()=>{const d=r.result;try{const q=d.transaction('data').objectStore('data').get(wsid||'local');q.onsuccess=()=>{d.close();const x=q.result;ok(x?{songs:x.songs||{},sets:x.sets||{},groups:x.groups||{},decks:x.decks||{},cursor:x.cursor||0,synced:now()}:null)};q.onerror=()=>{d.close();ok(null)}}catch(e){d.close();ok(null)}}})}
+/* the first time a team opens here, start from the copy Awitan already keeps on this computer (same team, same link),
+   so the songs show at once and only what changed since then is downloaded */
+async function seedFromAwitan(src){try{const w=(JSON.parse(localStorage.getItem('songs-wslist')||'[]')).find(x=>x.team&&x.team.id===src.id&&x.team.key===src.key);
+  if(!w)return null;const x=await readAwitanLocal(w.id);if(!x||!x.cursor)return null;return {songs:x.songs,sets:x.sets,groups:x.groups,decks:x.decks,cursor:x.cursor,synced:0}}catch(e){return null}}
 
 /* ---------------- staying in step with Awitan ---------------- */
 let syncState='',syncing=false,syncT=null,fails=0;
@@ -581,6 +585,7 @@ function drawLeft(soft,ch){
 }
 function drawLineup(box,ch,soft){
   const sets=sortedSets();const id=curSetId();
+  if(!sets.length&&SRC&&!SRC.local&&!D.synced){box.innerHTML=`<div class="empty"><b>⏳</b>${T('loadingLib')}</div>`;return}
   if(!sets.length){box.innerHTML=`<div class="empty"><b>${T('noSets')}</b>${T('noSetsT')}<p><a class="btn sm" href="/songs/#/sets" target="_blank" rel="noopener">${T('openAwitan')} ↗</a></p></div>`;return}
   const st=D.sets[id];const items=lineupItems(st);const ed=canEditSets()&&!!st;
   const tools=i=>ed?`<span class="rowt"><button class="ib" data-up="${i}" title="${esc(T('moveUp'))}" aria-label="${esc(T('moveUp'))}"${i?'':' disabled'}>↑</button><button class="ib" data-dn="${i}" title="${esc(T('moveDown'))}" aria-label="${esc(T('moveDown'))}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-rm="${i}" title="${esc(T('rmLine'))}" aria-label="${esc(T('rmLine'))}">✕</button></span>`:'';
