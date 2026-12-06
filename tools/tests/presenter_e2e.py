@@ -285,7 +285,7 @@ with sync_playwright() as pw:
             titles = {i['id']: i['data'].get('title') for i in st['items'] if i['kind'] == 'song' and not i['deleted']}
             return [titles.get(x.get('song')) for x in sets[TEAM['set']]['data']['items'] if titles.get(x.get('song'))]
         start = names()
-        M.locator('#lineup li[data-i="1"]').hover(); M.locator('#lineup [data-up="1"]').click(); M.wait_for_timeout(300)
+        M.locator('#lineup li[data-i="1"]').click(); M.wait_for_timeout(150); M.locator('#lineup [data-up="1"]').click(); M.wait_for_timeout(300)
         check('↑ moves a song up in the Presenter', names()[0] == start[1] and names()[1] == start[0], (start, names()))
         ok = wait_for(lambda: server_order() == names(), 6, 0.3)
         check('Reorder from the Presenter saved on the team server', ok, (server_order(), names()))
@@ -297,7 +297,7 @@ with sync_playwright() as pw:
         M.locator('#lineup li[data-i="2"]').focus(); M.keyboard.press('Alt+ArrowUp'); M.wait_for_timeout(300)
         check('Alt+↑ moves the focused row up', names()[1] == start[1], names())
         before = names()
-        M.locator('#lineup li[data-i="0"]').hover(); M.locator('#lineup [data-rm="0"]').click(); M.wait_for_timeout(300)
+        M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(150); M.locator('#lineup [data-rm="0"]').click(); M.wait_for_timeout(300)
         check('✕ removes from the lineup', len(names()) == len(before) - 1)
         M.click('#tAct'); M.wait_for_timeout(300)
         check('Undo puts it back in place', names() == before, (before, names()))
@@ -310,10 +310,10 @@ with sync_playwright() as pw:
         ok = wait_for(lambda: [x.split('\n')[0] for x in aw()] == names(), 12, 1)
         check('Added song shows in Awitan', ok, (aw(), names()))
         # put the lineup back the way the later steps expect
-        M.locator('#lineup li').last.hover(); M.locator(f'#lineup [data-rm="{len(names())-1}"]').click(); M.wait_for_timeout(300)
+        M.locator('#lineup li').last.click(); M.wait_for_timeout(150); M.locator(f'#lineup [data-rm="{len(names())-1}"]').click(); M.wait_for_timeout(300)
         while names() != start:
             cur = names(); i = cur.index(start[0]) if cur[0] != start[0] else cur.index(start[1])
-            M.locator(f'#lineup li[data-i="{i}"]').hover(); M.locator(f'#lineup [data-up="{i}"]').click(); M.wait_for_timeout(250)
+            M.locator(f'#lineup li[data-i="{i}"]').click(); M.wait_for_timeout(150); M.locator(f'#lineup [data-up="{i}"]').click(); M.wait_for_timeout(250)
         wait_for(lambda: server_order() == start, 6, 0.3); aw()
         L.goto(B + '/songs/#/songs'); L.wait_for_timeout(300)
     step('edit lineup', edit_lineup)

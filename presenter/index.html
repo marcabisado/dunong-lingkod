@@ -85,7 +85,8 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .list .go{opacity:0;flex:none}
 .list .hdl{cursor:grab;color:var(--soft);font-size:13px;letter-spacing:-2px;flex:none;padding:0 2px}
 .list li.drag{opacity:.45}.list li.dropa{box-shadow:0 -3px 0 var(--link)}.list li.dropb{box-shadow:0 3px 0 var(--link)}
-.rowt{display:none;gap:3px;flex:none}.list li:hover .rowt,.list li:focus-within .rowt{display:flex}
+/* row tools show on the selected row (and for the keyboard), not on hover: appearing under the mouse they pushed the title aside and swallowed the click on narrow windows */
+.rowt{display:none;gap:3px;flex:none}.list li.sel .rowt,.list li:focus-visible .rowt,.list li:has(.rowt :focus-visible) .rowt{display:flex}
 .rowt .ib{min-width:28px;min-height:28px;border-radius:7px;border:1px solid var(--line);background:var(--pane);cursor:pointer;font-weight:700;padding:0 6px;color:var(--ink)}.rowt .ib:disabled{opacity:.35;cursor:default}
 .list .add{flex:none;opacity:.85}.list li:hover .go,.list li.sel .go{opacity:1}
 .sec-h{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:12px 2px 6px}
@@ -122,7 +123,12 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .tvt{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#000;pointer-events:none;contain:strict}
 .sl.th{content-visibility:auto;contain-intrinsic-size:auto 150px}.tvv{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--ts,.3))}
 .lvsz{display:inline-flex;align-items:center;gap:4px;margin-left:auto;margin-right:6px}.lvsz b{font-size:12px;min-width:38px;text-align:center}.lvsz[hidden]{display:none}
-.cutslide{display:flex;gap:10px;align-items:flex-start}.cutbody{flex:1;min-width:0}.cutsm{flex:none;width:190px;margin-top:2px}
+.cutrow{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:start}
+.cuttx{width:100%;min-height:60px;resize:vertical;font:500 16px/1.55 Outfit,system-ui,sans-serif;color:var(--ink);background:var(--pane);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre;overflow-x:auto;overflow-y:hidden}
+.cuttx:focus{outline:none;border-color:var(--link);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 20%,transparent)}
+.cuttx.typing{border-color:#d97706}.cuttx.bad{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+.cutthumbs{display:flex;flex-direction:column;gap:8px}.cutthumbs .cutslide{padding:5px 7px 7px}.cutsm{width:100%;margin-top:2px}
+@media(max-width:1100px){.cutrow{grid-template-columns:1fr}.cutthumbs{flex-direction:row;flex-wrap:wrap}.cutthumbs .cutslide{width:200px}}
 .tvs{position:relative;width:100%;aspect-ratio:var(--ar,16/9);overflow:hidden;border-radius:5px;background:#0d1220;color:#fff;pointer-events:none;container-type:size;display:flex;align-items:center;justify-content:center}
 .tvs .tx{padding:0 5cqw;text-align:center;font-weight:700;line-height:1.2;font-size:calc(var(--f,1)*min(6.5cqw,72cqh/(var(--n,2)*1.2),195cqw/var(--c,20)));white-space:nowrap}.tvs.bib .tx{white-space:normal}
 .tvs.bib .tx{font-weight:600;font-size:calc(var(--f,1)*5.2cqw);text-align:left}.tvs.bib .vs{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.tvs .fo{position:absolute;left:4cqw;right:4cqw;bottom:3cqh;font-size:3.2cqw;color:#ffffffb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvs small{display:block;font-size:.75em;color:#e3c786;margin-top:.3em;text-align:center}
@@ -130,7 +136,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .w{padding:1px 0}.wb{width:14px;margin:0 -4px;z-index:1;min-height:26px;border:0;background:none;cursor:pointer;padding:0;position:relative;border-radius:3px}
 .wb:hover,.wb:focus-visible{background:var(--link);opacity:.55}.wb:hover::after,.wb:focus-visible::after{content:'↵';position:absolute;top:-16px;left:-3px;font-size:11px;font-weight:800;color:var(--link)}
 .cj{flex:none;min-width:24px;min-height:24px;border:1px solid var(--line);border-radius:6px;background:var(--pane);cursor:pointer;font-size:12px;color:var(--soft);padding:0}.cj:hover{color:var(--ink);border-color:var(--link)}.cj0{width:24px;flex:none}
-@media(max-width:1250px){.cutslide{flex-direction:column}.cutsm{width:100%;max-width:260px}}
+
 .cuts .cutpart{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;background:var(--pane2)}
 .cutpt{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}.cutpt b{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--link)}
 .cutslide{background:var(--slbg);border:2px solid var(--slb);border-radius:8px;padding:6px 10px 8px}
@@ -299,8 +305,8 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
 <script src="/songs/core.js?v=p3wd"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
-<script src="/presenter/screen.js?v=p12"></script>
-<script src="/presenter/app.js?v=p18"></script>
+<script src="/presenter/screen.js?v=p13"></script>
+<script src="/presenter/app.js?v=p19"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>

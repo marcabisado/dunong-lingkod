@@ -285,7 +285,7 @@ page('awitan-presenter',
 <div><span class="i">🗒</span><b>Sermon slides</b><p>Nasa lineup kasama ng songs ang slides mula sa Pangaral, at lumalabas ito kung paano ito ginawa ng pastor.</p></div>
 <div><span class="i">⏱</span><b>Countdown at notices</b><p>Countdown bago ang service, announcement slides, pictures, at text na tumatakbo sa ibaba ng screen.</p></div>
 <div><span class="i">🎥</span><b>Lyrics sa livestream</b><p>Words sa ibaba ng camera sa OBS o vMix, kasabay ng TV, may sariling itsura. <a href="/guides/obs-lyrics-overlay/">Paano</a>.</p></div>
-<div><span class="i">✂️</span><b>Ayusin ang slides</b><p>Bagong line sa pagitan ng kahit anong salita, isama ang line sa itaas, bagong slide, at A− A+ para sa laki. Habang may service, − at + sa keyboard ang nagpapaliit o nagpapalaki ng slide na nasa TV. Para sa TV lang ng laptop na iyon.</p></div>
+<div><span class="i">✂️</span><b>Ayusin ang slides</b><p>Text box: Enter para sa bagong line, Backspace para isama, walang lamang line para sa bagong slide, A− A+ para sa laki. I-type sa ibabaw ng maling salita para ayusin ang typo para sa buong team. Habang may service, − at + sa keyboard ang nagpapaliit o nagpapalaki ng slide na nasa TV.</p></div>
 <div><span class="i">⏹</span><b>Stop</b><p>Isang click (o X) para alisin ang lahat sa TV, ihinto ang video at ang pagsunod ng phones.</p></div>
 <div><span class="i">🖼</span><b>Media</b><p>PDF slides mula sa PowerPoint o Canva, pictures at videos na may tunog, nakatago sa laptop.</p></div>
 </div>
@@ -363,7 +363,7 @@ page('awitan-presenter',
 <div><span class="i">🗒</span><b>Sermon slides</b><p>Slides from Pangaral sit in the lineup with the songs and show exactly as the pastor made them.</p></div>
 <div><span class="i">⏱</span><b>Countdown and notices</b><p>A countdown before the service, announcement slides, pictures, and text that scrolls along the bottom of the screen.</p></div>
 <div><span class="i">🎥</span><b>Lyrics on the livestream</b><p>Words low on the camera picture in OBS or vMix, in step with the TV, with their own look. <a href="/guides/en/obs-lyrics-overlay/">How</a>.</p></div>
-<div><span class="i">✂️</span><b>Edit slides</b><p>A new line between any two words, join a line to the one above, a new slide, and A− A+ for size. During the service, the − and + keys make the slide on the TV smaller or bigger. For that laptop's TV only.</p></div>
+<div><span class="i">✂️</span><b>Edit slides</b><p>A text box: Enter for a new line, Backspace to join, an empty line for a new slide, A− A+ for size. Type over a wrong word to fix the typo for the whole team. During the service, the − and + keys make the slide on the TV smaller or bigger.</p></div>
 <div><span class="i">⏹</span><b>Stop</b><p>One click (or X) takes everything off the TV and stops the video and the phones following.</p></div>
 <div><span class="i">🖼</span><b>Media</b><p>PDF slides from PowerPoint or Canva, pictures and videos with sound, kept on the laptop.</p></div>
 </div>

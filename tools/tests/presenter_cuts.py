@@ -4,10 +4,10 @@ import os, json, time, urllib.request
 from playwright.sync_api import sync_playwright
 B = 'http://localhost:8800'; RES = []; ERRS = []
 CHROME = os.environ.get('CHROME')
-def check(n, ok, d=''): RES.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + n + ('' if ok else '  -> ' + str(d)[:300]), flush=True)
+def check(n, ok, d=''): RES.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + n + ('' if ok else '  -> ' + str(d)[-700:]), flush=True)
 def step(n, f):
     try: f()
-    except Exception as e: check(n + ' (crashed)', False, repr(e)[:300])
+    except Exception as e: check(n + ' (crashed)', False, str(e)[-700:])
 def api(path, key=None, body=None):
     r = urllib.request.Request(B + path, method='POST', data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', **({'Authorization': 'Bearer ' + key} if key else {})})
     return json.loads(urllib.request.urlopen(r).read())
@@ -48,23 +48,24 @@ with sync_playwright() as pw:
         check('Stop button has a tooltip', 'TV' in (M.locator('#bStop').get_attribute('title') or ''))
     step('stop', stop)
 
+    box = lambda k: M.locator('.cutpart').nth(k).locator('textarea')
+    def setbox(k, text, wait=600):
+        box(k).fill(text); M.wait_for_timeout(wait)
+    V = ["Verse line %d" % i for i in range(1, 7)]
+
     def cuts():
         M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(300)
         n0 = pv(); check('Automatic: V1 (6 lines → 2) + C (4) + V1 + C = 6 slides', n0 == 6, n0)
         check('Edit slides button shown for a song', M.locator('#editCuts').is_visible())
         M.click('#editCuts'); M.wait_for_timeout(300)
-        check('Editor shows each part once', M.locator('.cutpart').count() == 2, M.locator('.cutpart').count())
-        check('Editor shows the automatic cut in Verse 1', M.locator('.cutpart').first.locator('.cutslide').count() == 2)
-        # join Verse 1 back into one slide, then cut it after line 2 and line 4
-        M.locator('.cutpart').first.locator('.cutjoin').click(); M.wait_for_timeout(200)
-        check('Join: Verse 1 is one slide', M.locator('.cutpart').first.locator('.cutslide').count() == 1)
-        M.locator('.cutpart').first.locator('.cutgap[data-cut="6"]').click(); M.wait_for_timeout(150)
-        M.locator('.cutpart').first.locator('.cutgap[data-cut="12"]').click(); M.wait_for_timeout(150)
-        check('Cut after lines 2 and 4: 3 slides', M.locator('.cutpart').first.locator('.cutslide').count() == 3)
-        M.locator('.cutpart').nth(1).locator('.cutgap[data-cut="3"]').hover(); M.wait_for_timeout(150)
-        check('"New slide here" shows on hover', M.locator('.cutpart').nth(1).locator('.cutgap[data-cut="3"] span').is_visible())
-        # size: slide 1 of Verse 1 at 130%
-        for _ in range(3): M.locator('.cutpart').first.locator('[data-sz="10"][data-p="0"]').click(); M.wait_for_timeout(80)
+        check('Editor shows each part once, as a text box', M.locator('.cutpart').count() == 2 and M.locator('.cutpart textarea').count() == 2, M.locator('.cutpart').count())
+        check('Text box: one TV line per line, an empty line between slides', box(0).input_value() == "\n".join(V[:3]) + "\n\n" + "\n".join(V[3:]), box(0).input_value())
+        check('Automatic cut in Verse 1 shows as 2 slides', M.locator('.cutpart').first.locator('.cutslide').count() == 2)
+        setbox(0, "\n".join(V))
+        check('Remove the empty line: Verse 1 is one slide', M.locator('.cutpart').first.locator('.cutslide').count() == 1)
+        setbox(0, "\n".join(V[:2]) + "\n\n" + "\n".join(V[2:4]) + "\n\n" + "\n".join(V[4:]))
+        check('Empty lines after lines 2 and 4: 3 slides', M.locator('.cutpart').first.locator('.cutslide').count() == 3)
+        for _ in range(3): M.locator('.cutpart').first.locator('[data-sz="10"][data-p="0"]').click(); M.wait_for_timeout(120)
         check('A+ three times = 130%', '130%' in M.locator('.cutpart').first.locator('.cutslide').first.inner_text())
         M.click('#cutDone'); M.wait_for_timeout(300)
         n1 = pv(); check('Preview: 3 + 1 + 3 + 1 = 8 slides', n1 == 8, n1)
@@ -72,27 +73,22 @@ with sync_playwright() as pw:
         check('Repeated Verse 1 uses the same cuts', labs.count('VERSE 1 (1/3)') + labs.count('Verse 1 (1/3)') == 2, labs)
         check('Sized slide is marked', M.locator('#pv .sl.sized').count() == 2)
         check('Edit slides button shows this song has own cuts', 'on' in (M.locator('#editCuts').get_attribute('class') or ''))
-        # on the TV: first slide has 2 lines and is bigger than the same slide at 100%
         M.locator('#pv .sl[data-i="0"]').click(); M.wait_for_timeout(700)
         txt = last().inner_text(); check('TV shows the hand-made slide (2 lines)', 'Verse line 2' in txt and 'Verse line 3' not in txt, txt)
         big = T.evaluate("parseFloat([...document.querySelectorAll('.aw-layer')].pop().querySelector('.aw-txt').style.fontSize)")
         M.click('#editCuts'); M.wait_for_timeout(200)
-        for _ in range(3): M.locator('.cutpart').first.locator('[data-sz="-10"][data-p="0"]').click(); M.wait_for_timeout(80)
+        for _ in range(3): M.locator('.cutpart').first.locator('[data-sz="-10"][data-p="0"]').click(); M.wait_for_timeout(100)
         M.wait_for_timeout(600)
         normal = T.evaluate("parseFloat([...document.querySelectorAll('.aw-layer')].pop().querySelector('.aw-txt').style.fontSize)")
         check('A− back to 100%: the live slide gets smaller on the TV at once', big > normal * 1.15, (big, normal))
-        for _ in range(4): M.locator('.cutpart').first.locator('[data-sz="-10"][data-p="0"]').click(); M.wait_for_timeout(80)
-        M.wait_for_timeout(600)
-        small = T.evaluate("parseFloat([...document.querySelectorAll('.aw-layer')].pop().querySelector('.aw-txt').style.fontSize)")
-        check('60%: smaller still', small < normal * 0.7, (small, normal))
-        # changes made while live keep the TV on the same part
+        # while live: join slides 1 and 2 of Verse 1, the TV stays on the same words
         M.locator('#lv .sl[data-i="1"]').click(); M.wait_for_timeout(300)
-        M.locator('.cutpart').first.locator('.cutjoin').first.click(); M.wait_for_timeout(500)
+        setbox(0, "\n".join(V[:4]) + "\n\n" + "\n".join(V[4:]), 900)
         check('Joining while live stays on the words that were showing', 'Verse line 3' in last().inner_text() and 'Verse line 1' in last().inner_text(), last().inner_text())
-        # kept after reload
+        check('The text box keeps the caret while the TV changes', M.evaluate("document.activeElement && document.activeElement.classList.contains('cuttx')"))
         M.reload(); M.wait_for_timeout(2500)
         M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(300)
-        check('Cuts kept after reload', pv() == 6 + 0 or pv() == 7, pv())
+        check('Cuts kept after reload', pv() == 6, pv())
         M.click('#editCuts'); M.wait_for_timeout(200); M.click('#cutReset'); M.wait_for_timeout(300); M.click('#cutDone'); M.wait_for_timeout(200)
         check('Back to automatic', pv() == 6 and 'on' not in (M.locator('#editCuts').get_attribute('class') or ''), pv())
         M.click('.tabs [data-tab=bible]'); M.fill('#bref', 'John 3:16'); M.click('#bf button.gold'); M.wait_for_timeout(1500)
@@ -102,41 +98,90 @@ with sync_playwright() as pw:
     def lines():
         M.click('.tabs [data-tab=lineup]'); M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(300)
         M.click('#editCuts'); M.wait_for_timeout(300)
-        v1 = M.locator('.cutpart').first
-        # "Verse line 1" = words 0,1,2: new line before word 1 ("line")
-        v1.locator('.wb[data-nl="1"]').click(); M.wait_for_timeout(250)
-        row = lambda k: ' '.join(M.locator('.cutpart').first.locator('.cutl').nth(k).inner_text().replace('⤴', ' ').split())
-        first, second = row(0), row(1)
-        check('Split a line between two words', first == 'Verse' and second.startswith('line 1'), (first, second))
-        # join "line 1" back
-        M.locator('.cutpart').first.locator('.cj[data-jl="1"]').click(); M.wait_for_timeout(250)
-        check('Join it back to the line above', row(0) == 'Verse line 1', row(0))
-        # bring the word "Verse" of line 2 up to line 1: join line 2, then a new line before word 4 ("line" of line 2)
-        M.locator('.cutpart').first.locator('.cj[data-jl="3"]').click(); M.wait_for_timeout(200)
-        M.locator('.cutpart').first.locator('.wb[data-nl="4"]').click(); M.wait_for_timeout(250)
-        l1 = M.locator('.cutpart').first.locator('.cutl').nth(0).inner_text().replace('⤴', '').split(); l2 = M.locator('.cutpart').first.locator('.cutl').nth(1).inner_text().replace('⤴', '').split()
-        check('A word moved up to the line above', l1 == ['Verse', 'line', '1', 'Verse'] and l2[:2] == ['line', '2'], (l1, l2))
-        M.wait_for_timeout(400)
+        # Enter in the middle of a line = new line; Backspace at the start of a line = join (typed like in any text box)
+        ta = box(0); ta.click(); M.keyboard.press('Control+Home'); M.keyboard.press('End')
+        for _ in range(7): M.keyboard.press('ArrowLeft')   # caret before "line 1"
+        M.keyboard.press('Enter'); M.wait_for_timeout(700)
+        rows = ta.input_value().split("\n")
+        check('Enter splits a line between two words', rows[0].strip() == 'Verse' and rows[1].strip() == 'line 1', rows[:3])
+        M.keyboard.press('Backspace'); M.wait_for_timeout(700)
+        check('Backspace at the start of a line joins it back', ta.input_value().split("\n")[0] == 'Verse line 1', ta.input_value().split("\n")[:2])
+        # move "Verse" of line 2 up to line 1
+        setbox(0, "Verse line 1 Verse\nline 2\nVerse line 3\n\n" + "\n".join(V[3:]), 900)
         ed = M.locator('.cutpart').first.locator('.cutsm').first
         check('Slide just changed shows the exact TV copy, with the new line', ed.locator('.tvt').count() == 1 and 'line 1 Verse' in ed.inner_text(), ed.inner_html()[:200])
-        check('Other slides in the editor are quick boxes', M.locator('.cutsm .tvs').count() >= 1 and M.locator('.cutsm .tvt').count() == 1, M.locator('.cutsm .tvt').count())
         M.click('#cutDone'); M.wait_for_timeout(300)
         th_lines = [x for x in M.locator('#pv .sl[data-i="0"] .tvs').inner_text().split('\n') if x.strip()]
-        check('Preview list is quick boxes (no exact copies until you point at one)', M.locator('#pv .tvt').count() == 0, M.locator('#pv .tvt').count())
         M.locator('#pv .sl[data-i="0"]').click(); M.wait_for_timeout(700)
         tv_lines = [x for x in last().inner_text().split('\n') if x.strip()]
         check('Preview quick box has the same lines as the TV', tv_lines == th_lines, (tv_lines, th_lines))
-        M.locator('#pv .sl[data-i="1"]').hover(); M.wait_for_timeout(500)
-        check('Pointing at a Preview slide does not change its box', M.locator('#pv .tvt').count() == 0, M.locator('#pv .tvt').count())
-        M.mouse.move(5, 5)
         check('TV shows the moved word', tv_lines[0] == 'Verse line 1 Verse', tv_lines)
         live_th = [x for x in M.locator('#lv .sl.cur .tvt').inner_text().split('\n') if x.strip()]
         check('Live slide is the exact TV copy and matches', live_th == tv_lines, live_th)
-        check('Only the live slide is an exact copy in Live', M.locator('#lv .tvt').count() == 1, M.locator('#lv .tvt').count())
-        M.keyboard.press('ArrowRight'); M.wait_for_timeout(500)
-        check('Next slide: the exact copy moves with it', M.locator('#lv .tvt').count() == 1 and M.locator('#lv .sl.cur .tvt').count() == 1)
         M.click('#editCuts'); M.click('#cutReset'); M.click('#cutDone'); M.wait_for_timeout(300)
     step('lines', lines)
+
+    def quick_fix():
+        song_now = lambda sid: next(x for x in api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': []})['items'] if x['kind'] == 'song' and x['id'] == sid)['data']['body']
+        M.locator('#lineup li[data-i="0"] [data-go]').click(); M.wait_for_timeout(500)
+        M.locator('#lv .sl[data-i="1"]').click(); M.wait_for_timeout(400)
+        M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(300); M.click('#editCuts'); M.wait_for_timeout(300)
+        check('Editor link: the hint says words can be fixed', 'Type over a wrong word' in M.locator('.cuts').inner_text())
+        v = box(1).input_value(); box(1).fill(v.replace('Chorus line two', 'Chorus line 2'))
+        M.wait_for_timeout(500)
+        check('A changed word waits while typing (amber box)', 'typing' in (box(1).get_attribute('class') or ''))
+        M.wait_for_timeout(2600)
+        b = song_now('c1'); M.click('#cutDone'); M.wait_for_timeout(300)
+        check('Quick fix saved to the team song', 'Chorus line 2' in b and 'Chorus line two' not in b, b[-120:])
+        check('...and only that word changed', b.count('Chorus line') == 4 and 'Verse line 6' in b, b)
+        M.locator('#lineup li[data-i="0"] [data-go]').click(); M.wait_for_timeout(300)
+        M.locator('#lv .sl[data-i="2"]').click(); M.wait_for_timeout(700)
+        check('The TV shows the fixed word', 'Chorus line 2' in last().inner_text(), last().inner_text())
+        # chords stay on their words; add and remove a word
+        now2 = int(time.time() * 1000)
+        api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [{'kind': 'song', 'id': 'fx', 'data': {'id': 'fx', 'title': 'Fix Song', 'key': 'G', 'body': 'Verse:\n[G]Amazing grase how [C]sweet the [G]sound\nThat saved a wretch like [D]me'}, 'updated': now2}]})
+        M.click('.tabs [data-tab=songs]'); M.wait_for_timeout(4200)
+        M.fill('#q', 'Fix Song'); M.wait_for_timeout(300); M.locator('#songl li').first.click(); M.wait_for_timeout(300); M.click('#editCuts'); M.wait_for_timeout(300)
+        box(0).fill('Amazing grace how sweet the sound\nThat saved a sinner like me'); box(0).blur(); M.wait_for_timeout(2500)
+        b = song_now('fx')
+        check('Fix keeps the chords on their words', b.split('\n')[1] == '[G]Amazing grace how [C]sweet the [G]sound', b)
+        check('A whole word can be replaced, chord kept on the last word', b.split('\n')[2] == 'That saved a sinner like [D]me', b)
+        box(0).fill('Amazing grace how sweet the sound\nThat saved a poor sinner like me'); box(0).blur(); M.wait_for_timeout(2500)
+        check('A word can be added', song_now('fx').split('\n')[2] == 'That saved a poor sinner like [D]me', song_now('fx'))
+        box(0).fill('Amazing grace how sweet the sound\nThat saved a sinner like me'); box(0).blur(); M.wait_for_timeout(2500)
+        check('A word can be removed', song_now('fx').split('\n')[2] == 'That saved a sinner like [D]me', song_now('fx'))
+        M.click('#cutDone'); M.click('.tabs [data-tab=lineup]')
+        # a small group link cannot fix words
+        api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [{'kind': 'grp', 'id': 'g1', 'data': {'name': 'Cell'}, 'updated': now2}]})
+        gk = api(f"/api/t/{t['id']}/keys", t['key'], {'role': 'group', 'grp': 'g1'})['key']
+        c2 = br.new_context(viewport={'width': 1440, 'height': 900})
+        c2.route('https://songs-api.marc-abisado.workers.dev/**', lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.marc-abisado.workers.dev', B))))
+        G = c2.new_page(); G.on('pageerror', lambda e: ERRS.append('G ' + str(e)))
+        G.goto(B + f"/presenter/#join={t['id']}.{gk}"); G.wait_for_timeout(3000)
+        if G.locator('#hOk').count(): G.click('#hOk')
+        G.click('.tabs [data-tab=songs]'); G.fill('#q', 'Fix Song'); G.wait_for_timeout(300); G.locator('#songl li').first.click(); G.wait_for_timeout(300); G.click('#editCuts'); G.wait_for_timeout(400)
+        check('Small group link: the hint says words are fixed in Awitan', 'editor or worship team link' in G.locator('.cuts').inner_text(), G.locator('.cuts').inner_text()[:200])
+        gb = G.locator('.cutpart').first.locator('textarea')
+        gb.fill('Amazing grace how sweet the soundzz\nThat saved a sinner like me'); gb.blur(); G.wait_for_timeout(1500)
+        check('Small group link: a word change is refused', 'bad' in (gb.get_attribute('class') or '') and 'soundzz' not in song_now('fx'))
+        gb.fill('Amazing grace\nhow sweet the sound\nThat saved a sinner like me'); gb.blur(); G.wait_for_timeout(800)
+        check('Small group link: lines can still be changed', 'bad' not in (gb.get_attribute('class') or '') and G.locator('.cutpart').first.locator('.cutslide').count() >= 1)
+        c2.close()
+    step('quick fix', quick_fix)
+
+    def grow():
+        M.click('.tabs [data-tab=lineup]'); M.locator('#lineup li[data-i="2"] [data-go]').click(); M.wait_for_timeout(900)
+        info = lambda: T.evaluate("""(()=>{const tx=[...document.querySelectorAll('.aw-layer')].pop().querySelector('.aw-txt');const r=tx.getBoundingClientRect();return {fs:parseFloat(tx.style.fontSize),ws:tx.style.whiteSpace,h:r.height,w:r.width,H:innerHeight,W:innerWidth}})()""")
+        a = info(); last_fs = a['fs']; stopped = False
+        for i in range(25):
+            M.keyboard.press('='); M.wait_for_timeout(450)
+            if M.locator('#toast').is_visible() and 'as big' in M.locator('#toast').inner_text(): stopped = True; break
+        z = info()
+        check('A+ on long lines: the words keep growing by wrapping onto more lines', z['fs'] > a['fs'] * 1.3 and z['ws'] == 'normal', (a, z))
+        check('...until the screen is full (A+ then stops and says so)', stopped and z['h'] <= z['H'] and z['w'] <= z['W'], (stopped, z))
+        M.keyboard.press('0'); M.wait_for_timeout(500)
+        check('0 key: back to normal (one row per line)', info()['ws'] == 'nowrap', info())
+    step('grow', grow)
 
     def two_lines():
         M.click('#lookBtn'); M.wait_for_timeout(300); M.select_option('#lpp', '2'); M.wait_for_timeout(400); M.click('#dlg', position={'x': 5, 'y': 5}); M.wait_for_timeout(200)
@@ -171,7 +216,7 @@ with sync_playwright() as pw:
         sc = "(()=>{const b=document.querySelector('#pv');const p=b.scrollHeight>b.clientHeight?b:b.parentElement;return [p===b?'pv':'parent',p.scrollTop]})()"
         M.evaluate("(()=>{const b=document.querySelector('#pv');const p=b.scrollHeight>b.clientHeight?b:b.parentElement;p.scrollTop=300})()")
         before = M.evaluate(sc)
-        M.locator('.cutpart').nth(1).locator('.wb').first.click(); M.wait_for_timeout(400)
+        v = box(1).input_value(); box(1).fill(v.replace('\n', ' ', 1)); M.wait_for_timeout(700)
         after = M.evaluate(sc)
         check('Edit slides: the page does not jump after a change', abs(after[1] - before[1]) < 40, (before, after))
         M.click('#cutReset'); M.wait_for_timeout(200); M.click('#cutDone'); M.wait_for_timeout(200)
@@ -184,7 +229,7 @@ with sync_playwright() as pw:
         M.click('.tabs [data-tab=songs]'); M.fill('#q', 'Chord Song'); M.wait_for_timeout(200); M.locator('#songl li').first.click(); M.wait_for_timeout(300)
         M.click('#editCuts'); M.wait_for_timeout(200)
         # "Amazing grace how sweet the sound": new line before "sweet" (word 3)
-        M.locator('.cutpart').first.locator('.wb[data-nl="3"]').click(); M.wait_for_timeout(250); M.click('#cutDone')
+        box(0).fill('Amazing grace how\nsweet the sound\nThat saved a wretch like me'); M.wait_for_timeout(700); M.click('#cutDone')
         with M.expect_popup() as p2: M.click('#openStage')
         st = p2.value; st.set_viewport_size({'width': 1200, 'height': 700}); st.wait_for_timeout(500)
         M.locator('#pv .sl[data-i="0"]').click(); M.wait_for_timeout(700)

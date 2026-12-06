@@ -187,8 +187,12 @@ function drawScreen(root,S,opt){
     /* songs: one lyric line = one row on the screen, so "2 lines per slide" really shows 2 lines.
        A line wraps only when keeping it whole would make the words too small to read from the back
        (under about 1/24 of the screen height, or under half the normal size) */
-    if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);
-      if(fs>=Math.min(max*0.5,H*0.042)||slide.rows)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
+    if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';const f1=fit(probe,holder,max,12);let wrap=false,f2=0;
+      /* a line already as wide as the screen: when the slide was made bigger (A+), or the words would be too small,
+         let the lines wrap (evenly) so the text keeps growing until it fills the screen */
+      if(!slide.rows&&f1<max*0.98){probe.style.whiteSpace='normal';probe.style.textWrap='balance';f2=fit(probe,holder,max,12);
+        wrap=((slide.size||100)>100||f1<Math.min(max*0.5,H*0.042))&&f2>f1*1.02}
+      if(wrap){fs=f2;tx.style.whiteSpace='normal';tx.style.textWrap='balance'}else{fs=f1;tx.style.whiteSpace='nowrap'}}
     else fs=fit(probe,holder,max,12);
     holder.remove();tx.style.fontSize=fs+'px';if(foot)lay.style.paddingBottom=(H*0.075+W*0.02)+'px'}}
   if(mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}

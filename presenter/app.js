@@ -18,7 +18,7 @@ const TX={en:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',media:'Media',
   stop:'Stop',stopT:'Take everything off the TV (X). The TV keeps only the background.',
   sizeOnlySongs:'Size works on song slides. For Bible verses and announcements, use 🎨 Look.',sizeNow:n=>'This slide: '+n+'% (saved)',szS:'Smaller (− key)',szB:'Bigger (+ key)',
-  editCuts:'Edit slides',cutsDone:'Done',cutHere:'✂ New slide here',joinUp:'Join with the slide above',autoCuts:'Automatic',resetCuts:'Back to automatic',joinLine:'Join with the line above',newLine:'New line here',tvOnly:'Line breaks and cuts here are for the TV on this laptop. The song in Awitan stays as written. Fix wrong words in Awitan.',
+  editCuts:'Edit slides',edHow:'Each line in a box is one line on the TV. Enter starts a new line; Backspace at the start of a line joins it to the line above. An empty line starts a new slide. The TV changes as you type.',edFix:'Type over a wrong word to fix it in the song. It is saved for the whole team: Awitan, the TV, phones and the livestream.',edFixNo:'Fixing words needs the editor or worship team link. Here you can change lines and slides only; fix words in Awitan.',fixSaved:'Fixed in the song for the whole team',fixFail:'Could not fix that word here. Fix it in Awitan.',cantFix:'This link cannot change songs. Fix it in Awitan with the editor or worship team link.',bigMax:'That is as big as this slide can be',slidesN:n=>n+(n===1?' slide':' slides'),cutsDone:'Done',cutHere:'✂ New slide here',joinUp:'Join with the slide above',autoCuts:'Automatic',resetCuts:'Back to automatic',joinLine:'Join with the line above',newLine:'New line here',tvOnly:'Line breaks and cuts here are for the TV on this laptop. The song in Awitan stays as written. Fix wrong words in Awitan.',
   cutsHint:'Click between two words to start a new line there. ⤴ joins a line to the one above. Click between two lines to start a new slide. A− and A+ make a slide smaller or bigger (bigger only while it fits). The box beside each slide is a quick view. The slide you just changed shows exactly what goes on the TV. To make the slide on the TV smaller or bigger during the service, press − or + (or A− A+ above the Live slides).',
   slideN:n=>'Slide '+n,cutsOn:'Own slide cuts',
   outB:'Livestream',outT:'Lyrics on the livestream',outP:'Put the lyrics, Bible verses and sermon points over the camera picture in OBS Studio, vMix or any streaming app that can show a web page or capture a window. Only the words show, in the look you choose here. Pictures, videos and the countdown stay on the church TV.',outA:'Way 1: OBS browser source (see-through, best)',outAP:'In OBS, add a source: + › Browser. Paste this link as the URL, set Width 1920 and Height 1080, and click OK. It works on this laptop or on a separate streaming computer.',outAOn:'Send the words to the livestream link',outANeed:'Way 1 needs a team library from Awitan and internet. Choose or add a team library at the top left, or use Way 2.',outB2:'Way 2: window capture (works offline, no team needed)',outBP:'Click the button to open a green window on this laptop. In OBS add + › Window Capture and pick “Awitan Presenter · Livestream”. Right-click the source › Filters › add Chroma Key (green). The green disappears and only the words stay.',outOpen:'Open livestream window',outStyle:'Style',outBox:'Words on a dark band (easiest to read)',outPlain:'Words only, with a shadow',outTip:'When you blank the TV or hide the words, they leave the livestream too. Song credits and the verse label stay off the livestream.',outDelay:'Over the internet the words arrive about 1 second after the TV. Livestreams usually run 5 to 30 seconds behind, so viewers do not notice.',outGuide:'Step-by-step guide',olT:'Look of the words on the livestream',olNote:'Separate from the church TV, so the TV can keep big words in the middle.',olRows:'Lines on screen',olAsTV:'Same as each TV slide',ol2:'Two lines',ol1:'One line',olPos:'Place',olBottom:'Bottom',olTop:'Top',olOff:'Distance from the edge',olBand:'Behind the words',olFull:'Wide band',olFit:'Box around the words',olNone:'Nothing (shadow only)',olDark:'How dark',olPv:'Preview over a camera picture. The livestream changes right away.',
@@ -67,7 +67,7 @@ const TX={en:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',media:'Media',
   stop:'Stop',stopT:'Alisin ang lahat sa TV (X). Background na lang ang matitira.',
   sizeOnlySongs:'Para sa slides ng kanta ang size. Sa Bible verses at announcements, gamitin ang 🎨 Itsura.',sizeNow:n=>'Slide na ito: '+n+'% (naka-save)',szS:'Paliitin (− key)',szB:'Palakihin (+ key)',
-  editCuts:'Ayusin ang slides',cutsDone:'Tapos',cutHere:'✂ Bagong slide dito',joinUp:'Isama sa slide sa itaas',autoCuts:'Automatic',resetCuts:'Ibalik sa automatic',joinLine:'Isama sa line sa itaas',newLine:'Bagong line dito',tvOnly:'Para sa TV sa laptop na ito ang hati ng lines at slides dito. Hindi nagbabago ang kanta sa Awitan. Ayusin sa Awitan ang maling salita.',
+  editCuts:'Ayusin ang slides',edHow:'Isang line sa TV ang bawat line sa box. Bagong line ang Enter; ang Backspace sa simula ng line ay nagsasama nito sa line sa itaas. Bagong slide ang walang lamang line. Nagbabago ang TV habang nagta-type.',edFix:'I-type sa ibabaw ng maling salita para ayusin ito sa song. Naka-save ito para sa buong team: Awitan, TV, phones at livestream.',edFixNo:'Kailangan ng editor o worship team link para mag-ayos ng salita. Lines at slides lang ang mababago rito; ayusin ang salita sa Awitan.',fixSaved:'Naayos sa song para sa buong team',fixFail:'Hindi maayos dito ang salitang iyon. Ayusin ito sa Awitan.',cantFix:'Hindi kayang baguhin ng link na ito ang songs. Ayusin ito sa Awitan gamit ang editor o worship team link.',bigMax:'Iyan na ang pinakamalaki para sa slide na ito',slidesN:n=>n+' slide',cutsDone:'Tapos',cutHere:'✂ Bagong slide dito',joinUp:'Isama sa slide sa itaas',autoCuts:'Automatic',resetCuts:'Ibalik sa automatic',joinLine:'Isama sa line sa itaas',newLine:'Bagong line dito',tvOnly:'Para sa TV sa laptop na ito ang hati ng lines at slides dito. Hindi nagbabago ang kanta sa Awitan. Ayusin sa Awitan ang maling salita.',
   cutsHint:'I-click ang pagitan ng dalawang salita para magsimula ng bagong line doon. Ang ⤴ ay nagsasama ng line sa nasa itaas. I-click ang pagitan ng dalawang line para sa bagong slide. Ang A− at A+ ay nagpapaliit o nagpapalaki ng slide (lumalaki lang hangga\'t kasya). Mabilisang tingin ang kahon sa tabi ng bawat slide. Ang slide na kababago mo lang ang eksaktong lalabas sa TV. Para paliitin o palakihin ang slide sa TV habang may service, pindutin ang − o + (o ang A− A+ sa itaas ng Live slides).',
   slideN:n=>'Slide '+n,cutsOn:'Sariling hati ng slides',
   outB:'Livestream',outT:'Lyrics sa livestream',outP:'Ilagay ang lyrics, Bible verses at sermon points sa ibabaw ng camera sa OBS Studio, vMix o kahit anong streaming app na kayang magpakita ng web page o mag-capture ng window. Words lang ang lalabas, sa itsurang pipiliin mo rito. Mananatili sa church TV ang pictures, videos at countdown.',outA:'Paraan 1: OBS browser source (see-through, pinakamaganda)',outAP:'Sa OBS, magdagdag ng source: + › Browser. I-paste ang link na ito bilang URL, gawing 1920 ang Width at 1080 ang Height, at i-click ang OK. Gumagana ito sa laptop na ito o sa hiwalay na streaming computer.',outAOn:'Ipadala ang words sa livestream link',outANeed:'Kailangan ng Paraan 1 ang team library mula sa Awitan at internet. Pumili o magdagdag ng team library sa kaliwang itaas, o gamitin ang Paraan 2.',outB2:'Paraan 2: window capture (gumagana kahit offline, walang team na kailangan)',outBP:'I-click ang button para magbukas ng green na window sa laptop na ito. Sa OBS, magdagdag ng + › Window Capture at piliin ang “Awitan Presenter · Livestream”. I-right-click ang source › Filters › magdagdag ng Chroma Key (green). Mawawala ang green at words na lang ang matitira.',outOpen:'Buksan ang livestream window',outStyle:'Style',outBox:'Words sa madilim na band (pinakamadaling basahin)',outPlain:'Words lang, may shadow',outTip:'Kapag binlangko mo ang TV o itinago ang words, mawawala rin sila sa livestream. Hindi lumalabas sa livestream ang song credits at label ng verse.',outDelay:'Sa internet, mga 1 segundo pagkatapos ng TV dumarating ang words. Karaniwang 5 hanggang 30 segundong huli ang livestreams, kaya hindi ito napapansin ng viewers.',outGuide:'Hakbang-hakbang na gabay',olT:'Itsura ng words sa livestream',olNote:'Hiwalay sa TV ng church, kaya puwedeng manatiling malaki at nasa gitna ang words sa TV.',olRows:'Lines sa screen',olAsTV:'Kapareho ng bawat slide sa TV',ol2:'Dalawang line',ol1:'Isang line',olPos:'Puwesto',olBottom:'Ibaba',olTop:'Itaas',olOff:'Layo mula sa gilid',olBand:'Sa likod ng words',olFull:'Malapad na band',olFit:'Box sa paligid ng words',olNone:'Wala (shadow lang)',olDark:'Gaano kadilim',olPv:'Preview sa ibabaw ng camera. Nagbabago agad ang livestream.',
@@ -157,6 +157,9 @@ let syncState='',syncing=false,syncT=null,fails=0;
 /* lineups changed here and not yet on the team server (kept if the internet is down) */
 let PENDING={};try{PENDING=JSON.parse(localStorage.getItem('presenter-pending')||'{}')}catch(e){}
 const savePending=()=>{try{localStorage.setItem('presenter-pending',JSON.stringify(PENDING))}catch(e){}};
+/* songs fixed here (quick text fix), waiting to be sent: {songId: updated} */
+let PSONG={};try{PSONG=JSON.parse(localStorage.getItem('presenter-psong')||'{}')}catch(e){}
+const savePsong=()=>{try{localStorage.setItem('presenter-psong',JSON.stringify(PSONG))}catch(e){}};
 async function api(path,opt={}){
   const h={'Content-Type':'application/json'};if(SRC&&SRC.key)h.Authorization='Bearer '+SRC.key;
   const r=await fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store',keepalive:!!opt.keepalive});
@@ -175,11 +178,14 @@ async function pull(){
     if(!navigator.onLine){setSync('off');return}
     let more=true,g=0;const changed={songs:new Set(),sets:new Set(),decks:new Set()};const had=Object.keys(D.songs).length>0;
     while(more&&g++<30){
-      const sent=Object.keys(PENDING).filter(id=>D.sets[id]).map(id=>({kind:'set',id,data:{...D.sets[id]},updated:D.sets[id].updated}));
+      const sent=Object.keys(PENDING).filter(id=>D.sets[id]).map(id=>({kind:'set',id,data:{...D.sets[id]},updated:D.sets[id].updated}))
+        .concat(Object.keys(PSONG).filter(id=>D.songs[id]).map(id=>({kind:'song',id,data:{...D.songs[id]},updated:D.songs[id].updated})));
       const r=await api('/api/t/'+S0.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes:sent}});
       if(SRC!==S0)return;
-      for(const c of sent)if(PENDING[c.id]===c.updated)delete PENDING[c.id];savePending();
-      for(const b of r.rejected||[]){if(b.kind!=='set')continue;if(b.gone)delete D.sets[b.id];else D.sets[b.id]={...(b.data||{}),id:b.id,updated:b.updated,deleted:!!b.deleted};changed.sets.add(b.id);toast(T('cantEdit'),6000)}
+      for(const c of sent){if(c.kind==='set'&&PENDING[c.id]===c.updated)delete PENDING[c.id];if(c.kind==='song'&&PSONG[c.id]===c.updated)delete PSONG[c.id]}savePending();savePsong();
+      if(r.role&&SRC.role!==r.role){SRC.role=r.role;const tm=TEAMS.find(x=>x.id===SRC.id);if(tm){tm.role=r.role;saveTeams()}if(PV&&PV.edit)drawPreview()}
+      for(const b of r.rejected||[]){if(b.kind==='song'){if(!b.gone&&b.data)D.songs[b.id]={...b.data,id:b.id,updated:b.updated};changed.songs.add(b.id);toast(T('cantFix'),7000);continue}
+        if(b.kind!=='set')continue;if(b.gone)delete D.sets[b.id];else D.sets[b.id]={...(b.data||{}),id:b.id,updated:b.updated,deleted:!!b.deleted};changed.sets.add(b.id);toast(T('cantEdit'),6000)}
       for(const it of r.items){
         if(it.kind==='grp'){D.groups=D.groups||{};D.groups[it.id]={...(it.data||{}),id:it.id,deleted:!!it.deleted,updated:it.updated};changed.sets.add('');continue}/* small group names, for the lineup list */
         const coll=it.kind==='song'?D.songs:it.kind==='set'?D.sets:it.kind==='deck'?D.decks:null;if(!coll)continue;
@@ -344,7 +350,8 @@ const partKey=(b,bi)=>b.label||('#'+bi);
 function autoBreaks(textN){const N=+P.lines||0;if(!N)return [];const k=Math.ceil(textN/N),per=Math.ceil(textN/k);const br=[];for(let i=per;i<textN;i+=per)br.push(i);return br}
 function partLayout(song,b,bi){
   const toks=[],orig=[],pre={};
-  for(const x of b.ln){if(x.w&&x.w.length){orig.push(toks.length);toks.push(...x.w)}else if(x.c||x.cmt){(pre[toks.length]=pre[toks.length]||[]).push(x.c?{c:x.c}:{l:'('+x.cmt+')'})}}
+  const src=[];
+  for(const x of b.ln){if(x.w&&x.w.length){orig.push(toks.length);toks.push(...x.w);x.w.forEach((_,k)=>src.push({x,k}))}else if(x.c||x.cmt){(pre[toks.length]=pre[toks.length]||[]).push(x.c?{c:x.c}:{l:'('+x.cmt+')'})}}
   const n=toks.length,pk=partKey(b,bi),cut=P.cuts[song.id]||{};
   let e=cut.p&&cut.p[pk];if(e&&e.n!==n)e=null;
   /* cuts made before words were counted (line numbers) */
@@ -352,7 +359,7 @@ function partLayout(song,b,bi){
   const clean=a=>[0,...new Set((a||[]).filter(i=>Number.isInteger(i)&&i>0&&i<n))].sort((x,y)=>x-y);
   const L=e&&e.L?clean(e.L):orig.slice();
   const S=e&&e.S?clean(e.S).filter(i=>L.includes(i)):[0,...autoBreaks(L.length).map(i=>L[i])];
-  return {pk,n,toks,L,S,pre,own:!!e,orig};
+  return {pk,n,toks,L,S,pre,own:!!e,orig,src};
 }
 function songSlides(song,key,o){
   o=o||{};const blocks=songBlocks(song,key);const out=[];const cut=P.cuts[song.id]||{};
@@ -489,7 +496,9 @@ function liveSize(d){
   const sl=LV&&LV.slides[LV.i];
   if(!sl||sl.kind!=='lyrics'||LV.item.type!=='song'||!D.songs[LV.item.song]){toast(T('sizeOnlySongs'));return}
   const id=LV.item.song,c=P.cuts[id]||(P.cuts[id]={});c.s=c.s||{};const k=sl.pk+'#'+sl.part;
-  const v=d===0?100:Math.max(50,Math.min(200,(c.s[k]||100)+d));if(v===100)delete c.s[k];else c.s[k]=v;
+  const v=d===0?100:Math.max(50,Math.min(300,(c.s[k]||100)+d));
+  if(d>0&&!growsAt(sl,v)){if(!Object.keys(c.s).length)delete c.s;if(!Object.keys(c).length)delete P.cuts[id];toast(T('bigMax'));return}
+  if(v===100)delete c.s[k];else c.s[k]=v;
   if(!Object.keys(c.s).length)delete c.s;if(!Object.keys(c).length)delete P.cuts[id];
   cutsChanged(id);toast(T('sizeNow',v));drawLiveSize()}
 function drawLiveSize(){const b=$('#lvSize');if(!b)return;const sl=LV&&LV.slides[LV.i];const on=!!(sl&&sl.kind==='lyrics'&&LV.item.type==='song');b.hidden=!on;if(on)$('#lvSzV').textContent=(sl.size||100)+'%'}
@@ -870,52 +879,132 @@ function cutsChanged(songId){saveP();
     let j=LV.slides.findIndex(x=>x.sec===old.sec&&old.ws!=null&&old.ws>=x.ws&&old.ws<x.we);if(j<0)j=LV.slides.findIndex(x=>x.sec===old.sec);
     LV.i=Math.max(0,j<0?Math.min(LV.i,LV.slides.length-1):j);drawLive();sendState()}
   drawPreview()}
+/* ---------------- Edit slides: one text box per song part ----------------
+   Each line in the box is one line on the TV, an empty line starts a new slide. Typing over words fixes the song itself
+   (editor and worship team links), with its chords kept; the line and slide layout stays on this laptop. */
+const canFixWords=()=>!!(SRC&&!SRC.local&&(!SRC.role||SRC.role==='admin'||SRC.role==='team'));
+function partText(pl){const {n,toks,L,S}=pl;let out='';
+  L.forEach((l0,j)=>{const l1=j+1<L.length?L[j+1]:n;if(j>0)out+=S.includes(l0)?'\n\n':'\n';out+=toks.slice(l0,l1).map(t=>t.w).join(' ')});return out}
+function readBox(v){/* -> {words, L, S} counted in words */
+  const words=[],L=[],S=[];let gap=true;
+  for(const raw of String(v).replace(/\r/g,'').split('\n')){const ws=raw.trim().split(/\s+/).filter(Boolean);
+    if(!ws.length){gap=true;continue}
+    L.push(words.length);if(gap||!S.length)S.push(words.length);gap=false;words.push(...ws)}
+  return {words,L,S}}
+/* one lyric line of the song text, with [chords]: change word k (del words) into ins, chords stay on their words */
+function editRawLine(raw,k,del,ins){
+  let vis='';const ch=[];const re=/\[([^\]]*)\]/g;let last=0,m;
+  while((m=re.exec(raw))){vis+=raw.slice(last,m.index);ch.push({pos:vis.length,t:m[0]});last=re.lastIndex}vis+=raw.slice(last);
+  const W=[...vis.matchAll(/\S+/g)].map(x=>({s:x.index,e:x.index+x[0].length}));
+  if(k>W.length||k+del>W.length)return null;
+  let text=ins.join(' '),a,b;
+  if(del>0){a=W[k].s;b=W[k+del-1].e;
+    if(!text){if(b<vis.length&&/\s/.test(vis[b]))while(b<vis.length&&/\s/.test(vis[b]))b++;else while(a>0&&/\s/.test(vis[a-1]))a--}}
+  else if(k<W.length){a=b=W[k].s;text+=' '}
+  else{const end=vis.replace(/\s+$/,'').length;a=b=end;text=(end?' ':'')+text}
+  const d=text.length-(b-a);
+  const ch2=ch.map(c=>({t:c.t,pos:c.pos<a?c.pos:c.pos>=b&&!(c.pos===a&&del>0)?c.pos+d:a+Math.min(c.pos-a,Math.max(0,text.length-1))}));
+  const nv=vis.slice(0,a)+text+vis.slice(b);let out='',i=0;
+  for(const c of ch2.sort((x,y)=>x.pos-y.pos)){out+=nv.slice(i,c.pos)+c.t;i=c.pos}return out+nv.slice(i)}
+/* matching words of two lists (longest common run of words, in order): [[i,j],...] */
+function wordPairs(a,b){const n=a.length,m=b.length;if(n*m>40000)return [];const d=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const out=[];let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){out.push([i,j]);i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return out}
+/* the changes between two word lists, as [k, del, ins] counted in the old list */
+function wordHunks(a,b){const pr=wordPairs(a,b).concat([[a.length,b.length]]);const h=[];let i=0,j=0;
+  for(const [pi,pj] of pr){if(pi>i||pj>j)h.push([i,pi-i,b.slice(j,pj)]);i=pi+1;j=pj+1}return h}
+/* put the part's new words back into the song text, line by line: each new word goes with the old words around it,
+   chords stay on their words, and every line written the same way gets the same fix */
+function fixWords(song,pl,nw){
+  const old=pl.toks.map(t=>t.w),pr=wordPairs(old,nw);if(!pr.length&&old.length&&nw.length&&old.length*nw.length<=40000&&old.length>3)return false;
+  const lineOf=new Array(nw.length);const mj=new Map(pr.map(([i,j])=>[j,i]));
+  let cur=null;for(let j=0;j<nw.length;j++){if(mj.has(j)){cur=pl.src[mj.get(j)].x}lineOf[j]=cur}
+  const first=pr.length?pl.src[pr[0][0]].x:(pl.src[0]&&pl.src[0].x);for(let j=0;j<nw.length&&!lineOf[j];j++)lineOf[j]=first;
+  const xs=[...new Set(pl.src.map(z=>z.x))],ops=[];
+  for(const x of xs){const ow=x.w.map(t=>t.w),nl=nw.filter((_,j)=>lineOf[j]===x);if(ow.join(' ')!==nl.join(' '))ops.push({t:x.t,ow,nl})}
+  if(!ops.length)return true;
+  let lines=String(song.body||'').replace(/\r\n?/g,'\n').split('\n');const plain=r=>r.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+  for(const op of ops){let hit=0;const hk=wordHunks(op.ow,op.nl).reverse();
+    for(let i=0;i<lines.length;i++){if(/^\s*[{#]/.test(lines[i])||plain(lines[i])!==op.t)continue;
+      if(!op.nl.length){lines[i]=null;hit++;continue}
+      let r=lines[i];for(const [k,del,ins] of hk){r=editRawLine(r,k,del,ins);if(r==null)return false}lines[i]=r;hit++}
+    if(!hit)return false;lines=lines.filter(l=>l!==null)}
+  song.body=lines.join('\n');song.updated=now();PSONG[song.id]=song.updated;savePsong();persist();
+  clearTimeout(syncT);fails=0;setTimeout(()=>pull().then(loop),400);return true}
 function drawCuts(box){
   const it=PV.item,song=D.songs[it.song];if(!song){box.innerHTML='';return}
-  const blocks=songBlocks(song,it.setKey||song.key),cut=P.cuts[song.id]||{},seen=new Set(),parts=[];let h='';
-  blocks.forEach((b,bi)=>{const pl=partLayout(song,b,bi);if(!pl.n||seen.has(pl.pk))return;seen.add(pl.pk);parts.push(pl);
-    const {pk,n,toks,L,S}=pl;const sizeOf=p=>(cut.s&&cut.s[pk+'#'+p])||100;
-    h+=`<div class="cutpart" data-pk="${esc(pk)}"><div class="cutpt"><b>${esc(b.label||'—')}</b>${pl.own?`<button class="btn sm" data-auto="1">↺ ${esc(T('autoCuts'))}</button>`:''}</div>`;
-    S.forEach((s0,p)=>{const s1=p+1<S.length?S[p+1]:n;
-      if(p>0)h+=`<button class="cutjoin" data-join="${s0}">⤒ ${esc(T('joinUp'))}</button>`;
-      h+=`<div class="cutslide"><div class="cutbody"><div class="cuth"><span>${esc(T('slideN',p+1))}</span><span class="cutsz"><button class="ib" data-sz="-10" data-p="${p}" title="A−">A−</button><b>${sizeOf(p)}%</b><button class="ib" data-sz="10" data-p="${p}" title="A+">A+</button></span></div>`;
-      const ls=L.filter(i=>i>=s0&&i<s1);
-      ls.forEach((l0,j)=>{const l1=j+1<ls.length?ls[j+1]:s1;
-        if(j>0)h+=`<button class="cutgap" data-cut="${l0}"><span>${esc(T('cutHere'))}</span></button>`;
-        h+=`<div class="cutl">${l0>0?`<button class="cj" data-jl="${l0}" title="${esc(T('joinLine'))}" aria-label="${esc(T('joinLine'))}">⤴</button>`:'<span class="cj0"></span>'}<span class="ws">`;
-        for(let q=l0;q<l1;q++){if(q>l0)h+=`<button class="wb" data-nl="${q}" title="${esc(T('newLine'))}" aria-label="${esc(T('newLine'))}"> </button>`;h+=`<span class="w">${esc(toks[q].w)}</span>`}
-        h+='</span></div>'});
-      const so=PV.slides.find(z=>z.pk===pk&&z.part===p);
-      h+=`</div><div class="cutsm" data-pk="${esc(pk)}" data-p="${p}">${so?simpleTV(so):''}</div></div>`});
-    h+='</div>'});
-  const keep=[box,box.parentElement].map(e=>e&&e.scrollTop);
-  box.innerHTML=`<div class="cuts" style="grid-column:1/-1"><p class="hint">${esc(T('cutsHint'))}</p><p class="hint" style="margin-top:-4px">ⓘ ${esc(T('tvOnly'))}</p>${h}<div class="row" style="justify-content:flex-end;margin-top:10px">${P.cuts[song.id]?`<button class="btn sm" id="cutReset">↺ ${esc(T('resetCuts'))}</button>`:''}<button class="btn sm gold" id="cutDone">${esc(T('cutsDone'))}</button></div></div>`;
-  [box,box.parentElement].forEach((e,i)=>{if(e&&keep[i]!=null)e.scrollTop=keep[i]});
-  /* the slide just changed gets the exact copy of the TV; the others are quick boxes */
-  const sl=PV.slides,slideOf=w=>w&&w.song===song.id?sl.find(z=>z.pk===w.pk&&(w.p!=null?z.part===w.p:w.q>=z.ws&&w.q<z.we)):null;
-  const ed=slideOf(EDITED);if(ed){const c=$(`.cutsm[data-pk="${CSS.escape(ed.pk)}"][data-p="${ed.part}"]`,box);if(c)later(()=>{if(c.isConnected)exactTV(c,ed)})}
-  const entry=pk=>{const c=P.cuts[song.id]||(P.cuts[song.id]={});c.p=c.p||{};c.s=c.s||{};const pl=parts.find(z=>z.pk===pk);
-    if(!c.p[pk]||c.p[pk].n!==pl.n)c.p[pk]={n:pl.n,L:null,S:null};if(c.b)delete c.b[pk];return {c,e:c.p[pk],pl}};
+  const blocks=songBlocks(song,it.setKey||song.key),seen=new Set(),parts=[];
+  blocks.forEach((b,bi)=>{const pl=partLayout(song,b,bi);if(!pl.n||seen.has(pl.pk))return;seen.add(pl.pk);pl.label=b.label||'—';parts.push(pl)});
+  const sig=song.id+'|'+parts.map(p=>p.pk).join('|'),cut=()=>P.cuts[song.id]||{};
+  const thumbs=pl=>{const sz=p=>(cut().s&&cut().s[pl.pk+'#'+p])||100;
+    return pl.S.map((s0,p)=>{const so=PV.slides.find(z=>z.pk===pl.pk&&z.part===p);
+      return `<div class="cutslide" data-p="${p}"><div class="cuth"><span>${esc(T('slideN',p+1))}</span><span class="cutsz"><button class="ib" data-sz="-10" data-p="${p}" title="A−">A−</button><b>${sz(p)}%</b><button class="ib" data-sz="10" data-p="${p}" title="A+">A+</button></span></div><div class="cutsm" data-pk="${esc(pl.pk)}" data-p="${p}">${so?simpleTV(so):''}</div></div>`}).join('')};
+  /* same song and parts: keep the text boxes (and the caret), refresh the rest */
+  if(box._cutSig===sig&&box.querySelector('.cuts')){
+    for(const pl of parts){const el=box.querySelector(`.cutpart[data-pk="${CSS.escape(pl.pk)}"]`);if(!el)continue;
+      const ta=el.querySelector('textarea'),txt=partText(pl);if(document.activeElement!==ta&&ta.value!==txt){ta.value=txt;fitTa(ta)}
+      el.querySelector('.cutthumbs').innerHTML=thumbs(pl);const au=el.querySelector('[data-auto]');if(au)au.hidden=!pl.own}
+    const rs=box.querySelector('#cutReset');if(rs)rs.hidden=!P.cuts[song.id];box.onclick=box._cutClick;exactEdited(box,song);return}
+  box._cutSig=sig;const fix=canFixWords();
+  const h=parts.map(pl=>`<div class="cutpart" data-pk="${esc(pl.pk)}"><div class="cutpt"><b>${esc(pl.label)}</b><button class="btn sm" data-auto="1"${pl.own?'':' hidden'}>↺ ${esc(T('autoCuts'))}</button></div>
+    <div class="cutrow"><textarea class="cuttx" spellcheck="${fix?'true':'false'}" aria-label="${esc(pl.label)}">${esc(partText(pl))}</textarea><div class="cutthumbs">${thumbs(pl)}</div></div></div>`).join('');
+  box.innerHTML=`<div class="cuts" style="grid-column:1/-1"><p class="hint">${esc(T('edHow'))}</p><p class="hint" style="margin-top:-4px">${fix?'✏️ '+esc(T('edFix')):'ⓘ '+esc(T('edFixNo'))}</p>${h}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn sm" id="cutReset"${P.cuts[song.id]?'':' hidden'}>↺ ${esc(T('resetCuts'))}</button><button class="btn sm gold" id="cutDone">${esc(T('cutsDone'))}</button></div></div>`;
+  $$('textarea.cuttx',box).forEach(fitTa);
+  const entry=pk=>{const c=P.cuts[song.id]||(P.cuts[song.id]={});c.p=c.p||{};c.s=c.s||{};if(c.b)delete c.b[pk];return c};
   const clearSizes=(c,pk)=>Object.keys(c.s||{}).filter(k=>k.startsWith(pk+'#')).forEach(k=>delete c.s[k]);
   const tidy=()=>{const c=P.cuts[song.id];if(!c)return;if(c.p)for(const k of Object.keys(c.p)){const e=c.p[k];if(!e.L&&!e.S)delete c.p[k]}
     if(c.b&&!Object.keys(c.b).length)delete c.b;if(c.s&&!Object.keys(c.s).length)delete c.s;if(c.p&&!Object.keys(c.p).length)delete c.p;if(!Object.keys(c).length)delete P.cuts[song.id]};
-  box.onclick=e=>{const t=e.target.closest('button');if(!t)return;
-    if(t.id==='cutDone'){PV.edit=false;drawPreview();return}
-    if(t.id==='cutReset'){delete P.cuts[song.id];cutsChanged(song.id);return}
-    const pk=(t.closest('.cutpart')||{}).dataset?t.closest('.cutpart').dataset.pk:null;if(pk==null)return;
-    if(t.dataset.auto){const c=P.cuts[song.id];if(c){if(c.p)delete c.p[pk];if(c.b)delete c.b[pk];clearSizes(c,pk);tidy()}cutsChanged(song.id);return}
-    if(t.dataset.sz){const c=P.cuts[song.id]||(P.cuts[song.id]={});c.s=c.s||{};const k=pk+'#'+t.dataset.p;const v=Math.max(50,Math.min(200,((c.s[k]||100)+ +t.dataset.sz)));if(v===100)delete c.s[k];else c.s[k]=v;tidy();cutsChanged(song.id);return}
-    EDITED=t.dataset.sz?{song:song.id,pk,p:+t.dataset.p}:{song:song.id,pk,q:+(t.dataset.nl||t.dataset.jl||t.dataset.cut||t.dataset.join)};
-    const {c,e:en,pl}=entry(pk);let L=pl.L.slice(),S=pl.S.slice();
-    if(t.dataset.nl){L.push(+t.dataset.nl);en.L=L.filter(i=>i>0);if(en.S==null){/* keep the slides as they look now */en.S=S.filter(i=>i>0)}}
-    else if(t.dataset.jl){const q=+t.dataset.jl;L=L.filter(i=>i!==q);S=S.filter(i=>i!==q);en.L=L.filter(i=>i>0);en.S=S.filter(i=>i>0)}
-    else if(t.dataset.cut){S.push(+t.dataset.cut);en.S=S.filter(i=>i>0);if(en.L==null&&L.join()!==pl.orig.join())en.L=L.filter(i=>i>0)}
-    else if(t.dataset.join){const q=+t.dataset.join;en.S=S.filter(i=>i>0&&i!==q);if(en.L==null&&L.join()!==pl.orig.join())en.L=L.filter(i=>i>0)}
-    else return;
-    if(en.L&&en.L.join()===pl.orig.filter(i=>i>0).join())en.L=null;
-    clearSizes(c,pk);tidy();cutsChanged(song.id);
+  const layoutOf=pk=>{const sg=D.songs[song.id];const bl=songBlocks(sg,it.setKey||sg.key);for(let bi=0;bi<bl.length;bi++){const pl=partLayout(sg,bl[bi],bi);if(pl.pk===pk)return pl}return null};
+  const apply=ta=>{const pk=ta.closest('.cutpart').dataset.pk;let pl=layoutOf(pk);if(!pl)return;
+    const nb=readBox(ta.value),ow=pl.toks.map(t=>t.w);
+    if(nb.words.join(' ')!==ow.join(' ')){
+      if(!canFixWords()){ta.classList.add('bad');toast(T('edFixNo'),6000);return}
+      if(!nb.words.length||!fixWords(D.songs[song.id],pl,nb.words)){ta.classList.add('bad');toast(T('fixFail'),6000);return}
+      pl=layoutOf(pk);if(!pl||pl.n!==nb.words.length){ta.classList.add('bad');return}
+      toast(T('fixSaved'))}
+    ta.classList.remove('bad');
+    const auto=[0,...autoBreaks(nb.L.length).map(i=>nb.L[i])],same=(x,y)=>x.join()===y.join();
+    const c=entry(pk),old=c.p[pk],oldS=old&&old.n===pl.n&&old.S?old.S:null;
+    const L=same(nb.L,pl.orig)?null:nb.L.filter(i=>i>0),S=same(nb.S,auto)?null:nb.S.filter(i=>i>0);
+    if(L||S)c.p[pk]={n:pl.n,L,S};else delete c.p[pk];
+    if(!same(nb.S,pl.S))clearSizes(c,pk);
+    /* the slide that changed gets the exact copy of the TV: the first line or slide break that moved */
+    const fd=(x,y)=>{for(let i=0;i<Math.max(x.length,y.length);i++)if(x[i]!==y[i])return Math.min(x[i]??1e9,y[i]??1e9);return 1e9};
+    let q=Math.min(fd(nb.L,pl.L),fd(nb.S,pl.S));if(q===1e9)q=wordAt(ta.value,ta.selectionStart);
+    EDITED={song:song.id,pk,q:Math.min(q,pl.n-1)};
+    tidy();cutsChanged(song.id)};
+  let tmr=null;
+  /* lines and slides: the TV follows within a moment; a changed word waits until typing stops (or you leave the box),
+     so a half-typed word is never sent to the team */
+  box.oninput=e=>{const ta=e.target.closest('textarea.cuttx');if(!ta)return;fitTa(ta);clearTimeout(tmr);
+    const pl=layoutOf(ta.closest('.cutpart').dataset.pk),words=pl&&readBox(ta.value).words.join(' ')!==pl.toks.map(t=>t.w).join(' ');
+    ta.classList.toggle('typing',!!words);tmr=setTimeout(()=>{tmr=null;ta.classList.remove('typing');apply(ta)},words?1600:350)};
+  box._cutBlur=e=>{const ta=e.target.closest&&e.target.closest('textarea.cuttx');if(ta&&tmr){clearTimeout(tmr);tmr=null;ta.classList.remove('typing');apply(ta)}};
+  if(!box._foOn){box._foOn=1;box.addEventListener('focusout',e=>{if(box._cutBlur)box._cutBlur(e)})}
+  box.onclick=box._cutClick=e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='cutDone'){const ta=box.querySelector('textarea:focus');if(ta){clearTimeout(tmr);apply(ta)}PV.edit=false;box._cutSig=null;drawPreview();return}
+    if(t.id==='cutReset'){delete P.cuts[song.id];box._cutSig=null;cutsChanged(song.id);return}
+    const pk=t.closest('.cutpart')?t.closest('.cutpart').dataset.pk:null;if(pk==null)return;
+    if(t.dataset.auto){const c=P.cuts[song.id];if(c){if(c.p)delete c.p[pk];if(c.b)delete c.b[pk];clearSizes(c,pk);tidy()}const ta=t.closest('.cutpart').querySelector('textarea');ta.blur();cutsChanged(song.id);return}
+    if(t.dataset.sz){const p=+t.dataset.p,d=+t.dataset.sz,c=P.cuts[song.id]||(P.cuts[song.id]={});c.s=c.s||{};const k=pk+'#'+p;const cur=c.s[k]||100;
+      const v=Math.max(50,Math.min(300,cur+d));const sl=PV.slides.find(z=>z.pk===pk&&z.part===p);
+      if(d>0&&sl&&!growsAt(sl,v)){toast(T('bigMax'));return}
+      if(v===100)delete c.s[k];else c.s[k]=v;tidy();EDITED={song:song.id,pk,p};cutsChanged(song.id);return}
   };
+  exactEdited(box,song);
 }
+function wordAt(v,pos){return readBox(String(v).slice(0,pos)).words.length}
+function fitTa(ta){ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px'}
+function exactEdited(box,song){const sl=PV.slides,w=EDITED;if(!w||w.song!==song.id)return;
+  const ed=sl.find(z=>z.pk===w.pk&&(w.p!=null?z.part===w.p:w.q>=z.ws&&w.q<z.we));if(!ed)return;
+  const c=$(`.cutsm[data-pk="${CSS.escape(ed.pk)}"][data-p="${ed.part}"]`,box);if(c)later(()=>{if(c.isConnected)exactTV(c,ed)})}
+/* would this slide get bigger on the TV at size v? (A+ stops when the words cannot grow any more) */
+function tvFont(sl,v){/* a fresh hidden screen each time: the TV drawing skips a screen it has already drawn */
+  const el=document.createElement('div');const w=TVSIZE.w>200?TVSIZE.w:1920,h=TVSIZE.h>200?TVSIZE.h:1080;
+  el.style.cssText=`position:fixed;left:-99999px;top:0;width:${w}px;height:${h}px;visibility:hidden;pointer-events:none`;document.body.appendChild(el);
+  try{A.drawScreen(el,{mode:'show',slide:{...sl,stage:undefined,size:v===100?undefined:v},theme:{...P.theme,trans:'cut'},logo:P.logo,name:P.name},{mute:true});
+    const all=el.querySelectorAll('.aw-txt'),tx=all[all.length-1];return tx?parseFloat(tx.style.fontSize)||0:0}finally{el.remove()}}
+function growsAt(sl,v){const now_=tvFont(sl,sl.size||100),then=tvFont(sl,v);return then>now_+0.5}
 /* a small copy of the TV for one slide (Preview, Live and the slide editor) */
 const THUMB_W=640;
 function thumbTheme(){const t={...P.theme,trans:'cut'};if(t.bg&&t.bg.type==='media'&&t.bg.video)t.bg={type:'preset',v:'night'};return t}
@@ -955,7 +1044,7 @@ function liveExact(box){const cur=LV&&LV.slides[LV.i];
 let EDITED=null;
 if(window.ResizeObserver){let w0='';const ro=new ResizeObserver(()=>{const w=['#pv','#lv'].map(q=>(document.querySelector(q)||{}).clientWidth).join();if(w!==w0){w0=w;scaleThumbs()}});['#pv','#lv'].forEach(q=>{const el=document.querySelector(q);if(el)ro.observe(el)})}
 function drawPreview(){
-  const box=$('#pv');box.onclick=null;
+  const box=$('#pv');box.onclick=null;if(!(PV&&PV.edit)){box.oninput=null;box._cutBlur=null;box._cutSig=null}
   const ec=$('#editCuts');if(ec){const isSong=!!(PV&&PV.item&&PV.item.type==='song'&&D.songs[PV.item.song]);ec.hidden=!isSong;ec.setAttribute('aria-pressed',!!(PV&&PV.edit));ec.classList.toggle('on',!!(isSong&&P.cuts[PV.item.song]))}
   $('#app').classList.toggle('editing',!!(PV&&PV.edit&&PV.item&&PV.item.type==='song'&&D.songs[PV.item.song]));
   if(PV&&PV.edit&&PV.item&&PV.item.type==='song'){const it=PV.item,s=D.songs[it.song]||{};$('#pvTitle').innerHTML=esc(itemTitle(it))+`<small>✂ ${esc(T('editCuts'))}</small>`;$('#goLive').disabled=!PV.slides.length;drawCuts(box);return}
