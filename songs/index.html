@@ -62,6 +62,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:10px 0}
 :root[data-theme=dark] .lang button,:root[data-theme=dark] .sync{color:#f4eee0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lang button:not([aria-pressed=true]),:root:not([data-theme=light]) .sync{color:#f4eee0}}
 .made{color:#2b2414;font-size:12px;opacity:.75;text-decoration:none;white-space:nowrap}
+@media(max-width:440px){.bt{display:none}.top .lang{display:none}.top{gap:8px}.top select#ws{max-width:52vw}}
 @media(max-width:620px){.made,.bt small{display:none}.top select#ws{max-width:34vw}.lang button{padding:0 8px}}
 /* tabs: bottom bar on phones, under the top bar on wide screens */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -164,6 +165,23 @@ label.chk.inl{margin:0;font-size:15px;color:var(--ink)}.rights{display:flex;flex
 @media(max-width:520px){.tabs a{font-size:11.5px;padding:8px 2px}}
 .small{font-size:13.5px}.pick li.rep{padding:10px}
 .trashlink{margin:12px 2px;font-size:15px}.trashlink a{color:var(--soft)}.trow{display:flex;align-items:center;gap:10px;padding:10px 14px}.trow .t{flex:1;display:flex;flex-direction:column;font-weight:600}.trow small{font-weight:400;color:var(--soft)}.remind{border-color:#c98a12}
+/* first-time setup guide */
+body.wzon{overflow:hidden}
+.wz{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:max(4vh,16px) 14px calc(24px + env(safe-area-inset-bottom))}
+.wzcard{position:relative;width:min(560px,100%);margin:auto 0;padding:18px 4px}
+.wzcard h1{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:8px 0 10px}.wzcard p{font-size:17px}
+.wzlogo svg{width:64px;height:64px}.wzlogo.big{font-size:56px}
+.wzskip{position:absolute;right:0;top:0;color:var(--soft)!important;font-weight:600;width:auto!important}
+.wzdots{display:flex;gap:6px;margin-bottom:8px}.wzdots span{width:26px;height:5px;border-radius:3px;background:var(--line)}.wzdots span.on{background:var(--acd)}
+.wzopts{display:grid;gap:10px;margin:16px 0}.wzopts.two{grid-template-columns:1fr 1fr}
+.wzopt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;cursor:pointer;min-height:58px;font-size:17px}
+.wzopt .ic{font-size:26px}.wzopt span:not(.ic){color:var(--soft);font-size:15px}.wzopt.sel{border-color:var(--acd);background:var(--hi);box-shadow:0 0 0 2px var(--acd) inset}
+.wznav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.btn.wide{width:100%;min-height:52px;font-size:17px}
+.wztips{padding-left:1.2em;font-size:17px}.wztips li{margin:10px 0}
+.moredet{margin:6px 0 12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}.moredet summary{cursor:pointer;font-weight:600;color:var(--acd);min-height:32px;display:flex;align-items:center}
+.moredet .eg{margin:10px 0 4px}
+.glbl{font-size:14px;color:var(--soft);font-weight:600;margin-right:2px}.tg.ghostt{border-style:dashed}
 /* dialog */
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(560px,94vw);padding:20px 22px;max-height:90vh}
 dialog.wide{width:min(760px,96vw)}dialog::backdrop{background:rgba(20,16,8,.55)}
@@ -203,15 +221,15 @@ noscript p{padding:20px}
   <div class="sp"></div>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-g="lang" data-lang="en">EN</button><button type="button" data-g="lang" data-lang="tl">TL</button></div>
   <details class="menu"><summary class="btn ghost sm" aria-label="Menu" style="border-color:rgba(43,36,20,.25)">⋯</summary><div class="mnu">
-    <button data-g="settings" data-t="settings">Settings</button><button data-g="backup" data-t="backup">Backup and restore</button>
+    <button data-g="langt">Tagalog</button><button data-g="mode">Switch to Full mode</button><button data-g="setup" data-t="setupGuide">Setup guide</button><button data-g="settings" data-t="settings">Settings</button><button data-g="backup" data-t="backup">Backup and restore</button>
     <a href="/guides/lyrics-and-chords-app/" data-t="guide">How to use</a><a href="/songs/terms/" data-t="terms">Terms of Use</a><a href="/">Dunong Agapay</a></div></details>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
 </header>
 <nav class="tabs" aria-label="Sections">
   <a href="#/songs" data-tab="songs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-t="songs">Songs</span></a>
-  <a href="#/sets" data-tab="sets"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-width="3"/></svg><span data-t="sets">Setlists</span></a>
-  <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1zM8 4h4v16H8zM14.5 4.6l3.4-.9 3.6 14.6-3.4.9z"/></svg><span data-t="lib">Library</span></a>
-  <a href="#/import" data-tab="import"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span data-t="imp">Import</span></a>
+  <a href="#/sets" data-tab="sets"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-width="3"/></svg><span data-t="sets">Lineups</span></a>
+  <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1zM8 4h4v16H8zM14.5 4.6l3.4-.9 3.6 14.6-3.4.9z"/></svg><span data-t="lib">Free songs</span></a>
+  <a href="#/import" data-tab="import"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span data-t="imp">From files</span></a>
   <a href="#/team" data-tab="team"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14c2 .6 3 3 3 6"/></svg><span data-t="teamTab">Team</span></a>
 </nav>
 <main id="v"><noscript><p>This app needs JavaScript turned on.</p></noscript></main>
@@ -223,7 +241,7 @@ noscript p{padding:20px}
   <p>Many cell groups and small Bible studies have no TV, only their phones. Instead of copying and pasting each song into Messenger, put your songs in Awitan once. (Awitan is a gathering where people sing together.) The worship team gets chord charts that change key in one tap, and the whole group gets a simple link to scroll the lyrics during worship.</p>
   <div class="cols">
   <div><h3>For singers and musicians</h3>
-  <ul><li>Chord charts with the chords right above the words</li><li>Transpose, capo, and chords as numbers (1 4 5)</li><li>Setlists with a different key for each song</li><li>Import PDF chord charts: the lyrics and chords are read for you, and the PDF stays attached</li><li>Import ChordPro files from SongBook Pro, OnSong and other apps, Word and Google Docs files, screenshots and photos, or paste a song with chords above the lyrics</li>
+  <ul><li>Chord charts with the chords right above the words</li><li>Transpose, capo, and chords as numbers (1 4 5)</li><li>Song lineups (setlists) with a different key for each song</li><li>Import PDF chord charts: the lyrics and chords are read for you, and the PDF stays attached</li><li>Import ChordPro files from SongBook Pro, OnSong and other apps, Word and Google Docs files, screenshots and photos, or paste a song with chords above the lyrics</li>
   <li>Write the chorus once and set the order (V1 C V2 C B C)</li>
   <li>Chord diagrams for guitar, ukulele and piano</li><li>One, two or three columns, fit to screen, auto-scroll and full screen</li><li>Sort and filter by title, artist, key and tag</li><li>The Awitan Library: free public domain hymns and songs shared with permission, added to your songs in one tap</li><li>Backup and restore, and download all songs as ChordPro</li></ul></div>
   <div><h3>For cell group members</h3>

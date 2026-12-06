@@ -13,118 +13,136 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 
 /* ---------------- language ---------------- */
 const TX={
-en:{songs:'Songs',sets:'Setlists',imp:'Import',team:'Team & sharing',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
+en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
  sortTitle:'Title A–Z',sortArtist:'Artist',sortKey:'Key',sortNew:'Recently edited',noSongs:'No songs yet. Add one, or import PDFs or ChordPro files.',noMatch:'No songs match.',
- count:n=>n+' song'+(n===1?'':'s'),back:'Back',edit:'Edit',transpose:'Transpose',capo:'Capo',size:'Text size',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics only',nums:'Numbers (1 4 5)',
- scroll:'Auto-scroll',full:'Full screen',addToSet:'Add to setlist',copyLyrics:'Copy lyrics',copyChart:'Copy chord chart',exportCho:'Download ChordPro',print:'Print or save as PDF',dup:'Duplicate',del:'Delete',
+ count:n=>n+' song'+(n===1?'':'s'),back:'Back',edit:'Edit',transpose:'Key',capo:'Capo',size:'Text size',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics only',nums:'Numbers (1 4 5)',
+ scroll:'Auto-scroll',full:'Full screen',addToSet:'Add to lineup',copyLyrics:'Copy lyrics',copyChart:'Copy chord chart',exportCho:'Download ChordPro',print:'Print or save as PDF',dup:'Duplicate',del:'Delete',
  chart:'Chart',pdf:'PDF',sounds:'sounds in',shapes:'chord shapes in',saveKey:'Make this the song key',
  title:'Title',artist:'Artist',key:'Key',tempo:'Tempo (BPM)',time:'Time',tags:'Tags',tagsP:'e.g. fast, communion, Tagalog',ccli:'CCLI song number',notes:'Notes',
- body:'Lyrics and chords',bodyH:'Put chords in square brackets right before the syllable: [G]Amazing [C]grace. Or paste chords on the line above the lyrics, and they will be moved into place. Put section names on their own line: Verse 1, Chorus, Bridge.',
+ body:'Lyrics and chords',bodyH:'Type each chord inside [ ] just before the word: [G]Amazing [C]grace. Or paste a song with the chords above the words, and they will be put in place for you. Write part names on their own line: Verse 1, Chorus, Bridge.',
  preview:'Preview',save:'Save',saveNext:'Save and next',cancel:'Cancel',section:'Section',insChord:'Chord',fixChords:'Place chords from the line above',transpAll:'Change the key of the chords',
- attach:'Attach a PDF',replacePdf:'Replace PDF',removePdf:'Remove PDF',newSet:'New setlist',noSets:'No setlists yet. Make one for this Sunday or your next cell group.',
- setName:'Setlist name',date:'Date',addSongs:'Add songs',play:'Play',share:'Share link',copyText:'Copy as text for Messenger',moveUp:'Move up',moveDown:'Move down',remove:'Remove',
+ attach:'Attach a PDF',replacePdf:'Replace PDF',removePdf:'Remove PDF',newSet:'New lineup',noSets:'No lineups yet. Make one for this Sunday or your next cell group.',
+ setName:'Lineup name',date:'Date',addSongs:'Add songs',play:'Start worship',share:'Send to group',copyText:'Copy as text for Messenger',moveUp:'Move up',moveDown:'Move down',remove:'Remove',
  pick:'Choose songs',done:'Done',songOf:(i,n)=>'Song '+i+' of '+n,prev:'Previous',next:'Next',fit:'Fit to screen',
- impT:'Import songs',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) from SongBook Pro, OnSong or other apps, text files, or a backup from this app. The lyrics and chords are read for you and placed in the editor so you can check them.',
+ impT:'Add songs from files',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) from SongBook Pro, OnSong or other apps, text files, or a backup from this app. The lyrics and chords are read for you and placed in the editor so you can check them.',
  choose:'Choose files',drop:'or drop files here',pasteT:'Paste a song',pasteP:'Copy a song from a website, Word or Messenger (chords above the lyrics are fine) and paste it here.',readPaste:'Read pasted song',
  perPage:'One file has many songs (one per page, or each song starts with a heading)',reading:'Reading…',impOf:(i,n,f)=>'Imported song '+i+' of '+n+' · '+f,noText:'No text was found in this PDF (it may be a scan). It was saved as a PDF-only song you can still open and show.',
- teamT:'Team link',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and setlists, and every change shows up for the others. No sign-up, no password.',
- makeTeam:'Make a team link',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and setlists on this device into the team',
+ teamT:'Team library',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and lineups, and every change shows up for the others. No sign-up, no password.',
+ makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
  join:'Join a team',joinP:'Paste the team link someone sent you.',joinBtn:'Join',yourTeam:'Your team link',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
  copy:'Copy',copied:'Copied',shareBtn:'Share',qr:'QR code',bookT:'Song book link (read-only)',bookP:'All your songs, lyrics only by default, for the whole church. Nobody can change anything with it.',
- makeLink:'Make the link',setLinks:'Setlist links',noLinks:'No setlist links yet. Open a setlist and tap Share link.',revoke:'Stop this link',revokeQ:'Stop this link? People who have it will not see the songs anymore.',
+ makeLink:'Make the link',setLinks:'Lineup links',noLinks:'No lineup links yet. Open a lineup and tap Share link.',revoke:'Stop this link',revokeQ:'Stop this link? People who have it will not see the songs anymore.',
  rekey:'Make a new team link',rekeyQ:'Make a new team link? The old link will stop working, so send the new one to your team.',leave:'Remove this team from this device',leaveQ:'Remove this team from this device? The songs stay with the team; open the team link again to get them back.',
- syncNow:'Sync now',synced:t=>'Synced '+t,syncing:'Syncing…',offline:'Offline. Changes are saved on this device and will sync later.',syncErr:'Could not reach the team server. Changes are saved on this device.',
- serverOff:'Team links are not turned on yet. Your songs are saved on this device. You can still share a setlist with a one-time link.',
+ syncNow:'Update now',synced:t=>'Up to date '+t,syncing:'Syncing…',offline:'Offline. Changes are saved on this device and will sync later.',syncErr:'Could not reach the team server. Changes are saved on this device.',
+ serverOff:'Team links are not turned on yet. Your songs are saved on this device. You can still share a lineup with a one-time link.',
  badLink:'This team link is not valid anymore. Ask your worship leader for the new link.',
  local:'My songs (this device)',ws:'Song library',
- liveT:'Share this setlist',liveP:'Send this link in your group chat. Members open it on their phones and scroll the lyrics during worship. No app, no sign-up.',
- liveLive:'This link stays the same. When you change the setlist or a song, everyone sees the change.',
- liveOnce:'This link holds the songs as they are now. If you change the setlist, send a new link.',makeOnce:'Make a one-time link',orTeam:'For a link that updates by itself, make a team link first.',
- openLive:'Open the link',settings:'Settings',backup:'Backup and restore',guide:'How to use',
- bkT:'Backup and restore',bkP:'Download all songs and setlists in one file. Keep it in Google Drive or send it to yourself in Messenger. Restore it on any device.',
+ liveT:'Send this lineup to your group',liveP:'Send this link in your group chat. Members open it on their phones and scroll the lyrics during worship. No app, no sign-up.',
+ liveLive:'This link stays the same. When you change the lineup or a song, everyone sees the change.',
+ liveOnce:'This link holds the songs as they are now. If you change the lineup, send a new link.',makeOnce:'Make a one-time link',orTeam:'For a link that updates by itself, make a team link first.',
+ openLive:'Open the link',settings:'Settings',backup:'Save a copy (backup)',guide:'How to use',
+ bkT:'Save a copy (backup)',bkP:'Download all songs and lineups in one file. Keep it in Google Drive or send it to yourself in Messenger. Restore it on any device.',
  bkDl:'Download backup',bkPdf:'Include PDFs (bigger file)',bkRestore:'Restore from a backup file',bkCho:'Download all as ChordPro (.zip)',
- restoreQ:(n,m)=>'This backup has '+n+' songs and '+m+' setlists. Add them to this library? Songs with the same ID are replaced only if the backup copy is newer.',restored:n=>n+' items restored.',
+ restoreQ:(n,m)=>'This backup has '+n+' songs and '+m+' lineups. Add them to this library? Songs with the same ID are replaced only if the backup copy is newer.',restored:n=>n+' items restored.',
  theme:'Theme',light:'Light',dark:'Dark',sys:'Same as device',font:'Font',chordColor:'Chord color',lang:'Language',
- delQ:t=>'Delete “'+t+'”?',delSetQ:t=>'Delete the setlist “'+t+'”?',saved:'Saved',noKey:'No key',untitled:'Untitled song',
- welcomeT:'Welcome to Awitan',welcomeP:'Your songs are saved on this device. To share one library with your worship team, make a team link. To send a setlist to your cell group, open a setlist and tap Share link.',
+ delQ:t=>'Delete “'+t+'”?',delSetQ:t=>'Delete the lineup “'+t+'”?',saved:'Saved',noKey:'No key',untitled:'Untitled song',
+ welcomeT:'Welcome to Awitan',welcomeP:'Your songs are saved on this device. To share one library with your worship team, make a team link. To send a lineup to your cell group, open a lineup and tap Share link.',
  welcomeGot:'Got it',samples:'Sample songs (public domain hymns) were added so you can try it.',
  install:'Install as app',offlineOk:'Works without internet after the first visit.',pdfOnly:'PDF only',openPdf:'Open PDF',pdfLoading:'Opening PDF…',pdfMissing:'This PDF is not on this device yet. Connect to the internet to download it from the team.',
  tooBig:'This PDF is bigger than 6 MB, so it was kept on this device only.',made:'Made by Dunong',speed:'Speed',
  sec:{verse:'Verse',chorus:'Chorus',pre:'Pre-chorus',bridge:'Bridge',intro:'Intro',outro:'Outro',tag:'Tag',inst:'Instrumental'},
  flow:'Order (optional)',flowP:'e.g. V1 C V2 C B C C',flowH:'Tap a section to add it. Leave empty to show the song as written. Cx2 repeats a section.',repeats:'Repeats as names',diag:'Diagrams',guitar:'Guitar',uke:'Ukulele',piano:'Piano',
- lead:'Lead',leadOn:'You are leading. Members with the setlist link follow your song and section. Tap a section name to show it to them.',leadOff:'Stopped leading.',leadNeed:'Leading needs a team link.',
+ lead:'Lead group',leadOn:'You are leading. Members with the lineup link follow your song and section. Tap a section name to show it to them.',leadOff:'Stopped leading.',leadNeed:'Leading needs a team link.',
  follow:'Follow the leader',following:'Following the worship leader',stopFollow:'Stop following',noLeader:'The leader is not leading right now.',
  gdocT:'Import from Google Docs or Google Sheets',gdocP:'Tap Share and choose “Anyone with the link”, then paste the link here. Or download it (Word .docx, or Excel .xlsx / .csv for a sheet) and import that file.',gdocBtn:'Import',
  ocrLoad:'Getting the text reader ready (first time only, about 7 MB)…',ocrRun:p=>'Reading the picture… '+p+'%',ocrNote:'Read from a picture. Check the chords and words, since some may be read wrong.',
  shareSong:'Share this song',shareSongT:'Share this song',shareSongP:'Send this link to another church, a musician or your group. They can view the song and add it to their own Awitan.',
- addLink:'Add these songs to my Awitan',addT:'Add shared songs',addP:n=>'This link has '+n+' song'+(n===1?'':'s')+'. Choose the ones to add to this library.',addSet:'Also make the setlist',addBtn:'Add songs',sharedBy:t=>'Shared by '+t,
+ addLink:'Add these songs to my Awitan',addT:'Add shared songs',addP:n=>'This link has '+n+' song'+(n===1?'':'s')+'. Choose the ones to add to this library.',addSet:'Also make the lineup',addBtn:'Add songs',sharedBy:t=>'Shared by '+t,
  terms:'Terms of Use',termsAgree:'By using Awitan, your church agrees to the',termsResp:'You decide what songs to add and share, and your church is responsible for having the right to use them.',
  report:'Report a problem',reportT:'Report a problem with this song',reportP:'Tell us what is wrong. Copyright owners can ask for a song or link to be taken down.',rReason:'Reason',rCopy:'I own the copyright and want it removed',rWrong:'Wrong lyrics or chords',rOther:'Something else',rDetails:'Details',rContact:'Your email or phone (optional, so we can reply)',rSend:'Send report',rSent:'Thank you. Your report was sent.',
  reportsT:'Reports',noReports:'No reports.',rmLib:'Remove from library',offLink:'Turn off this link',rDone:'Done',openIt:'Open',
- trashT:'Recently deleted',trashP:'Songs and setlists you delete stay here for 30 days. Restore them with one tap. In a team, deleted songs come back for everyone.',trashNone:'Nothing was deleted in the last 30 days.',restore:'Restore',restoredOne:t=>'Restored: '+t,daysLeft:n=>n+' day'+(n===1?'':'s')+' left',setlistW:'Setlist',
- bkXlsx:'Download as Excel / Google Sheets (.xlsx): songs and setlists',bkFiles:'Choose a backup file (.json, .xlsx or .csv)',restoreSets:n=>'Also restore '+n+' setlist'+(n===1?'':'s'),
+ mode:'Mode',simple:'Simple',full2:'Full',simpleD:'Only the buttons most people need. Best for pastors and cell group leaders.',fullD:'Every tool: capo, columns, chord diagrams, song order, auto-scroll and more. For musicians.',moreTools:'More tools',lessTools:'Fewer tools',moreDetails:'More details (capo, tempo, tags, song order, CCLI)',moreWays:'More ways to add songs (Google Docs, Google Sheets, backup)',setupGuide:'Setup guide',switchFull:'Switch to Full mode',switchSimple:'Switch to Simple mode',
+ wzSkip:'Skip setup',wzNext:'Next',wzBack:'Back',wzStart:'Start using Awitan',
+ wz0T:'Welcome to Awitan',wz0P:'Lyrics and chords for your worship team and cell group. Free, no sign-up, works even without internet. Choose your language.',
+ wz1T:'How will you use Awitan?',wzRoleTeam:'I lead worship or play in the worship team',wzRoleGroup:'I lead a cell group or Bible study',wzRoleMember:'I got a link from my church',wzRoleSolo:'Just for me, or just trying it',
+ wzMemT:'Open the link you received',wzMemP:'Members do not need to set anything up. Just tap the link your worship leader sent in your group chat. If you have it copied, paste it here.',wzMemBtn:'Open the link',
+ wz2T:'Simple or Full?',wz2P:'You can change this anytime in the menu (⋯).',
+ wz3T:'Keep your songs safe and shared',wz3P:'A team library keeps your church\'s songs online, so they are never lost with a phone, and everyone in your team sees the same songs. It works offline too, and updates when there is internet.',wzName:'Church or group name',wzNameP:'e.g. Zion Church Worship Team',wzMake:'Start our team library',wzHave:'I already have a team link',wzLater:'Not now (songs stay on this phone only)',wzLaterNote:'You can start a team library later in Team.',
+ wz4T:'Send the invite to your team',wz4P:'Send this link only to your singers and musicians. When they open it, they get the same songs on their phones.',wzSend:'Send via Messenger or other apps',
+ wz5T:'You are ready!',wzTipGroup:'Make a lineup for your next cell group, then tap “Send to group” and send the link in your group chat.',wzTipTeam:'Add your songs: tap “+ New song”, or bring in PDFs, Word files or screenshots from “From files”.',wzTipFree:'Free hymns are in “Free songs”. Add them to your songs with one tap.',wzTipIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”, so Awitan opens like an app and keeps your songs.',wzTipAndroid:'Tip: in Chrome, tap ⋮ then “Add to Home screen” so Awitan opens like an app.',
+ trashT:'Recently deleted',trashP:'Songs and lineups you delete stay here for 30 days. Restore them with one tap. In a team, deleted songs come back for everyone.',trashNone:'Nothing was deleted in the last 30 days.',restore:'Restore',restoredOne:t=>'Restored: '+t,daysLeft:n=>n+' day'+(n===1?'':'s')+' left',setlistW:'Lineup',
+ bkXlsx:'Download as Excel / Google Sheets (.xlsx): songs and lineups',bkFiles:'Choose a backup file (.json, .xlsx or .csv)',restoreSets:n=>'Also restore '+n+' lineup'+(n===1?'':'s'),
  remindT:'Back up your songs',remindP:n=>'This library has '+n+' songs and has not been backed up in a while. Download a backup and keep it in Google Drive or Messenger.',remindLater:'Later',
  sheetGet:'Get the Google Sheet',sheetP:'Your own copy of the Awitan Library in Google Sheets, with a tab for your church\'s songs. It fills in new library songs by itself.',libCsv:'Download as spreadsheet',
  sheetsT:'Spreadsheet (Google Sheets, Excel)',sheetsP:n=>'Found '+n+' song'+(n===1?'':'s')+' in the sheet.',sheetsUpd:n=>n+' of them are already in this library. Update them from the sheet',bkCsv:'Download as spreadsheet (.csv) for Google Sheets or Excel',noRows:'No songs were found. The sheet needs a "Title" column.',
- teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Free songs you can add to your own library: public domain hymns, and songs shared with the writer\'s permission. Copyrighted songs are listed with their details only.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' with lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Loading the library…',libOff:'Could not reach the library. Showing the copy saved on this device.',libNone:'The library is not available yet.',
+ teamTab:'Team',lib:'Free songs',libT:'Free Songs (Awitan Library)',libP:'Free songs you can add to your own library: public domain hymns, and songs shared with the writer\'s permission. Copyrighted songs are listed with their details only.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' with lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Loading the library…',libOff:'Could not reach the library. Showing the copy saved on this device.',libNone:'The library is not available yet.',
  allLangs:'All languages',withLy:'With lyrics only',addMine:'Add to my songs',added:'In my songs',updMine:'Update my copy',updAvail:'Updated',openMine:'Open my copy',addAll:'Add all songs with lyrics',addAllQ:n=>'Add '+n+' songs to this library?',addedN:n=>n+' songs added.',
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
  publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
  shotT:'Screenshot or photo',shotP:'Choose a screenshot or a clear photo of a song with chords. You can also paste a screenshot into the box below.',many:'One file has many songs (one per page, or each song starts with a heading)'},
-tl:{songs:'Songs',sets:'Setlists',imp:'Mag-import',team:'Team at pag-share',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
+tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
  sortTitle:'Title A–Z',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
- count:n=>n+' song'+(n===1?'':'s'),back:'Bumalik',edit:'I-edit',transpose:'Transpose',capo:'Capo',size:'Laki ng letra',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics lang',nums:'Numbers (1 4 5)',
- scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa setlist',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
+ count:n=>n+' song'+(n===1?'':'s'),back:'Bumalik',edit:'I-edit',transpose:'Key',capo:'Capo',size:'Laki ng letra',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics lang',nums:'Numbers (1 4 5)',
+ scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa lineup',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
  chart:'Chart',pdf:'PDF',sounds:'tunog sa',shapes:'chord shapes sa',saveKey:'Gawin itong key ng song',
  title:'Title',artist:'Artist',key:'Key',tempo:'Tempo (BPM)',time:'Time',tags:'Tags',tagsP:'hal. fast, communion, Tagalog',ccli:'CCLI song number',notes:'Notes',
- body:'Lyrics at chords',bodyH:'Ilagay ang chord sa loob ng [ ] bago ang pantig: [G]Amazing [C]grace. O i-paste ang chords sa linya sa itaas ng lyrics, at kusa silang ilalagay sa tamang puwesto. Isulat ang pangalan ng section sa sariling linya: Verse 1, Chorus, Bridge.',
+ body:'Lyrics at chords',bodyH:'I-type ang bawat chord sa loob ng [ ] bago ang salita: [G]Amazing [C]grace. O i-paste ang song na nasa itaas ng mga salita ang chords, at kusa silang ilalagay sa tamang puwesto. Isulat ang pangalan ng bahagi sa sariling linya: Verse 1, Chorus, Bridge.',
  preview:'Preview',save:'I-save',saveNext:'I-save at susunod',cancel:'Kanselahin',section:'Section',insChord:'Chord',fixChords:'Ilipat ang chords mula sa linya sa itaas',transpAll:'Palitan ang key ng chords',
- attach:'Mag-attach ng PDF',replacePdf:'Palitan ang PDF',removePdf:'Alisin ang PDF',newSet:'Bagong setlist',noSets:'Wala pang setlist. Gumawa para sa Linggo o sa susunod na cell group.',
- setName:'Pangalan ng setlist',date:'Petsa',addSongs:'Magdagdag ng songs',play:'Simulan',share:'I-share ang link',copyText:'Kopyahin bilang text para sa Messenger',moveUp:'Itaas',moveDown:'Ibaba',remove:'Alisin',
+ attach:'Mag-attach ng PDF',replacePdf:'Palitan ang PDF',removePdf:'Alisin ang PDF',newSet:'Bagong lineup',noSets:'Wala pang lineup. Gumawa para sa Linggo o sa susunod na cell group.',
+ setName:'Pangalan ng lineup',date:'Petsa',addSongs:'Magdagdag ng songs',play:'Simulan ang worship',share:'Ipadala sa grupo',copyText:'Kopyahin bilang text para sa Messenger',moveUp:'Itaas',moveDown:'Ibaba',remove:'Alisin',
  pick:'Pumili ng songs',done:'Tapos na',songOf:(i,n)=>'Song '+i+' sa '+n,prev:'Nakaraan',next:'Susunod',fit:'Ipagkasya sa screen',
- impT:'Mag-import ng songs',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) mula sa SongBook Pro, OnSong o ibang app, text files, o backup mula sa app na ito. Kusang babasahin ang lyrics at chords at ilalagay sa editor para ma-check mo.',
+ impT:'Magdagdag ng songs mula sa file',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) mula sa SongBook Pro, OnSong o ibang app, text files, o backup mula sa app na ito. Kusang babasahin ang lyrics at chords at ilalagay sa editor para ma-check mo.',
  choose:'Pumili ng files',drop:'o i-drop ang files dito',pasteT:'Mag-paste ng song',pasteP:'Kopyahin ang song mula sa website, Word o Messenger (puwede ang chords sa itaas ng lyrics) at i-paste dito.',readPaste:'Basahin ang na-paste na song',
  perPage:'Maraming song sa isang file (isa bawat page, o nagsisimula ang bawat song sa heading)',reading:'Binabasa…',impOf:(i,n,f)=>'Na-import na song '+i+' sa '+n+' · '+f,noText:'Walang text sa PDF na ito (baka scan ito). Na-save ito bilang PDF-only song na puwede pa ring buksan at ipakita.',
- teamT:'Team link',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at setlists, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
- makeTeam:'Gumawa ng team link',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at setlists na nasa device na ito',
+ teamT:'Team library',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at lineups, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
+ makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
  join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
  copy:'Kopyahin',copied:'Nakopya na',shareBtn:'I-share',qr:'QR code',bookT:'Song book link (basa lang)',bookP:'Lahat ng songs ninyo, lyrics lang sa simula, para sa buong church. Walang makakapagbago ng kahit ano gamit ito.',
- makeLink:'Gawin ang link',setLinks:'Setlist links',noLinks:'Wala pang setlist link. Magbukas ng setlist at i-tap ang I-share ang link.',revoke:'Itigil ang link',revokeQ:'Itigil ang link na ito? Hindi na makikita ng may hawak nito ang songs.',
+ makeLink:'Gawin ang link',setLinks:'Lineup links',noLinks:'Wala pang lineup link. Magbukas ng lineup at i-tap ang I-share ang link.',revoke:'Itigil ang link',revokeQ:'Itigil ang link na ito? Hindi na makikita ng may hawak nito ang songs.',
  rekey:'Gumawa ng bagong team link',rekeyQ:'Gumawa ng bagong team link? Hindi na gagana ang luma, kaya ipadala ang bago sa team.',leave:'Alisin ang team sa device na ito',leaveQ:'Alisin ang team sa device na ito? Nasa team pa rin ang songs; buksan ulit ang team link para makuha ulit sila.',
- syncNow:'I-sync ngayon',synced:t=>'Na-sync '+t,syncing:'Nagsi-sync…',offline:'Walang internet. Naka-save sa device ang changes at magsi-sync mamaya.',syncErr:'Hindi maabot ang team server. Naka-save sa device ang changes.',
- serverOff:'Hindi pa bukas ang team links. Naka-save ang songs mo sa device na ito. Puwede ka pa ring mag-share ng setlist gamit ang one-time link.',
+ syncNow:'I-update ngayon',synced:t=>'Updated '+t,syncing:'Nagsi-sync…',offline:'Walang internet. Naka-save sa device ang changes at magsi-sync mamaya.',syncErr:'Hindi maabot ang team server. Naka-save sa device ang changes.',
+ serverOff:'Hindi pa bukas ang team links. Naka-save ang songs mo sa device na ito. Puwede ka pa ring mag-share ng lineup gamit ang one-time link.',
  badLink:'Hindi na valid ang team link na ito. Hingin sa worship leader ang bagong link.',
  local:'Songs ko (device na ito)',ws:'Song library',
- liveT:'I-share ang setlist',liveP:'Ipadala ang link na ito sa group chat. Bubuksan ito ng members sa phone at isi-scroll ang lyrics habang nagwo-worship. Walang app, walang sign-up.',
- liveLive:'Hindi nagbabago ang link na ito. Kapag binago mo ang setlist o isang song, makikita ito ng lahat.',
- liveOnce:'Nasa link na ito ang songs kung ano sila ngayon. Kapag binago mo ang setlist, magpadala ng bagong link.',makeOnce:'Gumawa ng one-time link',orTeam:'Para sa link na kusang nag-a-update, gumawa muna ng team link.',
- openLive:'Buksan ang link',settings:'Settings',backup:'Backup at restore',guide:'Paano gamitin',
- bkT:'Backup at restore',bkP:'I-download ang lahat ng songs at setlists sa iisang file. Itago sa Google Drive o ipadala sa sarili sa Messenger. I-restore ito sa kahit anong device.',
+ liveT:'Ipadala ang lineup sa grupo',liveP:'Ipadala ang link na ito sa group chat. Bubuksan ito ng members sa phone at isi-scroll ang lyrics habang nagwo-worship. Walang app, walang sign-up.',
+ liveLive:'Hindi nagbabago ang link na ito. Kapag binago mo ang lineup o isang song, makikita ito ng lahat.',
+ liveOnce:'Nasa link na ito ang songs kung ano sila ngayon. Kapag binago mo ang lineup, magpadala ng bagong link.',makeOnce:'Gumawa ng one-time link',orTeam:'Para sa link na kusang nag-a-update, gumawa muna ng team link.',
+ openLive:'Buksan ang link',settings:'Settings',backup:'Mag-save ng kopya (backup)',guide:'Paano gamitin',
+ bkT:'Mag-save ng kopya (backup)',bkP:'I-download ang lahat ng songs at lineups sa iisang file. Itago sa Google Drive o ipadala sa sarili sa Messenger. I-restore ito sa kahit anong device.',
  bkDl:'I-download ang backup',bkPdf:'Isama ang PDFs (mas malaking file)',bkRestore:'Mag-restore mula sa backup file',bkCho:'I-download lahat bilang ChordPro (.zip)',
- restoreQ:(n,m)=>'May '+n+' songs at '+m+' setlists ang backup na ito. Idagdag sa library na ito? Papalitan lang ang song na may parehong ID kung mas bago ang nasa backup.',restored:n=>n+' na-restore.',
+ restoreQ:(n,m)=>'May '+n+' songs at '+m+' lineups ang backup na ito. Idagdag sa library na ito? Papalitan lang ang song na may parehong ID kung mas bago ang nasa backup.',restored:n=>n+' na-restore.',
  theme:'Theme',light:'Maliwanag',dark:'Madilim',sys:'Kapareho ng device',font:'Font',chordColor:'Kulay ng chords',lang:'Wika',
- delQ:t=>'Burahin ang “'+t+'”?',delSetQ:t=>'Burahin ang setlist na “'+t+'”?',saved:'Na-save na',noKey:'Walang key',untitled:'Walang title',
- welcomeT:'Welcome sa Awitan',welcomeP:'Naka-save ang songs mo sa device na ito. Para iisa ang library ng worship team, gumawa ng team link. Para ipadala ang setlist sa cell group, magbukas ng setlist at i-tap ang I-share ang link.',
+ delQ:t=>'Burahin ang “'+t+'”?',delSetQ:t=>'Burahin ang lineup na “'+t+'”?',saved:'Na-save na',noKey:'Walang key',untitled:'Walang title',
+ welcomeT:'Welcome sa Awitan',welcomeP:'Naka-save ang songs mo sa device na ito. Para iisa ang library ng worship team, gumawa ng team link. Para ipadala ang lineup sa cell group, magbukas ng lineup at i-tap ang I-share ang link.',
  welcomeGot:'Sige',samples:'May sample songs (public domain hymns) para masubukan mo.',
  install:'I-install bilang app',offlineOk:'Gumagana kahit walang internet pagkatapos ng unang bukas.',pdfOnly:'PDF lang',openPdf:'Buksan ang PDF',pdfLoading:'Binubuksan ang PDF…',pdfMissing:'Wala pa sa device na ito ang PDF. Mag-internet para ma-download ito mula sa team.',
  tooBig:'Lampas 6 MB ang PDF na ito, kaya sa device na ito lang ito naka-save.',made:'Made by Dunong',speed:'Bilis',
  sec:{verse:'Verse',chorus:'Chorus',pre:'Pre-chorus',bridge:'Bridge',intro:'Intro',outro:'Outro',tag:'Tag',inst:'Instrumental'},
  flow:'Ayos ng song (optional)',flowP:'hal. V1 C V2 C B C C',flowH:'I-tap ang section para idagdag. Iwanang blangko para ipakita ang song kung paano ito isinulat. Inuulit ng Cx2 ang section.',repeats:'Pangalan lang ng inuulit',diag:'Diagrams',guitar:'Gitara',uke:'Ukulele',piano:'Piano',
- lead:'Mag-lead',leadOn:'Ikaw ang nagli-lead. Susunod sa song at section mo ang members na may setlist link. I-tap ang pangalan ng section para ipakita ito sa kanila.',leadOff:'Tumigil na sa pag-lead.',leadNeed:'Kailangan ng team link para mag-lead.',
+ lead:'I-lead ang grupo',leadOn:'Ikaw ang nagli-lead. Susunod sa song at section mo ang members na may lineup link. I-tap ang pangalan ng section para ipakita ito sa kanila.',leadOff:'Tumigil na sa pag-lead.',leadNeed:'Kailangan ng team link para mag-lead.',
  follow:'Sundan ang leader',following:'Sinusundan ang worship leader',stopFollow:'Huwag nang sundan',noLeader:'Hindi nagli-lead ang leader ngayon.',
  gdocT:'Mag-import mula sa Google Docs o Google Sheets',gdocP:'I-tap ang Share at piliin ang “Anyone with the link”, tapos i-paste dito ang link. O i-download ito (Word .docx, o Excel .xlsx / .csv para sa sheet) at i-import ang file.',gdocBtn:'I-import',
  ocrLoad:'Inihahanda ang pambasa ng text (sa unang beses lang, mga 7 MB)…',ocrRun:p=>'Binabasa ang larawan… '+p+'%',ocrNote:'Binasa mula sa larawan. I-check ang chords at mga salita, dahil may ilang puwedeng mali ang basa.',
  shareSong:'I-share ang song',shareSongT:'I-share ang song na ito',shareSongP:'Ipadala ang link na ito sa ibang church, musician o grupo. Makikita nila ang song at puwede nila itong idagdag sa sarili nilang Awitan.',
- addLink:'Idagdag ang songs na ito sa Awitan ko',addT:'Magdagdag ng shared songs',addP:n=>'May '+n+' song'+(n===1?'':'s')+' sa link na ito. Piliin ang idadagdag sa library na ito.',addSet:'Gawin ding setlist',addBtn:'Idagdag ang songs',sharedBy:t=>'Ibinahagi ng '+t,
+ addLink:'Idagdag ang songs na ito sa Awitan ko',addT:'Magdagdag ng shared songs',addP:n=>'May '+n+' song'+(n===1?'':'s')+' sa link na ito. Piliin ang idadagdag sa library na ito.',addSet:'Gawin ding lineup',addBtn:'Idagdag ang songs',sharedBy:t=>'Ibinahagi ng '+t,
  terms:'Terms of Use',termsAgree:'Sa paggamit ng Awitan, sumasang-ayon ang church ninyo sa',termsResp:'Kayo ang magpapasya kung anong songs ang idadagdag at ishe-share, at responsibilidad ng church ninyo na may karapatan kayong gamitin ang mga ito.',
  report:'Mag-report ng problema',reportT:'Mag-report ng problema sa song na ito',reportP:'Sabihin sa amin kung ano ang mali. Puwedeng ipatanggal ng copyright owner ang song o link.',rReason:'Dahilan',rCopy:'Ako ang may copyright at gusto kong ipatanggal ito',rWrong:'Mali ang lyrics o chords',rOther:'Iba pa',rDetails:'Detalye',rContact:'Email o phone mo (optional, para makasagot kami)',rSend:'Ipadala ang report',rSent:'Salamat. Naipadala na ang report mo.',
  reportsT:'Reports',noReports:'Walang report.',rmLib:'Alisin sa library',offLink:'Patayin ang link na ito',rDone:'Tapos na',openIt:'Buksan',
- trashT:'Kamakailang binura',trashP:'Nandito ang songs at setlists na binura mo sa loob ng 30 araw. I-restore sila sa isang tap. Sa team, babalik ang song para sa lahat.',trashNone:'Walang binura sa nakaraang 30 araw.',restore:'I-restore',restoredOne:t=>'Na-restore: '+t,daysLeft:n=>n+' araw na lang',setlistW:'Setlist',
- bkXlsx:'I-download bilang Excel / Google Sheets (.xlsx): songs at setlists',bkFiles:'Pumili ng backup file (.json, .xlsx o .csv)',restoreSets:n=>'I-restore din ang '+n+' setlist'+(n===1?'':'s'),
+ mode:'Mode',simple:'Simple',full2:'Full',simpleD:'Ang buttons lang na kailangan ng karamihan. Para sa pastors at cell group leaders.',fullD:'Lahat ng tools: capo, columns, chord diagrams, ayos ng song, auto-scroll at iba pa. Para sa musicians.',moreTools:'Iba pang tools',lessTools:'Mas kaunting tools',moreDetails:'Iba pang detalye (capo, tempo, tags, ayos ng song, CCLI)',moreWays:'Iba pang paraan (Google Docs, Google Sheets, backup)',setupGuide:'Setup guide',switchFull:'Lumipat sa Full mode',switchSimple:'Lumipat sa Simple mode',
+ wzSkip:'Laktawan',wzNext:'Susunod',wzBack:'Bumalik',wzStart:'Simulang gamitin ang Awitan',
+ wz0T:'Welcome sa Awitan',wz0P:'Lyrics at chords para sa worship team at cell group ninyo. Libre, walang sign-up, gumagana kahit walang internet. Piliin ang wika.',
+ wz1T:'Paano mo gagamitin ang Awitan?',wzRoleTeam:'Nagli-lead ako ng worship o tumutugtog sa worship team',wzRoleGroup:'Nagli-lead ako ng cell group o Bible study',wzRoleMember:'May link na ipinadala sa akin ang church',wzRoleSolo:'Para sa akin lang, o susubukan ko lang',
+ wzMemT:'Buksan ang link na natanggap mo',wzMemP:'Walang kailangang i-setup ang members. I-tap lang ang link na ipinadala ng worship leader sa group chat. Kung nakopya mo ito, i-paste dito.',wzMemBtn:'Buksan ang link',
+ wz2T:'Simple o Full?',wz2P:'Puwede itong palitan anumang oras sa menu (⋯).',
+ wz3T:'Panatilihing ligtas at sama-sama ang songs',wz3P:'Sa team library, naka-save online ang songs ng church ninyo, kaya hindi mawawala kahit mawala ang phone, at pare-pareho ang songs ng buong team. Gumagana rin ito kahit walang internet, at nag-a-update kapag may internet.',wzName:'Pangalan ng church o grupo',wzNameP:'hal. Zion Church Worship Team',wzMake:'Simulan ang team library namin',wzHave:'May team link na ako',wzLater:'Mamaya na (sa phone na ito lang ang songs)',wzLaterNote:'Puwedeng simulan ang team library mamaya sa Team.',
+ wz4T:'Ipadala ang invite sa team',wz4P:'Sa singers at musicians lang ipadala ang link na ito. Kapag binuksan nila ito, pareho na ang songs sa phones nila.',wzSend:'Ipadala sa Messenger o ibang app',
+ wz5T:'Handa ka na!',wzTipGroup:'Gumawa ng lineup para sa susunod na cell group, tapos i-tap ang “Ipadala sa grupo” at ipadala ang link sa group chat.',wzTipTeam:'Idagdag ang songs: i-tap ang “+ Bagong song”, o mag-import ng PDF, Word o screenshot mula sa “Mula sa file”.',wzTipFree:'Nasa “Libreng songs” ang libreng hymns. Idagdag sila sa songs mo sa isang tap.',wzTipIos:'Sa iPhone o iPad: i-tap ang Share, tapos “Add to Home Screen”, para bumukas ang Awitan na parang app at hindi mawala ang songs.',wzTipAndroid:'Tip: sa Chrome, i-tap ang ⋮ tapos “Add to Home screen” para bumukas ang Awitan na parang app.',
+ trashT:'Kamakailang binura',trashP:'Nandito ang songs at lineups na binura mo sa loob ng 30 araw. I-restore sila sa isang tap. Sa team, babalik ang song para sa lahat.',trashNone:'Walang binura sa nakaraang 30 araw.',restore:'I-restore',restoredOne:t=>'Na-restore: '+t,daysLeft:n=>n+' araw na lang',setlistW:'Lineup',
+ bkXlsx:'I-download bilang Excel / Google Sheets (.xlsx): songs at lineups',bkFiles:'Pumili ng backup file (.json, .xlsx o .csv)',restoreSets:n=>'I-restore din ang '+n+' lineup'+(n===1?'':'s'),
  remindT:'Mag-backup ng songs',remindP:n=>'May '+n+' songs ang library na ito at matagal nang hindi naba-backup. Mag-download ng backup at itago sa Google Drive o Messenger.',remindLater:'Mamaya na',
  sheetGet:'Kunin ang Google Sheet',sheetP:'Sariling kopya mo ng Awitan Library sa Google Sheets, may tab para sa songs ng church ninyo. Kusa itong nadadagdagan ng bagong library songs.',libCsv:'I-download bilang spreadsheet',
  sheetsT:'Spreadsheet (Google Sheets, Excel)',sheetsP:n=>'May '+n+' song'+(n===1?'':'s')+' sa sheet.',sheetsUpd:n=>n+' sa mga ito ay nasa library na. I-update sila mula sa sheet',bkCsv:'I-download bilang spreadsheet (.csv) para sa Google Sheets o Excel',noRows:'Walang nakitang song. Kailangan ng sheet ang column na "Title".',
- teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Libreng songs na puwedeng idagdag sa sarili mong library: public domain hymns, at songs na ibinahagi nang may pahintulot ng sumulat. Details lang ang nakalista para sa copyrighted songs.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' may lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Kinukuha ang library…',libOff:'Hindi maabot ang library. Ang kopyang naka-save sa device na ito ang ipinapakita.',libNone:'Hindi pa bukas ang library.',
+ teamTab:'Team',lib:'Libreng songs',libT:'Libreng Songs (Awitan Library)',libP:'Libreng songs na puwedeng idagdag sa sarili mong library: public domain hymns, at songs na ibinahagi nang may pahintulot ng sumulat. Details lang ang nakalista para sa copyrighted songs.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' may lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Kinukuha ang library…',libOff:'Hindi maabot ang library. Ang kopyang naka-save sa device na ito ang ipinapakita.',libNone:'Hindi pa bukas ang library.',
  allLangs:'Lahat ng wika',withLy:'May lyrics lang',addMine:'Idagdag sa songs ko',added:'Nasa songs ko',updMine:'I-update ang kopya ko',updAvail:'May update',openMine:'Buksan ang kopya ko',addAll:'Idagdag lahat ng songs na may lyrics',addAllQ:n=>'Idagdag ang '+n+' songs sa library na ito?',addedN:n=>n+' songs ang naidagdag.',
  rPd:'Public domain',rOwn:'Sariling song ng church',rPerm:'May pahintulot',rDet:'Details lang',detNote:'Wala ang lyrics dahil copyrighted ang song na ito. Idagdag ang lyrics sa sarili ninyong library, sakop ng license ng church ninyo (halimbawa CCLI).',
  publish:'I-publish sa Awitan Library',unpublish:'Alisin sa Awitan Library',pubT:'I-publish sa Awitan Library',pubP:'Makikita at mada-download ng kahit sino ang songs sa library. Lyrics lang na puwedeng ibahagi ang i-publish.',rights:'Karapatan',lang2:'Wika',credit:'Credit line (optional)',creditP:'hal. Words and music by Juan dela Cruz. Used with permission.',pubOk:'Kinukumpirma kong puwedeng ibahagi sa publiko ang lyrics na ito.',published:'Na-publish sa library.',unpublished:'Inalis sa library.',teamId:'Team ID',
@@ -153,12 +171,12 @@ async function exportXlsx(){
       return typeof v==='number'?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData></worksheet>`;
   const songs=live(D.songs).sort(songSort);
   const songRows=[SCOLS,...songs.map(s=>[s.id,s.title,s.artist,s.key,s.capo||'',s.tempo,s.time,s.tags,s.lang||'',s.ccli,s.flow||'','',s.body,s.notes,new Date(s.updated||now()).toISOString().slice(0,10)])];
-  const setRows=[['Setlist','Date','Position','Song ID','Song name','Key','Note','Setlist ID']];
+  const setRows=[['Lineup','Date','Position','Song ID','Song name','Key','Note','Lineup ID']];
   for(const st of live(D.sets).sort((a,b)=>(b.date||'').localeCompare(a.date||'')))(st.items||[]).forEach((it,i)=>{const sg=D.songs[it.song];if(!sg||sg.deleted)return;setRows.push([st.name||'',st.date||'',i+1,it.song,sg.title,it.key||sg.key||'',it.note||'',st.id])});
   const z=new JSZip();
   z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
   z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
-  z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Songs" sheetId="1" r:id="rId1"/><sheet name="Setlists" sheetId="2" r:id="rId2"/></sheets></workbook>');
+  z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Songs" sheetId="1" r:id="rId1"/><sheet name="Lineups" sheetId="2" r:id="rId2"/></sheets></workbook>');
   z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
   z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3C786"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
   z.file('xl/worksheets/sheet1.xml',sheet(songRows,[12,30,24,7,6,8,7,20,11,11,18,20,60,30,12],12));
@@ -240,9 +258,62 @@ function publishDialog(id){
     try{const lid=s.libId||s.id;await api('/api/t/'+w.team.id+'/lib',{method:'POST',body:{song:{...s,id:lid},rights,lang:$('#pl2').value,credit:$('#pc').value}});
       s.libId=lid;s.libPub=true;touch('song',id);closeModal();toast(T('published'));LIB=null;render()}catch(err){toast(err.message,6000)}};
 }
+
+/* ---------------- first-time setup guide ---------------- */
+function setupWizard(){
+  let step=0,role='team',made=null;const box=document.createElement('div');box.className='wz';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');document.body.appendChild(box);
+  document.body.classList.add('wzon');
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const finish=()=>{P.setupDone=1;P.welcome=false;saveP();box.remove();document.body.classList.remove('wzon');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    renderHeader();go(role==='group'?'#/sets':'#/songs');render()};
+  const steps=['lang','role','mode','team','invite','done'];
+  const dots=()=>`<div class="wzdots">${[0,1,2,3,4].map(i=>`<span${i<=Math.min(step,4)?' class="on"':''}></span>`).join('')}</div>`;
+  const nav=(next=true,back=true)=>`<div class="wznav">${back&&step>0?`<button class="btn ghost" data-w="back">‹ ${T('wzBack')}</button>`:'<span></span>'}${next?`<button class="btn" data-w="next">${T('wzNext')} ›</button>`:''}</div>`;
+  const draw=()=>{const k=steps[step];let h='';
+    if(k==='lang')h=`<div class="wzlogo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2b2414"/><path d="M12 22.5V9l11-2.5v13" fill="none" stroke="#e3c786" stroke-width="2.4" stroke-linejoin="round"/><circle cx="9.5" cy="22.5" r="3" fill="#e3c786"/><circle cx="20.5" cy="20" r="3" fill="#e3c786"/></svg></div>
+      <h1>${T('wz0T')}</h1><p>${T('wz0P')}</p><div class="wzopts two"><button class="wzopt${LANG==='en'?' sel':''}" data-lang="en"><b>English</b></button><button class="wzopt${LANG==='tl'?' sel':''}" data-lang="tl"><b>Tagalog</b></button></div>${nav(true,false)}`;
+    if(k==='role')h=`${dots()}<h1>${T('wz1T')}</h1><div class="wzopts">${[['team','🎸',T('wzRoleTeam')],['group','🙏',T('wzRoleGroup')],['member','📱',T('wzRoleMember')],['solo','🎵',T('wzRoleSolo')]].map(([r,ic,t])=>`<button class="wzopt${role===r?' sel':''}" data-role="${r}"><span class="ic">${ic}</span><b>${esc(t)}</b></button>`).join('')}</div>${nav()}`;
+    if(k==='member')h=`${dots()}<h1>${T('wzMemT')}</h1><p>${T('wzMemP')}</p><input id="wzl" type="url" placeholder="https://agapay.dunong.org/songs/…"><div class="wznav"><button class="btn ghost" data-w="back">‹ ${T('wzBack')}</button><button class="btn" data-w="openlink">${T('wzMemBtn')}</button></div><p><button class="lnk" data-w="finish">${T('wzSkip')}</button></p>`;
+    if(k==='mode')h=`${dots()}<h1>${T('wz2T')}</h1><div class="wzopts">${[['simple',T('simple'),T('simpleD')],['full',T('full2'),T('fullD')]].map(([m,t,d])=>`<button class="wzopt${P.mode===m?' sel':''}" data-mode="${m}"><b>${t}${m==='simple'?' ✓':''}</b><span>${d}</span></button>`).join('')}</div><p class="soft">${T('wz2P')}</p>${nav()}`;
+    if(k==='team')h=`${dots()}<h1>${T('wz3T')}</h1><p>${T('wz3P')}</p>
+      <label>${T('wzName')}<input id="wzn" maxlength="80" placeholder="${esc(T('wzNameP'))}"></label>
+      <p><button class="btn wide" data-w="make">${T('wzMake')}</button></p><p id="wzst" class="soft" aria-live="polite"></p>
+      <details class="moredet"><summary>${T('wzHave')}</summary><div class="linkbox"><input id="wzj" placeholder="${SITE}/songs/#join=…"><button class="btn ghost" data-w="join">${T('joinBtn')}</button></div></details>
+      <div class="wznav"><button class="btn ghost" data-w="back">‹ ${T('wzBack')}</button><button class="lnk" data-w="later">${T('wzLater')}</button></div>`;
+    if(k==='invite'){const link=teamLink(wsMeta());h=`${dots()}<h1>${T('wz4T')}</h1><p>${T('wz4P')}</p><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn ghost" data-w="copy">${T('copy')}</button></div><p><button class="btn wide" data-w="send">📤 ${T('wzSend')}</button></p><p class="warn">${T('teamWarn')}</p>${nav(true,false)}`}
+    if(k==='done'){const tips=[role==='group'?T('wzTipGroup'):T('wzTipTeam'),T('wzTipFree')];if(!standalone)tips.push(ios?T('wzTipIos'):T('wzTipAndroid'));if(!made&&!wsMeta().team)tips.push(T('wzLaterNote'));
+      h=`<div class="wzlogo big">🎉</div><h1>${T('wz5T')}</h1><ul class="wztips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p><button class="btn wide" data-w="finish">${T('wzStart')}</button></p>`}
+    box.innerHTML=`<div class="wzcard">${k!=='done'?`<button class="wzskip lnk" data-w="finish">${T('wzSkip')}</button>`:''}${h}</div>`;
+    const f=$('input',box);if(f&&k!=='invite')setTimeout(()=>f.focus(),60);
+  };
+  box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.lang){setLang(b.dataset.lang);draw();return}
+    if(b.dataset.role){role=b.dataset.role;draw();return}
+    if(b.dataset.mode){P.mode=b.dataset.mode;saveP();draw();return}
+    const w=b.dataset.w;
+    if(w==='finish')return finish();
+    if(w==='back'){step=steps[step]==='member'?1:Math.max(0,step-1);if(steps[step]==='invite')step--;draw();return}
+    if(w==='next'){if(steps[step]==='role'&&role==='member'){steps.splice(2,0,'member');step=2;draw();steps.splice(2,1);return}
+      step++;if(steps[step]==='team'&&wsMeta().team)step+=2;if(steps[step]==='invite'&&!made)step++;draw();return}
+    if(w==='openlink'){const u=($('#wzl')||{}).value||'';const m=/join=([A-Za-z0-9]+\.[A-Za-z0-9]+)/.exec(u);
+      if(m){finish();joinFromHash(m[1]);return}if(/\/songs\/live\//.test(u)){location.href=u.replace(/^https?:\/\/[^/]+/,'');return}toast(T('badLink'));return}
+    if(w==='later'){step=steps.indexOf('done');draw();return}
+    if(w==='join'){const m=/join=([A-Za-z0-9]+\.[A-Za-z0-9]+)/.exec($('#wzj').value);if(!m){toast(T('badLink'));return}await joinFromHash(m[1]);step=steps.indexOf('done');draw();return}
+    if(w==='make'){const name=$('#wzn').value.trim();if(!name){$('#wzn').focus();return}$('#wzst').textContent='…';b.disabled=true;
+      try{const r=await api('/api/teams',{method:'POST',body:{name},noAuth:true});await persistNow();
+        const copy=JSON.parse(JSON.stringify(D));const nw={id:'t-'+r.id,name:r.name,team:{id:r.id,key:r.key}};WSL.push(nw);CUR=nw.id;saveWSL();
+        D={songs:{},sets:{},files:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
+        for(const k2 of ['songs','sets','files'])for(const [id,x] of Object.entries(copy[k2])){if(x.deleted)continue;D[k2][id]={...x,updated:now()};if(k2==='files')D[k2][id].up=false;D.dirty[(k2==='songs'?'song':k2==='sets'?'set':'file')+':'+id]=1}
+        await persistNow();made=nw;sync();step=steps.indexOf('invite');draw()}
+      catch(err){b.disabled=false;$('#wzst').textContent=/fetch|network|Failed/i.test(err.message)?T('serverOff'):err.message}return}
+    if(w==='copy'){copyText(teamLink(wsMeta()));return}
+    if(w==='send'){shareLink(teamLink(wsMeta()),wsMeta().name||'Awitan');return}
+  };
+  draw();
+}
 /* ---------------- settings ---------------- */
 const PKEY='songs-prefs';
-let P={size:20,cols:'auto',chords:true,nums:false,compact:false,diag:false,inst:'guitar',theme:'sys',font:'sans',chordColor:'#b5501b',welcome:true,speed:30,fit:false,sort:'title'};
+let P={mode:'simple',size:20,cols:'auto',chords:true,nums:false,compact:false,diag:false,inst:'guitar',theme:'sys',font:'sans',chordColor:'#b5501b',welcome:true,speed:30,fit:false,sort:'title'};
 try{Object.assign(P,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
 function applyTheme(){const r=document.documentElement;r.dataset.theme=P.theme==='sys'?'':P.theme;r.style.setProperty('--chord',P.chordColor);r.dataset.font=P.font}
@@ -346,7 +417,7 @@ I in my [E7]Savior am [A]happy and [A7]blest
 [G]Filled with His [D]goodness, [A7]lost in His [D]love
 `}];
   S.forEach((s,i)=>{const id=uid();D.songs[id]={id,capo:0,ccli:'',notes:'',file:'',created:now()-i,updated:now()-i,...s};D.dirty['song:'+id]=1});
-  const sid=uid();D.sets[sid]={id:sid,name:LANG==='tl'?'Sample setlist':'Sample setlist',date:nextSunday(),items:Object.keys(D.songs).map(k=>({song:k,key:'',note:''})),updated:now()};D.dirty['set:'+sid]=1;
+  const sid=uid();D.sets[sid]={id:sid,name:'Sample lineup',date:nextSunday(),items:Object.keys(D.songs).map(k=>({song:k,key:'',note:''})),updated:now()};D.dirty['set:'+sid]=1;
 }
 
 /* ---------------- sync with the team server ---------------- */
@@ -475,6 +546,8 @@ function rerenderSoft(){const a=route[0];if(['songs','sets','set','song','team',
 function renderHeader(){
   const sel=$('#ws');sel.innerHTML=WSL.map(w=>`<option value="${esc(w.id)}"${w.id===CUR?' selected':''}>${esc(wsName(w))}</option>`).join('');
   $$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  const mb=$('[data-g=mode]');if(mb)mb.textContent=simple()?T('switchFull'):T('switchSimple');
+  const lb=$('[data-g=langt]');if(lb)lb.textContent=LANG==='tl'?'🌐 English':'🌐 Tagalog';
   $$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
   document.documentElement.lang=LANG==='tl'?'fil':'en';
@@ -546,8 +619,16 @@ function sheetHTML(s,st,capo,opts={}){
   <div class="sheet" style="--fs:${P.size}px">${html}${s.notes&&!opts.noMeta?`<p class="notes">${esc(s.notes).replace(/\n/g,'<br>')}</p>`:''}</div>`;
 }
 function colsClass(){return P.cols==='auto'?'cauto':'c'+P.cols}
+let TOOLSOPEN=false;
+const simple=()=>P.mode==='simple';
 function toolsHTML(s,st,capo){
   const k=s.key?C.transposeKey(s.key,st):(st?(st>0?'+':'')+st:'0');
+  if(simple()&&!TOOLSOPEN)return `<div class="tools" role="toolbar">
+    <div class="grp" aria-label="${T('transpose')}"><span class="glbl">${T('key')}</span><button class="ib" data-act="tr" data-d="-1" aria-label="${T('transpose')} −1">♭</button><span class="kv">${esc(k)}</span><button class="ib" data-act="tr" data-d="1" aria-label="${T('transpose')} +1">♯</button></div>
+    <div class="grp" aria-label="${T('size')}"><button class="ib" data-act="sz" data-d="-2" aria-label="A−">A−</button><button class="ib" data-act="sz" data-d="2" aria-label="A+">A+</button></div>
+    <button class="tg" data-act="chords" aria-pressed="${P.chords}">${T('chords')}</button>
+    <button class="ib" data-act="full" aria-label="${T('full')}" title="${T('full')}">⛶</button>
+    <button class="tg ghostt" data-act="moretools">⋯ ${T('moreTools')}</button></div>`;
   return `<div class="tools" role="toolbar">
     <div class="grp" aria-label="${T('transpose')}"><button class="ib" data-act="tr" data-d="-1" aria-label="${T('transpose')} −1">♭</button><span class="kv" title="${T('key')}">${esc(k)}</span><button class="ib" data-act="tr" data-d="1" aria-label="${T('transpose')} +1">♯</button></div>
     <label class="grp sm">${T('capo')} <select data-act="capo">${[0,1,2,3,4,5,6,7].map(n=>`<option${n===capo?' selected':''}>${n}</option>`).join('')}</select></label>
@@ -559,6 +640,7 @@ function toolsHTML(s,st,capo){
     <button class="tg" data-act="compact" aria-pressed="${P.compact}" title="${T('repeats')}">↺ ${T('repeats')}</button>
     <button class="tg" data-act="scroll" aria-pressed="false">▶ ${T('scroll')}</button>
     <button class="ib" data-act="full" aria-label="${T('full')}" title="${T('full')}">⛶</button>
+    ${simple()?`<button class="tg ghostt" data-act="moretools">${T('lessTools')}</button>`:''}
   </div>`;
 }
 function viewSong(v,id){
@@ -571,9 +653,9 @@ function viewSong(v,id){
       <details class="menu"><summary class="btn ghost sm" aria-label="More">⋯</summary><div class="mnu">
         <button data-act="addset">${T('addToSet')}</button><button data-act="sharesong">🔗 ${T('shareSong')}</button>
         ${st?`<button data-act="savekey">${T('saveKey')}</button>`:''}
-        <button data-act="copyly">${T('copyLyrics')}</button><button data-act="copych">${T('copyChart')}</button>
-        <button data-act="cho">${T('exportCho')}</button><button data-act="print">${T('print')}</button>
-        <button data-act="dup">${T('dup')}</button>${CURATOR[CUR]?`<button data-act="pub">📚 ${T('publish')}</button>${s.libPub?`<button data-act="unpub">${T('unpublish')}</button>`:''}`:''}<button data-act="del" class="danger">${T('del')}</button></div></details></div>
+        <button data-act="copyly">${T('copyLyrics')}</button>${simple()?'':`<button data-act="copych">${T('copyChart')}</button>`}
+        ${simple()?'':`<button data-act="cho">${T('exportCho')}</button>`}<button data-act="print">${T('print')}</button>
+        ${simple()?'':`<button data-act="dup">${T('dup')}</button>`}${CURATOR[CUR]?`<button data-act="pub">📚 ${T('publish')}</button>${s.libPub?`<button data-act="unpub">${T('unpublish')}</button>`:''}`:''}<button data-act="del" class="danger">${T('del')}</button></div></details></div>
       ${tab==='chart'?toolsHTML(s,st,capo)+`<article class="song ${colsClass()}" id="song">${sheetHTML(s,st,capo)}</article>`:`<div id="pdfv" class="pdfv"><p class="soft">${T('pdfLoading')}</p></div>`}`;
     if(tab==='pdf')showPdf($('#pdfv'),s.file);
   };
@@ -582,6 +664,7 @@ function viewSong(v,id){
     const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
     if(a==='tr'){st=((st+ +b.dataset.d)%12+12)%12;if(st>6)st-=12;VP[id]={...VP[id],st};saveVP();draw()}
     else if(a==='sz'){P.size=Math.max(12,Math.min(44,P.size+ +b.dataset.d));saveP();draw()}
+    else if(a==='moretools'){TOOLSOPEN=!TOOLSOPEN;draw()}
     else if(a==='chords'){P.chords=!P.chords;saveP();draw()}
     else if(a==='nums'){P.nums=!P.nums;saveP();draw()}
     else if(a==='diag'){P.diag=!P.diag;saveP();draw()}
@@ -676,6 +759,7 @@ function viewEdit(v,id){
       <label class="f2">${T('title')}<input name="title" value="${esc(s.title)}" required></label>
       <label class="f2">${T('artist')}<input name="artist" value="${esc(s.artist)}" list="artists"></label>
       <label>${T('key')}<select name="key">${keyOpts(s.key,T('noKey'))}${s.key&&![...C.KEYS,...C.MKEYS].includes(s.key)?`<option selected>${esc(s.key)}</option>`:''}</select></label>
+      ${simple()?`<details class="f4 moredet"${s.capo||s.tempo||s.time||s.tags||s.ccli||s.flow?' open':''}><summary>${T('moreDetails')}</summary><div class="eg">`:''}
       <label>${T('capo')}<input name="capo" type="number" min="0" max="11" value="${+s.capo||0}"></label>
       <label>${T('tempo')}<input name="tempo" inputmode="numeric" value="${esc(s.tempo||'')}"></label>
       <label>${T('time')}<input name="time" value="${esc(s.time||'')}" placeholder="4/4"></label>
@@ -683,6 +767,7 @@ function viewEdit(v,id){
       <label>${T('ccli')}<input name="ccli" value="${esc(s.ccli||'')}"></label>
       <label class="f4">${T('flow')}<input name="flow" value="${esc(s.flow||'')}" placeholder="${esc(T('flowP'))}" autocapitalize="characters"></label>
       <div class="f4 flowchips" id="fchips"></div>
+      ${simple()?'</div></details>':''}
     </div>
     <datalist id="artists">${[...new Set(live(D.songs).map(x=>x.artist).filter(Boolean))].map(a=>`<option value="${esc(a)}">`).join('')}</datalist>
     <div class="ed">
@@ -690,9 +775,9 @@ function viewEdit(v,id){
         <div class="lblrow"><b>${T('body')}</b></div>
         <div class="etools">
           <select id="secins" aria-label="${T('section')}"><option value="">+ ${T('section')}</option>${Object.values(T('sec')).map(x=>`<option>${x}</option>`).join('')}</select>
-          <select id="chins" aria-label="${T('insChord')}"></select>
+          <select id="chins" aria-label="${T('insChord')}"${simple()?' hidden':''}></select>
           <button type="button" class="btn sm ghost" data-act="fix">${T('fixChords')}</button>
-          <span class="grp sm">${T('transpAll')} <button type="button" class="ib" data-act="tb" data-d="-1">−</button><button type="button" class="ib" data-act="tb" data-d="1">+</button></span>
+          <span class="grp sm"${simple()?' hidden':''}>${T('transpAll')} <button type="button" class="ib" data-act="tb" data-d="-1">−</button><button type="button" class="ib" data-act="tb" data-d="1">+</button></span>
         </div>
         <textarea name="body" id="body" spellcheck="false" rows="20">${esc(s.body||'')}</textarea>
         <p class="hint">${T('bodyH')}</p>
@@ -791,7 +876,7 @@ function viewSet(v,id){
 }
 function setText(S){
   const items=(S.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted);
-  return [(S.name||'Setlist')+(S.date?' · '+fmtDate(S.date):''),'',...items.map((it,i)=>{const s=D.songs[it.song];return (i+1)+'. '+s.title.toUpperCase()+'\n\n'+C.lyricsText(s.body)}).join('\n\n— — —\n\n').split('\n')].join('\n')+'\n\n'+(LANG==='tl'?'Ginawa gamit ang':'Made with')+' '+SITE+'/songs/';
+  return [(S.name||'Lineup')+(S.date?' · '+fmtDate(S.date):''),'',...items.map((it,i)=>{const s=D.songs[it.song];return (i+1)+'. '+s.title.toUpperCase()+'\n\n'+C.lyricsText(s.body)}).join('\n\n— — —\n\n').split('\n')].join('\n')+'\n\n'+(LANG==='tl'?'Ginawa gamit ang':'Made with')+' '+SITE+'/songs/';
 }
 function pickSongs(setId,after){
   const S=D.sets[setId];const chosen=new Set();
@@ -820,9 +905,9 @@ function viewPlay(v,id,i){
   v.innerHTML=`<div class="play" id="play">
     <div class="ptop"><a class="btn ghost sm" href="#/set/${id}">✕</a><span class="pi">${T('songOf',i+1,items.length)}</span><div class="sp"></div>
       <button class="ib" data-act="sz" data-d="-2">A−</button><button class="ib" data-act="sz" data-d="2">A+</button>
-      <select data-act="cols" aria-label="${T('cols')}">${['auto','1','2','3'].map(n=>`<option value="${n}"${P.cols===n?' selected':''}>${n==='auto'?T('auto'):n+' col'}</option>`).join('')}</select>
-      <button class="tg" data-act="chords" aria-pressed="${P.chords}">${T('chords')}</button><button class="tg" data-act="fit" aria-pressed="${P.fit}">${T('fit')}</button>
-      <button class="tg" data-act="scroll" aria-pressed="false">▶</button>
+      ${simple()?'':`<select data-act="cols" aria-label="${T('cols')}">${['auto','1','2','3'].map(n=>`<option value="${n}"${P.cols===n?' selected':''}>${n==='auto'?T('auto'):n+' col'}</option>`).join('')}</select>`}
+      <button class="tg" data-act="chords" aria-pressed="${P.chords}">${T('chords')}</button>${simple()?'':`<button class="tg" data-act="fit" aria-pressed="${P.fit}">${T('fit')}</button>
+      <button class="tg" data-act="scroll" aria-pressed="false">▶</button>`}
       ${wsMeta().team?`<button class="tg lead" data-act="lead" aria-pressed="${!!(LEAD&&LEAD.set===id)}">📡 ${T('lead')}</button><button class="tg" data-act="follow" aria-pressed="${!!(FOLLOW&&FOLLOW.set===id)}">${T('follow')}</button>`:''}
       <button class="ib" data-act="full">⛶</button></div>
     <article class="song ${colsClass()}${P.fit?' fit':''}" id="song">${sheetHTML(s,st,capo)}${it.note?`<p class="notes">${esc(it.note)}</p>`:''}</article>
@@ -914,10 +999,10 @@ function showShare(url,isLive,title,heading,text){
 async function shareSet(id){
   const S=D.sets[id],w=wsMeta();
   if(w.team){
-    try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:id}});await sync();showShare(SITE+'/songs/live/#'+r.sid,true,S.name||'Setlist');return}
+    try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:id}});await sync();showShare(SITE+'/songs/live/#'+r.sid,true,S.name||'Lineup');return}
     catch(e){if(e.code===401){toast(T('badLink'),5000);return}toast(T('syncErr'),4000)}
   }
-  showShare(SITE+'/songs/live/#d='+await b64url(JSON.stringify(setPayload(S))),false,S.name||'Setlist');
+  showShare(SITE+'/songs/live/#d='+await b64url(JSON.stringify(setPayload(S))),false,S.name||'Lineup');
 }
 async function shareSong(id){
   const s=D.songs[id],w=wsMeta();
@@ -973,9 +1058,9 @@ function viewImport(v){
   <div class="drop" id="drop"><label class="btn">${T('choose')}<input type="file" id="fi" multiple hidden accept=".pdf,.docx,.odt,.xlsx,.csv,.tsv,.cho,.chopro,.chordpro,.crd,.pro,.txt,.onsong,.json,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><span class="soft">${T('drop')}</span>
     <p class="soft fmts">PDF · Word (.docx) · Excel / Google Sheets (.xlsx, .csv) · OpenDocument (.odt) · ChordPro · Text · ${T('shotT')} (PNG, JPG)</p>
     <label class="chk"><input type="checkbox" id="pp"> ${T('perPage')}</label><p id="ist" class="soft" aria-live="polite"></p></div>
-  <h3>${T('gdocT')}</h3><p class="soft">${T('gdocP')}</p><div class="linkbox"><input id="gd" type="url" placeholder="https://docs.google.com/…"><button class="btn" data-act="gdoc">${T('gdocBtn')}</button></div>
+  ${simple()?`<details class="moredet"><summary>${T('moreWays')}</summary>`:''}<h3>${T('gdocT')}</h3><p class="soft">${T('gdocP')}</p><div class="linkbox"><input id="gd" type="url" placeholder="https://docs.google.com/…"><button class="btn" data-act="gdoc">${T('gdocBtn')}</button></div>${simple()?`<h3>${T('bkT')}</h3><p><button class="btn ghost" data-act="bk">${T('backup')}</button></p></details>`:''}
   <h3>${T('pasteT')}</h3><p class="soft">${T('pasteP')} ${T('shotP')}</p><textarea id="pa" rows="10" spellcheck="false"></textarea><p><button class="btn" data-act="paste">${T('readPaste')}</button></p>
-  <h3>${T('bkT')}</h3><p><button class="btn ghost" data-act="bk">${T('backup')}</button></p>`;
+  ${simple()?'':`<h3>${T('bkT')}</h3><p><button class="btn ghost" data-act="bk">${T('backup')}</button></p>`}`;
   $('#fi').onchange=e=>importFiles([...e.target.files]);
   const dz=$('#drop');dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
   dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');importFiles([...e.dataTransfer.files])};
@@ -1069,7 +1154,7 @@ async function xlsxRows(buf){
 }
 function rowsToSongs(rows){
   if(!rows.length)return [];
-  if(rows[0]&&rows[0].some(c=>/^\s*setlist\s*$/i.test(c)))return [];
+  if(rows[0]&&rows[0].some(c=>/^\s*(setlist|lineup)\s*$/i.test(c)))return [];
   const hi=rows.findIndex(r=>r.some(c=>/^\s*(title|pamagat|song|song title)\s*$/i.test(c)));if(hi<0)return [];
   const H=rows[hi].map(h=>String(h).trim().toLowerCase());
   const col=(...names)=>H.findIndex(h=>names.includes(h));
@@ -1083,7 +1168,7 @@ function rowsToSongs(rows){
 }
 function setlistRows(sheets){
   const out={};
-  for(const rows of sheets){if(!rows[0]||!rows[0].some(c=>/^\s*setlist\s*$/i.test(c)))continue;const H=rows[0].map(h=>String(h).trim().toLowerCase());const c=n=>H.indexOf(n);
+  for(const rows of sheets){if(!rows[0]||!rows[0].some(c=>/^\s*(setlist|lineup)\s*$/i.test(c)))continue;const H=rows[0].map(h=>String(h).trim().toLowerCase().replace(/^setlist/,'lineup'));const c=n=>H.indexOf(n.replace(/^setlist/,'lineup'));
     for(const r of rows.slice(1)){const key=(r[c('setlist id')]||'')+'|'+(r[c('setlist')]||'')+'|'+(r[c('date')]||'');if(!out[key])out[key]={id:r[c('setlist id')]||'',name:r[c('setlist')]||'',date:r[c('date')]||'',items:[]};
       out[key].items.push({pos:+r[c('position')]||0,sid:r[c('song id')]||'',title:r[c('song name')]||'',key:r[c('key')]||'',note:r[c('note')]||''})}}
   return Object.values(out).map(s=>({...s,items:s.items.sort((a,b)=>a.pos-b.pos)}));
@@ -1288,12 +1373,14 @@ async function teamRename(name){const w=wsMeta();try{await api('/api/t/'+w.team.
 /* ---------------- settings ---------------- */
 function settingsDialog(){
   modal(`<h2>${T('settings')}</h2>
+    <label>${T('mode')}<select id="smo"><option value="simple"${simple()?' selected':''}>${T('simple')}</option><option value="full"${simple()?'':' selected'}>${T('full2')}</option></select></label>
     <label>${T('lang')}<select id="sl1"><option value="en"${LANG==='en'?' selected':''}>English</option><option value="tl"${LANG==='tl'?' selected':''}>Tagalog</option></select></label>
     <label>${T('theme')}<select id="sth">${[['sys','sys'],['light','light'],['dark','dark']].map(([v,l])=>`<option value="${v}"${P.theme===v?' selected':''}>${T(l)}</option>`).join('')}</select></label>
     <label>${T('font')}<select id="sfo">${[['sans','Sans'],['serif','Serif'],['mono','Monospace']].map(([v,l])=>`<option value="${v}"${P.font===v?' selected':''}>${l}</option>`).join('')}</select></label>
     <label>${T('chordColor')}<input type="color" id="scc" value="${esc(P.chordColor)}"></label>
     <div class="row end"><button class="btn" data-a="ok">${T('done')}</button></div>`);
   $('#sl1').onchange=e=>setLang(e.target.value);
+  $('#smo').onchange=e=>{P.mode=e.target.value;saveP();renderHeader();render()};
   $('#sth').onchange=e=>{P.theme=e.target.value;saveP();applyTheme()};
   $('#sfo').onchange=e=>{P.font=e.target.value;saveP();applyTheme()};
   $('#scc').oninput=e=>{P.chordColor=e.target.value;saveP();applyTheme()};
@@ -1304,7 +1391,10 @@ function setLang(l){LANG=l==='tl'?'tl':'en';try{localStorage.setItem('songs-lang
 /* ---------------- start ---------------- */
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
-  if(g==='settings'){closeMenus();settingsDialog()}if(g==='backup'){closeMenus();backupDialog()}
+  if(g==='settings'){closeMenus();settingsDialog()}
+  if(g==='mode'){closeMenus();P.mode=simple()?'full':'simple';saveP();TOOLSOPEN=false;renderHeader();render();toast(simple()?T('simple'):T('full2'))}
+  if(g==='setup'){closeMenus();setupWizard()}
+  if(g==='langt'){closeMenus();setLang(LANG==='tl'?'en':'tl')}if(g==='backup'){closeMenus();backupDialog()}
   if(g==='lang')setLang(b.dataset.lang);
   if(g==='welcome'){}
 });
@@ -1315,9 +1405,11 @@ window.addEventListener('online',()=>scheduleSync(500));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleSync(300);else persistNow()});
 setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
 (async function start(){
+  const H0=location.hash;
   applyTheme();
   await loadWS();renderHeader();
   if(!location.hash)history.replaceState(null,'',location.pathname+'#/songs');
   render();sync();checkCurator();
+  if(!P.setupDone){if(/join=|add=|report=/.test(H0)){P.setupDone=1;P.welcome=false;saveP()}else setupWizard()}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/songs/sw.js',{scope:'/songs/'}).catch(()=>{});
 })();
