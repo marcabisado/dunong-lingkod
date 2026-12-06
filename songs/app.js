@@ -61,6 +61,9 @@ en:{songs:'Songs',sets:'Setlists',imp:'Import',team:'Team & sharing',search:'Sea
  terms:'Terms of Use',termsAgree:'By using Awitan, your church agrees to the',termsResp:'You decide what songs to add and share, and your church is responsible for having the right to use them.',
  report:'Report a problem',reportT:'Report a problem with this song',reportP:'Tell us what is wrong. Copyright owners can ask for a song or link to be taken down.',rReason:'Reason',rCopy:'I own the copyright and want it removed',rWrong:'Wrong lyrics or chords',rOther:'Something else',rDetails:'Details',rContact:'Your email or phone (optional, so we can reply)',rSend:'Send report',rSent:'Thank you. Your report was sent.',
  reportsT:'Reports',noReports:'No reports.',rmLib:'Remove from library',offLink:'Turn off this link',rDone:'Done',openIt:'Open',
+ trashT:'Recently deleted',trashP:'Songs and setlists you delete stay here for 30 days. Restore them with one tap. In a team, deleted songs come back for everyone.',trashNone:'Nothing was deleted in the last 30 days.',restore:'Restore',restoredOne:t=>'Restored: '+t,daysLeft:n=>n+' day'+(n===1?'':'s')+' left',setlistW:'Setlist',
+ bkXlsx:'Download as Excel / Google Sheets (.xlsx): songs and setlists',bkFiles:'Choose a backup file (.json, .xlsx or .csv)',restoreSets:n=>'Also restore '+n+' setlist'+(n===1?'':'s'),
+ remindT:'Back up your songs',remindP:n=>'This library has '+n+' songs and has not been backed up in a while. Download a backup and keep it in Google Drive or Messenger.',remindLater:'Later',
  sheetGet:'Get the Google Sheet',sheetP:'Your own copy of the Awitan Library in Google Sheets, with a tab for your church\'s songs. It fills in new library songs by itself.',libCsv:'Download as spreadsheet',
  sheetsT:'Spreadsheet (Google Sheets, Excel)',sheetsP:n=>'Found '+n+' song'+(n===1?'':'s')+' in the sheet.',sheetsUpd:n=>n+' of them are already in this library. Update them from the sheet',bkCsv:'Download as spreadsheet (.csv) for Google Sheets or Excel',noRows:'No songs were found. The sheet needs a "Title" column.',
  teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Free songs you can add to your own library: public domain hymns, and songs shared with the writer\'s permission. Copyrighted songs are listed with their details only.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' with lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Loading the library…',libOff:'Could not reach the library. Showing the copy saved on this device.',libNone:'The library is not available yet.',
@@ -116,6 +119,9 @@ tl:{songs:'Songs',sets:'Setlists',imp:'Mag-import',team:'Team at pag-share',sear
  terms:'Terms of Use',termsAgree:'Sa paggamit ng Awitan, sumasang-ayon ang church ninyo sa',termsResp:'Kayo ang magpapasya kung anong songs ang idadagdag at ishe-share, at responsibilidad ng church ninyo na may karapatan kayong gamitin ang mga ito.',
  report:'Mag-report ng problema',reportT:'Mag-report ng problema sa song na ito',reportP:'Sabihin sa amin kung ano ang mali. Puwedeng ipatanggal ng copyright owner ang song o link.',rReason:'Dahilan',rCopy:'Ako ang may copyright at gusto kong ipatanggal ito',rWrong:'Mali ang lyrics o chords',rOther:'Iba pa',rDetails:'Detalye',rContact:'Email o phone mo (optional, para makasagot kami)',rSend:'Ipadala ang report',rSent:'Salamat. Naipadala na ang report mo.',
  reportsT:'Reports',noReports:'Walang report.',rmLib:'Alisin sa library',offLink:'Patayin ang link na ito',rDone:'Tapos na',openIt:'Buksan',
+ trashT:'Kamakailang binura',trashP:'Nandito ang songs at setlists na binura mo sa loob ng 30 araw. I-restore sila sa isang tap. Sa team, babalik ang song para sa lahat.',trashNone:'Walang binura sa nakaraang 30 araw.',restore:'I-restore',restoredOne:t=>'Na-restore: '+t,daysLeft:n=>n+' araw na lang',setlistW:'Setlist',
+ bkXlsx:'I-download bilang Excel / Google Sheets (.xlsx): songs at setlists',bkFiles:'Pumili ng backup file (.json, .xlsx o .csv)',restoreSets:n=>'I-restore din ang '+n+' setlist'+(n===1?'':'s'),
+ remindT:'Mag-backup ng songs',remindP:n=>'May '+n+' songs ang library na ito at matagal nang hindi naba-backup. Mag-download ng backup at itago sa Google Drive o Messenger.',remindLater:'Mamaya na',
  sheetGet:'Kunin ang Google Sheet',sheetP:'Sariling kopya mo ng Awitan Library sa Google Sheets, may tab para sa songs ng church ninyo. Kusa itong nadadagdagan ng bagong library songs.',libCsv:'I-download bilang spreadsheet',
  sheetsT:'Spreadsheet (Google Sheets, Excel)',sheetsP:n=>'May '+n+' song'+(n===1?'':'s')+' sa sheet.',sheetsUpd:n=>n+' sa mga ito ay nasa library na. I-update sila mula sa sheet',bkCsv:'I-download bilang spreadsheet (.csv) para sa Google Sheets o Excel',noRows:'Walang nakitang song. Kailangan ng sheet ang column na "Title".',
  teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Libreng songs na puwedeng idagdag sa sarili mong library: public domain hymns, at songs na ibinahagi nang may pahintulot ng sumulat. Details lang ang nakalista para sa copyrighted songs.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' may lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Kinukuha ang library…',libOff:'Hindi maabot ang library. Ang kopyang naka-save sa device na ito ang ipinapakita.',libNone:'Hindi pa bukas ang library.',
@@ -127,6 +133,39 @@ let LANG='en';try{LANG=localStorage.getItem('songs-lang')||'en';if(LANG!=='tl')L
 const T=(k,...a)=>{const v=(TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);return typeof v==='function'?v(...a):v};
 
 
+
+/* ---------------- recently deleted ---------------- */
+function viewTrash(v){
+  const L=trashed().sort((a,b)=>b[1].deletedAt-a[1].deletedAt);
+  v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/songs">‹ ${T('songs')}</a></div><h2 class="vh">🗑 ${T('trashT')}</h2><p class="lead">${T('trashP')}</p>
+  <ul class="list">${L.length?L.map(([k,x])=>{const left=Math.max(1,Math.ceil((x.deletedAt+TRASH_DAYS*864e5-now())/864e5));
+    return `<li class="trow"><span class="t">${k==='set'?'📋 ':''}${esc(k==='set'?(x.name||T('setName')):(x.title||T('untitled')))}<small>${esc(k==='set'?T('setlistW')+' · '+(x.items||[]).length:x.artist||'')} · ${T('daysLeft',left)}</small></span><button class="btn sm" data-k="${k}" data-id="${esc(x.id)}">${T('restore')}</button></li>`}).join(''):`<li class="empty">${T('trashNone')}</li>`}</ul>`;
+  v.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,id=b.dataset.id;const x=(k==='song'?D.songs:D.sets)[id];
+    restoreItem(k,id);if(k==='set')(x.items||[]).forEach(it=>{const sg=D.songs[it.song];if(sg&&sg.deleted)restoreItem('song',it.song)});
+    toast(T('restoredOne',x.title||x.name||''));render()};
+}
+/* ---------------- Excel backup (songs and setlists) ---------------- */
+async function exportXlsx(){
+  await loadScript('/sermon-slides/lib/jszip.min.js');
+  const X=v=>String(v==null?'':v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const colL=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const sheet=(rows,widths,wrapCol)=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=colL(ci)+(ri+1);const st=ri===0?' s="1"':ci===wrapCol?' s="2"':'';
+      return typeof v==='number'?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  const songs=live(D.songs).sort(songSort);
+  const songRows=[SCOLS,...songs.map(s=>[s.id,s.title,s.artist,s.key,s.capo||'',s.tempo,s.time,s.tags,s.lang||'',s.ccli,s.flow||'','',s.body,s.notes,new Date(s.updated||now()).toISOString().slice(0,10)])];
+  const setRows=[['Setlist','Date','Position','Song ID','Song name','Key','Note','Setlist ID']];
+  for(const st of live(D.sets).sort((a,b)=>(b.date||'').localeCompare(a.date||'')))(st.items||[]).forEach((it,i)=>{const sg=D.songs[it.song];if(!sg||sg.deleted)return;setRows.push([st.name||'',st.date||'',i+1,it.song,sg.title,it.key||sg.key||'',it.note||'',st.id])});
+  const z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Songs" sheetId="1" r:id="rId1"/><sheet name="Setlists" sheetId="2" r:id="rId2"/></sheets></workbook>');
+  z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3C786"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+  z.file('xl/worksheets/sheet1.xml',sheet(songRows,[12,30,24,7,6,8,7,20,11,11,18,20,60,30,12],12));
+  z.file('xl/worksheets/sheet2.xml',sheet(setRows,[26,12,9,12,30,7,24,12],-1));
+  download(fileSafe(wsName(wsMeta()))+' backup '+new Date().toISOString().slice(0,10)+'.xlsx',await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  D.lastBackup=now();persist();
+}
 /* ---------------- Awitan Library (public songs) ---------------- */
 let CURATOR={};
 async function checkCurator(){const w=wsMeta();if(!w.team||CURATOR[CUR]!=null)return;try{const r=await api('/api/t/'+w.team.id+'/lib');CURATOR[CUR]=!!r.curator;if(r.curator&&route[0]==='song')render()}catch(e){}}
@@ -231,7 +270,10 @@ async function loadWS(){
 const persist=debounce(()=>{if(D)idb.put('data',D._ws,D).catch(e=>console.warn(e))},300);
 function persistNow(){return D?idb.put('data',D._ws,D):Promise.resolve()}
 function touch(kind,id){const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;if(coll[id])coll[id].updated=now();D.dirty[kind+':'+id]=1;persist();scheduleSync()}
-function removeItem(kind,id){const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;if(coll[id]){coll[id]={id,deleted:true,updated:now()};}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
+function removeItem(kind,id){const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;if(coll[id]){const t=now();coll[id]=kind==='file'?{id,deleted:true,updated:t}:{...coll[id],deleted:true,deletedAt:t,updated:t};delete coll[id].up}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
+function restoreItem(kind,id){const coll=kind==='song'?D.songs:D.sets;const x=coll[id];if(!x)return;delete x.deleted;delete x.deletedAt;touch(kind,id)}
+const TRASH_DAYS=30;
+const trashed=()=>[...Object.values(D.songs).map(x=>['song',x]),...Object.values(D.sets).map(x=>['set',x])].filter(([k,x])=>x&&x.deleted&&x.deletedAt&&now()-x.deletedAt<TRASH_DAYS*864e5&&(x.title||x.name||(x.items&&x.items.length)));
 const live=o=>Object.values(o).filter(x=>x&&!x.deleted);
 
 /* ---------------- sample songs (public domain hymns) ---------------- */
@@ -326,7 +368,7 @@ async function sync(){
     while(more&&guard++<100){
       const keys=Object.keys(D.dirty).filter(k=>!tried.has(k)).slice(0,40);keys.forEach(k=>tried.add(k));const sent={};
       const changes=keys.map(k=>{const [kind,id]=k.split(':');const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;const it=coll[id];if(!it)return null;sent[k]=it.updated;
-        if(it.deleted)return{kind,id,deleted:true,updated:it.updated};const data={...it};delete data.up;return{kind,id,data,updated:it.updated}}).filter(Boolean);
+        const data={...it};delete data.up;if(it.deleted)return{kind,id,deleted:true,data:kind==='file'?null:data,updated:it.updated};return{kind,id,data,updated:it.updated}}).filter(Boolean);
       const r=await api('/api/t/'+w.team.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes}});
       for(const k of keys){const [kind,id]=k.split(':');const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;if(!coll[id]||coll[id].updated===sent[k])delete D.dirty[k]}
       if(D!==D0)return;
@@ -336,7 +378,7 @@ async function sync(){
         const loc=coll[it.id];
         if(loc&&loc.updated>it.updated)continue;
         if(loc&&loc.updated===it.updated&&!!loc.deleted===!!it.deleted)continue;
-        if(it.deleted)coll[it.id]={id:it.id,deleted:true,updated:it.updated};
+        if(it.deleted)coll[it.id]={...(it.data||{}),id:it.id,deleted:true,deletedAt:(it.data&&it.data.deletedAt)||it.updated,updated:it.updated};
         else{const keep=loc&&loc.up;coll[it.id]={...it.data,updated:it.updated};if(it.kind==='file'){coll[it.id].up=true}if(keep)coll[it.id].up=true}
         delete D.dirty[it.kind+':'+it.id];changed=true;
       }
@@ -422,6 +464,7 @@ function render(){
   if(a==='play'&&D.sets[b])return viewPlay(v,b,+c||0);
   if(a==='import')return viewImport(v);
   if(a==='library')return viewLibrary(v);
+  if(a==='trash')return viewTrash(v);
   if(a==='lib'&&b)return viewLibSong(v,b);
   if(a==='team')return viewTeam(v);
   return viewSongs(v);
@@ -458,7 +501,12 @@ function viewSongs(v){
     <select id="fs" aria-label="Sort">${[['title','sortTitle'],['artist','sortArtist'],['key','sortKey'],['new','sortNew']].map(([k,l])=>`<option value="${k}"${P.sort===k?' selected':''}>${T(l)}</option>`).join('')}</select>
     <span class="soft" id="cnt"></span>
   </div>
-  <ul class="list" id="sl"></ul>`;
+  <ul class="list" id="sl"></ul>
+  <p class="trashlink">${(n=>n?`<a href="#/trash">🗑 ${T('trashT')} (${n})</a>`:'')(trashed().length)}</p>`;
+  const nS=songs.length;const lastB=D.lastBackup||0,snooze=D.backupSnooze||0;
+  if(nS>=5&&now()-lastB>30*864e5&&now()>snooze&&now()-Math.min(...songs.map(x=>x.created||now()))>3*864e5){
+    v.insertAdjacentHTML('afterbegin',`<section class="welcome remind"><h2>💾 ${T('remindT')}</h2><p>${T('remindP',nS)}</p><div class="row"><button class="btn sm" data-g="backup">${T('bkDl')}</button><button class="btn sm ghost" data-act="snooze">${T('remindLater')}</button></div></section>`);
+    $('[data-act=snooze]',v).onclick=()=>{D.backupSnooze=now()+7*864e5;persist();render()}}
   const draw=()=>{
     const q=F.q.toLowerCase().trim();
     let L=songs.filter(s=>(!F.key||s.key===F.key)&&(!F.artist||s.artist===F.artist)&&(!F.tag||(s.tags||'').split(',').map(t=>t.trim()).includes(F.tag)));
@@ -697,6 +745,7 @@ function viewEdit(v,id){
 function viewSets(v){
   const sets=live(D.sets).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.updated-a.updated);
   v.innerHTML=`<div class="bar"><h2 class="vh">${T('sets')}</h2><button class="btn" data-act="new">+ ${T('newSet')}</button></div>
+  <p class="trashlink">${(n=>n?`<a href="#/trash">🗑 ${T('trashT')} (${n})</a>`:'')(trashed().filter(x=>x[0]==='set').length)}</p>
   <ul class="list sets">${sets.length?sets.map(s=>`<li><a href="#/set/${s.id}"><span class="t">${esc(s.name||T('setName'))}</span><span class="a">${s.date?esc(fmtDate(s.date)):''}</span><span class="k">${(s.items||[]).length}</span></a></li>`).join(''):`<li class="empty">${T('noSets')}</li>`}</ul>`;
   v.onclick=e=>{if(e.target.closest('[data-act=new]')){const id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],updated:now()};touch('set',id);go('#/set/'+id)}};
 }
@@ -1020,6 +1069,7 @@ async function xlsxRows(buf){
 }
 function rowsToSongs(rows){
   if(!rows.length)return [];
+  if(rows[0]&&rows[0].some(c=>/^\s*setlist\s*$/i.test(c)))return [];
   const hi=rows.findIndex(r=>r.some(c=>/^\s*(title|pamagat|song|song title)\s*$/i.test(c)));if(hi<0)return [];
   const H=rows[hi].map(h=>String(h).trim().toLowerCase());
   const col=(...names)=>H.findIndex(h=>names.includes(h));
@@ -1031,22 +1081,33 @@ function rowsToSongs(rows){
   return rows.slice(hi+1).map(r=>{const title=g(r,'title');if(!title)return null;let body=g(r,'body');if(body&&!/\[[^\]]+\]/.test(body))body=C.toChordPro(body);else if(body)body=body.replace(/\r\n?/g,'\n')+'\n';
     return {sid:g(r,'id'),title,artist:g(r,'artist'),key:g(r,'key').replace(/\s/g,''),capo:+g(r,'capo')||0,tempo:g(r,'tempo'),time:g(r,'time'),tags:g(r,'tags'),lang:g(r,'lang'),ccli:g(r,'ccli'),flow:g(r,'flow'),rights:rv(g(r,'rights')),body,notes:g(r,'notes')}}).filter(Boolean);
 }
+function setlistRows(sheets){
+  const out={};
+  for(const rows of sheets){if(!rows[0]||!rows[0].some(c=>/^\s*setlist\s*$/i.test(c)))continue;const H=rows[0].map(h=>String(h).trim().toLowerCase());const c=n=>H.indexOf(n);
+    for(const r of rows.slice(1)){const key=(r[c('setlist id')]||'')+'|'+(r[c('setlist')]||'')+'|'+(r[c('date')]||'');if(!out[key])out[key]={id:r[c('setlist id')]||'',name:r[c('setlist')]||'',date:r[c('date')]||'',items:[]};
+      out[key].items.push({pos:+r[c('position')]||0,sid:r[c('song id')]||'',title:r[c('song name')]||'',key:r[c('key')]||'',note:r[c('note')]||''})}}
+  return Object.values(out).map(s=>({...s,items:s.items.sort((a,b)=>a.pos-b.pos)}));
+}
 function sheetRows(rows,name,multi){
-  const list=multi?rows.flatMap(r=>rowsToSongs(r)):rowsToSongs(rows);if(!list.length){toast(T('noRows'),5000);return}
+  const list=multi?rows.flatMap(r=>rowsToSongs(r)):rowsToSongs(rows);const SETS=multi?setlistRows(rows):[];if(!list.length){toast(T('noRows'),5000);return}
   const match=x=>x.sid&&live(D.songs).find(s=>s.id===x.sid||s.libId===x.sid);
   const nUpd=list.filter(match).length;
   modal(`<h2>${T('sheetsT')}</h2><p>${T('sheetsP',list.length)} <span class="soft">${esc(name||'')}</span></p>
     <ul class="pick">${list.slice(0,300).map((x,i)=>`<li><label><input type="checkbox" value="${i}" checked> <span>${esc(x.title)}</span> <small>${esc(x.artist)}</small> <b>${esc(x.key)}</b></label></li>`).join('')}</ul>
     ${nUpd?`<label class="chk"><input type="checkbox" id="supd" checked> ${T('sheetsUpd',nUpd)}</label>`:''}
+    ${SETS.length?`<label class="chk"><input type="checkbox" id="ssets" checked> ${T('restoreSets',SETS.length)}</label>`:''}
     <p class="soft small">${T('termsResp')} <a href="/songs/terms/" target="_blank">${T('terms')}</a></p>
     <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button><button class="btn" data-a="yes">${T('addBtn')}</button></div>`,{wide:true});
   $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return}
-    const upd=$('#supd')&&$('#supd').checked;let n=0;
-    for(const el of $$('#dlg .pick input:checked')){const x=list[+el.value];const ex=match(x);if(ex&&!upd)continue;
-      const id=ex?ex.id:uid();const keep=ex||{};
+    const upd=$('#supd')&&$('#supd').checked;let n=0;const idMap={};
+    for(const el of $$('#dlg .pick input:checked')){const x=list[+el.value];const ex=match(x);if(ex&&!upd){if(x.sid)idMap[x.sid]=ex.id;continue}
+      const id=ex?ex.id:(x.sid&&!D.songs[x.sid]&&/^[a-z0-9]{6,20}$/i.test(x.sid)?x.sid:uid());const keep=ex||{};if(x.sid)idMap[x.sid]=id;
       D.songs[id]={...keep,id,title:x.title,artist:x.artist,key:x.key,capo:x.capo,tempo:x.tempo,time:x.time,tags:x.tags,ccli:x.ccli,flow:x.flow,lang:x.lang,
         body:x.body||keep.body||'',notes:x.notes||keep.notes||'',file:keep.file||'',created:keep.created||now(),libId:keep.libId||(x.rights&&x.sid&&!/^example/.test(x.sid)?x.sid:undefined)};
-      touch('song',id);n++}
+      if(D.songs[id].deleted)delete D.songs[id].deleted;touch('song',id);n++}
+    if($('#ssets')&&$('#ssets').checked)for(const st of SETS){
+      const items=st.items.map(it=>{let sid=idMap[it.sid]||(D.songs[it.sid]&&!D.songs[it.sid].deleted?it.sid:null);if(!sid){const f=live(D.songs).find(s=>s.title===it.title);sid=f&&f.id}return sid?{song:sid,key:it.key&&D.songs[sid]&&it.key!==D.songs[sid].key?it.key:'',note:it.note}:null}).filter(Boolean);
+      if(!items.length)continue;const sid=st.id&&/^[a-z0-9]{6,20}$/i.test(st.id)?st.id:uid();D.sets[sid]={...(D.sets[sid]||{}),id:sid,name:st.name,date:st.date,items};delete D.sets[sid].deleted;touch('set',sid)}
     closeModal();toast(T('addedN',n));go('#/songs');render()};
 }
 async function importGsheet(link){
@@ -1132,14 +1193,17 @@ function queueDrafts(drafts){
 /* ---------------- backup ---------------- */
 function backupDialog(){
   modal(`<h2>${T('bkT')}</h2><p>${T('bkP')}</p><label class="chk"><input type="checkbox" id="bkp"> ${T('bkPdf')}</label>
-    <div class="row"><button class="btn" data-a="dl">${T('bkDl')}</button><label class="btn ghost">${T('bkRestore')}<input type="file" accept=".json,application/json" hidden id="bkf"></label></div>
+    <div class="row"><button class="btn" data-a="dl">${T('bkDl')} (.json)</button><button class="btn ghost" data-a="xlsx">${T('bkXlsx')}</button></div>
+    <div class="row"><label class="btn ghost">${T('bkRestore')}<input type="file" accept=".json,.xlsx,.csv,application/json" hidden id="bkf"></label><span class="soft small">${T('bkFiles')}</span></div>
     <p><button class="btn ghost sm" data-a="csv">${T('bkCsv')}</button> <button class="btn ghost sm" data-a="zip">${T('bkCho')}</button></p>`);
-  $('#bkf').onchange=e=>{const f=e.target.files[0];if(f){closeModal();restoreFile(f)}};
+  $('#bkf').onchange=async e=>{const f=e.target.files[0];if(!f)return;closeModal();
+    if(/\.xlsx$/i.test(f.name))sheetRows(await xlsxRows(await f.arrayBuffer()),f.name,true);else if(/\.csv$/i.test(f.name))sheetRows(parseCSV(await f.text()),f.name);else restoreFile(f)};
   $('#dlg-in').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;
     if(a.dataset.a==='dl'){const inc=$('#bkp').checked;const out={app:'dunong-lyrics-chords',v:1,exported:new Date().toISOString(),library:wsName(wsMeta()),songs:live(D.songs),sets:live(D.sets),files:[]};
       if(inc)for(const f of live(D.files)){const b=await getBlob(f.id).catch(()=>null);if(b)out.files.push({...f,up:undefined,data:await blobB64(b)})}
-      download('Awitan-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out),'application/json')}
-    if(a.dataset.a==='csv'){exportCSV();return}
+      download('Awitan-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out),'application/json');D.lastBackup=now();persist()}
+    if(a.dataset.a==='xlsx'){await exportXlsx();return}
+    if(a.dataset.a==='csv'){exportCSV();D.lastBackup=now();persist();return}
     if(a.dataset.a==='zip'){await loadScript('/sermon-slides/lib/jszip.min.js');const z=new JSZip();const used={};
       for(const s of live(D.songs)){let n=fileSafe(s.title);if(used[n])n+=' '+(++used[n]);else used[n]=1;z.file(n+'.cho',toChoFile(s))}
       download('Awitan-ChordPro.zip',await z.generateAsync({type:'blob'}))}};
@@ -1150,8 +1214,8 @@ async function restoreFile(f){
   if(j.app!=='dunong-lyrics-chords'){toast('Not a backup file');return}
   if(!await ask(T('restoreQ',(j.songs||[]).length,(j.sets||[]).length)))return;
   let n=0;
-  for(const s of j.songs||[]){const l=D.songs[s.id];if(!l||(s.updated||0)>(l.updated||0)){D.songs[s.id]={...s};D.dirty['song:'+s.id]=1;n++}}
-  for(const s of j.sets||[]){const l=D.sets[s.id];if(!l||(s.updated||0)>(l.updated||0)){D.sets[s.id]={...s};D.dirty['set:'+s.id]=1;n++}}
+  for(const s of j.songs||[]){const l=D.songs[s.id];if(!l||l.deleted||(s.updated||0)>(l.updated||0)){D.songs[s.id]={...s,updated:now()};delete D.songs[s.id].deleted;D.dirty['song:'+s.id]=1;n++}}
+  for(const s of j.sets||[]){const l=D.sets[s.id];if(!l||l.deleted||(s.updated||0)>(l.updated||0)){D.sets[s.id]={...s,updated:now()};delete D.sets[s.id].deleted;D.dirty['set:'+s.id]=1;n++}}
   for(const f of j.files||[]){if(!f.data)continue;const bin=Uint8Array.from(atob(f.data),c=>c.charCodeAt(0));await idb.put('blobs',f.id,new Blob([bin],{type:f.type||'application/pdf'}));const m={...f};delete m.data;m.up=false;D.files[f.id]=m;D.dirty['file:'+f.id]=1}
   for(const s of j.songs||[])if(s.file&&!D.files[s.file])D.songs[s.id].file='';
   await persistNow();scheduleSync(500);toast(T('restored',n));go('#/songs');render();

@@ -252,7 +252,7 @@ export default {
           const now = Date.now() * 1000; const st = [];
           ch.forEach((c, i) => {
             if (!['song', 'set', 'file', 'team'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
-            const data = c.deleted ? null : JSON.stringify(c.data || {});
+            const data = c.data ? JSON.stringify(c.data) : (c.deleted ? null : "{}");
             if (data && data.length > MAX_ITEM) return;
             st.push(db.prepare(`INSERT INTO items (team, kind, id, data, updated, deleted, seq) VALUES (?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(team, kind, id) DO UPDATE SET data = excluded.data, updated = excluded.updated, deleted = excluded.deleted, seq = excluded.seq
