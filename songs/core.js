@@ -349,7 +349,19 @@ function pdfRows(pages){
       for(let k=1;k<r.items.length;k++){const a=r.items[k-1],b=r.items[k];if(b.x-(a.x+a.w)>Math.max(24,r.size*2.2)&&b.x>right*0.3){const key=Math.round(b.x/12);hist[key]=(hist[key]||0)+1}}
     }
     let gx=null,best=0;for(const [k,n] of Object.entries(hist)){const m=n+(hist[+k-1]||0)+(hist[+k+1]||0);if(m>best){best=m;gx=k*12}}
-    if(gx!=null&&best>=3&&best>=lyr*0.2){
+    let ok=gx!=null&&best>=3&&best>=lyr*0.2;
+    if(!ok){/* second try: a column that starts at the same x on many rows, with nothing printed across it */
+      const vend=i=>i.x+i.w*(i.s.replace(/\s+$/,'').length/Math.max(1,i.s.length));
+      const st={};
+      for(const r of rows){let prevEnd=-1e9;for(const i of r.items){if(!i.s.trim())continue;const x0=i.x+i.w*((i.s.length-i.s.replace(/^\s+/,'').length)/Math.max(1,i.s.length));
+        /* the item's own x is where the column starts, even when its text begins with spaces */
+        const xs=i.x;if(xs>right*0.3&&xs<right*0.75&&prevEnd<xs-2){const k=Math.round(xs/4);st[k]=(st[k]||0)+1}prevEnd=Math.max(prevEnd,vend(i));void x0}}
+      let bk=null,bn=0;for(const [k,n] of Object.entries(st)){const m=n+(st[+k-1]||0)+(st[+k+1]||0);if(m>bn){bn=m;bk=+k}}
+      if(bk!=null&&bn>=5&&bn>=rows.length*0.25){
+        const cx=bk*4;const crosses=rows.filter(r=>r.items.some(i=>i.s.trim()&&i.x<cx-6&&vend(i)>cx+2)).length;
+        if(crosses<=rows.length*0.05){gx=cx+8;ok=true}}
+    }
+    if(ok){
       const L=[],R=[];
       for(const r of rows){const li=r.items.filter(i=>i.x<gx-14),ri=r.items.filter(i=>i.x>=gx-14);
         if(li.length)L.push({...r,items:li});if(ri.length)R.push({...r,items:ri})}
@@ -440,13 +452,17 @@ function titleLike(t){t=t.trim().replace(/[,;]+$/,'');const w=t.split(/\s+/);ret
 function findHeads(L,bodySize,force){
   const cand=[];
   for(let i=0;i<L.length;i++){
-    const t=L[i].text;let m=NUMHEAD.exec(t),title='',rows=[i];
+    /* "2 32." and "3  8  1  ." (letter-spaced numbers in some PDFs) → "232." / "381."; "28.a Title" → song 28a */
+    let t=L[i].text.replace(/^(\s*)(\d(?:\s{1,3}\d){1,3})(?=\s*[.):])/,(_,a,d)=>a+d.replace(/\s+/g,''));
+    let suf='';t=t.replace(/^(\s*(?:#|no\.?\s*)?\d{1,4})\s*\.\s*([a-z])[.)]?\s+/i,(_,a,b)=>{suf=b.toLowerCase();return a+'. '});
+    let m=NUMHEAD.exec(t),title='',rows=[i];
     if(m&&titleLike(m[2]))title=m[2].trim().replace(/[,;]+$/,'');
     else if((m=NUMONLY.exec(t))&&L[i+1]&&titleLike(L[i+1].text)){title=L[i+1].text.trim().replace(/[,;]+$/,'');rows=[i,i+1]}
     else continue;
     /* chords right above: probably a sung line ("1. Amazing grace…"), not a title */
     const sung=i>0&&isChordLine(L[i-1].text)&&!L[i-1].gap;
-    cand.push({i,rows,num:+m[1],title,sung,size:Math.max(...rows.map(r=>L[r].size||0))});
+    title=title.replace(/^([A-Z])\s{2,}(?=[A-Z])/,'$1');/* "Y   OURS" → "YOURS" */
+    cand.push({i,rows,num:+m[1],suf,title,sung,size:Math.max(...rows.map(r=>L[r].size||0))});
   }
   if(!cand.length)return [];
   const bigs=cand.filter(c=>!c.sung&&bodySize&&c.size>=bodySize*1.12);
@@ -477,7 +493,7 @@ function pdfToSongs(pages,opt){
     const pre=all.slice(0,heads[0].i).filter(r=>r.text.trim());
     if(pre.length>3){const s0=rowsSong(pre,bodySize);if(s0&&s0.body.trim())out.push(s0)}
     heads.forEach((h,k)=>{const end=k+1<heads.length?heads[k+1].i:all.length;const seg=all.slice(h.i,end);
-      const s1=rowsSong(seg,bodySize,{title:h.title,headRows:h.rows.map(r=>all[r]),num:String(h.num)});if(s1)out.push(s1)});
+      const s1=rowsSong(seg,bodySize,{title:h.title,headRows:h.rows.map(r=>all[r]),num:String(h.num)+(h.suf||"")});if(s1)out.push(s1)});
     return out;
   }
   if(opt.perPage){const pg=[...new Set(all.map(r=>r.page))];return pg.map(p=>{const s2=rowsSong(all.filter(r=>r.page===p),bodySize);return s2&&{...s2,page:p+1}}).filter(Boolean)}
@@ -492,10 +508,10 @@ function splitTextSongs(text,force){
   const out=[];const pre=lines.slice(0,heads[0].i).join('\n').trim();
   if(pre.split('\n').length>3)out.push({text:pre,num:''});
   heads.forEach((h,k)=>{const end=k+1<heads.length?heads[k+1].i:lines.length;
-    out.push({title:h.title,num:String(h.num),text:lines.slice(h.rows[h.rows.length-1]+1,end).join('\n').replace(/^\n+|\s+$/g,'')})});
+    out.push({title:h.title,num:String(h.num)+(h.suf||""),text:lines.slice(h.rows[h.rows.length-1]+1,end).join('\n').replace(/^\n+|\s+$/g,'')})});
   return out;
 }
 
 G.Chords={KEYS,MKEYS,SHARP,FLAT,parseChord,isChord,isChordLine,transposeChord,transposeKey,semis,useFlats,keyRoot,isMinorKey,nashville,
-  toChordPro,toChordsAbove,parse,render,pdfToSongs,splitTextSongs,lyricsText,arrange,sections,sectionList,secKey,abbr,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
+  toChordPro,toChordsAbove,parse,render,pdfToSongs,splitTextSongs,pdfRows,lyricsText,arrange,sections,sectionList,secKey,abbr,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
 })(typeof window!=='undefined'?window:globalThis);
