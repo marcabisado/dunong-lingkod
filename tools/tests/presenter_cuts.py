@@ -115,15 +115,25 @@ with sync_playwright() as pw:
         M.locator('.cutpart').first.locator('.wb[data-nl="4"]').click(); M.wait_for_timeout(250)
         l1 = M.locator('.cutpart').first.locator('.cutl').nth(0).inner_text().replace('⤴', '').split(); l2 = M.locator('.cutpart').first.locator('.cutl').nth(1).inner_text().replace('⤴', '').split()
         check('A word moved up to the line above', l1 == ['Verse', 'line', '1', 'Verse'] and l2[:2] == ['line', '2'], (l1, l2))
-        check('Small TV in the editor shows the new line', 'line 1 Verse' in M.locator('.cutpart').first.locator('.tvt').first.inner_text(), M.locator('.cutpart').first.locator('.tvt').first.inner_text())
+        M.wait_for_timeout(400)
+        ed = M.locator('.cutpart').first.locator('.cutsm').first
+        check('Slide just changed shows the exact TV copy, with the new line', ed.locator('.tvt').count() == 1 and 'line 1 Verse' in ed.inner_text(), ed.inner_html()[:200])
+        check('Other slides in the editor are quick boxes', M.locator('.cutsm .tvs').count() >= 1 and M.locator('.cutsm .tvt').count() == 1, M.locator('.cutsm .tvt').count())
         M.click('#cutDone'); M.wait_for_timeout(300)
+        th_lines = [x for x in M.locator('#pv .sl[data-i="0"] .tvs').inner_text().split('\n') if x.strip()]
+        check('Preview list is quick boxes (no exact copies until you point at one)', M.locator('#pv .tvt').count() == 0, M.locator('#pv .tvt').count())
         M.locator('#pv .sl[data-i="0"]').click(); M.wait_for_timeout(700)
         tv_lines = [x for x in last().inner_text().split('\n') if x.strip()]
-        th_lines = [x for x in M.locator('#pv .sl[data-i="0"] .tvt').inner_text().split('\n') if x.strip()]
-        check('Preview small TV shows exactly what the TV shows', tv_lines == th_lines, (tv_lines, th_lines))
+        check('Preview quick box has the same lines as the TV', tv_lines == th_lines, (tv_lines, th_lines))
+        M.locator('#pv .sl[data-i="1"]').hover(); M.wait_for_timeout(500)
+        check('Pointing at a Preview slide shows the exact TV copy', M.locator('#pv .sl[data-i="1"] .tvt .aw-scr, #pv .sl[data-i="1"] .tvt .aw-layer').count() >= 1)
+        M.mouse.move(5, 5)
         check('TV shows the moved word', tv_lines[0] == 'Verse line 1 Verse', tv_lines)
         live_th = [x for x in M.locator('#lv .sl.cur .tvt').inner_text().split('\n') if x.strip()]
-        check('Live small TV matches too', live_th == tv_lines, live_th)
+        check('Live slide is the exact TV copy and matches', live_th == tv_lines, live_th)
+        check('Only the live slide is an exact copy in Live', M.locator('#lv .tvt').count() == 1, M.locator('#lv .tvt').count())
+        M.keyboard.press('ArrowRight'); M.wait_for_timeout(500)
+        check('Next slide: the exact copy moves with it', M.locator('#lv .tvt').count() == 1 and M.locator('#lv .sl.cur .tvt').count() == 1)
         M.click('#editCuts'); M.click('#cutReset'); M.click('#cutDone'); M.wait_for_timeout(300)
     step('lines', lines)
 

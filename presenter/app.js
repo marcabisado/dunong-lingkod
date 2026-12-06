@@ -18,7 +18,7 @@ const TX={en:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',media:'Media',
   stop:'Stop',stopT:'Take everything off the TV (X). The TV keeps only the background.',
   editCuts:'Edit slides',cutsDone:'Done',cutHere:'✂ New slide here',joinUp:'Join with the slide above',autoCuts:'Automatic',resetCuts:'Back to automatic',joinLine:'Join with the line above',newLine:'New line here',tvOnly:'Line breaks and cuts here are for the TV on this laptop. The song in Awitan stays as written. Fix wrong words in Awitan.',
-  cutsHint:'Click between two words to start a new line there. ⤴ joins a line to the one above. Click between two lines to start a new slide. A− and A+ make a slide smaller or bigger (bigger only while it fits). The small TV shows exactly what goes on the screen.',
+  cutsHint:'Click between two words to start a new line there. ⤴ joins a line to the one above. Click between two lines to start a new slide. A− and A+ make a slide smaller or bigger (bigger only while it fits). The box beside each slide is a quick view. The slide you just changed, or the one you point at, shows exactly what goes on the TV.',
   slideN:n=>'Slide '+n,cutsOn:'Own slide cuts',
   outB:'Livestream',outT:'Lyrics on the livestream',outP:'Put the lyrics, Bible verses and sermon points over the camera picture in OBS Studio, vMix or any streaming app that can show a web page or capture a window. Only the words show, in the look you choose here. Pictures, videos and the countdown stay on the church TV.',outA:'Way 1: OBS browser source (see-through, best)',outAP:'In OBS, add a source: + › Browser. Paste this link as the URL, set Width 1920 and Height 1080, and click OK. It works on this laptop or on a separate streaming computer.',outAOn:'Send the words to the livestream link',outANeed:'Way 1 needs a team library from Awitan and internet. Choose or add a team library at the top left, or use Way 2.',outB2:'Way 2: window capture (works offline, no team needed)',outBP:'Click the button to open a green window on this laptop. In OBS add + › Window Capture and pick “Awitan Presenter · Livestream”. Right-click the source › Filters › add Chroma Key (green). The green disappears and only the words stay.',outOpen:'Open livestream window',outStyle:'Style',outBox:'Words on a dark band (easiest to read)',outPlain:'Words only, with a shadow',outTip:'When you blank the TV or hide the words, they leave the livestream too. Song credits and the verse label stay off the livestream.',outDelay:'Over the internet the words arrive about 1 second after the TV. Livestreams usually run 5 to 30 seconds behind, so viewers do not notice.',outGuide:'Step-by-step guide',olT:'Look of the words on the livestream',olNote:'Separate from the church TV, so the TV can keep big words in the middle.',olRows:'Lines on screen',olAsTV:'Same as each TV slide',ol2:'Two lines',ol1:'One line',olPos:'Place',olBottom:'Bottom',olTop:'Top',olOff:'Distance from the edge',olBand:'Behind the words',olFull:'Wide band',olFit:'Box around the words',olNone:'Nothing (shadow only)',olDark:'How dark',olPv:'Preview over a camera picture. The livestream changes right away.',
   phones:'Phones',phT:'Lyrics on phones',phP:'Members open this link on their phones: the lyrics of the whole lineup in big letters, with a Chords button for musicians. No app and no sign-up. Their phones follow the part on the TV.',
@@ -66,7 +66,7 @@ const TX={en:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',media:'Media',
   stop:'Stop',stopT:'Alisin ang lahat sa TV (X). Background na lang ang matitira.',
   editCuts:'Ayusin ang slides',cutsDone:'Tapos',cutHere:'✂ Bagong slide dito',joinUp:'Isama sa slide sa itaas',autoCuts:'Automatic',resetCuts:'Ibalik sa automatic',joinLine:'Isama sa line sa itaas',newLine:'Bagong line dito',tvOnly:'Para sa TV sa laptop na ito ang hati ng lines at slides dito. Hindi nagbabago ang kanta sa Awitan. Ayusin sa Awitan ang maling salita.',
-  cutsHint:'I-click ang pagitan ng dalawang salita para magsimula ng bagong line doon. Ang ⤴ ay nagsasama ng line sa nasa itaas. I-click ang pagitan ng dalawang line para sa bagong slide. Ang A− at A+ ay nagpapaliit o nagpapalaki ng slide (lumalaki lang hangga\'t kasya). Ang maliit na TV ang eksaktong lalabas sa screen.',
+  cutsHint:'I-click ang pagitan ng dalawang salita para magsimula ng bagong line doon. Ang ⤴ ay nagsasama ng line sa nasa itaas. I-click ang pagitan ng dalawang line para sa bagong slide. Ang A− at A+ ay nagpapaliit o nagpapalaki ng slide (lumalaki lang hangga\'t kasya). Mabilisang tingin ang kahon sa tabi ng bawat slide. Ang slide na kababago mo lang, o ang tinuturo mo, ang eksaktong lalabas sa TV.',
   slideN:n=>'Slide '+n,cutsOn:'Sariling hati ng slides',
   outB:'Livestream',outT:'Lyrics sa livestream',outP:'Ilagay ang lyrics, Bible verses at sermon points sa ibabaw ng camera sa OBS Studio, vMix o kahit anong streaming app na kayang magpakita ng web page o mag-capture ng window. Words lang ang lalabas, sa itsurang pipiliin mo rito. Mananatili sa church TV ang pictures, videos at countdown.',outA:'Paraan 1: OBS browser source (see-through, pinakamaganda)',outAP:'Sa OBS, magdagdag ng source: + › Browser. I-paste ang link na ito bilang URL, gawing 1920 ang Width at 1080 ang Height, at i-click ang OK. Gumagana ito sa laptop na ito o sa hiwalay na streaming computer.',outAOn:'Ipadala ang words sa livestream link',outANeed:'Kailangan ng Paraan 1 ang team library mula sa Awitan at internet. Pumili o magdagdag ng team library sa kaliwang itaas, o gamitin ang Paraan 2.',outB2:'Paraan 2: window capture (gumagana kahit offline, walang team na kailangan)',outBP:'I-click ang button para magbukas ng green na window sa laptop na ito. Sa OBS, magdagdag ng + › Window Capture at piliin ang “Awitan Presenter · Livestream”. I-right-click ang source › Filters › magdagdag ng Chroma Key (green). Mawawala ang green at words na lang ang matitira.',outOpen:'Buksan ang livestream window',outStyle:'Style',outBox:'Words sa madilim na band (pinakamadaling basahin)',outPlain:'Words lang, may shadow',outTip:'Kapag binlangko mo ang TV o itinago ang words, mawawala rin sila sa livestream. Hindi lumalabas sa livestream ang song credits at label ng verse.',outDelay:'Sa internet, mga 1 segundo pagkatapos ng TV dumarating ang words. Karaniwang 5 hanggang 30 segundong huli ang livestreams, kaya hindi ito napapansin ng viewers.',outGuide:'Hakbang-hakbang na gabay',olT:'Itsura ng words sa livestream',olNote:'Hiwalay sa TV ng church, kaya puwedeng manatiling malaki at nasa gitna ang words sa TV.',olRows:'Lines sa screen',olAsTV:'Kapareho ng bawat slide sa TV',ol2:'Dalawang line',ol1:'Isang line',olPos:'Puwesto',olBottom:'Ibaba',olTop:'Itaas',olOff:'Layo mula sa gilid',olBand:'Sa likod ng words',olFull:'Malapad na band',olFit:'Box sa paligid ng words',olNone:'Wala (shadow lang)',olDark:'Gaano kadilim',olPv:'Preview sa ibabaw ng camera. Nagbabago agad ang livestream.',
   phones:'Phones',phT:'Lyrics sa phones',phP:'Bubuksan ng members ang link na ito sa phone nila: lyrics ng buong lineup sa malalaking letters, may Chords button para sa musicians. Walang app at walang sign-up. Sumusunod ang phones nila sa bahaging nasa TV.',
@@ -519,7 +519,9 @@ function state(){
   }
   S.stage=g;S.out=outState();return S;
 }
-function sendState(){const S=state();try{ch.postMessage({t:'state',S})}catch(e){}drawMirror(S);outPush()}
+/* the TV window gets the message first; this page's own copies are drawn right after, so they never hold up the TV */
+let mirT=0;
+function sendState(){const S=state();try{ch.postMessage({t:'state',S})}catch(e){}clearTimeout(mirT);mirT=setTimeout(()=>{drawMirror(S);outPush()},0)}
 /* ---------------- livestream overlay (OBS, vMix…): only the words, low on the screen ---------------- */
 function OL(){if(!P.outLook){const t=P.theme||{};P.outLook={font:t.font||'outfit',size:100,color:t.color||'#ffffff',bold:t.bold!==false,upper:!!t.upper,shadow:true,outline:false,align:'center',pos:'bottom',offset:5,band:P.outStyle==='plain'?'none':'box',bandOp:60,rows:'slide'}}return P.outLook}
 function outSlide(sl){let o={kind:'blank'};if(!sl)return o;const L=OL();
@@ -638,7 +640,7 @@ function drawLineup(box,ch,soft){
   $('#lineup').onclick=e=>{
     const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]'),rm=e.target.closest('[data-rm]');
     if(up){moveRow(st,+up.dataset.up,+up.dataset.up-1);return}if(dn){moveRow(st,+dn.dataset.dn,+dn.dataset.dn+1);return}if(rm){removeRow(st,+rm.dataset.rm);return}
-    const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){setPreview(it);goLive(it,0)}else setPreview(it)};
+    const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){goLive(it,0);setPreview(it)}else setPreview(it)};
   /* drag to change the order (Alt + ↑/↓ on a row does the same) */
   if(ed){let from=null;const ul=$('#lineup');
     ul.ondragstart=e=>{const li=e.target.closest('li');if(!li)return;from=+li.dataset.i;li.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(from))}catch(er){}};
@@ -654,7 +656,7 @@ function drawLineup(box,ch,soft){
 function drawSongs(box){
   box.innerHTML=`<input id="q" type="search" placeholder="${esc(T('search'))}" value="${esc(QUERY)}" autocomplete="off"><ul class="list" id="songl" style="margin-top:8px"></ul>`;
   $('#q').oninput=e=>{QUERY=e.target.value;drawSongList()};drawSongList();
-  $('#songl').onclick=e=>{const li=e.target.closest('li');if(!li)return;if(e.target.closest('[data-add]')){addSongToLineup(li.dataset.id);return}const it={type:'song',song:li.dataset.id};setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0)};
+  $('#songl').onclick=e=>{const li=e.target.closest('li');if(!li)return;if(e.target.closest('[data-add]')){addSongToLineup(li.dataset.id);return}const it={type:'song',song:li.dataset.id};if(e.target.closest('[data-go]'))goLive(it,0);setPreview(it)};
   $('#songl').ondblclick=e=>{if(e.target.closest('[data-add]'))return;const li=e.target.closest('li');if(li){const it={type:'song',song:li.dataset.id};setPreview(it);goLive(it,0)}};
 }
 function drawSongList(){
@@ -838,7 +840,7 @@ function markLists(){
 function slideCard(s,i,o){
   const hk=o.hk&&o.hk[i]?`<span class="hk">${o.hk[i]}</span>`:'';
   let body='';
-  if(THUMB_KINDS.includes(s.kind))body='<div class="tvt"><div class="tvv"></div></div>';
+  if(THUMB_KINDS.includes(s.kind))body=simpleTV(s);
   else if(s.kind==='image')body=`<img data-src="${esc(s.media)}" alt="">`;
   else if(s.kind==='qr')body=`<img src="${esc(s.svg)}" alt="" style="max-height:80px;background:#fff;padding:4px;border-radius:6px"><div class="ft">${esc(s.url)}</div>`;
   else if(s.kind==='video')body=`${s.thumb?`<img data-src="${esc(s.thumb)}" alt="">`:''}<div class="ft">▶ ${esc(fmtDur(s.dur))}</div>`;
@@ -872,11 +874,14 @@ function drawCuts(box){
         h+=`<div class="cutl">${l0>0?`<button class="cj" data-jl="${l0}" title="${esc(T('joinLine'))}" aria-label="${esc(T('joinLine'))}">⤴</button>`:'<span class="cj0"></span>'}<span class="ws">`;
         for(let q=l0;q<l1;q++){if(q>l0)h+=`<button class="wb" data-nl="${q}" title="${esc(T('newLine'))}" aria-label="${esc(T('newLine'))}"> </button>`;h+=`<span class="w">${esc(toks[q].w)}</span>`}
         h+='</span></div>'});
-      h+=`</div><div class="tvt" data-pk="${esc(pk)}" data-p="${p}"><div class="tvv"></div></div></div>`});
+      const so=PV.slides.find(z=>z.pk===pk&&z.part===p);
+      h+=`</div><div class="cutsm" data-pk="${esc(pk)}" data-p="${p}">${so?simpleTV(so):''}</div></div>`});
     h+='</div>'});
   box.innerHTML=`<div class="cuts" style="grid-column:1/-1"><p class="hint">${esc(T('cutsHint'))}</p><p class="hint" style="margin-top:-4px">ⓘ ${esc(T('tvOnly'))}</p>${h}<div class="row" style="justify-content:flex-end;margin-top:10px">${P.cuts[song.id]?`<button class="btn sm" id="cutReset">↺ ${esc(T('resetCuts'))}</button>`:''}<button class="btn sm gold" id="cutDone">${esc(T('cutsDone'))}</button></div></div>`;
-  /* the small TVs: the same drawing as the real TV */
-  const sl=PV.slides;scaleThumbs();$$('.tvt',box).forEach(t=>{const x=sl.find(z=>z.pk===t.dataset.pk&&z.part===+t.dataset.p);if(x)drawThumb(t,x)});
+  /* the slide just changed gets the exact copy of the TV; the others are quick boxes */
+  const sl=PV.slides,slideOf=w=>w&&w.song===song.id?sl.find(z=>z.pk===w.pk&&(w.p!=null?z.part===w.p:w.q>=z.ws&&w.q<z.we)):null;
+  const ed=slideOf(EDITED);if(ed){const c=$(`.cutsm[data-pk="${CSS.escape(ed.pk)}"][data-p="${ed.part}"]`,box);if(c)later(()=>{if(c.isConnected)exactTV(c,ed)})}
+  box.onmouseover=e=>{const c=e.target.closest('.cutslide');if(!c)return;const m=c.querySelector('.cutsm');hoverExact(m,()=>sl.find(z=>z.pk===m.dataset.pk&&z.part===+m.dataset.p))};
   const entry=pk=>{const c=P.cuts[song.id]||(P.cuts[song.id]={});c.p=c.p||{};c.s=c.s||{};const pl=parts.find(z=>z.pk===pk);
     if(!c.p[pk]||c.p[pk].n!==pl.n)c.p[pk]={n:pl.n,L:null,S:null};if(c.b)delete c.b[pk];return {c,e:c.p[pk],pl}};
   const clearSizes=(c,pk)=>Object.keys(c.s||{}).filter(k=>k.startsWith(pk+'#')).forEach(k=>delete c.s[k]);
@@ -888,6 +893,7 @@ function drawCuts(box){
     const pk=(t.closest('.cutpart')||{}).dataset?t.closest('.cutpart').dataset.pk:null;if(pk==null)return;
     if(t.dataset.auto){const c=P.cuts[song.id];if(c){if(c.p)delete c.p[pk];if(c.b)delete c.b[pk];clearSizes(c,pk);tidy()}cutsChanged(song.id);return}
     if(t.dataset.sz){const c=P.cuts[song.id]||(P.cuts[song.id]={});c.s=c.s||{};const k=pk+'#'+t.dataset.p;const v=Math.max(50,Math.min(200,((c.s[k]||100)+ +t.dataset.sz)));if(v===100)delete c.s[k];else c.s[k]=v;tidy();cutsChanged(song.id);return}
+    EDITED=t.dataset.sz?{song:song.id,pk,p:+t.dataset.p}:{song:song.id,pk,q:+(t.dataset.nl||t.dataset.jl||t.dataset.cut||t.dataset.join)};
     const {c,e:en,pl}=entry(pk);let L=pl.L.slice(),S=pl.S.slice();
     if(t.dataset.nl){L.push(+t.dataset.nl);en.L=L.filter(i=>i>0);if(en.S==null){/* keep the slides as they look now */en.S=S.filter(i=>i>0)}}
     else if(t.dataset.jl){const q=+t.dataset.jl;L=L.filter(i=>i!==q);S=S.filter(i=>i!==q);en.L=L.filter(i=>i>0);en.S=S.filter(i=>i>0)}
@@ -910,18 +916,37 @@ function drawThumb(t,slide){const v=t.querySelector('.tvv');const ar=TVSIZE.w/TV
   A.drawScreen(v,{mode:'show',slide:sl,theme:th,logo:P.logo,name:P.name});
   THUMBS.set(key,v.innerHTML);if(THUMBS.size>400)THUMBS.delete(THUMBS.keys().next().value)}
 /* all small TVs in a pane are the same width: measure one, size them all with one CSS value */
-function scaleThumbs(){for(const q of ['#pv','#lv']){const pane=document.querySelector(q);if(!pane)continue;const t=pane.querySelector('.tvt');if(t&&t.clientWidth)pane.style.setProperty('--ts',String(t.clientWidth/THUMB_W))}}
-function scaleThumb(){scaleThumbs()}
+function tvAr(){const r=TVSIZE.w/TVSIZE.h;return r>0.5&&r<4?r:16/9}
+let AR0=0;function setAr(){const ar=tvAr();if(ar===AR0)return;AR0=ar;for(const q of ['#pv','#lv']){const pane=document.querySelector(q);if(pane)pane.style.setProperty('--ar',String(ar))}}
+function scaleThumbs(){setAr();const ar=TVSIZE.w/TVSIZE.h>0.5&&TVSIZE.w/TVSIZE.h<4?TVSIZE.w/TVSIZE.h:16/9;
+  for(const q of ['#pv','#lv']){const pane=document.querySelector(q);if(!pane)continue;pane.style.setProperty('--ar',String(ar));const t=pane.querySelector('.tvt,.tvs');if(t&&t.clientWidth)pane.style.setProperty('--ts',String(t.clientWidth/THUMB_W))}}
 const THUMB_KINDS=['lyrics','bible','text'];
-/* the small TVs are drawn a few at a time after the real TV has changed (the TV window shares this page's engine),
-   the highlighted one first; cards that went away are skipped */
-const later=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:250}):setTimeout(f,30);
-function thumbs(root,slides,first){
-  scaleThumbs();
-  const jobs=$$('.sl',root).map(el=>({el,s:slides[+el.dataset.i],t:el.querySelector('.tvt')})).filter(j=>j.s&&j.t);
-  if(first!=null){const k=jobs.findIndex(j=>+j.el.dataset.i===first);if(k>0)jobs.unshift(...jobs.splice(k,1))}
-  const run=()=>{const t0=performance.now();while(jobs.length&&performance.now()-t0<8){const j=jobs.shift();if(j.el.isConnected)drawThumb(j.t,j.s)}if(jobs.length)later(run)};
-  setTimeout(()=>later(run),60)}
+/* the quick box: TV-shaped, the slide's own lines, no fitting — drawn instantly */
+function simpleTV(s){let h='';
+  if(s.kind==='lyrics')h=(s.lines||[]).map(esc).join('<br>');
+  else if(s.kind==='bible')h=`<span class="vs">${(s.verses||[]).map(v=>esc(v.t)).join(' ')}</span><small>${esc(s.ref||'')}</small>`;
+  else h=(s.title?`<b>${esc(s.title)}</b>`:'')+(s.lines||[]).map(x=>'<br>'+esc(x)).join('');
+  const n=s.kind==='lyrics'?Math.max(1,(s.lines||[]).length):s.kind==='bible'?4:Math.max(1,(s.lines||[]).length+(s.title?1:0));
+  const c=s.kind==='bible'?30:Math.max(8,...(s.kind==='lyrics'?s.lines||[]:[s.title||'',...(s.lines||[])]).map(x=>String(x).length));
+  return `<div class="tvs${s.kind==='bible'?' bib':''}" style="--n:${n};--c:${c};--f:${(s.size||100)/100}"><div class="tx">${h}</div>${s.foot?`<div class="fo">${esc(s.foot)}</div>`:''}</div>`}
+/* the exact copy: the same drawing as the real TV */
+function exactTV(holder,s){if(!holder||!s||holder.querySelector('.tvt'))return;holder.querySelector('.tvs')?.remove();
+  const t=document.createElement('div');t.className='tvt';t.innerHTML='<div class="tvv"></div>';holder.appendChild(t);
+  if(!holder.closest('.cuts'))scaleThumbs();else{const w=t.clientWidth;if(w)t.querySelector('.tvv').style.transform=`scale(${w/THUMB_W})`}
+  drawThumb(t,s)}
+function simpleAgain(holder,s){const t=holder&&holder.querySelector('.tvt');if(!t||!s)return;t.insertAdjacentHTML('afterend',simpleTV(s));t.remove()}
+const later=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:200}):setTimeout(f,30);
+/* point at a slide for a moment to see it exactly as the TV will */
+let hovT=0,hovEl=null;
+function hoverExact(el,get){if(!el||el===hovEl)return;hovEl=el;clearTimeout(hovT);hovT=setTimeout(()=>{if(el.isConnected&&!el.querySelector('.tvt'))exactTV(el,get())},220)}
+for(const q of ['#pv','#lv']){const pane=document.querySelector(q);if(!pane)continue;
+  pane.addEventListener('mouseover',e=>{if(PV&&PV.edit&&q==='#pv')return;const c=e.target.closest('.sl.th');if(!c)return;const list=q==='#pv'?PV&&PV.slides:LV&&LV.slides;hoverExact(c,()=>list&&list[+c.dataset.i])});
+  pane.addEventListener('mouseleave',()=>{hovEl=null;clearTimeout(hovT)})}
+/* the live slide in the Live list is the exact copy; the one before goes back to a quick box */
+function liveExact(box){const cur=LV&&LV.slides[LV.i];
+  $$('.sl.th',box).forEach(el=>{const i=+el.dataset.i;if(i!==LV.i&&el!==hovEl&&el.querySelector('.tvt'))simpleAgain(el,LV.slides[i])});
+  const el=$('.sl.cur.th',box);if(el&&cur)later(()=>{if(el.isConnected&&el.classList.contains('cur'))exactTV(el,cur)})}
+let EDITED=null;
 if(window.ResizeObserver){let w0='';const ro=new ResizeObserver(()=>{const w=['#pv','#lv'].map(q=>(document.querySelector(q)||{}).clientWidth).join();if(w!==w0){w0=w;scaleThumbs()}});['#pv','#lv'].forEach(q=>{const el=document.querySelector(q);if(el)ro.observe(el)})}
 function drawPreview(){
   const box=$('#pv');box.onclick=null;
@@ -930,7 +955,7 @@ function drawPreview(){
   if(!PV||!PV.item){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyPv')}</div>`;$('#pvTitle').textContent='';$('#goLive').disabled=true;return}
   const it=PV.item;let sub='';if(it.type==='deck'){const d=getDeck(it.deck);sub=d?[d.spk,T('deckSub',(d.slides||[]).length)].filter(Boolean).join(' · '):''}if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[s.artist,k?T('key')+' '+k:'',it.setId?'':T('notOnSet')].filter(Boolean).join(' · ')}
   $('#pvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');$('#goLive').disabled=!PV.slides.length;
-  box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">${it.type==='deck'?esc(T('deckGone')):'—'}</div>`;fillImgs(box,PV.slides);thumbs(box,PV.slides);
+  box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">${it.type==='deck'?esc(T('deckGone')):'—'}</div>`;fillImgs(box,PV.slides);setAr();
 }
 function drawLive(){
   const box=$('#lv');
@@ -938,7 +963,8 @@ function drawLive(){
   const it=LV.item;let sub='';if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[k?T('key')+' '+k:'',it.setId&&it.idx>=0?(it.idx+1)+'/'+lineupItems(D.sets[it.setId]).length:''].filter(Boolean).join(' · ')}
   $('#lvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');
   if(box._slides===LV.slides&&box._ar===TVSIZE.w/TVSIZE.h){$$('.sl',box).forEach(el=>{const i=+el.dataset.i;el.classList.toggle('cur',i===LV.i);el.classList.toggle('nxt',i===LV.i+1)})}
-  else{box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box,LV.slides);thumbs(box,LV.slides,LV.i);box._slides=LV.slides;box._ar=TVSIZE.w/TVSIZE.h}
+  else{box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box,LV.slides);setAr();box._slides=LV.slides;box._ar=TVSIZE.w/TVSIZE.h}
+  liveExact(box);
   const c=$('.sl.cur',box);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});
   $('#nextItem').hidden=!nextLineupItem();
   drawVbar();
