@@ -34,6 +34,12 @@ a.tool:focus-visible{outline:3px solid var(--acd);outline-offset:3px}
 .tool p{margin:0;color:var(--soft);font-size:16px}
 .tool .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--acd)}
 .tool.soon{box-shadow:none;border-style:dashed;background:transparent}
+.suite{max-width:1240px;margin:0 0 26px;padding:clamp(18px,3vw,30px);border-radius:24px;background:light-dark(#fbf3df,#231d12);border:2px solid var(--mat);box-shadow:0 18px 40px -26px rgba(58,46,18,.5)}
+.suite .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.appic{display:block;width:48px;height:48px;border-radius:12px}
+.suite-hd{margin:0 0 18px;max-width:52em}.suite-k{margin:0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acd)}
+.suite-hd h2{margin:2px 0 8px;font-size:clamp(26px,3.4vw,34px);line-height:1.1}.suite-hd>p{margin:0;color:var(--soft)}.suite-hd b{color:var(--ink)}
+.suite-flow{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:600;font-size:15px}.suite-flow li:nth-child(odd){padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}.suite-flow li:nth-child(even){color:var(--acd)}@media(max-width:560px){.suite-flow li:nth-child(even){display:none}}
 .ic{width:56px;height:42px}
 footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 footer a{color:var(--acd)}
@@ -53,6 +59,34 @@ footer a{color:var(--acd)}
   <ul class="nosign" aria-label="No sign-up needed"><li>No sign-up</li><li>No account</li><li>No password to remember</li></ul>
 </header>
 <main>
+  <section class="suite" aria-labelledby="suite-h">
+    <div class="suite-hd">
+      <p class="suite-k">3 apps that work as one</p>
+      <h2 id="suite-h">Worship Service Suite</h2>
+      <p>Everything for the worship service, from the song lineup to the sermon. The song leader prepares the songs in <b>Awitan</b>, the pastor sends the sermon slides from <b>Pangaral</b>, and <b>Awitan Presenter</b> shows them all on the church TV, while members follow along on their phones. A change in one app shows up in the others within seconds.</p>
+      <ul class="suite-flow" aria-label="How the apps connect"><li>🎵 Songs and lineup</li><li aria-hidden="true">→</li><li>📺 On the church TV</li><li aria-hidden="true">←</li><li>📖 Sermon slides</li></ul>
+    </div>
+    <div class="grid">
+      <a class="tool" href="/songs/">
+        <img class="appic" src="/songs/icon.svg" width="48" height="48" alt="">
+      <h2>Awitan: Free Lyrics &amp; Chords App</h2>
+      <p>Chord charts for the worship team: transpose, capo, chord diagrams, setlists and song order. Import PDFs, Word, Google Docs or screenshots and the lyrics and chords are read for you. Share one team library with a link, and lead your cell group on their phones. No TV needed.</p>
+      <span class="go">Open Awitan ›</span>
+      </a>
+      <a class="tool" href="/presenter/">
+        <img class="appic" src="/presenter/icon.svg" width="48" height="48" alt="">
+      <h2>Awitan Presenter: Lyrics on the Church TV</h2>
+      <p>Free presentation software in the browser for the laptop connected to the TV or projector. Song lyrics, Bible verses, announcements, countdown and pictures, with backgrounds, black screen, logo screen and a stage screen with chords. The lineup comes live from Awitan, so changes the worship team saves show up within seconds.</p>
+      <span class="go">Open Awitan Presenter ›</span>
+      </a>
+      <a class="tool" href="/sermon-slides/">
+        <img class="appic" src="/sermon-slides/icon.svg" width="48" height="48" alt="">
+      <h2>Pangaral: Free Sermon Verse Slides</h2>
+      <p>Upload your sermon (Word, PDF or text) and get a slide for every Bible verse in it, in order. The verses are found for you. KJV, Berean Standard Bible or Ang Biblia 1905, or two versions on one slide. Bold main points get their own slides too. Present on the church TV or download PowerPoint or PDF.</p>
+      <span class="go">Open Pangaral ›</span>
+      </a>
+    </div>
+  </section>
   <div class="grid">
     <a class="tool" href="/certificate/">
       <svg class="ic" viewBox="0 0 56 42" aria-hidden="true"><rect x="1" y="1" width="54" height="40" rx="2" fill="#fff" stroke="#b08d3c" stroke-width="2.5"/><rect x="6" y="6" width="44" height="30" fill="none" stroke="#b08d3c" stroke-width=".8"/><rect x="16" y="11" width="24" height="3" rx="1.5" fill="#1f3b57"/><rect x="12" y="18" width="32" height="4" rx="2" fill="#8a6a1f"/><rect x="18" y="25" width="20" height="2" rx="1" fill="#9aa"/><rect x="11" y="31" width="12" height="1.2" fill="#1f3b57"/><rect x="33" y="31" width="12" height="1.2" fill="#1f3b57"/></svg>
@@ -90,24 +124,6 @@ footer a{color:var(--acd)}
       <p>Colorful pictures of Bible stories for Sunday School, VBS and Bible class, each with its Bible verse and a short story in English or Tagalog. Download, print or show them on the church TV. Starting with Genesis.</p>
       <span class="go">See the illustrations ›</span>
     </a>
-    <a class="tool" href="/sermon-slides/">
-      <svg class="ic" viewBox="0 0 56 42" aria-hidden="true"><rect x="2" y="3" width="52" height="30" rx="3" fill="#0d1b2e"/><rect x="20" y="8" width="16" height="3" rx="1.5" fill="#e3c786"/><rect x="9" y="15" width="38" height="3.4" rx="1.7" fill="#fff"/><rect x="12" y="21" width="32" height="3.4" rx="1.7" fill="#fff"/><rect x="18" y="27" width="20" height="2" rx="1" fill="#9fb0c6"/><path d="M28 33v6M20 41h16" stroke="#8a6516" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <h2>Pangaral: Free Sermon Verse Slides</h2>
-      <p>Upload your sermon (Word, PDF or text) and get a slide for every Bible verse in it, in order. The verses are found for you. KJV, Berean Standard Bible or Ang Biblia 1905, or two versions on one slide. Bold main points get their own slides too. Present on the church TV or download PowerPoint or PDF.</p>
-      <span class="go">Open Pangaral ›</span>
-    </a>
-    <a class="tool" href="/songs/">
-      <svg class="ic" viewBox="0 0 56 42" aria-hidden="true"><rect x="12" y="1" width="32" height="40" rx="4" fill="#fff" stroke="#2b2414" stroke-width="1.5"/><rect x="17" y="7" width="10" height="2.4" rx="1.2" fill="#b5501b"/><rect x="31" y="7" width="6" height="2.4" rx="1.2" fill="#b5501b"/><rect x="17" y="11" width="22" height="2.6" rx="1.3" fill="#2b2414"/><rect x="20" y="18" width="7" height="2.4" rx="1.2" fill="#b5501b"/><rect x="17" y="22" width="20" height="2.6" rx="1.3" fill="#2b2414"/><rect x="17" y="29" width="22" height="2.6" rx="1.3" fill="#9a8f78"/><rect x="17" y="34" width="14" height="2.6" rx="1.3" fill="#9a8f78"/><path d="M47 30V16l7-2v12" fill="none" stroke="#8a6516" stroke-width="1.8" stroke-linejoin="round"/><circle cx="45.5" cy="30" r="2.4" fill="#8a6516"/><circle cx="52.5" cy="26" r="2.4" fill="#8a6516"/></svg>
-      <h2>Awitan: Free Lyrics &amp; Chords App</h2>
-      <p>Chord charts for the worship team: transpose, capo, chord diagrams, setlists and song order. Import PDFs, Word, Google Docs or screenshots and the lyrics and chords are read for you. Share one team library with a link, and lead your cell group on their phones. No TV needed.</p>
-      <span class="go">Open Awitan ›</span>
-    </a>
-    <a class="tool" href="/presenter/">
-      <svg class="ic" viewBox="0 0 56 42" aria-hidden="true"><rect x="2" y="2" width="52" height="31" rx="3" fill="#0d1b2e"/><rect x="10" y="10" width="36" height="3.4" rx="1.7" fill="#fff"/><rect x="14" y="16" width="28" height="3.4" rx="1.7" fill="#fff"/><rect x="12" y="22" width="32" height="3.4" rx="1.7" fill="#fff"/><circle cx="48" cy="7" r="2.4" fill="#d2343c"/><path d="M28 33v5M20 40h16" stroke="#8a6516" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <h2>Awitan Presenter: Lyrics on the Church TV</h2>
-      <p>Free presentation software in the browser for the laptop connected to the TV or projector. Song lyrics, Bible verses, announcements, countdown and pictures, with backgrounds, black screen, logo screen and a stage screen with chords. The lineup comes live from Awitan, so changes the worship team saves show up within seconds.</p>
-      <span class="go">Open Awitan Presenter ›</span>
-    </a>
     <div class="tool soon">
       <h2>More tools coming</h2>
       <p>New tools for church work will be added here.</p>
@@ -124,9 +140,6 @@ footer a{color:var(--acd)}
 <section class="ggroup" data-app="register"><div class="ghd"><h3>Registration Form</h3><a href="/register/">Open Registration Form ›</a></div><div class="grid">
 <a class="tool" href="/guides/en/online-registration/"><h2>How to set up online registration for VBS and church events</h2><p>A registration form with a QR code for VBS, Christmas parties, raffles and Bible classes, straight to your Google Sheet. With screenshots of every step.</p><span class="go">Read ›</span></a>
 </div></section>
-<section class="ggroup" data-app="sermon"><div class="ghd"><h3>Pangaral: Sermon Verse Slides</h3><a href="/sermon-slides/">Open Pangaral ›</a></div><div class="grid">
-<a class="tool" href="/guides/en/sermon-verse-slides/"><h2>How to make Bible verse slides for the Sunday service</h2><p>Prepare the sermon, turn the verses and main points into slides, choose a Bible version, and show them clearly on the TV or projector.</p><span class="go">Read ›</span></a>
-</div></section>
 <section class="ggroup" data-app="songs"><div class="ghd"><h3>Awitan: Lyrics &amp; Chords</h3><a href="/songs/">Open Awitan ›</a></div><div class="grid">
 <a class="tool" href="/guides/en/lyrics-and-chords-app/"><h2>How to use Awitan, the lyrics and chords app</h2><p>Songs, PDF import, setlists, team link and sharing lyrics with your cell group.</p><span class="go">Read ›</span></a>
 <a class="tool" href="/guides/en/worship-without-tv/"><h2>How to lead cell group worship with no TV, only phones</h2><p>Prepare the setlist, send the lyrics link to the group chat, and worship using only phones. With a checklist.</p><span class="go">Read ›</span></a>
@@ -134,6 +147,9 @@ footer a{color:var(--acd)}
 </div></section>
 <section class="ggroup" data-app="presenter"><div class="ghd"><h3>Awitan Presenter</h3><a href="/presenter/">Open Awitan Presenter ›</a></div><div class="grid">
 <a class="tool" href="/guides/en/church-tv-lyrics/"><h2>How to put lyrics on the church TV or projector</h2><p>HDMI, Extend display, full screen and tips for easy reading. Free with Awitan Presenter.</p><span class="go">Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="sermon"><div class="ghd"><h3>Pangaral: Sermon Verse Slides</h3><a href="/sermon-slides/">Open Pangaral ›</a></div><div class="grid">
+<a class="tool" href="/guides/en/sermon-verse-slides/"><h2>How to make Bible verse slides for the Sunday service</h2><p>Prepare the sermon, turn the verses and main points into slides, choose a Bible version, and show them clearly on the TV or projector.</p><span class="go">Read ›</span></a>
 </div></section>
 <a class="gall" href="/guides/">See all guides ›</a>
 </div>
@@ -147,9 +163,6 @@ footer a{color:var(--acd)}
 <section class="ggroup" data-app="register"><div class="ghd"><h3>Registration Form</h3><a href="/register/">Buksan ang Registration Form ›</a></div><div class="grid">
 <a class="tool" href="/guides/online-registration/"><h2>Paano gumawa ng online registration para sa VBS at church events</h2><p>Registration form na may QR code para sa VBS, Christmas party, raffle at Bible class, diretso sa Google Sheet mo. May screenshots ng bawat step.</p><span class="go">Basahin ›</span></a>
 </div></section>
-<section class="ggroup" data-app="sermon"><div class="ghd"><h3>Pangaral: Sermon Verse Slides</h3><a href="/sermon-slides/">Buksan ang Pangaral ›</a></div><div class="grid">
-<a class="tool" href="/guides/sermon-verse-slides/"><h2>Paano gumawa ng Bible verse slides para sa Sunday service</h2><p>Ihanda ang sermon, gawing slides ang verses at main points, pumili ng Bible version, at ipakita nang malinaw sa TV o projector.</p><span class="go">Basahin ›</span></a>
-</div></section>
 <section class="ggroup" data-app="songs"><div class="ghd"><h3>Awitan: Lyrics &amp; Chords</h3><a href="/songs/">Buksan ang Awitan ›</a></div><div class="grid">
 <a class="tool" href="/guides/lyrics-and-chords-app/"><h2>Paano gamitin ang Awitan, ang lyrics at chords app</h2><p>Songs, PDF import, setlists, team link at pag-share ng lyrics sa cell group.</p><span class="go">Basahin ›</span></a>
 <a class="tool" href="/guides/worship-without-tv/"><h2>Paano mag-worship sa cell group kahit walang TV, phones lang</h2><p>Ihanda ang setlist, ipadala ang lyrics link sa group chat, at mag-worship gamit lang ang phones. May checklist.</p><span class="go">Basahin ›</span></a>
@@ -157,6 +170,9 @@ footer a{color:var(--acd)}
 </div></section>
 <section class="ggroup" data-app="presenter"><div class="ghd"><h3>Awitan Presenter</h3><a href="/presenter/">Buksan ang Awitan Presenter ›</a></div><div class="grid">
 <a class="tool" href="/guides/church-tv-lyrics/"><h2>Paano ilabas ang lyrics sa TV o projector ng church</h2><p>HDMI, Extend display, full screen at tips para madaling basahin. Libre gamit ang Awitan Presenter.</p><span class="go">Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="sermon"><div class="ghd"><h3>Pangaral: Sermon Verse Slides</h3><a href="/sermon-slides/">Buksan ang Pangaral ›</a></div><div class="grid">
+<a class="tool" href="/guides/sermon-verse-slides/"><h2>Paano gumawa ng Bible verse slides para sa Sunday service</h2><p>Ihanda ang sermon, gawing slides ang verses at main points, pumili ng Bible version, at ipakita nang malinaw sa TV o projector.</p><span class="go">Basahin ›</span></a>
 </div></section>
 <a class="gall" href="/guides/">Tingnan lahat ng guides ›</a>
 </div>
