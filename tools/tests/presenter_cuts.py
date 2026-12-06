@@ -127,7 +127,7 @@ with sync_playwright() as pw:
         tv_lines = [x for x in last().inner_text().split('\n') if x.strip()]
         check('Preview quick box has the same lines as the TV', tv_lines == th_lines, (tv_lines, th_lines))
         M.locator('#pv .sl[data-i="1"]').hover(); M.wait_for_timeout(500)
-        check('Pointing at a Preview slide shows the exact TV copy', M.locator('#pv .sl[data-i="1"] .tvt .aw-scr, #pv .sl[data-i="1"] .tvt .aw-layer').count() >= 1)
+        check('Pointing at a Preview slide does not change its box', M.locator('#pv .tvt').count() == 0, M.locator('#pv .tvt').count())
         M.mouse.move(5, 5)
         check('TV shows the moved word', tv_lines[0] == 'Verse line 1 Verse', tv_lines)
         live_th = [x for x in M.locator('#lv .sl.cur .tvt').inner_text().split('\n') if x.strip()]
@@ -147,6 +147,35 @@ with sync_playwright() as pw:
         check('...and the words are still big enough to read', info['fs'] >= info['H'] * 0.042, info)
         M.click('#lookBtn'); M.wait_for_timeout(300); M.select_option('#lpp', '4'); M.wait_for_timeout(300); M.click('#dlg', position={'x': 5, 'y': 5})
     step('two lines', two_lines)
+
+    def size_keys():
+        M.locator('#lineup li[data-i="0"] [data-go]').click(); M.wait_for_timeout(800)
+        fs = lambda: T.evaluate("parseFloat([...document.querySelectorAll('.aw-layer')].pop().querySelector('.aw-txt').style.fontSize)")
+        f0 = fs(); M.locator('body').click(position={'x': 5, 'y': 400}) if False else None
+        M.keyboard.press('-'); M.wait_for_timeout(600); f1 = fs()
+        check('− key makes the slide on the TV smaller', f1 < f0 * 0.95, (f0, f1))
+        check('Live header shows the size', M.locator('#lvSzV').inner_text() == '90%' and M.locator('#lvSize').is_visible(), M.locator('#lvSzV').inner_text())
+        check('...and it is saved for that slide (Edit slides shows it)', M.evaluate("JSON.parse(localStorage.getItem('presenter-prefs')).cuts.c1.s") not in (None, {}))
+        M.click('#szUp'); M.wait_for_timeout(600)
+        check('A+ in the Live header brings it back', M.locator('#lvSzV').inner_text() == '100%' and abs(fs() - f0) < 1, (fs(), f0))
+        M.keyboard.press('='); M.wait_for_timeout(500); M.keyboard.press('0'); M.wait_for_timeout(600)
+        check('0 key: normal size again', M.locator('#lvSzV').inner_text() == '100%' and abs(fs() - f0) < 1)
+        M.keyboard.press('ArrowRight'); M.wait_for_timeout(400); M.keyboard.press('-'); M.wait_for_timeout(500)
+        cur = M.locator('#lv .sl.cur').get_attribute('data-i')
+        check('Size goes with the slide on the TV, not the whole song', M.locator('#lvSzV').inner_text() == '90%' and cur == '1', cur)
+        M.keyboard.press('ArrowLeft'); M.wait_for_timeout(400)
+        check('Other slides keep their own size', M.locator('#lvSzV').inner_text() == '100%', M.locator('#lvSzV').inner_text())
+        M.keyboard.press('ArrowRight'); M.wait_for_timeout(300); M.keyboard.press('0'); M.wait_for_timeout(300)
+        # edit slides: scroll stays put after a change
+        M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(300); M.click('#editCuts'); M.wait_for_timeout(400)
+        sc = "(()=>{const b=document.querySelector('#pv');const p=b.scrollHeight>b.clientHeight?b:b.parentElement;return [p===b?'pv':'parent',p.scrollTop]})()"
+        M.evaluate("(()=>{const b=document.querySelector('#pv');const p=b.scrollHeight>b.clientHeight?b:b.parentElement;p.scrollTop=300})()")
+        before = M.evaluate(sc)
+        M.locator('.cutpart').nth(1).locator('.wb').first.click(); M.wait_for_timeout(400)
+        after = M.evaluate(sc)
+        check('Edit slides: the page does not jump after a change', abs(after[1] - before[1]) < 40, (before, after))
+        M.click('#cutReset'); M.wait_for_timeout(200); M.click('#cutDone'); M.wait_for_timeout(200)
+    step('size keys', size_keys)
 
     def stage_chords():
         now2 = int(time.time() * 1000)

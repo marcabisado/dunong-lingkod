@@ -121,12 +121,13 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .sl.th{padding:20px 6px 6px}.sl.th .ft{display:none}
 .tvt{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#000;pointer-events:none;contain:strict}
 .sl.th{content-visibility:auto;contain-intrinsic-size:auto 150px}.tvv{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--ts,.3))}
+.lvsz{display:inline-flex;align-items:center;gap:4px;margin-left:auto;margin-right:6px}.lvsz b{font-size:12px;min-width:38px;text-align:center}.lvsz[hidden]{display:none}
 .cutslide{display:flex;gap:10px;align-items:flex-start}.cutbody{flex:1;min-width:0}.cutsm{flex:none;width:190px;margin-top:2px}
 .tvs{position:relative;width:100%;aspect-ratio:var(--ar,16/9);overflow:hidden;border-radius:5px;background:#0d1220;color:#fff;pointer-events:none;container-type:size;display:flex;align-items:center;justify-content:center}
 .tvs .tx{padding:0 5cqw;text-align:center;font-weight:700;line-height:1.2;font-size:calc(var(--f,1)*min(6.5cqw,72cqh/(var(--n,2)*1.2),195cqw/var(--c,20)));white-space:nowrap}.tvs.bib .tx{white-space:normal}
 .tvs.bib .tx{font-weight:600;font-size:calc(var(--f,1)*5.2cqw);text-align:left}.tvs.bib .vs{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.tvs .fo{position:absolute;left:4cqw;right:4cqw;bottom:3cqh;font-size:3.2cqw;color:#ffffffb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvs small{display:block;font-size:.75em;color:#e3c786;margin-top:.3em;text-align:center}
 .cutl{display:flex;align-items:center;gap:4px;padding:3px 0}.ws{display:flex;flex-wrap:wrap;align-items:center}
-.w{padding:1px 0}.wb{width:10px;min-height:22px;border:0;background:none;cursor:pointer;padding:0;position:relative;border-radius:3px}
+.w{padding:1px 0}.wb{width:14px;margin:0 -4px;z-index:1;min-height:26px;border:0;background:none;cursor:pointer;padding:0;position:relative;border-radius:3px}
 .wb:hover,.wb:focus-visible{background:var(--link);opacity:.55}.wb:hover::after,.wb:focus-visible::after{content:'↵';position:absolute;top:-16px;left:-3px;font-size:11px;font-weight:800;color:var(--link)}
 .cj{flex:none;min-width:24px;min-height:24px;border:1px solid var(--line);border-radius:6px;background:var(--pane);cursor:pointer;font-size:12px;color:var(--soft);padding:0}.cj:hover{color:var(--ink);border-color:var(--link)}.cj0{width:24px;flex:none}
 @media(max-width:1250px){.cutslide{flex-direction:column}.cutsm{width:100%;max-width:260px}}
@@ -134,8 +135,8 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .cutpt{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}.cutpt b{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--link)}
 .cutslide{background:var(--slbg);border:2px solid var(--slb);border-radius:8px;padding:6px 10px 8px}
 .cuth{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--soft);margin-bottom:2px}.cutsz{display:flex;align-items:center;gap:5px}.cutsz b{min-width:38px;text-align:center;color:var(--ink)}
-.cutl{padding:2px 0;font-size:14px}
-.cutgap{display:block;width:100%;height:12px;border:0;background:none;cursor:pointer;position:relative;padding:0;color:var(--link)}
+.cutl{padding:3px 6px 3px 0;font-size:14.5px;border-radius:6px;margin:2px 0}.cutl{background:color-mix(in srgb,var(--link) 7%,transparent)}.cutl .ws{line-height:1.5}
+.cutgap{display:block;width:100%;height:16px;border:0;background:none;cursor:pointer;position:relative;padding:0;color:var(--link)}
 .cutgap span{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11.5px;font-weight:700;background:var(--pane);border:1px dashed var(--link);border-radius:999px;padding:0 8px;white-space:nowrap}
 .cutgap:hover,.cutgap:focus-visible{background:linear-gradient(var(--link),var(--link)) center/100% 2px no-repeat}.cutgap:hover span,.cutgap:focus-visible span{display:inline-block}
 .cutjoin{display:block;margin:6px auto;border:1px dashed var(--line);background:var(--pane);border-radius:999px;font-size:12px;padding:3px 10px;cursor:pointer;color:var(--soft)}.cutjoin:hover{color:var(--ink);border-color:var(--link)}
@@ -168,6 +169,8 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 .top[data-fit="1"] .sync,.top[data-fit="2"] .sync,.top[data-fit="3"] .sync{font-size:0;gap:0}
 .top[data-fit="2"] .brand>span,.top[data-fit="3"] .brand>span{display:none}
 .top[data-fit="3"] #openTV>span[data-t]{display:none}
+/* Edit slides takes the lineup's space too, so lyric lines fit on one row */
+@media(min-width:901px){.app.editing{grid-template-columns:0 minmax(300px,1fr) minmax(380px,38%)}.app.editing>.pane.left{visibility:hidden;overflow:hidden;padding:0;border:0}}
 @media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.pane{min-height:340px;border-right:0;border-bottom:1px solid var(--line)}.pane.right{order:-1}.look{grid-template-columns:1fr}.top{height:auto;flex-wrap:wrap}.made{display:none}}
 /* about */
 .about{max-width:1120px;margin:0 auto;padding:30px max(3vw,14px) 40px;border-top:1px solid var(--line)}
@@ -226,7 +229,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
       <button class="btn warn" id="bLogo" type="button" aria-pressed="false" title="L"><span data-t="logo">Logo</span></button>
     </div>
     <div class="vbar" id="vbar" hidden><button class="btn sm" id="vPlay" type="button">▶</button><button class="btn sm" id="vRestart" type="button" title="From the start">⏮</button><input type="range" id="vSeek" min="0" max="1" step="0.1" value="0" aria-label="Position"><span id="vTime" class="soft">0:00 / 0:00</span><button class="btn sm" id="vLoop" type="button" aria-pressed="false" title="Repeat">🔁</button><label class="vvol" title="Volume">🔊<input type="range" id="vVol" min="0" max="100" value="100" aria-label="Volume"></label></div>
-    <div class="ph"><span class="tag live" data-t="live">LIVE</span><h2 id="lvTitle"></h2><button class="btn sm" id="nextItem" type="button" hidden><span data-t="nextItem">Next song</span> ⏭</button></div>
+    <div class="ph"><span class="tag live" data-t="live">LIVE</span><h2 id="lvTitle"></h2><span class="lvsz" id="lvSize" hidden><button class="btn sm" id="szDn" type="button" title="Smaller (− key)">A−</button><b id="lvSzV">100%</b><button class="btn sm" id="szUp" type="button" title="Bigger (+ key)">A+</button></span><button class="btn sm" id="nextItem" type="button" hidden><span data-t="nextItem">Next song</span> ⏭</button></div>
     <div class="scroll"><div class="slides" id="lv"></div></div>
     <form class="stagebar" id="stageForm"><input id="stageMsg" maxlength="80" data-tp="stageMsg" placeholder="Message to singers (stage screen)"><button class="btn sm" data-t="send">Send</button><button class="btn sm" type="button" id="stageClr" data-t="clearMsg">Clear</button></form>
   </section>
@@ -297,7 +300,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <script src="/songs/core.js?v=p3wd"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
 <script src="/presenter/screen.js?v=p12"></script>
-<script src="/presenter/app.js?v=p16"></script>
+<script src="/presenter/app.js?v=p18"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>
