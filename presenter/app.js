@@ -101,7 +101,7 @@ const TX={en:{
   slides:n=>n+' slide'+(n===1?'':'s'),
   tl:'English'
 }};
-let LANG=localStorage.getItem('presenter-lang')||(/^(fil|tl)/i.test(navigator.language)?'tl':'en');
+let LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('presenter-lang')||(/^(fil|tl)/i.test(navigator.language)?'tl':'en');
 const T=(k,...a)=>{const v=(TX[LANG]||TX.en)[k];return typeof v==='function'?v(...a):(v==null?(TX.en[k]==null?k:(typeof TX.en[k]==='function'?TX.en[k](...a):TX.en[k])):v)};
 
 /* ---------------- settings on this laptop ---------------- */
@@ -967,7 +967,7 @@ $('#stageForm').onsubmit=e=>{e.preventDefault();STAGEMSG=$('#stageMsg').value.tr
 $('#stageClr').onclick=()=>{STAGEMSG='';$('#stageMsg').value='';sendState()};
 $('#follow').checked=!!P.follow;$('#phonesBtn').setAttribute('aria-pressed',!!P.follow);
 $('#follow').onchange=e=>{P.follow=e.target.checked;saveP();if(P.follow){if(!SRC||SRC.local)toast(T('phonesNeed'),5000);else{toast(T('phonesOn'),4000);lastLead='';lead()}}else leadStop()};
-$$('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;localStorage.setItem('presenter-lang',LANG);applyLang();drawSources();drawLeft();drawPreview();drawLive();setSync(syncState||'ok');sendState()});
+$$('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;localStorage.setItem('presenter-lang',LANG);localStorage.setItem('agapay-lang',LANG);window.AgapayLang&&AgapayLang.show(LANG);applyLang();drawSources();drawLeft();drawPreview();drawLive();setSync(syncState||'ok');sendState()});
 
 (async function start(){
   applyLang();

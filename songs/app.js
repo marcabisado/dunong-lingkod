@@ -179,7 +179,7 @@ wzInvT:'Imbitahan ang singers at musicians',wzInvP:'Ipadala sa kanila ang worshi
  rPd:'Public domain',rOwn:'Sariling song ng church',rPerm:'May pahintulot',rDet:'Details lang',detNote:'Wala ang lyrics dahil copyrighted ang song na ito. Idagdag ang lyrics sa sarili ninyong library, sakop ng license ng church ninyo (halimbawa CCLI).',
  publish:'I-publish sa Awitan Library',unpublish:'Alisin sa Awitan Library',pubT:'I-publish sa Awitan Library',pubP:'Makikita at mada-download ng kahit sino ang songs sa library. Lyrics lang na puwedeng ibahagi ang i-publish.',rights:'Karapatan',lang2:'Wika',credit:'Credit line (optional)',creditP:'hal. Words and music by Juan dela Cruz. Used with permission.',pubOk:'Kinukumpirma kong puwedeng ibahagi sa publiko ang lyrics na ito.',published:'Na-publish sa library.',unpublished:'Inalis sa library.',teamId:'Team ID',
  shotT:'Screenshot o litrato',shotP:'Pumili ng screenshot o malinaw na litrato ng song na may chords. Puwede ring i-paste ang screenshot sa kahon sa ibaba.',many:'Maraming song sa isang file (isa bawat page, o nagsisimula ang bawat song sa heading)'}};
-let LANG='en';try{LANG=localStorage.getItem('songs-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
+let LANG='en';try{LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('songs-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
 const T=(k,...a)=>{const v=(TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);return typeof v==='function'?v(...a):v};
 
 
@@ -1633,7 +1633,7 @@ function settingsDialog(){
   $('#scc').oninput=e=>{P.chordColor=e.target.value;saveP();applyTheme()};
   $('#dlg [data-a=ok]').onclick=closeModal;
 }
-function setLang(l){LANG=l==='tl'?'tl':'en';try{localStorage.setItem('songs-lang',LANG)}catch(e){}renderHeader();render()}
+function setLang(l){LANG=l==='tl'?'tl':'en';try{localStorage.setItem('songs-lang',LANG);localStorage.setItem('agapay-lang',LANG);window.AgapayLang&&AgapayLang.show(LANG)}catch(e){}renderHeader();render()}
 
 /* ---------------- start ---------------- */
 document.addEventListener('click',e=>{

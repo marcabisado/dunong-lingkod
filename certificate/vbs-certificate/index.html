@@ -218,13 +218,14 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
 <style>.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}.nosign li::before{content:'\2713';font-weight:800;color:light-dark(#2f7a3a,#8fd39a)}</style>
 <style id="pageSize"></style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script>
+<script src="/assets/agapay-lang.js"></script>
 </head>
 <body>
 <header class="top">
   <a class="back" href="/">‹ Dunong Agapay</a>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
-  <h1>VBS Certificate Maker</h1>
-  <p>Make Vacation Bible School certificates for every child, with your VBS theme on its own line that you can style.</p>
+  <h1 data-tl="VBS Certificate Maker">VBS Certificate Maker</h1>
+  <p data-tl="Gumawa ng Vacation Bible School certificates para sa bawat bata, may sariling linya ang VBS theme na puwedeng ayusin ang itsura.">Make Vacation Bible School certificates for every child, with your VBS theme on its own line that you can style.</p>
   <ul class="nosign" aria-label="No sign-up needed"><li data-t="ns1">No sign-up</li><li data-t="ns2">No account</li><li data-t="ns3">No password to remember</li></ul>
 </header>
 <div class="iab" id="iab" hidden role="status">
@@ -249,7 +250,7 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
     <p class="sm-p" data-t="s1p">Tap the kind of certificate you need.</p>
     <ul class="sm-types" id="smTypes"></ul>
     <div class="sm-open">
-      <p><b data-t="openQ">Made certificates here before?</b></p>
+      <p><b data-t="openQ" data-tl="Gumawa na ng certificates dito dati?">Made certificates here before?</b></p>
       <label class="sm-btn" for="smOpen" data-t="open">Open a saved design (PDF)</label>
       <input type="file" id="smOpen" accept=".pdf,.json,application/pdf,application/json" hidden>
       <p class="sm-note" data-t="openNote">Only PDF files downloaded from this Certificate Maker can be opened. Pictures, screenshots and printed copies cannot.</p>
@@ -277,7 +278,7 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
       <img id="smLogoImg" alt="" hidden>
       <label class="sm-btn" for="smLogo" id="smLogoBtn" data-t="logoBtn">Add church logo (optional)</label>
       <input type="file" id="smLogo" accept="image/*" hidden>
-      <button type="button" class="sm-btn" id="smLogoRm" hidden data-t="logoRm">Remove logo</button>
+      <button type="button" class="sm-btn" id="smLogoRm" hidden data-t="logoRm" data-tl="Alisin ang logo">Remove logo</button>
     </div>
     <div id="smFields"></div>
     <div class="sm-two">
@@ -294,7 +295,7 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
     <p class="sm-p" data-t="s4p">Check the certificate, then download them all as one PDF.</p>
     <div class="sm-prev"><canvas id="smcv" role="img" aria-label="Certificate preview"></canvas></div>
     <div class="sm-nav"><button type="button" class="sm-btn" id="smPrev" aria-label="Previous">‹</button><span id="smWho"></span><button type="button" class="sm-btn" id="smNext" aria-label="Next">›</button></div>
-    <div class="sm-one"><button type="button" class="sm-btn" id="smDlOne" data-t="dlOne">Download this one (PDF)</button><button type="button" class="sm-btn" id="smPrintOne" data-t="printOne">Print this one</button></div>
+    <div class="sm-one"><button type="button" class="sm-btn" id="smDlOne" data-t="dlOne">Download this one (PDF)</button><button type="button" class="sm-btn" id="smPrintOne" data-t="printOne" data-tl="I-print ito">Print this one</button></div>
     <label class="sm-l" for="smPaper" data-t="paper">Paper size</label>
     <select id="smPaper" class="sm-in">
       <option value="letter" data-t="pLetter">Short bond (Letter, 11 × 8.5 in)</option>
@@ -303,8 +304,8 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
       <option value="half" data-t="pHalf">Half short bond (8.5 × 5.5 in)</option>
     </select>
     <label class="sm-chk" id="smTwoRow"><input type="checkbox" id="smTwo"> <span data-t="twoup">Print 2 on one short bond sheet, then cut in half</span></label>
-    <button type="button" class="sm-btn sm-big" id="smDl" data-t="dl">Download all (PDF)</button>
-    <button type="button" class="sm-btn" id="smPrint" data-t="print">Print all</button>
+    <button type="button" class="sm-btn sm-big" id="smDl" data-t="dl" data-tl="I-download lahat (PDF)">Download all (PDF)</button>
+    <button type="button" class="sm-btn" id="smPrint" data-t="print" data-tl="I-print lahat">Print all</button>
     <p class="sm-keep" data-t="keep">Keep the PDF. Next time, open it with "Open a saved design" to make matching certificates.</p>
     <button type="button" class="sm-btn" id="smAgain" data-t="again">Make another batch</button>
   </div>
@@ -326,181 +327,181 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
   </div>
 </section>
 <div class="fullbar"><span data-t="fullNow">Full editor</span><button type="button" class="sm-link" id="toSimple" data-t="toSimple">Back to Simple mode</button></div>
-<nav class="tpl" aria-label="Certificate templates"><span>Choose a template</span><ul><li><a href="/certificate/">Generic Certificate</a></li><li><a href="/certificate/baptismal-certificate/">Baptismal Certificate</a></li><li><a href="/certificate/child-dedication-certificate/">Child Dedication Certificate</a></li><li><a href="/certificate/bible-class-graduation-certificate/">Bible Class Graduation Certificate</a></li><li><a href="/certificate/vbs-certificate/" aria-current="page">VBS Certificate</a></li><li><a href="/certificate/sunday-school-certificate/">Sunday School Certificate</a></li><li><a href="/certificate/certificate-of-appreciation/">Certificate of Appreciation</a></li><li><a href="/certificate/church-membership-certificate/">Church Membership Certificate</a></li><li><a href="/certificate/seminar-certificate/">Seminar and Training Certificate</a></li><li><a href="/certificate/certificate-of-recognition/">Certificate of Recognition</a></li><li><a href="/certificate/perfect-attendance-certificate/">Perfect Attendance Certificate</a></li><li><a href="/certificate/church-wedding-certificate/">Church Wedding Certificate</a></li></ul></nav>
+<nav class="tpl" aria-label="Certificate templates"><span data-tl="Pumili ng template">Choose a template</span><ul><li><a href="/certificate/" data-tl="Pangkalahatang Certificate">Generic Certificate</a></li><li><a href="/certificate/baptismal-certificate/" data-tl="Certificate ng Binyag">Baptismal Certificate</a></li><li><a href="/certificate/child-dedication-certificate/" data-tl="Certificate ng Child Dedication">Child Dedication Certificate</a></li><li><a href="/certificate/bible-class-graduation-certificate/" data-tl="Certificate ng Bible Class Graduation">Bible Class Graduation Certificate</a></li><li><a href="/certificate/vbs-certificate/" aria-current="page" data-tl="Certificate ng VBS">VBS Certificate</a></li><li><a href="/certificate/sunday-school-certificate/" data-tl="Certificate ng Sunday School">Sunday School Certificate</a></li><li><a href="/certificate/certificate-of-appreciation/" data-tl="Certificate of Appreciation">Certificate of Appreciation</a></li><li><a href="/certificate/church-membership-certificate/" data-tl="Certificate ng Church Membership">Church Membership Certificate</a></li><li><a href="/certificate/seminar-certificate/" data-tl="Certificate ng Seminar at Training">Seminar and Training Certificate</a></li><li><a href="/certificate/certificate-of-recognition/" data-tl="Certificate of Recognition">Certificate of Recognition</a></li><li><a href="/certificate/perfect-attendance-certificate/" data-tl="Certificate ng Perfect Attendance">Perfect Attendance Certificate</a></li><li><a href="/certificate/church-wedding-certificate/" data-tl="Certificate ng Church Wedding">Church Wedding Certificate</a></li></ul></nav>
 <main class="wrap">
   <section class="pv" aria-label="Preview">
     <div class="stage"><canvas id="cv" role="img" aria-label="Certificate preview"></canvas></div>
     <div class="nav">
-      <button type="button" id="prev">‹ Previous</button>
+      <button type="button" id="prev" data-tl="‹ Nakaraan">‹ Previous</button>
       <span id="count" aria-live="polite">1 of 1</span>
-      <button type="button" id="next">Next ›</button>
+      <button type="button" id="next" data-tl="Susunod ›">Next ›</button>
     </div>
     <div class="chips" id="chips"></div>
     <div class="acts">
-      <button type="button" class="pri" id="pdfAll">Download all (PDF)</button>
-      <button type="button" id="printAll">Print all</button>
+      <button type="button" class="pri" id="pdfAll" data-tl="I-download lahat (PDF)">Download all (PDF)</button>
+      <button type="button" id="printAll" data-tl="I-print lahat">Print all</button>
     </div>
-    <details class="one"><summary>Just this one certificate…</summary><div class="acts">
-      <button type="button" id="printOne">Print this one</button>
-      <button type="button" id="pdfOne">This one (PDF)</button>
-      <button type="button" id="pngOne">This one (picture, PNG)</button>
+    <details class="one"><summary data-tl="Ang certificate na ito lang…">Just this one certificate…</summary><div class="acts">
+      <button type="button" id="printOne" data-tl="I-print ito">Print this one</button>
+      <button type="button" id="pdfOne" data-tl="Ito lang (PDF)">This one (PDF)</button>
+      <button type="button" id="pngOne" data-tl="Ito lang (larawan, PNG)">This one (picture, PNG)</button>
     </div></details>
     <p class="msg" id="msg" aria-live="polite"></p>
   </section>
 
   <form class="form" id="form" onsubmit="return false">
-    <div class="reopen"><div class="ro-top"><span>Made certificates here before?</span><label class="btn" for="openFile">Open a saved design</label></div>
-      <p class="ro-note"><b>Only PDF files downloaded from this Certificate Maker can be opened</b> (and design files saved here). Pictures (PNG), screenshots, photos and printed copies cannot be opened, so keep the PDF.</p></div>
+    <div class="reopen"><div class="ro-top"><span data-tl="Gumawa na ng certificates dito dati?">Made certificates here before?</span><label class="btn" for="openFile" data-tl="Buksan ang naka-save na design">Open a saved design</label></div>
+      <p class="ro-note" data-tl="&lt;b&gt;PDF files lang na na-download mula sa Certificate Maker na ito ang mabubuksan&lt;/b&gt; (at design files na na-save dito). Hindi mabubuksan ang pictures (PNG), screenshots, litrato at printed copies, kaya itago ang PDF."><b>Only PDF files downloaded from this Certificate Maker can be opened</b> (and design files saved here). Pictures (PNG), screenshots, photos and printed copies cannot be opened, so keep the PDF.</p></div>
     <fieldset>
-      <legend><b>1</b>Names</legend>
-      <label class="f" for="names">One name per line</label>
+      <legend data-tl="&lt;b&gt;1&lt;/b&gt;Mga pangalan"><b>1</b>Names</legend>
+      <label class="f" for="names" data-tl="Isang pangalan bawat linya">One name per line</label>
       <textarea id="names" data-k="names" spellcheck="false" placeholder="Juan Dela Cruz&#10;Maria Santos&#10;Jose Reyes"></textarea>
-      <div class="row" style="margin-top:8px"><label class="btn" for="imp" style="display:inline-flex;align-items:center">Import from Excel or CSV</label><input type="file" id="imp" accept=".csv,.txt,.tsv,.xlsx,.xls,.ods" hidden><button type="button" id="sortAZ">Sort A–Z</button><button type="button" id="clrNames">Clear names</button></div>
+      <div class="row" style="margin-top:8px"><label class="btn" for="imp" style="display:inline-flex;align-items:center" data-tl="Mag-import mula sa Excel o CSV">Import from Excel or CSV</label><input type="file" id="imp" accept=".csv,.txt,.tsv,.xlsx,.xls,.ods" hidden><button type="button" id="sortAZ" data-tl="Ayusin A–Z">Sort A–Z</button><button type="button" id="clrNames" data-tl="Burahin ang mga pangalan">Clear names</button></div>
       <p class="hint" id="nameCount"></p>
-      <p class="hint">Making many at once? Paste a whole column from Excel or Google Sheets, or import the file. Extra columns become details after a | sign.</p>
-      <p class="hint">Tip: add a detail after a | sign, like <b>Ana Reyes | Grade 3</b>, then type <b>{2}</b> in the achievement where that detail should appear.</p>
+      <p class="hint" data-tl="Marami ang gagawin nang sabay? I-paste ang buong column mula sa Excel o Google Sheets, o i-import ang file. Nagiging detalye pagkatapos ng | sign ang dagdag na columns.">Making many at once? Paste a whole column from Excel or Google Sheets, or import the file. Extra columns become details after a | sign.</p>
+      <p class="hint" data-tl="Tip: magdagdag ng detalye pagkatapos ng | sign, gaya ng &lt;b&gt;Ana Reyes | Grade 3&lt;/b&gt;, tapos i-type ang &lt;b&gt;{2}&lt;/b&gt; sa achievement kung saan dapat lumabas ang detalyeng iyon.">Tip: add a detail after a | sign, like <b>Ana Reyes | Grade 3</b>, then type <b>{2}</b> in the achievement where that detail should appear.</p>
     </fieldset>
 
     <fieldset>
       <legend><b>2</b>Wording</legend>
-      <label class="f" for="title">Certificate title</label>
-      <select data-fill="title" id="optTitle" aria-label="Choose a certificate title"><option value="">Choose a title, or type your own below…</option></select>
+      <label class="f" for="title" data-tl="Pamagat ng certificate">Certificate title</label>
+      <select data-fill="title" id="optTitle" aria-label="Choose a certificate title"><option value="" data-tl="Pumili ng pamagat, o i-type ang sarili mo sa ibaba…">Choose a title, or type your own below…</option></select>
       <input id="title" data-k="title">
-      <label class="f" for="pres">Line before the name</label>
-      <select data-fill="pres" id="optPres" aria-label="Choose a line before the name"><option value="">Choose a line, or type your own below…</option></select>
+      <label class="f" for="pres" data-tl="Linya bago ang pangalan">Line before the name</label>
+      <select data-fill="pres" id="optPres" aria-label="Choose a line before the name"><option value="" data-tl="Pumili ng linya, o i-type ang sarili mo sa ibaba…">Choose a line, or type your own below…</option></select>
       <input id="pres" data-k="pres">
       <label class="f" for="ach">Achievement</label>
-      <select data-fill="ach" id="optAch" aria-label="Choose an achievement"><option value="">Choose an achievement, or type your own below…</option></select>
+      <select data-fill="ach" id="optAch" aria-label="Choose an achievement"><option value="" data-tl="Pumili ng achievement, o i-type ang sarili mo sa ibaba…">Choose an achievement, or type your own below…</option></select>
       <textarea id="ach" data-k="ach" style="min-height:76px"></textarea>
       <label class="f" for="extra" id="extraLab">VBS theme (optional)</label>
-      <select data-fill="extra" id="optExtra" aria-label="Choose a line"><option value="">Choose one, or type your own below…</option></select>
+      <select data-fill="extra" id="optExtra" aria-label="Choose a line"><option value="" data-tl="Pumili ng isa, o i-type ang sarili mo sa ibaba…">Choose one, or type your own below…</option></select>
       <textarea id="extra" data-k="extra" style="min-height:64px"></textarea>
-      <p class="hint">This line has its own font, size and color under "Fonts, sizes and colors". Leave it empty to hide it.</p>
+      <p class="hint" data-tl="May sariling font, laki at kulay ang linyang ito sa &quot;Fonts, sizes and colors&quot;. Iwanang blangko para itago.">This line has its own font, size and color under "Fonts, sizes and colors". Leave it empty to hide it.</p>
     </fieldset>
 
     <fieldset>
       <legend><b>3</b>Organization</legend>
-      <label class="f" for="org">Church, school or company name</label>
+      <label class="f" for="org" data-tl="Pangalan ng church, school o kumpanya">Church, school or company name</label>
       <input id="org" data-k="org">
-      <label class="f" id="logoLab">Logo (optional)</label>
+      <label class="f" id="logoLab" data-tl="Logo (hindi required)">Logo (optional)</label>
       <label class="drop" id="drop" aria-labelledby="logoLab">
         <img id="logoPrev" alt="" hidden>
-        <span id="dropTxt">Tap to upload a logo, or drop an image here. Without a logo, only the name above shows.</span>
+        <span id="dropTxt" data-tl="I-tap para mag-upload ng logo, o i-drop dito ang larawan. Kapag walang logo, ang pangalan lang sa itaas ang lalabas.">Tap to upload a logo, or drop an image here. Without a logo, only the name above shows.</span>
         <input type="file" id="logo" accept="image/*">
       </label>
-      <div class="row"><button type="button" id="rmLogo" hidden>Remove logo</button></div>
+      <div class="row"><button type="button" id="rmLogo" hidden data-tl="Alisin ang logo">Remove logo</button></div>
     </fieldset>
 
     <fieldset>
-      <legend><b>4</b>Date and place</legend>
+      <legend data-tl="&lt;b&gt;4&lt;/b&gt;Petsa at lugar"><b>4</b>Date and place</legend>
       <div class="pair">
-        <label class="f">Date given<input type="date" id="date" data-k="date"></label>
-        <label class="f">Wording<select id="dfmt" data-k="dfmt"><option value="day">Given this 3rd day of December 2026</option><option value="on">Given on December 3, 2026</option><option value="plain">December 3, 2026</option><option value="tl">Ibinigay ngayong ika-3 ng Disyembre 2026</option><option value="none">Don't show the date</option></select></label>
+        <label class="f"><span data-tl="Petsa ng pagbibigay">Date given</span><input type="date" id="date" data-k="date"></label>
+        <label class="f"><span data-tl="Wording">Wording</span><select id="dfmt" data-k="dfmt"><option value="day">Given this 3rd day of December 2026</option><option value="on">Given on December 3, 2026</option><option value="plain">December 3, 2026</option><option value="tl">Ibinigay ngayong ika-3 ng Disyembre 2026</option><option value="none" data-tl="Huwag ipakita ang petsa">Don't show the date</option></select></label>
       </div>
-      <label class="f" for="place">Place given</label>
+      <label class="f" for="place" data-tl="Lugar ng pagbibigay">Place given</label>
       <input id="place" data-k="place">
       <p class="hint" id="givenPrev"></p>
     </fieldset>
 
     <fieldset>
-      <legend><b>5</b>Signers</legend>
+      <legend data-tl="&lt;b&gt;5&lt;/b&gt;Mga pipirma"><b>5</b>Signers</legend>
       <div id="signers"></div>
-      <button type="button" class="add" id="addSg">+ Add a signer (up to 4)</button>
+      <button type="button" class="add" id="addSg" data-tl="+ Magdagdag ng pipirma (hanggang 4)">+ Add a signer (up to 4)</button>
     </fieldset>
 
     <fieldset>
-      <legend><b>6</b>Paper and border</legend>
+      <legend data-tl="&lt;b&gt;6&lt;/b&gt;Papel at border"><b>6</b>Paper and border</legend>
       <div class="pair">
-        <label class="f">Paper size (landscape)<select id="paper" data-k="paper"><option value="letter">Letter / short bond (11 × 8.5 in)</option><option value="a4">A4 (297 × 210 mm)</option><option value="long">Long bond (13 × 8.5 in)</option><option value="half">Half short bond (8.5 × 5.5 in)</option></select></label>
-        <label class="f">Border (10 styles)<select id="border" data-k="border"><option value="ornate">Classic with corners</option><option value="classic">Classic double line</option><option value="laurel">Laurel leaves</option><option value="deco">Art deco corners</option><option value="ribbons">Corner ribbons</option><option value="rounded">Rounded frame</option><option value="wavy">Wavy frame</option><option value="stars">Stars (for kids)</option><option value="modern">Modern bands</option><option value="simple">Simple line</option><option value="none">No border</option></select></label>
-        <label class="f">Border color<input type="color" id="bc" data-k="bc" style="height:44px;width:100%"></label>
-        <label class="f">Paper color<input type="color" id="bg" data-k="bg" style="height:44px;width:100%"></label>
+        <label class="f"><span data-tl="Laki ng papel (landscape)">Paper size (landscape)</span><select id="paper" data-k="paper"><option value="letter">Letter / short bond (11 × 8.5 in)</option><option value="a4">A4 (297 × 210 mm)</option><option value="long">Long bond (13 × 8.5 in)</option><option value="half">Half short bond (8.5 × 5.5 in)</option></select></label>
+        <label class="f"><span data-tl="Border (10 estilo)">Border (10 styles)</span><select id="border" data-k="border"><option value="ornate">Classic with corners</option><option value="classic">Classic double line</option><option value="laurel">Laurel leaves</option><option value="deco">Art deco corners</option><option value="ribbons">Corner ribbons</option><option value="rounded">Rounded frame</option><option value="wavy">Wavy frame</option><option value="stars">Stars (for kids)</option><option value="modern">Modern bands</option><option value="simple">Simple line</option><option value="none">No border</option></select></label>
+        <label class="f"><span data-tl="Kulay ng border">Border color</span><input type="color" id="bc" data-k="bc" style="height:44px;width:100%"></label>
+        <label class="f"><span data-tl="Kulay ng papel">Paper color</span><input type="color" id="bg" data-k="bg" style="height:44px;width:100%"></label>
       </div>
-      <label class="chk" id="twoUpRow"><input type="checkbox" id="twoUp" data-k="twoUp"> Print 2 on one short bond sheet, then cut in half along the dotted line</label>
+      <label class="chk" id="twoUpRow"><input type="checkbox" id="twoUp" data-k="twoUp"> <span data-tl="Mag-print ng 2 sa isang short bond, tapos gupitin sa gitna sa may tuldok-tuldok na linya">Print 2 on one short bond sheet, then cut in half along the dotted line</span></label>
     </fieldset>
 
     <fieldset>
       <details id="styles">
-        <summary>Fonts, sizes and colors</summary>
-        <p class="hint">Each line has its own font, thickness, size (in points), color and italic (I). Fonts are grouped by style. Long text shrinks by itself to fit.</p>
+        <summary data-tl="Fonts, laki at kulay">Fonts, sizes and colors</summary>
+        <p class="hint" data-tl="May sariling font, kapal, laki (sa points), kulay at italic (I) ang bawat linya. Naka-grupo ang fonts ayon sa estilo. Kusang lumiliit ang mahabang text para magkasya.">Each line has its own font, thickness, size (in points), color and italic (I). Fonts are grouped by style. Long text shrinks by itself to fit.</p>
         <div id="srows"></div>
-        <div class="row"><button type="button" id="rsStyles">Reset fonts and colors</button></div>
+        <div class="row"><button type="button" id="rsStyles" data-tl="Ibalik ang fonts at kulay">Reset fonts and colors</button></div>
       </details>
     </fieldset>
 
     <fieldset>
-      <legend><b>7</b>Save and reuse</legend>
-      <p class="hint" style="margin-top:8px">Keep this design so next year's certificates match. A design keeps the wording, church name, logo, signers, fonts, colors and paper, plus the names.</p>
+      <legend data-tl="&lt;b&gt;7&lt;/b&gt;I-save at gamitin ulit"><b>7</b>Save and reuse</legend>
+      <p class="hint" style="margin-top:8px" data-tl="Itago ang design na ito para tugma ang certificates sa susunod na taon. Nasa design ang wording, pangalan ng church, logo, mga pipirma, fonts, kulay at papel, pati ang mga pangalan.">Keep this design so next year's certificates match. A design keeps the wording, church name, logo, signers, fonts, colors and paper, plus the names.</p>
       <div class="row">
-        <button type="button" id="saveFile">Save design file</button>
-        <label class="btn" for="openFile">Open design file or certificate PDF</label>
+        <button type="button" id="saveFile" data-tl="I-save ang design file">Save design file</button>
+        <label class="btn" for="openFile" data-tl="Buksan ang design file o certificate PDF">Open design file or certificate PDF</label>
         <input type="file" id="openFile" accept=".json,.pdf,application/json,application/pdf" hidden>
       </div>
-      <p class="ro-note" style="margin-top:10px"><b>Only PDF downloads can be reopened.</b> PDFs made here carry their design inside. Pictures (PNG), screenshots and printed copies cannot be opened.</p>
-      <label class="f" for="localName">Or keep it on this device</label>
+      <p class="ro-note" style="margin-top:10px" data-tl="&lt;b&gt;PDF downloads lang ang mabubuksan ulit.&lt;/b&gt; Nasa loob ng PDFs na ginawa rito ang design. Hindi mabubuksan ang pictures (PNG), screenshots at printed copies."><b>Only PDF downloads can be reopened.</b> PDFs made here carry their design inside. Pictures (PNG), screenshots and printed copies cannot be opened.</p>
+      <label class="f" for="localName" data-tl="O itago sa device na ito">Or keep it on this device</label>
       <div class="pair">
         <input id="localName" placeholder="Design name, e.g. VBS 2026" maxlength="60">
-        <button type="button" id="saveLocal" style="margin-top:5px">Save on this device</button>
+        <button type="button" id="saveLocal" style="margin-top:5px" data-tl="I-save sa device na ito">Save on this device</button>
       </div>
       <div class="pair" id="localRow">
         <select id="localList" aria-label="Designs saved on this device"></select>
-        <div class="row" style="margin-top:5px;flex-wrap:nowrap"><button type="button" id="openLocal" style="flex:1">Open</button><button type="button" id="delLocal" style="flex:1">Delete</button></div>
+        <div class="row" style="margin-top:5px;flex-wrap:nowrap"><button type="button" id="openLocal" style="flex:1" data-tl="Buksan">Open</button><button type="button" id="delLocal" style="flex:1" data-tl="Burahin">Delete</button></div>
       </div>
     </fieldset>
 
     <div class="row">
-      <button type="button" id="blank">Start blank</button>
-      <button type="button" id="sample">Load sample</button>
+      <button type="button" id="blank" data-tl="Magsimula nang blangko">Start blank</button>
+      <button type="button" id="sample" data-tl="Ipakita ang halimbawa">Load sample</button>
     </div>
-    <p class="hint">Sample entries are filled in to show how it works. Your entries stay on this device.</p>
+    <p class="hint" data-tl="Nilagyan ng halimbawa para makita kung paano ito gumagana. Nananatili sa device na ito ang mga inilagay mo.">Sample entries are filled in to show how it works. Your entries stay on this device.</p>
   </form>
 </main>
 <section class="about" aria-labelledby="how">
   <div class="cols">
     <div>
-      <h2 id="how">About this certificate</h2>
-      <p>Every VBS has a theme, so this maker gives the theme its own line under the achievement, with its own font, size and color. Make certificates of completion for the kids, perfect attendance and memory verse awards, and appreciation certificates for teachers and helpers, all with the same theme and look.</p>
-      <h3>How to make them</h3>
+      <h2 id="how" data-tl="Tungkol sa certificate na ito">About this certificate</h2>
+      <p data-tl="May theme ang bawat VBS, kaya may sariling linya ang theme sa ilalim ng achievement, may sariling font, laki at kulay. Gumawa ng certificates of completion para sa mga bata, perfect attendance at memory verse awards, at appreciation certificates para sa teachers at helpers, iisa ang theme at itsura.">Every VBS has a theme, so this maker gives the theme its own line under the achievement, with its own font, size and color. Make certificates of completion for the kids, perfect attendance and memory verse awards, and appreciation certificates for teachers and helpers, all with the same theme and look.</p>
+      <h3 data-tl="Paano gumawa">How to make them</h3>
       <ol>
-        <li>Type or paste the names, one per line. Each name gets its own certificate.</li>
-        <li>Keep the ready-made wording or type your own. Tagalog works too.</li>
-        <li>Add your church, school or company name and upload your logo.</li>
-        <li>Set the date and place, and add up to four signers with their titles.</li>
-        <li>Change the fonts, sizes, colors, border and paper size if you like.</li>
-        <li>Print them all, print one, or download them as a PDF or PNG.</li>
+        <li data-tl="I-type o i-paste ang mga pangalan, isa bawat linya. May sariling certificate ang bawat pangalan.">Type or paste the names, one per line. Each name gets its own certificate.</li>
+        <li data-tl="Panatilihin ang handang wording o i-type ang sarili mo. Puwede rin ang Tagalog.">Keep the ready-made wording or type your own. Tagalog works too.</li>
+        <li data-tl="Idagdag ang pangalan ng church, school o kumpanya at i-upload ang logo.">Add your church, school or company name and upload your logo.</li>
+        <li data-tl="Ilagay ang petsa at lugar, at magdagdag ng hanggang apat na pipirma kasama ang titulo nila.">Set the date and place, and add up to four signers with their titles.</li>
+        <li data-tl="Palitan ang fonts, laki, kulay, border at paper size kung gusto mo.">Change the fonts, sizes, colors, border and paper size if you like.</li>
+        <li data-tl="I-print lahat, i-print ang isa, o i-download bilang PDF o PNG.">Print them all, print one, or download them as a PDF or PNG.</li>
       </ol>
-      <p>Need ideas for the wording? See our <a href="/guides/certificate-wording/">certificate wording examples for churches</a>, in English and Tagalog with Bible verses.</p>
-      <p>Making name IDs for the same event? Use the <a href="/id/">free ID Maker</a>.</p>
+      <p data-tl="Kailangan ng ideya sa wording? Tingnan ang aming &lt;a href=&quot;/guides/certificate-wording/&quot;&gt;mga halimbawa ng certificate wording para sa church&lt;/a&gt;, sa English at Tagalog na may Bible verses.">Need ideas for the wording? See our <a href="/guides/certificate-wording/">certificate wording examples for churches</a>, in English and Tagalog with Bible verses.</p>
+      <p data-tl="Gagawa rin ng name IDs para sa parehong event? Gamitin ang &lt;a href=&quot;/id/&quot;&gt;libreng ID Maker&lt;/a&gt;.">Making name IDs for the same event? Use the <a href="/id/">free ID Maker</a>.</p>
     </div>
     <div>
-      <h2>Questions</h2>
-      <h3>Can I change the font and color of the VBS theme?</h3>
-      <p>Yes. The VBS theme is its own line. Open “Fonts, sizes and colors” and change the VBS theme row to any font, size and color, separately from the rest.</p>
-      <h3>Can I make certificates for VBS teachers too?</h3>
-      <p>Yes. Choose “Certificate of Appreciation” as the title and “for faithfully serving as a VBS teacher” as the achievement, then list the teachers’ names.</p>
-      <h3>Do I need to sign up or make an account?</h3>
-      <p>No. There is no sign-up, no account and no password to remember. Just open the page and start. Your work is saved on the device you use. To continue on another phone or computer, open a certificate PDF you downloaded from here.</p>
-      <h3>Is it free?</h3>
-      <p>Yes. It is free to use, with no watermark.</p>
-      <h3>Is it easy to use on a phone?</h3>
-      <p>Yes. Simple mode walks you through 4 steps on one screen at a time: choose the certificate, type the names, add your church and signers, then download the PDF. It works in English or Tagalog, and the full editor is one tap away for fonts, borders and Excel import.</p>
-      <h3>How do I make certificates for many people at once?</h3>
-      <p>Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once.</p>
-      <h3>Can I reopen a certificate I made before?</h3>
-      <p>Yes. Open a certificate PDF downloaded from this maker: it carries its design inside, so new certificates match the old ones. You can also save the design as a file or on your device. Pictures (PNG), screenshots and printed copies cannot be opened, so keep the PDF.</p>
-      <h3>Are the names and logo I enter uploaded anywhere?</h3>
-      <p>No. Everything runs in your browser and stays on your device.</p>
-      <h3>Which borders are available?</h3>
-      <p>Ten border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars for kids, modern bands and simple line, each in any color, or no border.</p>
-      <h3>Which paper sizes are available?</h3>
-      <p>Letter (short bond, 11 × 8.5 in), A4, long bond (13 × 8.5 in) and half short bond (8.5 × 5.5 in), all in landscape. Half-size certificates can print two on one short bond sheet, ready to cut.</p>
-      <h3>Can I make 100 certificates at once?</h3>
-      <p>Yes. Paste the names from Excel or Google Sheets, or import an Excel or CSV file, then download them all as one PDF or print them all.</p>
+      <h2 data-tl="Mga tanong">Questions</h2>
+      <h3 data-tl="Puwede bang palitan ang font at kulay ng VBS theme?">Can I change the font and color of the VBS theme?</h3>
+      <p data-tl="Oo. Sariling linya ang VBS theme. Buksan ang “Fonts, sizes and colors” at palitan ang VBS theme row sa kahit anong font, laki at kulay, hiwalay sa iba.">Yes. The VBS theme is its own line. Open “Fonts, sizes and colors” and change the VBS theme row to any font, size and color, separately from the rest.</p>
+      <h3 data-tl="Puwede rin bang gumawa ng certificates para sa VBS teachers?">Can I make certificates for VBS teachers too?</h3>
+      <p data-tl="Oo. Piliin ang “Certificate of Appreciation” bilang title at ang “for faithfully serving as a VBS teacher” bilang achievement, tapos ilista ang mga pangalan ng teachers.">Yes. Choose “Certificate of Appreciation” as the title and “for faithfully serving as a VBS teacher” as the achievement, then list the teachers’ names.</p>
+      <h3 data-tl="Kailangan ko bang mag-sign up o gumawa ng account?">Do I need to sign up or make an account?</h3>
+      <p data-tl="Hindi. Walang sign-up, walang account at walang password na kailangang tandaan. Buksan lang ang page at magsimula. Naka-save ang gawa mo sa device na gamit mo. Para ituloy sa ibang phone o computer, buksan ang certificate PDF na na-download mo rito.">No. There is no sign-up, no account and no password to remember. Just open the page and start. Your work is saved on the device you use. To continue on another phone or computer, open a certificate PDF you downloaded from here.</p>
+      <h3 data-tl="Libre ba ito?">Is it free?</h3>
+      <p data-tl="Oo. Libre itong gamitin, at walang watermark.">Yes. It is free to use, with no watermark.</p>
+      <h3 data-tl="Madali ba itong gamitin sa phone?">Is it easy to use on a phone?</h3>
+      <p data-tl="Oo. Gagabayan ka ng Simple mode sa 4 na hakbang, isang screen bawat isa: piliin ang certificate, i-type ang mga pangalan, idagdag ang church at mga pipirma, tapos i-download ang PDF. Gumagana ito sa English o Tagalog, at isang tap lang ang full editor para sa fonts, borders at pag-import mula sa Excel.">Yes. Simple mode walks you through 4 steps on one screen at a time: choose the certificate, type the names, add your church and signers, then download the PDF. It works in English or Tagalog, and the full editor is one tap away for fonts, borders and Excel import.</p>
+      <h3 data-tl="Paano gumawa ng certificates para sa maraming tao nang sabay?">How do I make certificates for many people at once?</h3>
+      <p data-tl="I-type o i-paste ang mga pangalan, isa bawat linya. May sariling certificate ang bawat pangalan, at puwede mong i-download lahat bilang isang PDF o i-print lahat nang sabay.">Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once.</p>
+      <h3 data-tl="Puwede ko bang buksan ulit ang certificate na ginawa ko dati?">Can I reopen a certificate I made before?</h3>
+      <p data-tl="Oo. Buksan ang certificate PDF na na-download mula sa maker na ito: nasa loob nito ang design, kaya tugma ang bagong certificates sa dati. Puwede ring i-save ang design bilang file o sa device mo. Hindi mabubuksan ang pictures (PNG), screenshots at printed copies, kaya itago ang PDF.">Yes. Open a certificate PDF downloaded from this maker: it carries its design inside, so new certificates match the old ones. You can also save the design as a file or on your device. Pictures (PNG), screenshots and printed copies cannot be opened, so keep the PDF.</p>
+      <h3 data-tl="Ina-upload ba kung saan ang mga pangalan at logo na inilalagay ko?">Are the names and logo I enter uploaded anywhere?</h3>
+      <p data-tl="Hindi. Tumatakbo ang lahat sa browser mo at nananatili sa device mo.">No. Everything runs in your browser and stays on your device.</p>
+      <h3 data-tl="Anong borders ang mayroon?">Which borders are available?</h3>
+      <p data-tl="Sampung border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars para sa mga bata, modern bands at simple line, sa kahit anong kulay, o walang border.">Ten border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars for kids, modern bands and simple line, each in any color, or no border.</p>
+      <h3 data-tl="Anong paper sizes ang mayroon?">Which paper sizes are available?</h3>
+      <p data-tl="Letter (short bond, 11 × 8.5 in), A4, long bond (13 × 8.5 in) at half short bond (8.5 × 5.5 in), lahat landscape. Puwedeng i-print nang dalawa sa isang short bond ang half-size certificates, handang gupitin.">Letter (short bond, 11 × 8.5 in), A4, long bond (13 × 8.5 in) and half short bond (8.5 × 5.5 in), all in landscape. Half-size certificates can print two on one short bond sheet, ready to cut.</p>
+      <h3 data-tl="Puwede ba akong gumawa ng 100 certificates nang sabay?">Can I make 100 certificates at once?</h3>
+      <p data-tl="Oo. I-paste ang mga pangalan mula sa Excel o Google Sheets, o mag-import ng Excel o CSV file, tapos i-download lahat bilang isang PDF o i-print lahat.">Yes. Paste the names from Excel or Google Sheets, or import an Excel or CSV file, then download them all as one PDF or print them all.</p>
     </div>
   </div>
-  <p><a href="/" style="color:var(--acd);font-weight:600">More free tools from Dunong Agapay ›</a></p>
+  <p><a href="/" style="color:var(--acd);font-weight:600" data-tl="Iba pang libreng tools mula sa Dunong Agapay ›">More free tools from Dunong Agapay ›</a></p>
 </section>
-<div class="dlbar"><button type="button" id="dlSee">See certificate</button><button type="button" class="pri" id="dlAll">Download all (PDF)</button></div>
+<div class="dlbar"><button type="button" id="dlSee">See certificate</button><button type="button" class="pri" id="dlAll" data-tl="I-download lahat (PDF)">Download all (PDF)</button></div>
 <div id="printArea"></div>
 
 <script>window.CERT_PRESET={"slug": "vbs-certificate", "values": {"title": "Certificate of Completion", "pres": "This certificate is proudly presented to", "ach": "for joyfully completing Vacation Bible School 2026", "extra": "Shine Bright: Jesus, the Light of the World", "border": "modern", "bc": "#f2a23a", "paper": "half", "signers": [{"n": "Ana Lopez", "t": "VBS Director"}, {"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "st": {"name": {"f": "Dancing Script", "s": 54, "c": "#1f6f8b", "w": 700}, "title": {"f": "Baloo 2", "s": 38, "c": "#1f6f8b", "w": 800}, "org": {"f": "Baloo 2", "c": "#1f6f8b", "w": 600}, "extra": {"f": "Baloo 2", "s": 26, "c": "#e0601f", "w": 800, "i": 0}, "pres": {"f": "Nunito", "s": 14, "i": 0}, "ach": {"f": "Nunito", "s": 16, "w": 600}, "given": {"f": "Nunito", "i": 0}, "sn": {"f": "Nunito", "c": "#1f6f8b", "w": 800}, "st": {"f": "Nunito"}}, "extraLabel": "VBS theme", "titleOpts": ["Certificate of Completion", "Certificate of Participation", "Certificate of Attendance", "Certificate of Perfect Attendance", "Certificate of Achievement", "Certificate of Appreciation"], "achOpts": ["for joyfully completing Vacation Bible School 2026", "for perfect attendance in Vacation Bible School 2026", "for memorizing all the Bible verses in Vacation Bible School 2026", "for being the most helpful camper in Vacation Bible School 2026", "for faithfully serving as a VBS teacher", "for joyfully serving as a VBS helper", "sa masayang pagtatapos ng Vacation Bible School 2026"], "extraOpts": [], "simple": [{"k": "extra", "en": "VBS theme", "tl": "Tema ng VBS"}, {"k": "ach", "en": "What is it for?", "tl": "Para saan ito?"}], "types": [{"href": "/certificate/", "link": "Generic Certificate", "slug": ""}, {"href": "/certificate/baptismal-certificate/", "link": "Baptismal Certificate", "slug": "baptismal-certificate"}, {"href": "/certificate/child-dedication-certificate/", "link": "Child Dedication Certificate", "slug": "child-dedication-certificate"}, {"href": "/certificate/bible-class-graduation-certificate/", "link": "Bible Class Graduation Certificate", "slug": "bible-class-graduation-certificate"}, {"href": "/certificate/vbs-certificate/", "link": "VBS Certificate", "slug": "vbs-certificate"}, {"href": "/certificate/sunday-school-certificate/", "link": "Sunday School Certificate", "slug": "sunday-school-certificate"}, {"href": "/certificate/certificate-of-appreciation/", "link": "Certificate of Appreciation", "slug": "certificate-of-appreciation"}, {"href": "/certificate/church-membership-certificate/", "link": "Church Membership Certificate", "slug": "church-membership-certificate"}, {"href": "/certificate/seminar-certificate/", "link": "Seminar and Training Certificate", "slug": "seminar-certificate"}, {"href": "/certificate/certificate-of-recognition/", "link": "Certificate of Recognition", "slug": "certificate-of-recognition"}, {"href": "/certificate/perfect-attendance-certificate/", "link": "Perfect Attendance Certificate", "slug": "perfect-attendance-certificate"}, {"href": "/certificate/church-wedding-certificate/", "link": "Church Wedding Certificate", "slug": "church-wedding-certificate"}]};</script>
@@ -683,16 +684,17 @@ function fillForm(){
   renderSigners();renderStyles();
 }
 function renderSigners(){
-  $('signers').innerHTML=S.signers.map((g,i)=>'<div class="sg"><div class="sgh">Signer '+(i+1)+(S.signers.length>1?'<button type="button" class="x" data-rm="'+i+'">Remove</button>':'')+'</div>'+
-    '<input data-si="'+i+'" data-sf="n" aria-label="Signer '+(i+1)+' name" placeholder="Full name" value="'+esc(g.n)+'">'+
-    '<input data-si="'+i+'" data-sf="t" aria-label="Signer '+(i+1)+' title or designation" placeholder="Title or designation" value="'+esc(g.t)+'"></div>').join('');
+  $('signers').innerHTML=S.signers.map((g,i)=>'<div class="sg"><div class="sgh">'+(LANG==='tl'?'Pipirma ':'Signer ')+(i+1)+(S.signers.length>1?'<button type="button" class="x" data-rm="'+i+'">'+(LANG==='tl'?'Alisin':'Remove')+'</button>':'')+'</div>'+
+    '<input data-si="'+i+'" data-sf="n" aria-label="Signer '+(i+1)+' name" placeholder="'+(LANG==='tl'?'Buong pangalan':'Full name')+'" value="'+esc(g.n)+'">'+
+    '<input data-si="'+i+'" data-sf="t" aria-label="Signer '+(i+1)+' title or designation" placeholder="'+(LANG==='tl'?'Titulo o posisyon':'Title or designation')+'" value="'+esc(g.t)+'"></div>').join('');
   $('addSg').hidden=S.signers.length>=4;
 }
 function fontOpts(cur){const g={};FONTS.forEach(f=>(g[FS[f].g]=g[FS[f].g]||[]).push(f));
   return Object.keys(g).map(k=>'<optgroup label="'+k+'">'+g[k].map(f=>'<option'+(f===cur?' selected':'')+' style="font-family:\''+f+'\'">'+f+'</option>').join('')+'</optgroup>').join('')}
 function wOpts(f,cur){return FS[f].w.map(w=>'<option value="'+w+'"'+(w===cur?' selected':'')+'>'+WN[w]+'</option>').join('')}
 function renderStyles(){
-  $('srows').innerHTML=LINES.map(([k,lab])=>{const o=S.st[k];return '<div class="srow"><span class="lab">'+lab+'</span>'+
+  const LTL={org:'Pangalan ng organization',title:'Pamagat ng certificate',pres:'Linya bago ang pangalan',name:'Pangalan ng tatanggap',ach:'Achievement',given:'Petsa at lugar',sn:'Pangalan ng mga pipirma',st:'Titulo ng mga pipirma'};
+  $('srows').innerHTML=LINES.map(([k,lab0])=>{const o=S.st[k];const lab=LANG==='tl'&&LTL[k]?LTL[k]:lab0;return '<div class="srow"><span class="lab">'+lab+'</span>'+
     '<select class="ff" data-s="'+k+'" data-p="f" aria-label="'+lab+' font">'+fontOpts(o.f)+'</select>'+
     '<select data-s="'+k+'" data-p="w" aria-label="'+lab+' thickness">'+wOpts(o.f,o.w)+'</select>'+
     '<input type="number" min="6" max="120" data-s="'+k+'" data-p="s" aria-label="'+lab+' size" value="'+o.s+'">'+
@@ -794,8 +796,8 @@ $('clrNames').onclick=()=>{if(!names().length)return;const old=S.names;setNames(
 /* logo */
 function setLogo(data){
   logoData=data;
-  if(!data){logoImg=null;smLogoUI();$('logoPrev').hidden=true;$('rmLogo').hidden=true;$('dropTxt').textContent='Tap to upload a logo, or drop an image here. Without a logo, only the name above shows.';try{localStorage.removeItem(LKEY)}catch(e){}schedule();return}
-  const im=new Image();im.onload=()=>{logoImg=im;smLogoUI();$('logoPrev').src=data;$('logoPrev').hidden=false;$('rmLogo').hidden=false;$('dropTxt').textContent='Logo added. Tap to change it.';schedule()};im.src=data;
+  if(!data){logoImg=null;smLogoUI();$('logoPrev').hidden=true;$('rmLogo').hidden=true;$('dropTxt').textContent=LANG==='tl'?'I-tap para mag-upload ng logo, o i-drop dito ang larawan. Kapag walang logo, ang pangalan lang sa itaas ang lalabas.':'Tap to upload a logo, or drop an image here. Without a logo, only the name above shows.';try{localStorage.removeItem(LKEY)}catch(e){}schedule();return}
+  const im=new Image();im.onload=()=>{logoImg=im;smLogoUI();$('logoPrev').src=data;$('logoPrev').hidden=false;$('rmLogo').hidden=false;$('dropTxt').textContent=LANG==='tl'?'Naidagdag ang logo. I-tap para palitan.':'Logo added. Tap to change it.';schedule()};im.src=data;
   try{localStorage.setItem(LKEY,data)}catch(e){}
 }
 function readLogo(file){
@@ -895,7 +897,7 @@ const TX={
   dl:'I-download lahat (PDF)',print:'I-print lahat',dlOne:'I-download ang isang ito (PDF)',printOne:'I-print ang isang ito',keep:'Itago ang PDF. Sa susunod, buksan ito sa "Buksan ang dating design" para pareho ang itsura ng mga bagong certificate.',again:'Gumawa ulit ng bagong batch',
   back:'Bumalik',see:'Tingnan',next:'Susunod',close:'Isara',full:'Iba pang options: font, border, Excel import (full editor)',fullNow:'Full editor',toSimple:'Bumalik sa Simple mode',
   needName:'Mag-type muna ng kahit isang pangalan.',count:n=>n+' pangalan, tig-iisang certificate',of:(i,n)=>i+' sa '+n,again2:'Na-clear na ang mga pangalan. I-type ang susunod na batch.',namesPh:'Juan Dela Cruz\nMaria Santos\nJose Reyes',rowPh:'Buong pangalan',rm:'Alisin',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan'}};
-let LANG='en';try{LANG=localStorage.getItem('certmaker-lang')==='tl'?'tl':'en'}catch(e){}
+let LANG='en';try{LANG=window.AgapayLang?AgapayLang.get():(localStorage.getItem('certmaker-lang')==='tl'?'tl':'en')}catch(e){}
 const tx=k=>TX[LANG][k]??TX.en[k];
 const lab=o=>o?(o[LANG]||o.en):'';
 let step=1;
@@ -911,7 +913,7 @@ function applyLang(){
   smFields();smSigners();smRows();smCount();smUpdateBar();
   $('smLogoBtn').textContent=tx(logoData?'logoChg':'logoBtn');
 }
-document.querySelectorAll('.sm-lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('certmaker-lang',LANG)}catch(e){}applyLang()});
+document.querySelectorAll('.sm-lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('certmaker-lang',LANG)}catch(e){}if(window.AgapayLang)AgapayLang.set(LANG);applyLang();try{renderSigners();renderStyles()}catch(x){}});
 
 /* step 1: templates */
 $('smTypes').innerHTML=(PRESET.types||[]).map(o=>'<li><a href="'+o.href+'#names"'+(o.slug===(PRESET.slug||'')?' aria-current="page"':'')+'>'+o.link+'</a></li>').join('');
@@ -1023,8 +1025,8 @@ fillOpts();fillForm();syncSel();applyLang();smGo(location.hash==='#names'?2:1,tr
 document.fonts.ready.then(refresh);
 }
 </script>
-<section class="tplx" aria-labelledby="tplx-h"><style>.tplx{padding:clamp(20px,3vw,32px) max(4vw,16px);border-top:1px solid rgba(127,140,150,.28);font:16px/1.5 Outfit,system-ui,sans-serif;color:inherit}.tplx-in{max-width:1100px;margin:0 auto;display:flex;gap:18px 22px;align-items:flex-start;padding:20px 22px;border-radius:18px;border:2px solid #e3c786;background:rgba(227,199,134,.12)}.tplx-ic{width:64px;height:64px;flex:none}.tplx-t{flex:1}.tplx h2{margin:0 0 4px;font-size:clamp(21px,2.6vw,26px);line-height:1.15}.tplx p{margin:0;opacity:.88;max-width:62ch}.tplx-b{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}.tplx-b a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:999px;background:#e3c786;color:#2b2414!important;font-weight:700;text-decoration:none}.tplx-b a:hover{background:#ecd59f}.tplx-b a span{font-weight:500;opacity:.8}.tplx .tplx-s{font-size:14px}.tplx .tplx-s a{color:inherit;font-weight:600}@media(max-width:560px){.tplx-in{flex-direction:column}}@media print{.tplx{display:none!important}}</style><div class="tplx-in"><svg class="tplx-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#e3c786"/><rect x="16" y="11" width="32" height="42" rx="4" fill="#fff"/><rect x="16" y="11" width="32" height="10" rx="4" fill="#1f7a4d"/><rect x="16" y="17" width="32" height="4" fill="#1f7a4d"/><path d="M16 29h32M16 37h32M16 45h32M27 21v32M38 21v32" stroke="#9fc9b0" stroke-width="1.6"/><path d="M44 44l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.4-4.4 2.4.8-5-3.6-3.5 5-.7z" fill="#3a2e12" stroke="#fff" stroke-width="1.2"/></svg><div class="tplx-t"><h2 id="tplx-h">Free Google Sheets templates</h2><p>Ready-made lists for registration, attendance, IDs, certificates and raffles. Make your own copy in one click. The columns match every Dunong Agapay tool, so a filled-in list imports straight into the ID Maker, Certificate Maker and Raffle Draw Maker.</p><div class="tplx-b"><a href="https://docs.google.com/spreadsheets/d/1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k/copy" target="_blank" rel="noopener">Children’s list <span>Make a copy</span></a><a href="https://docs.google.com/spreadsheets/d/1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8/copy" target="_blank" rel="noopener">General list, all ages <span>Make a copy</span></a></div><p class="tplx-s"><a href="/templates/">How to use them</a> · Excel: <a href="/register/templates/registration-list-children.xlsx" download>children</a>, <a href="/register/templates/registration-list-general.xlsx" download>general</a></p></div></div></section>
-<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer>
+<section class="tplx" aria-labelledby="tplx-h"><style>.tplx{padding:clamp(20px,3vw,32px) max(4vw,16px);border-top:1px solid rgba(127,140,150,.28);font:16px/1.5 Outfit,system-ui,sans-serif;color:inherit}.tplx-in{max-width:1100px;margin:0 auto;display:flex;gap:18px 22px;align-items:flex-start;padding:20px 22px;border-radius:18px;border:2px solid #e3c786;background:rgba(227,199,134,.12)}.tplx-ic{width:64px;height:64px;flex:none}.tplx-t{flex:1}.tplx h2{margin:0 0 4px;font-size:clamp(21px,2.6vw,26px);line-height:1.15}.tplx p{margin:0;opacity:.88;max-width:62ch}.tplx-b{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}.tplx-b a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:999px;background:#e3c786;color:#2b2414!important;font-weight:700;text-decoration:none}.tplx-b a:hover{background:#ecd59f}.tplx-b a span{font-weight:500;opacity:.8}.tplx .tplx-s{font-size:14px}.tplx .tplx-s a{color:inherit;font-weight:600}@media(max-width:560px){.tplx-in{flex-direction:column}}@media print{.tplx{display:none!important}}</style><div class="tplx-in"><svg class="tplx-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#e3c786"/><rect x="16" y="11" width="32" height="42" rx="4" fill="#fff"/><rect x="16" y="11" width="32" height="10" rx="4" fill="#1f7a4d"/><rect x="16" y="17" width="32" height="4" fill="#1f7a4d"/><path d="M16 29h32M16 37h32M16 45h32M27 21v32M38 21v32" stroke="#9fc9b0" stroke-width="1.6"/><path d="M44 44l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.4-4.4 2.4.8-5-3.6-3.5 5-.7z" fill="#3a2e12" stroke="#fff" stroke-width="1.2"/></svg><div class="tplx-t"><h2 id="tplx-h" data-tl="Libreng Google Sheets templates">Free Google Sheets templates</h2><p data-tl="Handang listahan para sa registration, attendance, IDs, certificates at raffles. Gumawa ng sariling kopya sa isang click. Tugma ang columns sa bawat tool ng Dunong Agapay, kaya diretsong maii-import ang napunang listahan sa ID Maker, Certificate Maker at Raffle Draw Maker.">Ready-made lists for registration, attendance, IDs, certificates and raffles. Make your own copy in one click. The columns match every Dunong Agapay tool, so a filled-in list imports straight into the ID Maker, Certificate Maker and Raffle Draw Maker.</p><div class="tplx-b"><a href="https://docs.google.com/spreadsheets/d/1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k/copy" target="_blank" rel="noopener" data-tl="Listahan ng mga bata <span>Gumawa ng kopya</span>">Children’s list <span>Make a copy</span></a><a href="https://docs.google.com/spreadsheets/d/1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8/copy" target="_blank" rel="noopener" data-tl="Pangkalahatang listahan, lahat ng edad <span>Gumawa ng kopya</span>">General list, all ages <span>Make a copy</span></a></div><p class="tplx-s"><a href="/templates/" data-tl="Paano gamitin">How to use them</a> · Excel: <a href="/register/templates/registration-list-children.xlsx" download data-tl="mga bata">children</a>, <a href="/register/templates/registration-list-general.xlsx" download data-tl="pangkalahatan">general</a></p></div></div></section>
+<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer>
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
 </body>
 </html>

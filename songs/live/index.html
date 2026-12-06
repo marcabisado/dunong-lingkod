@@ -83,7 +83,7 @@ const TX={en:{load:'Loading songs…',none:'This link is not working anymore. As
  tl:{load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
   upd:'Na-update ang songs.',fol:'Sinusundan ang worship leader',stop:'Huwag nang sundan',fol2:'Sundan ang leader',add:'Idagdag ang songs na ito sa Awitan ko',addOne:'Idagdag ang song na ito sa Awitan ko',rep:'Mag-report ng problema',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',sermon:'Sermon',lang:'EN',app:'Awitan'}};
 let P={fs:22,chords:false,theme:'',lang:''};try{Object.assign(P,JSON.parse(localStorage.getItem('songs-live')||'{}'))}catch(e){}
-if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
+{let g='';try{g=localStorage.getItem('agapay-lang')}catch(e){}if(g==='en'||g==='tl')P.lang=g}if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
 const T=(k,...a)=>{const v=TX[P.lang][k];return typeof v==='function'?v(...a):v};
 const save=()=>{try{localStorage.setItem('songs-live',JSON.stringify(P))}catch(e){}};
 let DATA=null,SID='',view=null;
@@ -123,7 +123,7 @@ $('.bar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=
   const top=nearest();
   if(a==='sm')P.fs=Math.max(14,P.fs-2);if(a==='lg')P.fs=Math.min(48,P.fs+2);if(a==='ch')P.chords=!P.chords;
   if(a==='dk'){const dark=matchMedia('(prefers-color-scheme: dark)').matches;const isDark=P.theme?P.theme==='dark':dark;P.theme=isDark?'light':'dark'}
-  if(a==='lang')P.lang=P.lang==='tl'?'en':'tl';
+  if(a==='lang')P.lang=P.lang==='tl'?'en':'tl';try{localStorage.setItem('agapay-lang',P.lang)}catch(e){};
   save();draw();if(top)top.scrollIntoView();};
 function nearest(){const s=[...document.querySelectorAll('.song')];return s.find(x=>x.getBoundingClientRect().bottom>90)}
 function msg(t){$('#m').innerHTML=`<p class="msg">${esc(t)}</p>`}

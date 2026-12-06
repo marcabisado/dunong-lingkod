@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-ag-doclang>
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/songs/icon.ico" sizes="48x48"><link rel="icon" href="/songs/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/songs/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
@@ -25,13 +25,16 @@ ul{padding-left:1.2em}li{margin:6px 0}
 hr{border:0;border-top:1px solid var(--line);margin:44px 0}
 </style>
 <!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
+<style>.aglang{display:flex;width:max-content;gap:0;border:1px solid #cbd5e1;border-radius:999px;overflow:hidden;margin:6px 0 14px;background:#fff}.aglang button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;padding:7px 16px;cursor:pointer;color:#334155}.aglang button[aria-pressed="true"]{background:#1e3a5f;color:#fff}</style>
+<script src="/assets/agapay-lang.js"></script>
 </head>
 <body>
 <main>
   <a class="back" href="/songs/">‹ Awitan</a>
+  <div class="aglang" role="group" aria-label="Language / Wika"><button type="button" data-ag-lang="en" lang="en">English</button><button type="button" data-ag-lang="tl" lang="fil">Tagalog</button></div>
+<div data-ab="en">
   <h1>Terms of Use</h1>
   <p class="lead"><b>Awitan is your church's tool.</b> You decide which songs to add, how to use them and whom to share them with. Because you decide, your church is responsible for that use.</p>
-  <div class="lang"><a href="#tagalog">Basahin sa Tagalog</a></div>
 
   <h2>1. Free to use</h2>
   <p>Awitan: Lyrics &amp; Chords is a free tool made by Dunong for churches, ministries and groups. There is no sign-up and no fee. You may copy and share the app itself, as long as you keep the visible “Made by Dunong” credit and do not sell it.</p>
@@ -66,9 +69,10 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
   <h2>8. Changes</h2>
   <p>We may update these terms. The date below shows the latest version. If you keep using Awitan after a change, you accept the new terms.</p>
 
-  <hr id="tagalog">
+  </div>
+<div data-ab="tl" lang="fil" hidden>
 
-  <h1>Terms of Use (Tagalog)</h1>
+  <h1>Terms of Use</h1>
   <p class="lead"><b>Gamit ng church ninyo ang Awitan.</b> Kayo ang nagpapasya kung anong songs ang idadagdag, paano gagamitin, at kanino ibabahagi. Dahil kayo ang nagpapasya, responsibilidad ng church ninyo ang paggamit na iyon.</p>
 
   <h2>1. Libreng gamitin</h2>
@@ -104,8 +108,9 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
   <h2>8. Pagbabago</h2>
   <p>Puwede naming baguhin ang terms na ito. Makikita sa petsa sa ibaba ang pinakabagong bersyon. Kung patuloy ninyong gagamitin ang Awitan pagkatapos ng pagbabago, tinatanggap ninyo ang bagong terms.</p>
 
+  </div>
   <p class="date">Last updated / Huling update: December 6, 2026</p>
 </main>
-<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/songs/" style="font-weight:600">Awitan</a> · <a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer>
+<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/songs/" style="font-weight:600">Awitan</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer>
 </body>
 </html>

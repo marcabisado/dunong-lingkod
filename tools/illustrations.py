@@ -316,12 +316,15 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}</style>
-<script>(function(){{var L='en';try{{L=localStorage.getItem('register-lang')||(/^(tl|fil)/i.test(navigator.language)?'tl':'en')}}catch(e){{}}if(L==='tl')document.documentElement.classList.add('tl');document.documentElement.classList.add('js')}})();</script>
+<script>(function(){{var L='en';try{{L=localStorage.getItem('agapay-lang')||localStorage.getItem('register-lang')||(/^(tl|fil)/i.test(navigator.language)?'tl':'en')}}catch(e){{}}if(L==='tl')document.documentElement.classList.add('tl');document.documentElement.classList.add('js')}})();</script>
 <!--lan--><!--/lan-->
 </head>
 <body>
 """
 TAIL = '\n<!--lfoot--><!--/lfoot-->\n' + FAM + '\n</body>\n</html>\n'
+# Tagalog titles, by scene number
+TITLE_TL = {1: 'Magkaroon ng Liwanag', 2: 'Langit, Dagat at Lupa', 3: 'Araw, Buwan at mga Bituin', 4: 'Mga Isda at Ibon', 5: 'Mga Hayop at Tao', 6: 'Pinangalanan ni Adan ang mga Hayop', 7: 'Ang Eden at ang Unang Kasal', 8: 'Ang Tukso', 9: 'Nagtago sa Diyos', 10: 'Ang Pangako at Pantakip ng Diyos', 11: 'Paglabas sa Eden', 12: 'Ang mga Handog nina Cain at Abel', 13: '“Nasaan ang Kapatid Mo?”', 14: 'Lumakad si Enoc Kasama ng Diyos', 15: 'Ginawa ni Noe ang Arka', 16: 'Pumasok sa Arka ang mga Hayop', 17: 'Ligtas sa Baha', 18: 'Bumalik ang Kalapati', 19: 'Ang Pangako ng Bahaghari', 20: 'Ang Tore ng Babel', 21: 'Ang Pagtawag kay Abram', 22: 'Naghiwalay sina Abram at Lot', 23: 'Ang Pagpapala ni Melquisedec', 24: 'Bilangin ang mga Bituin', 25: 'Ang Diyos na Nakakakita', 26: 'Tatlong Bisita', 27: 'Ipinanalangin ni Abraham ang Sodoma', 28: 'Iniligtas si Lot', 29: 'Ipinanganak si Isaac', 30: 'Iniligtas sina Hagar at Ismael', 31: 'Ang Diyos ang Maglalaan ng Kordero', 32: 'Si Rebeca sa Balon', 33: 'Ipinagbili ni Esau ang Kanyang Pagkapanganay', 34: 'Nilinlang ni Jacob si Isaac', 35: 'Ang Hagdan ni Jacob', 36: 'Nakilala ni Jacob si Raquel', 37: 'Nakipagbuno si Jacob sa Diyos', 38: 'Nagkasundo sina Jacob at Esau', 39: 'Ang Makulay na Damit ni Jose', 40: 'Ang mga Panaginip ni Jose', 41: 'Ipinagbili si Jose', 42: 'Tapat sa Bahay ni Potifar', 43: 'Mga Panaginip sa Bilangguan', 44: 'Ang mga Panaginip ng Faraon', 45: 'Tagapamahala ng Ehipto', 46: 'Yumukod ang Magkakapatid', 47: 'Nagpatawad si Jose', 48: 'Muling Nakita ni Jacob si Jose', 49: 'Ginawa Itong Mabuti ng Diyos'}
+
 LICENSE_URL = B + '/bible-illustrations/#use'
 DL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -336,7 +339,7 @@ LSW = ('<div class="lsw" role="group" aria-label="Language"><button type="button
        '<button type="button" data-l="tl" aria-pressed="false">Tagalog</button></div>')
 LSW_JS = ("<script>(function(){var h=document.documentElement;function set(l){h.classList.toggle('tl',l==='tl');"
           "document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});"
-          "try{localStorage.setItem('register-lang',l)}catch(e){}}document.querySelectorAll('.lsw button').forEach(function(b){"
+          "try{localStorage.setItem('register-lang',l);localStorage.setItem('agapay-lang',l)}catch(e){}}document.querySelectorAll('.lsw button').forEach(function(b){"
           "b.onclick=function(){set(b.dataset.l)}});set(h.classList.contains('tl')?'tl':'en')})();</script>")
 COVER_ALT = 'Bible illustration cover: a family in an ancient village looking up at light from heaven'
 
@@ -409,12 +412,12 @@ def book_page(bk):
         gh = f'<p class="gh">{T(E(he), E(s[5]))}</p>' if he else ''
         o += (f'<article class="sc" id="{s[0]}-{s[1]}"><a href="img/{f}.jpg" target="_blank" rel="noopener">'
               f'<img src="img/{f}.webp" width="720" height="402"{lazy} alt="{E(s[6])}"></a>'
-              f'<div class="tx"><h3>{s[0]}. {E(s[2])}</h3><p class="rf">{E(s[3])}</p><p>{T(E(ce), E(s[4]))}</p>{gh}'
+              f'<div class="tx"><h3>{s[0]}. {T(E(s[2]), E(TITLE_TL.get(s[0], s[2])))}</h3><p class="rf">{E(s[3])}</p><p>{T(E(ce), E(s[4]))}</p>{gh}'
               f'<div class="acts"><a class="btn lt" href="img/{f}.jpg" download>{DL_ICON} {T("Download", "I-download")}</a></div></div></article>\n')
     o += '</div>\n'
     if soon:
         o += (f'<h2 id="coming">{T("Coming soon", "Paparating pa")}</h2><p class="note">{T("We are adding these one by one. Check back soon.", "Idinadagdag namin ang mga ito isa-isa. Balikan ang page na ito.")}</p><ol class="soon">'
-              + ''.join(f'<li value="{s[0]}">{E(s[2])} <span>({E(s[3])})</span></li>' for s in soon) + '</ol>\n')
+              + ''.join(f'<li value="{s[0]}">{T(E(s[2]), E(TITLE_TL.get(s[0], s[2])))} <span>({E(s[3])})</span></li>' for s in soon) + '</ol>\n')
     o += f'''<h2>{T("How to use them in Sunday School", "Paano gamitin sa Sunday School")}</h2>
 <div class="ex"><ul class="en">
 <li><b>On a TV or projector:</b> open the picture on a phone or laptop and show it while you tell the Bible story.</li>

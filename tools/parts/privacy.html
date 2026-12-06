@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-ag-doclang>
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
@@ -27,13 +27,16 @@ ul{padding-left:1.2em}li{margin:6px 0}
 hr{border:0;border-top:1px solid var(--line);margin:44px 0}
 </style>
 {{ANALYTICS}}
+<style>.aglang{display:flex;width:max-content;gap:0;border:1px solid #cbd5e1;border-radius:999px;overflow:hidden;margin:6px 0 14px;background:#fff}.aglang button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;padding:7px 16px;cursor:pointer;color:#334155}.aglang button[aria-pressed="true"]{background:#1e3a5f;color:#fff}</style>
+<script src="/assets/agapay-lang.js"></script>
 </head>
 <body>
 <main>
   <a class="back" href="/certificate/">‹ Certificate Maker</a>
+  <div class="aglang" role="group" aria-label="Language / Wika"><button type="button" data-ag-lang="en" lang="en">English</button><button type="button" data-ag-lang="tl" lang="fil">Tagalog</button></div>
+<div data-ab="en">
   <h1>Privacy</h1>
   <p class="lead"><b>We do not collect the names, logos or details you type.</b> Your certificates are made inside your own phone or computer. Nothing you type is sent to us.</p>
-  <div class="lang"><a href="#tagalog">Basahin sa Tagalog</a></div>
 
   <h2>What stays on your device</h2>
   <ul>
@@ -61,8 +64,9 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
   <h2>Questions</h2>
   <p>{{FEEDBACK_LINE}}</p>
 
-  <hr>
-  <h1 id="tagalog" style="font-size:clamp(26px,4.5vw,36px)">Privacy (Tagalog)</h1>
+  </div>
+<div data-ab="tl" lang="fil" hidden>
+  <h1>Privacy</h1>
   <p class="lead"><b>Hindi namin kinukuha ang mga pangalan, logo o detalyeng tina-type mo.</b> Ginagawa ang mga certificate sa loob mismo ng iyong phone o computer. Walang naipapadala sa amin.</p>
   <h2>Ano ang naiiwan sa device mo</h2>
   <ul>
@@ -79,6 +83,7 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
   <p>Ang PDF na ginawa dito ay may kasamang design (wording, simbahan, logo, pipirma at mga pangalan) para mabuksan mo ulit. Makikita rin ito ng sinumang padalhan mo ng PDF, gaya ng nakikita nila sa printed na certificate.</p>
   <h2>May tanong?</h2>
   <p>{{FEEDBACK_LINE_TL}}</p>
+  </div>
   <p class="date">Last updated / Huling update: {{TODAY_LONG}}</p>
 </main>
 {{FOOTER}}

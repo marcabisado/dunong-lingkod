@@ -2,7 +2,9 @@
 """Builds every certificate page from tools/template.html.
 Run from the repository root:  python3 tools/build.py
 To add a certificate type, add an entry to TYPES and run again."""
-import json, html, os
+import json, html, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cert_tl import TL as CERT_TL, COMMON_FAQ_TL, HOW_TL
 
 B = 'https://agapay.dunong.org'
 TODAY = '2026-12-05'
@@ -15,7 +17,7 @@ ANALYTICS_TOKEN = '77a8cf904a3b4189ab30166551de8e02'       # Cloudflare Web Anal
 
 def footer():
     fb = f' \u00b7 <a href="{html.escape(FEEDBACK_URL)}" rel="noopener">Send feedback</a>' if FEEDBACK_URL else ''
-    return f'<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> \u00b7 <a href="/privacy/" style="font-weight:600">Privacy</a>{fb}</footer>'
+    return f'<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> \u00b7 <a href="/privacy/" style="font-weight:600">Privacy</a>{fb}</footer>'
 
 
 # Google Sheets templates (owner's Drive, "anyone with the link can view"; the site links to /copy)
@@ -39,11 +41,11 @@ def tpl_block():
       '.tplx .tplx-s{font-size:14px}.tplx .tplx-s a{color:inherit;font-weight:600}'
       '@media(max-width:560px){.tplx-in{flex-direction:column}}@media print{.tplx{display:none!important}}'
       '</style><div class="tplx-in">' + SHEET_ICON + '<div class="tplx-t">'
-      '<h2 id="tplx-h">Free Google Sheets templates</h2>'
-      '<p>Ready-made lists for registration, attendance, IDs, certificates and raffles. Make your own copy in one click. The columns match every Dunong Agapay tool, so a filled-in list imports straight into the ID Maker, Certificate Maker and Raffle Draw Maker.</p>'
-      f'<div class="tplx-b"><a href="{tpl_copy(TPL_CHILDREN)}" target="_blank" rel="noopener">Children’s list <span>Make a copy</span></a>'
-      f'<a href="{tpl_copy(TPL_GENERAL)}" target="_blank" rel="noopener">General list, all ages <span>Make a copy</span></a></div>'
-      '<p class="tplx-s"><a href="/templates/">How to use them</a> · Excel: <a href="/register/templates/registration-list-children.xlsx" download>children</a>, <a href="/register/templates/registration-list-general.xlsx" download>general</a></p>'
+      '<h2 id="tplx-h" data-tl="Libreng Google Sheets templates">Free Google Sheets templates</h2>'
+      '<p data-tl="Handang listahan para sa registration, attendance, IDs, certificates at raffles. Gumawa ng sariling kopya sa isang click. Tugma ang columns sa bawat tool ng Dunong Agapay, kaya diretsong maii-import ang napunang listahan sa ID Maker, Certificate Maker at Raffle Draw Maker.">Ready-made lists for registration, attendance, IDs, certificates and raffles. Make your own copy in one click. The columns match every Dunong Agapay tool, so a filled-in list imports straight into the ID Maker, Certificate Maker and Raffle Draw Maker.</p>'
+      f'<div class="tplx-b"><a href="{tpl_copy(TPL_CHILDREN)}" target="_blank" rel="noopener" data-tl="Listahan ng mga bata <span>Gumawa ng kopya</span>">Children’s list <span>Make a copy</span></a>'
+      f'<a href="{tpl_copy(TPL_GENERAL)}" target="_blank" rel="noopener" data-tl="Pangkalahatang listahan, lahat ng edad <span>Gumawa ng kopya</span>">General list, all ages <span>Make a copy</span></a></div>'
+      '<p class="tplx-s"><a href="/templates/" data-tl="Paano gamitin">How to use them</a> · Excel: <a href="/register/templates/registration-list-children.xlsx" download data-tl="mga bata">children</a>, <a href="/register/templates/registration-list-general.xlsx" download data-tl="pangkalahatan">general</a></p>'
       '</div></div></section>')
 
 def analytics():
@@ -330,31 +332,34 @@ def build(t):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>'''
-    picker = '<nav class="tpl" aria-label="Certificate templates"><span>Choose a template</span><ul>' + ''.join(
-        f'<li><a href="/{o.get("path") or "certificate/" + o["slug"] + "/"}"{" aria-current=\"page\"" if o is t else ""}>{e(o["link"])}</a></li>' for o in TYPES) + '</ul></nav>'
+    L = CERT_TL.get(t['slug'], {})
+    tla = lambda x: ' data-tl="' + e(x) + '"'
+    picker = '<nav class="tpl" aria-label="Certificate templates"><span' + tla(HOW_TL['choose']) + '>Choose a template</span><ul>' + ''.join(
+        f'<li><a href="/{o.get("path") or "certificate/" + o["slug"] + "/"}"{" aria-current=\"page\"" if o is t else ""}{tla(CERT_TL.get(o["slug"], {}).get("link", o["link"]))}>{e(o["link"])}</a></li>' for o in TYPES) + '</ul></nav>'
+    faq_tl = L.get('faq', []) + COMMON_FAQ_TL
+    st = HOW_TL['steps']
+    en_steps = ['Type or paste the names, one per line. Each name gets its own certificate.', 'Keep the ready-made wording or type your own. Tagalog works too.',
+                'Add your church, school or company name and upload your logo.', 'Set the date and place, and add up to four signers with their titles.',
+                'Change the fonts, sizes, colors, border and paper size if you like.', 'Print them all, print one, or download them as a PDF or PNG.']
+    qa = [(q, a, faq_tl[i] if i < len(faq_tl) else (q, a)) for i, (q, a) in enumerate(faq)]
     about = f'''<section class="about" aria-labelledby="how">
   <div class="cols">
     <div>
-      <h2 id="how">About this certificate</h2>
-      <p>{e(t['about'])}</p>
-      <h3>How to make them</h3>
+      <h2 id="how"{tla(HOW_TL['about'])}>About this certificate</h2>
+      <p{tla(L.get('about', t['about']))}>{e(t['about'])}</p>
+      <h3{tla(HOW_TL['how'])}>How to make them</h3>
       <ol>
-        <li>Type or paste the names, one per line. Each name gets its own certificate.</li>
-        <li>Keep the ready-made wording or type your own. Tagalog works too.</li>
-        <li>Add your church, school or company name and upload your logo.</li>
-        <li>Set the date and place, and add up to four signers with their titles.</li>
-        <li>Change the fonts, sizes, colors, border and paper size if you like.</li>
-        <li>Print them all, print one, or download them as a PDF or PNG.</li>
+''' + '\n'.join(f'        <li{tla(st[i])}>{e(x)}</li>' for i, x in enumerate(en_steps)) + f'''
       </ol>
-      <p>Need ideas for the wording? See our <a href="/guides/certificate-wording/">certificate wording examples for churches</a>, in English and Tagalog with Bible verses.</p>
-      <p>Making name IDs for the same event? Use the <a href="/id/">free ID Maker</a>.</p>
+      <p{tla(HOW_TL['wording'])}>Need ideas for the wording? See our <a href="/guides/certificate-wording/">certificate wording examples for churches</a>, in English and Tagalog with Bible verses.</p>
+      <p{tla(HOW_TL['ids'])}>Making name IDs for the same event? Use the <a href="/id/">free ID Maker</a>.</p>
     </div>
     <div>
-      <h2>Questions</h2>
-''' + '\n'.join(f'      <h3>{e(q)}</h3>\n      <p>{e(a)}</p>' for q, a in faq) + f'''
+      <h2{tla(HOW_TL['q'])}>Questions</h2>
+''' + '\n'.join(f'      <h3{tla(x[0])}>{e(q)}</h3>\n      <p{tla(x[1])}>{e(a)}</p>' for q, a, x in qa) + f'''
     </div>
   </div>
-  <p><a href="/" style="color:var(--acd);font-weight:600">More free tools from Dunong Agapay \u203a</a></p>
+  <p><a href="/" style="color:var(--acd);font-weight:600"{tla(HOW_TL['more'])}>More free tools from Dunong Agapay \u203a</a></p>
 </section>'''
     preset = {k: t[k] for k in ('slug', 'values', 'st', 'extraLabel', 'titleOpts', 'presOpts', 'achOpts', 'extraOpts', 'simple', 'detail') if k in t}
     preset['types'] = [{'href': '/' + (o.get('path') or 'certificate/' + o['slug'] + '/'), 'link': o['link'], 'slug': o['slug']} for o in TYPES]
@@ -362,7 +367,7 @@ def build(t):
     out = out.replace('id="extraLab">Theme or verse line<', 'id="extraLab">' + e(t['extraLabel']) + ' (optional)<')
     for k, v in {'{{HEAD}}': head, '{{TITLE}}': e(t['title']), '{{DESC}}': e(t['desc']), '{{H1}}': e(t['h1']),
                  '{{FOOTER}}': footer(), '{{ANALYTICS}}': analytics(), '{{TEMPLATES}}': tpl_block(),
-                 '{{INTRO}}': e(t['intro']), '{{PICKER}}': picker, '{{ABOUT}}': about,
+                 '{{INTRO}}': e(t['intro']), '{{H1TL}}': e(L.get('h1', t['h1'])), '{{INTROTL}}': e(L.get('intro', t['intro'])), '{{PICKER}}': picker, '{{ABOUT}}': about,
                  '{{PRESET}}': json.dumps(preset, ensure_ascii=False).replace('<', '\\u003c')}.items():
         out = out.replace(k, v)
     path = t.get('path') or f"certificate/{t['slug']}/"
