@@ -584,6 +584,13 @@ const songSort=(a,b)=>(a.title||'').localeCompare(b.title||'',undefined,{sensiti
 let route=[];
 function go(h){if(location.hash!==h)location.hash=h;else render()}
 window.addEventListener('hashchange',()=>{stopScroll();closeModal();render()});
+/* ⋯ menus open toward whichever side has room, so they never run off the edge of a phone screen */
+document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.classList.contains('menu')||!d.open)return;
+  const m=d.querySelector('.mnu');if(!m)return;m.style.left='';m.style.right='';m.style.maxWidth='';
+  const vw=document.documentElement.clientWidth,r=m.getBoundingClientRect();
+  if(r.left<8){const sr=d.getBoundingClientRect();m.style.right='auto';m.style.left=Math.max(8-sr.left,0)+'px';}
+  const r2=m.getBoundingClientRect();if(r2.right>vw-8){m.style.left='auto';m.style.right=Math.min(0,(d.getBoundingClientRect().right)-(vw-8))+'px'}
+  m.style.maxWidth=(vw-16)+'px'},true);
 /* a tab (Songs, Lineups, Free songs, From files, Team) always opens at the top, even if the last one was scrolled down */
 document.addEventListener('click',e=>{const t=e.target.closest('.tabs a');if(!t)return;
   const go=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
