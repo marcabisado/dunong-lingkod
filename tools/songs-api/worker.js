@@ -10,6 +10,7 @@
      GET    /api/t/:id/keys                                   -> {keys}         editor: the worship team link and small group links
      POST   /api/t/:id/keys             {role, grp}           -> {key}          editor: make or renew a "team" (worship team) or "group" (small group) link
      DELETE /api/t/:id/keys/:role/:grp                                         editor: turn a link off
+     DELETE /api/t/:id                                                         editor: delete the whole team (songs, lineups, files, links). Cannot be undone.
    Roles: the editor link (the first team link) can do everything. A worship team link can change songs and
    worship team lineups, but not team settings or links. A small group link can only add and change its own
    group's lineups; it sees all songs but cannot change them, and it sees only its own group's lineups.
@@ -335,6 +336,18 @@ export default {
         const team = await auth(req, db, p[2]);
         if (!team) return fail(req, 'This team link is not valid anymore.', 401);
         const id = team.id;
+
+        /* delete the whole team: editor link only, nothing can bring it back */
+        if (p.length === 3 && req.method === 'DELETE') {
+          if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
+          const sids = (await db.prepare('SELECT sid FROM shares WHERE team = ?').bind(id).all()).results.map(r => r.sid);
+          const st = [];
+          for (let i = 0; i < sids.length; i += 90) { const part = sids.slice(i, i + 90); st.push(db.prepare(`DELETE FROM live WHERE sid IN (${part.map(() => '?').join(',')})`).bind(...part)); }
+          for (const t of ['shares', 'items', 'files', 'keys', 'outs']) st.push(db.prepare(`DELETE FROM ${t} WHERE team = ?`).bind(id));
+          st.push(db.prepare('DELETE FROM teams WHERE id = ?').bind(id));
+          await db.batch(st);
+          return json(req, { ok: true, deleted: id });
+        }
 
         if (p[3] === 'sync' && req.method === 'POST') {
           const body = await req.json().catch(() => null);
