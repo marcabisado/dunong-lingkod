@@ -156,12 +156,13 @@ page('awitan-team-setup',
 <li>I-tap ang tab na <span class="ui">Team</span> sa ibaba (sa phone) o sa itaas (sa laptop).</li>
 <li>Sa <b>Team name</b>, ilagay ang pangalan ng team, halimbawa “Born in Zion Worship Team” o “Youth Band”.</li>
 <li>Hayaang naka-check ang <span class="ui">Copy the songs and lineups on this device into the team</span> para madala ang songs na nasa phone mo na.</li>
-<li>I-tap ang <span class="ui">Start our team library</span>. Lalabas ang <b>Your team link</b>. Ito na ang link ng team ninyo.</li>
+<li>I-tap ang <span class="ui">Start our team library</span>. Lalabas ang <b>Editor link</b>. Ito ang susi ng buong team, kaya sa leaders lang ito.</li>
+<li><b>I-save agad ang editor link.</b> I-tap ang <span class="ui">💾 I-save ang editor link (card)</span>. Mada-download ang isang larawan na may link at QR code. I-print o itago ito sa files ng church. Walang account ang Awitan, kaya kapag nawala ang editor link, hindi na ito maibabalik.</li>
 </ol>
 <div class="tip">Mas gusto mo ba ng gabay sa screen? Sa menu (⋯), piliin ang <span class="ui">Setup guide</span>. Isa-isang itatanong nito ang kailangan, kasama ang paggawa ng team.</div>
 
-<h2 id="padala">2. Ipadala ang team link</h2>
-<p>May tatlong paraan, nasa ilalim ng team link:</p>
+<h2 id="padala">2. Ipadala ang worship team link</h2>
+<p>Huwag ipadala ang editor link sa buong team. Sa Team › <b>Team links</b>, i-tap ang <span class="ui">Gawin ang link</span> sa Worship team link (o sa setup guide, i-tap ang <span class="ui">Ipadala ang worship team link</span>). Para sa small groups, tingnan ang <a href="/guides/awitan-team-links/">gabay sa team links</a>. May tatlong paraan ng pagpapadala, nasa ilalim ng bawat link:</p>
 <ul>
 <li><span class="ui">Share</span>: bubukas ang share menu ng phone. Piliin ang Messenger, Viber o kung saan naroon ang group chat ng worship team.</li>
 <li><span class="ui">Copy</span>: kopyahin at i-paste kahit saan.</li>
@@ -432,12 +433,13 @@ page('awitan-team-setup',
 <li>Tap the <span class="ui">Team</span> tab, at the bottom on a phone or at the top on a laptop.</li>
 <li>Under <b>Team name</b>, type your team's name, for example “Born in Zion Worship Team” or “Youth Band”.</li>
 <li>Leave <span class="ui">Copy the songs and lineups on this device into the team</span> ticked to bring along the songs already on your phone.</li>
-<li>Tap <span class="ui">Start our team library</span>. <b>Your team link</b> appears. That is your team's link.</li>
+<li>Tap <span class="ui">Start our team library</span>. The <b>Editor link</b> appears. It is the key to the whole team, so keep it with the leaders.</li>
+<li><b>Save the editor link right away.</b> Tap <span class="ui">💾 Save the editor link (card)</span>. A picture with the link and a QR code downloads. Print it or keep it in the church files. Awitan has no accounts, so a lost editor link cannot be recovered.</li>
 </ol>
 <div class="tip">Prefer to be guided on screen? In the ⋯ menu, choose <span class="ui">Setup guide</span>. It asks one thing at a time, including making the team.</div>
 
-<h2 id="send">2. Send the team link</h2>
-<p>There are three ways, right under the team link:</p>
+<h2 id="send">2. Send the worship team link</h2>
+<p>Don't send the editor link to the whole team. In Team › <b>Team links</b>, tap <span class="ui">Make the link</span> under Worship team link (or, in the setup guide, tap <span class="ui">Send the worship team link</span>). For small groups, see the <a href="/guides/en/awitan-team-links/">team links guide</a>. There are three ways to send, right under each link:</p>
 <ul>
 <li><span class="ui">Share</span>: opens your phone's share menu. Pick Messenger, Viber or wherever your worship team chats.</li>
 <li><span class="ui">Copy</span>: copy it and paste it anywhere.</li>
