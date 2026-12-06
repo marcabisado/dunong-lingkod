@@ -1360,7 +1360,7 @@ function teamLink(w){return SITE+'/songs/#join='+w.team.id+'.'+w.team.key}
 async function viewTeam(v){
   const w=wsMeta();
   if(!w.team){
-    v.innerHTML=`<h2 class="vh">${T('teamT')}</h2><p class="lead">${T('teamP')}</p><p><a href="/guides/awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a></p>
+    v.innerHTML=`<h2 class="vh">${T('teamT')}</h2><p class="lead">${T('teamP')}</p><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a></p>
     <form class="card" id="mk"><h3>${T('makeTeam')}</h3><label>${T('teamName')}<input name="n" required placeholder="${esc(T('teamNameP'))}" maxlength="80"></label>
       <label class="chk"><input type="checkbox" name="c" checked> ${T('copyMine')}</label><p class="soft small">${T('termsAgree')} <a href="/songs/terms/" target="_blank">${T('terms')}</a>. ${T('termsResp')}</p><p><button class="btn">${T('makeTeam')}</button></p><p class="soft" id="mkst" aria-live="polite"></p></form>
     <form class="card" id="jn"><h3>${T('join')}</h3><p class="soft">${T('joinP')}</p><input name="l" placeholder="${SITE}/songs/#join=…"><p><button class="btn ghost">${T('joinBtn')}</button></p></form>
@@ -1379,7 +1379,7 @@ async function viewTeam(v){
     return;
   }
   const link=teamLink(w);
-  v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a></p>
+  v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a></p>
   <section class="card"><h3>${T('yourTeam')}</h3><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" data-act="copy">${T('copy')}</button></div>
     <p class="warn">${T('teamWarn')}</p><div class="row"><button class="btn ghost" data-act="share">${T('shareBtn')}</button><button class="btn ghost" data-act="qr">${T('qr')}</button><button class="btn ghost" data-act="sync">${T('syncNow')}</button></div><div id="qrbox"></div>
     <p class="soft" id="syt"></p><p class="soft">${T('teamId')}: <code>${esc(w.team.id)}</code></p>
