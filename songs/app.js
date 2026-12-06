@@ -27,7 +27,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  impT:'Add songs from files',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) from SongBook Pro, OnSong or other apps, text files, or a backup from this app. The lyrics and chords are read for you and placed in the editor so you can check them.',
  choose:'Choose files',drop:'or drop files here',pasteT:'Paste a song',pasteP:'Copy a song from a website, Word or Messenger (chords above the lyrics are fine) and paste it here.',readPaste:'Read pasted song',
  perPage:'One file has many songs (split by page, heading, or song number like “125. Title”)',reading:'Reading…',impOf:(i,n,f)=>'Imported song '+i+' of '+n+' · '+f,noText:'No text was found in this PDF (it may be a scan). It was saved as a PDF-only song you can still open and show.',
- teamGuide:'How Team works: setup, lineups, livestream (guide)',teamT:'Team library',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and lineups, and every change shows up for the others. No sign-up, no password.',
+ teamGuide:'How Team works: setup, lineups, livestream (guide)',faqL:'FAQ',teamT:'Team library',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and lineups, and every change shows up for the others. No sign-up, no password.',
  makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'All',lineupFor:'Lineup for',
 lockedSongs:'Songs are locked on this link. Your worship leader can add or change songs.',lockedSet:'This lineup belongs to another group or team. You can look at it, but not change it.',notAllowed:'Some changes were not allowed on this link and were put back.',
@@ -110,7 +110,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  impT:'Magdagdag ng songs mula sa file',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) mula sa SongBook Pro, OnSong o ibang app, text files, o backup mula sa app na ito. Kusang babasahin ang lyrics at chords at ilalagay sa editor para ma-check mo.',
  choose:'Pumili ng files',drop:'o i-drop ang files dito',pasteT:'Mag-paste ng song',pasteP:'Kopyahin ang song mula sa website, Word o Messenger (puwede ang chords sa itaas ng lyrics) at i-paste dito.',readPaste:'Basahin ang na-paste na song',
  perPage:'Maraming song sa isang file (hatiin bawat page, heading, o song number gaya ng “125. Title”)',reading:'Binabasa…',impOf:(i,n,f)=>'Na-import na song '+i+' sa '+n+' · '+f,noText:'Walang text sa PDF na ito (baka scan ito). Na-save ito bilang PDF-only song na puwede pa ring buksan at ipakita.',
- teamGuide:'Paano gumagana ang Team: setup, lineups, livestream (gabay)',teamT:'Team library',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at lineups, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
+ teamGuide:'Paano gumagana ang Team: setup, lineups, livestream (gabay)',faqL:'Mga tanong (FAQ)',teamT:'Team library',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at lineups, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
  makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'Lahat',lineupFor:'Lineup para sa',
 lockedSongs:'Naka-lock ang songs sa link na ito. Ang worship leader ang makakapagdagdag o makakapagbago ng songs.',lockedSet:'Lineup ito ng ibang grupo o team. Puwede mo itong tingnan, pero hindi baguhin.',notAllowed:'May changes na hindi pinapayagan sa link na ito, kaya ibinalik ang dati.',
@@ -605,6 +605,7 @@ function renderHeader(){
   const sel=$('#ws');sel.innerHTML=WSL.map(w=>`<option value="${esc(w.id)}"${w.id===CUR?' selected':''}>${esc(wsName(w))}</option>`).join('');
   $$('[data-t]').forEach(e=>{const t=T(e.dataset.t);if(t&&t!==e.dataset.t)e.textContent=t});
   {const it=$('.tabs a[data-tab=import]');if(it)it.hidden=!canSongs()}
+  {const fq=$('a[data-t=faqL]');if(fq)fq.href=LANG==='tl'?'/guides/awitan-faq/':'/guides/en/awitan-faq/'}
   const mb=$('[data-g=mode]');if(mb)mb.textContent=simple()?T('switchFull'):T('switchSimple');
   const lb=$('[data-g=langt]');if(lb)lb.textContent=LANG==='tl'?'🌐 English':'🌐 Tagalog';
   $$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
@@ -1473,7 +1474,7 @@ function teamLink(w){return SITE+'/songs/#join='+w.team.id+'.'+w.team.key}
 async function viewTeam(v){
   const w=wsMeta();
   if(!w.team){
-    v.innerHTML=`<h2 class="vh">${T('teamT')}</h2><p class="lead">${T('teamP')}</p><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a></p>
+    v.innerHTML=`<h2 class="vh">${T('teamT')}</h2><p class="lead">${T('teamP')}</p><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
     <p class="impnote">${T('teamHave')}</p>
     ${WSL.some(x=>x.team)?`<p>${T('teamMine')} ${WSL.filter(x=>x.team).map(x=>`<button class="btn sm" data-act="openws" data-id="${esc(x.id)}">${T('teamOpen')}: ${esc(wsName(x))}</button>`).join(' ')}</p>`:''}
     <form class="card" id="jn"><h3>${T('join')}</h3><p class="soft">${T('joinP')}</p><input name="l" placeholder="${SITE}/songs/#join=…"><p><button class="btn ghost">${T('joinBtn')}</button></p></form>
@@ -1495,7 +1496,7 @@ async function viewTeam(v){
     return;
   }
   const link=teamLink(w);
-  v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a></p>
+  v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
   ${ROLE()!=='admin'?`<p class="impnote">${ROLE()==='group'?T('roleGroupNote',grpName(MYGRP())):T('roleTeamNote')}</p>`:''}
   <section class="card"><h3>${ROLE()==='admin'?T('roleAdmin'):ROLE()==='team'?T('roleTeam'):T('roleGroup')+' · '+esc(grpName(MYGRP()))}</h3><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" data-act="copy">${T('copy')}</button></div>
     <p class="warn">${ROLE()==='admin'?T('editorWarn'):ROLE()==='team'?T('teamLinkP'):T('groupLinkP')}</p>

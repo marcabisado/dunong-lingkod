@@ -23,6 +23,9 @@ def series(cur,S=None,lab=('📚 Serye: Awitan Team','binabasa mo','Serye ng gab
 def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None):
     fil=f'{B}/guides/{slug}/';en=f'{B}/guides/en/{slug}/'
     url=fil if lang=='fil' else en
+    # an FAQ page passes groups: [(heading, id, [(q, a), ...]), ...]
+    groups=faq if faq and len(faq[0])==3 and isinstance(faq[0][2],list) else None
+    if groups:faq=[qa for _,_,qs in groups for qa in qs]
     EN=lang=='en'
     alt=f'<link rel="alternate" hreflang="fil" href="{fil}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="x-default" href="{fil}">'
     sw=f'<a href="{fil.replace(B,"")}" hreflang="fil" lang="fil">Tagalog</a> · <b>English</b>' if EN else f'<b>Tagalog</b> · <a href="{en.replace(B,"")}" hreflang="en" lang="en">English</a>'
@@ -32,6 +35,7 @@ def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None):
     ld.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Agapay","item":B+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":B+"/guides/"},{"@type":"ListItem","position":3,"name":h1,"item":url}]})
     tochtml=('<nav class="toc" aria-label="'+('Contents' if EN else 'Laman')+'"><b>'+('In this guide' if EN else 'Laman ng gabay')+'</b>'+''.join(f'<a href="#{a}">{t}</a>' for a,t in toc)+'</nav>') if toc else ''
     faqhtml=('<h2 id="faq">'+('Frequently asked questions' if EN else 'Mga madalas itanong')+'</h2>'+''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in faq)) if faq else ''
+    if groups:faqhtml=''.join(f'<h2 id="{gid}">{gh}</h2>'+''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in qs) for gh,gid,qs in groups)
     e=html.escape
     out=f'''<!DOCTYPE html>
 <!-- Made by Dunong (https://dunong.org). Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
