@@ -16,6 +16,8 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 /* ---------------- words ---------------- */
 const TX={en:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',media:'Media',
+  toLineup:'Add to the lineup',addedTo:(t,l)=>'Added "'+t+'" to '+l,noLineup:'There is no lineup yet. Make one in Awitan first.',moveUp:'Move up',moveDown:'Move down',rmLine:'Remove from the lineup',removedFrom:t=>'Removed "'+t+'"',undo:'Undo',
+  dragHint:'Drag to change the order',cantEdit:'This link cannot change this lineup. Ask the song leader, or change it in Awitan.',localEdit:'To change this lineup, open Awitan on this laptop.',
   mediaAdd:'Add PDF, photos or videos',mediaP:'PDF slides (from PowerPoint, Google Slides or Canva), photos and videos. They stay on this laptop and work without internet.',mediaDrop:'You can also drop files here.',
   adding:(n,i,k)=>'Adding '+n+': '+i+' of '+k+'…',addingV:n=>'Adding '+n+'…',added:n=>'Added: '+n,photosN:n=>n+' photos',pagesN:n=>n+(n===1?' slide':' slides'),
   pdfErr:'This PDF could not be opened. If it has a password, save it again without one.',vidErr:'This video cannot play in this browser. Save or convert it as MP4 (H.264). iPhone videos: in Settings › Camera › Formats, choose Most Compatible, or share the video as MP4.',
@@ -53,6 +55,8 @@ const TX={en:{
   tl:'Tagalog'
 },tl:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',media:'Media',
+  toLineup:'Idagdag sa lineup',addedTo:(t,l)=>'Naidagdag ang "'+t+'" sa '+l,noLineup:'Wala pang lineup. Gumawa muna sa Awitan.',moveUp:'Itaas',moveDown:'Ibaba',rmLine:'Alisin sa lineup',removedFrom:t=>'Inalis ang "'+t+'"',undo:'Ibalik',
+  dragHint:'I-drag para palitan ang order',cantEdit:'Hindi kayang baguhin ng link na ito ang lineup na ito. Sabihan ang song leader, o baguhin sa Awitan.',localEdit:'Para baguhin ang lineup na ito, buksan ang Awitan sa laptop na ito.',
   mediaAdd:'Magdagdag ng PDF, photos o videos',mediaP:'PDF slides (mula sa PowerPoint, Google Slides o Canva), photos at videos. Nasa laptop na ito lang sila at gumagana kahit walang internet.',mediaDrop:'Puwede ring i-drop dito ang files.',
   adding:(n,i,k)=>'Idinadagdag ang '+n+': '+i+' sa '+k+'…',addingV:n=>'Idinadagdag ang '+n+'…',added:n=>'Naidagdag: '+n,photosN:n=>n+' photos',pagesN:n=>n+' slide'+(n===1?'':'s'),
   pdfErr:'Hindi mabuksan ang PDF na ito. Kung may password, i-save ulit nang walang password.',vidErr:'Hindi ma-play ang video na ito sa browser. I-save o i-convert bilang MP4 (H.264). Sa iPhone: Settings › Camera › Formats, piliin ang Most Compatible, o i-share ang video bilang MP4.',
@@ -126,6 +130,9 @@ function readAwitanLocal(){return new Promise(ok=>{let r;try{r=indexedDB.open('d
 
 /* ---------------- staying in step with Awitan ---------------- */
 let syncState='',syncing=false,syncT=null,fails=0;
+/* lineups changed here and not yet on the team server (kept if the internet is down) */
+let PENDING={};try{PENDING=JSON.parse(localStorage.getItem('presenter-pending')||'{}')}catch(e){}
+const savePending=()=>{try{localStorage.setItem('presenter-pending',JSON.stringify(PENDING))}catch(e){}};
 async function api(path,opt={}){
   const h={'Content-Type':'application/json'};if(SRC&&SRC.key)h.Authorization='Bearer '+SRC.key;
   const r=await fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store',keepalive:!!opt.keepalive});
@@ -144,8 +151,11 @@ async function pull(){
     if(!navigator.onLine){setSync('off');return}
     let more=true,g=0;const changed={songs:new Set(),sets:new Set(),decks:new Set()};const had=Object.keys(D.songs).length>0;
     while(more&&g++<30){
-      const r=await api('/api/t/'+S0.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes:[]}});
+      const sent=Object.keys(PENDING).filter(id=>D.sets[id]).map(id=>({kind:'set',id,data:{...D.sets[id]},updated:D.sets[id].updated}));
+      const r=await api('/api/t/'+S0.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes:sent}});
       if(SRC!==S0)return;
+      for(const c of sent)if(PENDING[c.id]===c.updated)delete PENDING[c.id];savePending();
+      for(const b of r.rejected||[]){if(b.kind!=='set')continue;if(b.gone)delete D.sets[b.id];else D.sets[b.id]={...(b.data||{}),id:b.id,updated:b.updated,deleted:!!b.deleted};changed.sets.add(b.id);toast(T('cantEdit'),6000)}
       for(const it of r.items){
         if(it.kind==='grp'){D.groups=D.groups||{};D.groups[it.id]={...(it.data||{}),id:it.id,deleted:!!it.deleted,updated:it.updated};changed.sets.add('');continue}/* small group names, for the lineup list */
         const coll=it.kind==='song'?D.songs:it.kind==='set'?D.sets:it.kind==='deck'?D.decks:null;if(!coll)continue;
@@ -207,6 +217,22 @@ function refreshItem(it){
 /* ---------------- lineups ---------------- */
 const liveSets=()=>Object.values(D.sets).filter(s=>s&&!s.deleted&&s.id);
 const lineupItems=st=>st&&!st.deleted?(st.items||[]).filter(i=>i&&(i.deck||D.songs[i.song]&&!D.songs[i.song].deleted)):[];
+/* changing a lineup from the Presenter: saved like Awitan does (the whole lineup, newest wins) and sent at once */
+const canEditSets=()=>SRC&&!SRC.local;
+function saveSet(st){st.updated=now();PENDING[st.id]=st.updated;savePending();persist();
+  onChanged({songs:new Set(),sets:new Set([st.id]),decks:new Set(),own:true});
+  clearTimeout(syncT);fails=0;pull().then(loop)}
+function moveRow(st,from,to){const items=lineupItems(st);if(to<0||to>=items.length||from===to)return;
+  const raw=st.items,a=raw.indexOf(items[from]),b=raw.indexOf(items[to]);if(a<0||b<0)return;
+  const [m]=raw.splice(a,1);raw.splice(raw.indexOf(items[to])+(to>from?1:0),0,m);saveSet(st)}
+function removeRow(st,k){const items=lineupItems(st);const x=items[k];if(!x)return;const pos=st.items.indexOf(x);st.items.splice(pos,1);saveSet(st);
+  const name=x.deck?((getDeck(x.deck)||{}).title||x.title||T('deck')):((D.songs[x.song]||{}).title||'');
+  toastAct(T('removedFrom',name),T('undo'),()=>{if(st.items.indexOf(x)<0){st.items.splice(Math.min(pos,st.items.length),0,x);saveSet(st)}})}
+function addSongToLineup(songId){
+  if(!canEditSets()){toast(T('localEdit'),5000);return}
+  const id=curSetId(),st=D.sets[id];if(!st){toast(T('noLineup'),5000);return}
+  st.items=st.items||[];st.items.push({song:songId,key:'',note:''});saveSet(st);
+  toast(T('addedTo',(D.songs[songId]||{}).title||'',st.name||T('lineup')))}
 /* one lineup row as a Presenter item: a song, or sermon slides from Sermon Verse Slides */
 function rowItem(st,items,k){const x=items[k];if(!x)return null;if(x.deck)return {type:'deck',deck:x.deck,setId:st.id,idx:k,title:x.title||''};return {type:'song',song:x.song,setId:st.id,idx:k,setKey:x.key||'',note:x.note||''}}
 /* sermon decks: from the team (Sermon Verse Slides › Send to the lineup) or this computer (› Open in Presenter) */
@@ -493,26 +519,38 @@ function drawLeft(soft,ch){
 function drawLineup(box,ch,soft){
   const sets=sortedSets();const id=curSetId();
   if(!sets.length){box.innerHTML=`<div class="empty"><b>${T('noSets')}</b>${T('noSetsT')}<p><a class="btn sm" href="/songs/#/sets" target="_blank" rel="noopener">${T('openAwitan')} ↗</a></p></div>`;return}
-  const st=D.sets[id];const items=lineupItems(st);
+  const st=D.sets[id];const items=lineupItems(st);const ed=canEditSets()&&!!st;
+  const tools=i=>ed?`<span class="rowt"><button class="ib" data-up="${i}" title="${esc(T('moveUp'))}" aria-label="${esc(T('moveUp'))}"${i?'':' disabled'}>↑</button><button class="ib" data-dn="${i}" title="${esc(T('moveDown'))}" aria-label="${esc(T('moveDown'))}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-rm="${i}" title="${esc(T('rmLine'))}" aria-label="${esc(T('rmLine'))}">✕</button></span>`:'';
   box.innerHTML=`<label>${T('pickSet')}<select id="setSel">${setOptions(sets,id)}</select></label>
     <ul class="list" id="lineup" style="margin-top:8px">${items.map((x,i)=>{if(x.deck){const d=getDeck(x.deck);
-        return `<li data-i="${i}" tabindex="0" class="deck${ch&&ch.decks&&ch.decks.has(x.deck)?' flash':''}"><span class="n">${i+1}</span><span class="t"><b>📖 ${esc((d&&d.title)||x.title||T('deck'))}</b><small>${esc(d?T('deckSub',(d.slides||[]).length):T('deckGone'))}</small></span><button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}"${d?'':' disabled'}>▶</button></li>`}
+        return `<li data-i="${i}" tabindex="0" class="deck${ch&&ch.decks&&ch.decks.has(x.deck)?' flash':''}"${ed?' draggable="true"':''}>${ed?'<span class="hdl" aria-hidden="true">⋮⋮</span>':''}<span class="n">${i+1}</span><span class="t"><b>📖 ${esc((d&&d.title)||x.title||T('deck'))}</b><small>${esc(d?T('deckSub',(d.slides||[]).length):T('deckGone'))}</small></span>${tools(i)}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}"${d?'':' disabled'}>▶</button></li>`}
       const s=D.songs[x.song];const k=x.key||s.key||'';
-      return `<li data-i="${i}" tabindex="0" class="${ch&&ch.songs.has(x.song)?'flash':''}"><span class="n">${i+1}</span><span class="t"><b>${esc(s.title||'')}</b><small>${esc([s.artist,x.note].filter(Boolean).join(' · '))}</small></span>${k?`<span class="k">${esc(k)}</span>`:''}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}">▶</button></li>`}).join('')}</ul>
+      return `<li data-i="${i}" tabindex="0" class="${ch&&ch.songs.has(x.song)?'flash':''}"${ed?' draggable="true"':''}>${ed?'<span class="hdl" aria-hidden="true">⋮⋮</span>':''}<span class="n">${i+1}</span><span class="t"><b>${esc(s.title||'')}</b><small>${esc([s.artist,x.note].filter(Boolean).join(' · '))}</small></span>${k?`<span class="k">${esc(k)}</span>`:''}${tools(i)}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}">▶</button></li>`}).join('')}</ul>
     ${items.length?'':`<div class="empty">${T('noSongsT')}</div>`}`;
-  if(ch&&ch.sets.has(id)&&soft)toast(T('lineupChanged'));
+  if(ch&&ch.sets.has(id)&&soft&&!ch.own)toast(T('lineupChanged'));
   $('#setSel').onchange=e=>{pinSet(e.target.value);drawLeft()};
   const itemAt=i=>rowItem(st,items,i);
-  $('#lineup').onclick=e=>{const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){setPreview(it);goLive(it,0)}else setPreview(it)};
-  $('#lineup').ondblclick=e=>{const li=e.target.closest('li');if(li){const it=itemAt(+li.dataset.i);setPreview(it);goLive(it,0)}};
-  $('#lineup').onkeydown=e=>{const li=e.target.closest('li');if(li&&e.key==='Enter'){const it=itemAt(+li.dataset.i);setPreview(it);if(e.shiftKey)goLive(it,0)}};
+  $('#lineup').onclick=e=>{
+    const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]'),rm=e.target.closest('[data-rm]');
+    if(up){moveRow(st,+up.dataset.up,+up.dataset.up-1);return}if(dn){moveRow(st,+dn.dataset.dn,+dn.dataset.dn+1);return}if(rm){removeRow(st,+rm.dataset.rm);return}
+    const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){setPreview(it);goLive(it,0)}else setPreview(it)};
+  /* drag to change the order (Alt + ↑/↓ on a row does the same) */
+  if(ed){let from=null;const ul=$('#lineup');
+    ul.ondragstart=e=>{const li=e.target.closest('li');if(!li)return;from=+li.dataset.i;li.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(from))}catch(er){}};
+    ul.ondragend=()=>{from=null;$$('#lineup li').forEach(l=>l.classList.remove('drag','dropa','dropb'))};
+    ul.ondragover=e=>{if(from==null)return;e.preventDefault();e.stopPropagation();const li=e.target.closest('li');$$('#lineup li').forEach(l=>l.classList.remove('dropa','dropb'));if(!li)return;const r=li.getBoundingClientRect();li.classList.add(e.clientY<r.top+r.height/2?'dropa':'dropb')};
+    ul.ondrop=e=>{if(from==null)return;e.preventDefault();e.stopPropagation();const li=e.target.closest('li');if(!li)return;let to=+li.dataset.i;const r=li.getBoundingClientRect();const after=e.clientY>=r.top+r.height/2;
+      if(after&&to<from)to++;if(!after&&to>from)to--;const f=from;from=null;moveRow(st,f,to)}}
+  $('#lineup').ondblclick=e=>{if(e.target.closest('.rowt'))return;const li=e.target.closest('li');if(li){const it=itemAt(+li.dataset.i);setPreview(it);goLive(it,0)}};
+  $('#lineup').onkeydown=e=>{const li=e.target.closest('li');if(li&&ed&&e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();e.stopPropagation();const i=+li.dataset.i;moveRow(st,i,i+(e.key==='ArrowUp'?-1:1));setTimeout(()=>{const n=$(`#lineup li[data-i="${i+(e.key==='ArrowUp'?-1:1)}"]`);if(n)n.focus()},50);return}
+    if(li&&e.key==='Enter'){const it=itemAt(+li.dataset.i);setPreview(it);if(e.shiftKey)goLive(it,0)}};
   markLists();
 }
 function drawSongs(box){
   box.innerHTML=`<input id="q" type="search" placeholder="${esc(T('search'))}" value="${esc(QUERY)}" autocomplete="off"><ul class="list" id="songl" style="margin-top:8px"></ul>`;
   $('#q').oninput=e=>{QUERY=e.target.value;drawSongList()};drawSongList();
-  $('#songl').onclick=e=>{const li=e.target.closest('li');if(!li)return;const it={type:'song',song:li.dataset.id};setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0)};
-  $('#songl').ondblclick=e=>{const li=e.target.closest('li');if(li){const it={type:'song',song:li.dataset.id};setPreview(it);goLive(it,0)}};
+  $('#songl').onclick=e=>{const li=e.target.closest('li');if(!li)return;if(e.target.closest('[data-add]')){addSongToLineup(li.dataset.id);return}const it={type:'song',song:li.dataset.id};setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0)};
+  $('#songl').ondblclick=e=>{if(e.target.closest('[data-add]'))return;const li=e.target.closest('li');if(li){const it={type:'song',song:li.dataset.id};setPreview(it);goLive(it,0)}};
 }
 function drawSongList(){
   const q=QUERY.toLowerCase().trim();const words=q.split(/\s+/).filter(Boolean);
@@ -520,7 +558,7 @@ function drawSongList(){
   const list=all.filter(s=>{if(!words.length)return true;const hay=(s.title+' '+(s.artist||'')+' '+(s.tags||'')+' '+(s.body||'').replace(/\[[^\]]*\]/g,'')).toLowerCase();return words.every(w=>hay.includes(w))})
     .sort((a,b)=>(a.title||'').localeCompare(b.title||'',undefined,{sensitivity:'base'})).slice(0,400);
   const ul=$('#songl');if(!ul)return;
-  ul.innerHTML=list.length?list.map(s=>`<li data-id="${esc(s.id)}" tabindex="0"><span class="t"><b>${esc(s.title||'')}</b><small>${esc(s.artist||'')}</small></span>${s.key?`<span class="k">${esc(s.key)}</span>`:''}<button class="btn sm go" data-go="1">▶</button></li>`).join(''):`<div class="empty"><b>${T('noSongs')}</b>${all.length?'':T('noSongsT')}</div>`;
+  ul.innerHTML=list.length?list.map(s=>`<li data-id="${esc(s.id)}" tabindex="0"><span class="t"><b>${esc(s.title||'')}</b><small>${esc(s.artist||'')}</small></span>${s.key?`<span class="k">${esc(s.key)}</span>`:''}<button class="btn sm add" data-add="1" title="${esc(T('toLineup'))}" aria-label="${esc(T('toLineup'))}">＋ ${esc(T('lineup'))}</button><button class="btn sm go" data-go="1">▶</button></li>`).join(''):`<div class="empty"><b>${T('noSongs')}</b>${all.length?'':T('noSongsT')}</div>`;
   markLists();
 }
 function drawBible(box){
@@ -759,6 +797,7 @@ function openDlg(html,wide){$('#dlgIn').className='dlg-in'+(wide?' wide':'');$('
 function closeDlg(){$('#dlg').hidden=true;$('#dlgIn').innerHTML='';$('#dlgIn').onclick=null;$('#dlgIn').oninput=null;$('#dlgIn').onchange=null}
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
 let toastT=0;function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms)}
+function toastAct(m,label,f){const t=$('#toast');t.innerHTML=esc(m)+' <button class="btn sm" id="tAct" style="margin-left:8px">'+esc(label)+'</button>';t.hidden=false;$('#tAct').onclick=()=>{t.hidden=true;f()};clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,7000)}
 
 function joinDlg(){
   openDlg(`<h2>${T('joinT')}</h2><p class="hint">${T('joinP')}</p><form id="jf" class="row"><input id="jl" placeholder="https://agapay.dunong.org/songs/#join=…" style="flex:1"><button class="btn gold">${T('joinBtn')}</button></form><p class="soft" id="jm"></p>`);

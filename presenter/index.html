@@ -79,7 +79,12 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .list .k{font-size:12px;font-weight:700;color:var(--link);flex:none}
 .list li.flash{animation:flash 2.4s ease}
 @keyframes flash{0%,40%{background:var(--flash)}}
-.list .go{opacity:0;flex:none}.list li:hover .go,.list li.sel .go{opacity:1}
+.list .go{opacity:0;flex:none}
+.list .hdl{cursor:grab;color:var(--soft);font-size:13px;letter-spacing:-2px;flex:none;padding:0 2px}
+.list li.drag{opacity:.45}.list li.dropa{box-shadow:0 -3px 0 var(--link)}.list li.dropb{box-shadow:0 3px 0 var(--link)}
+.rowt{display:none;gap:3px;flex:none}.list li:hover .rowt,.list li:focus-within .rowt{display:flex}
+.rowt .ib{min-width:28px;min-height:28px;border-radius:7px;border:1px solid var(--line);background:var(--pane);cursor:pointer;font-weight:700;padding:0 6px;color:var(--ink)}.rowt .ib:disabled{opacity:.35;cursor:default}
+.list .add{flex:none;opacity:.85}.list li:hover .go,.list li.sel .go{opacity:1}
 .sec-h{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:12px 2px 6px}
 .card{background:var(--pane2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
 .card h3{margin:0 0 6px;font-size:14.5px}
@@ -249,7 +254,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <script src="/songs/core.js?v=p2"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
 <script src="/presenter/screen.js?v=p5"></script>
-<script src="/presenter/app.js?v=p5"></script>
+<script src="/presenter/app.js?v=p6"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>
