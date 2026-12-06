@@ -29,7 +29,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  perPage:'One file has many songs (split by page, heading, or song number like “125. Title”)',reading:'Reading…',impOf:(i,n,f)=>'Imported song '+i+' of '+n+' · '+f,noText:'No text was found in this PDF (it may be a scan). It was saved as a PDF-only song you can still open and show.',
  teamGuide:'How Team works: setup, lineups, livestream (guide)',teamT:'Team library',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and lineups, and every change shows up for the others. No sign-up, no password.',
  makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
- join:'Join a team',joinP:'Paste the team link someone sent you.',joinBtn:'Join',yourTeam:'Your team link',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
+ join:'Join a team',joinP:'Paste the team link someone sent you.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
  copy:'Copy',copied:'Copied',shareBtn:'Share',qr:'QR code',bookT:'Song book link (read-only)',bookP:'All your songs, lyrics only by default, for the whole church. Nobody can change anything with it.',
  makeLink:'Make the link',setLinks:'Lineup links',noLinks:'No lineup links yet. Open a lineup and tap Share link.',revoke:'Stop this link',revokeQ:'Stop this link? People who have it will not see the songs anymore.',
  rekey:'Make a new team link',rekeyQ:'Make a new team link? The old link will stop working, so send the new one to your team.',leave:'Remove this team from this device',leaveQ:'Remove this team from this device? The songs stay with the team; open the team link again to get them back.',
@@ -97,7 +97,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  perPage:'Maraming song sa isang file (hatiin bawat page, heading, o song number gaya ng “125. Title”)',reading:'Binabasa…',impOf:(i,n,f)=>'Na-import na song '+i+' sa '+n+' · '+f,noText:'Walang text sa PDF na ito (baka scan ito). Na-save ito bilang PDF-only song na puwede pa ring buksan at ipakita.',
  teamGuide:'Paano gumagana ang Team: setup, lineups, livestream (gabay)',teamT:'Team library',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at lineups, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
  makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
- join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
+ join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
  copy:'Kopyahin',copied:'Nakopya na',shareBtn:'I-share',qr:'QR code',bookT:'Song book link (basa lang)',bookP:'Lahat ng songs ninyo, lyrics lang sa simula, para sa buong church. Walang makakapagbago ng kahit ano gamit ito.',
  makeLink:'Gawin ang link',setLinks:'Lineup links',noLinks:'Wala pang lineup link. Magbukas ng lineup at i-tap ang I-share ang link.',revoke:'Itigil ang link',revokeQ:'Itigil ang link na ito? Hindi na makikita ng may hawak nito ang songs.',
  rekey:'Gumawa ng bagong team link',rekeyQ:'Gumawa ng bagong team link? Hindi na gagana ang luma, kaya ipadala ang bago sa team.',leave:'Alisin ang team sa device na ito',leaveQ:'Alisin ang team sa device na ito? Nasa team pa rin ang songs; buksan ulit ang team link para makuha ulit sila.',
@@ -424,7 +424,7 @@ I in my [E7]Savior am [A]happy and [A7]blest
 
 /* ---------------- sync with the team server ---------------- */
 let syncing=false,syncState='',syncTimer=null,lastErr='';
-function scheduleSync(ms=3000){const w=wsMeta();if(!w||!w.team)return;clearTimeout(syncTimer);syncTimer=setTimeout(sync,ms)}
+function scheduleSync(ms=1500){const w=wsMeta();if(!w||!w.team)return;clearTimeout(syncTimer);syncTimer=setTimeout(sync,ms)}
 async function api(path,opt={}){
   const w=opt.ws||wsMeta();const h={'Content-Type':'application/json'};if(w&&w.team&&!opt.noAuth)h.Authorization='Bearer '+w.team.key;
   const r=await fetch(API+path,{method:opt.method||'GET',headers:opt.raw?{Authorization:h.Authorization}:h,body:opt.raw||(opt.body?JSON.stringify(opt.body):undefined)});
@@ -864,7 +864,7 @@ function viewSet(v,id){
   const draw=()=>{
     const items=(S.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted);
     v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/sets">‹ ${T('sets')}</a><div class="sp"></div>
-      <button class="btn sm" data-act="play"${items.length?'':' disabled'}>▶ ${T('play')}</button>
+      <button class="btn ghost sm" data-act="tv" title="${esc(T('tvTip'))}"${items.length?'':' disabled'}>📺 ${T('tvBtn')}</button>      <button class="btn sm" data-act="play"${items.length?'':' disabled'}>▶ ${T('play')}</button>
       <details class="menu"><summary class="btn ghost sm" aria-label="More">⋯</summary><div class="mnu">
         <button data-act="text">${T('copyText')}</button><button data-act="dup">${T('dup')}</button><button data-act="del" class="danger">${T('del')}</button></div></details></div>
     <div class="eg set-h"><label class="f2">${T('setName')}<input id="sn" value="${esc(S.name||'')}" placeholder="${LANG==='tl'?'hal. Sunday Service, Cell Group Biyernes':'e.g. Sunday Service, Friday Cell Group'}"></label><label>${T('date')}<input id="sd" type="date" value="${esc(S.date||'')}"></label></div>
@@ -889,6 +889,7 @@ function viewSet(v,id){
     if(a==='rm'){S.items.splice(i,1);touch('set',id);draw()}
     if(a==='add')pickSongs(id,draw);
     if(a==='play')go('#/play/'+id+'/0');
+    if(a==='tv'){const w=wsMeta();window.open('/presenter/?set='+encodeURIComponent(id)+(w.team?'#team='+w.team.id:'#local'),'awitan-presenter');return}
     if(a==='share')shareSet(id);
     if(a==='text'){closeMenus();copyText(setText(S))}
     if(a==='dup'){closeMenus();const n=uid();D.sets[n]={...JSON.parse(JSON.stringify(S)),id:n,name:(S.name||'')+' (2)'};touch('set',n);go('#/set/'+n)}
@@ -1384,6 +1385,8 @@ async function viewTeam(v){
     <p class="warn">${T('teamWarn')}</p><div class="row"><button class="btn ghost" data-act="share">${T('shareBtn')}</button><button class="btn ghost" data-act="qr">${T('qr')}</button><button class="btn ghost" data-act="sync">${T('syncNow')}</button></div><div id="qrbox"></div>
     <p class="soft" id="syt"></p><p class="soft">${T('teamId')}: <code>${esc(w.team.id)}</code></p>
     <label>${T('teamName')}<input id="tn" value="${esc(w.name||'')}" maxlength="80"></label></section>
+  <section class="card"><h3>📺 ${T('presT')}</h3><p class="soft">${T('presP')}</p><div class="linkbox"><input readonly value="${SITE}/presenter/#join=${esc(w.team.id+'.'+w.team.key)}"><button class="btn" data-act="copyurl" data-u="${SITE}/presenter/#join=${esc(w.team.id+'.'+w.team.key)}">${T('copy')}</button></div>
+    <div class="row"><a class="btn ghost" href="/presenter/#team=${esc(w.team.id)}" target="awitan-presenter">${T('presOpen')} ↗</a></div></section>
   <section class="card"><h3>${T('bookT')}</h3><p class="soft">${T('bookP')}</p><div id="book"></div></section>
   <section class="card"><h3>${T('setLinks')}</h3><ul class="pick" id="shl"><li class="soft">…</li></ul></section>
   <section class="card"><h3>${T('bkT')}</h3><button class="btn ghost" data-act="bk">${T('backup')}</button></section>

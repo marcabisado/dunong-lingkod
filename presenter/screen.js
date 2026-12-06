@@ -1,0 +1,194 @@
+/* Awitan Presenter: what the TV and stage screens show (Dunong Agapay). Made by Dunong (https://dunong.org).
+   Shared by the operator page (its small live preview) and /presenter/screen/ (the TV and stage windows).
+   drawScreen(root, S) draws the TV, drawStage(root, S) the singers' screen. No dependencies. */
+(function(G){
+'use strict';
+const FONTS={outfit:"Outfit,system-ui,sans-serif",montserrat:"Montserrat,Outfit,sans-serif",source:"'Source Sans 3',Outfit,sans-serif",nunito:"Nunito,Outfit,sans-serif",
+  oswald:"Oswald,Outfit,sans-serif",lora:"Lora,Georgia,serif",merri:"Merriweather,Georgia,serif",playfair:"'Playfair Display',Georgia,serif"};
+const BGS={
+  night:'linear-gradient(160deg,#0b1626 0%,#16304f 55%,#0b1626 100%)',
+  black:'#000',
+  dawn:'linear-gradient(165deg,#1d1030 0%,#5b2a4a 55%,#c26a4a 100%)',
+  gold:'radial-gradient(120% 90% at 50% 0%,#5a4216 0%,#241a08 60%,#100b03 100%)',
+  forest:'linear-gradient(160deg,#071a14 0%,#12402f 60%,#0a2a1f 100%)',
+  ocean:'linear-gradient(170deg,#03182a 0%,#0b4a6a 60%,#04263a 100%)',
+  plum:'linear-gradient(160deg,#170c24 0%,#3b1f5c 60%,#170c24 100%)',
+  slate:'linear-gradient(160deg,#1c2026 0%,#373e48 100%)',
+  white:'#ffffff',
+  green:'#00b140'
+};
+const DEF_THEME={font:'outfit',size:100,color:'#ffffff',shadow:true,outline:false,upper:false,bold:true,align:'center',pos:'middle',dim:25,label:false,fade:true,bg:{type:'preset',v:'night'}};
+
+/* pictures and videos kept on this computer (IndexedDB awitan-presenter › media) */
+let dbp=null;
+function db(){return dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('awitan-presenter',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('data'))d.createObjectStore('data');if(!d.objectStoreNames.contains('media'))d.createObjectStore('media')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))}
+function idbGet(st,k){return db().then(d=>new Promise((ok,no)=>{const q=d.transaction(st).objectStore(st).get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}))}
+function idbPut(st,k,v){return db().then(d=>new Promise((ok,no)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)}))}
+function idbDel(st,k){return db().then(d=>new Promise((ok,no)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).delete(k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)}))}
+const URLS={};
+async function mediaURL(id){if(!id)return '';if(URLS[id])return URLS[id];const b=await idbGet('media',id).catch(()=>null);if(!b)return '';return URLS[id]=URL.createObjectURL(b)}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const CSS=`
+.aw-scr{position:absolute;inset:0;overflow:hidden;background:#000;color:#fff;font-family:Outfit,system-ui,sans-serif;cursor:default}
+.aw-bg,.aw-dim,.aw-layer,.aw-black,.aw-notice{position:absolute;inset:0}
+.aw-bg{background:#000 center/cover no-repeat}.aw-bg video,.aw-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aw-dim{background:#000;pointer-events:none}
+.aw-layer{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5.5% 6%;transition:opacity .35s ease}
+.aw-layer.out{opacity:0}
+.aw-box{width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.aw-scr[data-align=left] .aw-box{align-items:flex-start;text-align:left}
+.aw-scr[data-pos=bottom] .aw-layer{justify-content:flex-end;padding-bottom:4%}
+.aw-scr[data-pos=bottom] .aw-box{background:rgba(0,0,0,.55);border-radius:.6em;padding:.4em .9em}
+.aw-scr[data-pos=top] .aw-layer{justify-content:flex-start}
+.aw-txt{line-height:1.22;letter-spacing:.005em;text-wrap:balance;overflow-wrap:break-word}
+.aw-txt .l{display:block}
+.aw-lbl{font-size:.42em;opacity:.7;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5em;font-weight:600}
+.aw-foot{position:absolute;left:6%;right:6%;bottom:3.2%;font-size:min(2.3vw,4.1vh);opacity:.78;text-align:center;font-weight:500;line-height:1.3}
+.aw-scr[data-pos=bottom] .aw-foot{display:none}
+.aw-ref{font-size:.55em;opacity:.85;margin-top:.7em;font-weight:600;letter-spacing:.02em}
+.aw-vn{font-size:.55em;vertical-align:.55em;opacity:.75;margin-right:.15em;font-weight:600}
+.aw-title{font-weight:700;line-height:1.1;margin-bottom:.35em}
+.aw-sub{opacity:.8;font-size:.5em;font-weight:500}
+.aw-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.aw-img.cover{object-fit:cover}
+.aw-cd{font-variant-numeric:tabular-nums;font-weight:700;line-height:1}
+.aw-cdl{font-size:.22em;font-weight:500;opacity:.85;margin-bottom:.5em;line-height:1.2}
+.aw-logo{max-width:46%;max-height:46%;object-fit:contain}
+.aw-name{font-weight:700;font-size:min(6vw,10vh);line-height:1.15}
+.aw-black{background:#000;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.aw-black.on{opacity:1}
+.aw-notice{top:auto;height:auto;bottom:0;background:rgba(0,0,0,.78);color:#fff;font-weight:600;font-size:min(3.2vw,5.4vh);padding:.35em 0;white-space:nowrap;overflow:hidden;display:none;z-index:3}
+.aw-notice.on{display:block}
+.aw-notice span{display:inline-block;padding-left:100%;animation:awtick var(--d,20s) linear infinite}
+@keyframes awtick{to{transform:translateX(-100%)}}
+`;
+function ensureCSS(doc){if(doc.getElementById('aw-scr-css'))return;const s=doc.createElement('style');s.id='aw-scr-css';s.textContent=CSS;doc.head.appendChild(s)}
+
+/* biggest font size that fits the box */
+function fit(el,box,maxPx,minPx){
+  let lo=minPx||14,hi=maxPx;el.style.fontSize=hi+'px';
+  if(el.scrollHeight<=box.clientHeight&&el.scrollWidth<=box.clientWidth+1)return hi;
+  for(let n=0;n<9;n++){const m=(lo+hi)/2;el.style.fontSize=m+'px';(el.scrollHeight<=box.clientHeight&&el.scrollWidth<=box.clientWidth+1)?lo=m:hi=m}
+  el.style.fontSize=lo+'px';return lo;
+}
+function textStyle(t){
+  const sh=t.shadow?'0 0.04em 0.12em rgba(0,0,0,.85),0 0 0.5em rgba(0,0,0,.45)':'none';
+  const ol=t.outline?`-webkit-text-stroke:0.035em ${t.color==='#000000'||t.color==='#000'?'#fff':'#000'};paint-order:stroke fill;`:'';
+  return `color:${t.color};font-family:${FONTS[t.font]||FONTS.outfit};font-weight:${t.bold?700:500};text-shadow:${sh};${ol}${t.upper?'text-transform:uppercase;':''}`;
+}
+function fmtCD(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+
+/* the TV. S = {mode, slide, theme, notice, logo, name, seq} */
+function drawScreen(root,S){
+  const doc=root.ownerDocument;ensureCSS(doc);
+  let sc=root.querySelector(':scope>.aw-scr');
+  if(!sc){sc=doc.createElement('div');sc.className='aw-scr';sc.innerHTML='<div class="aw-bg"></div><div class="aw-dim"></div><div class="aw-black"></div><div class="aw-notice"><span></span></div>';root.appendChild(sc);sc._k={}}
+  const t={...DEF_THEME,...(S.theme||{})};const K=sc._k;const W=sc.clientWidth||1920,H=sc.clientHeight||1080;
+  sc.dataset.align=t.align;sc.dataset.pos=t.pos;
+  /* background: only touched when it changes, so a video keeps playing */
+  const slide=S.slide||{kind:'blank'};
+  const bg=slide.kind==='image'?{type:'preset',v:'black'}:(t.bg||DEF_THEME.bg);
+  const bgKey=JSON.stringify(bg);
+  if(K.bg!==bgKey){K.bg=bgKey;const b=sc.querySelector('.aw-bg');b.innerHTML='';b.style.background='';
+    if(bg.type==='preset')b.style.background=BGS[bg.v]||BGS.night;
+    else if(bg.type==='color')b.style.background=bg.v||'#000';
+    else if(bg.type==='media'){b.style.background='#000';mediaURL(bg.id).then(u=>{if(K.bg!==bgKey||!u)return;
+      if(bg.video){const v=doc.createElement('video');v.src=u;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;b.appendChild(v);v.play().catch(()=>{})}
+      else{const i=doc.createElement('img');i.src=u;i.alt='';b.appendChild(i)}})}}
+  const plainBg=bg.type==='preset'&&['black','white','green'].includes(bg.v)||bg.type==='color';
+  sc.querySelector('.aw-dim').style.opacity=plainBg||slide.kind==='image'?0:(t.dim||0)/100;
+  /* black screen */
+  sc.querySelector('.aw-black').classList.toggle('on',S.mode==='black');
+  /* notice ticker */
+  const nt=sc.querySelector('.aw-notice');const nOn=!!(S.notice&&S.notice.on&&S.notice.text);
+  nt.classList.toggle('on',nOn&&S.mode!=='black');
+  if(nOn&&K.notice!==S.notice.text){K.notice=S.notice.text;const sp=nt.querySelector('span');sp.textContent=S.notice.text;sp.style.setProperty('--d',Math.max(12,S.notice.text.length*0.28)+'s')}
+  /* content */
+  const ck=JSON.stringify([S.mode,slide,t.font,t.size,t.color,t.shadow,t.outline,t.upper,t.bold,t.align,t.pos,t.label,S.logo,S.name,W,H]);
+  if(K.content===ck)return;K.content=ck;
+  if(K.cdTimer){clearInterval(K.cdTimer);K.cdTimer=null}
+  const lay=doc.createElement('div');lay.className='aw-layer'+(t.fade?' out':'');
+  const style=textStyle(t);
+  const base=Math.min(W*0.075,H*0.12)*(t.size||100)/100*(t.pos==='bottom'?0.55:1);
+  let h='',fitIt=true,foot='';
+  if(S.mode==='clear'||S.mode==='black'||slide.kind==='blank'){h='';fitIt=false}
+  else if(S.mode==='logo'){fitIt=false;h=`<div class="aw-box" style="${style}">${S.logo?'<img class="aw-logo" alt="">':''}${S.name?`<div class="aw-name">${esc(S.name)}</div>`:''}</div>`}
+  else if(slide.kind==='lyrics'){
+    h=`<div class="aw-box"><div class="aw-txt" style="${style}">${t.label&&slide.label?`<div class="aw-lbl">${esc(slide.label)}</div>`:''}${(slide.lines||[]).map(l=>`<span class="l">${esc(l)}</span>`).join('')}</div></div>`;
+    foot=slide.foot||'';
+  }
+  else if(slide.kind==='bible'){
+    h=`<div class="aw-box"><div class="aw-txt" style="${style};text-wrap:pretty">${(slide.verses||[]).map(v=>`<span class="aw-vn">${esc(v.n)}</span>${esc(v.t)}`).join(' ')}<div class="aw-ref">${esc(slide.ref||'')}</div></div></div>`;
+  }
+  else if(slide.kind==='text'){
+    h=`<div class="aw-box"><div class="aw-txt" style="${style}">${slide.title?`<div class="aw-title">${esc(slide.title)}</div>`:''}${(slide.lines||[]).length?`<div class="aw-sub" style="font-size:${slide.title?'.6em':'1em'}">${slide.lines.map(l=>`<span class="l">${esc(l)||'&nbsp;'}</span>`).join('')}</div>`:''}</div></div>`;
+  }
+  else if(slide.kind==='countdown'){fitIt=false;
+    h=`<div class="aw-box"><div style="${style};font-size:${Math.min(W*0.2,H*0.32)}px;text-align:center">${slide.label?`<div class="aw-cdl">${esc(slide.label)}</div>`:''}<div class="aw-cd">${fmtCD(slide.to-Date.now())}</div></div></div>`;
+  }
+  else if(slide.kind==='image'){fitIt=false;h=`<img class="aw-img${slide.cover?' cover':''}" alt="">`}
+  lay.innerHTML=h+(foot?`<div class="aw-foot" style="${style};font-weight:500;text-transform:none">${esc(foot)}</div>`:'');
+  const old=[...sc.querySelectorAll('.aw-layer')];
+  sc.insertBefore(lay,sc.querySelector('.aw-black'));
+  if(fitIt){const tx=lay.querySelector('.aw-txt');if(tx){
+    const bw=W*0.88,bh=t.pos==='bottom'?H*0.3:H-W*0.11-(foot?H*0.075:0);
+    /* measure a copy in a box the size of the space the text may use */
+    const holder=doc.createElement('div');holder.style.cssText=`position:absolute;left:0;top:0;visibility:hidden;overflow:hidden;width:${bw}px;height:${bh}px`;
+    const probe=tx.cloneNode(true);probe.style.width='fit-content';probe.style.maxWidth=bw+'px';holder.appendChild(probe);sc.appendChild(holder);
+    const max=base*(slide.kind==='bible'?0.82:1);let fs;
+    /* songs: keep each line whole when it can still be read from the back; otherwise let long lines wrap */
+    if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);if(fs>=max*0.6)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
+    else fs=fit(probe,holder,max,12);
+    holder.remove();tx.style.fontSize=fs+'px';if(foot)lay.style.paddingBottom=(H*0.075+W*0.02)+'px'}}
+  if(S.mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}
+  if(slide.kind==='image'&&S.mode!=='clear'&&S.mode!=='black'){const im=lay.querySelector('.aw-img');mediaURL(slide.media).then(u=>{if(u)im.src=u})}
+  if(slide.kind==='countdown'&&S.mode==='show'){const el=lay.querySelector('.aw-cd');K.cdTimer=setInterval(()=>{if(!el.isConnected){clearInterval(K.cdTimer);return}el.textContent=fmtCD(slide.to-Date.now())},250)}
+  const show=()=>{lay.classList.remove('out');old.forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),t.fade?400:0)})};
+  if(t.fade)requestAnimationFrame(()=>requestAnimationFrame(show));else{lay.classList.remove('out');old.forEach(o=>o.remove())}
+}
+
+/* the singers' and band's screen: chords, next part, clock, message */
+const STAGE_CSS=`
+.aw-stage{position:absolute;inset:0;background:#000;color:#eee;font-family:Outfit,system-ui,sans-serif;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden}
+.aw-st-top{display:flex;gap:2vw;align-items:baseline;padding:1.2vh 2vw;background:#151515;font-size:min(2.4vw,4vh);white-space:nowrap}
+.aw-st-top b{color:#fff}.aw-st-top .k{color:#f0a35e;font-weight:700}.aw-st-top .sp{flex:1}.aw-st-top .clk{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
+.aw-st-main{padding:2vh 3vw;overflow:hidden;position:relative}
+.aw-st-lbl{color:#e3c786;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.5em;margin-bottom:.3em}
+.aw-st-cur{font-family:ui-monospace,'Courier New',monospace;white-space:pre;line-height:1.15}
+.aw-st-cur .c{color:#f0a35e;font-weight:700}.aw-st-cur .l{color:#fff;font-weight:600}
+.aw-st-plain{white-space:normal;font-family:Outfit,system-ui,sans-serif;color:#fff;font-weight:600;line-height:1.25}
+.aw-st-next{border-top:2px solid #333;padding:1.2vh 3vw 1.6vh;color:#9a9a9a;font-size:min(2.6vw,4.4vh);max-height:24vh;overflow:hidden}
+.aw-st-next b{color:#e3c786;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;margin-right:.6em}
+.aw-st-msg{margin:1.2vh 3vw 0;background:#c0262d;color:#fff;font-weight:800;text-align:center;border-radius:12px;padding:.25em .5em;font-size:min(4.4vw,7vh);z-index:2;animation:awblink 1.2s ease-in-out 3}
+@keyframes awblink{50%{opacity:.45}}
+.aw-st-black{position:absolute;right:2vw;bottom:1vh;color:#c0262d;font-weight:800;font-size:min(2vw,3.2vh)}
+`;
+function drawStage(root,S){
+  const doc=root.ownerDocument;
+  if(!doc.getElementById('aw-st-css')){const s=doc.createElement('style');s.id='aw-st-css';s.textContent=STAGE_CSS;doc.head.appendChild(s)}
+  let st=root.querySelector(':scope>.aw-stage');
+  if(!st){st=doc.createElement('div');st.className='aw-stage';st.innerHTML='<div class="aw-st-top"></div><div class="aw-st-msgr"></div><div class="aw-st-main"></div><div class="aw-st-next"></div>';root.appendChild(st);
+    const clk=()=>{const c=st.querySelector('.clk');if(c)c.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};setInterval(clk,5000);st._clk=clk}
+  const g=S.stage||{};const sl=S.slide||{};
+  st.querySelector('.aw-st-top').innerHTML=`<b>${esc(g.title||'')}</b>${g.key?`<span class="k">${esc(g.key)}</span>`:''}${g.pos?`<span>${esc(g.pos)}</span>`:''}<span class="sp"></span><span class="clk"></span>`;st._clk();
+  const main=st.querySelector('.aw-st-main');
+  const mr=st.querySelector('.aw-st-msgr');if(mr._m!==g.msg){mr._m=g.msg;mr.innerHTML=g.msg?`<div class="aw-st-msg">${esc(g.msg)}</div>`:''}
+  let h='';
+  if(S.mode==='black')h+='<div class="aw-st-black">● BLACK</div>';else if(S.mode==='clear')h+='<div class="aw-st-black">● TEXT HIDDEN</div>';
+  let body='';
+  if(g.cur&&g.cur.length)body=`<div class="aw-st-cur">${g.label?`<div class="aw-st-lbl">${esc(g.label)}</div>`:''}${g.cur.map(x=>(x.c?`<span class="c">${esc(x.c)}</span>\n`:'')+(x.l!=null?`<span class="l">${esc(x.l)}</span>\n`:'')).join('')}</div>`;
+  else if(sl.kind==='bible')body=`<div class="aw-st-plain">${(sl.verses||[]).map(v=>`<sup>${esc(v.n)}</sup> ${esc(v.t)}`).join(' ')}<div style="color:#e3c786;font-size:.6em;margin-top:.4em">${esc(sl.ref||'')}</div></div>`;
+  else if(sl.kind==='lyrics'||sl.kind==='text')body=`<div class="aw-st-plain">${sl.title?`<b>${esc(sl.title)}</b><br>`:''}${(sl.lines||[]).map(esc).join('<br>')}</div>`;
+  else if(sl.kind==='countdown')body=`<div class="aw-st-plain">${esc(sl.label||'')} <span class="aw-cd">${fmtCD(sl.to-Date.now())}</span></div>`;
+  else if(sl.kind==='image')body='<div class="aw-st-plain" style="color:#888">🖼</div>';
+  main.innerHTML=h+'<div class="aw-st-fit">'+body+'</div>';
+  const f=main.querySelector('.aw-st-fit');const inner=f.firstElementChild;
+  if(inner){f.style.cssText='position:absolute;inset:2vh 3vw;overflow:hidden';inner.style.width='fit-content';inner.style.maxWidth='100%';
+    if(inner.classList.contains('aw-st-plain'))inner.style.maxWidth='100%';
+    const H=main.clientHeight||600;fit(inner,f,H*0.2,12)}
+  const nx=st.querySelector('.aw-st-next');
+  nx.innerHTML=g.next?`<b>${esc(g.nextLabel||'Next')}</b>${esc(g.next)}`:'';nx.style.display=g.next?'':'none';
+}
+G.AwScreen={drawScreen,drawStage,FONTS,BGS,DEF_THEME,idbGet,idbPut,idbDel,mediaURL,esc};
+})(typeof window!=='undefined'?window:globalThis);

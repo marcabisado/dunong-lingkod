@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- Awitan Presenter · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/presenter/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#1a160d">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Awitan Presenter: Free Church Lyrics Projection Software for the TV · Dunong Agapay</title>
+<meta name="description" content="Free church presentation software that runs in the browser. Show song lyrics, Bible verses, announcements and a countdown on the church TV or projector. The lineup comes live from Awitan, so changes made by the worship team show up right away. No sign-up, no install.">
+<link rel="canonical" href="https://agapay.dunong.org/presenter/">
+<link rel="manifest" href="/presenter/manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Awitan Presenter: free lyrics on the church TV, live from the worship team's lineup">
+<meta property="og:description" content="Lyrics, Bible verses, announcements and countdown on the TV or projector. Works in the browser, offline too. No sign-up.">
+<meta property="og:url" content="https://agapay.dunong.org/presenter/"><meta property="og:image" content="https://agapay.dunong.org/certificate/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Awitan Presenter","url":"https://agapay.dunong.org/presenter/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser on a laptop or desktop)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free church presentation software in the browser: song lyrics, Bible verses (KJV, Berean Standard Bible, Ang Biblia 1905), announcements, countdown timer, pictures and video backgrounds on the TV or projector, with a stage screen showing chords for the singers. Songs and lineups come live from the Awitan team library.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Open the page in Chrome or Edge on the laptop connected to the TV. You can also install it as an app from the browser so it opens like a program, even without internet."}},{"@type":"Question","name":"How do the songs get into the Presenter?","acceptedAnswer":{"@type":"Answer","text":"The worship team keeps the songs and the lineup in Awitan. The Presenter joins the same team library with the team link. When someone saves a change in Awitan, it shows up in the Presenter within a few seconds, even in the middle of the service."}},{"@type":"Question","name":"How do I show the lyrics on the TV and not on my laptop?","acceptedAnswer":{"@type":"Answer","text":"Connect the TV with HDMI and set the display to Extend (Windows key + P, then Extend). Click Open TV screen. In Chrome and Edge the TV window can open on the TV by itself; otherwise drag it there and click it to fill the screen. Your laptop keeps the controls."}},{"@type":"Question","name":"Can it show Bible verses?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type a reference like John 3:16-18 or Juan 3:16 and pick KJV, Berean Standard Bible or Ang Biblia 1905. Each verse group becomes a slide."}},{"@type":"Question","name":"Is it like Quelea, OpenLP or ProPresenter?","acceptedAnswer":{"@type":"Answer","text":"It does the main jobs: a schedule, preview and live, lyrics that fit the screen, themes and backgrounds, black and clear screen, a logo screen, announcements, a countdown, a scrolling notice and a stage screen with chords. It runs in the browser, so there is nothing to install, and its lineup stays in sync with the worship team's Awitan."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Agapay","item":"https://agapay.dunong.org/"},{"@type":"ListItem","position":2,"name":"Awitan Presenter","item":"https://agapay.dunong.org/presenter/"}]}]</script>
+<link rel="stylesheet" href="/sermon-slides/fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#100d07;--pane:#1a160d;--pane2:#221c10;--line:#3a311d;--ink:#f4eee0;--soft:#b3a78c;--gold:#e3c786;--gold2:#c9a75a;--live:#d2343c;--ok:#3f9b50;--hi:#3a2e12}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Outfit,system-ui,sans-serif}
+a{color:var(--gold)}
+button,select,input,textarea{font:inherit;color:inherit}
+input,select,textarea{background:#120f08;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:38px;width:100%}
+input[type=color]{padding:2px;width:52px;height:38px}input[type=range]{padding:0;min-height:30px}input[type=checkbox]{width:18px;min-height:18px;margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--soft);font-weight:600}label>input,label>select,label>textarea{margin-top:3px;color:var(--ink);font-weight:400;font-size:15px}
+label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;color:var(--ink);margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--pane2);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--gold2)}.btn:disabled{opacity:.4;cursor:default}
+.btn.gold{background:var(--gold);color:#2b2414;border-color:var(--gold)}
+.btn.red{background:var(--live);border-color:var(--live);color:#fff}
+.btn.sm{min-height:32px;padding:0 11px;font-size:13.5px}
+.btn[aria-pressed=true]{background:var(--gold);color:#2b2414;border-color:var(--gold)}
+.btn.warn[aria-pressed=true]{background:var(--live);color:#fff;border-color:var(--live)}
+.soft{color:var(--soft)}.hint{color:var(--soft);font-size:13.5px;margin:4px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#0b0905;border-bottom:1px solid var(--line);height:52px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}.brand small{display:block;font-size:11px;color:var(--soft);font-weight:600;line-height:1}
+.top select{width:auto;max-width:230px;min-height:34px;padding:3px 8px;font-weight:600}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);white-space:nowrap;background:none;border:0;cursor:pointer}
+.sync::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.sync.busy::before{background:#c98a12}.sync.off::before{background:#777}.sync.err::before{background:var(--live)}
+.sp{flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;min-height:30px;padding:0 9px;font-size:12.5px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#2b2414}
+.made{color:var(--soft);font-size:12px;white-space:nowrap}
+/* three panes */
+.app{display:grid;grid-template-columns:minmax(250px,22%) minmax(300px,1fr) minmax(380px,38%);height:calc(100vh - 52px);height:calc(100dvh - 52px)}
+.pane{display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:hidden;background:var(--pane)}
+.pane:last-child{border-right:0}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);min-height:48px;background:var(--pane2)}
+.ph h2{font-size:14.5px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph h2 small{color:var(--soft);font-weight:500;margin-left:6px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 7px;background:#333;color:#ddd}
+.tag.live{background:var(--live);color:#fff}.tag.pre{background:#2e4a6b;color:#fff}
+.scroll{overflow:auto;flex:1;padding:8px}
+/* left tabs */
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--pane2)}
+.tabs button{flex:1;border:0;background:none;padding:10px 4px;font-weight:600;font-size:13.5px;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent;user-select:none}
+.list li:hover{background:#2a2213}
+.list li.sel{border-color:#2e4a6b;background:#17222f}
+.list li.on{border-color:var(--live);background:#3a1416}
+.list .n{width:22px;text-align:right;color:var(--soft);font-size:12.5px;flex:none}
+.list .t{flex:1;overflow:hidden}.list .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list .t small{display:block;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .k{font-size:12px;font-weight:700;color:var(--gold);flex:none}
+.list li.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,40%{background:#4b3a10}}
+.list .go{opacity:0;flex:none}.list li:hover .go,.list li.sel .go{opacity:1}
+.sec-h{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:12px 2px 6px}
+.card{background:var(--pane2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:14.5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* slides */
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;align-content:start}
+.sl{position:relative;background:#0c0a06;border:2px solid #2e2716;border-radius:9px;padding:24px 10px 10px;cursor:pointer;min-height:86px;font-size:13px;line-height:1.35;color:#eee;text-align:center;user-select:none}
+.sl:hover{border-color:var(--gold2)}
+.sl .lb{position:absolute;left:6px;top:4px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.sl .hk{position:absolute;right:6px;top:4px;font-size:10.5px;font-weight:700;color:#888;border:1px solid #444;border-radius:4px;padding:0 4px}
+.sl.chorus{border-left-color:#7a5c1a}
+.sl.cur{border-color:var(--live);box-shadow:0 0 0 2px var(--live);background:#1d0b0c}
+.sl.nxt{border-color:#2e4a6b}
+.sl .ft{color:#999;font-size:11px;margin-top:4px}
+.sl img{max-width:100%;max-height:90px;border-radius:4px}
+.empty{color:var(--soft);padding:22px 12px;text-align:center}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+/* live */
+.mirror{padding:10px;background:#0b0905;border-bottom:1px solid var(--line)}
+.mbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #2b2414}
+.mbox.onair{box-shadow:0 0 0 2px var(--live)}
+#mirror{position:absolute;left:0;top:0;transform-origin:0 0}
+.mstat{position:absolute;right:6px;top:6px;z-index:5;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.65);color:#ccc}
+.mstat.on{background:var(--live);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ctl .btn{flex:1 1 auto}
+.ctl .big{flex:2 1 120px;min-height:44px;font-size:16px}
+.stagebar{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:var(--pane2)}
+.stagebar input{min-height:34px}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg-in{background:var(--pane);border:1px solid var(--line);border-radius:14px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:18px 20px;box-shadow:0 20px 60px -10px #000}
+.dlg-in h2{margin:0 0 10px;font-size:20px}
+.dlg-in.wide{width:min(1000px,100%)}
+.look{display:grid;grid-template-columns:1fr 320px;gap:18px}
+.bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin:6px 0}
+.bgs button{aspect-ratio:16/9;border-radius:7px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center;font-size:10px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000}
+.bgs button[aria-pressed=true]{border-color:var(--gold)}
+.bgs .x{position:absolute;right:2px;top:0;font-size:13px;line-height:1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 10px 40px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2b2414;font-weight:800;display:flex;align-items:center;justify-content:center}
+kbd{display:inline-block;border:1px solid #555;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 12.5px ui-monospace,monospace;background:#222}
+table.keys td{padding:3px 10px 3px 0;vertical-align:top}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;background:var(--gold);color:#2b2414;font-weight:600;border-radius:12px;padding:10px 16px;max-width:92vw;box-shadow:0 10px 30px -10px #000}
+/* small screens: stack */
+@media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.pane{min-height:340px;border-right:0;border-bottom:1px solid var(--line)}.pane.right{order:-1}.look{grid-template-columns:1fr}.top{height:auto;flex-wrap:wrap}.made{display:none}}
+/* about */
+.about{max-width:1120px;margin:0 auto;padding:30px max(3vw,14px) 40px;border-top:1px solid var(--line)}
+.about h2{font-size:24px;margin:24px 0 6px}.about h3{font-size:17px;margin:16px 0 2px}.about p,.about li{max-width:72ch;color:#ddd4bf}
+.about .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:4px 32px}
+.lfoot a,.dfam a{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<script>window.SONGS_API='https://songs-api.marc-abisado.workers.dev';</script>
+<!--lan--><!--/lan-->
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/presenter/" aria-label="Awitan Presenter"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e3c786"/><rect x="5" y="7" width="22" height="14" rx="2" fill="#2b2414"/><rect x="9" y="11" width="14" height="2" rx="1" fill="#e3c786"/><rect x="11" y="15" width="10" height="2" rx="1" fill="#e3c786"/><path d="M16 21v4M11 26h10" stroke="#2b2414" stroke-width="2.2" stroke-linecap="round"/></svg><span>Awitan Presenter<small>Dunong Agapay</small></span></a>
+  <select id="src" aria-label="Song library"></select>
+  <button class="sync" id="sync" type="button"></button>
+  <div class="sp"></div>
+  <label class="chk" id="followWrap" title="" style="margin:0"><input type="checkbox" id="follow"><span data-t="follow">Phones follow</span></label>
+  <button class="btn sm gold" id="openTV" type="button">📺 <span data-t="openTV">Open TV screen</span></button>
+  <button class="btn sm" id="openStage" type="button">🎤 <span data-t="stage">Stage screen</span></button>
+  <button class="btn sm" id="lookBtn" type="button">🎨 <span data-t="look">Look</span></button>
+  <button class="btn sm" id="helpBtn" type="button" aria-label="Help">?</button>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="tl">TL</button></div>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+<main class="app" id="app">
+  <section class="pane left" aria-label="Order of service">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="lineup" data-t="lineup">Lineup</button>
+      <button role="tab" data-tab="songs" data-t="songs">Songs</button>
+      <button role="tab" data-tab="bible" data-t="bible">Bible</button>
+      <button role="tab" data-tab="more" data-t="more">More</button>
+    </div>
+    <div class="scroll" id="left"></div>
+  </section>
+  <section class="pane mid" aria-label="Preview">
+    <div class="ph"><span class="tag pre" data-t="preview">PREVIEW</span><h2 id="pvTitle"></h2><button class="btn sm gold" id="goLive" type="button" disabled>▶ <span data-t="goLive">Show on TV</span></button></div>
+    <div class="scroll"><div class="slides" id="pv"></div></div>
+  </section>
+  <section class="pane right" aria-label="Live">
+    <div class="mirror"><div class="mbox" id="mbox"><div id="mirror"></div><span class="mstat" id="mstat"></span></div></div>
+    <div class="ctl">
+      <button class="btn big" id="prev" type="button">◀ <span data-t="prev">Back</span></button>
+      <button class="btn big gold" id="next" type="button"><span data-t="next">Next</span> ▶</button>
+      <button class="btn warn" id="bBlack" type="button" aria-pressed="false" title="B">⬛ <span data-t="black">Black</span></button>
+      <button class="btn warn" id="bClear" type="button" aria-pressed="false" title="H"><span data-t="clear">Hide text</span></button>
+      <button class="btn warn" id="bLogo" type="button" aria-pressed="false" title="L"><span data-t="logo">Logo</span></button>
+    </div>
+    <div class="ph"><span class="tag live" data-t="live">LIVE</span><h2 id="lvTitle"></h2><button class="btn sm" id="nextItem" type="button" hidden><span data-t="nextItem">Next song</span> ⏭</button></div>
+    <div class="scroll"><div class="slides" id="lv"></div></div>
+    <form class="stagebar" id="stageForm"><input id="stageMsg" maxlength="80" data-tp="stageMsg" placeholder="Message to singers (stage screen)"><button class="btn sm" data-t="send">Send</button><button class="btn sm" type="button" id="stageClr" data-t="clearMsg">Clear</button></form>
+  </section>
+</main>
+<div class="dlg" id="dlg" hidden><div class="dlg-in" id="dlgIn" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+
+<section class="about" id="about">
+<div data-ab="en">
+<h2>Free church lyrics presenter for the TV or projector</h2>
+<p>Awitan Presenter puts song lyrics, Bible verses, announcements and a countdown on the church TV or projector. It works in the web browser of the laptop connected to the TV, with nothing to install and no account to make. It is built for small churches where one volunteer runs the slides and another person prepares the songs.</p>
+<div class="cols">
+<div><h3>Live from the worship team's Awitan</h3><p>The songs and the lineup come from <a href="/songs/">Awitan</a>, the team's lyrics and chords library. The song leader can fix a word, change the order or add a song in Awitan on a phone, and the Presenter shows the change within a few seconds, even during the service. The person at the laptop only presents.</p></div>
+<div><h3>Preview, then show on TV</h3><p>Click a song in the lineup to see its slides. Click a slide to show it on the TV. Use the arrow keys, the space bar or a presentation clicker. Press <kbd>C</kbd> to jump back to the chorus, or a number for a part of the song.</p></div>
+<div><h3>Lyrics that fit the screen</h3><p>Each part of the song (verse, chorus, bridge) becomes a slide in the song's order, with the words made as big as the screen allows. Pick the font, color, shadow, how many lines per slide and a background picture, color or video loop.</p></div>
+<div><h3>Bible verses</h3><p>Type a reference such as John 3:16-18 or Juan 3:16 and choose the King James Version, the Berean Standard Bible or Ang Biblia 1905. The verses are split into slides that are easy to read.</p></div>
+<div><h3>Announcements, countdown and notices</h3><p>Make an announcement slide, a countdown before the service starts, or a line of text that scrolls along the bottom of the screen while the lyrics stay up. Add pictures such as event posters.</p></div>
+<div><h3>Black screen, hide text and logo</h3><p>During prayer or preaching, blank the screen, hide the words but keep the background, or show the church logo with one click or key (<kbd>B</kbd>, <kbd>H</kbd>, <kbd>L</kbd>).</p></div>
+<div><h3>Stage screen for the singers</h3><p>Open a second screen for the singers and band with the chords in the lineup's key, the next part, a clock and short messages from the media table such as "Repeat chorus".</p></div>
+<div><h3>Phones follow the TV</h3><p>Turn on "Phones follow" and everyone who opened the lineup link from Awitan sees the part being sung highlighted on their phone, helpful for the band and for members far from the screen.</p></div>
+<div><h3>Works offline</h3><p>Once the page and the songs are loaded, the Presenter keeps working if the internet goes out. Changes from the team come in again when the internet is back.</p></div>
+</div>
+<h2>How to set it up</h2>
+<ol>
+<li>Connect the laptop to the TV or projector with an HDMI cable. On Windows press the Windows key + P and choose <b>Extend</b>. On a Mac open Displays and turn off mirroring.</li>
+<li>Open this page in Chrome or Edge. Choose your team's song library. If this laptop does not have it yet, paste the team link from Awitan (Team and sharing page).</li>
+<li>Click <b>Open TV screen</b>. Chrome and Edge can open it on the TV for you; otherwise drag the window to the TV and click it to fill the screen.</li>
+<li>Pick the lineup, click the first song, and click a slide to show it.</li>
+</ol>
+<p>Read the <a href="/guides/">Dunong Agapay guides</a> for more help, and the <a href="/songs/terms/">Terms of Use</a> on songs and copyright. Churches are responsible for the songs they show.</p>
+</div>
+<div data-ab="tl" hidden>
+<h2>Libreng lyrics presenter para sa TV o projector ng church</h2>
+<p>Ang Awitan Presenter ang naglalabas ng lyrics, Bible verses, announcements at countdown sa TV o projector ng church. Gumagana ito sa browser ng laptop na nakakabit sa TV. Walang ini-install at walang account. Ginawa ito para sa maliliit na church kung saan isang volunteer ang nagpapatakbo ng slides at iba ang naghahanda ng songs.</p>
+<div class="cols">
+<div><h3>Live mula sa Awitan ng worship team</h3><p>Galing ang songs at lineup sa <a href="/songs/">Awitan</a>, ang lyrics at chords library ng team. Puwedeng ayusin ng song leader ang isang salita, palitan ang order o magdagdag ng kanta sa Awitan gamit ang phone, at lalabas ito sa Presenter sa loob ng ilang segundo, kahit habang nagse-service. Ang nasa laptop ay magpe-present lang.</p></div>
+<div><h3>Preview, saka ilabas sa TV</h3><p>I-click ang kanta sa lineup para makita ang slides nito. I-click ang slide para ilabas sa TV. Gamitin ang arrow keys, space bar o presentation clicker. Pindutin ang <kbd>C</kbd> para bumalik sa chorus, o ang number ng bahagi ng kanta.</p></div>
+<div><h3>Lyrics na sakto sa screen</h3><p>Bawat bahagi ng kanta (verse, chorus, bridge) ay nagiging slide ayon sa order ng kanta, at pinalalaki ang letters hangga't kasya. Pumili ng font, kulay, shadow, ilang lines bawat slide at background na picture, kulay o video loop.</p></div>
+<div><h3>Bible verses</h3><p>I-type ang reference gaya ng John 3:16-18 o Juan 3:16 at piliin ang King James Version, Berean Standard Bible o Ang Biblia 1905. Hinahati ang verses sa slides na madaling basahin.</p></div>
+<div><h3>Announcements, countdown at notices</h3><p>Gumawa ng announcement slide, countdown bago magsimula ang service, o text na tumatakbo sa ibaba ng screen habang nasa taas pa ang lyrics. Puwede ring maglagay ng pictures gaya ng event posters.</p></div>
+<div><h3>Black screen, itago ang text at logo</h3><p>Habang nagdarasal o nagpe-preach, i-blank ang screen, itago ang lyrics pero iwan ang background, o ipakita ang logo ng church sa isang click o key (<kbd>B</kbd>, <kbd>H</kbd>, <kbd>L</kbd>).</p></div>
+<div><h3>Stage screen para sa singers</h3><p>Magbukas ng pangalawang screen para sa singers at band na may chords sa key ng lineup, ang susunod na bahagi, orasan at maiikling message mula sa media table gaya ng "Ulitin ang chorus".</p></div>
+<div><h3>Sumusunod ang phones sa TV</h3><p>I-on ang "Phones follow" at lahat ng nagbukas ng lineup link mula sa Awitan ay makikita sa phone nila kung aling bahagi ang kinakanta. Nakakatulong ito sa band at sa members na malayo sa screen.</p></div>
+<div><h3>Gumagana kahit offline</h3><p>Kapag na-load na ang page at songs, tuloy pa rin ang Presenter kahit mawalan ng internet. Papasok ulit ang changes mula sa team pagbalik ng internet.</p></div>
+</div>
+<h2>Paano i-set up</h2>
+<ol>
+<li>Ikabit ang laptop sa TV o projector gamit ang HDMI cable. Sa Windows, pindutin ang Windows key + P at piliin ang <b>Extend</b>. Sa Mac, buksan ang Displays at i-off ang mirroring.</li>
+<li>Buksan ang page na ito sa Chrome o Edge. Piliin ang song library ng team. Kung wala pa ito sa laptop, i-paste ang team link mula sa Awitan (Team and sharing page).</li>
+<li>I-click ang <b>Open TV screen</b>. Kaya itong buksan ng Chrome at Edge diretso sa TV; kung hindi, i-drag ang window sa TV at i-click para mapuno ang screen.</li>
+<li>Piliin ang lineup, i-click ang unang kanta, at i-click ang slide para ilabas.</li>
+</ol>
+<p>Basahin ang <a href="/guides/">Dunong Agapay guides</a> para sa dagdag na tulong, at ang <a href="/songs/terms/">Terms of Use</a> tungkol sa songs at copyright. Responsibilidad ng church ang songs na ipinapakita nila.</p>
+</div>
+</section>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
+<script src="/songs/core.js?v=p1"></script>
+<script src="/presenter/screen.js?v=p1"></script>
+<script src="/presenter/app.js?v=p1"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
+</body>
+</html>

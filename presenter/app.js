@@ -1,0 +1,705 @@
+/* Awitan Presenter (Dunong Agapay). Made by Dunong (https://dunong.org).
+   The operator page: picks songs and lineups from an Awitan library (a team on the songs-api server,
+   or Awitan's own library on this computer), turns them into slides, and sends the live slide to the
+   TV and stage windows (/presenter/screen/) through the BroadcastChannel "awitan-presenter".
+   Team libraries are checked for changes every few seconds, so what the worship team saves in Awitan
+   shows up here, even on the slide that is on the TV. */
+(function(){
+'use strict';
+const C=window.Chords,A=window.AwScreen;
+const API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev').replace(/\/+$/,'');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=A.esc,now=()=>Date.now();
+const uid=(n=10)=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';for(const b of crypto.getRandomValues(new Uint8Array(n)))s+=a[b%a.length];return s};
+const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+
+/* ---------------- words ---------------- */
+const TX={en:{
+  lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',preview:'PREVIEW',live:'LIVE',goLive:'Show on TV',prev:'Back',next:'Next',black:'Black',clear:'Hide text',logo:'Logo',
+  nextItem:'Next song',send:'Send',clearMsg:'Clear',stageMsg:'Message to singers (stage screen)',openTV:'Open TV screen',stage:'Stage screen',look:'Look',follow:'Phones follow',
+  followTip:'Phones that opened this lineup\'s link from Awitan highlight the part on the TV',
+  local:'This laptop (Awitan)',addTeam:'+ Add a team library…',synced:t=>'Updated '+t,syncing:'Checking…',offline:'Offline: showing saved songs',syncErr:'Cannot reach the team server: showing saved songs',badLink:'This team link does not work anymore. Ask for the new one.',
+  pickSet:'Lineup',noSets:'No lineups yet',noSetsT:'Make a lineup in Awitan. It will show up here by itself.',openAwitan:'Open Awitan',
+  noSongs:'No songs yet',noSongsT:'Add songs in Awitan. They show up here by itself.',search:'Search songs',
+  emptyPv:'Click a song, verse or slide on the left to see it here.',emptyLv:'Nothing on the TV yet. Click a slide to show it.',
+  notOnSet:'Not in the lineup',key:'Key',updated:'Updated from Awitan',songChanged:t=>'Updated from Awitan: '+t,lineupChanged:'The lineup was changed in Awitan',removed:'This song was removed in Awitan',
+  ref:'Bible verses',refPh:'e.g. John 3:16-18, Awit 23',version:'Version',showVerses:'Show verses',versesPer:'Verses per slide',auto:'Auto',badRef:'I could not read that verse. Try John 3:16 or Juan 3:16-18.',loadingBible:'Loading the Bible…',bibleErr:'Could not load this Bible. Check the internet once, after that it works offline.',
+  recent:'Recent',
+  ann:'Announcement',annTitle:'Title',annBody:'Text (an empty line starts a new slide)',annAdd:'Save announcement',
+  cd:'Countdown',cdMin:'Minutes',cdUntil:'Or until (time)',cdLabel:'Words above it',cdLabelDef:'The service starts in',cdShow:'Show countdown',
+  pics:'Pictures',picsAdd:'Add pictures',picsT:'Posters and announcement pictures. They stay on this laptop.',
+  notice:'Scrolling notice',noticePh:'e.g. Please silence your phones · Fellowship lunch after the service',noticeOn:'Show',noticeOff:'Stop',
+  blank:'Blank slide (background only)',logoS:'Logo screen',saved:'Saved',del:'Delete',edit:'Edit',
+  lookT:'Look of the TV',font:'Font',size:'Text size',color:'Text color',shadow:'Shadow',outline:'Outline',upper:'ALL CAPITAL LETTERS',boldT:'Bold',align:'Alignment',center:'Center',left:'Left',pos:'Where',middle:'Middle',bottom:'Bottom (livestream)',top:'Top',
+  dim:'Darken the background',bgT:'Background',bgAdd:'+ Picture or video',bgColor:'Color',linesPer:'Lines per slide',whole:'Whole part',songInfo:'Song title and writer on the first slide',labelT:'Show the part name (Verse, Chorus)',fade:'Fade between slides',
+  logoT:'Logo and church name',logoUp:'Upload logo',logoRm:'Remove logo',church:'Church name (shown on the logo screen)',done:'Done',
+  joinT:'Add a team library',joinP:'Paste the team link from Awitan (Team and sharing page, "Team link"). It starts with agapay.dunong.org/songs/#join=',joinBtn:'Add',
+  helpT:'How to use Awitan Presenter',
+  tvBlocked:'The browser blocked the new window. Allow pop-ups for this site, then click again.',tvOpen:'TV screen is open',
+  keysT:'Keys and clicker',
+  setupDone:'Got it',
+  phonesOn:'Phones that opened the lineup link now follow the TV.',phonesNeed:'Phones follow works with a team library and a song from the lineup.',
+  slides:n=>n+(n===1?' slide':' slides'),
+  tl:'Tagalog'
+},tl:{
+  lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',preview:'PREVIEW',live:'LIVE',goLive:'Ilabas sa TV',prev:'Bumalik',next:'Susunod',black:'Black',clear:'Itago ang text',logo:'Logo',
+  nextItem:'Susunod na kanta',send:'Ipadala',clearMsg:'Alisin',stageMsg:'Message sa singers (stage screen)',openTV:'Buksan ang TV screen',stage:'Stage screen',look:'Itsura',follow:'Sumunod ang phones',
+  followTip:'Ang phones na nagbukas ng lineup link mula sa Awitan ay magha-highlight ng bahaging nasa TV',
+  local:'Ang laptop na ito (Awitan)',addTeam:'+ Magdagdag ng team library…',synced:t=>'Updated '+t,syncing:'Tinitingnan…',offline:'Offline: naka-save na songs ang ipinapakita',syncErr:'Hindi maabot ang team server: naka-save na songs ang ipinapakita',badLink:'Hindi na gumagana ang team link na ito. Hingin ang bago.',
+  pickSet:'Lineup',noSets:'Wala pang lineup',noSetsT:'Gumawa ng lineup sa Awitan. Lalabas ito rito nang kusa.',openAwitan:'Buksan ang Awitan',
+  noSongs:'Wala pang songs',noSongsT:'Magdagdag ng songs sa Awitan. Lalabas ang mga ito rito nang kusa.',search:'Hanapin ang kanta',
+  emptyPv:'I-click ang kanta, verse o slide sa kaliwa para makita rito.',emptyLv:'Wala pang nasa TV. I-click ang slide para ilabas.',
+  notOnSet:'Wala sa lineup',key:'Key',updated:'Na-update mula sa Awitan',songChanged:t=>'Na-update mula sa Awitan: '+t,lineupChanged:'Binago ang lineup sa Awitan',removed:'Tinanggal ang kantang ito sa Awitan',
+  ref:'Bible verses',refPh:'hal. Juan 3:16-18, Awit 23',version:'Version',showVerses:'Ipakita ang verses',versesPer:'Verses bawat slide',auto:'Auto',badRef:'Hindi ko mabasa ang verse. Subukan ang Juan 3:16 o John 3:16-18.',loadingBible:'Nilo-load ang Bible…',bibleErr:'Hindi ma-load ang Bible. Mag-internet muna minsan, pagkatapos gagana na kahit offline.',
+  recent:'Kamakailan',
+  ann:'Announcement',annTitle:'Title',annBody:'Text (ang bakanteng line ay bagong slide)',annAdd:'I-save ang announcement',
+  cd:'Countdown',cdMin:'Minutes',cdUntil:'O hanggang (oras)',cdLabel:'Salita sa itaas',cdLabelDef:'Magsisimula ang service sa',cdShow:'Ipakita ang countdown',
+  pics:'Pictures',picsAdd:'Magdagdag ng pictures',picsT:'Posters at announcement pictures. Nasa laptop na ito lang.',
+  notice:'Tumatakbong notice',noticePh:'hal. Paki-silent ang phones · May fellowship lunch pagkatapos ng service',noticeOn:'Ipakita',noticeOff:'Itigil',
+  blank:'Blank slide (background lang)',logoS:'Logo screen',saved:'Na-save',del:'Burahin',edit:'I-edit',
+  lookT:'Itsura ng TV',font:'Font',size:'Laki ng text',color:'Kulay ng text',shadow:'Shadow',outline:'Outline',upper:'LAHAT CAPITAL LETTERS',boldT:'Bold',align:'Ayos',center:'Gitna',left:'Kaliwa',pos:'Saan',middle:'Gitna',bottom:'Ibaba (livestream)',top:'Itaas',
+  dim:'Padilimin ang background',bgT:'Background',bgAdd:'+ Picture o video',bgColor:'Kulay',linesPer:'Lines bawat slide',whole:'Buong bahagi',songInfo:'Title at writer ng kanta sa unang slide',labelT:'Ipakita ang pangalan ng bahagi (Verse, Chorus)',fade:'Fade sa pagitan ng slides',
+  logoT:'Logo at pangalan ng church',logoUp:'I-upload ang logo',logoRm:'Alisin ang logo',church:'Pangalan ng church (nasa logo screen)',done:'Tapos',
+  joinT:'Magdagdag ng team library',joinP:'I-paste ang team link mula sa Awitan (Team and sharing page, "Team link"). Nagsisimula ito sa agapay.dunong.org/songs/#join=',joinBtn:'Idagdag',
+  helpT:'Paano gamitin ang Awitan Presenter',
+  tvBlocked:'Hinarangan ng browser ang bagong window. I-allow ang pop-ups para sa site na ito, saka i-click ulit.',tvOpen:'Bukas na ang TV screen',
+  keysT:'Keys at clicker',
+  setupDone:'Sige',
+  phonesOn:'Sumusunod na sa TV ang phones na nagbukas ng lineup link.',phonesNeed:'Gumagana ang Sumunod ang phones sa team library at kantang nasa lineup.',
+  slides:n=>n+' slide'+(n===1?'':'s'),
+  tl:'English'
+}};
+let LANG=localStorage.getItem('presenter-lang')||(/^(fil|tl)/i.test(navigator.language)?'tl':'en');
+const T=(k,...a)=>{const v=(TX[LANG]||TX.en)[k];return typeof v==='function'?v(...a):(v==null?(TX.en[k]==null?k:(typeof TX.en[k]==='function'?TX.en[k](...a):TX.en[k])):v)};
+
+/* ---------------- settings on this laptop ---------------- */
+const PKEY='presenter-prefs';
+const P=Object.assign({src:'',set:{},theme:{...A.DEF_THEME},lines:4,songInfo:true,logo:'',name:'',media:[],extras:[],notice:'',recent:[],ver:'kjv',vps:0,helpSeen:false,follow:false,cdMin:5,cdLabel:''},JSON.parse(localStorage.getItem(PKEY)||'{}'));
+P.theme={...A.DEF_THEME,...P.theme};
+const saveP=debounce(()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}},200);
+let TEAMS=[];try{TEAMS=JSON.parse(localStorage.getItem('presenter-teams')||'[]')}catch(e){}
+const saveTeams=()=>{try{localStorage.setItem('presenter-teams',JSON.stringify(TEAMS))}catch(e){}};
+
+/* team libraries Awitan already knows on this computer (same website, same storage) */
+function awitanTeams(){try{return (JSON.parse(localStorage.getItem('songs-wslist')||'[]')).filter(w=>w.team&&w.team.id&&w.team.key).map(w=>({id:w.team.id,key:w.team.key,name:w.name||''}))}catch(e){return []}}
+function sources(){
+  const m=new Map();for(const t of [...awitanTeams(),...TEAMS])if(!m.has(t.id))m.set(t.id,{...t});else{const x=m.get(t.id);if(!x.name&&t.name)x.name=t.name;x.key=t.key||x.key}
+  return [...m.values()];
+}
+function curSource(){const list=sources();if(P.src==='local')return {local:true};return list.find(t=>t.id===P.src)||(list[0]||{local:true})}
+
+/* ---------------- the library copy ---------------- */
+let D={songs:{},sets:{},cursor:0,synced:0};let SRC=null;
+const dkey=s=>s.local?'local':'team:'+s.id;
+async function loadData(){
+  SRC=curSource();if(!SRC.local)P.src=SRC.id;else P.src='local';saveP();
+  if(SRC.local)D=await readAwitanLocal()||{songs:{},sets:{},cursor:0,synced:0};
+  else D=await A.idbGet('data',dkey(SRC)).catch(()=>null)||{songs:{},sets:{},cursor:0,synced:0};
+  D.songs=D.songs||{};D.sets=D.sets||{};
+}
+const persist=debounce(()=>{if(SRC&&!SRC.local)A.idbPut('data',dkey(SRC),D).catch(()=>{})},400);
+
+/* Awitan's own library on this computer (IndexedDB dunong-songs › data › local), read only */
+function readAwitanLocal(){return new Promise(ok=>{let r;try{r=indexedDB.open('dunong-songs',1)}catch(e){ok(null);return}
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('data'))d.createObjectStore('data');if(!d.objectStoreNames.contains('blobs'))d.createObjectStore('blobs')};
+  r.onerror=()=>ok(null);r.onsuccess=()=>{const d=r.result;try{const q=d.transaction('data').objectStore('data').get('local');q.onsuccess=()=>{d.close();ok(q.result?{songs:q.result.songs||{},sets:q.result.sets||{},synced:now()}:null)};q.onerror=()=>{d.close();ok(null)}}catch(e){d.close();ok(null)}}})}
+
+/* ---------------- staying in step with Awitan ---------------- */
+let syncState='',syncing=false,syncT=null,fails=0;
+async function api(path,opt={}){
+  const h={'Content-Type':'application/json'};if(SRC&&SRC.key)h.Authorization='Bearer '+SRC.key;
+  const r=await fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store',keepalive:!!opt.keepalive});
+  if(r.status===401){const e=new Error('badkey');e.code=401;throw e}
+  if(!r.ok){let m='HTTP '+r.status;try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}
+  return r.json();
+}
+function setSync(s){syncState=s;const el=$('#sync');const map={ok:['',T('synced',ago(D.synced))],busy:['busy',T('syncing')],off:['off',T('offline')],err:['err',T('syncErr')],bad:['err',T('badLink')]};
+  const [c,t]=map[s]||['',''];el.className='sync '+c;el.textContent=s==='ok'?T('synced',ago(D.synced)):t.split(':')[0];el.title=t}
+function ago(t){if(!t)return '';const s=Math.round((now()-t)/1000);if(s<10)return LANG==='tl'?'ngayon lang':'just now';if(s<60)return s+'s';const m=Math.round(s/60);return m<60?m+' min':new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+setInterval(()=>{if(syncState==='ok')setSync('ok')},10000);
+async function pull(){
+  if(syncing||!SRC)return;syncing=true;const S0=SRC;
+  try{
+    if(S0.local){const nd=await readAwitanLocal();if(nd&&SRC===S0)applyAll(nd);if(SRC===S0){D.synced=now();setSync('ok')}return}
+    if(!navigator.onLine){setSync('off');return}
+    let more=true,g=0;const changed={songs:new Set(),sets:new Set()};const had=Object.keys(D.songs).length>0;
+    while(more&&g++<30){
+      const r=await api('/api/t/'+S0.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes:[]}});
+      if(SRC!==S0)return;
+      for(const it of r.items){
+        const coll=it.kind==='song'?D.songs:it.kind==='set'?D.sets:null;if(!coll)continue;
+        const loc=coll[it.id];if(loc&&loc.updated>=it.updated&&!!loc.deleted===!!it.deleted)continue;
+        coll[it.id]=it.deleted?{...(it.data||{}),id:it.id,deleted:true,updated:it.updated}:{...it.data,id:it.id,updated:it.updated};
+        (it.kind==='song'?changed.songs:changed.sets).add(it.id);
+      }
+      D.cursor=r.cursor;more=r.more;
+      if(r.name&&SRC.name!==r.name){SRC.name=r.name;const t=TEAMS.find(x=>x.id===SRC.id);if(t){t.name=r.name;saveTeams()}drawSources()}
+    }
+    D.synced=now();persist();setSync('ok');fails=0;
+    if((changed.songs.size||changed.sets.size)&&had)onChanged(changed);else if(changed.songs.size||changed.sets.size)drawLeft(true);
+  }catch(e){fails++;setSync(e.code===401?'bad':navigator.onLine?'err':'off')}
+  finally{syncing=false}
+}
+function applyAll(nd){
+  const changed={songs:new Set(),sets:new Set()};
+  for(const k of ['songs','sets'])for(const [id,x] of Object.entries(nd[k]||{})){const o=D[k][id];if(!o||o.updated!==x.updated||!!o.deleted!==!!x.deleted)changed[k].add(id)}
+  for(const k of ['songs','sets'])for(const id of Object.keys(D[k]))if(!(nd[k]||{})[id])changed[k].add(id);
+  D.songs=nd.songs||{};D.sets=nd.sets||{};
+  if(changed.songs.size||changed.sets.size)onChanged(changed);
+}
+function loop(){clearTimeout(syncT);const vis=document.visibilityState==='visible'||TVW&&!TVW.closed;
+  const ms=fails?Math.min(30000,4000*fails):(SRC&&SRC.local?2000:(vis?3000:15000));
+  syncT=setTimeout(async()=>{await pull();loop()},ms)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull().then(loop)}});
+addEventListener('online',()=>{fails=0;pull().then(loop)});
+
+/* something came in from Awitan: redraw what uses it, and the slide on the TV too */
+function onChanged(ch){
+  drawLeft(true,ch);
+  const touches=it=>it&&(it.type==='song'&&ch.songs.has(it.song)||it.setId&&ch.sets.has(it.setId));
+  if(PV&&touches(PV.item)){PV.item=refreshItem(PV.item);if(PV.item)PV.slides=slidesFor(PV.item);drawPreview()}
+  if(LV&&touches(LV.item)){
+    const it=refreshItem(LV.item);
+    if(!it){toast(T('removed'));}
+    else{const old=LV.slides[LV.i]||{};LV.item=it;LV.slides=slidesFor(it);
+      /* stay on the same part of the song if it is still there */
+      let j=LV.slides.findIndex(s=>s.sec===old.sec&&s.part===old.part);if(j<0)j=LV.slides.findIndex(s=>s.sec===old.sec);if(j<0)j=Math.min(LV.i,LV.slides.length-1);
+      LV.i=Math.max(0,j);if(it.type==='song'&&ch.songs.has(it.song))toast(T('songChanged',(D.songs[it.song]||{}).title||''));
+      drawLive();sendState()}
+  }
+  if(LV&&LV.item&&LV.item.setId&&ch.sets.has(LV.item.setId))$('#nextItem').hidden=!nextLineupItem();
+}
+/* the newest copy of a lineup or song item, or null when it was removed */
+function refreshItem(it){
+  if(it.type!=='song')return it;
+  const s=D.songs[it.song];if(!s||s.deleted)return null;
+  if(it.setId){const st=D.sets[it.setId];const items=lineupItems(st);
+    let idx=items.findIndex((x,i)=>x.song===it.song&&i===it.idx);if(idx<0)idx=items.findIndex(x=>x.song===it.song);
+    if(idx>=0)return {...it,idx,setKey:items[idx].key||'',note:items[idx].note||''};
+    return {...it,setId:'',idx:-1};
+  }
+  return it;
+}
+
+/* ---------------- lineups ---------------- */
+const liveSets=()=>Object.values(D.sets).filter(s=>s&&!s.deleted&&s.id);
+const lineupItems=st=>st&&!st.deleted?(st.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted):[];
+function sortedSets(){const today=new Date().toISOString().slice(0,10);
+  return liveSets().sort((a,b)=>{const da=a.date||'',db=b.date||'';
+    /* today first, then the coming ones (nearest first), then the past ones (newest first) */
+    const ra=da===today?0:da>today?1:2,rb=db===today?0:db>today?1:2;if(ra!==rb)return ra-rb;
+    if(ra===1)return da.localeCompare(db);return db.localeCompare(da)||(b.updated||0)-(a.updated||0)})}
+function curSetId(){const k=dkey(SRC);const id=P.set[k];if(id&&D.sets[id]&&!D.sets[id].deleted)return id;const s=sortedSets()[0];return s?s.id:''}
+function fmtDate(d){if(!d)return '';try{return new Date(d+'T00:00').toLocaleDateString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric'})}catch(e){return d}}
+
+/* ---------------- songs into slides ---------------- */
+const isChorus=l=>/chorus|koro|refrain/i.test(l||'');
+function chordLine(segs,st,flats){let cl='',ly='';
+  for(const s of segs){if(s.c!=null){const c=C.isChord(s.c)?C.transposeChord(s.c,st,flats):s.c;if(cl.length>ly.length)ly+=' '.repeat(cl.length-ly.length);if(cl.length<ly.length)cl+=' '.repeat(ly.length-cl.length);cl+=c+' '}ly+=s.t}
+  return {c:cl.replace(/\s+$/,''),l:ly.replace(/\s+$/,'')}}
+/* the parts of a song, in its order, the same way Awitan draws them (so "sec" matches the phones' highlight) */
+function songBlocks(song,key){
+  const st=key&&song.key?C.semis(song.key,key):0,flats=C.useFlats(key||song.key||'C');
+  const {lines}=C.parse(C.arrange(song.body||'',song.flow||''));
+  const blocks=[];let cur=null;
+  const close=()=>{if(cur){blocks.push(cur);cur=null}};
+  const start=(label,kind)=>{close();cur={label:label||'',chorus:kind==='chorus'||isChorus(label),ln:[]}};
+  for(let i=0;i<lines.length;i++){const l=lines[i];
+    if(l.type==='section'){start(l.label,l.kind);continue}
+    if(l.type==='blockend'){close();continue}
+    if(l.type==='repeat'){close();blocks.push({label:l.label,chorus:isChorus(l.label),ln:[],rep:true});continue}
+    if(l.type==='empty'&&!cur)continue;
+    if(!cur)start('','');
+    if(l.type==='empty'){const n=lines[i+1];if(n&&n.type!=='empty'&&n.type!=='section'&&n.type!=='blockend')close();continue}
+    if(l.type==='comment'){cur.ln.push({cmt:l.text});continue}
+    if(l.type==='tab')continue;
+    if(l.type==='chords'){cur.ln.push({c:l.segs.map(s=>s.c?(C.isChord(s.c)?C.transposeChord(s.c,st,flats):s.c):s.t.trim()).filter(Boolean).join('  ')});continue}
+    const text=l.segs.map(s=>s.t).join('').replace(/\s+/g,' ').trim();
+    if(l.type==='text'){cur.ln.push({t:text,l:text});continue}
+    const cl=chordLine(l.segs,st,flats);cur.ln.push({t:text,c:cl.c,l:cl.l});
+  }
+  close();return blocks;
+}
+function songSlides(song,key,o){
+  o=o||{};const N=+P.lines||0;const blocks=songBlocks(song,key);const out=[];
+  blocks.forEach((b,bi)=>{
+    const textN=b.ln.filter(x=>x.t).length;if(!textN)return;
+    const k=N?Math.ceil(textN/N):1,per=Math.ceil(textN/k);
+    let chunk=[],stage=[],cnt=0,part=0;
+    const flush=()=>{if(!cnt)return;out.push({kind:'lyrics',sec:bi,part,label:b.label+(k>1?' ('+(part+1)+'/'+k+')':''),baseLabel:b.label,chorus:b.chorus,lines:chunk,stage});part++;chunk=[];stage=[];cnt=0};
+    for(const x of b.ln){
+      if(x.t){if(cnt>=per)flush();chunk.push(x.t);cnt++;stage.push(x.c?{c:x.c,l:x.l}:{l:x.l})}
+      else if(x.c)stage.push({c:x.c});
+      else if(x.cmt)stage.push({l:'('+x.cmt+')'});
+    }
+    flush();
+  });
+  if(out.length&&P.songInfo){const info=[song.title,song.artist].filter(Boolean).join(' · ')+(song.ccli?' · CCLI '+song.ccli:'');out[0].foot=info}
+  return out;
+}
+function slidesFor(it){
+  if(it.type==='song'){const s=D.songs[it.song];if(!s)return [];return songSlides(s,it.setKey||s.key)}
+  if(it.slides)return it.slides;
+  return [];
+}
+function itemTitle(it){if(!it)return '';if(it.type==='song'){const s=D.songs[it.song]||{};return s.title||''}return it.title||''}
+
+/* ---------------- Bible ---------------- */
+const BK=`Genesis|Genesis||genesis gen ge gn
+Exodus|Exodo||exodus exod exo ex exodo
+Leviticus|Levitico||leviticus lev le lv levitico
+Numbers|Mga Bilang||numbers num nu nm bilang mga_bilang
+Deuteronomy|Deuteronomio||deuteronomy deut deu dt deuteronomio
+Joshua|Josue||joshua josh jos jsh josue
+Judges|Mga Hukom||judges judg jdg jdgs hukom mga_hukom
+Ruth|Ruth||ruth rut ru
+Samuel|Samuel|1|samuel sam sa sm
+Samuel|Samuel|2|samuel sam sa sm
+Kings|Hari|1|kings kgs ki hari mga_hari
+Kings|Hari|2|kings kgs ki hari mga_hari
+Chronicles|Cronica|1|chronicles chron chr cronica cronicas kronika
+Chronicles|Cronica|2|chronicles chron chr cronica cronicas kronika
+Ezra|Ezra||ezra ezr esdras
+Nehemiah|Nehemias||nehemiah neh ne nehemias
+Esther|Ester||esther esth est es ester
+Job|Job||job jb
+Psalm|Awit||psalms psalm psa ps pss psm awit mga_awit salmo salmos
+Proverbs|Kawikaan||proverbs prov pro prv pr kawikaan mga_kawikaan
+Ecclesiastes|Mangangaral||ecclesiastes eccles eccl ecc ec qoh eclesiastes mangangaral ang_mangangaral
+Song of Solomon|Awit ni Solomon||song_of_solomon song_of_songs songs_of_solomon song_of_sol canticles sos awit_ni_solomon awit_ni_salomon awit_ng_mga_awit
+Isaiah|Isaias||isaiah isa is isaias
+Jeremiah|Jeremias||jeremiah jer je jr jeremias
+Lamentations|Panaghoy||lamentations lam panaghoy mga_panaghoy
+Ezekiel|Ezekiel||ezekiel ezek eze ezk ezequiel
+Daniel|Daniel||daniel dan da dn
+Hosea|Oseas||hosea hos ho oseas
+Joel|Joel||joel jl
+Amos|Amos||amos am
+Obadiah|Obadias||obadiah obad ob obadias
+Jonah|Jonas||jonah jon jnh jonas
+Micah|Mikas||micah mic mc mikas miqueas
+Nahum|Nahum||nahum nah
+Habakkuk|Habacuc||habakkuk hab hb habacuc
+Zephaniah|Sofonias||zephaniah zeph zep zp sofonias
+Haggai|Hagai||haggai hag hg hagai hageo
+Zechariah|Zacarias||zechariah zech zec zc zacarias
+Malachi|Malakias||malachi mal ml malakias malaquias
+Matthew|Mateo||matthew matt mat mt mateo
+Mark|Marcos||mark mrk mk mr marcos markos
+Luke|Lucas||luke luk lk lucas lukas
+John|Juan||john joh jhn jn juan
+Acts|Mga Gawa||acts act ac mga_gawa gawa
+Romans|Roma||romans rom ro rm roma
+Corinthians|Corinto|1|corinthians cor co corinto korinto
+Corinthians|Corinto|2|corinthians cor co corinto korinto
+Galatians|Galacia||galatians gal ga galacia
+Ephesians|Efeso||ephesians eph ephes efeso
+Philippians|Filipos||philippians phil php filipos
+Colossians|Colosas||colossians col colosas
+Thessalonians|Tesalonica|1|thessalonians thess thes th tesalonica
+Thessalonians|Tesalonica|2|thessalonians thess thes th tesalonica
+Timothy|Timoteo|1|timothy tim ti tm timoteo
+Timothy|Timoteo|2|timothy tim ti tm timoteo
+Titus|Tito||titus tit tito
+Philemon|Filemon||philemon philem phm phlm filemon
+Hebrews|Hebreo||hebrews heb hebreo mga_hebreo
+James|Santiago||james jas jm santiago
+Peter|Pedro|1|peter pet pe pt pedro
+Peter|Pedro|2|peter pet pe pt pedro
+John|Juan|1|john joh jhn jn juan
+John|Juan|2|john joh jhn jn juan
+John|Juan|3|john joh jhn jn juan
+Jude|Judas||jude jud jd judas
+Revelation|Pahayag||revelation revelations rev re rv pahayag apocalipsis`;
+const BOOKS=BK.split('\n').map(l=>{const [en,tl,n,al]=l.split('|');return {en,tl,n:+n||0,al:al.split(' ').map(a=>a.replace(/_/g,' '))}});
+const VERS={kjv:{name:'KJV',file:'kjv',tl:false},bsb:{name:'BSB',file:'bsb',tl:false},abtag:{name:'Ang Biblia 1905',file:'abtag1905',tl:true}};
+const BIB={};
+function getBible(v){const f=VERS[v].file;return BIB[f]||(BIB[f]=fetch('/sermon-slides/bibles/'+f+'.json').then(r=>{if(!r.ok)throw new Error('http');return r.json()}).catch(e=>{delete BIB[f];throw e}))}
+function parseRef(s){
+  s=String(s||'').toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ').trim().replace(/^(unang|una|first|i)\s+/,'1 ').replace(/^(ikalawang|ikalawa|second|ii)\s+/,'2 ').replace(/^(ikatlong|ikatlo|third|iii)\s+/,'3 ').replace(/^(ang|mga)\s+(?=\D)/,m=>m);
+  const m=/^([123])?\s*([a-zñ][a-zñ .\-]*?)\.?\s*(\d+)(?:\s*[:.]\s*(\d+)(?:\s*-\s*(?:(\d+)\s*:\s*)?(\d+))?)?$/.exec(s);if(!m)return null;
+  const n=+(m[1]||0),name=m[2].trim().replace(/\.$/,'');
+  let bi=-1;for(let i=0;i<BOOKS.length;i++){const b=BOOKS[i];if(b.n!==n&&!(n===0&&b.n===0))continue;if(b.al.includes(name)||b.en.toLowerCase()===name||b.tl.toLowerCase()===name){bi=i;break}}
+  if(bi<0){/* a longer name that starts with what was typed */for(let i=0;i<BOOKS.length;i++){const b=BOOKS[i];if(b.n!==n)continue;if(name.length>=3&&(b.en.toLowerCase().startsWith(name)||b.tl.toLowerCase().startsWith(name))){bi=i;break}}}
+  if(bi<0)return null;
+  const ch=+m[3],v1=m[4]?+m[4]:0,ch2=m[5]?+m[5]:ch,v2=m[6]?+m[6]:v1;
+  return {b:bi,ch,v1,ch2,v2};
+}
+function bookName(bi,tl){const b=BOOKS[bi];return (b.n?b.n+' ':'')+(tl?b.tl:b.en)}
+async function bibleItem(refText,ver){
+  const r=parseRef(refText);if(!r)throw new Error('ref');
+  const bib=await getBible(ver);const book=bib[r.b];if(!book||!book[r.ch-1])throw new Error('ref');
+  const vs=[];
+  for(let c=r.ch;c<=r.ch2;c++){const chap=book[c-1];if(!chap)break;const a=c===r.ch?(r.v1||1):1,z=c===r.ch2?(r.v2||chap.length):chap.length;
+    for(let v=a;v<=Math.min(z,chap.length);v++)if(chap[v-1])vs.push({c,n:v,t:String(chap[v-1]).replace(/\s+/g,' ').trim()})}
+  if(!vs.length)throw new Error('ref');
+  const tl=VERS[ver].tl,bn=bookName(r.b,tl);
+  const refOf=a=>{const f=a[0],l=a[a.length-1];return bn+' '+f.c+':'+f.n+(l!==f?(l.c!==f.c?'–'+l.c+':'+l.n:'–'+l.n):'')+' ('+VERS[ver].name+')'};
+  /* verses per slide: by length unless chosen */
+  const groups=[];let g=[],words=0;const max=+P.vps||0;
+  for(const v of vs){const w=v.t.split(' ').length;if(g.length&&(max?g.length>=max:words+w>48)){groups.push(g);g=[];words=0}g.push(v);words+=w}
+  if(g.length)groups.push(g);
+  const full=refOf(vs);
+  const slides=groups.map(a=>({kind:'bible',verses:a.map(v=>({n:(a.some(x=>x.c!==a[0].c)||vs.some(x=>x.c!==vs[0].c)?v.c+':':'')+v.n,t:v.t})),ref:refOf(a),label:refOf(a).replace(/ \(.*$/,'')}));
+  return {type:'bible',title:full,slides,ref:refText,ver};
+}
+
+/* ---------------- preview and live ---------------- */
+let PV=null,LV=null;let MODE='show';let NOTICE={on:false,text:P.notice||''};let STAGEMSG='';
+function setPreview(it){if(!it)return;PV={item:it,slides:slidesFor(it)};drawPreview();markLists()}
+function goLive(it,i){if(!it)return;const sl=slidesFor(it);LV={item:it,slides:sl,i:Math.max(0,Math.min(i||0,sl.length-1))};if(MODE==='logo'||MODE==='clear')setMode('show',true);
+  if(it.type==='countdown'){const s=sl[0];if(s){s.to=it.until?nextTime(it.until):now()+(it.min||5)*60000}}
+  drawLive();sendState();markLists();lead()}
+function liveTo(i){if(!LV)return;const n=LV.slides.length;if(i<0||i>=n)return;LV.i=i;if(MODE==='clear'||MODE==='logo')setMode('show',true);drawLive();sendState();lead()}
+function step(d){
+  if(!LV){if(PV)goLive(PV.item,0);return}
+  const j=LV.i+d;
+  if(j>=LV.slides.length){const nx=nextLineupItem();if(nx){goLive(nx,0);setPreview(nextLineupItem()||nx)}return}
+  if(j<0){const pv=prevLineupItem();if(pv){const sl=slidesFor(pv);goLive(pv,sl.length-1)}return}
+  liveTo(j);
+}
+function lineupNeighbor(d){if(!LV||!LV.item||!LV.item.setId)return null;const st=D.sets[LV.item.setId];const items=lineupItems(st);const k=LV.item.idx+d;
+  if(k<0||k>=items.length)return null;return {type:'song',song:items[k].song,setId:st.id,idx:k,setKey:items[k].key||'',note:items[k].note||''}}
+const nextLineupItem=()=>lineupNeighbor(1),prevLineupItem=()=>lineupNeighbor(-1);
+function nextTime(hhmm){const [h,m]=hhmm.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d.getTime()<now()-60000)d.setDate(d.getDate()+1);return d.getTime()}
+function setMode(m,quiet){MODE=MODE===m&&!quiet?'show':m;
+  $('#bBlack').setAttribute('aria-pressed',MODE==='black');$('#bClear').setAttribute('aria-pressed',MODE==='clear');$('#bLogo').setAttribute('aria-pressed',MODE==='logo');
+  if(!quiet)sendState()}
+
+/* the TV state, sent to every screen window and drawn in the small live preview */
+const ch=new BroadcastChannel('awitan-presenter');
+let TVW=null,STW=null,TVSIZE={w:1920,h:1080};
+function state(){
+  const sl=LV?LV.slides[LV.i]:null;
+  const S={mode:MODE,slide:sl?{...sl,stage:undefined}:{kind:'blank'},theme:P.theme,notice:NOTICE,logo:P.logo,name:P.name,seq:now()};
+  /* stage screen */
+  const g={msg:STAGEMSG};
+  if(LV){g.title=itemTitle(LV.item);
+    if(LV.item.type==='song'){const s=D.songs[LV.item.song]||{};g.key=LV.item.setKey||s.key||'';
+      if(LV.item.setId){const items=lineupItems(D.sets[LV.item.setId]);g.pos=(LV.item.idx+1)+'/'+items.length}}
+    if(sl&&sl.stage){g.cur=sl.stage;g.label=sl.label}
+    const nx=LV.slides[LV.i+1];
+    if(nx){g.nextLabel=nx.label||(LANG==='tl'?'Susunod':'Next');g.next=(nx.lines||[]).join(' / ')||(nx.verses||[]).map(v=>v.t).join(' ').slice(0,140)}
+    else{const ni=nextLineupItem();if(ni){g.nextLabel=LANG==='tl'?'Susunod na kanta':'Next song';g.next=itemTitle(ni)+((ni.setKey||(D.songs[ni.song]||{}).key)?' ('+(ni.setKey||D.songs[ni.song].key)+')':'')}}
+  }
+  S.stage=g;return S;
+}
+function sendState(){const S=state();try{ch.postMessage({t:'state',S})}catch(e){}drawMirror(S)}
+ch.onmessage=e=>{const m=e.data||{};
+  if(m.t==='hello'){if(m.role==='tv'&&m.w){TVSIZE={w:m.w,h:m.h};sizeMirror()}sendState();if(m.role==='tv')$('#mstat').classList.add('on')}
+  if(m.t==='key')onKey({key:m.key,preventDefault(){},target:document.body});
+  if(m.t==='bye'&&m.role==='tv')setTimeout(()=>{if(!TVW||TVW.closed)$('#mstat').classList.remove('on')},500);
+};
+async function openScreen(role){
+  const url='/presenter/screen/#'+role,name='awitan-'+role;
+  let feat=role==='tv'?'popup,width=960,height=540':'popup,width=900,height=560';
+  if(role==='tv'&&'getScreenDetails' in window){try{const sd=await window.getScreenDetails();const other=sd.screens.find(s=>s!==sd.currentScreen&&!s.isPrimary)||sd.screens.find(s=>s!==sd.currentScreen);
+    if(other)feat=`popup,left=${other.availLeft},top=${other.availTop},width=${other.availWidth},height=${other.availHeight}`}catch(e){}}
+  const w=window.open(url,name,feat);if(!w){toast(T('tvBlocked'),6000);return}
+  if(role==='tv')TVW=w;else STW=w;try{w.focus()}catch(e){}
+}
+
+/* ---------------- phones follow the TV (Awitan's Lead) ---------------- */
+const SIDS={};let lastLead='';
+const lead=debounce(async()=>{
+  if(!P.follow||!SRC||SRC.local||!LV||LV.item.type!=='song'||!LV.item.setId)return;
+  const sl=LV.slides[LV.i];if(!sl)return;const setId=LV.item.setId;
+  const key=setId+'|'+LV.item.song+'|'+LV.item.idx+'|'+sl.sec;if(key===lastLead)return;
+  try{if(!SIDS[setId])SIDS[setId]=(await api('/api/t/'+SRC.id+'/shares',{method:'POST',body:{kind:'set',ref:setId}})).sid;
+    await api('/api/t/'+SRC.id+'/live',{method:'POST',body:{sid:SIDS[setId],state:{on:true,i:LV.item.idx,song:LV.item.song,sec:sl.sec}}});lastLead=key}catch(e){}
+},350);
+function leadStop(){if(!SRC||SRC.local)return;for(const sid of Object.values(SIDS))api('/api/t/'+SRC.id+'/live',{method:'POST',keepalive:true,body:{sid,state:{on:false,i:0,song:'',sec:-1}}}).catch(()=>{});lastLead=''}
+addEventListener('pagehide',()=>{if(P.follow)leadStop();try{ch.postMessage({t:'close'})}catch(e){}});
+
+/* ---------------- drawing ---------------- */
+let TAB=localStorage.getItem('presenter-tab')||'lineup';let QUERY='';
+function drawSources(){
+  const list=sources();const sel=$('#src');
+  sel.innerHTML=list.map(t=>`<option value="${esc(t.id)}">${esc(t.name||'Team '+t.id.slice(0,4))}</option>`).join('')+`<option value="local">${esc(T('local'))}</option><option value="+">${esc(T('addTeam'))}</option>`;
+  sel.value=SRC&&SRC.local?'local':(SRC?SRC.id:'local');
+}
+function drawLeft(soft,ch){
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===TAB));
+  const box=$('#left');
+  if(TAB==='lineup')return drawLineup(box,ch,soft);
+  if(TAB==='songs'){if(soft&&$('#q',box)){drawSongList();return}return drawSongs(box)}
+  if(soft)return;
+  if(TAB==='bible')return drawBible(box);
+  if(TAB==='more')return drawMore(box);
+}
+function drawLineup(box,ch,soft){
+  const sets=sortedSets();const id=curSetId();
+  if(!sets.length){box.innerHTML=`<div class="empty"><b>${T('noSets')}</b>${T('noSetsT')}<p><a class="btn sm" href="/songs/#/sets" target="_blank" rel="noopener">${T('openAwitan')} ↗</a></p></div>`;return}
+  const st=D.sets[id];const items=lineupItems(st);
+  box.innerHTML=`<label>${T('pickSet')}<select id="setSel">${sets.map(s=>`<option value="${esc(s.id)}"${s.id===id?' selected':''}>${esc((s.name||'—')+(s.date?' · '+fmtDate(s.date):''))}</option>`).join('')}</select></label>
+    <ul class="list" id="lineup" style="margin-top:8px">${items.map((x,i)=>{const s=D.songs[x.song];const k=x.key||s.key||'';
+      return `<li data-i="${i}" tabindex="0" class="${ch&&ch.songs.has(x.song)?'flash':''}"><span class="n">${i+1}</span><span class="t"><b>${esc(s.title||'')}</b><small>${esc([s.artist,x.note].filter(Boolean).join(' · '))}</small></span>${k?`<span class="k">${esc(k)}</span>`:''}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}">▶</button></li>`}).join('')}</ul>
+    ${items.length?'':`<div class="empty">${T('noSongsT')}</div>`}`;
+  if(ch&&ch.sets.has(id)&&soft)toast(T('lineupChanged'));
+  $('#setSel').onchange=e=>{P.set[dkey(SRC)]=e.target.value;saveP();drawLeft()};
+  const itemAt=i=>({type:'song',song:items[i].song,setId:id,idx:i,setKey:items[i].key||'',note:items[i].note||''});
+  $('#lineup').onclick=e=>{const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){setPreview(it);goLive(it,0)}else setPreview(it)};
+  $('#lineup').ondblclick=e=>{const li=e.target.closest('li');if(li){const it=itemAt(+li.dataset.i);setPreview(it);goLive(it,0)}};
+  $('#lineup').onkeydown=e=>{const li=e.target.closest('li');if(li&&e.key==='Enter'){const it=itemAt(+li.dataset.i);setPreview(it);if(e.shiftKey)goLive(it,0)}};
+  markLists();
+}
+function drawSongs(box){
+  box.innerHTML=`<input id="q" type="search" placeholder="${esc(T('search'))}" value="${esc(QUERY)}" autocomplete="off"><ul class="list" id="songl" style="margin-top:8px"></ul>`;
+  $('#q').oninput=e=>{QUERY=e.target.value;drawSongList()};drawSongList();
+  $('#songl').onclick=e=>{const li=e.target.closest('li');if(!li)return;const it={type:'song',song:li.dataset.id};setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0)};
+  $('#songl').ondblclick=e=>{const li=e.target.closest('li');if(li){const it={type:'song',song:li.dataset.id};setPreview(it);goLive(it,0)}};
+}
+function drawSongList(){
+  const q=QUERY.toLowerCase().trim();const words=q.split(/\s+/).filter(Boolean);
+  const all=Object.values(D.songs).filter(s=>s&&!s.deleted&&s.id);
+  const list=all.filter(s=>{if(!words.length)return true;const hay=(s.title+' '+(s.artist||'')+' '+(s.tags||'')+' '+(s.body||'').replace(/\[[^\]]*\]/g,'')).toLowerCase();return words.every(w=>hay.includes(w))})
+    .sort((a,b)=>(a.title||'').localeCompare(b.title||'',undefined,{sensitivity:'base'})).slice(0,400);
+  const ul=$('#songl');if(!ul)return;
+  ul.innerHTML=list.length?list.map(s=>`<li data-id="${esc(s.id)}" tabindex="0"><span class="t"><b>${esc(s.title||'')}</b><small>${esc(s.artist||'')}</small></span>${s.key?`<span class="k">${esc(s.key)}</span>`:''}<button class="btn sm go" data-go="1">▶</button></li>`).join(''):`<div class="empty"><b>${T('noSongs')}</b>${all.length?'':T('noSongsT')}</div>`;
+  markLists();
+}
+function drawBible(box){
+  box.innerHTML=`<form id="bf" class="card"><label>${T('ref')}<input id="bref" placeholder="${esc(T('refPh'))}" autocomplete="off" value="${esc(P.lastRef||'')}"></label>
+    <div class="g2" style="margin-top:8px"><label>${T('version')}<select id="bver">${Object.entries(VERS).map(([k,v])=>`<option value="${k}"${k===P.ver?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+    <label>${T('versesPer')}<select id="bvps">${[0,1,2,3,4].map(n=>`<option value="${n}"${n===+P.vps?' selected':''}>${n||T('auto')}</option>`).join('')}</select></label></div>
+    <div class="row" style="margin-top:10px"><button class="btn gold">${T('showVerses')}</button><span class="soft" id="bmsg"></span></div></form>
+    ${P.recent.length?`<div class="sec-h">${T('recent')}</div><ul class="list" id="brec">${P.recent.map((r,i)=>`<li data-i="${i}"><span class="t"><b>${esc(r.title)}</b></span><button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>`:''}`;
+  const run=async(ref,ver,live)=>{$('#bmsg').textContent=T('loadingBible');
+    try{const it=await bibleItem(ref,ver);$('#bmsg').textContent='';P.lastRef=ref;P.ver=ver;P.recent=[{title:it.title,ref,ver},...P.recent.filter(r=>r.title!==it.title)].slice(0,12);saveP();setPreview(it);if(live)goLive(it,0);drawBible(box)}
+    catch(e){$('#bmsg').textContent=e.message==='ref'?T('badRef'):T('bibleErr')}};
+  $('#bf').onsubmit=e=>{e.preventDefault();P.vps=+$('#bvps').value;run($('#bref').value,$('#bver').value)};
+  const rec=$('#brec');if(rec)rec.onclick=e=>{const li=e.target.closest('li');if(!li)return;const r=P.recent[+li.dataset.i];run(r.ref,r.ver,!!e.target.closest('[data-go]'))};
+}
+function textItem(x){const paras=String(x.body||'').replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.split('\n').map(s=>s.trim())).filter(p=>p.some(Boolean));
+  const slides=(paras.length?paras:[[]]).map((p,i)=>({kind:'text',title:i===0||!paras.length?x.title||'':x.title||'',lines:p,label:x.title||T('ann')}));
+  return {type:'text',id:x.id,title:x.title||T('ann'),slides}}
+function drawMore(box){
+  const ex=P.extras||[];
+  box.innerHTML=`
+  <div class="card"><h3>📢 ${T('ann')}</h3>
+    ${ex.filter(x=>x.kind==='text').map(x=>`<ul class="list"><li data-x="${esc(x.id)}"><span class="t"><b>${esc(x.title||T('ann'))}</b><small>${esc((x.body||'').split('\n')[0])}</small></span><button class="btn sm" data-edit="${esc(x.id)}">${T('edit')}</button><button class="btn sm go" data-go="1">▶</button></li></ul>`).join('')}
+    <form id="annF"><input type="hidden" id="annId"><label>${T('annTitle')}<input id="annT" maxlength="80"></label><label style="margin-top:6px">${T('annBody')}<textarea id="annB" rows="3"></textarea></label>
+    <div class="row" style="margin-top:8px"><button class="btn sm gold">${T('annAdd')}</button><button class="btn sm" type="button" id="annDel" hidden>${T('del')}</button></div></form></div>
+  <div class="card"><h3>⏱ ${T('cd')}</h3><div class="g2"><label>${T('cdMin')}<input id="cdM" type="number" min="1" max="180" value="${+P.cdMin||5}"></label><label>${T('cdUntil')}<input id="cdU" type="time" value="${esc(P.cdUntil||'')}"></label></div>
+    <label style="margin-top:6px">${T('cdLabel')}<input id="cdL" value="${esc(P.cdLabel||T('cdLabelDef'))}"></label><div class="row" style="margin-top:8px"><button class="btn sm gold" id="cdGo">▶ ${T('cdShow')}</button></div></div>
+  <div class="card"><h3>📜 ${T('notice')}</h3><input id="ntx" placeholder="${esc(T('noticePh'))}" value="${esc(NOTICE.text||'')}"><div class="row" style="margin-top:8px"><button class="btn sm ${NOTICE.on?'red':'gold'}" id="ntGo">${NOTICE.on?T('noticeOff'):T('noticeOn')}</button></div></div>
+  <div class="card"><h3>🖼 ${T('pics')}</h3><p class="hint">${T('picsT')}</p>
+    <div class="slides" id="pics" style="grid-template-columns:repeat(auto-fill,minmax(90px,1fr))">${ex.filter(x=>x.kind==='image').map(x=>`<div class="sl" data-img="${esc(x.id)}" style="padding:6px;min-height:0"><img alt="${esc(x.name||'')}" data-src="${esc(x.media)}"><button class="btn sm" data-rm="${esc(x.id)}" style="position:absolute;right:2px;top:2px;min-height:22px;padding:0 6px" aria-label="${T('del')}">✕</button></div>`).join('')}</div>
+    <label class="btn sm" style="margin-top:8px;display:inline-flex">${T('picsAdd')}<input type="file" id="picIn" accept="image/*" multiple hidden></label></div>
+  <div class="card"><ul class="list"><li data-blank="1"><span class="t"><b>${T('blank')}</b></span><button class="btn sm go" data-go="1">▶</button></li><li data-logo="1"><span class="t"><b>${T('logoS')}</b><small>L</small></span><button class="btn sm go" data-go="1">▶</button></li></ul></div>`;
+  $$('#pics img').forEach(im=>A.mediaURL(im.dataset.src).then(u=>{if(u)im.src=u}));
+  box.onclick=async e=>{
+    const ed=e.target.closest('[data-edit]');if(ed){const x=ex.find(y=>y.id===ed.dataset.edit);$('#annId').value=x.id;$('#annT').value=x.title||'';$('#annB').value=x.body||'';$('#annDel').hidden=false;$('#annT').focus();return}
+    const li=e.target.closest('li[data-x]');if(li){const x=ex.find(y=>y.id===li.dataset.x);const it=textItem(x);setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0);return}
+    const rm=e.target.closest('[data-rm]');if(rm){const x=ex.find(y=>y.id===rm.dataset.rm);P.extras=ex.filter(y=>y!==x);saveP();A.idbDel('media',x.media).catch(()=>{});drawMore(box);return}
+    const im=e.target.closest('[data-img]');if(im){const x=ex.find(y=>y.id===im.dataset.img);const it={type:'image',id:x.id,title:x.name||T('pics'),slides:[{kind:'image',media:x.media,label:x.name||''}]};setPreview(it);if(e.detail>1)goLive(it,0);return}
+    if(e.target.closest('[data-blank]')){const it={type:'blank',title:T('blank'),slides:[{kind:'blank',label:''}]};setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0);return}
+    if(e.target.closest('[data-logo]')){setMode('logo');return}
+    if(e.target.id==='cdGo'){P.cdMin=+$('#cdM').value||5;P.cdUntil=$('#cdU').value;P.cdLabel=$('#cdL').value;saveP();
+      const it={type:'countdown',title:T('cd'),min:P.cdMin,until:P.cdUntil,slides:[{kind:'countdown',label:P.cdLabel,to:0}]};setPreview(it);goLive(it,0);return}
+    if(e.target.id==='ntGo'){NOTICE={on:!NOTICE.on,text:$('#ntx').value.trim()};if(!NOTICE.text)NOTICE.on=false;P.notice=NOTICE.text;saveP();sendState();drawMore(box);return}
+    if(e.target.id==='annDel'){P.extras=ex.filter(y=>y.id!==$('#annId').value);saveP();drawMore(box);return}
+  };
+  $('#annF').onsubmit=e=>{e.preventDefault();const id=$('#annId').value||uid();const x={id,kind:'text',title:$('#annT').value.trim(),body:$('#annB').value};if(!x.title&&!x.body.trim())return;
+    P.extras=[...ex.filter(y=>y.id!==id),x];saveP();toast(T('saved'));const it=textItem(x);drawMore(box);setPreview(it)};
+  $('#ntx').onchange=e=>{NOTICE.text=e.target.value.trim();P.notice=NOTICE.text;saveP();if(NOTICE.on)sendState()};
+  $('#picIn').onchange=async e=>{for(const f of e.target.files){const mid='m'+uid();await A.idbPut('media',mid,f);P.extras.push({id:uid(),kind:'image',media:mid,name:f.name.replace(/\.[^.]+$/,'')})}saveP();drawMore(box)};
+}
+function markLists(){
+  const pv=PV&&PV.item,lv=LV&&LV.item;
+  $$('#lineup li').forEach(li=>{const i=+li.dataset.i;li.classList.toggle('sel',!!(pv&&pv.setId&&pv.idx===i));li.classList.toggle('on',!!(lv&&lv.setId&&lv.idx===i&&lv.setId===curSetId()))});
+  $$('#songl li').forEach(li=>{li.classList.toggle('sel',!!(pv&&pv.type==='song'&&pv.song===li.dataset.id));li.classList.toggle('on',!!(lv&&lv.type==='song'&&lv.song===li.dataset.id))});
+}
+function slideCard(s,i,o){
+  const hk=o.hk&&o.hk[i]?`<span class="hk">${o.hk[i]}</span>`:'';
+  let body='';
+  if(s.kind==='lyrics')body=s.lines.map(esc).join('<br>');
+  else if(s.kind==='bible')body=s.verses.map(v=>`<sup>${esc(v.n)}</sup> ${esc(v.t)}`).join(' ')+`<div class="ft">${esc(s.ref)}</div>`;
+  else if(s.kind==='text')body=(s.title?`<b>${esc(s.title)}</b><br>`:'')+s.lines.map(esc).join('<br>');
+  else if(s.kind==='image')body=`<img data-src="${esc(s.media)}" alt="">`;
+  else if(s.kind==='countdown')body='⏱ '+esc(s.label||'');
+  else body='<span class="soft">—</span>';
+  return `<div class="sl${s.chorus?' chorus':''}${o.cur===i?' cur':''}${o.cur!=null&&o.cur+1===i?' nxt':''}" data-i="${i}">${s.kind!=='countdown'&&s.label?`<span class="lb">${esc(s.label)}</span>`:''}${hk}${body}${s.foot?`<div class="ft">${esc(s.foot)}</div>`:''}</div>`;
+}
+function hotkeys(slides){const hk={};let n=0;slides.forEach((s,i)=>{if(s.kind==='lyrics'&&s.part===0&&n<9){hk[i]=++n}});return hk}
+function fillImgs(root){$$('img[data-src]',root).forEach(im=>A.mediaURL(im.dataset.src).then(u=>{if(u)im.src=u}))}
+function drawPreview(){
+  const box=$('#pv');
+  if(!PV||!PV.item){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyPv')}</div>`;$('#pvTitle').textContent='';$('#goLive').disabled=true;return}
+  const it=PV.item;let sub='';if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[s.artist,k?T('key')+' '+k:'',it.setId?'':T('notOnSet')].filter(Boolean).join(' · ')}
+  $('#pvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');$('#goLive').disabled=!PV.slides.length;
+  box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">—</div>`;fillImgs(box);
+}
+function drawLive(){
+  const box=$('#lv');
+  if(!LV){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyLv')}</div>`;$('#lvTitle').textContent='';$('#nextItem').hidden=true;return}
+  const it=LV.item;let sub='';if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[k?T('key')+' '+k:'',it.setId&&it.idx>=0?(it.idx+1)+'/'+lineupItems(D.sets[it.setId]).length:''].filter(Boolean).join(' · ')}
+  $('#lvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');
+  box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box);
+  const c=$('.sl.cur',box);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});
+  $('#nextItem').hidden=!nextLineupItem();
+}
+/* the small copy of the TV */
+function sizeMirror(){const mb=$('#mbox');const ar=TVSIZE.w/TVSIZE.h;mb.style.aspectRatio=ar>0.5&&ar<4?String(ar):'16/9';
+  const W=mb.clientWidth;const vw=Math.max(800,Math.min(2560,TVSIZE.w)),vh=vw/(ar>0.5&&ar<4?ar:16/9);
+  const m=$('#mirror');m.style.width=vw+'px';m.style.height=vh+'px';m.style.transform=`scale(${W/vw})`;}
+function drawMirror(S){sizeMirror();A.drawScreen($('#mirror'),S);const st=$('#mstat');
+  const on=TVW&&!TVW.closed;st.textContent=on?(LANG==='tl'?'NASA TV':'ON TV'):(LANG==='tl'?'TV: SARADO':'TV: CLOSED');st.classList.toggle('on',!!on);$('#mbox').classList.toggle('onair',!!on)}
+addEventListener('resize',debounce(()=>{sizeMirror();drawMirror(state())},150));
+setInterval(()=>{const st=$('#mstat');const on=TVW&&!TVW.closed;if(st.classList.contains('on')!==!!on)drawMirror(state())},2000);
+
+/* ---------------- keys and clicker ---------------- */
+function onKey(e){
+  if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;if(!$('#dlg').hidden){if(e.key==='Escape')closeDlg();return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();step(1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();step(-1)}
+  else if(k==='Home'){e.preventDefault();if(LV)liveTo(0)}
+  else if(k==='End'){e.preventDefault();if(LV)liveTo(LV.slides.length-1)}
+  else if(k==='b'||k==='B'||k==='.'){setMode('black')}
+  else if(k==='h'||k==='H'){setMode('clear')}
+  else if(k==='l'||k==='L'){setMode('logo')}
+  else if(k==='Escape'){if(MODE!=='show')setMode('show',true),sendState()}
+  else if(k==='c'||k==='C'){if(!LV)return;const n=LV.slides.length;for(let d=1;d<=n;d++){const j=(LV.i+d)%n;const s=LV.slides[j];if(s.chorus&&s.part===0){liveTo(j);return}}}
+  else if(/^[1-9]$/.test(k)){if(!LV)return;const hk=hotkeys(LV.slides);const j=Object.keys(hk).find(i=>hk[i]===+k);if(j!=null)liveTo(+j)}
+  else return;
+}
+document.addEventListener('keydown',onKey);
+
+/* ---------------- dialogs ---------------- */
+function openDlg(html,wide){$('#dlgIn').className='dlg-in'+(wide?' wide':'');$('#dlgIn').innerHTML=html;$('#dlg').hidden=false;const f=$('#dlgIn input,#dlgIn button');if(f)f.focus()}
+function closeDlg(){$('#dlg').hidden=true;$('#dlgIn').innerHTML='';$('#dlgIn').onclick=null;$('#dlgIn').oninput=null;$('#dlgIn').onchange=null}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+let toastT=0;function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms)}
+
+function joinDlg(){
+  openDlg(`<h2>${T('joinT')}</h2><p class="hint">${T('joinP')}</p><form id="jf" class="row"><input id="jl" placeholder="https://agapay.dunong.org/songs/#join=…" style="flex:1"><button class="btn gold">${T('joinBtn')}</button></form><p class="soft" id="jm"></p>`);
+  $('#jf').onsubmit=e=>{e.preventDefault();const m=/join=([A-Za-z0-9]+)\.([A-Za-z0-9]+)/.exec($('#jl').value);if(!m){$('#jm').textContent=T('badLink');return}addTeam(m[1],m[2]);closeDlg()};
+}
+async function addTeam(id,key){const ex=TEAMS.find(t=>t.id===id);if(ex)ex.key=key;else TEAMS.push({id,key,name:''});saveTeams();P.src=id;saveP();await switchSource()}
+async function switchSource(){clearTimeout(syncT);await loadData();PV=null;drawSources();drawLeft();drawPreview();setSync('busy');await pull();setSync(syncState||'ok');drawLeft();loop()}
+
+function lookDlg(){
+  const t=P.theme;const media=P.media||[];
+  const bgBtn=(type,v,label,style)=>{const on=t.bg.type===type&&(type==='media'?t.bg.id===v:t.bg.v===v);return `<button type="button" data-bg="${type}" data-v="${esc(v)}" aria-pressed="${on}" style="${style}">${label||''}${type==='media'?`<span class="x" data-delbg="${esc(v)}">✕</span>`:''}</button>`};
+  openDlg(`<h2>${T('lookT')}</h2><div class="look"><div>
+    <div class="g2"><label>${T('font')}<select data-k="font">${Object.keys(A.FONTS).map(f=>`<option value="${f}"${t.font===f?' selected':''} style="font-family:${A.FONTS[f]}">${({outfit:'Outfit',montserrat:'Montserrat',source:'Source Sans',nunito:'Nunito',oswald:'Oswald (narrow)',lora:'Lora (serif)',merri:'Merriweather (serif)',playfair:'Playfair (serif)'})[f]}</option>`).join('')}</select></label>
+    <label>${T('size')} <span id="szv">${t.size}%</span><input type="range" data-k="size" min="50" max="150" step="5" value="${t.size}"></label></div>
+    <div class="row" style="margin-top:8px"><label style="display:flex;align-items:center;gap:8px">${T('color')}<input type="color" data-k="color" value="${esc(t.color)}"></label>
+      <label class="chk"><input type="checkbox" data-k="bold"${t.bold?' checked':''}>${T('boldT')}</label><label class="chk"><input type="checkbox" data-k="shadow"${t.shadow?' checked':''}>${T('shadow')}</label><label class="chk"><input type="checkbox" data-k="outline"${t.outline?' checked':''}>${T('outline')}</label><label class="chk"><input type="checkbox" data-k="upper"${t.upper?' checked':''}>${T('upper')}</label></div>
+    <div class="g2"><label>${T('align')}<select data-k="align"><option value="center"${t.align==='center'?' selected':''}>${T('center')}</option><option value="left"${t.align==='left'?' selected':''}>${T('left')}</option></select></label>
+      <label>${T('pos')}<select data-k="pos">${['middle','top','bottom'].map(p=>`<option value="${p}"${t.pos===p?' selected':''}>${T(p)}</option>`).join('')}</select></label></div>
+    <div class="sec-h">${T('bgT')}</div>
+    <div class="bgs">${Object.entries(A.BGS).map(([k,v])=>bgBtn('preset',k,k==='green'?'Green':'',`background:${v}`)).join('')}${media.map(m=>bgBtn('media',m.id,m.video?'▶ video':'','')).join('')}</div>
+    <div class="row"><label class="btn sm">${T('bgAdd')}<input type="file" id="bgIn" accept="image/*,video/mp4,video/webm" hidden></label><label style="display:flex;align-items:center;gap:8px">${T('bgColor')}<input type="color" id="bgC" value="${t.bg.type==='color'?esc(t.bg.v):'#000000'}"></label></div>
+    <label style="margin-top:8px">${T('dim')} <span id="dmv">${t.dim}%</span><input type="range" data-k="dim" min="0" max="80" step="5" value="${t.dim}"></label>
+    <div class="sec-h">Slides</div>
+    <label>${T('linesPer')}<select id="lpp">${[2,3,4,5,6,8,0].map(n=>`<option value="${n}"${+P.lines===n?' selected':''}>${n||T('whole')}</option>`).join('')}</select></label>
+    <label class="chk"><input type="checkbox" id="sinfo"${P.songInfo?' checked':''}>${T('songInfo')}</label>
+    <label class="chk"><input type="checkbox" data-k="label"${t.label?' checked':''}>${T('labelT')}</label>
+    <label class="chk"><input type="checkbox" data-k="fade"${t.fade?' checked':''}>${T('fade')}</label>
+    <div class="sec-h">${T('logoT')}</div>
+    <div class="row"><label class="btn sm">${T('logoUp')}<input type="file" id="logoIn" accept="image/*" hidden></label>${P.logo?`<button class="btn sm" type="button" id="logoRm">${T('logoRm')}</button>`:''}</div>
+    <label style="margin-top:6px">${T('church')}<input id="cname" value="${esc(P.name||'')}" maxlength="80"></label>
+  </div><div><div class="mbox" style="position:sticky;top:0"><div id="lookPv" style="position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0"></div></div><p class="hint">${LANG==='tl'?'Nagbabago agad ang TV habang inaayos mo ito.':'The TV changes right away while you adjust this.'}</p></div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn gold" id="lookOk">${T('done')}</button></div>`,true);
+  const pv=$('#lookPv');const fitPv=()=>{pv.style.transform=`scale(${pv.parentElement.clientWidth/1600})`};
+  const sample=()=>{const S=state();if(!LV||S.slide.kind==='blank')S.slide={kind:'lyrics',lines:['Amazing grace, how sweet the sound','That saved a wretch like me'],label:'Verse 1',foot:P.songInfo?'Amazing Grace · John Newton':''};if(S.mode==='black')S.mode='show';A.drawScreen(pv,S)};
+  fitPv();sample();
+  const apply=()=>{saveP();if(LV)LV.slides=slidesFor(LV.item);if(PV)PV.slides=slidesFor(PV.item);drawLive();drawPreview();sendState();sample()};
+  const box=$('#dlgIn');
+  box.oninput=e=>{const k=e.target.dataset.k;if(!k)return;P.theme[k]=e.target.type==='checkbox'?e.target.checked:e.target.type==='range'?+e.target.value:e.target.value;
+    if(k==='size')$('#szv').textContent=e.target.value+'%';if(k==='dim')$('#dmv').textContent=e.target.value+'%';apply()};
+  box.onchange=async e=>{const id=e.target.id;
+    if(id==='lpp'){P.lines=+e.target.value;apply()}
+    if(id==='sinfo'){P.songInfo=e.target.checked;apply()}
+    if(id==='cname'){P.name=e.target.value.trim();apply()}
+    if(id==='bgC'){P.theme.bg={type:'color',v:e.target.value};apply();lookDlg()}
+    if(id==='bgIn'){const f=e.target.files[0];if(!f)return;const mid='m'+uid();await A.idbPut('media',mid,f);const video=/^video/.test(f.type);P.media=[...(P.media||[]),{id:mid,video}];P.theme.bg={type:'media',id:mid,video};apply();lookDlg()}
+    if(id==='logoIn'){const f=e.target.files[0];if(!f)return;const mid='m'+uid();await A.idbPut('media',mid,f);if(P.logo)A.idbDel('media',P.logo).catch(()=>{});P.logo=mid;apply();lookDlg()}
+  };
+  box.onclick=async e=>{
+    const d=e.target.closest('[data-delbg]');if(d){e.stopPropagation();const id=d.dataset.delbg;P.media=(P.media||[]).filter(m=>m.id!==id);A.idbDel('media',id).catch(()=>{});if(P.theme.bg.id===id)P.theme.bg={type:'preset',v:'night'};apply();lookDlg();return}
+    const b=e.target.closest('[data-bg]');if(b){const type=b.dataset.bg,v=b.dataset.v;P.theme.bg=type==='media'?{type,id:v,video:!!(P.media.find(m=>m.id===v)||{}).video}:{type,v};
+      if(v==='white'&&P.theme.color==='#ffffff'){P.theme.color='#111111';P.theme.shadow=false}else if(type!=='media'&&v!=='white'&&P.theme.color==='#111111'){P.theme.color='#ffffff';P.theme.shadow=true}
+      apply();lookDlg();return}
+    if(e.target.id==='logoRm'){A.idbDel('media',P.logo).catch(()=>{});P.logo='';apply();lookDlg();return}
+    if(e.target.id==='lookOk')closeDlg();
+  };
+  /* show the bg thumbnails of uploaded pictures */
+  $$('#dlgIn [data-bg=media]').forEach(b=>{const m=(P.media||[]).find(x=>x.id===b.dataset.v);if(m&&!m.video)A.mediaURL(m.id).then(u=>{if(u)b.style.backgroundImage=`url(${u})`});else b.style.background='#333'});
+}
+function helpDlg(first){
+  const en=LANG!=='tl';
+  openDlg(`<h2>${T('helpT')}</h2>
+  <ol class="steps">
+  ${en?`<li><b>Connect the TV.</b> Plug in the HDMI cable. On Windows press <kbd>⊞ Win</kbd> + <kbd>P</kbd> and choose <b>Extend</b>. On a Mac: System Settings › Displays, and do not mirror.</li>
+  <li><b>Choose the song library</b> at the top left. A team library made in Awitan on this laptop shows up by itself. On another laptop, choose "Add a team library" and paste the team link from Awitan.</li>
+  <li><b>Click "Open TV screen".</b> Chrome and Edge can put it on the TV for you (allow "window management" when asked). Otherwise drag the window to the TV. Click it once to fill the screen.</li>
+  <li><b>Click a song</b> in the lineup to see its slides in the middle. <b>Click a slide</b> to show it on the TV. Then use the arrow keys or a clicker. At the last slide, Next goes to the next song.</li>
+  <li><b>While the service goes on</b>, the worship team can fix lyrics or change the lineup in Awitan. The changes come in here within a few seconds, even on the slide that is on the TV.</li>`
+  :`<li><b>Ikabit ang TV.</b> Isaksak ang HDMI cable. Sa Windows, pindutin ang <kbd>⊞ Win</kbd> + <kbd>P</kbd> at piliin ang <b>Extend</b>. Sa Mac: System Settings › Displays, at huwag i-mirror.</li>
+  <li><b>Piliin ang song library</b> sa kaliwang itaas. Kusang lalabas ang team library na ginawa sa Awitan sa laptop na ito. Sa ibang laptop, piliin ang "Magdagdag ng team library" at i-paste ang team link mula sa Awitan.</li>
+  <li><b>I-click ang "Buksan ang TV screen".</b> Kaya itong ilagay ng Chrome at Edge diretso sa TV (i-allow ang "window management" kapag tinanong). Kung hindi, i-drag ang window sa TV. I-click ito nang isang beses para mapuno ang screen.</li>
+  <li><b>I-click ang kanta</b> sa lineup para makita ang slides sa gitna. <b>I-click ang slide</b> para ilabas sa TV. Pagkatapos, gamitin ang arrow keys o clicker. Sa huling slide, ang Susunod ay pupunta sa susunod na kanta.</li>
+  <li><b>Habang nagse-service</b>, puwedeng ayusin ng worship team ang lyrics o palitan ang lineup sa Awitan. Papasok dito ang changes sa loob ng ilang segundo, kahit sa slide na nasa TV.</li>`}
+  </ol>
+  <h3>${T('keysT')}</h3>
+  <table class="keys"><tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></td><td>${en?'Next slide (then the next song)':'Susunod na slide (tapos susunod na kanta)'}</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>PgUp</kbd></td><td>${en?'Back':'Bumalik'}</td></tr>
+  <tr><td><kbd>C</kbd></td><td>${en?'Go to the chorus':'Pumunta sa chorus'}</td></tr>
+  <tr><td><kbd>1</kbd>…<kbd>9</kbd></td><td>${en?'Go to a part of the song (the small number on each slide)':'Pumunta sa bahagi ng kanta (ang maliit na number sa slide)'}</td></tr>
+  <tr><td><kbd>B</kbd> <kbd>.</kbd></td><td>${en?'Black screen (press again to show)':'Black screen (pindutin ulit para ipakita)'}</td></tr>
+  <tr><td><kbd>H</kbd></td><td>${en?'Hide the words, keep the background':'Itago ang lyrics, iwan ang background'}</td></tr>
+  <tr><td><kbd>L</kbd></td><td>${en?'Logo screen':'Logo screen'}</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>${en?'Back to the lyrics':'Balik sa lyrics'}</td></tr></table>
+  <p class="hint">${en?'The keys also work when the TV window is the one in front. To get the mouse back from a full-screen TV window, press Esc.':'Gumagana rin ang keys kahit ang TV window ang nasa harap. Para makuha ulit ang mouse mula sa full-screen na TV window, pindutin ang Esc.'}</p>
+  <p><a href="/songs/" target="_blank" rel="noopener">Awitan ↗</a> · <a href="/guides/" target="_blank" rel="noopener">Guides ↗</a> · <a href="/songs/terms/" target="_blank" rel="noopener">Terms of Use ↗</a></p>
+  <div class="row" style="justify-content:flex-end"><button class="btn gold" id="hOk">${T('setupDone')}</button></div>`,true);
+  $('#hOk').onclick=()=>{P.helpSeen=true;saveP();closeDlg()};
+}
+
+/* ---------------- words on the page ---------------- */
+function applyLang(){
+  document.documentElement.lang=LANG==='tl'?'fil':'en';
+  $$('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});$$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+  $$('[data-ab]').forEach(e=>e.hidden=e.dataset.ab!==LANG);
+  $('#followWrap').title=T('followTip');
+}
+
+/* ---------------- wiring ---------------- */
+$$('.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;localStorage.setItem('presenter-tab',TAB);drawLeft()});
+$('#src').onchange=async e=>{const v=e.target.value;if(v==='+'){drawSources();joinDlg();return}if(P.follow)leadStop();P.src=v;saveP();await switchSource()};
+$('#sync').onclick=()=>{fails=0;pull()};
+$('#goLive').onclick=()=>{if(PV)goLive(PV.item,0)};
+$('#pv').onclick=e=>{const s=e.target.closest('.sl');if(s&&PV)goLive(PV.item,+s.dataset.i)};
+$('#lv').onclick=e=>{const s=e.target.closest('.sl');if(s)liveTo(+s.dataset.i)};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#nextItem').onclick=()=>{const n=nextLineupItem();if(n){goLive(n,0);setPreview(nextLineupItem()||n)}};
+$('#bBlack').onclick=()=>setMode('black');$('#bClear').onclick=()=>setMode('clear');$('#bLogo').onclick=()=>setMode('logo');
+$('#openTV').onclick=()=>openScreen('tv');$('#openStage').onclick=()=>openScreen('stage');
+$('#lookBtn').onclick=lookDlg;$('#helpBtn').onclick=()=>helpDlg();
+$('#stageForm').onsubmit=e=>{e.preventDefault();STAGEMSG=$('#stageMsg').value.trim();sendState()};
+$('#stageClr').onclick=()=>{STAGEMSG='';$('#stageMsg').value='';sendState()};
+$('#follow').checked=!!P.follow;
+$('#follow').onchange=e=>{P.follow=e.target.checked;saveP();if(P.follow){if(!SRC||SRC.local)toast(T('phonesNeed'),5000);else{toast(T('phonesOn'),4000);lastLead='';lead()}}else leadStop()};
+$$('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;localStorage.setItem('presenter-lang',LANG);applyLang();drawSources();drawLeft();drawPreview();drawLive();setSync(syncState||'ok');sendState()});
+
+(async function start(){
+  applyLang();
+  /* a team link opened here: /presenter/#join=TEAM.KEY */
+  const m=/join=([A-Za-z0-9]+)\.([A-Za-z0-9]+)/.exec(location.hash);
+  if(m){const ex=TEAMS.find(t=>t.id===m[1]);if(ex)ex.key=m[2];else TEAMS.push({id:m[1],key:m[2],name:''});saveTeams();P.src=m[1];saveP();history.replaceState(null,'',location.pathname)}
+  const t=/team=([A-Za-z0-9]+)/.exec(location.hash);if(t&&sources().some(x=>x.id===t[1])){P.src=t[1];saveP()}
+  if(/^#local/.test(location.hash)){P.src='local';saveP()}
+  const s=/set=([A-Za-z0-9]+)/.exec(location.search+location.hash);
+  await loadData();drawSources();drawLeft();drawPreview();drawLive();sizeMirror();sendState();setSync(D.synced?'ok':'busy');
+  await pull();
+  if(s&&D.sets[s[1]]){P.set[dkey(SRC)]=s[1];saveP()}
+  if(location.hash||location.search)history.replaceState(null,'',location.pathname);
+  drawLeft();loop();
+  if(!P.helpSeen)helpDlg(true);
+})();
+})();
