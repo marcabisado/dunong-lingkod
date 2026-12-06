@@ -340,6 +340,7 @@ page('awitan-livestream-worship',
 <div class="tip">Kung OBS Studio, vMix o ibang streaming software ang gamit ninyo, mas maganda ang Paraan 3: lyrics sa ibaba ng camera, gaya ng TV broadcast.</div>
 
 <h2 id="obs">Paraan 3: lyrics sa ibabaw ng camera (OBS, vMix, Streamlabs)</h2>
+<p class="tip">Buong gabay, kasama ang dalawang computer, internet, videos at itsura: <a href="/guides/obs-lyrics-overlay/">Lyrics sa ibabaw ng camera sa OBS</a>.</p>
 <p>Ito ang hitsura ng propesyonal na livestream: nakikita ng viewers ang worship team sa camera, at nasa ibaba ng screen ang lyrics, Bible verses at sermon points. Kasabay ito ng church TV, dahil iisang <a href="/presenter/">Awitan Presenter</a> ang nagpapatakbo sa dalawa. Words lang ang napupunta sa livestream; mananatili sa TV ang pictures, videos at countdown.</p>
 <h3>Paraan A: OBS browser source (see-through, pinakamaganda)</h3>
 <ol class="steps">
@@ -642,6 +643,7 @@ page('awitan-livestream-worship',
 <div class="tip">If you use OBS Studio, vMix or other streaming software, Option 3 looks better: lyrics low on the camera picture, like a TV broadcast.</div>
 
 <h2 id="obs">Option 3: lyrics over the camera (OBS, vMix, Streamlabs)</h2>
+<p class="tip">Full guide, including two computers, internet, videos and the look: <a href="/guides/en/obs-lyrics-overlay/">Lyrics over the camera in OBS</a>.</p>
 <p>This is what a professional livestream looks like: viewers see the worship team on camera, with the lyrics, Bible verses and sermon points low on the screen. It stays in step with the church TV, because one <a href="/presenter/">Awitan Presenter</a> runs both. Only the words go to the livestream; pictures, videos and the countdown stay on the TV.</p>
 <h3>Way A: OBS browser source (see-through, best)</h3>
 <ol class="steps">
@@ -748,7 +750,7 @@ page('awitan-team-links',
  'Editor, worship team at small group links: sino ang puwedeng magbago ng ano',
  'Iisang song library ng church, pero may sariling lineups ang bawat cell group, at hindi magagalaw ng iba ang songs.',
  'Gabay · Awitan Team · Bahagi 3',
- [('bakit','Bakit may iba-ibang link'),('table','Ang mga link'),('gawa','Gumawa ng links'),('lineups','Lineups ng bawat grupo'),('ayos','Kapag may nagbago'),('faq','FAQ')],
+ [('bakit','Bakit may iba-ibang link'),('table','Ang mga link'),('gawa','Gumawa ng links'),('lineups','Lineups ng bawat grupo'),('tatlo','Sa tatlong app'),('ayos','Kapag may nagbago'),('faq','FAQ')],
  f"""<h2 id="bakit">Bakit may iba-ibang link</h2>
 <p class="story">Biyernes ng gabi. Sabay-sabay ang apat na cell group ng church. Gumagawa ng lineup ang song leader ng bawat grupo, at bawat isa ay pumipili ng songs mula sa iisang song library ng church. Walang nagkakahalo ang lineups, at walang aksidenteng nabubura o nababago na song.</p>
 <p>Ganito ito gumagana sa Awitan: iisa ang song library ng buong church, pero iba-iba ang link na ibinibigay sa bawat tao, ayon sa kailangan nila.</p>
@@ -759,7 +761,8 @@ page('awitan-team-links',
 <tr><td><b>Worship team link</b></td><td>Singers at musicians ng worship team</td><td>Magdagdag at magbago ng songs at ng worship team lineups. Nakikita ang lineups ng small groups pero hindi nababago (🔒).</td></tr>
 <tr><td><b>Small group link</b></td><td>Song leader ng isang cell group o Bible study</td><td>Gumawa at magbago ng lineups ng grupo nila lang, at ipadala ang lineup link sa grupo. Nakikita ang lahat ng songs pero <b>naka-lock</b>. Lineups lang ng grupo nila ang makikita.</td></tr>
 <tr><td><b>Lineup link</b></td><td>Members ng grupo, congregation, viewers</td><td>Basa lang: lyrics ng isang lineup, kusang sumusunod sa leader</td></tr>
-<tr><td><b>Song book link</b></td><td>Buong church</td><td>Basa lang: lahat ng songs</td></tr></table>
+<tr><td><b>Song book link</b></td><td>Buong church</td><td>Basa lang: lahat ng songs</td></tr>
+<tr><td><b>🎥 Livestream link</b></td><td>Nagpapatakbo ng OBS o vMix</td><td>Words lang ng nasa TV, para sa ibabaw ng camera. Walang nabubuksan o nababago.</td></tr></table>
 <div class="tip">Ang unang team link na ginawa mo ay ang <b>editor link</b>. Sa leaders lang ito itago.</div>
 
 <h2 id="gawa">Gumawa ng links (gamit ang editor link)</h2>
@@ -780,9 +783,21 @@ page('awitan-team-links',
 <li>Bawat lineup ay may sariling lineup link at sariling Lead group, kaya kahit sabay-sabay ang mga cell group, hindi magkakahalo ang sinusundan ng phones nila.</li>
 </ul>
 
+<h2 id="tatlo">Iisang links sa tatlong app</h2>
+<p>Pag-aari ng <b>team</b> ang links, hindi ng isang app. Kaya gumagana ang parehong editor, worship team at small group link sa <b>Awitan</b>, <b>Awitan Presenter</b> at <b>Pangaral</b>, at sa Awitan lang ito ginagawa at inaayos. Kapag ginawan mo ng bagong link o in-off ang isa sa Awitan, titigil ito sa tatlong app.</p>
+<table class="tbl"><tr><th>Link</th><th>Sa Awitan Presenter</th><th>Sa Pangaral</th></tr>
+<tr><td><b>Editor</b></td><td>Lahat ng songs at lineups, kayang baguhin ang lahat</td><td>Ipadala ang sermon sa kahit anong lineup</td></tr>
+<tr><td><b>Worship team</b></td><td>Ipakita at ayusin ang worship team lineups. <b>Ito ang para sa laptop ng church.</b></td><td>Ipadala ang sermon sa worship team lineups</td></tr>
+<tr><td><b>Small group</b></td><td>Lineups lang ng grupong iyon, para sa cell group na may TV</td><td>Ipadala ang lesson sa lineups ng grupong iyon</td></tr></table>
+<h3>Ang “Presenter link” sa Team tab</h3>
+<p>Hindi ito ibang klase ng link. Ito ang team link ng device na kinopyahan mo, na may address na bumubukas sa Presenter (<span class="mono">/presenter/#join=…</span>) sa halip na sa Awitan (<span class="mono">/songs/#join=…</span>). <b>Kung kinopya mo ito sa device na may editor link, editor link din ito.</b> Para sa media volunteers, ibigay ang <b>worship team link</b>, at ipa-paste nila ito sa Presenter sa listahan ng library sa kaliwang itaas › <span class="ui">+ Magdagdag ng team library…</span>.</p>
+<h3>Kailangan bang gamitin ng lahat ang Awitan?</h3>
+<p>Hindi. Isa o dalawang tao lang ang talagang gumagamit ng Awitan: ang song leader na naghahanda ng songs at lineups, at ang gumawa ng team. Presenter lang ang binubuksan ng media volunteer. Pangaral lang ang ginagamit ng pastor (o i-paste ang team link sa Pangaral). Walang app na kailangan ang members: lineup link lang. Tingnan ang <a href="/guides/which-app/">Aling app ang gagamitin?</a></p>
+
 <h2 id="ayos">Kapag may nagbago</h2>
 <ul>
 <li><b>Napalitan ang song leader ng grupo:</b> sa Team links, i-tap ang <span class="ui">Bagong link</span> sa grupong iyon at ibigay sa bagong leader. Hindi na gagana ang luma.</li>
+<li><b>Napunta sa maling tao ang editor link:</b> sa Team links, i-tap ang “Gumawa ng bagong team link”. Hindi na gagana ang luma sa tatlong app; buksan ang bago sa sarili mong devices.</li>
 <li><b>Ayaw nang ipagamit ang isang link:</b> i-tap ang <span class="ui">I-off ang link</span>.</li>
 <li><b>Natapos na ang isang grupo:</b> i-tap ang <span class="ui">Burahin ang grupo</span>. Mapupunta sa worship team ang lineups nito, kaya walang nawawala.</li>
 </ul>
@@ -790,7 +805,10 @@ page('awitan-team-links',
  [('Makakapagbago ba ng songs ang small group leader?','Hindi. Naka-lock ang songs sa small group link. Puwede nilang piliin ang songs at key para sa lineup nila. Ang worship team o editor ang nagdadagdag at nagbabago ng songs.'),
   ('Makikita ba ng isang cell group ang lineups ng ibang grupo?','Hindi. Lineups lang ng sariling grupo ang makikita gamit ang small group link. Ang worship team at editor ang nakakakita ng lahat.'),
   ('Ilan ang puwedeng small group?','Walang itinakdang limit. Magdagdag ng isa para sa bawat cell group, Bible study o ministry.'),
-  ('Paano kung may nagtangkang magbago ng song gamit ang small group link?','Hindi ito tatanggapin ng team server, at ibabalik sa phone niya ang dating song.')])
+  ('Paano kung may nagtangkang magbago ng song gamit ang small group link?','Hindi ito tatanggapin ng team server, at ibabalik sa phone niya ang dating song.'),
+  ('May sariling editor, worship team at small group links ba ang Presenter at Pangaral?','Wala. Ang parehong team links mula sa Awitan ang gumagana sa tatlong app. Iba lang ang simula ng address: /songs/ para sa Awitan at /presenter/ para sa Presenter, pero pareho ang team at key.'),
+  ('Puwede ko bang i-share ang Presenter link ng church?','Sa mga pinagkakatiwalaan lang, at mas mabuti kung worship team link. Ang Presenter link ay may key ng device na kinopyahan mo, kaya kung galing ito sa phone ng editor, kaya nitong baguhin ang lahat, pati ang team links. Sa members, lineup link o QR code lang. Sa OBS operator, ang 🎥 Livestream link.'),
+  ('Ligtas bang ibigay ang 🎥 Livestream link?','Oo. Words lang ng nasa TV ang ipinapakita nito, at hindi nito mabubuksan o mababago ang songs, lineups o links.')])
 
 page('awitan-team-links',
  'Editor, Worship Team and Small Group Links in Awitan: Locked Songs and Separate Lineups · Guide',
@@ -798,7 +816,7 @@ page('awitan-team-links',
  'Editor, worship team and small group links: who can change what',
  'One church song library, but every cell group has its own lineups, and nobody else can touch the songs.',
  'Guide · Awitan Team · Part 3',
- [('why','Why different links'),('table','The links'),('make','Make the links'),('lineups','Each group\'s lineups'),('changes','When things change'),('faq','FAQ')],
+ [('why','Why different links'),('table','The links'),('make','Make the links'),('lineups','Each group\'s lineups'),('three','In all three apps'),('changes','When things change'),('faq','FAQ')],
  f"""<h2 id="why">Why different links</h2>
 <p class="story">Friday night. Four of the church's cell groups meet at the same time. Each group's song leader builds a lineup, all picking from the same church song library. No lineups get mixed up, and no song gets deleted or changed by accident.</p>
 <p>That's how it works in Awitan: one song library for the whole church, but each person gets a link with only the power they need.</p>
@@ -809,7 +827,8 @@ page('awitan-team-links',
 <tr><td><b>Worship team link</b></td><td>Worship team singers and musicians</td><td>Add and change songs and worship team lineups. Sees small group lineups but can't change them (🔒).</td></tr>
 <tr><td><b>Small group link</b></td><td>The song leader of one cell group or Bible study</td><td>Make and change their own group's lineups, and send the lineup link to the group. Sees all songs, but they are <b>locked</b>. Sees only their own group's lineups.</td></tr>
 <tr><td><b>Lineup link</b></td><td>Group members, congregation, viewers</td><td>Read only: one lineup's lyrics, following the leader</td></tr>
-<tr><td><b>Song book link</b></td><td>The whole church</td><td>Read only: all songs</td></tr></table>
+<tr><td><b>Song book link</b></td><td>The whole church</td><td>Read only: all songs</td></tr>
+<tr><td><b>🎥 Livestream link</b></td><td>Whoever runs OBS or vMix</td><td>Only the words on the TV, for the camera picture. It cannot open or change anything.</td></tr></table>
 <div class="tip">The first team link you made is the <b>editor link</b>. Keep it with the leaders.</div>
 
 <h2 id="make">Make the links (with the editor link)</h2>
@@ -830,9 +849,21 @@ page('awitan-team-links',
 <li>Every lineup has its own lineup link and its own Lead group, so even when cell groups meet at the same time, their phones never follow the wrong leader.</li>
 </ul>
 
+<h2 id="three">The same links in all three apps</h2>
+<p>The links belong to the <b>team</b>, not to one app. So the same editor, worship team and small group links work in <b>Awitan</b>, <b>Awitan Presenter</b> and <b>Pangaral</b>, and you make and manage them only in Awitan. When you make a new link or turn one off in Awitan, it stops in all three apps.</p>
+<table class="tbl"><tr><th>Link</th><th>In Awitan Presenter</th><th>In Pangaral</th></tr>
+<tr><td><b>Editor</b></td><td>All songs and lineups, can change everything</td><td>Send the sermon to any lineup</td></tr>
+<tr><td><b>Worship team</b></td><td>Show and fix worship team lineups. <b>This is the one for the church laptop.</b></td><td>Send the sermon to worship team lineups</td></tr>
+<tr><td><b>Small group</b></td><td>Only that group’s lineups, for a cell group with a TV</td><td>Send the lesson to that group’s lineups</td></tr></table>
+<h3>The “Presenter link” on the Team tab</h3>
+<p>It is not a different kind of link. It is the team link of the device you copied it from, with an address that opens the Presenter (<span class="mono">/presenter/#join=…</span>) instead of Awitan (<span class="mono">/songs/#join=…</span>). <b>If you copied it on a device that has the editor link, it is the editor link.</b> For media volunteers, give the <b>worship team link</b>, and have them paste it in the Presenter under the library list at the top left › <span class="ui">+ Add a team library…</span>.</p>
+<h3>Does everyone have to use Awitan?</h3>
+<p>No. Only one or two people really use Awitan: the song leader who prepares songs and lineups, and whoever made the team. The media volunteer opens only the Presenter. The pastor uses only Pangaral (or pastes the team link into Pangaral). Members need no app at all: just the lineup link. See <a href="/guides/en/which-app/">Which app does what?</a></p>
+
 <h2 id="changes">When things change</h2>
 <ul>
 <li><b>A group has a new song leader:</b> in Team links, tap <span class="ui">New link</span> for that group and give it to the new leader. The old one stops working.</li>
+<li><b>The editor link reached the wrong person:</b> in Team links, tap “Make a new team link”. The old one stops working in all three apps; open the new one on your own devices.</li>
 <li><b>A link should not be used anymore:</b> tap <span class="ui">Turn off this link</span>.</li>
 <li><b>A group has ended:</b> tap <span class="ui">Delete group</span>. Its lineups move to the worship team, so nothing is lost.</li>
 </ul>
@@ -840,5 +871,8 @@ page('awitan-team-links',
  [('Can a small group leader change songs?','No. Songs are locked on a small group link. They can pick songs and keys for their lineups. The worship team or the editor adds and changes songs.'),
   ('Can one cell group see another group\'s lineups?','No. A small group link shows only its own group\'s lineups. The worship team and the editor see them all.'),
   ('How many small groups can we have?','There is no set limit. Add one for each cell group, Bible study or ministry.'),
-  ('What if someone tries to change a song with a small group link?','The team server will not accept it, and the song goes back to how it was on their phone.')],lang='en')
+  ('What if someone tries to change a song with a small group link?','The team server will not accept it, and the song goes back to how it was on their phone.'),
+  ('Do the Presenter and Pangaral have their own editor, worship team and small group links?','No. The same team links from Awitan work in all three apps. Only the start of the address differs: /songs/ for Awitan and /presenter/ for the Presenter, with the same team and key.'),
+  ('Can I share our church’s Presenter link?','Only with people you trust, and preferably as the worship team link. The Presenter link carries the key of the device you copied it from, so if it came from the editor’s phone, it can change everything, including the team links. Give members the lineup link or the QR code, and the OBS operator the 🎥 Livestream link.'),
+  ('Is the 🎥 Livestream link safe to give out?','Yes. It shows only the words on the TV, and it cannot open or change songs, lineups or links.')],lang='en')
 print('ok')

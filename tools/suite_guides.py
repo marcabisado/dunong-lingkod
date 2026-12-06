@@ -14,11 +14,11 @@ U=lambda t:f'<span class="ui">{t}</span>'
 
 def links(EN):
     if EN:
-        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/install-apps/','How to install the apps'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
+        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/install-apps/','How to install the apps'),('/guides/en/obs-lyrics-overlay/','Lyrics over the camera in OBS'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
            ('/guides/en/awitan-faq/','Awitan FAQ'),('/guides/en/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/en/pangaral-faq/','Pangaral FAQ'),
            ('/guides/en/awitan-team-setup/','Start a Team in Awitan'),('/guides/en/awitan-presenter/','Lyrics on the TV, live from the lineup'),('/guides/en/sermon-verse-slides/','Bible verse slides for the Sunday service')]
         return '<aside class="series" aria-label="Guides"><b>📦 Worship Service Suite guides</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
-    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/install-apps/','Paano i-install ang apps'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
+    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/install-apps/','Paano i-install ang apps'),('/guides/obs-lyrics-overlay/','Lyrics sa camera sa OBS'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
        ('/guides/awitan-faq/','Awitan FAQ'),('/guides/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/pangaral-faq/','Pangaral FAQ'),
        ('/guides/awitan-team-setup/','Paano gumawa ng Team sa Awitan'),('/guides/awitan-presenter/','Lyrics sa TV, live mula sa lineup'),('/guides/sermon-verse-slides/','Bible verse slides para sa Sunday service')]
     return '<aside class="series" aria-label="Mga gabay"><b>📦 Gabay sa Worship Service Suite</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
@@ -184,11 +184,39 @@ page('worship-service-suite',
 # ======================= 2. What's new =======================
 NEW_EN=f'''
 <p>The Worship Service Suite is <b>Awitan</b>, <b>Awitan Presenter</b> and <b>Pangaral</b>. The three apps get one version number together, because a change in one often touches the others. To see which version you have, look at the bottom of each app’s page or its help.</p>
-<h2 id="v1-1">Version 1.1 · December 6, 2026</h2>
+<h2 id="v1-1">Version 1.1 · December 7, 2026</h2>
+<p>Everything added since version 1.0, from reports, questions and testing on the first day.</p>
+<h3>Whole suite</h3>
 <ul>
-<li>🎥 <b>Lyrics on the livestream.</b> Awitan Presenter’s new <b>Livestream</b> button puts the lyrics, Bible verses and sermon points low on the camera picture in OBS Studio, vMix or Streamlabs, in step with the church TV. Use the see-through browser source link, or the green livestream window with chroma key (works offline). See <a href="/guides/en/awitan-livestream-worship/#obs">the livestream guide</a>.</li>
-<li>🌐 <b>The whole Dunong Agapay site in Tagalog.</b> One English / Tagalog toggle now switches every page and remembers your choice across all the apps.</li>
-<li>📲 <b>Install icons fixed.</b> When the phone offers to install Awitan, Awitan Presenter or Pangaral, it now shows each app’s own icon instead of the old star.</li>
+<li>🎥 <b>Lyrics on the livestream.</b> Awitan Presenter puts the words over the camera in OBS, vMix or Streamlabs, in step with the church TV. See <a href="/guides/en/obs-lyrics-overlay/">Lyrics over the camera in OBS</a>.</li>
+<li>🌐 <b>The whole Dunong Agapay site in Tagalog,</b> with one English / Tagalog toggle that every page and app remembers.</li>
+<li>📲 <b>Install icons fixed:</b> each app shows its own icon when the phone offers to install it. Links shared on Messenger and Facebook show an Awitan or Presenter picture instead of the Certificate Maker’s.</li>
+<li>📘 <b>New guides:</b> <a href="/guides/en/which-app/">Which app does what?</a>, <a href="/guides/en/install-apps/">How to install the apps</a> (including links from Messenger), <a href="/guides/en/obs-lyrics-overlay/">Lyrics over the camera in OBS</a>, and “What makes it different” in <a href="/guides/en/worship-service-suite/#why">Start here</a>.</li>
+<li>💬 <b>Report a problem or share an idea</b> from every app, on Facebook or by email.</li>
+</ul>
+<h3>Awitan</h3>
+<ul>
+<li><b>Team links show which is which:</b> they end in /editor, /worship-team or the group’s name. Share adds a short message saying who the link is for, and joining says which link was used.</li>
+<li><b>A worship team link and a small group link on one phone</b> become two libraries instead of replacing each other. <b>+ Add another team…</b> in the library menu starts a separate team, for example for another church.</li>
+<li><b>Start worship asks Singers or Musicians.</b> Musicians get every tool and their own key on their phone; the tools fold away so they don’t cover the title. Words never break in the middle, and chords move with their word.</li>
+<li><b>More lyrics fonts</b> (Nunito, Source Sans, Montserrat, Merriweather, Oswald) with a preview in Settings.</li>
+<li><b>Share songs with another church as Excel</b> too (songs only, no lineups).</li>
+<li><b>The editor can empty the library</b> (songs go to Recently deleted and can be restored) <b>or delete the whole team</b> (asks twice and needs DELETE typed).</li>
+<li>A <b>reminder when Awitan is opened inside Messenger or Facebook,</b> with Copy link, so the team is saved in the phone’s browser.</li>
+<li>Menus never run off a phone screen, and switching tabs starts at the top.</li>
+</ul>
+<h3>Awitan Presenter</h3>
+<ul>
+<li><b>🎥 Livestream</b> with its own look: font, size, color, one or two lines, top or bottom, band style, with a live preview.</li>
+<li><b>Stop (X)</b> takes everything off the TV, stops a video and stops phones from following.</li>
+<li><b>Edit slides:</b> start a new line between any two words, join a line to the one above, start a new slide between lines, and make a slide smaller or bigger (A− A+). It changes only how the TV shows the song on that laptop; the song in Awitan stays the same.</li>
+<li><b>Slide boxes shaped like the TV,</b> so lines break the same way as on the screen.</li>
+<li><b>Opens faster,</b> starting from the songs Awitan already keeps on that computer, and the top bar fits any window size.</li>
+</ul>
+<h3>Pangaral</h3>
+<ul>
+<li><b>Join a team by pasting the team link</b> right in “Send to Awitan Presenter”. This is needed for Pangaral installed on an iPhone, which keeps its own storage.</li>
+<li>A link to install help next to the Install button.</li>
 </ul>
 <h2 id="v1-0">Version 1.0 · December 6, 2026</h2>
 <p>The first release of the suite.</p>
@@ -232,11 +260,39 @@ NEW_EN=f'''
 '''
 NEW_FIL=f'''
 <p>Ang Worship Service Suite ay ang <b>Awitan</b>, <b>Awitan Presenter</b> at <b>Pangaral</b>. Iisa ang version number ng tatlong app, dahil madalas na naaapektuhan ng pagbabago sa isa ang iba pa. Para malaman ang version ninyo, tingnan ang ibaba ng page ng bawat app o ang help nito.</p>
-<h2 id="v1-1">Version 1.1 · December 6, 2026</h2>
+<h2 id="v1-1">Version 1.1 · December 7, 2026</h2>
+<p>Lahat ng idinagdag mula version 1.0, mula sa reports, tanong at testing sa unang araw.</p>
+<h3>Buong suite</h3>
 <ul>
-<li>🎥 <b>Lyrics sa livestream.</b> Ang bagong <b>Livestream</b> button ng Awitan Presenter ay naglalagay ng lyrics, Bible verses at sermon points sa ibaba ng camera sa OBS Studio, vMix o Streamlabs, kasabay ng TV ng church. Gamitin ang see-through na browser source link, o ang green na livestream window na may chroma key (gumagana offline). Tingnan ang <a href="/guides/awitan-livestream-worship/#obs">gabay sa livestream</a>.</li>
-<li>🌐 <b>Tagalog na ang buong Dunong Agapay site.</b> Iisang English / Tagalog toggle na ang nagpapalit sa bawat page, at natatandaan ang pinili mo sa lahat ng apps.</li>
-<li>📲 <b>Naayos ang install icons.</b> Kapag nag-alok ang phone na i-install ang Awitan, Awitan Presenter o Pangaral, sariling icon na ng bawat app ang lalabas sa halip na ang lumang star.</li>
+<li>🎥 <b>Lyrics sa livestream.</b> Inilalagay ng Awitan Presenter ang words sa ibabaw ng camera sa OBS, vMix o Streamlabs, kasabay ng TV ng church. Tingnan ang <a href="/guides/obs-lyrics-overlay/">Lyrics sa ibabaw ng camera sa OBS</a>.</li>
+<li>🌐 <b>Tagalog na ang buong Dunong Agapay site,</b> may iisang English / Tagalog toggle na natatandaan ng bawat page at app.</li>
+<li>📲 <b>Naayos ang install icons:</b> sariling icon na ng bawat app ang lumalabas kapag nag-alok ang phone na i-install ito. Larawan ng Awitan o Presenter na ang lumalabas sa links na shini-share sa Messenger at Facebook, hindi na ang sa Certificate Maker.</li>
+<li>📘 <b>Bagong gabay:</b> <a href="/guides/which-app/">Aling app ang gagamitin?</a>, <a href="/guides/install-apps/">Paano i-install ang apps</a> (kasama ang links mula sa Messenger), <a href="/guides/obs-lyrics-overlay/">Lyrics sa ibabaw ng camera sa OBS</a>, at “Bakit iba ito” sa <a href="/guides/worship-service-suite/#bakit">Simulan dito</a>.</li>
+<li>💬 <b>Mag-report ng problema o magbahagi ng idea</b> mula sa bawat app, sa Facebook o email.</li>
+</ul>
+<h3>Awitan</h3>
+<ul>
+<li><b>Makikita kung aling team link ang alin:</b> nagtatapos ang mga ito sa /editor, /worship-team o pangalan ng grupo. May kasamang maikling mensahe ang Share kung para kanino ang link, at sinasabi kapag sumali kung aling link ang ginamit.</li>
+<li><b>Worship team link at small group link sa iisang phone</b> ay nagiging dalawang library sa halip na magpalitan. Ang <b>+ Add another team…</b> sa library menu ay gumagawa ng hiwalay na team, halimbawa para sa ibang church.</li>
+<li><b>Nagtatanong ang Start worship kung Singers o Musicians.</b> Nasa musicians ang lahat ng tools at sariling key sa phone nila; natitiklop ang tools para hindi matakpan ang title. Hindi na nahahati sa gitna ang salita, at sumusunod ang chords sa salita nila.</li>
+<li><b>Dagdag na lyrics fonts</b> (Nunito, Source Sans, Montserrat, Merriweather, Oswald) na may preview sa Settings.</li>
+<li><b>I-share ang songs sa ibang church bilang Excel</b> din (songs lang, walang lineups).</li>
+<li><b>Kayang burahin ng editor ang laman ng library</b> (napupunta sa Recently deleted at puwedeng ibalik) <b>o ang buong team</b> (dalawang beses nagtatanong at kailangang i-type ang DELETE).</li>
+<li>May <b>paalala kapag binuksan ang Awitan sa loob ng Messenger o Facebook,</b> may Copy link, para sa browser ng phone ma-save ang team.</li>
+<li>Hindi na lumalampas sa screen ng phone ang menus, at sa itaas nagsisimula ang paglipat ng tab.</li>
+</ul>
+<h3>Awitan Presenter</h3>
+<ul>
+<li><b>🎥 Livestream</b> na may sariling itsura: font, laki, kulay, isa o dalawang line, itaas o ibaba, band, may live preview.</li>
+<li><b>Stop (X)</b>: inaalis ang lahat sa TV, pinapahinto ang video at ang pagsunod ng phones.</li>
+<li><b>Ayusin ang slides:</b> bagong line sa pagitan ng kahit anong dalawang salita, isama ang line sa nasa itaas, bagong slide sa pagitan ng lines, at paliitin o palakihin ang slide (A− A+). Itsura lang sa TV ng laptop na iyon ang nagbabago; hindi nababago ang song sa Awitan.</li>
+<li><b>Slide boxes na hugis TV,</b> kaya pareho ang hati ng lines sa nasa screen.</li>
+<li><b>Mas mabilis magbukas,</b> mula sa songs na nasa Awitan na ng computer na iyon, at kasya ang top bar sa kahit anong laki ng window.</li>
+</ul>
+<h3>Pangaral</h3>
+<ul>
+<li><b>Sumali sa team sa pag-paste ng team link</b> mismo sa “Ipadala sa Awitan Presenter”. Kailangan ito sa Pangaral na naka-install sa iPhone, na may sariling storage.</li>
+<li>Link sa tulong sa pag-install katabi ng Install button.</li>
 </ul>
 <h2 id="v1-0">Version 1.0 · December 6, 2026</h2>
 <p>Ang unang release ng suite.</p>
@@ -280,7 +336,7 @@ NEW_FIL=f'''
 '''
 page('whats-new',
  'Ano ang Bago sa Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
- 'Ang mga pagbabago sa bawat version ng Awitan, Awitan Presenter at Pangaral. Version 1.1: lyrics sa livestream (OBS, vMix), buong site sa Tagalog, at naayos ang install icons.',
+ 'Ang mga pagbabago sa bawat version ng Awitan, Awitan Presenter at Pangaral. Version 1.1: lyrics sa livestream (OBS), buong site sa Tagalog, team links na may pangalan, Singers o Musicians, Stop at Ayusin ang slides sa Presenter, at iba pa.',
  'Ano ang bago',
  'Ang nagbago sa bawat version ng Awitan, Awitan Presenter at Pangaral.',
  'Worship Service Suite · Version '+VERSION,
@@ -288,7 +344,7 @@ page('whats-new',
  NEW_FIL,None,lang='fil',ser=cta(False))
 page('whats-new',
  'What\'s New in the Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
- 'What changed in each version of Awitan, Awitan Presenter and Pangaral. Version 1.1: lyrics on the livestream (OBS, vMix), the whole site in Tagalog, and fixed install icons.',
+ 'What changed in each version of Awitan, Awitan Presenter and Pangaral. Version 1.1: lyrics on the livestream (OBS), the whole site in Tagalog, named team links, Singers or Musicians, Stop and Edit slides in the Presenter, and more.',
  'What’s new',
  'What changed in each version of Awitan, Awitan Presenter and Pangaral.',
  'Worship Service Suite · Version '+VERSION,
@@ -565,18 +621,161 @@ page('install-apps',
  [('android','Android'),('iphone','iPhone or iPad'),('computer','Windows, Mac, Chromebook'),('messenger','Links from Messenger'),('update','Updates'),('remove','Removing'),('fix-install','When it won’t install'),('fix-team','Team and songs'),('fix-other','Offline, updates and screens')],
  INST_EN,IF_EN,lang='en',ser=cta(True))
 
+
+# ======================= Lyrics over the camera in OBS =======================
+OBS_IMG='<figure style="margin:16px 0"><img src="/guides/img/obs-lyrics-overlay.jpg" width="1200" height="675" loading="lazy" alt="{alt}" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--mat)"><figcaption class="note" style="margin-top:6px">{cap}</figcaption></figure>'
+OBS_EN='''<p>Viewers at home see the worship team on camera, with the lyrics, Bible verses and sermon points along the bottom, like a TV broadcast. The church TV keeps its own big words. Both are run from one <a href="/presenter/">Awitan Presenter</a>, so the stream never falls out of step with the room.</p>
+'''+OBS_IMG.format(alt='A livestream picture of a worship team with two lines of lyrics on a dark box at the bottom',cap='Sample: camera picture in OBS with the Presenter’s lyrics on top. Everything except the words is see-through.')+'''
+<h2 id="need">What you need</h2>
+<ul class="chk"><li><b>OBS Studio</b> (free), vMix, Streamlabs or any streaming app that can show a web page or capture a window</li><li><b>Awitan Presenter</b> running the service on the church laptop</li><li>For Way A: the Presenter using a <b>team library</b> from Awitan, and internet on both computers</li></ul>
+<h2 id="way-a">Way A: OBS browser source (best)</h2>
+<ol class="steps">
+<li>In the Presenter, click <span class="ui">🎥 Livestream</span> and copy the link. Sending turns on by itself.</li>
+<li>In OBS, open your camera scene. Click <span class="ui">+</span> under Sources › <span class="ui">Browser</span>. Paste the link as the URL, set Width <b>1920</b> and Height <b>1080</b>, click OK.</li>
+<li>In the Sources list, keep the browser source <b>above</b> the camera.</li>
+<li>Click a lyric slide in the Presenter. The words appear on the OBS preview about a second later. Go live as usual: Facebook or YouTube receives the camera and the lyrics as one picture.</li>
+</ol>
+<h2 id="way-b">Way B: green window (offline, no team)</h2>
+<ol class="steps">
+<li>In the Presenter, click <span class="ui">🎥 Livestream</span> › <span class="ui">Open livestream window</span>.</li>
+<li>In OBS, add <span class="ui">+</span> › <span class="ui">Window Capture</span> › <b>Awitan Presenter · Livestream</b>.</li>
+<li>Right-click the source › <span class="ui">Filters</span> › add <span class="ui">Chroma Key</span> (green).</li>
+</ol>
+<p class="note">Way B works only when OBS runs on the <b>same computer</b> as the Presenter. With two computers, use Way A.</p>
+<h2 id="look">Make the words look right</h2>
+<p>The livestream has its own look, separate from the TV. In the 🎥 Livestream window, with a live preview:</p>
+<table class="tbl"><tr><th>Setting</th><th>Choices</th></tr>
+<tr><td>Font, size, color</td><td>8 fonts, size slider, any color; bold, shadow, outline, ALL CAPS</td></tr>
+<tr><td>Lines on screen</td><td>Same as each TV slide, two lines, or one line (the slide’s lines are joined, so the operator clicks the same number of times)</td></tr>
+<tr><td>Place</td><td>Bottom or top, and how far from the edge</td></tr>
+<tr><td>Behind the words</td><td>Wide band, box around the words, or nothing (shadow only), and how dark</td></tr>
+<tr><td>Alignment</td><td>Center or left</td></tr></table>
+<p class="note">For one line, set lines per slide to 2 in 🎨 Look so the letters don’t get too small.</p>
+<h2 id="service">During the service</h2>
+<table class="tbl"><tr><th>On the Presenter</th><th>On the livestream</th></tr>
+<tr><td>Song lyrics, Bible verses, announcement and text slides</td><td>✅ Shown in the livestream look</td></tr>
+<tr><td>Sermon slides from Pangaral</td><td>✅ As text (main points and verses)</td></tr>
+<tr><td>Scrolling notice</td><td>✅</td></tr>
+<tr><td>Black, hide words, logo screen, Stop</td><td>Words leave the stream; only the camera shows</td></tr>
+<tr><td>Videos, pictures, PDF slides, countdown, QR code</td><td>❌ Not sent (see <a href="#video">videos</a>)</td></tr>
+<tr><td>Song credits and the verse label</td><td>❌ Kept off the stream</td></tr></table>
+<h2 id="two">Two computers, cables and internet</h2>
+<ul>
+<li><b>No cable is needed</b> between the Presenter computer and the OBS computer for Way A. Each just needs internet; they can even be on different Wi-Fi networks.</li>
+<li><b>Data:</b> the words use about 2 MB in a 2-hour service. A 720p stream uses about 3.6 GB. The words won’t slow the stream down.</li>
+<li><b>The real risk is a crowded Wi-Fi.</b> Keep the streaming computer on a cable to the router or on its own network, and check the upload speed before going live (at least about 5 Mbps for 720p).</li>
+<li><b>If the internet drops,</b> the words in OBS stop changing until it returns. The church TV keeps working.</li>
+<li><b>No internet at all with two computers?</b> Show the green livestream window on a second HDMI output of the Presenter computer, feed it into a capture card on the OBS computer, and use Chroma Key.</li>
+</ul>
+<h2 id="video">Videos on the livestream</h2>
+<p>Videos play on the church TV from the laptop itself (no internet needed), but the overlay carries words only. To show a video on the stream:</p>
+<ul>
+<li><b>Best:</b> put the same video file on the OBS computer, add it as a <b>Media Source</b> in its own scene, and switch to that scene when the video starts on the TV. Viewers get a sharp picture and clean sound.</li>
+<li><b>Same computer:</b> add a <b>Window Capture</b> of the Presenter’s TV window and Desktop Audio, and switch to it during the video.</li>
+<li><b>Separate computers:</b> feed the TV’s HDMI into a capture card on the OBS computer.</li>
+</ul>
+<div class="tip">A video licensed for showing inside the church is not always cleared for streaming online. Facebook and YouTube may mute or block the stream.</div>
+'''
+OBS_FIL='''<p>Nakikita ng viewers sa bahay ang worship team sa camera, at nasa ibaba ang lyrics, Bible verses at sermon points, gaya ng TV broadcast. Malaki pa rin ang words sa TV ng church. Iisang <a href="/presenter/">Awitan Presenter</a> ang nagpapatakbo sa dalawa, kaya hindi nahuhuli ang stream sa nangyayari sa loob ng church.</p>
+'''+OBS_IMG.format(alt='Larawan ng livestream ng worship team na may dalawang line ng lyrics sa madilim na box sa ibaba',cap='Halimbawa: camera sa OBS na may lyrics mula sa Presenter sa ibabaw. See-through ang lahat maliban sa words.')+'''
+<h2 id="kailangan">Ano ang kailangan</h2>
+<ul class="chk"><li><b>OBS Studio</b> (libre), vMix, Streamlabs o kahit anong streaming app na kayang magpakita ng web page o mag-capture ng window</li><li><b>Awitan Presenter</b> na nagpapatakbo ng service sa laptop ng church</li><li>Para sa Paraan A: Presenter na gumagamit ng <b>team library</b> mula sa Awitan, at internet sa dalawang computer</li></ul>
+<h2 id="paraan-a">Paraan A: OBS browser source (pinakamaganda)</h2>
+<ol class="steps">
+<li>Sa Presenter, i-click ang <span class="ui">🎥 Livestream</span> at kopyahin ang link. Kusang mao-on ang pagpapadala.</li>
+<li>Sa OBS, buksan ang scene ng camera. I-click ang <span class="ui">+</span> sa Sources › <span class="ui">Browser</span>. I-paste ang link sa URL, gawing <b>1920</b> ang Width at <b>1080</b> ang Height, i-click ang OK.</li>
+<li>Sa listahan ng Sources, panatilihing <b>nasa itaas</b> ng camera ang browser source.</li>
+<li>Mag-click ng lyric slide sa Presenter. Lalabas ang words sa preview ng OBS mga isang segundo pagkatapos. Mag-live gaya ng dati: iisang larawan ang matatanggap ng Facebook o YouTube, camera at lyrics.</li>
+</ol>
+<h2 id="paraan-b">Paraan B: green na window (offline, walang team)</h2>
+<ol class="steps">
+<li>Sa Presenter, i-click ang <span class="ui">🎥 Livestream</span> › <span class="ui">Buksan ang livestream window</span>.</li>
+<li>Sa OBS, magdagdag ng <span class="ui">+</span> › <span class="ui">Window Capture</span> › <b>Awitan Presenter · Livestream</b>.</li>
+<li>I-right-click ang source › <span class="ui">Filters</span> › magdagdag ng <span class="ui">Chroma Key</span> (green).</li>
+</ol>
+<p class="note">Gumagana lang ang Paraan B kapag nasa <b>parehong computer</b> ang OBS at ang Presenter. Kung dalawang computer, gamitin ang Paraan A.</p>
+<h2 id="itsura">Ayusin ang itsura ng words</h2>
+<p>May sariling itsura ang livestream, hiwalay sa TV. Sa 🎥 Livestream window, may live preview:</p>
+<table class="tbl"><tr><th>Setting</th><th>Pagpipilian</th></tr>
+<tr><td>Font, laki, kulay</td><td>8 fonts, slider ng laki, kahit anong kulay; bold, shadow, outline, ALL CAPS</td></tr>
+<tr><td>Lines sa screen</td><td>Kapareho ng bawat slide sa TV, dalawang line, o isang line (pinagdudugtong ang lines ng slide, kaya pareho pa rin ang dami ng pindot ng operator)</td></tr>
+<tr><td>Puwesto</td><td>Ibaba o itaas, at gaano kalayo sa gilid</td></tr>
+<tr><td>Sa likod ng words</td><td>Malapad na band, box sa paligid ng words, o wala (shadow lang), at gaano kadilim</td></tr>
+<tr><td>Alignment</td><td>Gitna o kaliwa</td></tr></table>
+<p class="note">Para sa isang line, gawing 2 ang lines bawat slide sa 🎨 Look para hindi lumiit nang husto ang letters.</p>
+<h2 id="service">Habang nagse-service</h2>
+<table class="tbl"><tr><th>Sa Presenter</th><th>Sa livestream</th></tr>
+<tr><td>Lyrics, Bible verses, announcement at text slides</td><td>✅ Lumalabas sa itsura ng livestream</td></tr>
+<tr><td>Sermon slides mula sa Pangaral</td><td>✅ Bilang text (main points at verses)</td></tr>
+<tr><td>Scrolling notice</td><td>✅</td></tr>
+<tr><td>Black, itago ang words, logo screen, Stop</td><td>Nawawala ang words sa stream; camera na lang ang makikita</td></tr>
+<tr><td>Videos, pictures, PDF slides, countdown, QR code</td><td>❌ Hindi ipinapadala (tingnan ang <a href="#video">videos</a>)</td></tr>
+<tr><td>Song credits at label ng verse</td><td>❌ Hindi lumalabas sa stream</td></tr></table>
+<h2 id="dalawa">Dalawang computer, cables at internet</h2>
+<ul>
+<li><b>Walang cable na kailangan</b> sa pagitan ng Presenter computer at OBS computer sa Paraan A. Internet lang ang kailangan ng bawat isa; puwede pa silang nasa magkaibang Wi-Fi.</li>
+<li><b>Data:</b> mga 2 MB lang ang gamit ng words sa 2 oras na service. Mga 3.6 GB ang 720p na stream. Hindi pababagalin ng words ang stream.</li>
+<li><b>Ang totoong panganib ay siksikang Wi-Fi.</b> Ikabit ang streaming computer sa router gamit ang cable o sa sariling network, at i-check ang upload speed bago mag-live (mga 5 Mbps man lang para sa 720p).</li>
+<li><b>Kapag nawala ang internet,</b> titigil sa pagbabago ang words sa OBS hanggang bumalik ito. Tuloy pa rin ang TV ng church.</li>
+<li><b>Walang internet at dalawang computer?</b> Ilabas ang green na livestream window sa pangalawang HDMI output ng Presenter computer, ipasok ito sa capture card ng OBS computer, at gamitin ang Chroma Key.</li>
+</ul>
+<h2 id="video">Videos sa livestream</h2>
+<p>Sa laptop mismo nagpe-play ang videos sa TV ng church (walang internet na kailangan), pero words lang ang dala ng overlay. Para ipakita ang video sa stream:</p>
+<ul>
+<li><b>Pinakamaganda:</b> ilagay ang parehong video file sa OBS computer, idagdag bilang <b>Media Source</b> sa sariling scene, at lumipat sa scene na iyon kapag nagsimula ang video sa TV. Malinaw ang larawan at tunog para sa viewers.</li>
+<li><b>Parehong computer:</b> magdagdag ng <b>Window Capture</b> ng TV window ng Presenter at Desktop Audio, at lumipat dito habang may video.</li>
+<li><b>Magkaibang computer:</b> ipasok ang HDMI ng TV sa capture card ng OBS computer.</li>
+</ul>
+<div class="tip">Hindi laging puwedeng i-stream online ang video na lisensyado para ipakita sa loob ng church. Puwedeng i-mute o i-block ng Facebook at YouTube ang stream.</div>
+'''
+OBS_FAQ_EN=[
+ ('Can the lyrics be only an overlay on the camera?','Yes. That is exactly what the 🎥 Livestream link does: only the words are drawn, and everything else is see-through, so the worship team shows behind them.'),
+ ('Does the OBS laptop need a LAN cable, HDMI or a video switcher to the Presenter computer?','No, not for Way A. Each computer only needs internet. Way B (green window) needs OBS on the same computer as the Presenter.'),
+ ('Will the lyrics eat up our internet?','No. About 2 MB for a whole service, against gigabytes for the video stream. Keep other people off the streaming computer’s Wi-Fi instead.'),
+ ('Does OBS pick up everything the Presenter shows?','Only the text: lyrics, verses, sermon points, announcement slides and the scrolling notice. Videos, pictures, PDF slides and the countdown stay on the TV. For those, capture the TV window or use OBS Media Sources.'),
+ ('Can the stream look different from the TV?','Yes. Font, size, color, one or two lines, top or bottom, distance from the edge and the band are set in the 🎥 Livestream window, separate from 🎨 Look.'),
+ ('I added the browser source before an update. Do I need to do anything?','Right-click the browser source in OBS › Refresh cache of current page, once.'),
+ ('Is the livestream link safe to give the OBS operator?','Yes. It shows only the words on the TV and cannot open or change anything.')]
+OBS_FAQ_FIL=[
+ ('Puwede bang overlay lang sa camera ang lyrics?','Oo. Iyan mismo ang ginagawa ng 🎥 Livestream link: words lang ang iginuguhit, at see-through ang lahat ng iba, kaya nakikita ang worship team sa likod nila.'),
+ ('Kailangan bang may LAN cable, HDMI o video switcher ang OBS laptop papunta sa Presenter computer?','Hindi, sa Paraan A. Internet lang ang kailangan ng bawat computer. Kailangan ng Paraan B (green na window) na nasa parehong computer ang OBS at Presenter.'),
+ ('Uubusin ba ng lyrics ang internet namin?','Hindi. Mga 2 MB lang sa buong service, kumpara sa gigabytes para sa video stream. Mas mabuting ilayo ang ibang tao sa Wi-Fi ng streaming computer.'),
+ ('Nakukuha ba ng OBS ang lahat ng ipinapakita ng Presenter?','Text lang: lyrics, verses, sermon points, announcement slides at scrolling notice. Sa TV lang ang videos, pictures, PDF slides at countdown. Para sa mga iyon, i-capture ang TV window o gumamit ng Media Source sa OBS.'),
+ ('Puwede bang iba ang itsura ng stream sa TV?','Oo. Sa 🎥 Livestream window inaayos ang font, laki, kulay, isa o dalawang line, itaas o ibaba, layo sa gilid at band, hiwalay sa 🎨 Look.'),
+ ('Nadagdag ko ang browser source bago ang update. May kailangan ba akong gawin?','I-right-click ang browser source sa OBS › Refresh cache of current page, isang beses.'),
+ ('Ligtas bang ibigay sa OBS operator ang livestream link?','Oo. Words lang ng nasa TV ang ipinapakita nito at wala itong nabubuksan o nababago.')]
+page('obs-lyrics-overlay',
+ 'Libreng Lyrics Overlay sa OBS para sa Church Livestream (Awitan Presenter) · Gabay',
+ 'Ilagay ang lyrics, Bible verses at sermon points sa ibaba ng camera sa OBS, vMix o Streamlabs, kasabay ng TV ng church. Libre, walang install. Setup, itsura, dalawang computer, internet at videos.',
+ 'Lyrics sa ibabaw ng camera sa OBS',
+ 'Libreng lyrics overlay para sa livestream ng church, kasabay ng TV, mula sa Awitan Presenter.',
+ 'Gabay · Worship Service Suite · Version '+VERSION,
+ [('kailangan','Ano ang kailangan'),('paraan-a','Paraan A: browser source'),('paraan-b','Paraan B: green na window'),('itsura','Itsura ng words'),('service','Habang nagse-service'),('dalawa','Dalawang computer at internet'),('video','Videos'),('faq','FAQ')],
+ OBS_FIL,OBS_FAQ_FIL,lang='fil',ser=cta(False,'presenter'))
+page('obs-lyrics-overlay',
+ 'Free OBS Lyrics Overlay for Church Livestreams (Awitan Presenter) · Guide',
+ 'Put the lyrics, Bible verses and sermon points low on the camera picture in OBS, vMix or Streamlabs, in step with the church TV. Free, no install. Setup, look, two computers, internet and videos.',
+ 'Lyrics over the camera in OBS',
+ 'A free lyrics overlay for your church livestream, in step with the TV, from Awitan Presenter.',
+ 'Guide · Worship Service Suite · Version '+VERSION,
+ [('need','What you need'),('way-a','Way A: browser source'),('way-b','Way B: green window'),('look','The look of the words'),('service','During the service'),('two','Two computers and internet'),('video','Videos'),('faq','FAQ')],
+ OBS_EN,OBS_FAQ_EN,lang='en',ser=cta(True,'presenter'))
+
 # ======================= 3. Awitan Presenter FAQ =======================
 P_EN=[
  ('Getting started','start',[
   ('What do we need to use Awitan Presenter?','A laptop connected to the TV or projector with an HDMI cable, and Chrome, Edge or Safari. Nothing to install and no sign-up. On Windows press Win + P and choose Extend; on a Mac, don’t mirror the displays.'),
   ('Do we need Awitan to use the Presenter?','For songs, yes: the songs and lineups come from Awitan. Without songs, the Presenter still shows Bible verses, announcements, a countdown, a scrolling notice, pictures, videos and PDF slides.'),
   ('How do we connect the Presenter to our team?','In Awitan, open the Team tab and copy the link under “Lyrics on the church TV”, then open it on the church laptop. Or, in the Presenter, choose “+ Add a team library…” at the top left and paste the team link.'),
+  ('Which team link should the church laptop use? Can I share our Presenter link?','Use the worship team link: it can show and fix lineups but cannot change team settings or links. The “Presenter link” in Awitan carries the key of the device it was copied from, so if it came from the editor’s phone it is the editor link. Share it only with people you trust. Members get the lineup link or the QR code. See <a href="/guides/en/awitan-team-links/#three">the same links in all three apps</a>.'),
+  ('Can the media volunteer add a new song in the Presenter?','Not yet. Songs are added in Awitan and show up in the Presenter within seconds. In the Presenter you can search songs, show one that isn’t in the lineup, and add, move or remove lineup items.'),
   ('Can I use it without a team, on one laptop?','Yes. If the songs are in Awitan on that same laptop, choose “This laptop (Awitan)” at the top left. Live updates from other phones need a team.'),
   ('Does it work without internet?','Yes, once it was opened with internet on that laptop. The team’s songs are kept on the laptop, and media files are stored there too. Updates from the worship team come in when the internet is back.'),
  ]),
  ('During the service','service',[
   ('How do I put the words on the TV?','Click “Open TV screen” and move the window to the TV (Chrome and Edge can do this for you). Click a song in the lineup, then click a slide. Use the arrow keys or a clicker to go on; at the last slide, Next goes to the next song.'),
   ('What if the song leader changes a word or the order during the service?','The change comes in within a few seconds, even on the slide that is on the TV. The TV stays on the same part of the song.'),
+  ('How do I take everything off the TV quickly?','Click Stop (or press X). The words, video and picture leave the TV and only the background stays. Phones stop following, and the livestream clears too. Click any slide to go live again.'),
   ('How do members follow on their phones?','Click 📱 Phones for the lineup link and its QR code, and show the QR code on the TV if you like. Opening 📱 Phones also turns on “Phones follow the TV”: their phones highlight the part on the TV, for songs and for sermon slides. Bible verses, announcements and media show on the TV only.'),
   ('How do I show the sermon slides?','The pastor sends them from Pangaral into the lineup. They appear as “📖” and the sermon title, between the songs. Click it like a song. If the pastor sends again after a fix, the new slides come in by themselves.'),
   ('Can the sermon slides look like the songs?','Yes. Open Look › Sermon slides and choose “Same look as the songs”. With the Bottom (livestream) position, sermon slides always use the songs’ look.'),
@@ -585,7 +784,8 @@ P_EN=[
  ('Slides, media and look','media',[
   ('Can we show a PowerPoint or Canva presentation?','Save it as a PDF first, then add the PDF in the Media tab. Every page becomes a slide. Photos and videos (MP4) can be added there too, and they stay on the laptop.'),
   ('Can we change the font, colors and background?','Yes, in Look: font, size, color, shadow, outline, capital letters, alignment and position, backgrounds from the list or your own picture or video, and the change between slides (fade, cut or slide).'),
-  ('We livestream the service. Can the lyrics go on the camera picture in OBS or vMix?','Yes, and the church TV keeps its normal look. Click 🎥 Livestream. Copy the link into an OBS Browser source (1920 × 1080) for see-through lyrics, or open the green livestream window and capture it with a Chroma Key filter (works offline). Only the words go to the stream; Black and hiding the words clear it too. See <a href="/guides/en/awitan-livestream-worship/#obs">the livestream guide</a>.'),
+  ('A song’s lines break badly on the TV. Can I fix it?','Yes. Open the song and click Edit slides. Click between two words to start a new line there, ⤴ joins a line to the one above, click between two lines to start a new slide, and A− A+ make a slide smaller or bigger. It changes only how the TV shows the song on that laptop; Automatic goes back to normal, and the song in Awitan stays the same.'),
+  ('We livestream the service. Can the lyrics go on the camera picture in OBS or vMix?','Yes, and the church TV keeps its normal look. Click 🎥 Livestream. Copy the link into an OBS Browser source (1920 × 1080) for see-through lyrics, or open the green livestream window and capture it with a Chroma Key filter (works offline). Only the words go to the stream, in their own look (one or two lines, top or bottom, band); Black and hiding the words clear it too. See <a href="/guides/en/obs-lyrics-overlay/">Lyrics over the camera in OBS</a>.'),
   ('Which keys and clickers work?','→, Space and Page Down go forward; ← and Page Up go back. B shows a black screen, H hides the words, L shows the logo screen, C goes to the chorus, and 1 to 9 jump to a part. Most presentation clickers send these keys.'),
  ]),
 ]
@@ -594,12 +794,15 @@ P_FIL=[
   ('Ano ang kailangan para gamitin ang Awitan Presenter?','Laptop na nakakabit sa TV o projector gamit ang HDMI cable, at Chrome, Edge o Safari. Walang ii-install at walang sign-up. Sa Windows, pindutin ang Win + P at piliin ang Extend; sa Mac, huwag i-mirror ang displays.'),
   ('Kailangan ba ng Awitan para magamit ang Presenter?','Para sa songs, oo: galing sa Awitan ang songs at lineups. Kahit walang songs, kaya pa ring ilabas ng Presenter ang Bible verses, announcements, countdown, scrolling notice, pictures, videos at PDF slides.'),
   ('Paano ikakabit ang Presenter sa team namin?','Sa Awitan, buksan ang Team tab at kopyahin ang link sa ilalim ng “Lyrics sa TV ng church”, tapos buksan ito sa laptop ng church. O kaya, sa Presenter, piliin ang “+ Magdagdag ng team library…” sa kaliwang itaas at i-paste ang team link.'),
+  ('Aling team link ang gagamitin ng laptop ng church? Puwede ko bang i-share ang Presenter link namin?','Gamitin ang worship team link: kaya nitong ipakita at ayusin ang lineups pero hindi nito mababago ang team settings o links. Ang “Presenter link” sa Awitan ay may key ng device na kinopyahan, kaya kung galing ito sa phone ng editor, editor link ito. I-share lang sa mga pinagkakatiwalaan. Sa members, lineup link o QR code. Tingnan ang <a href="/guides/awitan-team-links/#tatlo">iisang links sa tatlong app</a>.'),
+  ('Puwede bang magdagdag ng bagong song ang media volunteer sa Presenter?','Hindi pa. Sa Awitan dinadagdag ang songs at lumalabas sa Presenter sa loob ng ilang segundo. Sa Presenter, puwedeng maghanap ng songs, magpakita ng song na wala sa lineup, at magdagdag, maglipat o mag-alis sa lineup.'),
   ('Puwede ba itong gamitin nang walang team, sa iisang laptop?','Oo. Kung nasa Awitan sa parehong laptop ang songs, piliin ang “Ang laptop na ito (Awitan)” sa kaliwang itaas. Kailangan ng team para sa live updates mula sa ibang phones.'),
   ('Gumagana ba ito kahit walang internet?','Oo, basta nabuksan na ito nang may internet sa laptop na iyon. Nakatago sa laptop ang songs ng team, pati ang media files. Papasok ang updates ng worship team pagbalik ng internet.'),
  ]),
  ('Habang nagse-service','service',[
   ('Paano ilalabas ang lyrics sa TV?','I-click ang “Buksan ang TV screen” at ilipat ang window sa TV (kaya itong gawin ng Chrome at Edge para sa iyo). I-click ang kanta sa lineup, tapos i-click ang slide. Gamitin ang arrow keys o clicker; sa huling slide, ang Susunod ay pupunta sa susunod na kanta.'),
   ('Paano kung binago ng song leader ang isang salita o ang order habang nagse-service?','Papasok ang pagbabago sa loob ng ilang segundo, kahit sa slide na nasa TV. Mananatili ang TV sa parehong bahagi ng kanta.'),
+  ('Paano aalisin agad ang lahat sa TV?','I-click ang Stop (o pindutin ang X). Mawawala sa TV ang words, video at picture at background na lang ang matitira. Titigil ang pagsunod ng phones, at mawawala rin sa livestream. Mag-click ng kahit anong slide para mag-live ulit.'),
   ('Paano sasabay ang members sa phones nila?','I-click ang 📱 Phones para sa lineup link at QR code nito, at ilabas ang QR code sa TV kung gusto mo. Kapag binuksan ang 📱 Phones, naka-on na rin ang “Sumunod ang phones sa TV”: iha-highlight ng phones ang bahaging nasa TV, sa songs at sa sermon slides. Sa TV lang lumalabas ang Bible verses, announcements at media.'),
   ('Paano ilalabas ang sermon slides?','Ipinapadala ito ng pastor mula sa Pangaral papunta sa lineup. Lalabas ito bilang “📖” at ang pamagat ng sermon, sa pagitan ng songs. I-click ito gaya ng kanta. Kapag ipinadala ulit ng pastor pagkatapos mag-ayos, kusang papasok ang bagong slides.'),
   ('Puwede bang kapareho ng songs ang itsura ng sermon slides?','Oo. Buksan ang Itsura › Sermon slides at piliin ang “Kapareho ng itsura ng songs”. Kapag Ibaba (livestream) ang position, laging itsura ng songs ang gamit ng sermon slides.'),
@@ -608,7 +811,8 @@ P_FIL=[
  ('Slides, media at itsura','media',[
   ('Puwede bang ilabas ang PowerPoint o Canva presentation?','I-save muna ito bilang PDF, tapos idagdag ang PDF sa Media tab. Magiging slide ang bawat page. Puwede ring magdagdag doon ng photos at videos (MP4), at nakatago sila sa laptop.'),
   ('Puwede bang palitan ang font, kulay at background?','Oo, sa Itsura: font, laki, kulay, shadow, outline, capital letters, ayos at position, backgrounds mula sa listahan o sariling picture o video, at ang palit sa pagitan ng slides (fade, cut o slide).'),
-  ('Nagla-livestream kami. Puwede bang ilagay ang lyrics sa camera sa OBS o vMix?','Oo, at hindi nagbabago ang itsura ng TV ng church. I-click ang 🎥 Livestream. Kopyahin ang link papunta sa OBS Browser source (1920 × 1080) para sa see-through na lyrics, o buksan ang green na livestream window at i-capture ito na may Chroma Key filter (gumagana offline). Words lang ang napupunta sa stream; nawawala rin ito kapag Black o itinago ang words. Tingnan ang <a href="/guides/awitan-livestream-worship/#obs">gabay sa livestream</a>.'),
+  ('Pangit ang hati ng lines ng isang song sa TV. Maaayos ko ba?','Oo. Buksan ang song at i-click ang Ayusin ang slides. I-click ang pagitan ng dalawang salita para sa bagong line, isinasama ng ⤴ ang line sa nasa itaas, i-click ang pagitan ng dalawang line para sa bagong slide, at pinapaliit o pinapalaki ng A− A+ ang slide. Itsura lang sa TV ng laptop na iyon ang nagbabago; ibinabalik ng Automatic sa dati, at hindi nababago ang song sa Awitan.'),
+  ('Nagla-livestream kami. Puwede bang ilagay ang lyrics sa camera sa OBS o vMix?','Oo, at hindi nagbabago ang itsura ng TV ng church. I-click ang 🎥 Livestream. Kopyahin ang link papunta sa OBS Browser source (1920 × 1080) para sa see-through na lyrics, o buksan ang green na livestream window at i-capture ito na may Chroma Key filter (gumagana offline). Words lang ang napupunta sa stream, sa sariling itsura (isa o dalawang line, itaas o ibaba, band); nawawala rin ito kapag Black o itinago ang words. Tingnan ang <a href="/guides/obs-lyrics-overlay/">Lyrics sa ibabaw ng camera sa OBS</a>.'),
   ('Anong keys at clickers ang gumagana?','Pasulong ang →, Space at Page Down; pabalik ang ← at Page Up. Black screen ang B, itinatago ng H ang lyrics, logo screen ang L, pumupunta sa chorus ang C, at tumatalon sa bahagi ng kanta ang 1 hanggang 9. Ito rin ang keys na ipinapadala ng karamihan ng presentation clickers.'),
  ]),
 ]
@@ -641,9 +845,11 @@ G_EN=[
  ('Showing the slides','show',[
   ('How do I show the slides on the TV?','With a laptop connected to the TV, tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from the Pangaral page or with a clicker. You can also download PowerPoint or PDF.'),
   ('Does it work without internet?','Yes, after it was opened once with internet on that device. Tap “Save all 3 Bibles for offline” so every version is ready.'),
+  ('Can I install Pangaral on my phone or laptop?','Yes, from the browser, with no app store: Install as an app in step 4, or Add to Home Screen in Safari. Open it in Chrome or Safari, not inside Messenger. See <a href="/guides/en/install-apps/">How to install the apps</a>.'),
  ]),
  ('With Awitan and Awitan Presenter','together',[
   ('How do the slides get into the worship team’s lineup?','The device needs to be on your church’s Awitan team: open the team link in Awitan once on it. Then tap “Send to Awitan Presenter”, pick the team and the lineup, and tap “Send to the lineup”. The slides appear between the songs in Awitan and in the Presenter.'),
+  ('Pangaral says this device has not joined a worship team.','Paste the team link right below that message, under “Or paste the team link here”, and tap Join. You can also open the team link in Awitan once on the same browser. On Pangaral installed on an iPhone, pasting is the only way, because the installed app keeps its own storage.'),
   ('I fixed a typo after sending. Do I send again?','Yes. Sending again replaces the slides in the same place in the lineup, and the Presenter shows the new ones within seconds, even if they are on the TV.'),
   ('I started the slides on my laptop and fixed them on my phone. Will there be two sermons?','No, if you choose to replace. When the lineup already has sermon slides made on another device, Pangaral asks whether to replace them or add these as another sermon. A new sermon file, or tapping Clear, starts new slides, so last week’s slides are never changed by mistake.'),
   ('Can members read the verses on their phones?','Yes. In Awitan’s Start worship and in the lineup link, the sermon shows between the songs as easy-to-read text with the verse references. When “Phones follow the TV” is on in the Presenter’s 📱 Phones, the phones highlight the slide on the TV.'),
@@ -661,9 +867,11 @@ G_FIL=[
  ('Pagpapakita ng slides','show',[
   ('Paano ilalabas ang slides sa TV?','Sa laptop na nakakabit sa TV, i-tap ang “TV screen”, i-drag ang bagong window sa TV at gawing full screen. Kontrolin ang slides mula sa Pangaral page o gamit ang clicker. Puwede ring i-download bilang PowerPoint o PDF.'),
   ('Gumagana ba kahit walang internet?','Oo, pagkatapos itong mabuksan nang isang beses nang may internet sa device na iyon. I-tap ang “I-save ang 3 Bible para sa offline” para handa ang bawat version.'),
+  ('Puwede bang i-install ang Pangaral sa phone o laptop ko?','Oo, mula sa browser, walang app store: I-install bilang app sa step 4, o Add to Home Screen sa Safari. Buksan ito sa Chrome o Safari, hindi sa loob ng Messenger. Tingnan ang <a href="/guides/install-apps/">Paano i-install ang apps</a>.'),
  ]),
  ('Kasama ang Awitan at Awitan Presenter','together',[
   ('Paano papasok ang slides sa lineup ng worship team?','Kailangang kasali ang device sa team ng church ninyo sa Awitan: buksan nang isang beses dito ang team link sa Awitan. Pagkatapos, i-tap ang “Ipadala sa Awitan Presenter”, piliin ang team at lineup, at i-tap ang “Ipadala sa lineup”. Lalabas ang slides sa pagitan ng songs sa Awitan at sa Presenter.'),
+  ('Sinasabi ng Pangaral na hindi pa sumasali sa worship team ang device na ito.','I-paste ang team link sa ilalim mismo ng mensaheng iyon, sa “O i-paste dito ang team link”, at i-tap ang Sumali. Puwede ring buksan nang isang beses ang team link sa Awitan sa parehong browser. Sa Pangaral na naka-install sa iPhone, pag-paste lang ang paraan, dahil may sariling storage ang naka-install na app.'),
   ('May inayos akong typo pagkatapos magpadala. Ipapadala ko ba ulit?','Oo. Papalitan ng bagong padala ang slides sa parehong puwesto sa lineup, at ilalabas ng Presenter ang bago sa loob ng ilang segundo, kahit nasa TV na ito.'),
   ('Sinimulan ko sa laptop at inayos sa phone. Magiging dalawa ba ang sermon?','Hindi, kung pipiliin mong palitan. Kapag may sermon slides na ang lineup na ginawa sa ibang device, itatanong ng Pangaral kung papalitan ito o idadagdag bilang isa pang sermon. Ang bagong sermon file, o ang pag-tap sa Clear, ay nagsisimula ng bagong slides, kaya hindi mababago nang di-sinasadya ang slides noong nakaraang linggo.'),
   ('Mababasa ba ng members ang verses sa phones nila?','Oo. Sa Simulan ang worship ng Awitan at sa lineup link, lumalabas ang sermon sa pagitan ng songs bilang madaling basahing text kasama ang verse references. Kapag naka-on ang “Sumunod ang phones sa TV” sa 📱 Phones ng Presenter, iha-highlight ng phones ang slide na nasa TV.'),

@@ -412,7 +412,7 @@ for page in sorted(__import__('glob').glob('**/index.html', recursive=True)):
     if nh != hp: open(page, 'w', encoding='utf-8').write(nh)
 
 # share images: Awitan pages use the Awitan card, Presenter pages the Presenter card (not the Certificate Maker's)
-OGMAP = [(('presenter', 'church-tv-lyrics', 'quelea-openlp-alternative'), '/presenter/og.png'),
+OGMAP = [(('presenter', 'church-tv-lyrics', 'quelea-openlp-alternative', 'obs-lyrics-overlay'), '/presenter/og.png'),
          (('awitan', 'songs/', 'lyrics-and-chords-app', 'how-to-transpose-chords', 'worship-without-tv'), '/songs/og.png')]
 for page in sorted(__import__('glob').glob('**/index.html', recursive=True)):
     if page.startswith(('tools/', 'node_modules/')): continue
@@ -434,7 +434,7 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     + f'  <url><loc>{B}/templates/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/genesis/</loc><lastmod>{TODAY}</lastmod></url>\n'
-    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['install-apps/', 'en/install-apps/', 'which-app/', 'en/which-app/', 'worship-service-suite/', 'en/worship-service-suite/', 'whats-new/', 'en/whats-new/', 'awitan-presenter-faq/', 'en/awitan-presenter-faq/', 'pangaral-faq/', 'en/pangaral-faq/', 'worship-workflows/', 'en/worship-workflows/'] + ['', 'church-christmas-raffle/', 'certificate-wording/', 'online-registration/', 'sermon-verse-slides/', 'lyrics-and-chords-app/', 'how-to-transpose-chords/', 'worship-without-tv/', 'awitan-team/', 'awitan-team-setup/', 'awitan-team-links/', 'awitan-faq/', 'en/awitan-faq/', 'en/awitan-team-links/', 'awitan-lineup-sync/', 'awitan-livestream-worship/', 'en/awitan-team/', 'en/awitan-team-setup/', 'en/awitan-lineup-sync/', 'en/awitan-livestream-worship/', 'en/worship-without-tv/', 'church-tv-lyrics/', 'awitan-presenter/', 'quelea-openlp-alternative/', 'en/church-tv-lyrics/', 'en/awitan-presenter/', 'en/quelea-openlp-alternative/'])
+    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['obs-lyrics-overlay/', 'en/obs-lyrics-overlay/', 'install-apps/', 'en/install-apps/', 'which-app/', 'en/which-app/', 'worship-service-suite/', 'en/worship-service-suite/', 'whats-new/', 'en/whats-new/', 'awitan-presenter-faq/', 'en/awitan-presenter-faq/', 'pangaral-faq/', 'en/pangaral-faq/', 'worship-workflows/', 'en/worship-workflows/'] + ['', 'church-christmas-raffle/', 'certificate-wording/', 'online-registration/', 'sermon-verse-slides/', 'lyrics-and-chords-app/', 'how-to-transpose-chords/', 'worship-without-tv/', 'awitan-team/', 'awitan-team-setup/', 'awitan-team-links/', 'awitan-faq/', 'en/awitan-faq/', 'en/awitan-team-links/', 'awitan-lineup-sync/', 'awitan-livestream-worship/', 'en/awitan-team/', 'en/awitan-team-setup/', 'en/awitan-lineup-sync/', 'en/awitan-livestream-worship/', 'en/worship-without-tv/', 'church-tv-lyrics/', 'awitan-presenter/', 'quelea-openlp-alternative/', 'en/church-tv-lyrics/', 'en/awitan-presenter/', 'en/quelea-openlp-alternative/'])
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)

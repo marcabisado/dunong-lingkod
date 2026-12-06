@@ -110,7 +110,7 @@ page('church-tv-lyrics',
 <li>Bawat kanta nasilip na, at typos naipaalam sa song leader</li>
 <li>Countdown o logo screen bago ang service</li>
 </ul>''',
- [('Kailangan bang i-install ang Awitan Presenter?','Hindi. Bubuksan lang ito sa Chrome o Edge. Puwede itong i-install bilang app mula sa browser para bumukas na parang program, kahit walang internet.'),
+ [('Kailangan bang i-install ang Awitan Presenter?','Hindi. Bubuksan lang ito sa Chrome o Edge. Puwede itong i-install bilang app mula sa browser para bumukas na parang program, kahit walang internet. Tingnan ang <a href="/guides/install-apps/#computer">Paano i-install ang apps</a>.'),
   ('Puwede ba sa Mac o Chromebook?','Oo, basta Chrome o Edge ang browser. Sa Safari at Firefox, gumagana rin ang karamihan, pero hindi kayang ilagay nang kusa ang TV window sa TV, kaya i-drag ito nang manual.'),
   ('Puwede ba kahit walang HDMI ang lumang projector?','Oo. Gumamit ng HDMI to VGA adapter. Para sa projector na VGA lang, piliin ang resolution na 1024×768 o 1280×800 sa display settings kung malabo ang text.'),
   ('Paano kung isa lang ang screen namin (Mirror)?','Buksan ang TV screen at gawing full screen. Makikita ng lahat ang lyrics, at gumagana ang arrow keys at clicker. Pindutin ang Esc kapag kailangang bumalik sa controls, habang naka-Black screen (B) para hindi makita ng congregation.'),
@@ -208,7 +208,7 @@ page('church-tv-lyrics',
 <li>Every song checked, typos reported to the song leader</li>
 <li>Countdown or logo screen before the service</li>
 </ul>''',
- [('Do I need to install Awitan Presenter?','No. Open it in Chrome or Edge. You can install it as an app from the browser so it opens like a program, even without internet.'),
+ [('Do I need to install Awitan Presenter?','No. Open it in Chrome or Edge. You can install it as an app from the browser so it opens like a program, even without internet. See <a href="/guides/en/install-apps/#computer">How to install the apps</a>.'),
   ('Does it work on a Mac or Chromebook?','Yes, in Chrome or Edge. Most of it also works in Safari and Firefox, but they cannot move the TV window to the TV by themselves, so drag it there.'),
   ('Does it work with an old projector without HDMI?','Yes. Use an HDMI to VGA adapter. For a VGA-only projector, choose 1024×768 or 1280×800 in the display settings if the text looks blurry.'),
   ('What if we only have one screen (Mirror)?','Open the TV screen and make it full screen. Everyone sees the lyrics, and the arrow keys and clicker still work. Press Esc when you need the controls, ideally with the screen on Black (B) so the congregation does not see the laptop.'),
@@ -284,6 +284,10 @@ page('awitan-presenter',
 <div><span class="i">📖</span><b>Bible verses</b><p>I-type ang Juan 3:16 o John 3:16-18. May KJV, Berean Standard Bible at Ang Biblia 1905.</p></div>
 <div><span class="i">🗒</span><b>Sermon slides</b><p>Nasa lineup kasama ng songs ang slides mula sa Pangaral, at lumalabas ito kung paano ito ginawa ng pastor.</p></div>
 <div><span class="i">⏱</span><b>Countdown at notices</b><p>Countdown bago ang service, announcement slides, pictures, at text na tumatakbo sa ibaba ng screen.</p></div>
+<div><span class="i">🎥</span><b>Lyrics sa livestream</b><p>Words sa ibaba ng camera sa OBS o vMix, kasabay ng TV, may sariling itsura. <a href="/guides/obs-lyrics-overlay/">Paano</a>.</p></div>
+<div><span class="i">✂️</span><b>Ayusin ang slides</b><p>Bagong line sa pagitan ng kahit anong salita, isama ang line sa itaas, bagong slide, at A− A+ para sa laki. Para sa TV lang ng laptop na iyon.</p></div>
+<div><span class="i">⏹</span><b>Stop</b><p>Isang click (o X) para alisin ang lahat sa TV, ihinto ang video at ang pagsunod ng phones.</p></div>
+<div><span class="i">🖼</span><b>Media</b><p>PDF slides mula sa PowerPoint o Canva, pictures at videos na may tunog, nakatago sa laptop.</p></div>
 </div>
 {CTA.format('Libre at walang sign-up. Gamitin kasama ang team library ninyo sa Awitan.')}''',
  [('Kailangan bang may Team sa Awitan?','Para sa live sync mula sa phone ng song leader, oo. Kung iisang laptop lang ang gamit, puwede ring basahin ng Presenter ang Awitan library na nasa laptop na iyon, kahit walang Team.'),
@@ -358,6 +362,10 @@ page('awitan-presenter',
 <div><span class="i">📖</span><b>Bible verses</b><p>Type John 3:16 or Juan 3:16-18. KJV, Berean Standard Bible and Ang Biblia 1905 are built in.</p></div>
 <div><span class="i">🗒</span><b>Sermon slides</b><p>Slides from Pangaral sit in the lineup with the songs and show exactly as the pastor made them.</p></div>
 <div><span class="i">⏱</span><b>Countdown and notices</b><p>A countdown before the service, announcement slides, pictures, and text that scrolls along the bottom of the screen.</p></div>
+<div><span class="i">🎥</span><b>Lyrics on the livestream</b><p>Words low on the camera picture in OBS or vMix, in step with the TV, with their own look. <a href="/guides/en/obs-lyrics-overlay/">How</a>.</p></div>
+<div><span class="i">✂️</span><b>Edit slides</b><p>A new line between any two words, join a line to the one above, a new slide, and A− A+ for size. For that laptop's TV only.</p></div>
+<div><span class="i">⏹</span><b>Stop</b><p>One click (or X) takes everything off the TV and stops the video and the phones following.</p></div>
+<div><span class="i">🖼</span><b>Media</b><p>PDF slides from PowerPoint or Canva, pictures and videos with sound, kept on the laptop.</p></div>
 </div>
 {CTAE.format('Free with no sign-up. Use it with your team library in Awitan.')}''',
  [('Do we need a Team in Awitan?','For live sync from the song leader\'s phone, yes. If only one laptop is used, the Presenter can also read the Awitan library on that laptop, without a Team.'),

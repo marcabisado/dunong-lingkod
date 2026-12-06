@@ -119,7 +119,7 @@ def S(EN):
     ('o','Cell group phones','Lyrics, no TV','Groups without a TV worship with phones only, using the same church song library.','worship-without-tv')],
    [('o','Church TV','Lyrics and verses','Lyrics, sermon slides, Bible verses, announcements and media.','church-tv-lyrics'),
     ('o','Stage screen','Chords for the band','On a second monitor facing the band: the chords in the lineup’s key, the next part, a clock, and messages like “Repeat chorus”.','awitan-presenter-faq'),
-    ('o','Livestream','Words at the bottom','In Look, set Where to Bottom (livestream). Songs and sermon slides sit low over the camera picture.','awitan-livestream-worship')]]),
+    ('o','Livestream','Words over the camera','Click 🎥 Livestream and add the link to OBS as a Browser source. Songs, verses and sermon points sit low over the camera picture, in step with the TV.','obs-lyrics-overlay')]]),
  ]
     return [
  ('s1','1. Cell group na phones lang ang gamit','Halimbawa: ang leader ng Parañaque small group papunta sa members',['aw'],
@@ -174,7 +174,7 @@ def S(EN):
     ('o','Phones ng cell groups','Lyrics, walang TV','Nagwo-worship gamit lang ang phones ang mga grupong walang TV, mula sa parehong song library ng church.','worship-without-tv')],
    [('o','TV ng church','Lyrics at verses','Lyrics, sermon slides, Bible verses, announcements at media.','church-tv-lyrics'),
     ('o','Stage screen','Chords para sa band','Sa pangalawang monitor na nakaharap sa band: chords sa key ng lineup, ang susunod na bahagi, orasan, at messages gaya ng “Ulitin ang chorus”.','awitan-presenter-faq'),
-    ('o','Livestream','Lyrics sa ibaba','Sa Itsura, gawing Ibaba (livestream) ang Saan. Nasa ibaba ng kuha ng camera ang songs at sermon slides.','awitan-livestream-worship')]]),
+    ('o','Livestream','Words sa camera','I-click ang 🎥 Livestream at idagdag ang link sa OBS bilang Browser source. Nasa ibaba ng kuha ng camera ang songs, verses at sermon points, kasabay ng TV.','obs-lyrics-overlay')]]),
  ]
 
 def body(EN):
