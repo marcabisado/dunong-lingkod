@@ -26,6 +26,7 @@
      GET    /api/lib.csv                                      -> the library as a spreadsheet (CSV). ?sheet=1 writes line breaks as ⏎
                                                                  for =ARRAYFORMULA(SUBSTITUTE(IMPORTDATA(url&"?sheet=1"),"⏎",CHAR(10))) in Google Sheets
      GET    /api/gsheet?id=ID&gid=GID                         -> CSV of a Google Sheet shared as "anyone with the link"
+     GET    /api/stats                                        -> totals and database size (no lyrics, no names), for usage checks
      GET    /api/gdoc?id=DOCID                                -> .docx bytes    a Google Doc shared as "anyone with the link"
    Curators: set the Worker variable CURATOR_TEAMS to one or more team IDs (comma between them).
    Library rights: pd (public domain), own (the church's own song), permission (the writer allows it), details (no lyrics kept).
@@ -150,6 +151,29 @@ export default {
         const buf = await r.arrayBuffer();
         if (buf.byteLength > 8e6) return fail(req, 'This document is too big.', 413);
         return new Response(buf, { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ...cors(req) } });
+      }
+
+      /* usage numbers for the weekly check: totals only, kept for 10 minutes */
+      if (p[1] === 'stats' && req.method === 'GET') {
+        if (!globalThis.__stats || Date.now() - globalThis.__stats.t > 600e3) {
+          const now = Date.now(), week = (now - 7 * 864e5) * 1000;
+          const size = (await db.prepare('SELECT 1').run()).meta.size_after || 0;
+          const [teams, songs, sets, lib, shares, files, active, reports] = await db.batch([
+            db.prepare('SELECT COUNT(*) n FROM teams'),
+            db.prepare("SELECT COUNT(*) n FROM items WHERE kind = 'song' AND deleted = 0"),
+            db.prepare("SELECT COUNT(*) n FROM items WHERE kind = 'set' AND deleted = 0"),
+            db.prepare('SELECT COUNT(*) n FROM lib'),
+            db.prepare('SELECT COUNT(*) n FROM shares'),
+            db.prepare('SELECT COUNT(*) n, COALESCE(SUM(LENGTH(data)), 0) b FROM files'),
+            db.prepare('SELECT COUNT(DISTINCT team) n FROM items WHERE seq > ?').bind(week),
+            db.prepare('SELECT COUNT(*) n FROM reports')
+          ]);
+          const v = r => (r.results[0] || {}).n || 0;
+          globalThis.__stats = { t: now, body: { checked: new Date(now).toISOString(), databaseMB: +(size / 1048576).toFixed(2), freeLimitMB: 500,
+            teams: v(teams), teamsActive7d: v(active), songs: v(songs), lineups: v(sets), librarySongs: v(lib), sharedLinks: v(shares),
+            pdfPieces: v(files), pdfMB: +(((files.results[0] || {}).b || 0) / 1048576).toFixed(2), openReports: v(reports) } };
+        }
+        return json(req, globalThis.__stats.body, 200, { 'Cache-Control': 'public, max-age=600' });
       }
 
       /* reports from anyone, such as a copyright owner asking for a song to be taken down */

@@ -47,6 +47,7 @@ npx wrangler deploy
 - `rate`: at most 20 new teams per internet address per day.
 - `live`: the song and section the leader is on, per setlist link. Followers wait for a change for up to about 25 seconds per request, checking every 2 seconds, and only while the leader is leading.
 - `lib`: the public Awitan Library. Each song has a rights value: `pd` (public domain), `own` (the church's own song), `permission` (the writer allows it) or `details`. For `details`, the worker throws away the lyrics and notes and keeps only title, artist, key, tempo, tags and CCLI number. Anyone can read the library at `/api/lib`; only `CURATOR_TEAMS` can publish.
+- `/api/stats` gives totals only (teams, active teams in the last 7 days, songs, lineups, library songs, shared links, PDF size, open reports) and the database size in MB, cached for 10 minutes. A weekly scheduled check reads it.
 - `reports`: "Report a problem" messages (reason, details, optional contact, internet address), at most 30 per address a day. Curator teams read them on the Team page and can turn off any shared link.
 - `/api/lib.csv` gives the library as a spreadsheet (CSV); with `?sheet=1`, line breaks inside cells are written as ⏎ for the Google Sheet template's formula. `/api/gsheet` fetches a Google Sheet shared as "anyone with the link" as CSV so the app can import it. Nothing is stored.
 - `/api/gdoc` fetches a Google Doc that is shared as "anyone with the link" (as .docx, up to 8 MB) so the app can import it. Nothing is stored.
