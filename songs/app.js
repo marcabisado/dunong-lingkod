@@ -2,7 +2,7 @@
    Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. */
 'use strict';
 const C=window.Chords;
-const API=(window.SONGS_API||'https://songs-api.dunong.org').replace(/\/$/,'');
+const API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev').replace(/\/$/,'');
 const SITE='https://agapay.dunong.org';
 const SHEET_COPY='https://docs.google.com/spreadsheets/d/11nUgC5NSGv7rfZ6WYJwyRcE_FEZiI6-ikX3v5DQ5JBg/copy';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];

@@ -13,6 +13,8 @@
 7. **Make yourself the library curator.** In Awitan, open your team's Team & sharing page and copy the Team ID. In the worker: Settings › Variables and Secrets › Add › Type: Text, Name `CURATOR_TEAMS`, Value: your Team ID (for more than one team, put a comma between IDs). Deploy. Only songs from these teams can be published to the public Awitan Library.
 8. **Check it.** Open https://songs-api.dunong.org/ in a browser. It should show `{"ok":true,"app":"Dunong Awitan"}`.
 
+**Current address (December 2026): `https://songs-api.marc-abisado.workers.dev`** (the worker is in a Cloudflare account that does not hold the dunong.org zone, so the custom domain could not be added yet). To move to `songs-api.dunong.org`, set the worker up in the account that has dunong.org, add the custom domain, then replace the address in the files below and in the Google Sheet template's formula.
+
 That address is set in `songs/index.html` (`window.SONGS_API`) and used by `songs/live/index.html` through `core.js`'s default. If you use a different address (for example the `songs-api.<name>.workers.dev` one), change `window.SONGS_API` in `songs/index.html` and the `API` default in `songs/live/index.html` and `songs/app.js`.
 
 ## Updating the code later
