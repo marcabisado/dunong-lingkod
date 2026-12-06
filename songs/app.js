@@ -372,7 +372,10 @@ let CUR=localStorage.getItem('songs-wscur')||'local';if(!WSL.find(w=>w.id===CUR)
 const saveWSL=()=>{try{localStorage.setItem('songs-wslist',JSON.stringify(WSL));localStorage.setItem('songs-wscur',CUR)}catch(e){}};
 let D=null;/* current library: {songs, sets, files, cursor, dirty, synced} */
 const wsMeta=()=>WSL.find(w=>w.id===CUR);
-const wsName=w=>w.id==='local'?T('local'):(w.name||'Team');
+/* one person can hold two links of the same team (worship team + their small group): each is its own library, named by its role */
+const wsName=w=>{if(w.id==='local')return T('local');const n=w.name||'Team';
+  if(!w.team||WSL.filter(x=>x.team&&x.team.id===w.team.id).length<2)return n;
+  const r=w.team.role||'admin';return n+' · '+(r==='group'?(w.team.grpName||T('roleGroup')):r==='team'?T('secWorship'):T('roleAdmin').replace(/\s*\(.*\)/,''))};
 async function loadWS(){
   if(D&&D._ws)await idb.put('data',D._ws,D).catch(()=>{});
   const id=CUR;
@@ -517,6 +520,7 @@ async function sync(){
         delete D.dirty[it.kind+':'+it.id];changed=true;
       }
       D.cursor=r.cursor;if(r.name&&r.name!==w.name){w.name=r.name;saveWSL();renderHeader()}
+      {const g=w.team.role==='group'&&D.groups[w.team.grp];if(g&&g.name&&g.name!==w.team.grpName){w.team.grpName=g.name;saveWSL();renderHeader()}}
       more=r.more||Object.keys(D.dirty).some(k=>!tried.has(k));
       if(changed)rerenderSoft();
     }
@@ -582,8 +586,20 @@ function parseHash(){
 async function joinFromHash(code){
   history.replaceState(null,'',location.pathname+'#/songs');
   const [id,key]=code.split('.');if(!id||!key){render();return}
-  let w=WSL.find(x=>x.team&&x.team.id===id);
-  if(w){w.team.key=key}else{w={id:'t-'+id,name:'',team:{id,key}};WSL.push(w)}
+  const same=WSL.filter(x=>x.team&&x.team.id===id);
+  let w=same.find(x=>x.team.key===key);
+  if(!w&&same.length){
+    /* another link of a team this device already has: a renewed link replaces the old one; a link with a different role
+       (for example a small group link on a worship team member's phone) becomes its own library, so neither loses its power */
+    const who=async k=>{try{const r=await fetch(API+'/api/t/'+id+'/sync',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({since:9e15,changes:[]})});
+      if(r.status===401)return null;const j=await r.json();return {role:j.role||'admin',grp:j.grp||''}}catch(e){return undefined}};
+    const nw=await who(key);
+    if(nw===null){toast(T('badLink'));render();return}
+    for(const x of same){if(!nw)break;const old=await who(x.team.key);
+      if(old===null||(old&&old.role===nw.role&&old.grp===nw.grp)){x.team.key=key;x.team.role=nw.role;x.team.grp=nw.grp;w=x;break}}
+    if(!w){w={id:'t-'+id+'-'+key.slice(0,6),name:same[0].name||'',team:{id,key,...(nw||{})}};WSL.push(w)}
+  }
+  if(!w){w={id:'t-'+id,name:'',team:{id,key}};WSL.push(w)}
   CUR=w.id;saveWSL();await loadWS();renderHeader();render();sync();
 }
 function render(){
