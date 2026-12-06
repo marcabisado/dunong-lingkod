@@ -94,7 +94,7 @@ function draw(){
   let dt='';if(d.date){try{dt=new Date(d.date+'T00:00').toLocaleDateString(P.lang==='tl'?'fil-PH':'en-PH',{weekday:'long',month:'long',day:'numeric'})}catch(e){dt=d.date}}
   $('#hp').textContent=[d.kind==='set'&&d.team?d.team:'',dt,T('songs',d.songs.length)].filter(Boolean).join(' · ');
   const hash=location.hash.slice(1);
-  $('#acts').hidden=d.kind==='book'&&view==null;$('#addl').textContent=d.songs.length===1?T('addOne'):T('add');$('#addl').href='/songs/#add='+(hash.startsWith('d=')?hash:SID);
+  $('#acts').hidden=false;$('#addl').textContent=d.songs.length===1?T('addOne'):T('add');$('#addl').href='/songs/#add='+(hash.startsWith('d=')?hash:SID);
   $('#ft').textContent=T('terms');$('#rpt').textContent=T('rep');$('#rpt').href='/songs/#report='+(SID||'');$('#rpt').hidden=!SID;
   if(d.kind==='book'&&view==null){
     $('#chips').innerHTML='';

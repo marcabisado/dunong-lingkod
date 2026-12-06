@@ -57,7 +57,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  gdocT:'Import from Google Docs or Google Sheets',gdocP:'Tap Share and choose “Anyone with the link”, then paste the link here. Or download it (Word .docx, or Excel .xlsx / .csv for a sheet) and import that file.',gdocBtn:'Import',
  ocrLoad:'Getting the text reader ready (first time only, about 7 MB)…',ocrRun:p=>'Reading the picture… '+p+'%',ocrNote:'Read from a picture. Check the chords and words, since some may be read wrong.',
  shareSong:'Share this song',shareSongT:'Share this song',shareSongP:'Send this link to another church, a musician or your group. They can view the song and add it to their own Awitan.',
- addLink:'Add these songs to my Awitan',addT:'Add shared songs',addP:n=>'This link has '+n+' song'+(n===1?'':'s')+'. Choose the ones to add to this library.',addSet:'Also make the lineup',addBtn:'Add songs',sharedBy:t=>'Shared by '+t,
+ addLink:'Add these songs to my Awitan',addT:'Add shared songs',addP:n=>n+' song'+(n===1?'':'s')+' to add. Choose the ones you want in this library.',addSet:'Also make the lineup',addBtn:'Add songs',haveIt:'already in your songs',pickAll:'Select all',pickNone:'Select none',shareCh:'Share our songs with another church',shareChP:'Download a file with all your songs (no lineups, no team link). Send it to the other church by Messenger or email. They open Awitan › From files and choose the file, then pick which songs to add. Only share songs your church has the right to share.',shareChBtn:'Download songs for another church (.json)',shareFrom:t=>'From '+t,sharedBy:t=>'Shared by '+t,
  terms:'Terms of Use',termsAgree:'By using Awitan, your church agrees to the',termsResp:'You decide what songs to add and share, and your church is responsible for having the right to use them.',
  report:'Report a problem',reportT:'Report a problem with this song',reportP:'Tell us what is wrong. Copyright owners can ask for a song or link to be taken down.',rReason:'Reason',rCopy:'I own the copyright and want it removed',rWrong:'Wrong lyrics or chords',rOther:'Something else',rDetails:'Details',rContact:'Your email or phone (optional, so we can reply)',rSend:'Send report',rSent:'Thank you. Your report was sent.',
  reportsT:'Reports',noReports:'No reports.',rmLib:'Remove from library',offLink:'Turn off this link',rDone:'Done',openIt:'Open',
@@ -125,7 +125,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  gdocT:'Mag-import mula sa Google Docs o Google Sheets',gdocP:'I-tap ang Share at piliin ang “Anyone with the link”, tapos i-paste dito ang link. O i-download ito (Word .docx, o Excel .xlsx / .csv para sa sheet) at i-import ang file.',gdocBtn:'I-import',
  ocrLoad:'Inihahanda ang pambasa ng text (sa unang beses lang, mga 7 MB)…',ocrRun:p=>'Binabasa ang larawan… '+p+'%',ocrNote:'Binasa mula sa larawan. I-check ang chords at mga salita, dahil may ilang puwedeng mali ang basa.',
  shareSong:'I-share ang song',shareSongT:'I-share ang song na ito',shareSongP:'Ipadala ang link na ito sa ibang church, musician o grupo. Makikita nila ang song at puwede nila itong idagdag sa sarili nilang Awitan.',
- addLink:'Idagdag ang songs na ito sa Awitan ko',addT:'Magdagdag ng shared songs',addP:n=>'May '+n+' song'+(n===1?'':'s')+' sa link na ito. Piliin ang idadagdag sa library na ito.',addSet:'Gawin ding lineup',addBtn:'Idagdag ang songs',sharedBy:t=>'Ibinahagi ng '+t,
+ addLink:'Idagdag ang songs na ito sa Awitan ko',addT:'Magdagdag ng shared songs',addP:n=>'May '+n+' song'+(n===1?'':'s')+' na puwedeng idagdag. Piliin ang gusto mo sa library na ito.',addSet:'Gawin ding lineup',addBtn:'Idagdag ang songs',haveIt:'nasa songs mo na',pickAll:'Piliin lahat',pickNone:'Alisin lahat',shareCh:'I-share ang songs namin sa ibang church',shareChP:'Mag-download ng file na may lahat ng songs ninyo (walang lineups at walang team link). Ipadala ito sa ibang church sa Messenger o email. Bubuksan nila ang Awitan › From files at pipiliin ang file, tapos pipiliin nila kung aling songs ang idadagdag. I-share lang ang songs na may karapatan ang church ninyo na i-share.',shareChBtn:'I-download ang songs para sa ibang church (.json)',shareFrom:t=>'Mula sa '+t,sharedBy:t=>'Ibinahagi ng '+t,
  terms:'Terms of Use',termsAgree:'Sa paggamit ng Awitan, sumasang-ayon ang church ninyo sa',termsResp:'Kayo ang magpapasya kung anong songs ang idadagdag at ishe-share, at responsibilidad ng church ninyo na may karapatan kayong gamitin ang mga ito.',
  report:'Mag-report ng problema',reportT:'Mag-report ng problema sa song na ito',reportP:'Sabihin sa amin kung ano ang mali. Puwedeng ipatanggal ng copyright owner ang song o link.',rReason:'Dahilan',rCopy:'Ako ang may copyright at gusto kong ipatanggal ito',rWrong:'Mali ang lyrics o chords',rOther:'Iba pa',rDetails:'Detalye',rContact:'Email o phone mo (optional, para makasagot kami)',rSend:'Ipadala ang report',rSent:'Salamat. Naipadala na ang report mo.',
  reportsT:'Reports',noReports:'Walang report.',rmLib:'Alisin sa library',offLink:'Patayin ang link na ito',rDone:'Tapos na',openIt:'Buksan',
@@ -553,6 +553,7 @@ function renderHeader(){
   $$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
   document.documentElement.lang=LANG==='tl'?'fil':'en';
+  $$('[data-ab]').forEach(e=>e.hidden=e.dataset.ab!==LANG);
   setSync(syncState||'ok');
 }
 
@@ -1043,16 +1044,24 @@ async function addFromLink(code){
     if(code.startsWith('d=')){const j=JSON.parse(await inflateB64(code.slice(2)));data={kind:'set',name:j.n,date:j.d,team:'',songs:j.s.map(a=>({title:a[0],artist:a[1],key:a[2],body:a[3],setKey:a[4]||'',flow:a[5]||''}))}}
     else{const r=await fetch(API+'/api/s/'+encodeURIComponent(code.replace(/[^A-Za-z0-9]/g,'')));if(!r.ok)throw new Error(T('badLink'));data=await r.json()}
   }catch(e){toast(e.message||T('badLink'),5000);return}
+  addSongsDialog(data);
+}
+/* choose songs from a share link or a file from another church; songs you already have start unticked */
+function addSongsDialog(data){
   const songs=data.songs||[];if(!songs.length)return;
+  const nk=x=>((x.title||'')+'|'+(x.artist||'')).toLowerCase().replace(/[^\p{L}\p{N}|]+/gu,'');
+  const have=new Set(live(D.songs).map(nk));
   modal(`<h2>${T('addT')}</h2><p>${T('addP',songs.length)}</p>${data.team?`<p class="soft">${esc(T('sharedBy',data.team))}</p>`:''}
-    <ul class="pick">${songs.map((s,i)=>`<li><label><input type="checkbox" value="${i}" checked> <span>${esc(s.title)}</span> <small>${esc(s.artist||'')}</small> <b>${esc(s.setKey||s.key||'')}</b></label></li>`).join('')}</ul>
+    ${songs.length>3?`<p class="row"><button type="button" class="btn ghost sm" data-a="all">${T('pickAll')}</button><button type="button" class="btn ghost sm" data-a="none">${T('pickNone')}</button></p>`:''}
+    <ul class="pick">${songs.map((s,i)=>{const h=have.has(nk(s));return `<li><label><input type="checkbox" value="${i}"${h?'':' checked'}> <span>${esc(s.title)}</span> <small>${esc(s.artist||'')}${h?' · <i>'+T('haveIt')+'</i>':''}</small> <b>${esc(s.setKey||s.key||'')}</b></label></li>`}).join('')}</ul>
     ${data.kind==='set'&&songs.length>1?`<label class="chk"><input type="checkbox" id="mkset" checked> ${T('addSet')}${data.name?' “'+esc(data.name)+'”':''}</label>`:''}
     <p class="soft small">${T('termsResp')} <a href="/songs/terms/" target="_blank">${T('terms')}</a></p>
     <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button><button class="btn" data-a="yes">${T('addBtn')}</button></div>`,{wide:true});
   $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return}
+    if(a.dataset.a==='all'||a.dataset.a==='none'){$$('#dlg .pick input').forEach(x=>x.checked=a.dataset.a==='all');return}
     const pick=$$('#dlg .pick input:checked').map(x=>songs[+x.value]);const items=[];
-    for(const x of pick){const id=uid();D.songs[id]={id,title:x.title||'',artist:x.artist||'',key:x.key||'',capo:+x.capo||0,tempo:'',time:'',tags:'',ccli:'',flow:x.flow||'',body:x.body||'',
-      notes:data.team?T('sharedBy',data.team):'',file:'',created:now()};touch('song',id);items.push({song:id,key:x.setKey&&x.setKey!==x.key?x.setKey:'',note:x.note||''})}
+    for(const x of pick){const id=uid();D.songs[id]={id,title:x.title||'',artist:x.artist||'',key:x.key||'',capo:+x.capo||0,tempo:x.tempo||'',time:x.time||'',tags:x.tags||'',ccli:x.ccli||'',lang:x.lang||'',flow:x.flow||'',body:x.body||'',
+      notes:[x.notes||'',data.team?T('sharedBy',data.team):''].filter(Boolean).join('\n'),file:'',created:now()};touch('song',id);items.push({song:id,key:x.setKey&&x.setKey!==x.key?x.setKey:'',note:x.note||''})}
     if($('#mkset')&&$('#mkset').checked&&items.length){const sid=uid();D.sets[sid]={id:sid,name:data.name||'',date:data.date||nextSunday(),items,updated:now()};touch('set',sid);closeModal();toast(T('addedN',items.length));go('#/set/'+sid);return}
     closeModal();toast(T('addedN',items.length));render()};
 }
@@ -1311,7 +1320,8 @@ function backupDialog(){
   modal(`<h2>${T('bkT')}</h2><p>${T('bkP')}</p><label class="chk"><input type="checkbox" id="bkp"> ${T('bkPdf')}</label>
     <div class="row"><button class="btn" data-a="dl">${T('bkDl')} (.json)</button><button class="btn ghost" data-a="xlsx">${T('bkXlsx')}</button></div>
     <div class="row"><label class="btn ghost">${T('bkRestore')}<input type="file" accept=".json,.xlsx,.csv,application/json" hidden id="bkf"></label><span class="soft small">${T('bkFiles')}</span></div>
-    <p><button class="btn ghost sm" data-a="csv">${T('bkCsv')}</button> <button class="btn ghost sm" data-a="zip">${T('bkCho')}</button></p>`);
+    <p><button class="btn ghost sm" data-a="csv">${T('bkCsv')}</button> <button class="btn ghost sm" data-a="zip">${T('bkCho')}</button></p>
+    <h3>${T('shareCh')}</h3><p class="soft">${T('shareChP')} <a href="/songs/terms/" target="_blank">${T('terms')}</a></p><p><button class="btn ghost" data-a="share">${T('shareChBtn')}</button></p>`);
   $('#bkf').onchange=async e=>{const f=e.target.files[0];if(!f)return;closeModal();
     if(/\.xlsx$/i.test(f.name))sheetRows(await xlsxRows(await f.arrayBuffer()),f.name,true);else if(/\.csv$/i.test(f.name))sheetRows(parseCSV(await f.text()),f.name);else restoreFile(f)};
   $('#dlg-in').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;
@@ -1319,15 +1329,23 @@ function backupDialog(){
       if(inc)for(const f of live(D.files)){const b=await getBlob(f.id).catch(()=>null);if(b)out.files.push({...f,up:undefined,data:await blobB64(b)})}
       download('Awitan-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out),'application/json');D.lastBackup=now();persist()}
     if(a.dataset.a==='xlsx'){await exportXlsx();return}
+    if(a.dataset.a==='share'){shareChurchFile();return}
     if(a.dataset.a==='csv'){exportCSV();D.lastBackup=now();persist();return}
     if(a.dataset.a==='zip'){await loadScript('/sermon-slides/lib/jszip.min.js');const z=new JSZip();const used={};
       for(const s of live(D.songs)){let n=fileSafe(s.title);if(used[n])n+=' '+(++used[n]);else used[n]=1;z.file(n+'.cho',toChoFile(s))}
       download('Awitan-ChordPro.zip',await z.generateAsync({type:'blob'}))}};
 }
+/* a file another church can open in From files: songs only, nothing about the team */
+function shareChurchFile(){
+  const w=wsMeta();const from=w.team?(w.name||''):'';
+  const songs=live(D.songs).filter(x=>x.body||x.title).map(x=>({title:x.title||'',artist:x.artist||'',key:x.key||'',capo:x.capo||0,tempo:x.tempo||'',time:x.time||'',tags:x.tags||'',ccli:x.ccli||'',lang:x.lang||'',flow:x.flow||'',notes:x.notes||'',body:x.body||''}));
+  download('Awitan songs'+(from?' - '+fileSafe(from):'')+'.json',JSON.stringify({app:'dunong-lyrics-chords',kind:'share',v:1,from,exported:new Date().toISOString(),songs}),'application/json');
+}
 function blobB64(b){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.readAsDataURL(b)})}
 async function restoreFile(f){
   let j;try{j=JSON.parse(await f.text())}catch(e){toast('Not a backup file');return}
   if(j.app!=='dunong-lyrics-chords'){toast('Not a backup file');return}
+  if(j.kind==='share'){addSongsDialog({kind:'share',team:j.from||'',songs:j.songs||[]});return}
   if(!await ask(T('restoreQ',(j.songs||[]).length,(j.sets||[]).length)))return;
   let n=0;
   for(const s of j.songs||[]){const l=D.songs[s.id];if(!l||l.deleted||(s.updated||0)>(l.updated||0)){D.songs[s.id]={...s,updated:now()};delete D.songs[s.id].deleted;D.dirty['song:'+s.id]=1;n++}}
@@ -1425,7 +1443,7 @@ document.addEventListener('click',e=>{
   if(g==='settings'){closeMenus();settingsDialog()}
   if(g==='mode'){closeMenus();P.mode=simple()?'full':'simple';saveP();TOOLSOPEN=false;renderHeader();render();toast(simple()?T('simple'):T('full2'))}
   if(g==='setup'){closeMenus();setupWizard()}
-  if(g==='langt'){closeMenus();setLang(LANG==='tl'?'en':'tl')}if(g==='backup'){closeMenus();backupDialog()}
+  if(g==='langt'){closeMenus();setLang(LANG==='tl'?'en':'tl')}if(g==='backup'){closeMenus();backupDialog()}if(g==='sharech'){closeMenus();backupDialog();setTimeout(()=>{const h=$$('#dlg h3').pop();h&&h.scrollIntoView({block:'start'})},50)}
   if(g==='lang')setLang(b.dataset.lang);
   if(g==='welcome'){}
 });
