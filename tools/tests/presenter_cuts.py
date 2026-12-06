@@ -17,7 +17,8 @@ song = {'id': 'c1', 'title': 'Cut Song', 'key': 'C', 'flow': 'V1 C V1 C', 'body'
 api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [
     {'kind': 'song', 'id': 'c1', 'data': song, 'updated': now},
     {'kind': 'song', 'id': 'c2', 'data': {'id': 'c2', 'title': 'Second', 'key': 'G', 'body': 'Verse:\nSecond song line'}, 'updated': now},
-    {'kind': 'set', 'id': 'set1', 'data': {'id': 'set1', 'name': 'Sunday', 'date': today, 'items': [{'song': 'c1'}, {'song': 'c2'}]}, 'updated': now}]})
+    {'kind': 'song', 'id': 'c3', 'data': {'id': 'c3', 'title': 'Long Lines', 'key': 'D', 'body': 'Verse:\nYou are the way the truth and the life we live by your word\nYour mercy never fails me all my days I will sing of your goodness\nWhen the oceans rise and thunders roar I will soar with you above the storm\nFather you are king over the flood and I will be still and know you are God'}, 'updated': now},
+    {'kind': 'set', 'id': 'set1', 'data': {'id': 'set1', 'name': 'Sunday', 'date': today, 'items': [{'song': 'c1'}, {'song': 'c2'}, {'song': 'c3'}]}, 'updated': now}]})
 
 with sync_playwright() as pw:
     br = pw.chromium.launch(**({'executable_path': CHROME} if CHROME else {}))
@@ -136,6 +137,16 @@ with sync_playwright() as pw:
         check('Next slide: the exact copy moves with it', M.locator('#lv .tvt').count() == 1 and M.locator('#lv .sl.cur .tvt').count() == 1)
         M.click('#editCuts'); M.click('#cutReset'); M.click('#cutDone'); M.wait_for_timeout(300)
     step('lines', lines)
+
+    def two_lines():
+        M.click('#lookBtn'); M.wait_for_timeout(300); M.select_option('#lpp', '2'); M.wait_for_timeout(400); M.click('#dlg', position={'x': 5, 'y': 5}); M.wait_for_timeout(200)
+        M.locator('#lineup li[data-i="2"] [data-go]').click(); M.wait_for_timeout(900)
+        info = T.evaluate("""(()=>{const l=[...document.querySelectorAll('.aw-layer')].pop();const tx=l.querySelector('.aw-txt');const lh=parseFloat(getComputedStyle(tx).lineHeight)||parseFloat(tx.style.fontSize)*1.2;
+          const rows=[...tx.childNodes].length;return {ws:tx.style.whiteSpace,fs:parseFloat(tx.style.fontSize),rows:Math.round(tx.getBoundingClientRect().height/lh),H:innerHeight}})()""")
+        check('2 lines per slide: two long lyric lines stay two rows on the TV', info['ws'] == 'nowrap' and info['rows'] <= 2, info)
+        check('...and the words are still big enough to read', info['fs'] >= info['H'] * 0.042, info)
+        M.click('#lookBtn'); M.wait_for_timeout(300); M.select_option('#lpp', '4'); M.wait_for_timeout(300); M.click('#dlg', position={'x': 5, 'y': 5})
+    step('two lines', two_lines)
 
     def stage_chords():
         now2 = int(time.time() * 1000)

@@ -184,8 +184,11 @@ function drawScreen(root,S,opt){
     const holder=doc.createElement('div');holder.style.cssText=`position:absolute;left:0;top:0;visibility:hidden;overflow:hidden;width:${bw}px;height:${bh}px`;
     const probe=tx.cloneNode(true);probe.style.width='fit-content';probe.style.maxWidth=bw+'px';holder.appendChild(probe);sc.appendChild(holder);
     const max=base*(slide.kind==='bible'?0.82:slide.small?0.32:1)*(slide.size?slide.size/100:1);let fs;
-    /* songs: keep each line whole when it can still be read from the back; otherwise let long lines wrap */
-    if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);if(fs>=max*0.6||slide.rows)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
+    /* songs: one lyric line = one row on the screen, so "2 lines per slide" really shows 2 lines.
+       A line wraps only when keeping it whole would make the words too small to read from the back
+       (under about 1/24 of the screen height, or under half the normal size) */
+    if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);
+      if(fs>=Math.min(max*0.5,H*0.042)||slide.rows)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
     else fs=fit(probe,holder,max,12);
     holder.remove();tx.style.fontSize=fs+'px';if(foot)lay.style.paddingBottom=(H*0.075+W*0.02)+'px'}}
   if(mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}
