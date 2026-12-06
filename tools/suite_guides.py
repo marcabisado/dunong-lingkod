@@ -14,11 +14,11 @@ U=lambda t:f'<span class="ui">{t}</span>'
 
 def links(EN):
     if EN:
-        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
+        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
            ('/guides/en/awitan-faq/','Awitan FAQ'),('/guides/en/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/en/pangaral-faq/','Pangaral FAQ'),
            ('/guides/en/awitan-team-setup/','Start a Team in Awitan'),('/guides/en/awitan-presenter/','Lyrics on the TV, live from the lineup'),('/guides/en/sermon-verse-slides/','Bible verse slides for the Sunday service')]
         return '<aside class="series" aria-label="Guides"><b>📦 Worship Service Suite guides</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
-    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
+    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
        ('/guides/awitan-faq/','Awitan FAQ'),('/guides/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/pangaral-faq/','Pangaral FAQ'),
        ('/guides/awitan-team-setup/','Paano gumawa ng Team sa Awitan'),('/guides/awitan-presenter/','Lyrics sa TV, live mula sa lineup'),('/guides/sermon-verse-slides/','Bible verse slides para sa Sunday service')]
     return '<aside class="series" aria-label="Mga gabay"><b>📦 Gabay sa Worship Service Suite</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
@@ -92,7 +92,7 @@ INTRO_EN=f'''
 <tr><td>Musicians</td><td>Awitan</td><td>Read the chord charts in the lineup’s keys; tap Follow the leader</td></tr>
 <tr><td>Members</td><td>Lineup link</td><td>Read the lyrics and the sermon verses on their phones</td></tr>
 </table>
-<p>See the suite in action in <a href="/guides/en/worship-workflows/">4 real-life workflows</a>, from a cell group with phones only to the whole church.</p>
+<p>For a full list of what each app can do, see <a href="/guides/en/which-app/">Which app does what?</a> See the suite in action in <a href="/guides/en/worship-workflows/">4 real-life workflows</a>, from a cell group with phones only to the whole church.</p>
 <h2 id="version">Versions</h2>
 <p>The three apps are released together as one suite. This is <b>version {VERSION}</b> (December 2026). Bug fixes and small improvements come as 1.1, 1.2 and so on; big changes as 2.0. See <a href="/guides/en/whats-new/">What’s new</a> for what changed in each version. The apps update by themselves: just reload the page.</p>
 '''
@@ -146,7 +146,7 @@ INTRO_FIL=f'''
 <tr><td>Musicians</td><td>Awitan</td><td>Binabasa ang chord charts sa key ng lineup; tina-tap ang Follow the leader</td></tr>
 <tr><td>Members</td><td>Lineup link</td><td>Binabasa ang lyrics at sermon verses sa phones nila</td></tr>
 </table>
-<p>Tingnan ang suite sa totoong buhay sa <a href="/guides/worship-workflows/">4 na workflow</a>, mula sa cell group na phones lang hanggang sa buong church.</p>
+<p>Para sa buong listahan ng kaya ng bawat app, tingnan ang <a href="/guides/which-app/">Aling app ang gagamitin?</a> Tingnan ang suite sa totoong buhay sa <a href="/guides/worship-workflows/">4 na workflow</a>, mula sa cell group na phones lang hanggang sa buong church.</p>
 <h2 id="version">Versions</h2>
 <p>Sabay na inilalabas ang tatlong app bilang iisang suite. Ito ang <b>version {VERSION}</b> (December 2026). Ang bug fixes at maliliit na improvements ay 1.1, 1.2 at iba pa; ang malalaking pagbabago ay 2.0. Tingnan ang <a href="/guides/whats-new/">Ano ang bago</a> para sa nagbago sa bawat version. Kusang nag-a-update ang apps: i-reload lang ang page.</p>
 '''
@@ -292,6 +292,118 @@ page('whats-new',
  'Worship Service Suite · Version '+VERSION,
  [('v1-1','Version 1.1'),('v1-0','Version 1.0'),('numbers','How versions are numbered'),('report','Report a problem')],
  NEW_EN,None,lang='en',ser=cta(True))
+
+
+# ======================= Which app does what =======================
+# Each row: (task EN, task FIL, Awitan, Presenter, Pangaral). A cell is '✅', '❌', '👁' or '—', optionally with a note: ('✅','note EN','note FIL').
+WA=[
+ ('start','simula','Getting started','Pagsisimula',[
+  ('Free, no sign-up, no password','Libre, walang sign-up, walang password','✅','✅','✅'),
+  ('Make the church’s team','Gumawa ng team ng church','✅','❌','❌'),
+  ('Make, renew or turn off team links','Gumawa, mag-renew o mag-off ng team links','✅','❌','❌'),
+  ('Join a team with a team link','Sumali sa team gamit ang team link','✅','✅',('✅','open the link in Awitan once on that device','buksan muna ang link sa Awitan sa device na iyon')),
+  ('Works offline after the first visit','Gumagana offline pagkatapos ng unang bukas','✅','✅','✅'),
+  ('Install like an app on phone or laptop','I-install na parang app sa phone o laptop','✅','✅','✅'),
+  ('Tagalog and English','Tagalog at English','✅','✅','✅')]),
+ ('songs','songs','Songs','Songs',[
+  ('Type a new song','Mag-type ng bagong song','✅','❌','❌'),
+  ('Import from PDF, Word, Google Docs, ChordPro, screenshots or photos','Mag-import mula sa PDF, Word, Google Docs, ChordPro, screenshots o litrato','✅','❌','❌'),
+  ('Free public domain hymns','Libreng public domain hymns','✅','❌','❌'),
+  ('Edit lyrics, chords and song order (V1 C V2…)','I-edit ang lyrics, chords at order ng song (V1 C V2…)','✅',('❌','edits from Awitan arrive in seconds','dumarating sa ilang segundo ang edits mula sa Awitan'),'❌'),
+  ('Search songs by title or lyrics','Maghanap ng song ayon sa title o lyrics','✅','✅','❌'),
+  ('Show a song that isn’t in the lineup','Ipakita ang song na wala sa lineup','—','✅','❌')]),
+ ('lineups','lineups','Lineups','Lineups',[
+  ('Make a new lineup (date, worship team or cell group)','Gumawa ng bagong lineup (petsa, worship team o cell group)','✅','❌','❌'),
+  ('Set each song’s key','Itakda ang key ng bawat song','✅','❌','❌'),
+  ('Add an existing song to the lineup','Magdagdag ng song na nasa library sa lineup','✅','✅','❌'),
+  ('Move songs up or down, remove a song','Ilipat pataas o pababa, alisin ang song','✅','✅','❌'),
+  ('Put sermon slides into the lineup','Ilagay ang sermon slides sa lineup','👁','👁',('✅','Send to Awitan Presenter','Ipadala sa Awitan Presenter')),
+  ('Replace the sermon slides with a new version','Palitan ang sermon slides ng bagong bersyon','❌','❌','✅')]),
+ ('sermon','sermon','Sermon and Bible verses','Sermon at Bible verses',[
+  ('Read a sermon file and make a slide for every verse','Basahin ang sermon file at gawan ng slide ang bawat verse','❌','❌','✅'),
+  ('English and Tagalog references (Juan 3:16, Mga Gawa 2:38)','English at Tagalog na references (Juan 3:16, Mga Gawa 2:38)','❌',('✅','typed one at a time','isa-isang tina-type'),('✅','found in the sermon','hinahanap sa sermon')),
+  ('Slides for the bold main points','Slides para sa naka-bold na main points','❌','👁','✅'),
+  ('Lecture or Bible class mode','Lecture o Bible class mode','❌','👁','✅'),
+  ('KJV, Berean Standard Bible, Ang Biblia 1905','KJV, Berean Standard Bible, Ang Biblia 1905','❌','✅','✅'),
+  ('Two versions on one slide','Dalawang version sa isang slide','❌','❌','✅'),
+  ('NKJV or NIV (verses typed in the sermon)','NKJV o NIV (verses na naka-type sa sermon)','❌','👁','✅'),
+  ('Download PowerPoint or PDF','I-download bilang PowerPoint o PDF','❌','❌','✅'),
+  ('Read the sermon verses on phones','Basahin ang sermon verses sa phones',('✅','in the lineup link','sa lineup link'),'👁','❌')]),
+ ('tv','tv','On the church TV','Sa TV ng church',[
+  ('Lyrics on the TV or projector','Lyrics sa TV o projector','❌','✅','❌'),
+  ('Sermon slides on the TV','Sermon slides sa TV','❌','✅',('✅','its own TV screen','sariling TV screen nito')),
+  ('Announcements, countdown, scrolling notice','Announcements, countdown, scrolling notice','❌','✅','❌'),
+  ('Pictures, videos, PDF slides from PowerPoint or Canva','Pictures, videos, PDF slides mula sa PowerPoint o Canva','❌','✅','❌'),
+  ('Black screen, hide words, logo screen','Black screen, itago ang words, logo screen','❌','✅','❌'),
+  ('Fonts, colors and backgrounds','Fonts, kulay at backgrounds','❌','✅','✅'),
+  ('Clickers and keyboard shortcuts','Clickers at keyboard shortcuts','❌','✅','✅')]),
+ ('phones','phones','Members’ phones','Phones ng members',[
+  ('Lineup link for the group chat (no app needed)','Lineup link para sa group chat (walang app)','✅','✅','❌'),
+  ('QR code on the TV','QR code sa TV','❌','✅','❌'),
+  ('Phones follow the song leader’s phone','Sumusunod ang phones sa phone ng song leader',('✅','📡 Lead group','📡 Lead group'),'❌','❌'),
+  ('Phones follow the church TV','Sumusunod ang phones sa TV ng church','❌',('✅','📱 Phones','📱 Phones'),'❌'),
+  ('Copy the lineup as text for Messenger','Kopyahin ang lineup bilang text para sa Messenger','✅','❌','❌')]),
+ ('band','band','Musicians and singers','Musicians at singers',[
+  ('Chord charts on each musician’s phone','Chord charts sa phone ng bawat musician','✅','❌','❌'),
+  ('Transpose, capo, chords as numbers, chord diagrams','Transpose, capo, chords bilang numbers, chord diagrams','✅','❌','❌'),
+  ('Stage screen with chords in the lineup’s key and the next part','Stage screen na may chords sa key ng lineup at ang susunod na bahagi','❌','✅','❌'),
+  ('Messages from the media table (“Repeat chorus”)','Messages mula sa media table (“Ulitin ang chorus”)','❌','✅','❌')]),
+ ('stream','livestream','Livestream','Livestream',[
+  ('Lyrics, verses and sermon points over the camera in OBS or vMix','Lyrics, verses at sermon points sa ibabaw ng camera sa OBS o vMix','❌','✅','❌'),
+  ('A separate look for the stream (lines, top or bottom, band)','Hiwalay na itsura para sa stream (lines, itaas o ibaba, band)','❌','✅','❌'),
+  ('Lineup link pinned in Facebook Live or YouTube comments','Lineup link na naka-pin sa comments ng Facebook Live o YouTube','✅','✅','❌')]),
+ ('saving','pag-save','Saving and backup','Pag-save at backup',[
+  ('Changes saved to the team for everyone','Naka-save sa team para sa lahat ang changes','✅',('✅','lineup order','order ng lineup'),('✅','sermon slides','sermon slides')),
+  ('Backup to a file, Excel or Google Sheets','Backup sa file, Excel o Google Sheets','✅','❌','❌'),
+  ('Pictures and videos kept on the laptop','Pictures at videos na nakatago sa laptop','❌','✅','❌')]),
+]
+def wa_body(EN):
+    def cell(c):
+        if isinstance(c,tuple):return f'{c[0]}<small>{c[1] if EN else c[2]}</small>'
+        return c
+    H=('Task','Awitan','Presenter','Pangaral') if EN else ('Gawain','Awitan','Presenter','Pangaral')
+    o=['<style>.wa td:not(:first-child),.wa th:not(:first-child){text-align:center;width:17%}.wa td small{display:block;font-size:13px;color:var(--soft);line-height:1.3;margin-top:2px}.wa td:first-child{font-weight:500}.walg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 4px;font-size:15px}@media(max-width:600px){.wa{font-size:14.5px}.wa td:first-child{width:46%}.wa td:not(:first-child),.wa th:not(:first-child){width:auto;padding:6px 3px}.wa th{font-size:12.5px}.wa td small{font-size:11.5px}}</style>']
+    if EN:
+        o.append('<p>The three apps of the Worship Service Suite share one team, but each has its own job. This page lists what each one can do, from the most important topics down, so you know which app to open for each task.</p>')
+        o.append('<p class="walg"><span>✅ does it</span><span>👁 shows it, but it is made in another app</span><span>❌ can’t</span><span>— not needed</span></p>')
+    else:
+        o.append('<p>Iisang team ang gamit ng tatlong app ng Worship Service Suite, pero may sariling trabaho ang bawat isa. Nakalista rito ang kaya ng bawat app, mula sa pinakamahalagang topic pababa, para alam mo kung aling app ang bubuksan sa bawat gawain.</p>')
+        o.append('<p class="walg"><span>✅ kaya</span><span>👁 ipinapakita, pero sa ibang app ginagawa</span><span>❌ hindi kaya</span><span>— hindi kailangan</span></p>')
+    o.append('<div class="tip">'+('<b>In short:</b> <b>Awitan</b> prepares (songs, keys, lineups, team links). <b>Pangaral</b> writes the sermon slides. <b>Awitan Presenter</b> runs Sunday (TV, stage screen, phones, livestream).' if EN else '<b>Sa madaling salita:</b> <b>Awitan</b> ang naghahanda (songs, keys, lineups, team links). <b>Pangaral</b> ang gumagawa ng sermon slides. <b>Awitan Presenter</b> ang nagpapatakbo sa Linggo (TV, stage screen, phones, livestream).')+'</div>')
+    for ie,ifl,te,tf,rows in WA:
+        o.append(f'<h2 id="{ie if EN else ifl}">{te if EN else tf}</h2>')
+        o.append('<table class="tbl wa"><thead><tr>'+''.join(f'<th scope="col">{h}</th>' for h in H)+'</tr></thead><tbody>')
+        for r in rows:o.append(f'<tr><td>{r[0] if EN else r[1]}</td><td>{cell(r[2])}</td><td>{cell(r[3])}</td><td>{cell(r[4])}</td></tr>')
+        o.append('</tbody></table>')
+    if EN:
+        o.append('<h2 id="people">Who opens which app</h2><table class="tbl"><tr><th>Person</th><th>Opens</th><th>Link to use</th></tr><tr><td>Song leader</td><td>Awitan</td><td>Worship team link (or the editor link if they set up the team)</td></tr><tr><td>Pastor</td><td>Pangaral</td><td>Worship team link, opened once in Awitan on that device</td></tr><tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Worship team link (+ Add team)</td></tr><tr><td>Musicians</td><td>Awitan</td><td>Worship team link</td></tr><tr><td>Cell group leader</td><td>Awitan (and the Presenter if there is a TV)</td><td>Small group link</td></tr><tr><td>Livestream operator</td><td>OBS or vMix</td><td>🎥 Livestream link from the Presenter (shows words only)</td></tr><tr><td>Members</td><td>No app</td><td>Lineup link or the QR code on the TV</td></tr></table>')
+        o.append('<p>New here? Read <a href="/guides/en/worship-service-suite/">Start here</a>, then see the suite in action in <a href="/guides/en/worship-workflows/">4 real-life workflows</a>.</p>')
+    else:
+        o.append('<h2 id="sino">Sino ang nagbubukas ng aling app</h2><table class="tbl"><tr><th>Sino</th><th>Binubuksan</th><th>Link na gagamitin</th></tr><tr><td>Song leader</td><td>Awitan</td><td>Worship team link (o editor link kung siya ang nag-setup ng team)</td></tr><tr><td>Pastor</td><td>Pangaral</td><td>Worship team link, binuksan nang isang beses sa Awitan sa device na iyon</td></tr><tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Worship team link (+ Add team)</td></tr><tr><td>Musicians</td><td>Awitan</td><td>Worship team link</td></tr><tr><td>Cell group leader</td><td>Awitan (at Presenter kung may TV)</td><td>Small group link</td></tr><tr><td>Livestream operator</td><td>OBS o vMix</td><td>🎥 Livestream link mula sa Presenter (words lang ang ipinapakita)</td></tr><tr><td>Members</td><td>Walang app</td><td>Lineup link o QR code sa TV</td></tr></table>')
+        o.append('<p>Bago ka rito? Basahin ang <a href="/guides/worship-service-suite/">Simulan dito</a>, tapos tingnan ang suite sa totoong buhay sa <a href="/guides/worship-workflows/">4 na workflow</a>.</p>')
+    return '\n'.join(o)
+WA_FAQ_EN=[('Do we have to use all three apps?','No. Each app works on its own. Use the tables to see what you need: a cell group with phones only needs Awitan; a church that only wants verse slides can use Pangaral by itself.'),
+ ('Can the Presenter add new songs?','Not yet. Songs are typed or imported in Awitan, and they show up in the Presenter within seconds. In the Presenter you can search songs, add them to the lineup, reorder and remove them.'),
+ ('Which link should the church laptop use?','The worship team link, not the editor link. It can show and fix lineups but cannot change team settings or links.')]
+WA_FAQ_FIL=[('Kailangan bang gamitin ang tatlong app?','Hindi. Gumagana ang bawat app kahit mag-isa. Tingnan sa tables kung ano ang kailangan ninyo: Awitan lang ang kailangan ng cell group na phones lang ang gamit; puwedeng Pangaral lang ang gamitin ng church na verse slides lang ang kailangan.'),
+ ('Puwede bang magdagdag ng bagong song sa Presenter?','Hindi pa. Sa Awitan tina-type o ini-import ang songs, at lumalabas ang mga ito sa Presenter sa loob ng ilang segundo. Sa Presenter, puwede kang maghanap ng songs, idagdag sa lineup, ilipat at alisin.'),
+ ('Aling link ang gagamitin ng laptop ng church?','Ang worship team link, hindi ang editor link. Kaya nitong ipakita at ayusin ang lineups pero hindi nito mababago ang team settings o links.')]
+page('which-app',
+ 'Aling App ang Gagamitin? Awitan, Awitan Presenter at Pangaral, Ikinumpara · Gabay',
+ 'Talaan ng kaya ng Awitan, Awitan Presenter at Pangaral: songs, lineups, sermon slides, TV, phones, musicians, livestream at backup. Alamin kung aling app ang bubuksan sa bawat gawain.',
+ 'Aling app ang gagamitin?',
+ 'Ang kaya ng Awitan, Awitan Presenter at Pangaral, ayon sa topic at kahalagahan.',
+ 'Gabay · Worship Service Suite · Version '+VERSION,
+ [(ifl,tf) for ie,ifl,te,tf,rows in WA]+[('sino','Sino ang nagbubukas'),('faq','FAQ')],
+ wa_body(False),WA_FAQ_FIL,lang='fil',ser=cta(False))
+page('which-app',
+ 'Which App Does What? Awitan, Awitan Presenter and Pangaral Compared · Guide',
+ 'A feature table for Awitan, Awitan Presenter and Pangaral: songs, lineups, sermon slides, the TV, phones, musicians, livestream and backup. See which app to open for each task.',
+ 'Which app does what?',
+ 'What Awitan, Awitan Presenter and Pangaral can each do, by topic and importance.',
+ 'Guide · Worship Service Suite · Version '+VERSION,
+ [(ie,te) for ie,ifl,te,tf,rows in WA]+[('people','Who opens which app'),('faq','FAQ')],
+ wa_body(True),WA_FAQ_EN,lang='en',ser=cta(True))
 
 # ======================= 3. Awitan Presenter FAQ =======================
 P_EN=[
