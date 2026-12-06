@@ -23,18 +23,27 @@ body.hidecur,body.hidecur *{cursor:none!important}
 <div id="go" role="button" tabindex="0"><b id="gob">Click here to fill the screen</b><small id="gos">Drag this window to the TV first if it is not there yet. Press Esc to leave full screen.</small></div>
 <div id="wait">Waiting for Awitan Presenter…</div>
 <script src="/sermon-slides/render.js?v=1"></script>
-<script src="/presenter/screen.js?v=4"></script>
+<script src="/presenter/screen.js?v=5"></script>
 <script>
 (function(){
 'use strict';
-const role=location.hash.replace('#','')==='stage'?'stage':'tv';
+/* #stage: singers' screen. #stream: livestream overlay on green, for a window capture in OBS.
+   ?out=CODE: livestream overlay with a see-through background for an OBS browser source; it gets the words through the team server */
+const OUT=(new URLSearchParams(location.search).get('out')||'').replace(/[^A-Za-z0-9]/g,'');
+const h0=location.hash.replace('#','');
+const role=OUT||h0==='stream'?'stream':h0==='stage'?'stage':'tv';
+if(role==='stream'){document.documentElement.style.background=document.body.style.background=OUT?'transparent':(new URLSearchParams(location.search).get('bg')==='black'?'#000':'#00b140');
+  document.getElementById('go').style.visibility='hidden';}
 const tl=(localStorage.getItem('presenter-lang')||'')==='tl';
-document.title='Awitan Presenter · '+(role==='stage'?(tl?'Stage screen':'Stage screen'):'TV');
+document.title='Awitan Presenter · '+(role==='stage'?'Stage screen':role==='stream'?'Livestream':'TV');
 if(tl){document.getElementById('gob').textContent='I-click dito para mapuno ang screen';document.getElementById('gos').textContent='I-drag muna ang window na ito papunta sa TV kung wala pa roon. Pindutin ang Esc para umalis sa full screen.';document.getElementById('wait').textContent='Hinihintay ang Awitan Presenter…'}
 const el=document.getElementById('s'),go=document.getElementById('go'),wait=document.getElementById('wait');
 const ch=new BroadcastChannel('awitan-presenter');
 let S=null,got=false;
-function draw(){if(!S)return;if(role==='stage')AwScreen.drawStage(el,S);else AwScreen.drawScreen(el,S)}
+function draw(){if(!S)return;if(role==='stage')AwScreen.drawStage(el,S);else if(role==='stream'){if(S.out)AwScreen.drawScreen(el,S.out,{stream:true,mute:true})}else AwScreen.drawScreen(el,S)}
+if(OUT){const API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev').replace(/\/+$/,'');let v=0;
+  (async function loop(){for(;;){try{const r=await fetch(API+'/api/o/'+OUT+'?v='+v,{cache:'no-store'});const d=await r.json();
+    if(d.v>v){v=d.v;if(d.state){S={out:d.state};got=true;draw()}}}catch(e){await new Promise(r=>setTimeout(r,3000))}}})()}
 ch.onmessage=e=>{const m=e.data||{};if(m.t==='state'){S=m.S;got=true;wait.style.display='none';draw()}
   if(m.t==='vid'&&role==='tv')vidCmd(m)};
 /* videos: the laptop sends play, pause, restart and seek; this window reports where the video is */
@@ -52,12 +61,12 @@ setInterval(report,500);
 function unblock(){const v=AwScreen.currentVideo(el);if(v&&v._blocked){v.muted=false;v._blocked=false;report()}}
 addEventListener('pointerdown',unblock);addEventListener('keydown',unblock);
 function hello(){ch.postMessage({t:'hello',role,w:innerWidth,h:innerHeight})}
-hello();setTimeout(()=>{if(!got){wait.style.display='block';const iv=setInterval(()=>{if(got){clearInterval(iv);return}hello()},2000)}},1500);
+hello();setTimeout(()=>{if(!got){if(role!=='stream')wait.style.display='block';const iv=setInterval(()=>{if(got){clearInterval(iv);return}hello()},2000)}},1500);
 addEventListener('resize',()=>{hello();if(S){draw()}});
 /* full screen needs a click in this window */
 const full=()=>{unblock();const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>{});go.style.display='none'};
 go.onclick=full;go.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();full()}};
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)go.style.display=''});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&role!=='stream')go.style.display=''});
 /* keys and the clicker work in this window too: they are sent to the operator */
 document.addEventListener('keydown',e=>{if(e.target===go&&(e.key==='Enter'||e.key===' '))return;if(['F11','F12','Escape'].includes(e.key))return;
   const k=e.key;if(/^(Arrow|Page|Home|End| $)/.test(k)||/^[bBhHlLcC.0-9]$/.test(k)){e.preventDefault();ch.postMessage({t:'key',key:k})}});

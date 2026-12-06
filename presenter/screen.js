@@ -47,6 +47,9 @@ const CSS=`
 .aw-lbl{font-size:.42em;opacity:.7;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5em;font-weight:600}
 .aw-foot{position:absolute;left:6%;right:6%;bottom:3.2%;font-size:min(2.3vw,4.1vh);opacity:.78;text-align:center;font-weight:500;line-height:1.3}
 .aw-scr[data-pos=bottom] .aw-foot{display:none}
+.aw-scr.stream{background:transparent}.aw-scr.stream .aw-bg,.aw-scr.stream .aw-dim,.aw-scr.stream .aw-black{display:none}
+.aw-scr.stream[data-box="0"] .aw-box{background:none}
+.aw-scr.stream .aw-layer{padding-bottom:5.5%}
 .aw-ref{font-size:.55em;opacity:.85;margin-top:.7em;font-weight:600;letter-spacing:.02em}
 .aw-vn{font-size:.55em;vertical-align:.55em;opacity:.75;margin-right:.15em;font-weight:600}
 .aw-title{font-weight:700;line-height:1.1;margin-bottom:.35em}
@@ -114,7 +117,7 @@ function drawScreen(root,S,opt){
   let sc=root.querySelector(':scope>.aw-scr');
   if(!sc){sc=doc.createElement('div');sc.className='aw-scr';sc.innerHTML='<div class="aw-bg"></div><div class="aw-dim"></div><div class="aw-black"></div><div class="aw-notice"><span></span></div>';root.appendChild(sc);sc._k={}}
   const t={...DEF_THEME,...(S.theme||{})};const K=sc._k;const W=sc.clientWidth||1920,H=sc.clientHeight||1080;
-  sc.dataset.align=t.align;sc.dataset.pos=t.pos;
+  sc.dataset.align=t.align;sc.dataset.pos=t.pos;sc.classList.toggle('stream',!!opt.stream);sc.dataset.box=t.box===false?'0':'1';
   const tr=trans(t);sc.style.setProperty('--td',tr.ms+'ms');
   /* background: only touched when it changes, so a video keeps playing */
   const slide=S.slide||{kind:'blank'};

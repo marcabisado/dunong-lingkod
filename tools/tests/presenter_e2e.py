@@ -194,6 +194,31 @@ with sync_playwright() as pw:
         check('Stage: next part shown', 'VERSE 2' in stt.upper(), stt[-160:])
     step('screens', screens)
 
+    def livestream():
+        M.click('#outBtn'); M.wait_for_timeout(500)
+        url = M.locator('#outUrl').input_value()
+        check('Livestream: browser source link made', '/presenter/screen/?out=' in url, url)
+        check('Livestream: sending is on', M.locator('#outOn').is_checked())
+        cO = br.new_context(viewport={'width': 1920, 'height': 1080}); route(cO); O = watch(cO.new_page(), 'OBS')
+        O.goto(url); M.click('#dlgIn #outOk'); M.click('#pv .sl[data-i="1"]')
+        ok = wait_for(lambda: 'mortal' in O.locator('body').inner_text().lower() or 'twas grace' in O.locator('body').inner_text().lower(), 15)
+        check('Livestream (OBS link): shows the slide on the TV', ok, O.locator('body').inner_text()[:160])
+        info = O.evaluate("""()=>{const s=document.querySelector('.aw-scr');return [getComputedStyle(document.body).backgroundColor,s&&s.className,s&&s.dataset.pos,getComputedStyle(s).backgroundColor]}""")
+        check('Livestream (OBS link): see-through and low on the screen', info[0] in ('rgba(0, 0, 0, 0)', 'transparent') and 'stream' in info[1] and info[2] == 'bottom' and info[3] in ('rgba(0, 0, 0, 0)', 'transparent'), info)
+        check('Livestream (OBS link): no song footer, no click prompt', 'John Newton' not in O.locator('body').inner_text() and not O.locator('#go').is_visible(), O.locator('body').inner_text()[:200])
+        M.click('#bBlack'); ok = wait_for(lambda: O.locator('.aw-layer').last.inner_text().strip() == '', 12)
+        check('Livestream (OBS link): blank TV clears the words', ok, O.locator('.aw-layer').last.inner_text()[:80])
+        M.click('#bBlack'); ok = wait_for(lambda: O.locator('.aw-layer').last.inner_text().strip() != '', 12)
+        check('Livestream (OBS link): words come back', ok)
+        M.click('#outBtn'); M.wait_for_timeout(300)
+        with M.expect_popup() as p: M.click('#outWin')
+        W = watch(p.value, 'STREAMWIN'); W.wait_for_timeout(900)
+        bg = W.evaluate("getComputedStyle(document.body).backgroundColor")
+        wt = W.locator('.aw-layer').last.inner_text()
+        check('Livestream window: green for chroma key, same words', bg == 'rgb(0, 177, 64)' and wt.strip() != '' and 'John Newton' not in wt, (bg, wt[:80]))
+        M.click('#dlgIn #outOk'); W.close(); cO.close(); M.click('#pv .sl[data-i="0"]'); M.wait_for_timeout(700)
+    step('livestream', livestream)
+
     def live_edit():
         tv = S['tv']
         M.keyboard.press('ArrowRight'); M.wait_for_timeout(300)  # on Verse 2

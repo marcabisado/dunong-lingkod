@@ -16,6 +16,7 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 /* ---------------- words ---------------- */
 const TX={en:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',media:'Media',
+  outB:'Livestream',outT:'Lyrics on the livestream',outP:'Put the lyrics, Bible verses and sermon points over the camera picture in OBS Studio, vMix or any streaming app that can show a web page or capture a window. Only the words show, low on the screen. Pictures, videos and the countdown stay on the church TV.',outA:'Way 1: OBS browser source (see-through, best)',outAP:'In OBS, add a source: + › Browser. Paste this link as the URL, set Width 1920 and Height 1080, and click OK. It works on this laptop or on a separate streaming computer.',outAOn:'Send the words to the livestream link',outANeed:'Way 1 needs a team library from Awitan and internet. Choose or add a team library at the top left, or use Way 2.',outB2:'Way 2: window capture (works offline, no team needed)',outBP:'Click the button to open a green window on this laptop. In OBS add + › Window Capture and pick “Awitan Presenter · Livestream”. Right-click the source › Filters › add Chroma Key (green). The green disappears and only the words stay.',outOpen:'Open livestream window',outStyle:'Style',outBox:'Words on a dark band (easiest to read)',outPlain:'Words only, with a shadow',outTip:'The livestream uses your font, size and colors from Look, always low on the screen. When you blank the TV or hide the words, they leave the livestream too.',outDelay:'Over the internet the words arrive about 1 second after the TV. Livestreams usually run 5 to 30 seconds behind, so viewers do not notice.',outGuide:'Step-by-step guide',
   phones:'Phones',phT:'Lyrics on phones',phP:'Members open this link on their phones: the lyrics of the whole lineup in big letters, with a Chords button for musicians. No app and no sign-up. Their phones follow the part on the TV.',
   phWhat:'Phones follow songs and sermon slides in the lineup. Bible verses, announcements and media show on the TV only.',
   phCopy:'Copy link',phShare:'Share',phTV:'Show QR code on TV',phTVt:'Lyrics on your phone',phTVs:'Scan with your phone camera',phFollow:'Phones follow the TV',
@@ -59,6 +60,7 @@ const TX={en:{
   tl:'Tagalog'
 },tl:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',media:'Media',
+  outB:'Livestream',outT:'Lyrics sa livestream',outP:'Ilagay ang lyrics, Bible verses at sermon points sa ibabaw ng camera sa OBS Studio, vMix o kahit anong streaming app na kayang magpakita ng web page o mag-capture ng window. Words lang ang lalabas, sa ibaba ng screen. Mananatili sa church TV ang pictures, videos at countdown.',outA:'Paraan 1: OBS browser source (see-through, pinakamaganda)',outAP:'Sa OBS, magdagdag ng source: + › Browser. I-paste ang link na ito bilang URL, gawing 1920 ang Width at 1080 ang Height, at i-click ang OK. Gumagana ito sa laptop na ito o sa hiwalay na streaming computer.',outAOn:'Ipadala ang words sa livestream link',outANeed:'Kailangan ng Paraan 1 ang team library mula sa Awitan at internet. Pumili o magdagdag ng team library sa kaliwang itaas, o gamitin ang Paraan 2.',outB2:'Paraan 2: window capture (gumagana kahit offline, walang team na kailangan)',outBP:'I-click ang button para magbukas ng green na window sa laptop na ito. Sa OBS, magdagdag ng + › Window Capture at piliin ang “Awitan Presenter · Livestream”. I-right-click ang source › Filters › magdagdag ng Chroma Key (green). Mawawala ang green at words na lang ang matitira.',outOpen:'Buksan ang livestream window',outStyle:'Style',outBox:'Words sa madilim na band (pinakamadaling basahin)',outPlain:'Words lang, may shadow',outTip:'Gamit ng livestream ang font, laki at kulay mula sa Look, laging nasa ibaba ng screen. Kapag binlangko mo ang TV o itinago ang words, mawawala rin sila sa livestream.',outDelay:'Sa internet, mga 1 segundo pagkatapos ng TV dumarating ang words. Karaniwang 5 hanggang 30 segundong huli ang livestreams, kaya hindi ito napapansin ng viewers.',outGuide:'Hakbang-hakbang na gabay',
   phones:'Phones',phT:'Lyrics sa phones',phP:'Bubuksan ng members ang link na ito sa phone nila: lyrics ng buong lineup sa malalaking letters, may Chords button para sa musicians. Walang app at walang sign-up. Sumusunod ang phones nila sa bahaging nasa TV.',
   phWhat:'Sumusunod ang phones sa songs at sermon slides na nasa lineup. Sa TV lang lumalabas ang Bible verses, announcements at media.',
   phCopy:'I-copy ang link',phShare:'I-share',phTV:'Ipakita ang QR code sa TV',phTVt:'Lyrics sa phone mo',phTVs:'I-scan gamit ang camera ng phone',phFollow:'Sumunod ang phones sa TV',
@@ -474,9 +476,37 @@ function state(){
     if(nx){g.nextLabel=nx.kind==='image'?(LANG==='tl'?'Susunod':'Next'):(nx.label||(LANG==='tl'?'Susunod':'Next'));g.next=nx.kind==='image'?'Slide '+(LV.i+2)+'/'+LV.slides.length:(nx.lines||[]).join(' / ')||(nx.verses||[]).map(v=>v.t).join(' ').slice(0,140)||(nx.s?A.deckText(nx.s).slice(0,140):'')}
     else{const ni=nextLineupItem();if(ni){g.nextLabel=ni.type==='deck'?(LANG==='tl'?'Susunod':'Next'):(LANG==='tl'?'Susunod na kanta':'Next song');g.next=itemTitle(ni)+(ni.type==='song'&&(ni.setKey||(D.songs[ni.song]||{}).key)?' ('+(ni.setKey||D.songs[ni.song].key)+')':'')}}
   }
-  S.stage=g;return S;
+  S.stage=g;S.out=outState();return S;
 }
-function sendState(){const S=state();try{ch.postMessage({t:'state',S})}catch(e){}drawMirror(S)}
+function sendState(){const S=state();try{ch.postMessage({t:'state',S})}catch(e){}drawMirror(S);outPush()}
+/* ---------------- livestream overlay (OBS, vMix…): only the words, low on the screen ---------------- */
+function outState(){const sl=LV?LV.slides[LV.i]:null;let o={kind:'blank'};
+  if(MODE==='show'&&sl){if(sl.kind==='lyrics'||sl.kind==='bible'||sl.kind==='text')o={...sl,stage:undefined};else if(sl.kind==='deck'&&sl.s)o=deckToSlide(sl.s,{label:sl.label,fromDeck:true})}
+  return {mode:'show',slide:o,theme:{...P.theme,pos:'bottom',box:P.outStyle!=='plain',label:false,bg:{type:'preset',v:'black'}},notice:NOTICE};}
+function outCode(){if(!SRC||SRC.local)return '';P.outCodes=P.outCodes||{};if(!P.outCodes[SRC.id]){const a='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(const x of crypto.getRandomValues(new Uint8Array(16)))c+=a[x%a.length];P.outCodes[SRC.id]=c;saveP()}return P.outCodes[SRC.id]}
+let lastOut='';
+const outPush=debounce(async()=>{if(!P.outOn||!SRC||SRC.local)return;const o=outState(),k=SRC.id+JSON.stringify(o);if(k===lastOut)return;lastOut=k;
+  try{await api('/api/t/'+SRC.id+'/out',{method:'POST',body:{code:outCode(),state:o}})}catch(e){lastOut=''}},150);
+function outDlg(){
+  const team=SRC&&!SRC.local,url=team?location.origin+'/presenter/screen/?out='+outCode():'';
+  const g=LANG==='tl'?'/guides/awitan-livestream-worship/#obs':'/guides/en/awitan-livestream-worship/#obs';
+  openDlg(`<h2>🎥 ${T('outT')}</h2><p style="margin-top:-2px">${T('outP')}</p>
+    <h3 style="margin:14px 0 6px">${T('outA')}</h3>
+    ${team?`<p style="margin:0 0 8px">${T('outAP')}</p><div class="row"><input id="outUrl" readonly value="${esc(url)}" style="flex:1"><button class="btn" id="outCopy">${T('phCopy')}</button></div>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="outOn" ${P.outOn?'checked':''}> ${T('outAOn')}</label><p class="hint">${T('outDelay')}</p>`:`<p class="hint">${T('outANeed')}</p>`}
+    <h3 style="margin:14px 0 6px">${T('outB2')}</h3><p style="margin:0 0 8px">${T('outBP')}</p><p style="margin:0"><button class="btn" id="outWin">🟩 ${T('outOpen')}</button></p>
+    <h3 style="margin:14px 0 6px">${T('outStyle')}</h3>
+    <label class="chk"><input type="radio" name="outSt" value="box" ${P.outStyle!=='plain'?'checked':''}> ${T('outBox')}</label>
+    <label class="chk"><input type="radio" name="outSt" value="plain" ${P.outStyle==='plain'?'checked':''}> ${T('outPlain')}</label>
+    <p class="hint">${T('outTip')} <a href="${g}" target="_blank" rel="noopener">${T('outGuide')} ↗</a></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn gold" id="outOk">${T('done')}</button></div>`,true);
+  $('#outOk').onclick=closeDlg;
+  $('#outWin').onclick=()=>{window.open('/presenter/screen/#stream','awitan-stream','popup,width=960,height=540')};
+  $$('#dlgIn input[name=outSt]').forEach(r=>r.onchange=()=>{P.outStyle=r.value;saveP();sendState()});
+  if(team){$('#outCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url)}catch(e){$('#outUrl').select();document.execCommand('copy')}toast(T('copied'))};
+    $('#outOn').onchange=e=>{P.outOn=e.target.checked;saveP();$('#outBtn').setAttribute('aria-pressed',!!P.outOn);lastOut='';sendState()};
+    if(!P.outOn){P.outOn=true;saveP();$('#outOn').checked=true;$('#outBtn').setAttribute('aria-pressed',true);lastOut='';sendState()}}
+}
 ch.onmessage=e=>{const m=e.data||{};
   if(m.t==='hello'){if(m.role==='tv'&&m.w){TVSIZE={w:m.w,h:m.h};sizeMirror()}sendState();if(m.role==='tv')$('#mstat').classList.add('on')}
   if(m.t==='key')onKey({key:m.key,preventDefault(){},target:document.body});
@@ -506,6 +536,7 @@ const lead=debounce(async()=>{
 function leadStop(){if(!SRC||SRC.local)return;for(const sid of Object.values(SIDS))api('/api/t/'+SRC.id+'/live',{method:'POST',keepalive:true,body:{sid,state:{on:false,i:0,song:'',sec:-1}}}).catch(()=>{});lastLead=''}
 /* the TV window stays open when this page reloads or closes, so the congregation never sees the laptop screen */
 addEventListener('pagehide',()=>{if(P.follow)leadStop()});
+addEventListener('pagehide',()=>{if(P.outOn&&SRC&&!SRC.local)api('/api/t/'+SRC.id+'/out',{method:'POST',keepalive:true,body:{code:outCode(),state:{mode:'show',slide:{kind:'blank'},theme:{pos:'bottom'}}}}).catch(()=>{})});
 
 /* ---------------- drawing ---------------- */
 let TAB=localStorage.getItem('presenter-tab')||'lineup';let QUERY='';
@@ -960,7 +991,7 @@ $('#vSeek').onchange=e=>vidCmd('seek',{time:+e.target.value});
 $('#vLoop').onclick=()=>{const sl=liveVideo();if(!sl)return;const x=(P.extras||[]).find(y=>y.media===sl.media);if(!x)return;x.loop=!x.loop;sl.loop=x.loop;saveP();vidCmd('loop',{on:x.loop})};
 $('#vVol').oninput=e=>{P.vol=+e.target.value/100;saveP();sendState()};
 $('#bBlack').onclick=()=>setMode('black');$('#bClear').onclick=()=>setMode('clear');$('#bLogo').onclick=()=>setMode('logo');
-$('#openTV').onclick=()=>openScreen('tv');$('#phonesBtn').onclick=phonesDlg;$('#openStage').onclick=()=>openScreen('stage');
+$('#outBtn').onclick=outDlg;$('#outBtn').setAttribute('aria-pressed',!!P.outOn);$('#openTV').onclick=()=>openScreen('tv');$('#phonesBtn').onclick=phonesDlg;$('#openStage').onclick=()=>openScreen('stage');
 $('#lookBtn').onclick=lookDlg;
 $('#themeBtn').onclick=()=>{const t=localStorage.getItem('presenter-theme')||'auto';const n=THEMES[(THEMES.indexOf(t)+1)%3];localStorage.setItem('presenter-theme',n);applyTheme();toast($('#themeBtn').title,1800)};$('#helpBtn').onclick=()=>helpDlg();
 $('#stageForm').onsubmit=e=>{e.preventDefault();STAGEMSG=$('#stageMsg').value.trim();sendState()};

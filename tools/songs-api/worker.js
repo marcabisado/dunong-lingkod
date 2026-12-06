@@ -21,6 +21,8 @@
      POST   /api/t/:id/live                 {sid, state}      -> {v}            leader: which song/section is on now
      GET    /api/s/:sid                                       -> setlist or song book, read-only, no key (with live state)
      GET    /api/s/:sid/live?v=N                              -> {v, state}     waits up to 25 s for the leader to move
+     POST   /api/t/:id/out                  {code, state}     -> {v}            Presenter: what the livestream overlay shows now
+     GET    /api/o/:code?v=N                                  -> {v, state}     the livestream overlay (OBS browser source); waits up to 20 s
      GET    /api/lib                                          -> {count, songs}  the public Awitan Library (details, no lyrics)
      GET    /api/lib/:sid                                     -> one library song with lyrics (when allowed)
      GET    /api/t/:id/lib                                    -> {curator}      can this team publish?
@@ -51,6 +53,8 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS files (team TEXT NOT NULL, fid TEXT NOT NULL, part INTEGER NOT NULL, data BLOB, PRIMARY KEY (team, fid, part))`,
   `CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL, day TEXT NOT NULL, n INTEGER, PRIMARY KEY (ip, day))`,
   `CREATE TABLE IF NOT EXISTS live (sid TEXT PRIMARY KEY, state TEXT, v INTEGER NOT NULL, updated INTEGER)`,
+  /* livestream overlay: the Presenter writes what is on, OBS (or vMix, Streamyard…) reads it with the code in its link */
+  `CREATE TABLE IF NOT EXISTS outs (code TEXT PRIMARY KEY, team TEXT NOT NULL, state TEXT, v INTEGER NOT NULL, updated INTEGER)`,
   `CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, ref TEXT, reason TEXT, details TEXT, contact TEXT, ip TEXT, created INTEGER)`,
   `CREATE TABLE IF NOT EXISTS lib (id TEXT PRIMARY KEY, data TEXT NOT NULL, rights TEXT NOT NULL, team TEXT, added INTEGER, updated INTEGER)`,
   /* links with less power than the editor link. The key is kept so the editor can show it again; only its hash is used to sign in */
@@ -261,6 +265,17 @@ export default {
         return json(req, { ...JSON.parse(r.data), rights: r.rights, updated: r.updated }, 200, cache);
       }
 
+      /* livestream overlay: wait until the Presenter shows something new (long poll, checks every second) */
+      if (p[1] === 'o' && p[2] && req.method === 'GET') {
+        const code = p[2], since = +url.searchParams.get('v') || 0;
+        if (!/^[A-Za-z0-9]{10,32}$/.test(code)) return fail(req, 'bad link');
+        const get = async () => { const r = await db.prepare('SELECT state, v, updated FROM outs WHERE code = ?').bind(code).first();
+          return r ? { v: r.v, state: JSON.parse(r.state || 'null'), updated: r.updated } : { v: 0, state: null }; };
+        let st = await get();
+        for (let i = 0; i < 20 && st.v <= since; i++) { await sleep(1000); st = await get(); }
+        return json(req, st, 200, { 'Cache-Control': 'no-store' });
+      }
+
       /* the leader's current song: wait until it changes (long poll) */
       if (p[1] === 's' && p[3] === 'live' && req.method === 'GET') {
         const sid = p[2], since = +url.searchParams.get('v') || 0;
@@ -381,6 +396,19 @@ export default {
           const sets = rs.results.map(r => ({ id: r.id, data: r.data ? JSON.parse(r.data) : {}, updated: r.updated }))
             .filter(x => team.role !== 'group' || setGrp(x.data) === team.grp);
           return json(req, { sets, role: team.role });
+        }
+
+        if (p[3] === 'out' && req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const code = String(b.code || '');
+          if (!/^[A-Za-z0-9]{10,32}$/.test(code)) return fail(req, 'bad code');
+          const st = JSON.stringify(b.state == null ? null : b.state);
+          if (st.length > 20000) return fail(req, 'too big', 413);
+          const own = await db.prepare('SELECT team FROM outs WHERE code = ?').bind(code).first();
+          if (own && own.team !== id) return fail(req, 'not your link', 403);
+          await db.prepare('INSERT INTO outs (code, team, state, v, updated) VALUES (?, ?, ?, 1, ?) ON CONFLICT(code) DO UPDATE SET state = excluded.state, v = outs.v + 1, updated = excluded.updated').bind(code, id, st, Date.now()).run();
+          const r = await db.prepare('SELECT v FROM outs WHERE code = ?').bind(code).first();
+          return json(req, { v: r.v });
         }
 
         if (p[3] === 'live' && req.method === 'POST') {

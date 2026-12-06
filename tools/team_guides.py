@@ -52,7 +52,7 @@ def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None):
 <meta property="og:image" content="{B}/certificate/og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap"></noscript>
 {CSS}
 <!--lan--><!--/lan-->
 </head>
@@ -310,7 +310,7 @@ page('awitan-livestream-worship',
  'Lyrics para sa online Bible study at livestream worship',
  'Ibahagi ng worship leader ang lineup, at makakasabay sa pag-awit ang lahat, nasaan man sila.',
  'Gabay · Awitan Team · Bahagi 5',
- [('saan','Saan ito bagay'),('phone','Paraan 1: sa phone ng viewers'),('screen','Paraan 2: share screen'),('delay','Tungkol sa delay'),('license','Paalala sa license'),('checklist','Checklist'),('faq','FAQ')],
+ [('saan','Saan ito bagay'),('phone','Paraan 1: sa phone ng viewers'),('screen','Paraan 2: share screen'),('obs','Paraan 3: lyrics sa camera (OBS)'),('delay','Tungkol sa delay'),('license','Paalala sa license'),('checklist','Checklist'),('faq','FAQ')],
  f'''<p>Maraming Bible study at fellowship ang online na: sa Zoom, Google Meet, Messenger video call, Facebook Live o YouTube Live. Ang problema, hindi alam ng lahat ang lyrics, at mahirap basahin ang maliit na screen ng video call. Sa Awitan, isang lineup link lang ang kailangan.</p>
 <h2 id="saan">Saan ito bagay</h2>
 <div class="scn">
@@ -337,7 +337,24 @@ page('awitan-livestream-worship',
 <li>Sa Zoom o Meet, i-share ang window o tab ng lyrics.</li>
 <li>Sa phone ng worship leader, i-tap ang <span class="ui">📡 Lead group</span>. Dahil nakabukas din sa laptop ang lineup link, <b>susunod ang shared screen sa phone ng leader</b>. Hindi na kailangang may hiwalay na taga-pindot ng slides.</li>
 </ol>
-<div class="tip">Para sa livestream gamit ang streaming software, puwedeng i-capture ang window ng browser na may lineup link, sa parehong paraan.</div>
+<div class="tip">Kung OBS Studio, vMix o ibang streaming software ang gamit ninyo, mas maganda ang Paraan 3: lyrics sa ibaba ng camera, gaya ng TV broadcast.</div>
+
+<h2 id="obs">Paraan 3: lyrics sa ibabaw ng camera (OBS, vMix, Streamlabs)</h2>
+<p>Ito ang hitsura ng propesyonal na livestream: nakikita ng viewers ang worship team sa camera, at nasa ibaba ng screen ang lyrics, Bible verses at sermon points. Kasabay ito ng church TV, dahil iisang <a href="/presenter/">Awitan Presenter</a> ang nagpapatakbo sa dalawa. Words lang ang napupunta sa livestream; mananatili sa TV ang pictures, videos at countdown.</p>
+<h3>Paraan A: OBS browser source (see-through, pinakamaganda)</h3>
+<ol class="steps">
+<li>Sa Awitan Presenter (gamit ang team library), i-click ang <span class="ui">🎥 Livestream</span> at kopyahin ang link.</li>
+<li>Sa OBS, i-click ang <span class="ui">+</span> sa Sources at piliin ang <span class="ui">Browser</span>. I-paste ang link sa URL, gawing <b>1920</b> ang Width at <b>1080</b> ang Height, at i-click ang OK.</li>
+<li>Ilagay ang browser source sa ibabaw ng camera source. Tapos na. Kapag pinindot ng operator ang slide sa Presenter, lalabas ito sa TV at sa livestream.</li>
+</ol>
+<p class="note">Puwede itong gamitin sa laptop na ito o sa hiwalay na streaming computer, dahil sa internet dumadaan ang words. Mga 1 segundo ang huli nito sa TV, pero karaniwang 5 hanggang 30 segundong huli ang livestreams, kaya hindi ito napapansin.</p>
+<h3>Paraan B: window capture (gumagana kahit offline, walang team na kailangan)</h3>
+<ol class="steps">
+<li>Sa Presenter, i-click ang <span class="ui">🎥 Livestream</span> › <span class="ui">Buksan ang livestream window</span>. Magbubukas ang green na window.</li>
+<li>Sa OBS, magdagdag ng <span class="ui">+</span> › <span class="ui">Window Capture</span> at piliin ang <b>Awitan Presenter · Livestream</b>.</li>
+<li>I-right-click ang source › <span class="ui">Filters</span> › magdagdag ng <span class="ui">Chroma Key</span> (green). Mawawala ang green at words na lang ang matitira.</li>
+</ol>
+<div class="tip">Pumili sa dialog kung <b>words sa madilim na band</b> (pinakamadaling basahin sa maliit na phone screen) o <b>words lang na may shadow</b>. Gamit nito ang font at kulay mula sa 🎨 Look. Kapag pinindot ang Black o itinago ang words, mawawala rin sila sa livestream.</div>
 
 <h2 id="delay">Tungkol sa delay ng livestream</h2>
 <p>Sa Facebook Live at YouTube Live, karaniwang ilang segundo ang huli ng video sa viewers. Ang lyrics naman ay sumusunod agad sa leader, kaya minsan nauuna nang kaunti ang lyrics sa naririnig nila. Kung nakakalito ito sa viewer, puwede niyang i-tap ang <span class="ui">Stop following</span> at mag-scroll mag-isa. Sa Zoom at Meet, halos walang delay.</p>
@@ -351,12 +368,14 @@ page('awitan-livestream-worship',
 <li>Nakopya ang lineup link at handang i-pin sa chat o comments</li>
 <li>Kung share screen: nakabukas ang lineup link sa laptop, dark mode at malaking letra</li>
 <li>Na-test ang Lead group bago magsimula</li>
+<li>Kung OBS: nakapatong ang browser source sa camera, at na-test ang isang slide</li>
 <li>Na-check ang license para sa streaming</li>
 </ul>
 {CTA.format('Ihanda ang lineup para sa susunod na online Bible study.')}''',
  [('Kailangan bang mag-install ng app ang viewers?','Hindi. Bubuksan lang nila ang lineup link sa browser. Walang sign-up.'),
   ('Puwede bang makita ng viewers ang chords?','Oo. May Chords button sa lineup link para sa mga tumutugtog ng gitara sa bahay.'),
   ('Kailangan bang naka-Team para mag-Lead group?','Oo. Kailangan ng team link para sa Lead group at para pareho ang lineup link kahit baguhin ang lineup.'),
+  ('Puwede bang ilagay ang lyrics sa ibaba ng camera sa OBS o vMix?','Oo. Sa Awitan Presenter, i-click ang 🎥 Livestream. Kopyahin ang link para sa OBS browser source, o buksan ang green na livestream window para sa window capture at chroma key. Tingnan ang Paraan 3 sa itaas.'),
   ('Ano ang gagawin kapag nahuli ang lyrics o nauna?','Puwedeng i-tap ng viewer ang “Stop following” at mag-scroll mag-isa, tapos “Follow the leader” ulit kapag gusto nang sumabay.')])
 
 # =================== ENGLISH ===================
@@ -585,7 +604,7 @@ page('awitan-livestream-worship',
  'Lyrics for online Bible studies and livestream worship',
  'The worship leader shares the lineup, and everyone can sing along wherever they are.',
  'Guide · Awitan Team · Part 5',
- [('where','Where it fits'),('phone','Option 1: on viewers\' phones'),('screen','Option 2: share your screen'),('delay','About stream delay'),('license','A note on licenses'),('checklist','Checklist'),('faq','FAQ')],
+ [('where','Where it fits'),('phone','Option 1: on viewers\' phones'),('screen','Option 2: share your screen'),('obs','Option 3: lyrics over the camera (OBS)'),('delay','About stream delay'),('license','A note on licenses'),('checklist','Checklist'),('faq','FAQ')],
  f'''<p>Many Bible studies and fellowships meet online now, on Zoom, Google Meet, Messenger video calls, Facebook Live or YouTube Live. The trouble is that not everyone knows the lyrics, and a video call's small screen is hard to read. With Awitan, all you need is one lineup link.</p>
 <h2 id="where">Where it fits</h2>
 <div class="scn">
@@ -612,7 +631,24 @@ page('awitan-livestream-worship',
 <li>In Zoom or Meet, share that window or tab.</li>
 <li>On the worship leader's phone, tap <span class="ui">📡 Lead group</span>. Because the laptop has the lineup link open too, <b>the shared screen follows the leader's phone</b>. No separate person needed to change slides.</li>
 </ol>
-<div class="tip">If you stream with streaming software, you can capture the browser window with the lineup link in the same way.</div>
+<div class="tip">If you use OBS Studio, vMix or other streaming software, Option 3 looks better: lyrics low on the camera picture, like a TV broadcast.</div>
+
+<h2 id="obs">Option 3: lyrics over the camera (OBS, vMix, Streamlabs)</h2>
+<p>This is what a professional livestream looks like: viewers see the worship team on camera, with the lyrics, Bible verses and sermon points low on the screen. It stays in step with the church TV, because one <a href="/presenter/">Awitan Presenter</a> runs both. Only the words go to the livestream; pictures, videos and the countdown stay on the TV.</p>
+<h3>Way A: OBS browser source (see-through, best)</h3>
+<ol class="steps">
+<li>In Awitan Presenter (using a team library), click <span class="ui">🎥 Livestream</span> and copy the link.</li>
+<li>In OBS, click <span class="ui">+</span> under Sources and choose <span class="ui">Browser</span>. Paste the link as the URL, set Width <b>1920</b> and Height <b>1080</b>, and click OK.</li>
+<li>Put the browser source above your camera source. That's it. When the operator clicks a slide in the Presenter, it shows on the TV and in the livestream.</li>
+</ol>
+<p class="note">It works on the same laptop or on a separate streaming computer, because the words travel over the internet. They arrive about 1 second after the TV, but livestreams usually run 5 to 30 seconds behind, so nobody notices.</p>
+<h3>Way B: window capture (works offline, no team needed)</h3>
+<ol class="steps">
+<li>In the Presenter, click <span class="ui">🎥 Livestream</span> › <span class="ui">Open livestream window</span>. A green window opens.</li>
+<li>In OBS, add <span class="ui">+</span> › <span class="ui">Window Capture</span> and pick <b>Awitan Presenter · Livestream</b>.</li>
+<li>Right-click the source › <span class="ui">Filters</span> › add <span class="ui">Chroma Key</span> (green). The green disappears and only the words stay.</li>
+</ol>
+<div class="tip">In the dialog, choose <b>words on a dark band</b> (easiest to read on a small phone screen) or <b>words only, with a shadow</b>. It uses the font and colors from 🎨 Look. When you press Black or hide the words, they leave the livestream too.</div>
 
 <h2 id="delay">About stream delay</h2>
 <p>On Facebook Live and YouTube Live, viewers usually see the video several seconds late. The lyrics follow the leader right away, so they can run slightly ahead of what viewers hear. If that confuses a viewer, they can tap <span class="ui">Stop following</span> and scroll on their own. Zoom and Meet have almost no delay.</p>
@@ -626,12 +662,14 @@ page('awitan-livestream-worship',
 <li>The lineup link is copied and ready to pin in the chat or comments</li>
 <li>For screen sharing: the lineup link is open on the laptop, in dark mode with large text</li>
 <li>Lead group was tested before starting</li>
+<li>For OBS: the browser source sits above the camera, and one slide was tested</li>
 <li>The streaming license was checked</li>
 </ul>
 {CTAE.format('Get the lineup ready for your next online Bible study.')}''',
  [('Do viewers need to install an app?','No. They open the lineup link in their browser. No sign-up.'),
   ('Can viewers see the chords?','Yes. The lineup link has a Chords button for people playing guitar at home.'),
   ('Do I need a Team to use Lead group?','Yes. You need a team link for Lead group and for the lineup link to stay the same when the lineup changes.'),
+  ('Can the lyrics go low on the camera picture in OBS or vMix?','Yes. In Awitan Presenter, click 🎥 Livestream. Copy the link for an OBS browser source, or open the green livestream window for a window capture with chroma key. See Option 3 above.'),
   ('What if the lyrics run behind or ahead?','The viewer can tap “Stop following” and scroll on their own, then tap “Follow the leader” again when they want to sync up.')],lang='en')
 
 page('worship-without-tv',
