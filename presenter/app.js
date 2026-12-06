@@ -184,12 +184,18 @@ function refreshItem(it){
 /* ---------------- lineups ---------------- */
 const liveSets=()=>Object.values(D.sets).filter(s=>s&&!s.deleted&&s.id);
 const lineupItems=st=>st&&!st.deleted?(st.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted):[];
-function sortedSets(){const today=new Date().toISOString().slice(0,10);
+function sortedSets(){const today=new Date().toLocaleDateString('en-CA');
   return liveSets().sort((a,b)=>{const da=a.date||'',db=b.date||'';
     /* today first, then the coming ones (nearest first), then the past ones (newest first) */
     const ra=da===today?0:da>today?1:2,rb=db===today?0:db>today?1:2;if(ra!==rb)return ra-rb;
-    if(ra===1)return da.localeCompare(db);return db.localeCompare(da)||(b.updated||0)-(a.updated||0)})}
-function curSetId(){const k=dkey(SRC);const id=P.set[k];if(id&&D.sets[id]&&!D.sets[id].deleted)return id;const s=sortedSets()[0];return s?s.id:''}
+    if(ra===1&&da!==db)return da.localeCompare(db);if(da!==db)return db.localeCompare(da);
+    const ea=lineupItems(a).length?0:1,eb=lineupItems(b).length?0:1;return ea-eb||(b.updated||0)-(a.updated||0)})}
+/* the lineup on screen: the one picked (or shown) today stays put, even when the team adds another lineup for today */
+const today=()=>new Date().toLocaleDateString('en-CA');
+function pinSet(id){P.set[dkey(SRC)]={id,day:today()};saveP()}
+function curSetId(){const k=dkey(SRC);let p=P.set[k];if(typeof p==='string')p={id:p,day:today()};
+  if(p&&p.day===today()&&D.sets[p.id]&&!D.sets[p.id].deleted)return p.id;
+  const s=sortedSets()[0];if(s&&lineupItems(s).length)pinSet(s.id);return s?s.id:''}
 function fmtDate(d){if(!d)return '';try{return new Date(d+'T00:00').toLocaleDateString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric'})}catch(e){return d}}
 
 /* ---------------- songs into slides ---------------- */
@@ -409,7 +415,8 @@ const lead=debounce(async()=>{
     await api('/api/t/'+SRC.id+'/live',{method:'POST',body:{sid:SIDS[setId],state:{on:true,i:LV.item.idx,song:LV.item.song,sec:sl.sec}}});lastLead=key}catch(e){}
 },350);
 function leadStop(){if(!SRC||SRC.local)return;for(const sid of Object.values(SIDS))api('/api/t/'+SRC.id+'/live',{method:'POST',keepalive:true,body:{sid,state:{on:false,i:0,song:'',sec:-1}}}).catch(()=>{});lastLead=''}
-addEventListener('pagehide',()=>{if(P.follow)leadStop();try{ch.postMessage({t:'close'})}catch(e){}});
+/* the TV window stays open when this page reloads or closes, so the congregation never sees the laptop screen */
+addEventListener('pagehide',()=>{if(P.follow)leadStop()});
 
 /* ---------------- drawing ---------------- */
 let TAB=localStorage.getItem('presenter-tab')||'lineup';let QUERY='';
@@ -436,7 +443,7 @@ function drawLineup(box,ch,soft){
       return `<li data-i="${i}" tabindex="0" class="${ch&&ch.songs.has(x.song)?'flash':''}"><span class="n">${i+1}</span><span class="t"><b>${esc(s.title||'')}</b><small>${esc([s.artist,x.note].filter(Boolean).join(' · '))}</small></span>${k?`<span class="k">${esc(k)}</span>`:''}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}">▶</button></li>`}).join('')}</ul>
     ${items.length?'':`<div class="empty">${T('noSongsT')}</div>`}`;
   if(ch&&ch.sets.has(id)&&soft)toast(T('lineupChanged'));
-  $('#setSel').onchange=e=>{P.set[dkey(SRC)]=e.target.value;saveP();drawLeft()};
+  $('#setSel').onchange=e=>{pinSet(e.target.value);drawLeft()};
   const itemAt=i=>({type:'song',song:items[i].song,setId:id,idx:i,setKey:items[i].key||'',note:items[i].note||''});
   $('#lineup').onclick=e=>{const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){setPreview(it);goLive(it,0)}else setPreview(it)};
   $('#lineup').ondblclick=e=>{const li=e.target.closest('li');if(li){const it=itemAt(+li.dataset.i);setPreview(it);goLive(it,0)}};
@@ -705,7 +712,7 @@ $$('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;localStorage.se
   const s=/set=([A-Za-z0-9]+)/.exec(location.search+location.hash);
   await loadData();drawSources();drawLeft();drawPreview();drawLive();sizeMirror();sendState();setSync(D.synced?'ok':'busy');
   await pull();
-  if(s&&D.sets[s[1]]){P.set[dkey(SRC)]=s[1];saveP()}
+  if(s&&D.sets[s[1]])pinSet(s[1]);
   if(location.hash||location.search)history.replaceState(null,'',location.pathname);
   drawLeft();loop();
   if(!P.helpSeen)helpDlg(true);
