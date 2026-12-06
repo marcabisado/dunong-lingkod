@@ -16,6 +16,10 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 /* ---------------- words ---------------- */
 const TX={en:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',media:'Media',
+  phones:'Phones',phT:'Lyrics on phones',phP:'Members open this link on their phones: the lyrics of the whole lineup in big letters, with a Chords button for musicians. No app and no sign-up. Their phones follow the part on the TV.',
+  phWhat:'Phones follow songs and sermon slides in the lineup. Bible verses, announcements and media show on the TV only.',
+  phCopy:'Copy link',phShare:'Share',phTV:'Show QR code on TV',phTVt:'Lyrics on your phone',phTVs:'Scan with your phone camera',phFollow:'Phones follow the TV',
+  phNoTeam:'Phones can follow when the Presenter uses a team library from Awitan. Choose or add a team library at the top left.',phErr:'Could not make the link. Check the internet and try again.',copied:'Copied',
   toLineup:'Add to the lineup',addedTo:(t,l)=>'Added "'+t+'" to '+l,noLineup:'There is no lineup yet. Make one in Awitan first.',moveUp:'Move up',moveDown:'Move down',rmLine:'Remove from the lineup',removedFrom:t=>'Removed "'+t+'"',undo:'Undo',
   dragHint:'Drag to change the order',cantEdit:'This link cannot change this lineup. Ask the song leader, or change it in Awitan.',localEdit:'To change this lineup, open Awitan on this laptop.',
   mediaAdd:'Add PDF, photos or videos',mediaP:'PDF slides (from PowerPoint, Google Slides or Canva), photos and videos. They stay on this laptop and work without internet.',mediaDrop:'You can also drop files here.',
@@ -55,6 +59,10 @@ const TX={en:{
   tl:'Tagalog'
 },tl:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',media:'Media',
+  phones:'Phones',phT:'Lyrics sa phones',phP:'Bubuksan ng members ang link na ito sa phone nila: lyrics ng buong lineup sa malalaking letters, may Chords button para sa musicians. Walang app at walang sign-up. Sumusunod ang phones nila sa bahaging nasa TV.',
+  phWhat:'Sumusunod ang phones sa songs at sermon slides na nasa lineup. Sa TV lang lumalabas ang Bible verses, announcements at media.',
+  phCopy:'I-copy ang link',phShare:'I-share',phTV:'Ipakita ang QR code sa TV',phTVt:'Lyrics sa phone mo',phTVs:'I-scan gamit ang camera ng phone',phFollow:'Sumunod ang phones sa TV',
+  phNoTeam:'Makakasunod ang phones kapag team library mula sa Awitan ang gamit ng Presenter. Pumili o magdagdag ng team library sa kaliwang itaas.',phErr:'Hindi magawa ang link. I-check ang internet at subukan ulit.',copied:'Na-copy',
   toLineup:'Idagdag sa lineup',addedTo:(t,l)=>'Naidagdag ang "'+t+'" sa '+l,noLineup:'Wala pang lineup. Gumawa muna sa Awitan.',moveUp:'Itaas',moveDown:'Ibaba',rmLine:'Alisin sa lineup',removedFrom:t=>'Inalis ang "'+t+'"',undo:'Ibalik',
   dragHint:'I-drag para palitan ang order',cantEdit:'Hindi kayang baguhin ng link na ito ang lineup na ito. Sabihan ang song leader, o baguhin sa Awitan.',localEdit:'Para baguhin ang lineup na ito, buksan ang Awitan sa laptop na ito.',
   mediaAdd:'Magdagdag ng PDF, photos o videos',mediaP:'PDF slides (mula sa PowerPoint, Google Slides o Canva), photos at videos. Nasa laptop na ito lang sila at gumagana kahit walang internet.',mediaDrop:'Puwede ring i-drop dito ang files.',
@@ -737,6 +745,7 @@ function slideCard(s,i,o){
   else if(s.kind==='bible')body=s.verses.map(v=>`<sup>${esc(v.n)}</sup> ${esc(v.t)}`).join(' ')+`<div class="ft">${esc(s.ref)}</div>`;
   else if(s.kind==='text')body=(s.title?`<b>${esc(s.title)}</b><br>`:'')+s.lines.map(esc).join('<br>');
   else if(s.kind==='image')body=`<img data-src="${esc(s.media)}" alt="">`;
+  else if(s.kind==='qr')body=`<img src="${esc(s.svg)}" alt="" style="max-height:80px;background:#fff;padding:4px;border-radius:6px"><div class="ft">${esc(s.url)}</div>`;
   else if(s.kind==='video')body=`${s.thumb?`<img data-src="${esc(s.thumb)}" alt="">`:''}<div class="ft">▶ ${esc(fmtDur(s.dur))}</div>`;
   else if(s.kind==='countdown')body='⏱ '+esc(s.label||'');
   else if(s.kind==='deck')body='<canvas class="dk"></canvas>';
@@ -791,6 +800,35 @@ function onKey(e){
   else return;
 }
 document.addEventListener('keydown',onKey);
+
+/* ---------------- phones: the lineup link, QR code and follow ---------------- */
+let qrp=null;
+function qrLib(){return qrp||(qrp=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const sc=document.createElement('script');sc.src='/register/qrcode.js';sc.onload=()=>ok(window.qrcode);sc.onerror=()=>{qrp=null;no(new Error('qr'))};document.head.appendChild(sc)}))}
+async function qrSvg(url){const qr=await qrLib();const q=qr(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})}
+async function phonesLink(setId){if(!SIDS[setId])SIDS[setId]=(await api('/api/t/'+SRC.id+'/shares',{method:'POST',body:{kind:'set',ref:setId}})).sid;return location.origin+'/songs/live/#'+SIDS[setId]}
+function setFollow(on){P.follow=!!on;saveP();$('#follow').checked=P.follow;$('#phonesBtn').setAttribute('aria-pressed',P.follow);if(P.follow){lastLead='';lead()}else leadStop()}
+async function phonesDlg(){
+  if(!SRC||SRC.local){openDlg(`<h2>📱 ${T('phT')}</h2><p>${T('phNoTeam')}</p><div class="row" style="justify-content:flex-end"><button class="btn gold" id="phOk">${T('done')}</button></div>`);$('#phOk').onclick=closeDlg;return}
+  const id=curSetId(),st=D.sets[id];if(!st){toast(T('noLineup'),5000);return}
+  openDlg(`<h2>📱 ${T('phT')}</h2><p class="soft" style="margin-top:-4px">${esc((st.name||T('lineup'))+(st.date?' · '+fmtDate(st.date):''))}</p><p id="phMsg">…</p>`);
+  let url;try{url=await phonesLink(id)}catch(e){$('#phMsg').textContent=T('phErr');return}
+  if($('#dlg').hidden)return;
+  setFollow(true);
+  const svg=await qrSvg(url).catch(()=>'');
+  $('#dlgIn').innerHTML=`<h2>📱 ${T('phT')}</h2><p class="soft" style="margin-top:-4px">${esc((st.name||T('lineup'))+(st.date?' · '+fmtDate(st.date):''))}</p>
+    <div class="phq"><div class="qrw">${svg}</div><div><p style="margin-top:0">${T('phP')}</p>
+    <div class="row"><input id="phUrl" readonly value="${esc(url)}" style="flex:1"><button class="btn" id="phCopy">${T('phCopy')}</button>${navigator.share?`<button class="btn" id="phShare">${T('phShare')}</button>`:''}</div>
+    <p style="margin:12px 0"><button class="btn gold" id="phTV">📺 ${T('phTV')}</button></p>
+    <label class="chk"><input type="checkbox" id="phFol" checked> ${T('phFollow')}</label><p class="hint">${T('phWhat')}</p></div></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="phOk">${T('done')}</button></div>`;
+  $('#phOk').onclick=closeDlg;
+  $('#phUrl').onclick=e=>e.target.select();
+  $('#phCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url)}catch(e){$('#phUrl').select();document.execCommand('copy')}toast(T('copied'))};
+  if($('#phShare'))$('#phShare').onclick=()=>navigator.share({title:st.name||'Awitan',url}).catch(()=>{});
+  $('#phFol').onchange=e=>setFollow(e.target.checked);
+  $('#phTV').onclick=()=>{const it={type:'qr',title:T('phTVt'),slides:[{kind:'qr',svg:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),title:T('phTVt'),sub:T('phTVs'),url:url.replace(/^https?:\/\//,''),label:'QR'}]};
+    closeDlg();setPreview(it);goLive(it,0)};
+}
 
 /* ---------------- dialogs ---------------- */
 function openDlg(html,wide){$('#dlgIn').className='dlg-in'+(wide?' wide':'');$('#dlgIn').innerHTML=html;$('#dlg').hidden=false;const f=$('#dlgIn input,#dlgIn button');if(f)f.focus()}
@@ -904,7 +942,7 @@ function applyLang(){
   $$('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});$$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
   $$('[data-ab]').forEach(e=>e.hidden=e.dataset.ab!==LANG);
-  $('#followWrap').title=T('followTip');const hm=$('.home');if(hm)hm.title=LANG==='tl'?'Bumalik sa Dunong Agapay: lahat ng libreng church tools':'Back to Dunong Agapay: all the free church tools';applyTheme();
+  $('#phonesBtn').title=T('followTip');const hm=$('.home');if(hm)hm.title=LANG==='tl'?'Bumalik sa Dunong Agapay: lahat ng libreng church tools':'Back to Dunong Agapay: all the free church tools';applyTheme();
 }
 
 /* ---------------- wiring ---------------- */
@@ -921,12 +959,12 @@ $('#vSeek').onchange=e=>vidCmd('seek',{time:+e.target.value});
 $('#vLoop').onclick=()=>{const sl=liveVideo();if(!sl)return;const x=(P.extras||[]).find(y=>y.media===sl.media);if(!x)return;x.loop=!x.loop;sl.loop=x.loop;saveP();vidCmd('loop',{on:x.loop})};
 $('#vVol').oninput=e=>{P.vol=+e.target.value/100;saveP();sendState()};
 $('#bBlack').onclick=()=>setMode('black');$('#bClear').onclick=()=>setMode('clear');$('#bLogo').onclick=()=>setMode('logo');
-$('#openTV').onclick=()=>openScreen('tv');$('#openStage').onclick=()=>openScreen('stage');
+$('#openTV').onclick=()=>openScreen('tv');$('#phonesBtn').onclick=phonesDlg;$('#openStage').onclick=()=>openScreen('stage');
 $('#lookBtn').onclick=lookDlg;
 $('#themeBtn').onclick=()=>{const t=localStorage.getItem('presenter-theme')||'auto';const n=THEMES[(THEMES.indexOf(t)+1)%3];localStorage.setItem('presenter-theme',n);applyTheme();toast($('#themeBtn').title,1800)};$('#helpBtn').onclick=()=>helpDlg();
 $('#stageForm').onsubmit=e=>{e.preventDefault();STAGEMSG=$('#stageMsg').value.trim();sendState()};
 $('#stageClr').onclick=()=>{STAGEMSG='';$('#stageMsg').value='';sendState()};
-$('#follow').checked=!!P.follow;
+$('#follow').checked=!!P.follow;$('#phonesBtn').setAttribute('aria-pressed',!!P.follow);
 $('#follow').onchange=e=>{P.follow=e.target.checked;saveP();if(P.follow){if(!SRC||SRC.local)toast(T('phonesNeed'),5000);else{toast(T('phonesOn'),4000);lastLead='';lead()}}else leadStop()};
 $$('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;localStorage.setItem('presenter-lang',LANG);applyLang();drawSources();drawLeft();drawPreview();drawLive();setSync(syncState||'ok');sendState()});
 

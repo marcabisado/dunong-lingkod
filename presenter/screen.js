@@ -60,6 +60,8 @@ const CSS=`
 .aw-cdl{font-size:.22em;font-weight:500;opacity:.85;margin-bottom:.5em;line-height:1.2}
 .aw-logo{max-width:46%;max-height:46%;object-fit:contain}
 .aw-name{font-weight:700;font-size:min(6vw,10vh);line-height:1.15}
+.aw-qr{display:flex;align-items:center;justify-content:center;gap:5%;width:100%;text-align:left}.aw-qr img{background:#fff;border-radius:3%;padding:1.2%;box-sizing:content-box;flex:none}
+.aw-qrt{display:flex;flex-direction:column;gap:.25em;line-height:1.15;max-width:48%}.aw-qrt b{font-weight:700}.aw-qrt span{font-size:.62em;opacity:.9;font-weight:500}.aw-qrt small{font-size:.42em;opacity:.8;font-weight:500;word-break:break-all;margin-top:.4em}
 .aw-black{background:#000;opacity:0;pointer-events:none;transition:opacity .4s ease}
 .aw-black.on{opacity:1}
 .aw-notice{top:auto;height:auto;bottom:0;background:rgba(0,0,0,.78);color:#fff;font-weight:600;font-size:min(3.2vw,5.4vh);padding:.35em 0;white-space:nowrap;overflow:hidden;display:none;z-index:3}
@@ -160,6 +162,8 @@ function drawScreen(root,S,opt){
   }
   else if(slide.kind==='image'){fitIt=false;h=`<img class="aw-img${slide.cover?' cover':''}" alt="">`}
   else if(slide.kind==='deck'){fitIt=false;h='<div class="aw-deck"><canvas></canvas></div>'}
+  else if(slide.kind==='qr'){fitIt=false;const q=Math.min(H*0.56,W*0.36);
+    h=`<div class="aw-qr" style="${style}"><img src="${esc(slide.svg)}" alt="" style="width:${q}px;height:${q}px"><div class="aw-qrt" style="font-size:${Math.min(W*0.045,H*0.075)}px"><b>${esc(slide.title||'')}</b><span>${esc(slide.sub||'')}</span><small>${esc(slide.url||'')}</small></div></div>`}
   else if(slide.kind==='video'){fitIt=false;h='<video class="aw-img aw-vid" playsinline preload="auto"></video>'}
   lay.innerHTML=h+(foot?`<div class="aw-foot" style="${style};font-weight:500;text-transform:none">${esc(foot)}</div>`:'');
   const old=[...sc.querySelectorAll('.aw-layer')];
@@ -230,6 +234,7 @@ function drawStage(root,S){
   if(g.cur&&g.cur.length)body=`<div class="aw-st-cur">${g.label?`<div class="aw-st-lbl">${esc(g.label)}</div>`:''}${g.cur.map(x=>(x.c?`<span class="c">${esc(x.c)}</span>\n`:'')+(x.l!=null?`<span class="l">${esc(x.l)}</span>\n`:'')).join('')}</div>`;
   else if(sl.kind==='bible')body=`<div class="aw-st-plain">${(sl.verses||[]).map(v=>`<sup>${esc(v.n)}</sup> ${esc(v.t)}`).join(' ')}<div style="color:#e3c786;font-size:.6em;margin-top:.4em">${esc(sl.ref||'')}</div></div>`;
   else if(sl.kind==='lyrics'||sl.kind==='text')body=`<div class="aw-st-plain">${sl.title?`<b>${esc(sl.title)}</b><br>`:''}${(sl.lines||[]).map(esc).join('<br>')}</div>`;
+  else if(sl.kind==='qr')body=`<div class="aw-st-plain">📱 ${esc(sl.title||'')}<br><span style="font-size:.6em;color:#aaa">${esc(sl.url||'')}</span></div>`;
   else if(sl.kind==='countdown')body=`<div class="aw-st-plain">${esc(sl.label||'')} <span class="aw-cd">${fmtCD(sl.to-Date.now())}</span></div>`;
   else if(sl.kind==='image')body='<img class="aw-st-img" alt="">';
   else if(sl.kind==='video')body=`<div class="aw-st-plain">▶ ${esc(sl.label||'Video')}</div>`;

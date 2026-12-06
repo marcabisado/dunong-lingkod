@@ -114,6 +114,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .ctl{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
 .ctl .btn{flex:1 1 auto}
 .ctl .big{flex:2 1 120px;min-height:44px;font-size:16px}
+.phq{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}.phq .qrw{background:#fff;border-radius:10px;padding:8px}.phq .qrw svg{width:100%;height:auto;display:block}@media(max-width:640px){.phq{grid-template-columns:1fr}.phq .qrw{max-width:240px}}
 .vbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--pane2)}.vbar #vSeek{flex:1}.vbar #vTime{font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.vvol{display:flex;align-items:center;gap:4px;margin:0;color:var(--ink)}.vvol input{width:80px}
 .mthumb{width:64px;height:36px;flex:none;border-radius:5px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}.mthumb img{max-width:100%;max-height:100%}
 .sl img{display:block;margin:0 auto}
@@ -155,8 +156,9 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
   <select id="src" aria-label="Song library"></select>
   <button class="sync" id="sync" type="button"></button>
   <div class="sp"></div>
-  <label class="chk" id="followWrap" title="" style="margin:0"><input type="checkbox" id="follow"><span data-t="follow">Phones follow</span></label>
+  <input type="checkbox" id="follow" hidden aria-hidden="true">
   <button class="btn sm gold" id="openTV" type="button">📺 <span data-t="openTV">Open TV screen</span></button>
+  <button class="btn sm" id="phonesBtn" type="button" aria-pressed="false">📱 <span data-t="phones">Phones</span></button>
   <button class="btn sm" id="openStage" type="button">🎤 <span data-t="stage">Stage screen</span></button>
   <button class="btn sm" id="lookBtn" type="button">🎨 <span data-t="look">Look</span></button>
   <button class="btn sm" id="themeBtn" type="button" aria-label="Light or dark">🌓</button>
@@ -211,7 +213,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <div><h3>Black screen, hide text and logo</h3><p>During prayer or preaching, blank the screen, hide the words but keep the background, or show the church logo with one click or key (<kbd>B</kbd>, <kbd>H</kbd>, <kbd>L</kbd>).</p></div>
 <div><h3>Sermon slides in the same lineup</h3><p>The pastor makes the sermon slides in <a href="/sermon-slides/">Sermon Verse Slides</a> and sends them to the lineup. They sit between the songs and show on the TV exactly as the pastor made them.</p></div>
 <div><h3>Stage screen for the singers</h3><p>Open a second screen for the singers and band with the chords in the lineup's key, the next part, a clock and short messages from the media table such as "Repeat chorus".</p></div>
-<div><h3>Phones follow the TV</h3><p>Turn on "Phones follow" and everyone who opened the lineup link from Awitan sees the part being sung highlighted on their phone, helpful for the band and for members far from the screen.</p></div>
+<div><h3>Lyrics on phones</h3><p>Click 📱 Phones for the lineup link and a QR code, or put the QR code on the TV for everyone to scan. Phones show the lyrics in big letters and highlight the part being sung, helpful for the band and for members far from the screen. No app and no sign-up.</p></div>
 <div><h3>Works offline</h3><p>Once the page and the songs are loaded, the Presenter keeps working if the internet goes out. Changes from the team come in again when the internet is back.</p></div>
 </div>
 <h2>How to set it up</h2>
@@ -236,7 +238,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <div><h3>Black screen, itago ang text at logo</h3><p>Habang nagdarasal o nagpe-preach, i-blank ang screen, itago ang lyrics pero iwan ang background, o ipakita ang logo ng church sa isang click o key (<kbd>B</kbd>, <kbd>H</kbd>, <kbd>L</kbd>).</p></div>
 <div><h3>Sermon slides sa parehong lineup</h3><p>Gagawin ng pastor ang sermon slides sa <a href="/sermon-slides/">Sermon Verse Slides</a> at ipapadala sa lineup. Nasa pagitan ito ng songs at lumalabas sa TV kung paano ito ginawa ng pastor.</p></div>
 <div><h3>Stage screen para sa singers</h3><p>Magbukas ng pangalawang screen para sa singers at band na may chords sa key ng lineup, ang susunod na bahagi, orasan at maiikling message mula sa media table gaya ng "Ulitin ang chorus".</p></div>
-<div><h3>Sumusunod ang phones sa TV</h3><p>I-on ang "Phones follow" at lahat ng nagbukas ng lineup link mula sa Awitan ay makikita sa phone nila kung aling bahagi ang kinakanta. Nakakatulong ito sa band at sa members na malayo sa screen.</p></div>
+<div><h3>Lyrics sa phones</h3><p>I-click ang 📱 Phones para sa lineup link at QR code, o ilabas ang QR code sa TV para ma-scan ng lahat. Malalaki ang lyrics sa phone at naka-highlight ang bahaging kinakanta. Nakakatulong ito sa band at sa members na malayo sa screen. Walang app at walang sign-up.</p></div>
 <div><h3>Gumagana kahit offline</h3><p>Kapag na-load na ang page at songs, tuloy pa rin ang Presenter kahit mawalan ng internet. Papasok ulit ang changes mula sa team pagbalik ng internet.</p></div>
 </div>
 <h2>Paano i-set up</h2>
@@ -253,8 +255,8 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
 <script src="/songs/core.js?v=p2"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
-<script src="/presenter/screen.js?v=p5"></script>
-<script src="/presenter/app.js?v=p6"></script>
+<script src="/presenter/screen.js?v=p7"></script>
+<script src="/presenter/app.js?v=p7"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>

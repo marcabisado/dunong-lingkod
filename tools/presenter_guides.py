@@ -280,7 +280,7 @@ page('awitan-presenter',
 <h2 id="dagdag">Iba pang magagawa</h2>
 <div class="feat">
 <div><span class="i">🎸</span><b>Stage screen</b><p>Para sa singers at band: chords sa key ng lineup, ang susunod na bahagi, orasan, at message mula sa media gaya ng “Ulitin ang chorus”.</p></div>
-<div><span class="i">📱</span><b>Phones follow</b><p>I-check ang Phones follow, at lahat ng nagbukas ng lineup link mula sa Awitan ay makikita sa phone kung aling bahagi ang nasa TV.</p></div>
+<div><span class="i">📱</span><b>Lyrics sa phones</b><p>I-click ang 📱 Phones para sa lineup link at QR code. Puwede ring ilabas ang QR code sa TV para i-scan ng congregation. Makikita sa phone nila kung aling bahagi ang nasa TV.</p></div>
 <div><span class="i">📖</span><b>Bible verses</b><p>I-type ang Juan 3:16 o John 3:16-18. May KJV, Berean Standard Bible at Ang Biblia 1905.</p></div>
 <div><span class="i">🗒</span><b>Sermon slides</b><p>Nasa lineup kasama ng songs ang slides mula sa Sermon Verse Slides, at lumalabas ito kung paano ito ginawa ng pastor.</p></div>
 <div><span class="i">⏱</span><b>Countdown at notices</b><p>Countdown bago ang service, announcement slides, pictures, at text na tumatakbo sa ibaba ng screen.</p></div>
@@ -289,7 +289,7 @@ page('awitan-presenter',
  [('Kailangan bang may Team sa Awitan?','Para sa live sync mula sa phone ng song leader, oo. Kung iisang laptop lang ang gamit, puwede ring basahin ng Presenter ang Awitan library na nasa laptop na iyon, kahit walang Team.'),
   ('Gaano kabilis lumalabas ang pagbabago?','Karaniwang 3 hanggang 5 segundo mula nang i-save sa Awitan, basta may internet ang phone ng song leader at ang laptop ng media.'),
   ('Puwede bang mag-edit ng lyrics sa Presenter?','Hindi. Sinasadya ito para iisa lang ang pinanggagalingan ng songs, ang Awitan, at hindi magkapatong ang edits. Sabihan ang song leader, o buksan ang Awitan sa ibang tab kung ikaw rin ang nag-e-edit.'),
-  ('Paano kung sabay na nagpe-present at naglead sa phones ang song leader?','Iisa lang dapat ang nagle-Lead. Kapag naka-on ang Phones follow sa Presenter, huwag nang pindutin ng song leader ang Lead sa Awitan.')],
+  ('Paano kung sabay na nagpe-present at naglead sa phones ang song leader?','Iisa lang dapat ang nagle-Lead. Kapag sumusunod ang phones sa Presenter (📱 Phones), huwag nang pindutin ng song leader ang Lead sa Awitan.')],
  ser=both)
 
 page('awitan-presenter',
@@ -354,7 +354,7 @@ page('awitan-presenter',
 <h2 id="more">What else it does</h2>
 <div class="feat">
 <div><span class="i">🎸</span><b>Stage screen</b><p>For singers and band: chords in the lineup's key, the next part, a clock and messages from the media table like “Repeat chorus”.</p></div>
-<div><span class="i">📱</span><b>Phones follow</b><p>Tick Phones follow, and everyone who opened the lineup link from Awitan sees on their phone which part is on the TV.</p></div>
+<div><span class="i">📱</span><b>Lyrics on phones</b><p>Click 📱 Phones for the lineup link and a QR code. You can also put the QR code on the TV for the congregation to scan. Their phones show which part is on the TV.</p></div>
 <div><span class="i">📖</span><b>Bible verses</b><p>Type John 3:16 or Juan 3:16-18. KJV, Berean Standard Bible and Ang Biblia 1905 are built in.</p></div>
 <div><span class="i">🗒</span><b>Sermon slides</b><p>Slides from Sermon Verse Slides sit in the lineup with the songs and show exactly as the pastor made them.</p></div>
 <div><span class="i">⏱</span><b>Countdown and notices</b><p>A countdown before the service, announcement slides, pictures, and text that scrolls along the bottom of the screen.</p></div>
@@ -363,7 +363,7 @@ page('awitan-presenter',
  [('Do we need a Team in Awitan?','For live sync from the song leader\'s phone, yes. If only one laptop is used, the Presenter can also read the Awitan library on that laptop, without a Team.'),
   ('How fast do changes show up?','Usually 3 to 5 seconds after saving in Awitan, as long as the song leader\'s phone and the media laptop have internet.'),
   ('Can I edit lyrics in the Presenter?','No. This is on purpose, so the songs have one source, Awitan, and edits never clash. Tell the song leader, or open Awitan in another tab if you edit the songs yourself.'),
-  ('What if the song leader also leads the phones?','Only one person should lead. When Phones follow is on in the Presenter, the song leader should not also tap Lead in Awitan.')],
+  ('What if the song leader also leads the phones?','Only one person should lead. When phones follow the Presenter (📱 Phones), the song leader should not also tap Lead in Awitan.')],
  lang='en',ser=both)
 
 # =====================================================================
@@ -373,7 +373,7 @@ ROWS_FIL=[('Presyo','Libre','Libre (open source)','Libre (open source)','May bay
  ('Install','Wala, sa browser lang','I-install (Windows, Mac, Linux)','I-install (Windows, Mac, Linux)','I-install (Windows, Mac)'),
  ('Saan galing ang songs','Live mula sa Awitan ng worship team','Sariling song database sa computer','Sariling song database sa computer','Sariling library sa computer'),
  ('Pagbabago mula sa phone ng song leader','✓ Lumalabas sa loob ng ilang segundo','Sa remote, kung nasa iisang network','Sa remote, kung nasa iisang network','Sa remote app at ibang tools'),
- ('Lyrics sa phones ng congregation','✓ Lineup link at Phones follow, kahit saan may internet','✓ Mobile Lyrics, sa iisang network','Sa stage view sa browser, sa iisang network','Sa dagdag na tools'),
+ ('Lyrics sa phones ng congregation','✓ Lineup link at QR code sa TV, sumusunod kahit saan may internet','✓ Mobile Lyrics, sa iisang network','Sa stage view sa browser, sa iisang network','Sa dagdag na tools'),
  ('Stage screen na may chords','✓','✓ Stage View','✓ Stage at Chord view','✓'),
  ('Bible','KJV, BSB, Ang Biblia 1905','Maraming version (puwedeng mag-import)','Maraming version (puwedeng mag-download o mag-import)','Maraming version (may bayad ang iba)'),
  ('PowerPoint','I-save bilang PDF, saka idagdag (bawat page ay slide)','✓ (kailangan ng PowerPoint o LibreOffice)','✓ (kailangan ng PowerPoint o LibreOffice)','✓'),
@@ -384,7 +384,7 @@ ROWS_EN=[('Price','Free','Free (open source)','Free (open source)','Paid; subscr
  ('Install','None, runs in the browser','Install (Windows, Mac, Linux)','Install (Windows, Mac, Linux)','Install (Windows, Mac)'),
  ('Where songs come from','Live from the worship team\'s Awitan','Its own song database on the computer','Its own song database on the computer','Its own library on the computer'),
  ('Changes from the song leader\'s phone','✓ Show up within seconds','Through the remote, on the same network','Through the remote, on the same network','Through the remote app and other tools'),
- ('Lyrics on the congregation\'s phones','✓ Lineup link and Phones follow, anywhere with internet','✓ Mobile Lyrics, on the same network','Through the browser stage view, on the same network','With extra tools'),
+ ('Lyrics on the congregation\'s phones','✓ Lineup link and QR code on the TV, follows anywhere with internet','✓ Mobile Lyrics, on the same network','Through the browser stage view, on the same network','With extra tools'),
  ('Stage screen with chords','✓','✓ Stage View','✓ Stage and Chord views','✓'),
  ('Bible','KJV, BSB, Ang Biblia 1905','Many versions (can import)','Many versions (download or import)','Many versions (some paid)'),
  ('PowerPoint','Save as PDF, then add it (each page is a slide)','✓ (needs PowerPoint or LibreOffice)','✓ (needs PowerPoint or LibreOffice)','✓'),

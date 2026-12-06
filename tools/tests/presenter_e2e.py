@@ -301,7 +301,7 @@ with sync_playwright() as pw:
 
     def follow():
         M.click('#lineup li[data-i="0"] [data-go]'); M.wait_for_timeout(300)
-        M.check('#follow'); M.wait_for_timeout(1500)
+        M.click('#phonesBtn'); M.wait_for_selector('#phOk'); M.click('#phOk'); M.wait_for_timeout(1500)  # opening Phones turns following on
         sh = api(f"/api/t/{TEAM['id']}/shares", TEAM['key'])['shares']
         sid = [x['sid'] for x in sh if x['ref'] == TEAM['set']]
         check('Phones follow made the lineup link', sid, sh)
@@ -317,11 +317,30 @@ with sync_playwright() as pw:
         M.keyboard.press('2')
         ok = wait_for(lambda: P.locator('.sec.cur').inner_text().startswith('Verse 1') or 'Line five' in P.locator('.sec.cur').inner_text(), 3, 0.3)
         check('Second part of a split verse does not move the phone highlight (same part)', ok)
-        M.uncheck('#follow'); M.wait_for_timeout(800)
+        M.click('#phonesBtn'); M.wait_for_selector('#phFol'); M.uncheck('#phFol'); M.click('#phOk'); M.wait_for_timeout(800)
         lv = json.loads(get(B + '/__log'))
         offs = [x for x in lv if x.get('b') and '"on":false' in x['b']]
         check('Turning Phones follow off tells phones', offs, lv[-3:])
     step('phones follow', follow)
+
+    def phones_button():
+        M.click('#phonesBtn'); ok = wait_for(lambda: M.locator('#phUrl').count() == 1, 8)
+        check('📱 Phones: shows the lineup link', ok)
+        url = M.locator('#phUrl').input_value()
+        sh = api(f"/api/t/{TEAM['id']}/shares", TEAM['key'])['shares']; sid = [x['sid'] for x in sh if x['ref'] == TEAM['set']]
+        check('Same link as Awitan\'s Send to group', url.endswith('/songs/live/#' + sid[0]) and len(sid) == 1, (url, sid))
+        check('QR code shown', M.locator('#dlgIn .qrw svg').count() == 1)
+        check('Phones follow turned on (button lit)', M.locator('#phFol').is_checked() and M.locator('#phonesBtn').get_attribute('aria-pressed') == 'true')
+        M.click('#phTV'); M.wait_for_timeout(700)
+        tvq = S['tv'].locator('.aw-layer').last
+        check('QR code on the TV with words', tvq.locator('.aw-qr img').count() == 1 and 'Scan' in tvq.inner_text(), tvq.inner_text())
+        cQ = br.new_context(viewport={'width': 390, 'height': 800}); route(cQ); Q = watch(cQ.new_page(), 'PHONE2')
+        Q.goto(url); Q.wait_for_timeout(2500)
+        check('The link opens the lineup on a phone', 'Amazing Grace' in Q.locator('body').inner_text())
+        cQ.close()
+        M.locator('#lineup li[data-i="0"] [data-go]').click(); M.wait_for_timeout(300)
+        M.click('#phonesBtn'); M.wait_for_selector('#phFol'); M.uncheck('#phFol'); M.click('#phOk'); M.wait_for_timeout(500)
+    step('phones button', phones_button)
 
     def bible():
         M.click('.tabs [data-tab=bible]')
