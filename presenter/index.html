@@ -18,14 +18,16 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Awitan Presenter","url":"https://agapay.dunong.org/presenter/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser on a laptop or desktop)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free church presentation software in the browser: song lyrics, Bible verses (KJV, Berean Standard Bible, Ang Biblia 1905), announcements, countdown timer, pictures and video backgrounds on the TV or projector, with a stage screen showing chords for the singers. Songs and lineups come live from the Awitan team library.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Open the page in Chrome or Edge on the laptop connected to the TV. You can also install it as an app from the browser so it opens like a program, even without internet."}},{"@type":"Question","name":"How do the songs get into the Presenter?","acceptedAnswer":{"@type":"Answer","text":"The worship team keeps the songs and the lineup in Awitan. The Presenter joins the same team library with the team link. When someone saves a change in Awitan, it shows up in the Presenter within a few seconds, even in the middle of the service."}},{"@type":"Question","name":"How do I show the lyrics on the TV and not on my laptop?","acceptedAnswer":{"@type":"Answer","text":"Connect the TV with HDMI and set the display to Extend (Windows key + P, then Extend). Click Open TV screen. In Chrome and Edge the TV window can open on the TV by itself; otherwise drag it there and click it to fill the screen. Your laptop keeps the controls."}},{"@type":"Question","name":"Can it show Bible verses?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type a reference like John 3:16-18 or Juan 3:16 and pick KJV, Berean Standard Bible or Ang Biblia 1905. Each verse group becomes a slide."}},{"@type":"Question","name":"Is it like Quelea, OpenLP or ProPresenter?","acceptedAnswer":{"@type":"Answer","text":"It does the main jobs: a schedule, preview and live, lyrics that fit the screen, themes and backgrounds, black and clear screen, a logo screen, announcements, a countdown, a scrolling notice and a stage screen with chords. It runs in the browser, so there is nothing to install, and its lineup stays in sync with the worship team's Awitan."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Agapay","item":"https://agapay.dunong.org/"},{"@type":"ListItem","position":2,"name":"Awitan Presenter","item":"https://agapay.dunong.org/presenter/"}]}]</script>
 <link rel="stylesheet" href="/sermon-slides/fonts/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#100d07;--pane:#1a160d;--pane2:#221c10;--line:#3a311d;--ink:#f4eee0;--soft:#b3a78c;--gold:#e3c786;--gold2:#c9a75a;--live:#d2343c;--ok:#3f9b50;--hi:#3a2e12}
+:root{color-scheme:dark;--bg:#100d07;--pane:#1a160d;--pane2:#221c10;--line:#3a311d;--ink:#f4eee0;--soft:#b3a78c;--gold:#e3c786;--gold2:#c9a75a;--live:#d2343c;--ok:#3f9b50;--hi:#3a2e12;--link:#e3c786;--top:#0b0905;--field:#120f08;--hover:#2a2213;--selb:#2e4a6b;--selbg:#17222f;--onbg:#3a1416;--flash:#4b3a10;--slbg:#0c0a06;--slb:#2e2716;--slink:#eeeeee;--slsoft:#999999;--hkb:#444444;--chor:#7a5c1a;--curbg:#1d0b0c;--tagbg:#333333;--tagink:#dddddd;--kbd:#222222;--kbdb:#555555;--about:#ddd4bf;--shadow:#000000}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f1e4;--pane:#fffdf8;--pane2:#f8f0dc;--line:#e3d6b6;--ink:#2b2414;--soft:#6f6450;--gold:#e3c786;--gold2:#b8923f;--live:#c62832;--ok:#2f7a3a;--hi:#fbf3dc;--link:#8a6516;--top:#fffaf0;--field:#ffffff;--hover:#f4ead2;--selb:#3d6a9a;--selbg:#e6eef8;--onbg:#fbe3e4;--flash:#f7e3a6;--slbg:#ffffff;--slb:#e3d6b6;--slink:#2b2414;--slsoft:#7a705c;--hkb:#cdbf9e;--chor:#c9a75a;--curbg:#fff1f1;--tagbg:#e8dfc8;--tagink:#4a4030;--kbd:#ffffff;--kbdb:#cdbf9e;--about:#4a4030;--shadow:rgba(60,45,10,.35)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f6f1e4;--pane:#fffdf8;--pane2:#f8f0dc;--line:#e3d6b6;--ink:#2b2414;--soft:#6f6450;--gold:#e3c786;--gold2:#b8923f;--live:#c62832;--ok:#2f7a3a;--hi:#fbf3dc;--link:#8a6516;--top:#fffaf0;--field:#ffffff;--hover:#f4ead2;--selb:#3d6a9a;--selbg:#e6eef8;--onbg:#fbe3e4;--flash:#f7e3a6;--slbg:#ffffff;--slb:#e3d6b6;--slink:#2b2414;--slsoft:#7a705c;--hkb:#cdbf9e;--chor:#c9a75a;--curbg:#fff1f1;--tagbg:#e8dfc8;--tagink:#4a4030;--kbd:#ffffff;--kbdb:#cdbf9e;--about:#4a4030;--shadow:rgba(60,45,10,.35)}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Outfit,system-ui,sans-serif}
-a{color:var(--gold)}
+a{color:var(--link)}
 button,select,input,textarea{font:inherit;color:inherit}
-input,select,textarea{background:#120f08;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:38px;width:100%}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:38px;width:100%}
 input[type=color]{padding:2px;width:52px;height:38px}input[type=range]{padding:0;min-height:30px}input[type=checkbox]{width:18px;min-height:18px;margin:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 label{display:block;font-size:13px;color:var(--soft);font-weight:600}label>input,label>select,label>textarea{margin-top:3px;color:var(--ink);font-weight:400;font-size:15px}
@@ -40,7 +42,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .soft{color:var(--soft)}.hint{color:var(--soft);font-size:13.5px;margin:4px 0 10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* top bar */
-.top{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#0b0905;border-bottom:1px solid var(--line);height:52px}
+.top{display:flex;align-items:center;gap:10px;padding:7px 12px;background:var(--top);border-bottom:1px solid var(--line);height:52px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
 .brand svg{width:30px;height:30px;flex:none}.brand small{display:block;font-size:11px;color:var(--soft);font-weight:600;line-height:1}
 .top select{width:auto;max-width:230px;min-height:34px;padding:3px 8px;font-weight:600}
@@ -59,23 +61,23 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .ph{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);min-height:48px;background:var(--pane2)}
 .ph h2{font-size:14.5px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph h2 small{color:var(--soft);font-weight:500;margin-left:6px}
-.tag{font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 7px;background:#333;color:#ddd}
-.tag.live{background:var(--live);color:#fff}.tag.pre{background:#2e4a6b;color:#fff}
+.tag{font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 7px;background:var(--tagbg);color:var(--tagink)}
+.tag.live{background:var(--live);color:#fff}.tag.pre{background:var(--selb);color:#fff}
 .scroll{overflow:auto;flex:1;padding:8px}
 /* left tabs */
 .tabs{display:flex;border-bottom:1px solid var(--line);background:var(--pane2)}
 .tabs button{flex:1;border:0;background:none;padding:10px 4px;font-weight:600;font-size:13.5px;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--link)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent;user-select:none}
-.list li:hover{background:#2a2213}
-.list li.sel{border-color:#2e4a6b;background:#17222f}
-.list li.on{border-color:var(--live);background:#3a1416}
+.list li:hover{background:var(--hover)}
+.list li.sel{border-color:var(--selb);background:var(--selbg)}
+.list li.on{border-color:var(--live);background:var(--onbg)}
 .list .n{width:22px;text-align:right;color:var(--soft);font-size:12.5px;flex:none}
 .list .t{flex:1;overflow:hidden}.list .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list .t small{display:block;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.list .k{font-size:12px;font-weight:700;color:var(--gold);flex:none}
+.list .k{font-size:12px;font-weight:700;color:var(--link);flex:none}
 .list li.flash{animation:flash 2.4s ease}
-@keyframes flash{0%,40%{background:#4b3a10}}
+@keyframes flash{0%,40%{background:var(--flash)}}
 .list .go{opacity:0;flex:none}.list li:hover .go,.list li.sel .go{opacity:1}
 .sec-h{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:12px 2px 6px}
 .card{background:var(--pane2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
@@ -83,19 +85,19 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* slides */
 .slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;align-content:start}
-.sl{position:relative;background:#0c0a06;border:2px solid #2e2716;border-radius:9px;padding:24px 10px 10px;cursor:pointer;min-height:86px;font-size:13px;line-height:1.35;color:#eee;text-align:center;user-select:none}
+.sl{position:relative;background:var(--slbg);border:2px solid var(--slb);border-radius:9px;padding:24px 10px 10px;cursor:pointer;min-height:86px;font-size:13px;line-height:1.35;color:var(--slink);text-align:center;user-select:none}
 .sl:hover{border-color:var(--gold2)}
-.sl .lb{position:absolute;left:6px;top:4px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.sl .hk{position:absolute;right:6px;top:4px;font-size:10.5px;font-weight:700;color:#888;border:1px solid #444;border-radius:4px;padding:0 4px}
-.sl.chorus{border-left-color:#7a5c1a}
-.sl.cur{border-color:var(--live);box-shadow:0 0 0 2px var(--live);background:#1d0b0c}
-.sl.nxt{border-color:#2e4a6b}
-.sl .ft{color:#999;font-size:11px;margin-top:4px}
+.sl .lb{position:absolute;left:6px;top:4px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--link)}
+.sl .hk{position:absolute;right:6px;top:4px;font-size:10.5px;font-weight:700;color:var(--slsoft);border:1px solid var(--hkb);border-radius:4px;padding:0 4px}
+.sl.chorus{border-left-color:var(--chor)}
+.sl.cur{border-color:var(--live);box-shadow:0 0 0 2px var(--live);background:var(--curbg)}
+.sl.nxt{border-color:var(--selb)}
+.sl .ft{color:var(--slsoft);font-size:11px;margin-top:4px}
 .sl img{max-width:100%;max-height:90px;border-radius:4px}
 .empty{color:var(--soft);padding:22px 12px;text-align:center}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 /* live */
-.mirror{padding:10px;background:#0b0905;border-bottom:1px solid var(--line)}
+.mirror{padding:10px;background:var(--pane2);border-bottom:1px solid var(--line)}
 .mbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #2b2414}
 .mbox.onair{box-shadow:0 0 0 2px var(--live)}
 #mirror{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -108,29 +110,30 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .stagebar input{min-height:34px}
 /* dialog */
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
-.dlg-in{background:var(--pane);border:1px solid var(--line);border-radius:14px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:18px 20px;box-shadow:0 20px 60px -10px #000}
+.dlg-in{background:var(--pane);border:1px solid var(--line);border-radius:14px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:18px 20px;box-shadow:0 20px 60px -10px var(--shadow)}
 .dlg-in h2{margin:0 0 10px;font-size:20px}
 .dlg-in.wide{width:min(1000px,100%)}
 .look{display:grid;grid-template-columns:1fr 320px;gap:18px}
 .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin:6px 0}
-.bgs button{aspect-ratio:16/9;border-radius:7px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center;font-size:10px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000}
-.bgs button[aria-pressed=true]{border-color:var(--gold)}
+.bgs button{aspect-ratio:16/9;border-radius:7px;border:2px solid var(--line);cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center;font-size:10px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000}
+.bgs button[aria-pressed=true]{border-color:var(--link)}
 .bgs .x{position:absolute;right:2px;top:0;font-size:13px;line-height:1}
 .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
 .steps li{counter-increment:s;position:relative;padding:8px 0 10px 40px;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2b2414;font-weight:800;display:flex;align-items:center;justify-content:center}
-kbd{display:inline-block;border:1px solid #555;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 12.5px ui-monospace,monospace;background:#222}
+kbd{display:inline-block;border:1px solid var(--kbdb);border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 12.5px ui-monospace,monospace;background:var(--kbd)}
 table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;background:var(--gold);color:#2b2414;font-weight:600;border-radius:12px;padding:10px 16px;max-width:92vw;box-shadow:0 10px 30px -10px #000}
 /* small screens: stack */
 @media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.pane{min-height:340px;border-right:0;border-bottom:1px solid var(--line)}.pane.right{order:-1}.look{grid-template-columns:1fr}.top{height:auto;flex-wrap:wrap}.made{display:none}}
 /* about */
 .about{max-width:1120px;margin:0 auto;padding:30px max(3vw,14px) 40px;border-top:1px solid var(--line)}
-.about h2{font-size:24px;margin:24px 0 6px}.about h3{font-size:17px;margin:16px 0 2px}.about p,.about li{max-width:72ch;color:#ddd4bf}
+.about h2{font-size:24px;margin:24px 0 6px}.about h3{font-size:17px;margin:16px 0 2px}.about p,.about li{max-width:72ch;color:var(--about)}
 .about .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:4px 32px}
-.lfoot a,.dfam a{color:var(--gold)}
+.lfoot a,.dfam a{color:var(--link)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<script>(function(){try{var t=localStorage.getItem('presenter-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <script>window.SONGS_API='https://songs-api.marc-abisado.workers.dev';</script>
 <!--lan--><!--/lan-->
 </head>
@@ -144,6 +147,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
   <button class="btn sm gold" id="openTV" type="button">📺 <span data-t="openTV">Open TV screen</span></button>
   <button class="btn sm" id="openStage" type="button">🎤 <span data-t="stage">Stage screen</span></button>
   <button class="btn sm" id="lookBtn" type="button">🎨 <span data-t="look">Look</span></button>
+  <button class="btn sm" id="themeBtn" type="button" aria-label="Light or dark">🌓</button>
   <button class="btn sm" id="helpBtn" type="button" aria-label="Help">?</button>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="tl">TL</button></div>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
