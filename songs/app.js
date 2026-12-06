@@ -29,7 +29,19 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  perPage:'One file has many songs (split by page, heading, or song number like “125. Title”)',reading:'Reading…',impOf:(i,n,f)=>'Imported song '+i+' of '+n+' · '+f,noText:'No text was found in this PDF (it may be a scan). It was saved as a PDF-only song you can still open and show.',
  teamGuide:'How Team works: setup, lineups, livestream (guide)',teamT:'Team library',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and lineups, and every change shows up for the others. No sign-up, no password.',
  makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
- join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
+ secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'All',lineupFor:'Lineup for',
+lockedSongs:'Songs are locked on this link. Your worship leader can add or change songs.',lockedSet:'This lineup belongs to another group or team. You can look at it, but not change it.',notAllowed:'Some changes were not allowed on this link and were put back.',
+roleAdmin:'Editor link (for leaders)',roleTeam:'Worship team link',roleGroup:'Small group link',
+editorWarn:'The editor link can change everything: songs, all lineups, team settings and links. Keep it with the leaders who manage Awitan. Give singers and musicians the worship team link, and small group leaders their group link.',
+teamLinkP:'For singers and musicians: can add and change songs and worship team lineups, but not team settings or links.',
+groupLinkP:'For a small group’s song leader: makes lineups for this group only. Songs are locked, and only this group’s lineups are shown.',
+roleTeamNote:'You joined with the worship team link. You can change songs and worship team lineups. Team settings and links are managed with the editor link.',
+roleGroupNote:g=>'You joined with the small group link of '+g+'. You can make lineups for your group. Songs are locked.',
+linksT:'Team links',linksP:'Give each person the link with only the power they need. Each link can be renewed or turned off by itself.',
+makeLinkBtn:'Make the link',renewLink:'New link',renewQ:'Make a new link? The old one stops working, so send the new one.',offKeyQ:'Turn off this link? People who use it lose access.',
+addGroup:'Add small group',groupName:'Small group name',groupNameP:'e.g. Cell Group Tondo (Friday)',noGroups:'No small groups yet. Add one for each cell group or Bible study.',
+delGroup:'Delete group',delGroupQ:g=>'Delete the group “'+g+'”? Its link stops working, and its lineups move to the worship team.',
+keysOld:'The team server needs the latest update for these links. In Cloudflare, paste the new worker.js (see tools/songs-api/README.md).',join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
  copy:'Copy',copied:'Copied',shareBtn:'Share',qr:'QR code',bookT:'Song book link (read-only)',bookP:'All your songs, lyrics only by default, for the whole church. Nobody can change anything with it.',
  makeLink:'Make the link',setLinks:'Lineup links',noLinks:'No lineup links yet. Open a lineup and tap Share link.',revoke:'Stop this link',revokeQ:'Stop this link? People who have it will not see the songs anymore.',
  rekey:'Make a new team link',rekeyQ:'Make a new team link? The old link will stop working, so send the new one to your team.',leave:'Remove this team from this device',leaveQ:'Remove this team from this device? The songs stay with the team; open the team link again to get them back.',
@@ -97,7 +109,19 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  perPage:'Maraming song sa isang file (hatiin bawat page, heading, o song number gaya ng “125. Title”)',reading:'Binabasa…',impOf:(i,n,f)=>'Na-import na song '+i+' sa '+n+' · '+f,noText:'Walang text sa PDF na ito (baka scan ito). Na-save ito bilang PDF-only song na puwede pa ring buksan at ipakita.',
  teamGuide:'Paano gumagana ang Team: setup, lineups, livestream (gabay)',teamT:'Team library',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at lineups, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
  makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
- join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
+ secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'Lahat',lineupFor:'Lineup para sa',
+lockedSongs:'Naka-lock ang songs sa link na ito. Ang worship leader ang makakapagdagdag o makakapagbago ng songs.',lockedSet:'Lineup ito ng ibang grupo o team. Puwede mo itong tingnan, pero hindi baguhin.',notAllowed:'May changes na hindi pinapayagan sa link na ito, kaya ibinalik ang dati.',
+roleAdmin:'Editor link (para sa leaders)',roleTeam:'Worship team link',roleGroup:'Small group link',
+editorWarn:'Kaya ng editor link na baguhin ang lahat: songs, lahat ng lineups, team settings at links. Sa leaders na nag-aasikaso ng Awitan lang ito ibigay. Ibigay sa singers at musicians ang worship team link, at sa small group leaders ang link ng grupo nila.',
+teamLinkP:'Para sa singers at musicians: puwedeng magdagdag at magbago ng songs at worship team lineups, pero hindi ng team settings o links.',
+groupLinkP:'Para sa song leader ng small group: gumagawa ng lineups para sa grupong ito lang. Naka-lock ang songs, at lineups lang ng grupong ito ang makikita.',
+roleTeamNote:'Sumali ka gamit ang worship team link. Puwede kang magbago ng songs at worship team lineups. Ang team settings at links ay inaasikaso gamit ang editor link.',
+roleGroupNote:g=>'Sumali ka gamit ang small group link ng '+g+'. Puwede kang gumawa ng lineups para sa grupo ninyo. Naka-lock ang songs.',
+linksT:'Team links',linksP:'Ibigay sa bawat tao ang link na may kakayahang kailangan lang niya. Puwedeng palitan o i-off ang bawat link nang hiwalay.',
+makeLinkBtn:'Gawin ang link',renewLink:'Bagong link',renewQ:'Gagawa ng bagong link? Hindi na gagana ang luma, kaya ipadala ang bago.',offKeyQ:'I-off ang link na ito? Mawawalan ng access ang gumagamit nito.',
+addGroup:'Magdagdag ng small group',groupName:'Pangalan ng small group',groupNameP:'hal. Cell Group Tondo (Biyernes)',noGroups:'Wala pang small group. Magdagdag ng isa para sa bawat cell group o Bible study.',
+delGroup:'Burahin ang grupo',delGroupQ:g=>'Burahin ang grupong “'+g+'”? Hindi na gagana ang link nito, at mapupunta sa worship team ang lineups nito.',
+keysOld:'Kailangan ng pinakabagong update ng team server para sa links na ito. Sa Cloudflare, i-paste ang bagong worker.js (tingnan ang tools/songs-api/README.md).',join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
  copy:'Kopyahin',copied:'Nakopya na',shareBtn:'I-share',qr:'QR code',bookT:'Song book link (basa lang)',bookP:'Lahat ng songs ninyo, lyrics lang sa simula, para sa buong church. Walang makakapagbago ng kahit ano gamit ito.',
  makeLink:'Gawin ang link',setLinks:'Lineup links',noLinks:'Wala pang lineup link. Magbukas ng lineup at i-tap ang I-share ang link.',revoke:'Itigil ang link',revokeQ:'Itigil ang link na ito? Hindi na makikita ng may hawak nito ang songs.',
  rekey:'Gumawa ng bagong team link',rekeyQ:'Gumawa ng bagong team link? Hindi na gagana ang luma, kaya ipadala ang bago sa team.',leave:'Alisin ang team sa device na ito',leaveQ:'Alisin ang team sa device na ito? Nasa team pa rin ang songs; buksan ulit ang team link para makuha ulit sila.',
@@ -161,6 +185,7 @@ function viewTrash(v){
   <ul class="list">${L.length?L.map(([k,x])=>{const left=Math.max(1,Math.ceil((x.deletedAt+TRASH_DAYS*864e5-now())/864e5));
     return `<li class="trow"><span class="t">${k==='set'?'📋 ':''}${esc(k==='set'?(x.name||T('setName')):(x.title||T('untitled')))}<small>${esc(k==='set'?T('setlistW')+' · '+(x.items||[]).length:x.artist||'')} · ${T('daysLeft',left)}</small></span><button class="btn sm" data-k="${k}" data-id="${esc(x.id)}">${T('restore')}</button></li>`}).join(''):`<li class="empty">${T('trashNone')}</li>`}</ul>`;
   v.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,id=b.dataset.id;const x=(k==='song'?D.songs:D.sets)[id];
+    if(k==='song'?lockedSongs():!canSet(x)&&(toast(T('lockedSet'),5000),1))return;
     restoreItem(k,id);if(k==='set')(x.items||[]).forEach(it=>{const sg=D.songs[it.song];if(sg&&sg.deleted)restoreItem('song',it.song)});
     toast(T('restoredOne',x.title||x.name||''));render()};
 }
@@ -226,6 +251,7 @@ function viewLibrary(v){
       todo.forEach(x=>addFromLib(x,true));persist();scheduleSync();toast(T('addedN',todo.length));draw()}catch(err){toast(T('libOff'))}};
 }
 function addFromLib(x,quiet){
+  if(lockedSongs())return null;
   const ex=mineFor(x.id);const id=ex?ex.id:uid();
   const song={...(ex||{}),id,title:x.title||'',artist:x.artist||'',key:x.key||'',capo:+x.capo||0,tempo:x.tempo||'',time:x.time||'',tags:x.tags||'',ccli:x.ccli||'',flow:x.flow||'',
     body:x.rights==='details'?(ex&&ex.body||''):(x.body||''),notes:[x.rights==='details'?'':(x.notes||''),x.credit||''].filter(Boolean).join('\n'),file:ex&&ex.file||'',libId:x.id,libUpdated:x.updated,created:ex?ex.created:now()};
@@ -304,7 +330,7 @@ function setupWizard(){
     if(w==='make'){const name=$('#wzn').value.trim();if(!name){$('#wzn').focus();return}$('#wzst').textContent='…';b.disabled=true;
       try{const r=await api('/api/teams',{method:'POST',body:{name},noAuth:true});await persistNow();
         const copy=JSON.parse(JSON.stringify(D));const nw={id:'t-'+r.id,name:r.name,team:{id:r.id,key:r.key}};WSL.push(nw);CUR=nw.id;saveWSL();
-        D={songs:{},sets:{},files:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
+        D={songs:{},sets:{},files:{},groups:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
         for(const k2 of ['songs','sets','files'])for(const [id,x] of Object.entries(copy[k2])){if(x.deleted)continue;D[k2][id]={...x,updated:now()};if(k2==='files')D[k2][id].up=false;D.dirty[(k2==='songs'?'song':k2==='sets'?'set':'file')+':'+id]=1}
         await persistNow();made=nw;sync();step=steps.indexOf('invite');draw()}
       catch(err){b.disabled=false;$('#wzst').textContent=/fetch|network|Failed/i.test(err.message)?T('serverOff'):err.message}return}
@@ -335,15 +361,24 @@ const wsName=w=>w.id==='local'?T('local'):(w.name||'Team');
 async function loadWS(){
   if(D&&D._ws)await idb.put('data',D._ws,D).catch(()=>{});
   const id=CUR;
-  const nd=await idb.get('data',id).catch(()=>null)||{songs:{},sets:{},files:{},cursor:0,dirty:{},synced:0};
+  const nd=await idb.get('data',id).catch(()=>null)||{songs:{},sets:{},files:{},groups:{},cursor:0,dirty:{},synced:0};
   nd._ws=id;D=nd;
-  for(const k of ['songs','sets','files','dirty'])D[k]=D[k]||{};
+  for(const k of ['songs','sets','files','groups','dirty'])D[k]=D[k]||{};
   if(CUR==='local'&&!localStorage.getItem('songs-seeded')){seed();localStorage.setItem('songs-seeded','1');persist()}
 }
 const persist=debounce(()=>{if(D)idb.put('data',D._ws,D).catch(e=>console.warn(e))},300);
 function persistNow(){return D?idb.put('data',D._ws,D):Promise.resolve()}
-function touch(kind,id){const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;if(coll[id])coll[id].updated=now();D.dirty[kind+':'+id]=1;persist();scheduleSync()}
-function removeItem(kind,id){const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;if(coll[id]){const t=now();coll[id]=kind==='file'?{id,deleted:true,updated:t}:{...coll[id],deleted:true,deletedAt:t,updated:t};delete coll[id].up}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
+const collOf=kind=>kind==='song'?D.songs:kind==='set'?D.sets:kind==='grp'?D.groups:kind==='file'?D.files:null;
+/* ---------- who may change what: editor link (admin), worship team link (team), small group link (group) ---------- */
+const ROLE=()=>{const w=wsMeta();return w&&w.team&&w.team.role||'admin'};
+const MYGRP=()=>{const w=wsMeta();return w&&w.team&&w.team.grp||''};
+const canSongs=()=>ROLE()!=='group';
+const canAdmin=()=>ROLE()==='admin';
+const canSet=S=>{const r=ROLE(),g=(S&&S.grp)||'';return r==='admin'||(r==='team'&&!g)||(r==='group'&&g===MYGRP())};
+const grpName=g=>g?((D.groups[g]&&!D.groups[g].deleted&&D.groups[g].name)||T('secGroup1')):T('secWorship');
+function lockedSongs(){if(canSongs())return false;toast(T('lockedSongs'),5000);return true}
+function touch(kind,id){const coll=collOf(kind);if(coll[id])coll[id].updated=now();D.dirty[kind+':'+id]=1;persist();scheduleSync()}
+function removeItem(kind,id){const coll=collOf(kind);if(coll[id]){const t=now();coll[id]=kind==='file'?{id,deleted:true,updated:t}:{...coll[id],deleted:true,deletedAt:t,updated:t};delete coll[id].up}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
 function restoreItem(kind,id){const coll=kind==='song'?D.songs:D.sets;const x=coll[id];if(!x)return;delete x.deleted;delete x.deletedAt;touch(kind,id)}
 const TRASH_DAYS=30;
 const trashed=()=>[...Object.values(D.songs).map(x=>['song',x]),...Object.values(D.sets).map(x=>['set',x])].filter(([k,x])=>x&&x.deleted&&x.deletedAt&&now()-x.deletedAt<TRASH_DAYS*864e5&&(x.title||x.name||(x.items&&x.items.length)));
@@ -440,14 +475,20 @@ async function sync(){
     let more=true,guard=0;const tried=new Set();
     while(more&&guard++<100){
       const keys=Object.keys(D.dirty).filter(k=>!tried.has(k)).slice(0,40);keys.forEach(k=>tried.add(k));const sent={};
-      const changes=keys.map(k=>{const [kind,id]=k.split(':');const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;const it=coll[id];if(!it)return null;sent[k]=it.updated;
+      const changes=keys.map(k=>{const [kind,id]=k.split(':');const coll=collOf(kind);if(!coll)return null;const it=coll[id];if(!it)return null;sent[k]=it.updated;
         const data={...it};delete data.up;if(it.deleted)return{kind,id,deleted:true,data:kind==='file'?null:data,updated:it.updated};return{kind,id,data,updated:it.updated}}).filter(Boolean);
       const r=await api('/api/t/'+w.team.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes}});
-      for(const k of keys){const [kind,id]=k.split(':');const coll=kind==='song'?D.songs:kind==='set'?D.sets:D.files;if(!coll[id]||coll[id].updated===sent[k])delete D.dirty[k]}
+      for(const k of keys){const [kind,id]=k.split(':');const coll=collOf(kind);if(!coll||!coll[id]||coll[id].updated===sent[k])delete D.dirty[k]}
       if(D!==D0)return;
       let changed=false;
+      /* the link's role (editor, worship team, small group) */
+      if(r.role&&(w.team.role!==r.role||(w.team.grp||'')!==(r.grp||''))){w.team.role=r.role;w.team.grp=r.grp||'';saveWSL();changed=true;renderHeader()}
+      /* changes this link may not make: put back what the server has */
+      for(const x of r.rejected||[]){const coll=collOf(x.kind);if(!coll)continue;delete D.dirty[x.kind+':'+x.id];
+        if(x.gone)delete coll[x.id];else coll[x.id]=x.deleted?{...(x.data||{}),id:x.id,deleted:true,deletedAt:(x.data&&x.data.deletedAt)||x.updated,updated:x.updated}:{...x.data,updated:x.updated};changed=true}
+      if((r.rejected||[]).length)toast(T('notAllowed'),5000);
       for(const it of r.items){
-        const coll=it.kind==='song'?D.songs:it.kind==='set'?D.sets:it.kind==='file'?D.files:null;if(!coll)continue;
+        const coll=collOf(it.kind);if(!coll)continue;
         const loc=coll[it.id];
         if(loc&&loc.updated>it.updated)continue;
         if(loc&&loc.updated===it.updated&&!!loc.deleted===!!it.deleted)continue;
@@ -531,11 +572,11 @@ function render(){
   document.body.dataset.view=a||'songs';
   $$('.tabs a').forEach(t=>t.setAttribute('aria-current',t.dataset.tab===(['song','edit'].includes(a)?'songs':a==='set'||a==='play'?'sets':a==='lib'?'library':a||'songs')?'page':'false'));
   if(a==='song'&&D.songs[b]&&!D.songs[b].deleted)return viewSong(v,b);
-  if(a==='edit')return viewEdit(v,b);
+  if(a==='edit'){if(!canSongs()){toast(T('lockedSongs'),5000);location.replace(b&&b!=='new'&&b!=='draft'?'#/song/'+b:'#/songs');return}return viewEdit(v,b)}
   if(a==='sets')return viewSets(v);
   if(a==='set'&&D.sets[b]&&!D.sets[b].deleted)return viewSet(v,b);
   if(a==='play'&&D.sets[b])return viewPlay(v,b,+c||0);
-  if(a==='import')return viewImport(v);
+  if(a==='import'){if(!canSongs()){v.innerHTML=`<h2 class="vh">${T('imp')}</h2><p class="impnote">🔒 ${T('lockedSongs')}</p>`;return}return viewImport(v)}
   if(a==='library')return viewLibrary(v);
   if(a==='trash')return viewTrash(v);
   if(a==='lib'&&b)return viewLibSong(v,b);
@@ -548,6 +589,7 @@ function rerenderSoft(){const a=route[0];if(['songs','sets','set','song','team',
 function renderHeader(){
   const sel=$('#ws');sel.innerHTML=WSL.map(w=>`<option value="${esc(w.id)}"${w.id===CUR?' selected':''}>${esc(wsName(w))}</option>`).join('');
   $$('[data-t]').forEach(e=>{const t=T(e.dataset.t);if(t&&t!==e.dataset.t)e.textContent=t});
+  {const it=$('.tabs a[data-tab=import]');if(it)it.hidden=!canSongs()}
   const mb=$('[data-g=mode]');if(mb)mb.textContent=simple()?T('switchFull'):T('switchSimple');
   const lb=$('[data-g=langt]');if(lb)lb.textContent=LANG==='tl'?'🌐 English':'🌐 Tagalog';
   $$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
@@ -568,7 +610,7 @@ function viewSongs(v){
   ${P.welcome?`<section class="welcome"><h2>${T('welcomeT')}</h2><p>${T('welcomeP')}</p>${CUR==='local'?`<p class="soft">${T('samples')}</p>`:''}<div class="row"><button class="btn sm" data-act="welcome">${T('welcomeGot')}</button><a class="btn sm ghost" href="/guides/lyrics-and-chords-app/">${T('guide')}</a></div></section>`:''}
   <div class="bar">
     <input id="q" type="search" placeholder="${esc(T('search'))}" value="${esc(F.q)}" aria-label="${esc(T('search'))}">
-    <a class="btn" href="#/edit/new">+ ${T('newSong')}</a>
+    ${canSongs()?`<a class="btn" href="#/edit/new">+ ${T('newSong')}</a>`:''}
   </div>
   <div class="filters">
     <select id="fk" aria-label="${T('key')}"><option value="">${T('allKeys')}</option>${keys.map(k=>`<option${k===F.key?' selected':''}>${esc(k)}</option>`).join('')}</select>
@@ -653,13 +695,13 @@ function viewSong(v,id){
   const draw=()=>{
     v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/songs">‹ ${T('back')}</a><div class="sp"></div>
       ${s.file?`<div class="seg"><button class="tg" data-act="tab" data-t2="chart" aria-pressed="${tab==='chart'}">${T('chart')}</button><button class="tg" data-act="tab" data-t2="pdf" aria-pressed="${tab==='pdf'}">${T('pdf')}</button></div>`:''}
-      <a class="btn sm" href="#/edit/${id}">${T('edit')}</a>
+      ${canSongs()?`<a class="btn sm" href="#/edit/${id}">${T('edit')}</a>`:''}
       <details class="menu"><summary class="btn ghost sm" aria-label="More">⋯</summary><div class="mnu">
         <button data-act="addset">${T('addToSet')}</button><button data-act="sharesong">🔗 ${T('shareSong')}</button>
         ${st?`<button data-act="savekey">${T('saveKey')}</button>`:''}
         <button data-act="copyly">${T('copyLyrics')}</button>${simple()?'':`<button data-act="copych">${T('copyChart')}</button>`}
         ${simple()?'':`<button data-act="cho">${T('exportCho')}</button>`}<button data-act="print">${T('print')}</button>
-        ${simple()?'':`<button data-act="dup">${T('dup')}</button>`}${CURATOR[CUR]?`<button data-act="pub">📚 ${T('publish')}</button>${s.libPub?`<button data-act="unpub">${T('unpublish')}</button>`:''}`:''}<button data-act="del" class="danger">${T('del')}</button></div></details></div>
+        ${simple()||!canSongs()?'':`<button data-act="dup">${T('dup')}</button>`}${CURATOR[CUR]?`<button data-act="pub">📚 ${T('publish')}</button>${s.libPub?`<button data-act="unpub">${T('unpublish')}</button>`:''}`:''}${canSongs()?`<button data-act="del" class="danger">${T('del')}</button>`:''}</div></details></div>
       ${tab==='chart'?toolsHTML(s,st,capo)+`<article class="song ${colsClass()}" id="song">${sheetHTML(s,st,capo)}</article>`:`<div id="pdfv" class="pdfv"><p class="soft">${T('pdfLoading')}</p></div>`}`;
     if(tab==='pdf')showPdf($('#pdfv'),s.file);
   };
@@ -848,12 +890,27 @@ async function saveDraftAsIs(d){
 }
 
 /* ---------------- setlists ---------------- */
+let SETF=null;/* which lineup section is shown: null = all, '' = worship team, or a small group id */
+try{const x=localStorage.getItem('songs-setf');if(x!=null)SETF=x==='*'?null:x}catch(e){}
 function viewSets(v){
-  const sets=live(D.sets).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.updated-a.updated);
-  v.innerHTML=`<div class="bar"><h2 class="vh">${T('sets')}</h2><button class="btn" data-act="new">+ ${T('newSet')}</button></div>
+  const all=live(D.sets).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.updated-a.updated);
+  const groups=live(D.groups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  const role=ROLE(),team=!!wsMeta().team;
+  /* sections: Worship team, then each small group (a small group link only ever gets its own group's lineups) */
+  const showSec=team&&role!=='group'&&(groups.length||all.some(s=>s.grp));
+  if(SETF!=null&&SETF!==''&&!groups.some(g=>g.id===SETF))SETF=null;
+  const sets=showSec&&SETF!=null?all.filter(s=>(s.grp||'')===SETF):all;
+  const row=s=>`<li><a href="#/set/${s.id}"><span class="t">${esc(s.name||T('setName'))}${showSec&&SETF==null?` <small class="secb">${esc(grpName(s.grp||''))}</small>`:''}${canSet(s)?'':' 🔒'}</span><span class="a">${s.date?esc(fmtDate(s.date)):''}</span><span class="k">${(s.items||[]).length}</span></a></li>`;
+  const chip=(val,label)=>`<button class="tg" data-sec="${val==null?'*':esc(val)}" aria-pressed="${SETF===val}">${esc(label)}</button>`;
+  v.innerHTML=`<div class="bar"><h2 class="vh">${T('sets')}${role==='group'?' · '+esc(grpName(MYGRP())):''}</h2><button class="btn" data-act="new">+ ${T('newSet')}</button></div>
+  ${showSec?`<div class="row secrow">${chip(null,T('allSec'))}${chip('',T('secWorship'))}${groups.map(g=>chip(g.id,g.name||T('secGroup1'))).join('')}</div>`:''}
   <p class="trashlink">${(n=>n?`<a href="#/trash">🗑 ${T('trashT')} (${n})</a>`:'')(trashed().filter(x=>x[0]==='set').length)}</p>
-  <ul class="list sets">${sets.length?sets.map(s=>`<li><a href="#/set/${s.id}"><span class="t">${esc(s.name||T('setName'))}</span><span class="a">${s.date?esc(fmtDate(s.date)):''}</span><span class="k">${(s.items||[]).length}</span></a></li>`).join(''):`<li class="empty">${T('noSets')}</li>`}</ul>`;
-  v.onclick=e=>{if(e.target.closest('[data-act=new]')){const id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],updated:now()};touch('set',id);go('#/set/'+id)}};
+  <ul class="list sets">${sets.length?sets.map(row).join(''):`<li class="empty">${T('noSets')}</li>`}</ul>`;
+  v.onclick=e=>{const c=e.target.closest('[data-sec]');if(c){SETF=c.dataset.sec==='*'?null:c.dataset.sec;try{localStorage.setItem('songs-setf',c.dataset.sec)}catch(err){}viewSets(v);return}
+    if(e.target.closest('[data-act=new]')){
+      /* a new lineup goes to the section being looked at, the small group of a small group link, or the worship team */
+      let grp=role==='group'?MYGRP():role==='admin'&&SETF?SETF:'';
+      const id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],grp,updated:now()};touch('set',id);go('#/set/'+id)}};
 }
 function fmtDate(d){try{return new Date(d+'T00:00').toLocaleDateString(LANG==='tl'?'fil-PH':'en-PH',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}catch(e){return d}}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -861,29 +918,35 @@ function nextSunday(){const d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7
 function setKey(item){const s=D.songs[item.song];return item.key||(s&&s.key)||''}
 function viewSet(v,id){
   const S=D.sets[id];
+  const ro=!canSet(S);/* another section's lineup: look, but do not change */
+  const groups=live(D.groups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   const draw=()=>{
     const items=(S.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted);
     v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/sets">‹ ${T('sets')}</a><div class="sp"></div>
       <button class="btn ghost sm" data-act="tv" title="${esc(T('tvTip'))}"${items.length?'':' disabled'}>📺 ${T('tvBtn')}</button>      <button class="btn sm" data-act="play"${items.length?'':' disabled'}>▶ ${T('play')}</button>
       <details class="menu"><summary class="btn ghost sm" aria-label="More">⋯</summary><div class="mnu">
-        <button data-act="text">${T('copyText')}</button><button data-act="dup">${T('dup')}</button><button data-act="del" class="danger">${T('del')}</button></div></details></div>
-    <div class="eg set-h"><label class="f2">${T('setName')}<input id="sn" value="${esc(S.name||'')}" placeholder="${LANG==='tl'?'hal. Sunday Service, Cell Group Biyernes':'e.g. Sunday Service, Friday Cell Group'}"></label><label>${T('date')}<input id="sd" type="date" value="${esc(S.date||'')}"></label></div>
+        <button data-act="text">${T('copyText')}</button>${ro?'':`<button data-act="dup">${T('dup')}</button><button data-act="del" class="danger">${T('del')}</button>`}</div></details></div>
+    ${ro?`<p class="impnote">🔒 ${T('lockedSet')}</p>`:''}
+    <div class="eg set-h"><label class="f2">${T('setName')}<input id="sn" value="${esc(S.name||'')}" placeholder="${LANG==='tl'?'hal. Sunday Service, Cell Group Biyernes':'e.g. Sunday Service, Friday Cell Group'}"${ro?' readonly':''}></label><label>${T('date')}<input id="sd" type="date" value="${esc(S.date||'')}"${ro?' readonly':''}></label>
+      ${wsMeta().team&&canAdmin()&&groups.length?`<label>${T('lineupFor')}<select id="sg"><option value="">${esc(T('secWorship'))}</option>${groups.map(g=>`<option value="${esc(g.id)}"${S.grp===g.id?' selected':''}>${esc(g.name||T('secGroup1'))}</option>`).join('')}</select></label>`:wsMeta().team&&(S.grp||groups.length)?`<p class="soft small">${T('lineupFor')}: ${esc(grpName(S.grp||''))}</p>`:''}</div>
     <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button></div>
     <ol class="setl" id="setl">${items.map((it,i)=>{const s=D.songs[it.song];return `<li data-i="${i}" draggable="true"><span class="h" aria-hidden="true">⋮⋮</span><span class="n">${i+1}</span>
       <a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>
-      <select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>
-      <button class="ib" data-act="up" data-i="${i}" aria-label="${T('moveUp')}"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" data-i="${i}" aria-label="${T('moveDown')}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" data-i="${i}" aria-label="${T('remove')}">✕</button></li>`}).join('')}</ol>
-    <button class="btn ghost" data-act="add">+ ${T('addSongs')}</button>`;
-    S.items=items;
+      ${ro?`<span class="k">${esc(setKey(it))}</span>`:`<select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>
+      <button class="ib" data-act="up" data-i="${i}" aria-label="${T('moveUp')}"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" data-i="${i}" aria-label="${T('moveDown')}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" data-i="${i}" aria-label="${T('remove')}">✕</button>`}</li>`}).join('')}</ol>
+    ${ro?'':`<button class="btn ghost" data-act="add">+ ${T('addSongs')}</button>`}`;
+    if(!ro)S.items=items;
+    if($('#sg'))$('#sg').onchange=e=>{S.grp=e.target.value;touch('set',id)};
     $('#sn').oninput=debounce(e=>{S.name=e.target.value;touch('set',id)},500);
     $('#sd').onchange=e=>{S.date=e.target.value;touch('set',id)};
     /* drag to reorder (desktop); arrows work everywhere */
     let from=null;
     $$('#setl li').forEach(li=>{li.ondragstart=()=>{from=+li.dataset.i;li.classList.add('drag')};li.ondragend=()=>li.classList.remove('drag');
-      li.ondragover=e=>e.preventDefault();li.ondrop=e=>{e.preventDefault();const to=+li.dataset.i;if(from==null||from===to)return;const [m]=S.items.splice(from,1);S.items.splice(to,0,m);touch('set',id);draw()}});
+      li.ondragover=e=>e.preventDefault();li.ondrop=e=>{e.preventDefault();if(ro)return;const to=+li.dataset.i;if(from==null||from===to)return;const [m]=S.items.splice(from,1);S.items.splice(to,0,m);touch('set',id);draw()}});
   };
   draw();
   v.onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+    if(ro&&['up','dn','rm','add','dup','del'].includes(a))return;
     if(a==='up'&&i>0){[S.items[i-1],S.items[i]]=[S.items[i],S.items[i-1]];touch('set',id);draw()}
     if(a==='dn'&&i<S.items.length-1){[S.items[i+1],S.items[i]]=[S.items[i],S.items[i+1]];touch('set',id);draw()}
     if(a==='rm'){S.items.splice(i,1);touch('set',id);draw()}
@@ -892,9 +955,9 @@ function viewSet(v,id){
     if(a==='tv'){const w=wsMeta();window.open('/presenter/?set='+encodeURIComponent(id)+(w.team?'#team='+w.team.id:'#local'),'awitan-presenter');return}
     if(a==='share')shareSet(id);
     if(a==='text'){closeMenus();copyText(setText(S))}
-    if(a==='dup'){closeMenus();const n=uid();D.sets[n]={...JSON.parse(JSON.stringify(S)),id:n,name:(S.name||'')+' (2)'};touch('set',n);go('#/set/'+n)}
+    if(a==='dup'){closeMenus();const n=uid();D.sets[n]={...JSON.parse(JSON.stringify(S)),id:n,name:(S.name||'')+' (2)',grp:ROLE()==='group'?MYGRP():(S.grp||'')};touch('set',n);go('#/set/'+n)}
     if(a==='del'){closeMenus();if(await ask(T('delSetQ',S.name||T('setName')))){removeItem('set',id);go('#/sets')}}};
-  v.onchange=e=>{if(e.target.dataset.act==='ik'){const i=+e.target.dataset.i;const s=D.songs[S.items[i].song];const val=e.target.value;S.items[i].key=val&&val!==(s.key||'')?val:'';touch('set',id)}};
+  v.onchange=e=>{if(ro)return;if(e.target.dataset.act==='ik'){const i=+e.target.dataset.i;const s=D.songs[S.items[i].song];const val=e.target.value;S.items[i].key=val&&val!==(s.key||'')?val:'';touch('set',id)}};
 }
 function setText(S){
   const items=(S.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted);
@@ -910,10 +973,10 @@ function pickSongs(setId,after){
   $('#dlg [data-a=ok]').onclick=()=>{for(const sid of chosen)S.items.push({song:sid,key:'',note:''});if(chosen.size)touch('set',setId);closeModal();after()};
 }
 function pickSet(songId){
-  const sets=live(D.sets).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const sets=live(D.sets).filter(canSet).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   modal(`<h2>${T('addToSet')}</h2><ul class="pick">${sets.map(s=>`<li><button class="lnk" data-s="${s.id}">${esc(s.name||T('setName'))} <small>${esc(s.date?fmtDate(s.date):'')}</small></button></li>`).join('')}<li><button class="lnk" data-s="new">+ ${T('newSet')}</button></li></ul>`);
   $('#dlg-in').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;let id=b.dataset.s;
-    if(id==='new'){id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],updated:now()}}
+    if(id==='new'){id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],grp:ROLE()==='group'?MYGRP():'',updated:now()}}
     D.sets[id].items.push({song:songId,key:'',note:''});touch('set',id);closeModal();toast('✓ '+(D.sets[id].name||T('setName')))};
 }
 
@@ -1050,6 +1113,7 @@ async function addFromLink(code){
 /* choose songs from a share link or a file from another church; songs you already have start unticked */
 function addSongsDialog(data){
   const songs=data.songs||[];if(!songs.length)return;
+  if(lockedSongs())return;
   const nk=x=>((x.title||'')+'|'+(x.artist||'')).toLowerCase().replace(/[^\p{L}\p{N}|]+/gu,'');
   const have=new Set(live(D.songs).map(nk));
   modal(`<h2>${T('addT')}</h2><p>${T('addP',songs.length)}</p>${data.team?`<p class="soft">${esc(T('sharedBy',data.team))}</p>`:''}
@@ -1204,6 +1268,7 @@ function setlistRows(sheets){
   return Object.values(out).map(s=>({...s,items:s.items.sort((a,b)=>a.pos-b.pos)}));
 }
 function sheetRows(rows,name,multi){
+  if(lockedSongs())return;
   const list=multi?rows.flatMap(r=>rowsToSongs(r)):rowsToSongs(rows);const SETS=multi?setlistRows(rows):[];if(!list.length){toast(T('noRows'),5000);return}
   const match=x=>x.sid&&live(D.songs).find(s=>s.id===x.sid||s.libId===x.sid);
   const nUpd=list.filter(match).length;
@@ -1307,6 +1372,7 @@ async function importFiles(files){
   queueDrafts(drafts);
 }
 function queueDrafts(drafts){
+  if(lockedSongs())return;
   drafts=drafts.filter(d=>d&&(d.body||d.title||d._file));
   if(!drafts.length)return;
   IMPQ=drafts.map((d,i)=>{d={...d};
@@ -1346,6 +1412,7 @@ function blobB64(b){return new Promise(ok=>{const r=new FileReader();r.onload=()
 async function restoreFile(f){
   let j;try{j=JSON.parse(await f.text())}catch(e){toast('Not a backup file');return}
   if(j.app!=='dunong-lyrics-chords'){toast('Not a backup file');return}
+  if(lockedSongs())return;
   if(j.kind==='share'){addSongsDialog({kind:'share',team:j.from||'',songs:j.songs||[]});return}
   if(!await ask(T('restoreQ',(j.songs||[]).length,(j.sets||[]).length)))return;
   let n=0;
@@ -1374,7 +1441,7 @@ async function viewTeam(v){
         const nw={id:'t-'+r.id,name:r.name,team:{id:r.id,key:r.key}};
         await persistNow();let copy=null;if(f.c.checked)copy=JSON.parse(JSON.stringify(D));
         WSL.push(nw);CUR=nw.id;saveWSL();
-        D={songs:{},sets:{},files:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
+        D={songs:{},sets:{},files:{},groups:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
         if(copy){for(const k of ['songs','sets','files'])for(const [id,x] of Object.entries(copy[k])){if(x.deleted)continue;D[k][id]={...x,updated:now()};if(k==='files')D[k][id].up=false;D.dirty[(k==='songs'?'song':k==='sets'?'set':'file')+':'+id]=1}}
         await persistNow();renderHeader();await sync();render();
       }catch(err){$('#mkst').textContent=/fetch|network|Failed/i.test(err.message)?T('serverOff'):err.message}};
@@ -1384,25 +1451,44 @@ async function viewTeam(v){
   }
   const link=teamLink(w);
   v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a></p>
-  <section class="card"><h3>${T('yourTeam')}</h3><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" data-act="copy">${T('copy')}</button></div>
-    <p class="warn">${T('teamWarn')}</p><div class="row"><button class="btn ghost" data-act="share">${T('shareBtn')}</button><button class="btn ghost" data-act="qr">${T('qr')}</button><button class="btn ghost" data-act="sync">${T('syncNow')}</button></div><div id="qrbox"></div>
+  ${ROLE()!=='admin'?`<p class="impnote">${ROLE()==='group'?T('roleGroupNote',grpName(MYGRP())):T('roleTeamNote')}</p>`:''}
+  <section class="card"><h3>${ROLE()==='admin'?T('roleAdmin'):ROLE()==='team'?T('roleTeam'):T('roleGroup')+' · '+esc(grpName(MYGRP()))}</h3><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" data-act="copy">${T('copy')}</button></div>
+    <p class="warn">${ROLE()==='admin'?T('editorWarn'):ROLE()==='team'?T('teamLinkP'):T('groupLinkP')}</p><div class="row"><button class="btn ghost" data-act="share">${T('shareBtn')}</button><button class="btn ghost" data-act="qr">${T('qr')}</button><button class="btn ghost" data-act="sync">${T('syncNow')}</button></div><div id="qrbox"></div>
     <p class="soft" id="syt"></p><p class="soft">${T('teamId')}: <code>${esc(w.team.id)}</code></p>
-    <label>${T('teamName')}<input id="tn" value="${esc(w.name||'')}" maxlength="80"></label></section>
+    ${canAdmin()?`<label>${T('teamName')}<input id="tn" value="${esc(w.name||'')}" maxlength="80"></label>`:''}</section>
+  ${canAdmin()?`<section class="card"><h3>🔐 ${T('linksT')}</h3><p class="soft">${T('linksP')}</p><div id="keys"><p class="soft">…</p></div></section>`:''}
   <section class="card"><h3>📺 ${T('presT')}</h3><p class="soft">${T('presP')}</p><div class="linkbox"><input readonly value="${SITE}/presenter/#join=${esc(w.team.id+'.'+w.team.key)}"><button class="btn" data-act="copyurl" data-u="${SITE}/presenter/#join=${esc(w.team.id+'.'+w.team.key)}">${T('copy')}</button></div>
     <div class="row"><a class="btn ghost" href="/presenter/#team=${esc(w.team.id)}" target="awitan-presenter">${T('presOpen')} ↗</a></div></section>
-  <section class="card"><h3>${T('bookT')}</h3><p class="soft">${T('bookP')}</p><div id="book"></div></section>
+  ${canSongs()?`<section class="card"><h3>${T('bookT')}</h3><p class="soft">${T('bookP')}</p><div id="book"></div></section>`:''}
   <section class="card"><h3>${T('setLinks')}</h3><ul class="pick" id="shl"><li class="soft">…</li></ul></section>
   <section class="card"><h3>${T('bkT')}</h3><button class="btn ghost" data-act="bk">${T('backup')}</button></section>
-  ${CURATOR[CUR]?`<section class="card"><h3>⚑ ${T('reportsT')}</h3><ul class="pick" id="rpl"><li class="soft">…</li></ul></section>`:''}
-  <section class="card"><button class="btn ghost danger" data-act="rekey">${T('rekey')}</button> <button class="btn ghost danger" data-act="leave">${T('leave')}</button></section>`;
+  ${CURATOR[CUR]&&canAdmin()?`<section class="card"><h3>⚑ ${T('reportsT')}</h3><ul class="pick" id="rpl"><li class="soft">…</li></ul></section>`:''}
+  <section class="card">${canAdmin()?`<button class="btn ghost danger" data-act="rekey">${T('rekey')}</button> `:''}<button class="btn ghost danger" data-act="leave">${T('leave')}</button></section>`;
   $('#syt').textContent=D.synced?T('synced',timeAgo(D.synced)):'';
-  $('#tn').onchange=e=>{w.name=e.target.value;saveWSL();renderHeader();teamRename(e.target.value)};
+  if($('#tn'))$('#tn').onchange=e=>{w.name=e.target.value;saveWSL();renderHeader();teamRename(e.target.value)};
+  /* editor: the worship team link and the small group links */
+  let KEYS=[];
+  const keyLink=k=>SITE+'/songs/#join='+w.team.id+'.'+k;
+  const keyRow=(role,grp,label,desc)=>{const k=KEYS.find(x=>x.role===role&&(x.grp||'')===grp);
+    return `<div class="keyrow"><h4>${esc(label)}</h4><p class="soft small">${desc}</p>${k?`<div class="linkbox"><input readonly value="${esc(keyLink(k.key))}"><button class="btn" data-act="copyurl" data-u="${esc(keyLink(k.key))}">${T('copy')}</button></div>
+      <div class="row"><button class="btn ghost sm" data-act="kshare" data-u="${esc(keyLink(k.key))}" data-n="${esc(label)}">${T('shareBtn')}</button><button class="btn ghost sm" data-act="kqr" data-u="${esc(keyLink(k.key))}">${T('qr')}</button>
+      <button class="btn ghost sm" data-act="kmake" data-role="${role}" data-grp="${esc(grp)}" data-renew="1">${T('renewLink')}</button><button class="btn ghost sm danger" data-act="koff" data-role="${role}" data-grp="${esc(grp)}">${T('offLink')}</button>
+      ${role==='group'?`<button class="btn ghost sm danger" data-act="gdel" data-grp="${esc(grp)}">${T('delGroup')}</button>`:''}</div><div class="kqr"></div>`
+      :`<div class="row"><button class="btn ghost sm" data-act="kmake" data-role="${role}" data-grp="${esc(grp)}">${T('makeLinkBtn')}</button>${role==='group'?`<button class="btn ghost sm danger" data-act="gdel" data-grp="${esc(grp)}">${T('delGroup')}</button>`:''}</div>`}</div>`};
+  const drawKeys=()=>{if(!$('#keys'))return;const groups=live(D.groups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+    $('#keys').innerHTML=keyRow('team','',T('roleTeam'),T('teamLinkP'))+`<h4 class="sech">${T('secGroups')}</h4><p class="soft small">${T('groupLinkP')}</p>`
+      +(groups.length?groups.map(g=>keyRow('group',g.id,T('roleGroup')+' · '+(g.name||T('secGroup1')),'')).join(''):`<p class="soft">${T('noGroups')}</p>`)
+      +`<form class="row" id="gadd"><input name="g" required maxlength="60" placeholder="${esc(T('groupNameP'))}" aria-label="${esc(T('groupName'))}"><button class="btn sm">+ ${T('addGroup')}</button></form>`;
+    $('#gadd').onsubmit=async e=>{e.preventDefault();const name=e.target.g.value.trim();if(!name)return;const gid=uid(10);D.groups[gid]={id:gid,name,updated:now()};touch('grp',gid);await persistNow();
+      try{await sync();const r=await api('/api/t/'+w.team.id+'/keys',{method:'POST',body:{role:'group',grp:gid}});KEYS.push(r)}catch(err){toast(T('syncErr'))}drawKeys()}};
+  const loadKeys=async()=>{if(!$('#keys'))return;try{KEYS=(await api('/api/t/'+w.team.id+'/keys')).keys||[]}catch(e){KEYS=[];if(e.code===403||e.code===404){$('#keys').innerHTML=`<p class="soft">${T('keysOld')}</p>`;return}}drawKeys()};
+  loadKeys();
   const loadShares=async()=>{try{const r=await api('/api/t/'+w.team.id+'/shares');
       const book=r.shares.find(s=>s.kind==='book');
-      $('#book').innerHTML=book?`<div class="linkbox"><input readonly value="${SITE}/songs/live/#${book.sid}"><button class="btn" data-act="copyurl" data-u="${SITE}/songs/live/#${book.sid}">${T('copy')}</button></div><button class="btn ghost sm" data-act="revoke" data-s="${book.sid}">${T('revoke')}</button>`:`<button class="btn ghost" data-act="mkbook">${T('makeLink')}</button>`;
+      if($('#book'))$('#book').innerHTML=book?`<div class="linkbox"><input readonly value="${SITE}/songs/live/#${book.sid}"><button class="btn" data-act="copyurl" data-u="${SITE}/songs/live/#${book.sid}">${T('copy')}</button></div><button class="btn ghost sm" data-act="revoke" data-s="${book.sid}">${T('revoke')}</button>`:`<button class="btn ghost" data-act="mkbook">${T('makeLink')}</button>`;
       const sets=r.shares.filter(s=>s.kind==='set');
       $('#shl').innerHTML=sets.length?sets.map(s=>{const st=D.sets[s.ref];return `<li><span>${esc(st&&!st.deleted?(st.name||T('setName')):'—')}</span> <button class="btn sm ghost" data-act="copyurl" data-u="${SITE}/songs/live/#${s.sid}">${T('copy')}</button> <button class="btn sm ghost" data-act="revoke" data-s="${s.sid}">${T('revoke')}</button></li>`}).join(''):`<li class="soft">${T('noLinks')}</li>`;
-    }catch(e){$('#shl').innerHTML=`<li class="soft">${esc(e.code===401?T('badLink'):T('syncErr'))}</li>`;$('#book').textContent=''}};
+    }catch(e){$('#shl').innerHTML=`<li class="soft">${esc(e.code===401?T('badLink'):T('syncErr'))}</li>`;if($('#book'))$('#book').textContent=''}};
   loadShares();
   const loadReports=async()=>{if(!$('#rpl'))return;try{const r=await api('/api/t/'+w.team.id+'/reports');
     $('#rpl').innerHTML=r.reports.length?r.reports.map(x=>`<li class="rep"><b>${esc({copyright:T('rCopy'),wrong:T('rWrong'),other:T('rOther')}[x.reason]||x.reason)}</b> <small>${new Date(x.created).toLocaleString()}</small><br>
@@ -1415,6 +1501,13 @@ async function viewTeam(v){
     if(a==='offlink'){if(await ask(T('offLink')+'?')){await api('/api/t/'+w.team.id+'/admin/shares/'+b.dataset.r,{method:'DELETE'}).catch(()=>toast(T('syncErr')));toast('✓')}return}
     if(a==='rdone'){await api('/api/t/'+w.team.id+'/reports/'+b.dataset.id,{method:'DELETE'}).catch(()=>{});loadReports();return}
     if(a==='copy')copyText(link);if(a==='share')shareLink(link,w.name);if(a==='qr')drawQR($('#qrbox'),link);
+    if(a==='kshare')shareLink(b.dataset.u,(w.name||'')+' · '+b.dataset.n);
+    if(a==='kqr'){const box=b.closest('.keyrow').querySelector('.kqr');drawQR(box,b.dataset.u)}
+    if(a==='kmake'){if(b.dataset.renew&&!await ask(T('renewQ')))return;try{await api('/api/t/'+w.team.id+'/keys',{method:'POST',body:{role:b.dataset.role,grp:b.dataset.grp}});loadKeys();toast('✓')}catch(err){toast(err.code===404?T('keysOld'):T('syncErr'),6000)}}
+    if(a==='koff'){if(await ask(T('offKeyQ'))){await api('/api/t/'+w.team.id+'/keys/'+b.dataset.role+'/'+(b.dataset.grp||''),{method:'DELETE'}).catch(()=>toast(T('syncErr')));loadKeys()}}
+    if(a==='gdel'){const g=b.dataset.grp;if(await ask(T('delGroupQ',grpName(g)))){await api('/api/t/'+w.team.id+'/keys/group/'+g,{method:'DELETE'}).catch(()=>{});removeItem('grp',g);
+      /* that group's lineups move to the worship team so nothing is lost */
+      for(const x of Object.values(D.sets))if(x&&x.grp===g){x.grp='';touch('set',x.id)}loadKeys()}}
     if(a==='sync'){await sync();$('#syt').textContent=syncState==='ok'?T('synced',timeAgo(D.synced)):(lastErr||T('syncErr'))}
     if(a==='copyurl')copyText(b.dataset.u);
     if(a==='mkbook'){try{await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'book'}});loadShares()}catch(err){toast(T('syncErr'))}}

@@ -53,3 +53,13 @@ npx wrangler deploy
 - `/api/gdoc` fetches a Google Doc that is shared as "anyone with the link" (as .docx, up to 8 MB) so the app can import it. Nothing is stored.
 
 Free plan limits (checked December 2026): D1 allows 500 MB per database (5 GB per account), 5 million row reads and 100,000 row writes a day; since September 2026 queries simply fail for the rest of the day (until 8 AM Manila time) once a daily limit is reached. Workers allow 100,000 requests a day. Song text is small (a few thousand songs fit in a few MB); PDFs are what fill the 500 MB, so if many teams attach PDFs, watch the database size or move PDFs to R2 later. Each device checks for changes once a minute while the app is open and on screen, and the setlist link checks once a minute while open, so this covers many churches. Check the D1 and Workers usage pages in the dashboard now and then.
+
+## Roles: editor, worship team and small group links (December 2026)
+
+The first team link is the **editor link** (hash in `teams.keyhash`). The editor can make two more kinds of link in Awitan › Team › Team links; they live in the `keys` table (made automatically):
+
+- **Worship team link** (`role = 'team'`): can push songs, files and lineups whose `grp` is empty. Cannot rename the team, rekey or manage links.
+- **Small group link** (`role = 'group'`, `grp` = the group id): can push only lineups with that `grp`; sync only returns its own group's lineups (songs are all returned, read-only). It can share and lead only its own lineups, and cannot upload files.
+
+Groups are synced items of kind `grp` (`{id, name}`), editor only. Changes a link may not make are refused per item and returned in `rejected` with the server copy, so the device puts it back.
+To turn this on, paste the new `worker.js` into the worker and Deploy; nothing else to set.

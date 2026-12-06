@@ -5,7 +5,13 @@
    Routes (all under /api):
      POST   /api/teams                      {name}            -> {id, key}      make a team
      POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info
-     POST   /api/t/:id/rekey                                  -> {key}          new team link (old one stops working)
+     POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
+     GET    /api/t/:id/keys                                   -> {keys}         editor: the worship team link and small group links
+     POST   /api/t/:id/keys             {role, grp}           -> {key}          editor: make or renew a "team" (worship team) or "group" (small group) link
+     DELETE /api/t/:id/keys/:role/:grp                                         editor: turn a link off
+   Roles: the editor link (the first team link) can do everything. A worship team link can change songs and
+   worship team lineups, but not team settings or links. A small group link can only add and change its own
+   group's lineups; it sees all songs but cannot change them, and it sees only its own group's lineups.
      GET    /api/t/:id/shares                                 -> {shares}
      POST   /api/t/:id/shares               {kind, ref}       -> {sid}          kind: "set" (one setlist), "song" (one song) or "book" (all songs)
      DELETE /api/t/:id/shares/:sid
@@ -45,7 +51,10 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL, day TEXT NOT NULL, n INTEGER, PRIMARY KEY (ip, day))`,
   `CREATE TABLE IF NOT EXISTS live (sid TEXT PRIMARY KEY, state TEXT, v INTEGER NOT NULL, updated INTEGER)`,
   `CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, ref TEXT, reason TEXT, details TEXT, contact TEXT, ip TEXT, created INTEGER)`,
-  `CREATE TABLE IF NOT EXISTS lib (id TEXT PRIMARY KEY, data TEXT NOT NULL, rights TEXT NOT NULL, team TEXT, added INTEGER, updated INTEGER)`
+  `CREATE TABLE IF NOT EXISTS lib (id TEXT PRIMARY KEY, data TEXT NOT NULL, rights TEXT NOT NULL, team TEXT, added INTEGER, updated INTEGER)`,
+  /* links with less power than the editor link. The key is kept so the editor can show it again; only its hash is used to sign in */
+  `CREATE TABLE IF NOT EXISTS keys (team TEXT NOT NULL, role TEXT NOT NULL, grp TEXT NOT NULL DEFAULT '', key TEXT NOT NULL, keyhash TEXT NOT NULL, created INTEGER, PRIMARY KEY (team, role, grp))`,
+  `CREATE INDEX IF NOT EXISTS keys_hash ON keys (team, keyhash)`
 ];
 let ready = false;
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -104,15 +113,35 @@ function chordsAbove(body) {
   return out.join('\n');
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function groupOwnsSet(db, team, ref) {
+  const r = await db.prepare("SELECT data FROM items WHERE team = ? AND kind = 'set' AND id = ?").bind(team.id, ref).first();
+  if (!r) return false; try { return setGrp(JSON.parse(r.data || '{}')) === team.grp; } catch (e) { return false; }
+}
+async function groupOwnsShare(db, team, sid) {
+  const sh = await db.prepare('SELECT team, kind, ref FROM shares WHERE sid = ?').bind(sid).first();
+  return !!sh && sh.team === team.id && sh.kind === 'set' && await groupOwnsSet(db, team, sh.ref);
+}
 
 async function auth(req, db, id) {
   const h = req.headers.get('Authorization') || '';
   const key = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
   if (!key || !/^[A-Za-z0-9]{6,32}$/.test(id)) return null;
   const row = await db.prepare('SELECT id, name, keyhash FROM teams WHERE id = ?').bind(id).first();
-  if (!row || row.keyhash !== await sha(key)) return null;
-  return row;
+  if (!row) return null;
+  const kh = await sha(key);
+  if (row.keyhash === kh) return { id: row.id, name: row.name, role: 'admin', grp: '' };
+  const k = await db.prepare('SELECT role, grp FROM keys WHERE team = ? AND keyhash = ?').bind(id, kh).first();
+  if (!k) return null;
+  return { id: row.id, name: row.name, role: k.role, grp: k.grp || '' };
 }
+/* may this link write this lineup? (existing = the lineup's group on the server now, or null if it is new) */
+function setAllowed(team, grp, existing) {
+  if (team.role === 'admin') return true;
+  if (team.role === 'team') return !grp && (existing == null || existing === '');
+  if (team.role === 'group') return grp === team.grp && (existing == null || existing === team.grp);
+  return false;
+}
+const setGrp = d => (d && typeof d.grp === 'string') ? d.grp : '';
 
 export default {
   async fetch(req, env) {
@@ -286,16 +315,32 @@ export default {
           if (!body) return fail(req, 'bad request');
           const ch = Array.isArray(body.changes) ? body.changes : [];
           if (ch.length > MAX_CHANGES) return fail(req, 'too many changes at once');
-          const now = Date.now() * 1000; const st = [];
+          const now = Date.now() * 1000; const st = [], rejected = [];
+          const role = team.role;
+          /* lineups: what group is each one in on the server now */
+          const setIds = ch.filter(c => c.kind === 'set' && typeof c.id === 'string').map(c => c.id).slice(0, MAX_CHANGES);
+          const cur = {};
+          for (let i = 0; i < setIds.length; i += 90) {
+            const part = setIds.slice(i, i + 90);
+            const rs = await db.prepare(`SELECT id, data FROM items WHERE team = ? AND kind = 'set' AND id IN (${part.map(() => '?').join(',')})`).bind(id, ...part).all();
+            for (const r of rs.results) { let g = ''; try { g = setGrp(JSON.parse(r.data || '{}')); } catch (e) {} cur[r.id] = g; }
+          }
+          const allowed = c => {
+            if (role === 'admin') return true;
+            if (c.kind === 'song' || c.kind === 'file') return role === 'team';
+            if (c.kind === 'set') return setAllowed(team, setGrp(c.data), c.id in cur ? cur[c.id] : null);
+            return false; /* team name and groups: editor only */
+          };
           ch.forEach((c, i) => {
-            if (!['song', 'set', 'file', 'team'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
+            if (!['song', 'set', 'file', 'team', 'grp'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
+            if (!allowed(c)) { rejected.push({ kind: c.kind, id: c.id }); return; }
             const data = c.data ? JSON.stringify(c.data) : (c.deleted ? null : "{}");
             if (data && data.length > MAX_ITEM) return;
             st.push(db.prepare(`INSERT INTO items (team, kind, id, data, updated, deleted, seq) VALUES (?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(team, kind, id) DO UPDATE SET data = excluded.data, updated = excluded.updated, deleted = excluded.deleted, seq = excluded.seq
               WHERE excluded.updated >= items.updated`).bind(id, c.kind, c.id, data, Math.floor(+c.updated || 0), c.deleted ? 1 : 0, now + i));
           });
-          if (ch.some(c => c.kind === 'team' && c.data && c.data.name)) {
+          if (role === 'admin' && ch.some(c => c.kind === 'team' && c.data && c.data.name)) {
             const n = ch.find(c => c.kind === 'team').data.name;
             st.push(db.prepare('UPDATE teams SET name = ? WHERE id = ?').bind(String(n).slice(0, 80), id));
           }
@@ -303,9 +348,19 @@ export default {
           /* pull with 15 s of overlap so a write that finished late is never missed */
           const since = Math.max(0, (+body.since || 0) - 15e6);
           const rs = await db.prepare('SELECT kind, id, data, updated, deleted, seq FROM items WHERE team = ? AND seq > ? ORDER BY seq LIMIT 2000').bind(id, since).all();
-          const items = rs.results.map(r => ({ kind: r.kind, id: r.id, data: r.data ? JSON.parse(r.data) : null, updated: r.updated, deleted: !!r.deleted, seq: r.seq }));
-          const cursor = items.length ? items[items.length - 1].seq : Math.max(+body.since || 0, 0);
-          return json(req, { items, cursor, more: items.length === 2000, name: team.name });
+          const all = rs.results.map(r => ({ kind: r.kind, id: r.id, data: r.data ? JSON.parse(r.data) : null, updated: r.updated, deleted: !!r.deleted, seq: r.seq }));
+          /* a small group sees all songs, but only its own group's lineups */
+          const visible = it => role !== 'group' || (it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
+          const items = all.filter(visible);
+          const cursor = all.length ? all[all.length - 1].seq : Math.max(+body.since || 0, 0);
+          /* what this link was not allowed to change, as the server has it now, so the device can put it back */
+          const back = [];
+          for (const r of rejected) {
+            const row = await db.prepare('SELECT kind, id, data, updated, deleted FROM items WHERE team = ? AND kind = ? AND id = ?').bind(id, r.kind, r.id).first();
+            back.push(row && visible({ kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null })
+              ? { kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null, updated: row.updated, deleted: !!row.deleted } : { kind: r.kind, id: r.id, gone: true });
+          }
+          return json(req, { items, cursor, more: all.length === 2000, name: team.name, role, grp: team.grp, rejected: back });
         }
 
         if (p[3] === 'live' && req.method === 'POST') {
@@ -313,6 +368,7 @@ export default {
           const sid = String(b.sid || '');
           const sh = await db.prepare('SELECT team FROM shares WHERE sid = ?').bind(sid).first();
           if (!sh || sh.team !== id) return fail(req, 'not your link', 403);
+          if (team.role === 'group' && !(await groupOwnsShare(db, team, sid))) return fail(req, 'not your group', 403);
           const st = b.state || {};
           const clean = JSON.stringify({ on: !!st.on, i: Math.max(0, Math.min(200, +st.i || 0)), song: String(st.song || '').slice(0, 40), sec: Math.max(-1, Math.min(200, st.sec == null ? -1 : +st.sec)), t: Date.now() });
           await db.prepare('INSERT INTO live (sid, state, v, updated) VALUES (?, ?, 1, ?) ON CONFLICT(sid) DO UPDATE SET state = excluded.state, v = live.v + 1, updated = excluded.updated').bind(sid, clean, Date.now()).run();
@@ -362,7 +418,29 @@ export default {
           }
         }
 
+        if (p[3] === 'keys') {
+          if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
+          if (req.method === 'GET') {
+            const rs = await db.prepare('SELECT role, grp, key, created FROM keys WHERE team = ? ORDER BY created').bind(id).all();
+            return json(req, { keys: rs.results });
+          }
+          if (req.method === 'POST') {
+            const b = await req.json().catch(() => ({}));
+            const role = b.role === 'group' ? 'group' : 'team', grp = role === 'group' ? String(b.grp || '').slice(0, 40) : '';
+            if (role === 'group' && !/^[A-Za-z0-9_-]{2,40}$/.test(grp)) return fail(req, 'bad group');
+            const key = rid(22);
+            await db.prepare('INSERT INTO keys (team, role, grp, key, keyhash, created) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(team, role, grp) DO UPDATE SET key = excluded.key, keyhash = excluded.keyhash')
+              .bind(id, role, grp, key, await sha(key), Date.now()).run();
+            return json(req, { key, role, grp });
+          }
+          if (req.method === 'DELETE' && p[4]) {
+            await db.prepare('DELETE FROM keys WHERE team = ? AND role = ? AND grp = ?').bind(id, p[4], p[5] || '').run();
+            return json(req, { ok: true });
+          }
+        }
+
         if (p[3] === 'rekey' && req.method === 'POST') {
+          if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
           const key = rid(22);
           await db.prepare('UPDATE teams SET keyhash = ? WHERE id = ?').bind(await sha(key), id).run();
           return json(req, { key });
@@ -371,11 +449,14 @@ export default {
         if (p[3] === 'shares') {
           if (req.method === 'GET' && p.length === 4) {
             const rs = await db.prepare('SELECT sid, kind, ref, created FROM shares WHERE team = ? ORDER BY created').bind(id).all();
-            return json(req, { shares: rs.results });
+            let shares = rs.results;
+            if (team.role === 'group') { const own = []; for (const s of shares) if (s.kind === 'set' && await groupOwnsSet(db, team, s.ref)) own.push(s); shares = own; }
+            return json(req, { shares });
           }
           if (req.method === 'POST' && p.length === 4) {
             const b = await req.json().catch(() => ({}));
             const kind = ['book', 'song'].includes(b.kind) ? b.kind : 'set', ref = kind === 'book' ? '' : String(b.ref || '').slice(0, 40);
+            if (team.role === 'group' && (kind !== 'set' || !(await groupOwnsSet(db, team, ref)))) return fail(req, 'A small group link can only share its own lineups.', 403);
             const ex = await db.prepare('SELECT sid FROM shares WHERE team = ? AND kind = ? AND ref = ?').bind(id, kind, ref).first();
             if (ex) return json(req, { sid: ex.sid });
             const sid = rid(9);
@@ -383,6 +464,7 @@ export default {
             return json(req, { sid });
           }
           if (req.method === 'DELETE' && p[4]) {
+            if (team.role === 'group' && !(await groupOwnsShare(db, team, p[4]))) return fail(req, 'not your group', 403);
             await db.prepare('DELETE FROM shares WHERE team = ? AND sid = ?').bind(id, p[4]).run();
             return json(req, { ok: true });
           }
@@ -391,6 +473,7 @@ export default {
         if (p[3] === 'f' && p[4] && p[5] != null) {
           const fid = p[4], part = parseInt(p[5], 10);
           if (!/^[A-Za-z0-9_-]{4,40}$/.test(fid) || !(part >= 0 && part < MAX_PARTS)) return fail(req, 'bad file');
+          if (req.method !== 'GET' && team.role === 'group') return fail(req, 'A small group link cannot change files.', 403);
           if (req.method === 'PUT') {
             const buf = await req.arrayBuffer();
             if (buf.byteLength > MAX_PART) return fail(req, 'file piece too big', 413);

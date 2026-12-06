@@ -14,8 +14,8 @@ ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment
 B='https://agapay.dunong.org'
 NOTE_FIL='<p class="note" style="margin-top:32px">Gabay mula sa Dunong Agapay, libreng tools para sa church at ministry. Ang church ninyo ang nagpapasya kung anong songs ang idadagdag at ishe-share, at responsable kayo sa paggamit nito. Basahin ang <a href="/songs/terms/">Terms of Use</a>.</p>'
 NOTE_EN='<p class="note" style="margin-top:32px">A guide from Dunong Agapay, free tools for churches and ministries. Your church decides which songs to add and share, and is responsible for how it uses them. Read the <a href="/songs/terms/">Terms of Use</a>.</p>'
-SERIES_EN=[('awitan-team','Why Team is the most useful part of Awitan'),('awitan-team-setup','How to start a Team and invite your worship team'),('awitan-lineup-sync','A lineup that shows up on every team member\'s phone'),('awitan-livestream-worship','Lyrics for online Bible studies and livestreams'),('awitan-presenter','Lyrics on the church TV, live from the lineup'),('worship-without-tv','Cell group worship with no TV, only phones')]
-SERIES=[('awitan-team','Bakit Team ang pinakamahalagang feature ng Awitan'),('awitan-team-setup','Paano gumawa ng Team at pasalihin ang worship team'),('awitan-lineup-sync','Lineup na kusang lumalabas sa phone ng buong team'),('awitan-livestream-worship','Lyrics para sa online Bible study at livestream'),('awitan-presenter','Lyrics sa TV ng church, live mula sa lineup'),('worship-without-tv','Cell group na walang TV, phones lang')]
+SERIES_EN=[('awitan-team','Why Team is the most useful part of Awitan'),('awitan-team-setup','How to start a Team and invite your worship team'),('awitan-team-links','Editor, worship team and small group links'),('awitan-lineup-sync','A lineup that shows up on every team member\'s phone'),('awitan-livestream-worship','Lyrics for online Bible studies and livestreams'),('awitan-presenter','Lyrics on the church TV, live from the lineup'),('worship-without-tv','Cell group worship with no TV, only phones')]
+SERIES=[('awitan-team','Bakit Team ang pinakamahalagang feature ng Awitan'),('awitan-team-setup','Paano gumawa ng Team at pasalihin ang worship team'),('awitan-team-links','Editor, worship team at small group links'),('awitan-lineup-sync','Lineup na kusang lumalabas sa phone ng buong team'),('awitan-livestream-worship','Lyrics para sa online Bible study at livestream'),('awitan-presenter','Lyrics sa TV ng church, live mula sa lineup'),('worship-without-tv','Cell group na walang TV, phones lang')]
 def series(cur,S=None,lab=('📚 Serye: Awitan Team','binabasa mo','Serye ng gabay'),pre='/guides/'):
     S=S or SERIES
     li=''.join(f'<li class="now">{t} <small>({lab[1]})</small></li>' if s==cur else f'<li><a href="{pre}{s}/">{t}</a></li>' for s,t in S)
@@ -85,7 +85,7 @@ page('awitan-team',
  'Awitan Team: iisang song library para sa buong worship team',
  'Isang link lang, pare-pareho na ang songs, chords at lineup sa phone ng singers at musicians. Libre, walang sign-up, at gumagana kahit mahina ang signal.',
  'Gabay · Awitan Team',
- [('kilala','Pamilyar ba ito?'),('ano','Ano ang Team'),('bakit','Bakit bagay sa church'),('links','Tatlong link'),('scenarios','Paano ginagamit'),('simula','Magsimula'),('faq','FAQ')],
+ [('kilala','Pamilyar ba ito?'),('ano','Ano ang Team'),('bakit','Bakit bagay sa church'),('links','Mga link'),('scenarios','Paano ginagamit'),('simula','Magsimula'),('faq','FAQ')],
  f'''<h2 id="kilala">Pamilyar ba ito?</h2>
 <p class="story">Sabado ng gabi. Nag-send ang worship leader ng screenshot ng lineup sa group chat. Ang gitarista, iba ang key na nahanap sa internet. Ang keyboardist, lumang version ng chords ang hawak. Ang bagong singer, hindi alam kung saan hahanapin ang lyrics. Linggo ng umaga, may binago pa sa song number 3, kaya nag-send ulit ng panibagong screenshot.</p>
 <p>Ito ang inaayos ng <b>Team</b> sa Awitan. Sa halip na magpasa-pasa ng screenshots, iisang song library at iisang lineup ang nasa phone ng lahat. Kapag may binago ang leader, kusang lalabas ito sa phone ng buong team.</p>
@@ -106,10 +106,12 @@ page('awitan-team',
 <div><span class="i">🇵🇭</span><b>Para sa Filipino churches</b><p>English at Tagalog ang app, magaan sa data, at may Simple mode para sa pastors at cell group leaders.</p></div>
 </div>
 
-<h2 id="links">Tatlong link, tatlong gamit</h2>
-<p>Madaling malito, kaya tandaan ito: may tatlong klase ng link, at magkakaiba ang makakakita.</p>
+<h2 id="links">Mga link at gamit nila</h2>
+<p>Madaling malito, kaya tandaan ito: magkakaiba ang kaya ng bawat link. Basahin ang <a href="/guides/awitan-team-links/">gabay sa team links</a> para sa detalye.</p>
 <table class="tbl"><tr><th>Link</th><th>Para kanino</th><th>Ano ang kaya</th></tr>
-<tr><td><b>Team link</b></td><td>Singers at musicians lang</td><td>Makita, magdagdag, magbago at magbura ng songs at lineups</td></tr>
+<tr><td><b>Editor link</b></td><td>Leaders na nag-aasikaso ng Awitan</td><td>Lahat: songs, lahat ng lineups, team settings at links</td></tr>
+<tr><td><b>Worship team link</b></td><td>Singers at musicians</td><td>Magdagdag at magbago ng songs at worship team lineups</td></tr>
+<tr><td><b>Small group link</b></td><td>Song leader ng isang cell group</td><td>Gumawa ng lineups ng grupo nila lang. Naka-lock ang songs.</td></tr>
 <tr><td><b>Lineup link</b><br><small>“Send to group”</small></td><td>Cell group, congregation, viewers ng livestream</td><td>Basa lang: lyrics ng lineup, may Chords button, A− A+ at dark mode. Kusang sumusunod sa leader.</td></tr>
 <tr><td><b>Song book link</b></td><td>Buong church</td><td>Basa lang: lahat ng songs ninyo</td></tr></table>
 <p class="note">Ang team link ay parang susi ng bahay. Sa worship team group chat lang ito ipadala, hindi sa public group o Facebook page.</p>
@@ -235,7 +237,7 @@ page('awitan-lineup-sync',
  'Gabay para sa song leader: gumawa ng lineup sa Awitan, piliin ang key bawat song, at hayaang kusang lumabas ito sa phone ng buong worship team. May Lead group para sabay-sabay ang lahat sa oras ng worship.',
  'Song leader: gumawa ng lineup na kusang lumalabas sa phone ng buong team',
  'Isang beses mo lang gagawin. Kapag may binago ka, updated na ito sa singers at musicians nang walang pinapadalang bago.',
- 'Gabay · Awitan Team · Bahagi 3',
+ 'Gabay · Awitan Team · Bahagi 4',
  [('kuwento','Isang linggo ng song leader'),('gawa','Gumawa ng lineup'),('team','Ano ang makikita ng team'),('lead','Lead group sa oras ng worship'),('grupo','Ipadala sa congregation'),('tips','Tips'),('checklist','Checklist'),('faq','FAQ')],
  f'''<h2 id="kuwento">Isang linggo ng song leader, gamit ang Team</h2>
 <p class="story"><b>Huwebes:</b> Ginawa ni Leah ang lineup para sa Linggo, apat na songs, at pinili ang key na bagay sa boses ng singers. Pagka-save, nasa phone na ito ng buong banda.<br><b>Sabado:</b> Sa practice, napansing mataas ang song 3, kaya ibinaba ni Leah ang key mula G papuntang F. Ilang sandali lang, F na ang chords sa phones ng lahat.<br><b>Linggo:</b> Nag-Lead group si Leah. Kapag lumipat siya sa Chorus o sa susunod na song, sumusunod ang phones ng musicians at ng congregation.</p>
@@ -302,7 +304,7 @@ page('awitan-livestream-worship',
  'Paano ipakita ang lyrics sa Zoom o Google Meet Bible study at sa Facebook Live o YouTube Live gamit ang lineup link ng Awitan: sa phone ng viewers, sa share screen, at kasabay ng Lead group.',
  'Lyrics para sa online Bible study at livestream worship',
  'Ibahagi ng worship leader ang lineup, at makakasabay sa pag-awit ang lahat, nasaan man sila.',
- 'Gabay · Awitan Team · Bahagi 4',
+ 'Gabay · Awitan Team · Bahagi 5',
  [('saan','Saan ito bagay'),('phone','Paraan 1: sa phone ng viewers'),('screen','Paraan 2: share screen'),('delay','Tungkol sa delay'),('license','Paalala sa license'),('checklist','Checklist'),('faq','FAQ')],
  f'''<p>Maraming Bible study at fellowship ang online na: sa Zoom, Google Meet, Messenger video call, Facebook Live o YouTube Live. Ang problema, hindi alam ng lahat ang lyrics, at mahirap basahin ang maliit na screen ng video call. Sa Awitan, isang lineup link lang ang kailangan.</p>
 <h2 id="saan">Saan ito bagay</h2>
@@ -360,7 +362,7 @@ page('awitan-team',
  'Awitan Team: one shared song library for your whole worship team',
  'One link, and every singer and musician has the same songs, chords and lineup on their phone. Free, no sign-up, and it works even with a weak signal.',
  'Guide · Awitan Team',
- [('familiar','Sound familiar?'),('what','What Team is'),('why','Why churches love it'),('links','Three links'),('scenarios','How churches use it'),('start','Get started'),('faq','FAQ')],
+ [('familiar','Sound familiar?'),('what','What Team is'),('why','Why churches love it'),('links','The links'),('scenarios','How churches use it'),('start','Get started'),('faq','FAQ')],
  f'''<h2 id="familiar">Sound familiar?</h2>
 <p class="story">Saturday night. The worship leader posts a screenshot of the lineup in the group chat. The guitarist found the song online in a different key. The keyboardist has an old version of the chords. The new singer has no idea where to find the lyrics. Sunday morning, song number 3 changes, so another screenshot goes out.</p>
 <p>This is what <b>Team</b> in Awitan fixes. Instead of passing screenshots around, everyone has the same song library and the same lineup on their phone. When the leader changes something, it shows up on everyone's phone by itself.</p>
@@ -381,10 +383,12 @@ page('awitan-team',
 <div><span class="i">🇵🇭</span><b>Made for Filipino churches</b><p>English and Tagalog, light on data, with a Simple mode for pastors and cell group leaders.</p></div>
 </div>
 
-<h2 id="links">Three links, three jobs</h2>
-<p>This is the part people mix up, so remember it: there are three kinds of link, and each one is for different people.</p>
+<h2 id="links">The links and what they do</h2>
+<p>This is the part people mix up, so remember it: each link can do different things. See the <a href="/guides/en/awitan-team-links/">team links guide</a> for details.</p>
 <table class="tbl"><tr><th>Link</th><th>Who it is for</th><th>What they can do</th></tr>
-<tr><td><b>Team link</b></td><td>Singers and musicians only</td><td>See, add, change and delete songs and lineups</td></tr>
+<tr><td><b>Editor link</b></td><td>The leaders who manage Awitan</td><td>Everything: songs, all lineups, team settings and links</td></tr>
+<tr><td><b>Worship team link</b></td><td>Singers and musicians</td><td>Add and change songs and worship team lineups</td></tr>
+<tr><td><b>Small group link</b></td><td>A cell group's song leader</td><td>Make lineups for their own group only. Songs are locked.</td></tr>
 <tr><td><b>Lineup link</b><br><small>“Send to group”</small></td><td>Cell group, congregation, livestream viewers</td><td>Read only: the lineup's lyrics, with a Chords button, A− A+ and dark mode. Follows the leader by itself.</td></tr>
 <tr><td><b>Song book link</b></td><td>The whole church</td><td>Read only: all your songs</td></tr></table>
 <p class="note">The team link is like a house key. Send it only to your worship team's group chat, never to a public group or Facebook page.</p>
@@ -508,7 +512,7 @@ page('awitan-lineup-sync',
  'For song leaders: build a lineup in Awitan, choose a key for each song, and let it appear on every team member\'s phone by itself. Lead group keeps everyone together during worship.',
  'Song leaders: a lineup that shows up on every team member\'s phone',
  'You make it once. When you change something, your singers and musicians have it without you sending anything new.',
- 'Guide · Awitan Team · Part 3',
+ 'Guide · Awitan Team · Part 4',
  [('story','A song leader\'s week'),('build','Build a lineup'),('team','What the team sees'),('lead','Lead group during worship'),('group','Send it to the congregation'),('tips','Tips'),('checklist','Checklist'),('faq','FAQ')],
  f'''<h2 id="story">A song leader's week with Team</h2>
 <p class="story"><b>Thursday:</b> Leah builds Sunday's lineup, four songs, in keys that suit her singers. Once she saves, it's on the whole band's phones.<br><b>Saturday:</b> At practice, song 3 sits too high, so Leah moves it from G down to F. Moments later, everyone's chords are in F.<br><b>Sunday:</b> Leah taps Lead group. When she moves to the chorus or the next song, the musicians' and the congregation's phones follow.</p>
@@ -574,7 +578,7 @@ page('awitan-livestream-worship',
  'How to show lyrics in a Zoom or Google Meet Bible study and on Facebook Live or YouTube Live with an Awitan lineup link: on viewers\' phones, by screen sharing, and in step with Lead group.',
  'Lyrics for online Bible studies and livestream worship',
  'The worship leader shares the lineup, and everyone can sing along wherever they are.',
- 'Guide · Awitan Team · Part 4',
+ 'Guide · Awitan Team · Part 5',
  [('where','Where it fits'),('phone','Option 1: on viewers\' phones'),('screen','Option 2: share your screen'),('delay','About stream delay'),('license','A note on licenses'),('checklist','Checklist'),('faq','FAQ')],
  f'''<p>Many Bible studies and fellowships meet online now, on Zoom, Google Meet, Messenger video calls, Facebook Live or YouTube Live. The trouble is that not everyone knows the lyrics, and a video call's small screen is hard to read. With Awitan, all you need is one lineup link.</p>
 <h2 id="where">Where it fits</h2>
@@ -675,4 +679,104 @@ page('worship-without-tv',
   ('Do we need internet during worship?','Not always. Once the link has been opened with internet, the songs are usually saved on the phone and show up offline. To be sure, have members open the link before the cell group.'),
   ('Can members change songs with the link?','No. The lineup link is read-only. Only the worship team, with the team link, can change songs.'),
   ('What if I change the lineup after sending the link?','If you have a team link, members see the change on the same link. If you sent a one-time link, send a new one.')],lang='en')
+
+
+# =================== TEAM LINKS (both languages) ===================
+page('awitan-team-links',
+ 'Editor, Worship Team at Small Group Links sa Awitan: Naka-lock na Songs at Hiwalay na Lineups · Gabay',
+ 'Paano bigyan ang bawat tao ng tamang link sa Awitan: editor link para sa leaders, worship team link para sa singers at musicians, at small group link para sa bawat cell group na may sariling lineups at naka-lock na songs.',
+ 'Editor, worship team at small group links: sino ang puwedeng magbago ng ano',
+ 'Iisang song library ng church, pero may sariling lineups ang bawat cell group, at hindi magagalaw ng iba ang songs.',
+ 'Gabay · Awitan Team · Bahagi 3',
+ [('bakit','Bakit may iba-ibang link'),('table','Ang mga link'),('gawa','Gumawa ng links'),('lineups','Lineups ng bawat grupo'),('ayos','Kapag may nagbago'),('faq','FAQ')],
+ f"""<h2 id="bakit">Bakit may iba-ibang link</h2>
+<p class="story">Biyernes ng gabi. Sabay-sabay ang apat na cell group ng church. Gumagawa ng lineup ang song leader ng bawat grupo, at bawat isa ay pumipili ng songs mula sa iisang song library ng church. Walang nagkakahalo ang lineups, at walang aksidenteng nabubura o nababago na song.</p>
+<p>Ganito ito gumagana sa Awitan: iisa ang song library ng buong church, pero iba-iba ang link na ibinibigay sa bawat tao, ayon sa kailangan nila.</p>
+
+<h2 id="table">Ang mga link</h2>
+<table class="tbl"><tr><th>Link</th><th>Para kanino</th><th>Ano ang kaya</th></tr>
+<tr><td><b>Editor link</b></td><td>Pastor o leaders na nag-aasikaso ng Awitan</td><td>Lahat: songs, lahat ng lineups, team name, at paggawa o pag-off ng ibang links</td></tr>
+<tr><td><b>Worship team link</b></td><td>Singers at musicians ng worship team</td><td>Magdagdag at magbago ng songs at ng worship team lineups. Nakikita ang lineups ng small groups pero hindi nababago (🔒).</td></tr>
+<tr><td><b>Small group link</b></td><td>Song leader ng isang cell group o Bible study</td><td>Gumawa at magbago ng lineups ng grupo nila lang, at ipadala ang lineup link sa grupo. Nakikita ang lahat ng songs pero <b>naka-lock</b>. Lineups lang ng grupo nila ang makikita.</td></tr>
+<tr><td><b>Lineup link</b></td><td>Members ng grupo, congregation, viewers</td><td>Basa lang: lyrics ng isang lineup, kusang sumusunod sa leader</td></tr>
+<tr><td><b>Song book link</b></td><td>Buong church</td><td>Basa lang: lahat ng songs</td></tr></table>
+<div class="tip">Ang unang team link na ginawa mo ay ang <b>editor link</b>. Sa leaders lang ito itago.</div>
+
+<h2 id="gawa">Gumawa ng links (gamit ang editor link)</h2>
+<ol class="steps">
+<li>Sa Awitan, pumunta sa <span class="ui">Team</span>. Hanapin ang card na <b>Team links</b>.</li>
+<li>Sa <b>Worship team link</b>, i-tap ang <span class="ui">Gawin ang link</span> (Make the link). Ipadala ito sa group chat ng singers at musicians.</li>
+<li>Sa <b>Small groups</b>, i-type ang pangalan ng grupo, halimbawa “Cell Group Tondo (Biyernes)”, at i-tap ang <span class="ui">Magdagdag ng small group</span>. Lalabas agad ang link ng grupong iyon.</li>
+<li>I-tap ang <span class="ui">Share</span> o <span class="ui">QR code</span> at ibigay ang link sa song leader ng grupo. Ulitin para sa bawat grupo.</li>
+</ol>
+<p class="note">Kung dati nang naibigay ang editor link sa buong worship team, i-tap ang “Make a new team link” para palitan ito, tapos ibigay sa kanila ang worship team link.</p>
+
+<h2 id="lineups">Lineups ng bawat grupo</h2>
+<ul>
+<li>Sa tab na <span class="ui">Lineups</span>, may buttons sa itaas: <b>Lahat</b>, <b>Worship team</b>, at ang pangalan ng bawat small group. I-tap para makita ang lineups ng isang grupo lang.</li>
+<li>Ang bagong lineup ay napupunta sa grupong nakabukas. Ang lineup na ginawa gamit ang small group link ay laging para sa grupong iyon.</li>
+<li>Gamit ang editor link, puwedeng ilipat ang lineup sa ibang grupo sa <b>Lineup para sa</b>.</li>
+<li>Bawat lineup ay may sariling lineup link at sariling Lead group, kaya kahit sabay-sabay ang mga cell group, hindi magkakahalo ang sinusundan ng phones nila.</li>
+</ul>
+
+<h2 id="ayos">Kapag may nagbago</h2>
+<ul>
+<li><b>Napalitan ang song leader ng grupo:</b> sa Team links, i-tap ang <span class="ui">Bagong link</span> sa grupong iyon at ibigay sa bagong leader. Hindi na gagana ang luma.</li>
+<li><b>Ayaw nang ipagamit ang isang link:</b> i-tap ang <span class="ui">I-off ang link</span>.</li>
+<li><b>Natapos na ang isang grupo:</b> i-tap ang <span class="ui">Burahin ang grupo</span>. Mapupunta sa worship team ang lineups nito, kaya walang nawawala.</li>
+</ul>
+{CTA.format('Ayusin ang team links ng church ninyo ngayon.')}""",
+ [('Makakapagbago ba ng songs ang small group leader?','Hindi. Naka-lock ang songs sa small group link. Puwede nilang piliin ang songs at key para sa lineup nila. Ang worship team o editor ang nagdadagdag at nagbabago ng songs.'),
+  ('Makikita ba ng isang cell group ang lineups ng ibang grupo?','Hindi. Lineups lang ng sariling grupo ang makikita gamit ang small group link. Ang worship team at editor ang nakakakita ng lahat.'),
+  ('Ilan ang puwedeng small group?','Walang itinakdang limit. Magdagdag ng isa para sa bawat cell group, Bible study o ministry.'),
+  ('Paano kung may nagtangkang magbago ng song gamit ang small group link?','Hindi ito tatanggapin ng team server, at ibabalik sa phone niya ang dating song.')])
+
+page('awitan-team-links',
+ 'Editor, Worship Team and Small Group Links in Awitan: Locked Songs and Separate Lineups · Guide',
+ 'How to give each person the right link in Awitan: an editor link for leaders, a worship team link for singers and musicians, and a small group link for each cell group with its own lineups and locked songs.',
+ 'Editor, worship team and small group links: who can change what',
+ 'One church song library, but every cell group has its own lineups, and nobody else can touch the songs.',
+ 'Guide · Awitan Team · Part 3',
+ [('why','Why different links'),('table','The links'),('make','Make the links'),('lineups','Each group\'s lineups'),('changes','When things change'),('faq','FAQ')],
+ f"""<h2 id="why">Why different links</h2>
+<p class="story">Friday night. Four of the church's cell groups meet at the same time. Each group's song leader builds a lineup, all picking from the same church song library. No lineups get mixed up, and no song gets deleted or changed by accident.</p>
+<p>That's how it works in Awitan: one song library for the whole church, but each person gets a link with only the power they need.</p>
+
+<h2 id="table">The links</h2>
+<table class="tbl"><tr><th>Link</th><th>Who it is for</th><th>What it can do</th></tr>
+<tr><td><b>Editor link</b></td><td>The pastor or leaders who manage Awitan</td><td>Everything: songs, all lineups, the team name, and making or turning off the other links</td></tr>
+<tr><td><b>Worship team link</b></td><td>Worship team singers and musicians</td><td>Add and change songs and worship team lineups. Sees small group lineups but can't change them (🔒).</td></tr>
+<tr><td><b>Small group link</b></td><td>The song leader of one cell group or Bible study</td><td>Make and change their own group's lineups, and send the lineup link to the group. Sees all songs, but they are <b>locked</b>. Sees only their own group's lineups.</td></tr>
+<tr><td><b>Lineup link</b></td><td>Group members, congregation, viewers</td><td>Read only: one lineup's lyrics, following the leader</td></tr>
+<tr><td><b>Song book link</b></td><td>The whole church</td><td>Read only: all songs</td></tr></table>
+<div class="tip">The first team link you made is the <b>editor link</b>. Keep it with the leaders.</div>
+
+<h2 id="make">Make the links (with the editor link)</h2>
+<ol class="steps">
+<li>In Awitan, go to <span class="ui">Team</span> and find the <b>Team links</b> card.</li>
+<li>Under <b>Worship team link</b>, tap <span class="ui">Make the link</span>. Send it to your singers' and musicians' group chat.</li>
+<li>Under <b>Small groups</b>, type the group's name, for example “Cell Group Tondo (Friday)”, and tap <span class="ui">Add small group</span>. That group's link appears right away.</li>
+<li>Tap <span class="ui">Share</span> or <span class="ui">QR code</span> and give the link to the group's song leader. Repeat for each group.</li>
+</ol>
+<p class="note">If the editor link was given to the whole worship team before, tap “Make a new team link” to replace it, then give them the worship team link instead.</p>
+
+<h2 id="lineups">Each group's lineups</h2>
+<ul>
+<li>In the <span class="ui">Lineups</span> tab, buttons at the top show <b>All</b>, <b>Worship team</b> and each small group by name. Tap one to see only that group's lineups.</li>
+<li>A new lineup goes to the group you have open. A lineup made with a small group link always belongs to that group.</li>
+<li>With the editor link, you can move a lineup to another group under <b>Lineup for</b>.</li>
+<li>Every lineup has its own lineup link and its own Lead group, so even when cell groups meet at the same time, their phones never follow the wrong leader.</li>
+</ul>
+
+<h2 id="changes">When things change</h2>
+<ul>
+<li><b>A group has a new song leader:</b> in Team links, tap <span class="ui">New link</span> for that group and give it to the new leader. The old one stops working.</li>
+<li><b>A link should not be used anymore:</b> tap <span class="ui">Turn off this link</span>.</li>
+<li><b>A group has ended:</b> tap <span class="ui">Delete group</span>. Its lineups move to the worship team, so nothing is lost.</li>
+</ul>
+{CTAE.format('Set up your church\'s team links today.')}""",
+ [('Can a small group leader change songs?','No. Songs are locked on a small group link. They can pick songs and keys for their lineups. The worship team or the editor adds and changes songs.'),
+  ('Can one cell group see another group\'s lineups?','No. A small group link shows only its own group\'s lineups. The worship team and the editor see them all.'),
+  ('How many small groups can we have?','There is no set limit. Add one for each cell group, Bible study or ministry.'),
+  ('What if someone tries to change a song with a small group link?','The team server will not accept it, and the song goes back to how it was on their phone.')],lang='en')
 print('ok')
