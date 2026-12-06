@@ -381,6 +381,9 @@ const PKEY='songs-prefs';
 let P={chordStyle:'above',mode:'simple',size:20,cols:'auto',chords:true,nums:false,compact:false,diag:false,inst:'guitar',theme:'sys',font:'sans',chordColor:'#b5501b',welcome:true,speed:30,fit:false,sort:'title'};
 try{Object.assign(P,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
+/* lyrics fonts (all kept on this website, so they also work offline) */
+const FONTS=[['sans','Outfit (default)'],['rounded','Nunito (rounded, friendly)'],['clean','Source Sans (clean, very easy to read)'],['modern','Montserrat (modern, bold)'],['serif','Lora (classic serif)'],['book','Merriweather (hymnbook serif)'],['narrow','Oswald (narrow, fits more words)'],['mono','Monospace (chord-sheet style)']];
+const FONTCSS={sans:"Outfit,system-ui,sans-serif",rounded:"Nunito,Outfit,sans-serif",clean:"'Source Sans 3',Outfit,sans-serif",modern:"Montserrat,Outfit,sans-serif",serif:"Lora,Georgia,serif",book:"Merriweather,Lora,serif",narrow:"Oswald,'Arial Narrow',sans-serif",mono:"ui-monospace,Menlo,Consolas,monospace"};
 function applyTheme(){const r=document.documentElement;r.dataset.theme=P.theme==='sys'?'':P.theme;r.style.setProperty('--chord',P.chordColor);r.dataset.font=P.font}
 
 /* ---------------- storage (IndexedDB) ---------------- */
@@ -1702,13 +1705,14 @@ function settingsDialog(){
     <label>${T('mode')}<select id="smo"><option value="simple"${simple()?' selected':''}>${T('simple')}</option><option value="full"${simple()?'':' selected'}>${T('full2')}</option></select></label>
     <label>${T('lang')}<select id="sl1"><option value="en"${LANG==='en'?' selected':''}>English</option><option value="tl"${LANG==='tl'?' selected':''}>Tagalog</option></select></label>
     <label>${T('theme')}<select id="sth">${[['sys','sys'],['light','light'],['dark','dark']].map(([v,l])=>`<option value="${v}"${P.theme===v?' selected':''}>${T(l)}</option>`).join('')}</select></label>
-    <label>${T('font')}<select id="sfo">${[['sans','Sans'],['serif','Serif'],['mono','Monospace']].map(([v,l])=>`<option value="${v}"${P.font===v?' selected':''}>${l}</option>`).join('')}</select></label>
+    <label>${T('font')}<select id="sfo">${FONTS.map(([v,l])=>`<option value="${v}"${P.font===v?' selected':''}>${l}</option>`).join('')}</select></label><p class="fontprev" id="fprev">Amazing grace, how sweet the sound</p>
     <label>${T('chordColor')}<input type="color" id="scc" value="${esc(P.chordColor)}"></label>
     <div class="row end"><button class="btn" data-a="ok">${T('done')}</button></div>`);
   $('#sl1').onchange=e=>setLang(e.target.value);
   $('#smo').onchange=e=>{P.mode=e.target.value;saveP();renderHeader();render()};
   $('#sth').onchange=e=>{P.theme=e.target.value;saveP();applyTheme()};
-  $('#sfo').onchange=e=>{P.font=e.target.value;saveP();applyTheme()};
+  const fp=()=>{if($('#fprev'))$('#fprev').style.fontFamily=FONTCSS[P.font]||FONTCSS.sans};fp();
+  $('#sfo').onchange=e=>{P.font=e.target.value;saveP();applyTheme();fp()};
   $('#scc').oninput=e=>{P.chordColor=e.target.value;saveP();applyTheme()};
   $('#dlg [data-a=ok]').onclick=closeModal;
 }
