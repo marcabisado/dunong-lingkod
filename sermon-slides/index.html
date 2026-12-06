@@ -50,6 +50,10 @@ html{scroll-behavior:smooth}
 .thumbs button[aria-current=true]{border-color:#2b2414}
 .thumbs canvas{width:112px;height:auto;border-radius:3px;display:block}
 .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.awp[hidden],#awTeamBox[hidden]{display:none!important}
+.awp{margin:10px 0 0;padding:14px;border:2px solid #e3c786;border-radius:14px;background:#fffcf4;display:grid;gap:10px}.awp p{margin:0}
+.awp label{display:grid;gap:4px;font-weight:600}.awp select{font:inherit;padding:8px;border-radius:10px;border:1px solid #d8c8a0;background:#fff}
+#awTeamBox{display:grid;gap:10px}.awm{font-weight:600;color:#6b4e12}.awm a{color:inherit}.awf{font-size:.9em;color:#6f6450}.awnt a,.awf a{color:#8a6516}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
 button:disabled{opacity:.5;cursor:default}
 .pv button{border-color:rgba(58,46,18,.2);background:#fff;color:#3a2e12}
@@ -181,6 +185,19 @@ body.tv #stage .hud{display:none}
       <button type="button" id="tvBtn" data-t="tv">TV screen</button>
       <button type="button" id="pptx" data-t="pptx">Download PowerPoint</button>
       <button type="button" id="pdf" data-t="pdf">Download PDF</button>
+      <button type="button" id="awBtn" class="awb" aria-expanded="false" aria-controls="awp"><span aria-hidden="true">🎵</span> <span data-t="awBtn">Send to Awitan Presenter</span></button>
+    </div>
+    <div class="awp" id="awp" hidden>
+      <p data-t="awH">Send these slides to your worship team’s lineup in Awitan. Whoever runs Awitan Presenter on the church laptop shows them with the songs. If you fix something later, send them again and they update there.</p>
+      <div id="awTeamBox">
+        <label><span data-t="awTeam">Team</span><select id="awTeam"></select></label>
+        <label><span data-t="awSet">Lineup</span><select id="awSet"></select></label>
+        <button type="button" class="pri" id="awSend" data-t="awSend">Send to the lineup</button>
+      </div>
+      <p class="awnt" id="awNoTeam" hidden><span data-t="awNoTeam">This device has not joined a worship team yet.</span> <a href="/songs/#/team" target="_blank" rel="noopener" data-t="awJoin">Open Awitan › Team</a></p>
+      <button type="button" id="awLocal" data-t="awLocal">Open in Presenter on this computer</button>
+      <p class="awm" id="awMsg" role="status" aria-live="polite"></p>
+      <p class="awf"><span data-t="awFam">Part of the Awitan Team: Awitan (lyrics and chords), Awitan Presenter and Sermon Verse Slides.</span> <a href="/guides/en/awitan-presenter/" data-t="awGuide">How it works</a></p>
     </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <p class="tip"><span id="live" class="live" hidden></span> <span data-t="tvH">Laptop connected to a TV? Tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from here or with a clicker.</span></p>
@@ -326,6 +343,7 @@ body.tv #stage .hud{display:none}
 
 <div id="stage" hidden><canvas id="stc"></canvas><div class="tvwait" id="tvWait" hidden></div><div class="hud"><button type="button" id="hPrev">‹</button><button type="button" id="hBlack">B</button><button type="button" id="hNext">›</button><button type="button" id="hExit">✕</button></div></div>
 
+<script src="/sermon-slides/render.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -538,6 +556,16 @@ let uid=Date.now();const nid=()=>'i'+(uid++).toString(36);
 /* ---------- text ---------- */
 const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a slide for every Bible verse in it, in order. The verses are found for you. Show them on the church TV or projector, or download PowerPoint or PDF.',
  ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
+ awBtn:'Send to Awitan Presenter',awH:'Send these slides to your worship team’s lineup in Awitan. Whoever runs Awitan Presenter on the church laptop shows them with the songs. If you fix something later, send them again and they update there.',
+ awTeam:'Team',awSet:'Lineup',awSend:'Send to the lineup',awLocal:'Open in Presenter on this computer',awJoin:'Open Awitan › Team',
+ awNoTeam:'This device has not joined a worship team yet. Make or join one in Awitan, or just open the slides in Presenter on this computer.',
+ awNoSets:'This team has no lineup yet. Make one in Awitan first, then come back.',awLoading:'Getting the lineups…',awSending:'Sending…',
+ awDone:n=>'Sent to the lineup “'+n+'”. On the church laptop, open Awitan Presenter and pick this lineup.',awUpd:n=>'Updated in the lineup “'+n+'”. Awitan Presenter shows the new slides in a few seconds.',
+ awOld:'The team server needs a quick update before it can take sermon slides. Whoever set up the Awitan team server can paste the new worker.js (see the Awitan Team guide).',
+ awErr:'Could not send. Check the internet and try again.',awNoRight:'This device’s team link can’t change that lineup (it belongs to another group). Pick another lineup, or ask the Awitan editor.',awBad:'This team link no longer works on this device. Join the team again in Awitan.',
+ awBig:'These slides are too big to send. Remove the background picture and try again.',awBgDrop:'The background picture was too big to send, so the slides use the plain color there.',
+ awEmpty:'Make the slides first.',awOpened:'Opened in Awitan Presenter. Changes you make here show up there too.',awOpenP:'Open Awitan Presenter',
+ awFam:'Part of the Awitan Team: Awitan (lyrics and chords), Awitan Presenter and Sermon Verse Slides.',awGuide:'How it works',
  offT:'Use it without internet',offP:'Once this page has been opened with internet, it keeps working offline on this device: open it, make slides, present and download. Save the Bibles too so they are ready.',
  offSave:'Save all 3 Bibles for offline (about 4 MB)',offInstall:'Install as an app',offIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”.',offHow:'In Chrome: tap ⋮ at the top right, then “Install app” or “Add to Home screen”. In Samsung Internet: tap ☰, then “Add page to”, then “Home screen”.',offInstalled:'Installed: open it from your home screen.',
  offState:l=>'Ready offline: the app'+(l.length?', '+l.join(', '):'. No Bible saved yet; the one you use is saved when you make slides.'),offNotYet:'Getting ready for offline use…',
@@ -573,7 +601,17 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  tvOn:'TV screen connected',blocked:'Your browser blocked the new window. Allow pop-ups for this site, then try again.',tvWait:'Waiting for the slides…\nKeep the Sermon Verse Slides page open in the other window.',
  nothing:'No Bible verses were found. Check that the references look like “John 3:16”, or add them in step 2.',scrip:'Scripture',cont:'(continued)',
  iab:['You’re viewing this inside an app like Facebook or Messenger, where downloads often don’t work. Tap ⋯ or ⋮ at the top, then “Open in browser” (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.']},
- tl:{h1:'Libreng Sermon Verse Slides',intro:'I-upload ang sermon mo at may slide na ang bawat Bible verse na nasa sermon, ayon sa pagkakasunod. Kusa nitong hahanapin ang verses. Ipakita sa church TV o projector, o i-download bilang PowerPoint o PDF.',
+ tl:{awBtn:'Ipadala sa Awitan Presenter',awH:'Ipadala ang slides na ito sa lineup ng worship team sa Awitan. Ang may hawak ng Awitan Presenter sa laptop ng church ang maglalabas nito kasama ng songs. Kapag may inayos ka pa, ipadala ulit at mag-a-update ito roon.',
+ awTeam:'Team',awSet:'Lineup',awSend:'Ipadala sa lineup',awLocal:'Buksan sa Presenter sa computer na ito',awJoin:'Buksan ang Awitan › Team',
+ awNoTeam:'Hindi pa sumasali sa worship team ang device na ito. Gumawa o sumali sa team sa Awitan, o buksan na lang ang slides sa Presenter sa computer na ito.',
+ awNoSets:'Wala pang lineup ang team na ito. Gumawa muna sa Awitan, saka bumalik dito.',awLoading:'Kinukuha ang lineups…',awSending:'Ipinapadala…',
+ awDone:n=>'Naipadala na sa lineup na “'+n+'”. Sa laptop ng church, buksan ang Awitan Presenter at piliin ang lineup na ito.',awUpd:n=>'Na-update na sa lineup na “'+n+'”. Lalabas ang bagong slides sa Awitan Presenter sa loob ng ilang segundo.',
+ awOld:'Kailangan munang i-update sandali ang team server bago ito makatanggap ng sermon slides. Ang nag-set up ng Awitan team server ang magpe-paste ng bagong worker.js (nasa Awitan Team guide).',
+ awErr:'Hindi naipadala. Tingnan ang internet at subukan ulit.',awNoRight:'Hindi mapapalitan ng team link ng device na ito ang lineup na iyon (sa ibang grupo ito). Pumili ng ibang lineup, o sabihan ang editor ng Awitan.',awBad:'Hindi na gumagana ang team link sa device na ito. Sumali ulit sa team sa Awitan.',
+ awBig:'Masyadong malaki ang slides para maipadala. Alisin ang background na larawan at subukan ulit.',awBgDrop:'Masyadong malaki ang background na larawan kaya hindi ito naisama; plain na kulay ang gagamitin doon.',
+ awEmpty:'Gumawa muna ng slides.',awOpened:'Nabuksan na sa Awitan Presenter. Lalabas din doon ang mga babaguhin mo rito.',awOpenP:'Buksan ang Awitan Presenter',
+ awFam:'Bahagi ng Awitan Team: Awitan (lyrics at chords), Awitan Presenter at Sermon Verse Slides.',awGuide:'Paano ito gumagana',
+ h1:'Libreng Sermon Verse Slides',intro:'I-upload ang sermon mo at may slide na ang bawat Bible verse na nasa sermon, ayon sa pagkakasunod. Kusa nitong hahanapin ang verses. Ipakita sa church TV o projector, o i-download bilang PowerPoint o PDF.',
  ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',
  offT:'Gamitin kahit walang internet',offP:'Kapag nabuksan na ang page na ito nang may internet, gagana na ito offline sa device na ito: buksan, gumawa ng slides, ipakita at i-download. I-save din ang Bibles para handa sila.',
  offSave:'I-save ang 3 Bible para sa offline (mga 4 MB)',offInstall:'I-install bilang app',offIos:'Sa iPhone o iPad: i-tap ang Share, tapos “Add to Home Screen”.',offHow:'Sa Chrome: i-tap ang ⋮ sa kanang itaas, tapos “Install app” o “Add to Home screen”. Sa Samsung Internet: i-tap ang ☰, tapos “Add page to”, tapos “Home screen”.',offInstalled:'Naka-install na: buksan ito mula sa home screen mo.',
@@ -964,29 +1002,8 @@ $('addP').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addPBtn').clic
 
 /* ---------- slides ---------- */
 const LIMIT={big:210,normal:350,more:540};
-const THEMES={
-  night:{bg:'#0d1b2e',bg2:'#1c3a5e',ink:'#ffffff',acc:'#e3c786',soft:'#b9c6d8',sw:'#e3c786'},
-  black:{bg:'#000000',ink:'#ffffff',acc:'#f2d98d',soft:'#a6a6a6',sw:'#ffffff'},
-  maroon:{bg:'#3a0d1c',bg2:'#62203a',ink:'#ffffff',acc:'#f2d98d',soft:'#dcbcc7',sw:'#f2d98d'},
-  green:{bg:'#0c3328',bg2:'#1a5844',ink:'#ffffff',acc:'#f2d98d',soft:'#b7d6c8',sw:'#f2d98d'},
-  gold:{bg:'#e3c786',bg2:'#f1dfb2',ink:'#2b2414',acc:'#7a3d0f',soft:'#5f4e2b',sw:'#2b2414'},
-  light:{bg:'#fbf7ec',ink:'#1f1a10',acc:'#8a6516',soft:'#776b55',sw:'#8a6516'},
-  royal:{bg:'#24133d',bg2:'#4b2b7a',ink:'#ffffff',acc:'#f2d98d',soft:'#cdbfe3',sw:'#f2d98d'},
-  ocean:{bg:'#05293d',bg2:'#0f5e7f',ink:'#ffffff',acc:'#8fe0e6',soft:'#b4d5e2',sw:'#8fe0e6'},
-  sunrise:{bg:'#4a1606',bg2:'#b4521c',ink:'#ffffff',acc:'#ffe2a3',soft:'#f4cdb3',sw:'#ffe2a3'},
-  slate:{bg:'#1c2026',bg2:'#3a414c',ink:'#ffffff',acc:'#9fd3ff',soft:'#b9c2cc',sw:'#9fd3ff'},
-  sky:{bg:'#e7f1fa',bg2:'#ffffff',ink:'#0f2a44',acc:'#1d5f99',soft:'#4d6278',sw:'#1d5f99'},
-  mint:{bg:'#e3f3ea',bg2:'#ffffff',ink:'#10362a',acc:'#1d7a50',soft:'#4b6b5d',sw:'#1d7a50'},
-  blush:{bg:'#fae8ec',bg2:'#ffffff',ink:'#3d1420',acc:'#a3294a',soft:'#7a5560',sw:'#a3294a'},
-  lavender:{bg:'#ece6f8',bg2:'#ffffff',ink:'#2a1a4a',acc:'#6b3fb0',soft:'#625577',sw:'#6b3fb0'},
-  peach:{bg:'#fde9d6',bg2:'#fffaf4',ink:'#3d220d',acc:'#b04e0b',soft:'#7a5a40',sw:'#b04e0b'},
-  stone:{bg:'#ecebe7',bg2:'#ffffff',ink:'#1f2328',acc:'#3c5a7a',soft:'#5c6168',sw:'#3c5a7a'}};
-/* dark backgrounds with light words, and light backgrounds with dark words */
-const DARK_T=['night','black','maroon','green','royal','ocean','sunrise','slate'],LIGHT_T=['light','gold','sky','mint','blush','lavender','peach','stone'];
-const FONTS={serif:{f:'Lora',w:600,h:700,s:'italic 500'},sans:{f:'Outfit',w:500,h:700,s:'400'},bold:{f:'Montserrat',w:700,h:800,s:'500'},
-  merri:{f:'Merriweather',w:400,h:700,s:'italic 400'},source:{f:'Source Sans 3',w:600,h:700,s:'italic 400'},nunito:{f:'Nunito',w:600,h:800,s:'500'},
-  playfair:{f:'Playfair Display',w:500,h:700,s:'italic 400'},oswald:{f:'Oswald',w:400,h:600,s:'300'}};
-const PFONT={serif:'Georgia',sans:'Calibri',bold:'Arial',merri:'Georgia',source:'Calibri',nunito:'Calibri',playfair:'Georgia',oswald:'Arial Narrow'};
+const SD=SSDraw({S:()=>S,bg:()=>bgImg,t});
+const {THEMES,DARK_T,LIGHT_T,FONTS,PFONT,BW,BH,LH,col,paintBg,tokens,lay,fitBody,drawLines,fitText,drawSlide,fitPoint,headLay,fitTitle,HEAD_TOP}=SD;
 let slides=[],idx=0;
 const KNOWN_CREDIT={NKJV:NKJV_CREDIT,
   NIV:'Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.',
@@ -1066,102 +1083,6 @@ function buildSlides(){
 }
 
 /* ---------- drawing (base size 1920 or 1440 × 1080) ---------- */
-const BW=()=>S.ratio==='4:3'?1440:1920,BH=1080,LH=1.3;
-function col(){const th=THEMES[S.theme]||THEMES.night;return bgImg?{bg:'#000',ink:'#ffffff',acc:'#f2d98d',soft:'#e2e2e2'}:th}
-function paintBg(x,W,H){
-  const c=col();
-  if(bgImg){x.fillStyle='#000';x.fillRect(0,0,W,H);const r=Math.max(W/bgImg.width,H/bgImg.height);const w=bgImg.width*r,h=bgImg.height*r;x.drawImage(bgImg,(W-w)/2,(H-h)/2,w,h);x.fillStyle='rgba(0,0,0,.56)';x.fillRect(0,0,W,H);return}
-  if(c.bg2){const g=x.createRadialGradient(W/2,H*0.42,H*0.05,W/2,H*0.5,W*0.75);g.addColorStop(0,c.bg2);g.addColorStop(1,c.bg);x.fillStyle=g}else x.fillStyle=c.bg;
-  x.fillRect(0,0,W,H);
-}
-function tokens(units,useNums,key){
-  const out=[];
-  units.forEach((u,i)=>{const s=(u[key]||'').trim();if(!s)return;const w=s.split(/\s+/);
-    if(useNums&&!u.nonum&&!(u.part>0)){out.push({t:String(u.v),num:true,glue:true})}
-    w.forEach(x=>out.push({t:x}))});
-  return out;
-}
-function lay(x,toks,size,maxW,font){
-  const F=FONTS[S.font]||FONTS.serif;
-  const main=font+' '+size+'px "'+F.f+'"',small=F.h+' '+Math.round(size*0.55)+'px "'+F.f+'"';
-  x.font=main;const sp=x.measureText(' ').width;
-  const units=[];let pend=null;
-  toks.forEach(k=>{x.font=k.num?small:main;const w=x.measureText(k.t).width+(k.num?size*0.12:0);
-    if(pend){pend.parts.push(k);pend.w+=w;pend=null;return}
-    const u={parts:[k],w};units.push(u);if(k.glue)pend=u});
-  const lines=[];let cur=null,widest=0;
-  units.forEach(u=>{if(cur&&cur.w+sp+u.w>maxW){lines.push(cur);cur=null}if(!cur)cur={u:[u],w:u.w};else{cur.u.push(u);cur.w+=sp+u.w}});
-  if(cur)lines.push(cur);
-  lines.forEach(l=>widest=Math.max(widest,l.w));
-  return{lines,size,sp,main,small,h:lines.length*size*LH,widest};
-}
-function fitBody(x,s,boxW,boxH){
-  const F=FONTS[S.font]||FONTS.serif;
-  const t1=tokens(s.vs,S.nums&&!s.vs[0].all,'t'),t2=s.ver2?tokens(s.vs,S.nums&&!s.vs[0].all,'t2'):[];
-  const ok=sz=>{const a=lay(x,t1,sz,boxW,F.w);let b=null,h=a.h;if(t2.length){b=lay(x,t2,Math.round(sz*0.68),boxW,F.s);h+=sz*0.7+b.h}return{a,b,h,fit:h<=boxH&&a.widest<=boxW&&(!b||b.widest<=boxW)}};
-  let lo=22,hi=S.size==='big'?120:S.size==='more'?84:104,best=ok(lo);
-  while(lo<=hi){const m=(lo+hi)>>1;const r=ok(m);if(r.fit){best=r;lo=m+1}else hi=m-1}
-  return best;
-}
-function drawLines(x,L,top,left,boxW,color,numColor){
-  L.lines.forEach((l,i)=>{
-    const base=top+i*L.size*LH+L.size*(LH-1)/2+L.size*0.82;
-    let px=S.align==='left'?left:left+(boxW-l.w)/2;
-    l.u.forEach((u,j)=>{if(j)px+=L.sp;u.parts.forEach(k=>{
-      if(k.num){x.font=L.small;x.fillStyle=numColor;x.fillText(k.t,px,base-L.size*0.36);px+=x.measureText(k.t).width+L.size*0.12}
-      else{x.font=L.main;x.fillStyle=color;x.fillText(k.t,px,base);px+=x.measureText(k.t).width}})});
-  });
-}
-function fitText(x,str,font,fam,maxW,maxSize,minSize){let sz=maxSize;for(;sz>minSize;sz-=2){x.font=font+' '+sz+'px "'+fam+'"';if(x.measureText(str).width<=maxW)break}return sz}
-function drawSlide(x,s,scale){
-  const W=BW(),H=BH;x.save();x.setTransform(scale,0,0,scale,0,0);x.textBaseline='alphabetic';x.textAlign='left';
-  paintBg(x,W,H);const c=col(),F=FONTS[S.font]||FONTS.serif;
-  const pad=W*0.075,boxW=W-pad*2;
-  if(!s){x.fillStyle=c.soft;x.textAlign='center';x.font='600 54px "Outfit"';x.fillText(t('empty'),W/2,H/2-10);x.font='400 36px "Outfit"';x.fillText(t('emptySub'),W/2,H/2+50);x.restore();return}
-  if(s.type==='t'){
-    x.textAlign='center';
-    const T=lay(x,s.title.split(/\s+/).filter(Boolean).map(w=>({t:w})),Math.min(118,Math.max(48,fitTitle(x,s.title,boxW))),boxW,F.h);
-    const subH=(s.spk?70:0)+(s.date?60:0);const top=(H-T.h-subH-(T.lines.length?40:0))/2;
-    x.textAlign='left';const sv=S.align;S.align='center';drawLines(x,T,top,pad,boxW,c.ink,c.acc);S.align=sv;x.textAlign='center';
-    let y=top+T.h+(T.lines.length?40:0);
-    x.fillStyle=c.acc;x.fillRect(W/2-60,y-14,120,5);
-    if(s.spk){x.font='500 50px "Outfit"';x.fillStyle=c.ink;x.fillText(s.spk,W/2,y+60);y+=70}
-    if(s.date){x.font='400 40px "Outfit"';x.fillStyle=c.soft;x.fillText(s.date,W/2,y+60)}
-    x.restore();return}
-  if(s.type==='c'){
-    const Ls=s.lines.map(l=>lay(x,l.split(/\s+/).map(w=>({t:w})),32,boxW*0.86,'400'));
-    let y=(H-(90+Ls.reduce((a,L)=>a+L.h+26,0)))/2;
-    x.textAlign='center';x.fillStyle=c.acc;x.font=F.h+' 48px "'+F.f+'"';x.fillText(t('scrip'),W/2,y+50);y+=90;
-    Ls.forEach(L=>{x.textAlign='left';const sv=S.align;S.align='center';drawLines(x,L,y,pad+boxW*0.07,boxW*0.86,c.soft,c.soft);S.align=sv;y+=L.h+26});
-    x.restore();return}
-  /* lecture mode: the current header stays on top, smaller */
-  let off=0,hb=0;
-  if(s.head){const HL=headLay(x,s.head,boxW);drawLines(x,HL,HEAD_TOP,pad,boxW,c.ink,c.acc);hb=HEAD_TOP+HL.h;
-    x.fillStyle=c.acc;x.globalAlpha=.4;x.fillRect(pad,hb+16,boxW,3);x.globalAlpha=1;off=hb+40-70}
-  if(s.type==='h'||s.type==='p'){
-    const big=s.type==='h',areaT=s.head?hb+56:0,areaH=s.head?H-areaT-70:H;
-    const L=fitPoint(x,s.text,boxW*0.92,s.head?areaH-40:BH-380,big?150:128),top=areaT+(areaH-L.h)/2+(s.head?0:14),left=S.align==='left';
-    if(!s.head){x.fillStyle=c.acc;x.fillRect(left?pad+boxW*0.04:W/2-(big?90:70),top-56,big?180:140,big?9:7)}
-    drawLines(x,L,top,pad+boxW*0.04,boxW*0.92,s.head?c.ink:c.ink,c.acc);
-    x.restore();return}
-  /* verse slide */
-  const refSz=fitText(x,s.ref,F.h,F.f,boxW,s.head?50:58,30);
-  x.font=F.h+' '+refSz+'px "'+F.f+'"';x.fillStyle=c.acc;x.textAlign=S.align==='left'?'left':'center';
-  x.fillText(s.ref,S.align==='left'?pad:W/2,112+off);
-  x.fillStyle=c.acc;x.globalAlpha=.55;x.fillRect(S.align==='left'?pad:W/2-48,138+off,96,4);x.globalAlpha=1;
-  x.font='500 28px "Outfit"';x.fillStyle=c.soft;x.textAlign='center';x.fillText(s.label,W/2,H-46);
-  x.textAlign='left';
-  const top=186+off,bot=H-104,boxH=bot-top;
-  const R=fitBody(x,s,boxW,boxH);s.fs=R.a.size;s.fs2=R.b?R.b.size:0;
-  let y=top+(boxH-R.h)/2;
-  drawLines(x,R.a,y,pad,boxW,c.ink,c.acc);
-  if(R.b){y+=R.a.h+R.a.size*0.35;x.fillStyle=c.acc;x.globalAlpha=.35;x.fillRect(S.align==='left'?pad:W/2-36,y-2,72,3);x.globalAlpha=1;y+=R.a.size*0.35;drawLines(x,R.b,y,pad,boxW,c.soft,c.soft)}
-  x.restore();
-}
-function fitPoint(x,s,w,maxH,maxSz){const F=FONTS[S.font]||FONTS.serif;const tk=s.split(/\s+/).filter(Boolean).map(v=>({t:v}));let L;maxH=maxH||BH-380;for(let sz=maxSz||128;sz>=30;sz-=4){L=lay(x,tk,sz,w,F.h);if(L.h<=maxH&&L.widest<=w)return L}return L}
-const HEAD_TOP=40;
-function headLay(x,s,w){const F=FONTS[S.font]||FONTS.serif;const tk=s.split(/\s+/).filter(Boolean).map(v=>({t:v}));let L;for(let sz=66;sz>=32;sz-=2){L=lay(x,tk,sz,w,F.h);if(L.lines.length<=2&&L.widest<=w)return L}return L}
-function fitTitle(x,s,boxW){const F=FONTS[S.font]||FONTS.serif;for(let sz=118;sz>48;sz-=4){const L=lay(x,s.split(/\s+/).map(w=>({t:w})),sz,boxW,F.h);if(L.lines.length<=3&&L.widest<=boxW)return sz}return 48}
 
 /* ---------- preview ---------- */
 const pv=$('pvc'),pvx=pv.getContext('2d');
@@ -1183,7 +1104,7 @@ function thumbs(){
     const c=document.createElement('canvas');sizeCanvas(c,224);drawSlide(c.getContext('2d'),s,224/BW());b.append(c);b.onclick=()=>{idx=i;draw()};box.append(b)});
 }
 let rb;
-function rebuild(){clearTimeout(rb);rb=setTimeout(async()=>{if(S.items.some(i=>i.on))await ensureBibles();await fontsReady();buildSlides();thumbs();draw();upCount()},60)}
+function rebuild(){clearTimeout(rb);rb=setTimeout(async()=>{if(S.items.some(i=>i.on))await ensureBibles();await fontsReady();buildSlides();thumbs();draw();upCount();awFollow()},60)}
 async function fontsReady(){
   const F=FONTS[S.font]||FONTS.serif;
   try{await Promise.all([F.w,F.h,F.s].map(w=>document.fonts.load(w+' 40px "'+F.f+'"')).concat([document.fonts.load('500 28px "Outfit"'),document.fonts.load('600 40px "Outfit"')]))}catch(e){}
@@ -1389,11 +1310,92 @@ document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{
   save();renderList();rebuild()});
 
 /* ---------- language ---------- */
+/* ---------- the Awitan Team: send the slides to a team lineup, or open them in Awitan Presenter here ---------- */
+const AW_API=window.SONGS_API||'https://songs-api.marc-abisado.workers.dev';
+const AWK='sermonslides-aw',DKEY='ss-decks';
+function awTeams(){const m=new Map();const add=(id,key,name)=>{if(id&&key&&!m.has(id))m.set(id,{id,key,name:name||''})};
+  try{JSON.parse(localStorage.getItem('songs-wslist')||'[]').forEach(w=>{if(w&&w.team)add(w.team.id,w.team.key,w.name)})}catch(e){}
+  try{JSON.parse(localStorage.getItem('presenter-teams')||'[]').forEach(x=>add(x.id,x.key,x.name))}catch(e){}
+  return [...m.values()]}
+async function awApi(team,path,opt={}){
+  const r=await fetch(AW_API+path,{method:opt.method||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+team.key},body:opt.body?JSON.stringify(opt.body):undefined});
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok){const er=new Error(j.error||('HTTP '+r.status));er.status=r.status;throw er}return j}
+const awMsg=(x,link)=>{const el=$('awMsg');el.textContent=x||'';if(link){el.append(' ');const a=document.createElement('a');a.href='/presenter/';a.target='awitan-presenter';a.textContent=t('awOpenP')+' ↗';el.append(a)}};
+let awPrefs={};try{awPrefs=JSON.parse(localStorage.getItem(AWK)||'{}')}catch(e){}
+const awSave=()=>{try{localStorage.setItem(AWK,JSON.stringify(awPrefs))}catch(e){}};
+function deckId(){if(!S.deckId){S.deckId='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);save()}return S.deckId}
+/* the background picture, made small enough to travel with the slides */
+function bgSmall(maxW,q){if(!bgImg)return '';const sc=Math.min(1,maxW/bgImg.width);const c=document.createElement('canvas');c.width=Math.round(bgImg.width*sc);c.height=Math.round(bgImg.height*sc);c.getContext('2d').drawImage(bgImg,0,0,c.width,c.height);try{return c.toDataURL('image/jpeg',q)}catch(e){return ''}}
+/* everything Awitan Presenter needs to draw the slides exactly as they look here */
+function deckData(limit){
+  const sl=JSON.parse(JSON.stringify(slides.map(({fs,fs2,...x})=>x)));
+  const firstPt=slides.find(x=>x.type==='p'||x.type==='h');
+  const d={v:1,id:deckId(),title:(S.tTitle||'').trim()||(firstPt?firstPt.text:'')||(slides.find(x=>x.type==='v')||{}).ref||'Sermon',spk:(S.tSpk||'').trim(),date:(S.tDate||'').trim(),
+    look:{theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,size:S.size},words:{scrip:t('scrip'),empty:'',emptySub:''},slides:sl,n:sl.length,bg:'',lang:LANG};
+  let dropped=false;
+  if(bgImg){for(const [w,q] of [[1280,0.72],[960,0.6],[720,0.5]]){d.bg=bgSmall(w,q);if(JSON.stringify(d).length<=limit)break}
+    if(JSON.stringify(d).length>limit){d.bg='';dropped=true}}
+  return {d,dropped,size:JSON.stringify(d).length};
+}
+function localDecks(){try{return JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){return {}}}
+function putLocalDeck(d){const all=localDecks();all[d.id]={...d,updated:Date.now()};
+  /* keep the newest few */
+  const ids=Object.keys(all).sort((a,b)=>(all[b].updated||0)-(all[a].updated||0));ids.slice(6).forEach(k=>delete all[k]);
+  try{localStorage.setItem(DKEY,JSON.stringify(all));return true}catch(e){try{all[d.id].bg='';localStorage.setItem(DKEY,JSON.stringify(all));return true}catch(e2){return false}}}
+/* slides opened in Presenter on this computer follow every change made here */
+let awLT;function awFollow(){if(!S.deckId||!slides.length)return;if(!localDecks()[S.deckId])return;clearTimeout(awLT);awLT=setTimeout(()=>putLocalDeck(deckData(1500000).d),400)}
+function fmtSet(x){const d=x.data||{};let dt='';if(d.date){try{dt=new Date(d.date+'T00:00').toLocaleDateString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric'})}catch(e){dt=d.date}}return (d.name||'Lineup')+(dt?' · '+dt:'')}
+let awSets=[];
+async function awLoadSets(){
+  const teams=awTeams();const tm=teams.find(x=>x.id===$('awTeam').value);const sel=$('awSet');sel.innerHTML='';awSets=[];if(!tm)return;
+  awMsg(t('awLoading'));$('awSend').disabled=true;
+  try{const r=await awApi(tm,'/api/t/'+tm.id+'/sets');const today=new Date().toISOString().slice(0,10);
+    awSets=(r.sets||[]).filter(x=>x&&x.data&&!x.data.deleted).sort((a,b)=>{const da=a.data.date||'',db=b.data.date||'';const ra=da===today?0:da>today?1:2,rb=db===today?0:db>today?1:2;if(ra!==rb)return ra-rb;if(ra===1)return da.localeCompare(db);return db.localeCompare(da)||(b.updated||0)-(a.updated||0)});
+    sel.innerHTML=awSets.map(x=>'<option value="'+x.id.replace(/"/g,'')+'">'+fmtSet(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</option>').join('');
+    const had=awSets.find(x=>(x.data.items||[]).some(i=>i.deck===S.deckId));
+    if(had)sel.value=had.id;else if(awPrefs.set&&awSets.some(x=>x.id===awPrefs.set))sel.value=awPrefs.set;
+    awMsg(awSets.length?'':t('awNoSets'));$('awSend').disabled=!awSets.length}
+  catch(e){awMsg(e.status===404?t('awOld'):e.status===401?t('awBad'):t('awErr'))}
+}
+function awUI(){
+  const teams=awTeams();$('awNoTeam').hidden=!!teams.length;$('awTeamBox').hidden=!teams.length;
+  const g=document.querySelector('.awf a');if(g)g.href=LANG==='tl'?'/guides/awitan-presenter/':'/guides/en/awitan-presenter/';
+  if(!teams.length){awMsg('');return}
+  const sel=$('awTeam');sel.innerHTML=teams.map(x=>'<option value="'+x.id+'">'+(x.name||'Team '+x.id.slice(0,4)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</option>').join('');
+  if(awPrefs.team&&teams.some(x=>x.id===awPrefs.team))sel.value=awPrefs.team;
+  awLoadSets();
+}
+$('awBtn').onclick=()=>{const open=$('awp').hidden;$('awp').hidden=!open;$('awBtn').setAttribute('aria-expanded',open);if(open){awUI();$('awp').scrollIntoView({block:'nearest',behavior:'smooth'})}};
+$('awTeam').onchange=()=>{awPrefs.team=$('awTeam').value;awSave();awLoadSets()};
+$('awSet').onchange=()=>{awPrefs.set=$('awSet').value;awSave()};
+$('awSend').onclick=async()=>{
+  if(!slides.length){awMsg(t('awEmpty'));return}
+  const tm=awTeams().find(x=>x.id===$('awTeam').value);if(!tm)return;
+  const {d,dropped,size}=deckData(185000);if(size>195000){awMsg(t('awBig'));return}
+  $('awSend').disabled=true;awMsg(t('awSending'));
+  try{
+    /* the newest copy of the lineup, so nothing the worship team just changed is lost */
+    const r=await awApi(tm,'/api/t/'+tm.id+'/sets');const st=(r.sets||[]).find(x=>x.id===$('awSet').value);if(!st)throw new Error('gone');
+    const data={...st.data,id:st.id};const items=Array.isArray(data.items)?data.items.slice():[];
+    const k=items.findIndex(i=>i&&i.deck===d.id);const it={deck:d.id,title:d.title,n:d.n,key:'',note:''};
+    const upd=k>=0;if(upd)items[k]={...items[k],...it};else items.push(it);data.items=items;const now=Date.now();data.updated=now;
+    const sr=await awApi(tm,'/api/t/'+tm.id+'/sync',{method:'POST',body:{since:9e15,changes:[{kind:'deck',id:d.id,data:{...d,updated:now},updated:now},{kind:'set',id:st.id,data,updated:now}]}});
+    if((sr.rejected||[]).some(x=>x.kind==='set')){awMsg(t('awNoRight'));return}
+    awPrefs.team=tm.id;awPrefs.set=st.id;awSave();
+    awMsg((upd?t('awUpd'):t('awDone'))(fmtSet({data}).split(' · ')[0])+(dropped?' '+t('awBgDrop'):''),true);
+  }catch(e){awMsg(e.status===404?t('awOld'):e.status===401?t('awBad'):t('awErr'))}
+  finally{$('awSend').disabled=false}
+};
+$('awLocal').onclick=()=>{
+  if(!slides.length){awMsg(t('awEmpty'));return}
+  const {d}=deckData(1500000);if(!putLocalDeck(d)){awMsg(t('awBig'));return}
+  window.open('/presenter/?deck='+encodeURIComponent(d.id),'awitan-presenter');awMsg(t('awOpened'));
+};
 function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=t(el.dataset.tp)});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-  document.documentElement.lang=LANG;iabUI();buildOpts();modeUI();renderList();liveUI();offUI();rebuild();
+  document.documentElement.lang=LANG;iabUI();if(!$('awp').hidden)awUI();buildOpts();modeUI();renderList();liveUI();offUI();rebuild();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem(LKEY,LANG)}catch(e){}applyLang()});
 

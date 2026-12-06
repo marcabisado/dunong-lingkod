@@ -19,6 +19,8 @@ That address is set in `songs/index.html` (`window.SONGS_API`) and used by `song
 
 ## Updating the code later
 
+**December 6, 2026 (evening): sermon slides.** Paste the new `worker.js` once so Sermon Verse Slides can send a sermon deck to a team lineup (new item kind `deck` and the route `GET /api/t/:id/sets`). Until then, Sermon Verse Slides says the team server needs an update, and "Open in Presenter on this computer" still works.
+
 The worker code changed on December 6, 2026 (leading, Google Docs import, song order). If you set it up before then, paste the new `worker.js` once. The new `live` table is made by itself.
 
 Open the worker › Edit code, paste the new `worker.js`, Deploy. Data stays in D1.

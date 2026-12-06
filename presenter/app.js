@@ -22,6 +22,7 @@ const TX={en:{
   pickSet:'Lineup',noSets:'No lineups yet',noSetsT:'Make a lineup in Awitan. It will show up here by itself.',openAwitan:'Open Awitan',
   noSongs:'No songs yet',noSongsT:'Add songs in Awitan. They show up here by itself.',search:'Search songs',
   emptyPv:'Click a song, verse or slide on the left to see it here.',emptyLv:'Nothing on the TV yet. Click a slide to show it.',
+  deck:'Sermon slides',deckSub:n=>n+' slides · Sermon Verse Slides',deckGone:'These sermon slides have not arrived yet. Check the internet, or send them again from Sermon Verse Slides.',deckChanged:'The sermon slides were updated',decks:'Sermon slides',decksT:'Made in Sermon Verse Slides: send a sermon to a lineup there, or open it in Presenter on this computer.',makeDeck:'Open Sermon Verse Slides',
   notOnSet:'Not in the lineup',key:'Key',updated:'Updated from Awitan',songChanged:t=>'Updated from Awitan: '+t,lineupChanged:'The lineup was changed in Awitan',removed:'This song was removed in Awitan',
   ref:'Bible verses',refPh:'e.g. John 3:16-18, Awit 23',version:'Version',showVerses:'Show verses',versesPer:'Verses per slide',auto:'Auto',badRef:'I could not read that verse. Try John 3:16 or Juan 3:16-18.',loadingBible:'Loading the Bible…',bibleErr:'Could not load this Bible. Check the internet once, after that it works offline.',
   recent:'Recent',
@@ -49,6 +50,7 @@ const TX={en:{
   pickSet:'Lineup',noSets:'Wala pang lineup',noSetsT:'Gumawa ng lineup sa Awitan. Lalabas ito rito nang kusa.',openAwitan:'Buksan ang Awitan',
   noSongs:'Wala pang songs',noSongsT:'Magdagdag ng songs sa Awitan. Lalabas ang mga ito rito nang kusa.',search:'Hanapin ang kanta',
   emptyPv:'I-click ang kanta, verse o slide sa kaliwa para makita rito.',emptyLv:'Wala pang nasa TV. I-click ang slide para ilabas.',
+  deck:'Sermon slides',deckSub:n=>n+' slides · Sermon Verse Slides',deckGone:'Hindi pa dumarating ang sermon slides na ito. Tingnan ang internet, o ipadala ulit mula sa Sermon Verse Slides.',deckChanged:'Na-update ang sermon slides',decks:'Sermon slides',decksT:'Gawa sa Sermon Verse Slides: ipadala roon ang sermon sa isang lineup, o buksan ito sa Presenter sa computer na ito.',makeDeck:'Buksan ang Sermon Verse Slides',
   notOnSet:'Wala sa lineup',key:'Key',updated:'Na-update mula sa Awitan',songChanged:t=>'Na-update mula sa Awitan: '+t,lineupChanged:'Binago ang lineup sa Awitan',removed:'Tinanggal ang kantang ito sa Awitan',
   ref:'Bible verses',refPh:'hal. Juan 3:16-18, Awit 23',version:'Version',showVerses:'Ipakita ang verses',versesPer:'Verses bawat slide',auto:'Auto',badRef:'Hindi ko mabasa ang verse. Subukan ang Juan 3:16 o John 3:16-18.',loadingBible:'Nilo-load ang Bible…',bibleErr:'Hindi ma-load ang Bible. Mag-internet muna minsan, pagkatapos gagana na kahit offline.',
   recent:'Kamakailan',
@@ -89,13 +91,13 @@ function sources(){
 function curSource(){const list=sources();if(P.src==='local')return {local:true};return list.find(t=>t.id===P.src)||(list[0]||{local:true})}
 
 /* ---------------- the library copy ---------------- */
-let D={songs:{},sets:{},cursor:0,synced:0};let SRC=null;
+let D={songs:{},sets:{},decks:{},cursor:0,synced:0};let SRC=null;
 const dkey=s=>s.local?'local':'team:'+s.id;
 async function loadData(){
   SRC=curSource();if(!SRC.local)P.src=SRC.id;else P.src='local';saveP();
   if(SRC.local)D=await readAwitanLocal()||{songs:{},sets:{},cursor:0,synced:0};
   else D=await A.idbGet('data',dkey(SRC)).catch(()=>null)||{songs:{},sets:{},cursor:0,synced:0};
-  D.songs=D.songs||{};D.sets=D.sets||{};
+  D.songs=D.songs||{};D.sets=D.sets||{};D.decks=D.decks||{};
 }
 const persist=debounce(()=>{if(SRC&&!SRC.local)A.idbPut('data',dkey(SRC),D).catch(()=>{})},400);
 
@@ -122,26 +124,26 @@ async function pull(){
   try{
     if(S0.local){const nd=await readAwitanLocal();if(nd&&SRC===S0)applyAll(nd);if(SRC===S0){D.synced=now();setSync('ok')}return}
     if(!navigator.onLine){setSync('off');return}
-    let more=true,g=0;const changed={songs:new Set(),sets:new Set()};const had=Object.keys(D.songs).length>0;
+    let more=true,g=0;const changed={songs:new Set(),sets:new Set(),decks:new Set()};const had=Object.keys(D.songs).length>0;
     while(more&&g++<30){
       const r=await api('/api/t/'+S0.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes:[]}});
       if(SRC!==S0)return;
       for(const it of r.items){
-        const coll=it.kind==='song'?D.songs:it.kind==='set'?D.sets:null;if(!coll)continue;
+        const coll=it.kind==='song'?D.songs:it.kind==='set'?D.sets:it.kind==='deck'?D.decks:null;if(!coll)continue;
         const loc=coll[it.id];if(loc&&loc.updated>=it.updated&&!!loc.deleted===!!it.deleted)continue;
         coll[it.id]=it.deleted?{...(it.data||{}),id:it.id,deleted:true,updated:it.updated}:{...it.data,id:it.id,updated:it.updated};
-        (it.kind==='song'?changed.songs:changed.sets).add(it.id);
+        (it.kind==='song'?changed.songs:it.kind==='deck'?changed.decks:changed.sets).add(it.id);
       }
       D.cursor=r.cursor;more=r.more;
       if(r.name&&SRC.name!==r.name){SRC.name=r.name;const t=TEAMS.find(x=>x.id===SRC.id);if(t){t.name=r.name;saveTeams()}drawSources()}
     }
     D.synced=now();persist();setSync('ok');fails=0;
-    if((changed.songs.size||changed.sets.size)&&had)onChanged(changed);else if(changed.songs.size||changed.sets.size)drawLeft(true);
+    const any=changed.songs.size||changed.sets.size||changed.decks.size;if(any&&had)onChanged(changed);else if(any)drawLeft(true);
   }catch(e){fails++;setSync(e.code===401?'bad':navigator.onLine?'err':'off')}
   finally{syncing=false}
 }
 function applyAll(nd){
-  const changed={songs:new Set(),sets:new Set()};
+  const changed={songs:new Set(),sets:new Set(),decks:new Set()};
   for(const k of ['songs','sets'])for(const [id,x] of Object.entries(nd[k]||{})){const o=D[k][id];if(!o||o.updated!==x.updated||!!o.deleted!==!!x.deleted)changed[k].add(id)}
   for(const k of ['songs','sets'])for(const id of Object.keys(D[k]))if(!(nd[k]||{})[id])changed[k].add(id);
   D.songs=nd.songs||{};D.sets=nd.sets||{};
@@ -151,26 +153,28 @@ function loop(){clearTimeout(syncT);const vis=document.visibilityState==='visibl
   const ms=fails?Math.min(30000,4000*fails):(SRC&&SRC.local?2000:(vis?3000:15000));
   syncT=setTimeout(async()=>{await pull();loop()},ms)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull().then(loop)}});
+addEventListener('storage',e=>{if(e.key==='ss-decks'){const ids=new Set(Object.keys(localDecks()));onChanged({songs:new Set(),sets:new Set(),decks:ids});if(TAB==='more')drawLeft()}});
 addEventListener('online',()=>{fails=0;pull().then(loop)});
 
 /* something came in from Awitan: redraw what uses it, and the slide on the TV too */
 function onChanged(ch){
   drawLeft(true,ch);
-  const touches=it=>it&&(it.type==='song'&&ch.songs.has(it.song)||it.setId&&ch.sets.has(it.setId));
+  const touches=it=>it&&(it.type==='song'&&ch.songs.has(it.song)||it.type==='deck'&&ch.decks&&ch.decks.has(it.deck)||it.setId&&ch.sets.has(it.setId));
   if(PV&&touches(PV.item)){PV.item=refreshItem(PV.item);if(PV.item)PV.slides=slidesFor(PV.item);drawPreview()}
   if(LV&&touches(LV.item)){
     const it=refreshItem(LV.item);
     if(!it){toast(T('removed'));}
     else{const old=LV.slides[LV.i]||{};LV.item=it;LV.slides=slidesFor(it);
       /* stay on the same part of the song if it is still there */
-      let j=LV.slides.findIndex(s=>s.sec===old.sec&&s.part===old.part);if(j<0)j=LV.slides.findIndex(s=>s.sec===old.sec);if(j<0)j=Math.min(LV.i,LV.slides.length-1);
-      LV.i=Math.max(0,j);if(it.type==='song'&&ch.songs.has(it.song))toast(T('songChanged',(D.songs[it.song]||{}).title||''));
+      let j=it.type==='deck'?-1:LV.slides.findIndex(s=>s.sec===old.sec&&s.part===old.part);if(j<0&&it.type!=='deck')j=LV.slides.findIndex(s=>s.sec===old.sec);if(j<0)j=Math.min(LV.i,LV.slides.length-1);
+      LV.i=Math.max(0,j);if(it.type==='song'&&ch.songs.has(it.song))toast(T('songChanged',(D.songs[it.song]||{}).title||''));if(it.type==='deck'&&ch.decks&&ch.decks.has(it.deck))toast(T('deckChanged'));
       drawLive();sendState()}
   }
   if(LV&&LV.item&&LV.item.setId&&ch.sets.has(LV.item.setId))$('#nextItem').hidden=!nextLineupItem();
 }
 /* the newest copy of a lineup or song item, or null when it was removed */
 function refreshItem(it){
+  if(it.type==='deck'){if(!it.setId)return it;const items=lineupItems(D.sets[it.setId]);let idx=items.findIndex((x,i)=>x.deck===it.deck&&i===it.idx);if(idx<0)idx=items.findIndex(x=>x.deck===it.deck);return idx>=0?{...it,idx}:{...it,setId:'',idx:-1}}
   if(it.type!=='song')return it;
   const s=D.songs[it.song];if(!s||s.deleted)return null;
   if(it.setId){const st=D.sets[it.setId];const items=lineupItems(st);
@@ -183,7 +187,13 @@ function refreshItem(it){
 
 /* ---------------- lineups ---------------- */
 const liveSets=()=>Object.values(D.sets).filter(s=>s&&!s.deleted&&s.id);
-const lineupItems=st=>st&&!st.deleted?(st.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted):[];
+const lineupItems=st=>st&&!st.deleted?(st.items||[]).filter(i=>i&&(i.deck||D.songs[i.song]&&!D.songs[i.song].deleted)):[];
+/* one lineup row as a Presenter item: a song, or sermon slides from Sermon Verse Slides */
+function rowItem(st,items,k){const x=items[k];if(!x)return null;if(x.deck)return {type:'deck',deck:x.deck,setId:st.id,idx:k,title:x.title||''};return {type:'song',song:x.song,setId:st.id,idx:k,setKey:x.key||'',note:x.note||''}}
+/* sermon decks: from the team (Sermon Verse Slides › Send to the lineup) or this computer (› Open in Presenter) */
+function localDecks(){try{return JSON.parse(localStorage.getItem('ss-decks')||'{}')}catch(e){return {}}}
+function getDeck(id){let d=D.decks&&D.decks[id];if(!d||d.deleted||!d.slides)d=null;let l=localDecks()[id];if(!l||!l.slides)l=null;if(d&&l)return (l.updated||0)>(d.updated||0)?l:d;return d||l}
+function deckSlides(d){return (d.slides||[]).map(s=>({kind:'deck',s,look:d.look||{},bg:d.bg||'',words:d.words||{},label:A.deckLabel(s,LANG)}))}
 function sortedSets(){const today=new Date().toLocaleDateString('en-CA');
   return liveSets().sort((a,b)=>{const da=a.date||'',db=b.date||'';
     /* today first, then the coming ones (nearest first), then the past ones (newest first) */
@@ -245,10 +255,11 @@ function songSlides(song,key,o){
 }
 function slidesFor(it){
   if(it.type==='song'){const s=D.songs[it.song];if(!s)return [];return songSlides(s,it.setKey||s.key)}
+  if(it.type==='deck'){const d=getDeck(it.deck);return d?deckSlides(d):[]}
   if(it.slides)return it.slides;
   return [];
 }
-function itemTitle(it){if(!it)return '';if(it.type==='song'){const s=D.songs[it.song]||{};return s.title||''}return it.title||''}
+function itemTitle(it){if(!it)return '';if(it.type==='song'){const s=D.songs[it.song]||{};return s.title||''}if(it.type==='deck'){const d=getDeck(it.deck);return '📖 '+((d&&d.title)||it.title||T('deck'))}return it.title||''}
 
 /* ---------------- Bible ---------------- */
 const BK=`Genesis|Genesis||genesis gen ge gn
@@ -365,7 +376,7 @@ function step(d){
   liveTo(j);
 }
 function lineupNeighbor(d){if(!LV||!LV.item||!LV.item.setId)return null;const st=D.sets[LV.item.setId];const items=lineupItems(st);const k=LV.item.idx+d;
-  if(k<0||k>=items.length)return null;return {type:'song',song:items[k].song,setId:st.id,idx:k,setKey:items[k].key||'',note:items[k].note||''}}
+  if(k<0||k>=items.length)return null;return rowItem(st,items,k)}
 const nextLineupItem=()=>lineupNeighbor(1),prevLineupItem=()=>lineupNeighbor(-1);
 function nextTime(hhmm){const [h,m]=hhmm.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d.getTime()<now()-60000)d.setDate(d.getDate()+1);return d.getTime()}
 function setMode(m,quiet){MODE=MODE===m&&!quiet?'show':m;
@@ -385,8 +396,8 @@ function state(){
       if(LV.item.setId){const items=lineupItems(D.sets[LV.item.setId]);g.pos=(LV.item.idx+1)+'/'+items.length}}
     if(sl&&sl.stage){g.cur=sl.stage;g.label=sl.label}
     const nx=LV.slides[LV.i+1];
-    if(nx){g.nextLabel=nx.label||(LANG==='tl'?'Susunod':'Next');g.next=(nx.lines||[]).join(' / ')||(nx.verses||[]).map(v=>v.t).join(' ').slice(0,140)}
-    else{const ni=nextLineupItem();if(ni){g.nextLabel=LANG==='tl'?'Susunod na kanta':'Next song';g.next=itemTitle(ni)+((ni.setKey||(D.songs[ni.song]||{}).key)?' ('+(ni.setKey||D.songs[ni.song].key)+')':'')}}
+    if(nx){g.nextLabel=nx.label||(LANG==='tl'?'Susunod':'Next');g.next=(nx.lines||[]).join(' / ')||(nx.verses||[]).map(v=>v.t).join(' ').slice(0,140)||(nx.kind==='deck'?A.deckText(nx.s).slice(0,140):'')}
+    else{const ni=nextLineupItem();if(ni){g.nextLabel=ni.type==='deck'?(LANG==='tl'?'Susunod':'Next'):(LANG==='tl'?'Susunod na kanta':'Next song');g.next=itemTitle(ni)+(ni.type==='song'&&(ni.setKey||(D.songs[ni.song]||{}).key)?' ('+(ni.setKey||D.songs[ni.song].key)+')':'')}}
   }
   S.stage=g;return S;
 }
@@ -439,12 +450,14 @@ function drawLineup(box,ch,soft){
   if(!sets.length){box.innerHTML=`<div class="empty"><b>${T('noSets')}</b>${T('noSetsT')}<p><a class="btn sm" href="/songs/#/sets" target="_blank" rel="noopener">${T('openAwitan')} ↗</a></p></div>`;return}
   const st=D.sets[id];const items=lineupItems(st);
   box.innerHTML=`<label>${T('pickSet')}<select id="setSel">${sets.map(s=>`<option value="${esc(s.id)}"${s.id===id?' selected':''}>${esc((s.name||'—')+(s.date?' · '+fmtDate(s.date):''))}</option>`).join('')}</select></label>
-    <ul class="list" id="lineup" style="margin-top:8px">${items.map((x,i)=>{const s=D.songs[x.song];const k=x.key||s.key||'';
+    <ul class="list" id="lineup" style="margin-top:8px">${items.map((x,i)=>{if(x.deck){const d=getDeck(x.deck);
+        return `<li data-i="${i}" tabindex="0" class="deck${ch&&ch.decks&&ch.decks.has(x.deck)?' flash':''}"><span class="n">${i+1}</span><span class="t"><b>📖 ${esc((d&&d.title)||x.title||T('deck'))}</b><small>${esc(d?T('deckSub',(d.slides||[]).length):T('deckGone'))}</small></span><button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}"${d?'':' disabled'}>▶</button></li>`}
+      const s=D.songs[x.song];const k=x.key||s.key||'';
       return `<li data-i="${i}" tabindex="0" class="${ch&&ch.songs.has(x.song)?'flash':''}"><span class="n">${i+1}</span><span class="t"><b>${esc(s.title||'')}</b><small>${esc([s.artist,x.note].filter(Boolean).join(' · '))}</small></span>${k?`<span class="k">${esc(k)}</span>`:''}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}">▶</button></li>`}).join('')}</ul>
     ${items.length?'':`<div class="empty">${T('noSongsT')}</div>`}`;
   if(ch&&ch.sets.has(id)&&soft)toast(T('lineupChanged'));
   $('#setSel').onchange=e=>{pinSet(e.target.value);drawLeft()};
-  const itemAt=i=>({type:'song',song:items[i].song,setId:id,idx:i,setKey:items[i].key||'',note:items[i].note||''});
+  const itemAt=i=>rowItem(st,items,i);
   $('#lineup').onclick=e=>{const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){setPreview(it);goLive(it,0)}else setPreview(it)};
   $('#lineup').ondblclick=e=>{const li=e.target.closest('li');if(li){const it=itemAt(+li.dataset.i);setPreview(it);goLive(it,0)}};
   $('#lineup').onkeydown=e=>{const li=e.target.closest('li');if(li&&e.key==='Enter'){const it=itemAt(+li.dataset.i);setPreview(it);if(e.shiftKey)goLive(it,0)}};
@@ -482,7 +495,11 @@ function textItem(x){const paras=String(x.body||'').replace(/\r/g,'').split(/\n\
   return {type:'text',id:x.id,title:x.title||T('ann'),slides}}
 function drawMore(box){
   const ex=P.extras||[];
+  const dks=new Map();Object.values(D.decks||{}).forEach(d=>{if(d&&!d.deleted&&d.id&&d.slides)dks.set(d.id,{...d,team:true})});Object.values(localDecks()).forEach(d=>{if(d&&d.id&&d.slides&&!dks.has(d.id))dks.set(d.id,d)});
+  const dl=[...dks.values()].sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,8);
   box.innerHTML=`
+  <div class="card"><h3>📖 ${T('decks')}</h3>${dl.length?`<ul class="list">${dl.map(d=>`<li data-deck="${esc(d.id)}"><span class="t"><b>${esc(d.title||T('deck'))}</b><small>${esc([d.spk,T('deckSub',d.slides.length)].filter(Boolean).join(' · '))}</small></span><button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>`:''}
+    <p class="hint">${T('decksT')} <a href="/sermon-slides/" target="_blank" rel="noopener">${T('makeDeck')} ↗</a></p></div>
   <div class="card"><h3>📢 ${T('ann')}</h3>
     ${ex.filter(x=>x.kind==='text').map(x=>`<ul class="list"><li data-x="${esc(x.id)}"><span class="t"><b>${esc(x.title||T('ann'))}</b><small>${esc((x.body||'').split('\n')[0])}</small></span><button class="btn sm" data-edit="${esc(x.id)}">${T('edit')}</button><button class="btn sm go" data-go="1">▶</button></li></ul>`).join('')}
     <form id="annF"><input type="hidden" id="annId"><label>${T('annTitle')}<input id="annT" maxlength="80"></label><label style="margin-top:6px">${T('annBody')}<textarea id="annB" rows="3"></textarea></label>
@@ -497,6 +514,7 @@ function drawMore(box){
   $$('#pics img').forEach(im=>A.mediaURL(im.dataset.src).then(u=>{if(u)im.src=u}));
   box.onclick=async e=>{
     const ed=e.target.closest('[data-edit]');if(ed){const x=ex.find(y=>y.id===ed.dataset.edit);$('#annId').value=x.id;$('#annT').value=x.title||'';$('#annB').value=x.body||'';$('#annDel').hidden=false;$('#annT').focus();return}
+    const dk=e.target.closest('li[data-deck]');if(dk){const it={type:'deck',deck:dk.dataset.deck};setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0);return}
     const li=e.target.closest('li[data-x]');if(li){const x=ex.find(y=>y.id===li.dataset.x);const it=textItem(x);setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0);return}
     const rm=e.target.closest('[data-rm]');if(rm){const x=ex.find(y=>y.id===rm.dataset.rm);P.extras=ex.filter(y=>y!==x);saveP();A.idbDel('media',x.media).catch(()=>{});drawMore(box);return}
     const im=e.target.closest('[data-img]');if(im){const x=ex.find(y=>y.id===im.dataset.img);const it={type:'image',id:x.id,title:x.name||T('pics'),slides:[{kind:'image',media:x.media,label:x.name||''}]};setPreview(it);if(e.detail>1)goLive(it,0);return}
@@ -525,24 +543,26 @@ function slideCard(s,i,o){
   else if(s.kind==='text')body=(s.title?`<b>${esc(s.title)}</b><br>`:'')+s.lines.map(esc).join('<br>');
   else if(s.kind==='image')body=`<img data-src="${esc(s.media)}" alt="">`;
   else if(s.kind==='countdown')body='⏱ '+esc(s.label||'');
+  else if(s.kind==='deck')body='<canvas class="dk"></canvas>';
   else body='<span class="soft">—</span>';
   return `<div class="sl${s.chorus?' chorus':''}${o.cur===i?' cur':''}${o.cur!=null&&o.cur+1===i?' nxt':''}" data-i="${i}">${s.kind!=='countdown'&&s.label?`<span class="lb">${esc(s.label)}</span>`:''}${hk}${body}${s.foot?`<div class="ft">${esc(s.foot)}</div>`:''}</div>`;
 }
 function hotkeys(slides){const hk={};let n=0;slides.forEach((s,i)=>{if(s.kind==='lyrics'&&s.part===0&&n<9){hk[i]=++n}});return hk}
-function fillImgs(root){$$('img[data-src]',root).forEach(im=>A.mediaURL(im.dataset.src).then(u=>{if(u)im.src=u}))}
+function fillImgs(root,slides){$$('img[data-src]',root).forEach(im=>A.mediaURL(im.dataset.src).then(u=>{if(u)im.src=u}));
+  if(slides)$$('canvas.dk',root).forEach(cv=>{const sl=slides[+cv.closest('.sl').dataset.i];if(sl)A.drawDeck(cv,sl,480,270)})}
 function drawPreview(){
   const box=$('#pv');
   if(!PV||!PV.item){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyPv')}</div>`;$('#pvTitle').textContent='';$('#goLive').disabled=true;return}
-  const it=PV.item;let sub='';if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[s.artist,k?T('key')+' '+k:'',it.setId?'':T('notOnSet')].filter(Boolean).join(' · ')}
+  const it=PV.item;let sub='';if(it.type==='deck'){const d=getDeck(it.deck);sub=d?[d.spk,T('deckSub',(d.slides||[]).length)].filter(Boolean).join(' · '):''}if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[s.artist,k?T('key')+' '+k:'',it.setId?'':T('notOnSet')].filter(Boolean).join(' · ')}
   $('#pvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');$('#goLive').disabled=!PV.slides.length;
-  box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">—</div>`;fillImgs(box);
+  box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">${it.type==='deck'?esc(T('deckGone')):'—'}</div>`;fillImgs(box,PV.slides);
 }
 function drawLive(){
   const box=$('#lv');
   if(!LV){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyLv')}</div>`;$('#lvTitle').textContent='';$('#nextItem').hidden=true;return}
   const it=LV.item;let sub='';if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[k?T('key')+' '+k:'',it.setId&&it.idx>=0?(it.idx+1)+'/'+lineupItems(D.sets[it.setId]).length:''].filter(Boolean).join(' · ')}
   $('#lvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');
-  box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box);
+  box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box,LV.slides);
   const c=$('.sl.cur',box);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});
   $('#nextItem').hidden=!nextLineupItem();
 }
@@ -709,12 +729,13 @@ $$('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;localStorage.se
   if(m){const ex=TEAMS.find(t=>t.id===m[1]);if(ex)ex.key=m[2];else TEAMS.push({id:m[1],key:m[2],name:''});saveTeams();P.src=m[1];saveP();history.replaceState(null,'',location.pathname)}
   const t=/team=([A-Za-z0-9]+)/.exec(location.hash);if(t&&sources().some(x=>x.id===t[1])){P.src=t[1];saveP()}
   if(/^#local/.test(location.hash)){P.src='local';saveP()}
-  const s=/set=([A-Za-z0-9]+)/.exec(location.search+location.hash);
+  const s=/set=([A-Za-z0-9]+)/.exec(location.search+location.hash);const dk0=/deck=([A-Za-z0-9_-]+)/.exec(location.search+location.hash);
   await loadData();drawSources();drawLeft();drawPreview();drawLive();sizeMirror();sendState();setSync(D.synced?'ok':'busy');
   await pull();
   if(s&&D.sets[s[1]])pinSet(s[1]);
   if(location.hash||location.search)history.replaceState(null,'',location.pathname);
   drawLeft();loop();
-  if(!P.helpSeen)helpDlg(true);
+  if(dk0&&getDeck(dk0[1]))setPreview({type:'deck',deck:dk0[1]});
+  else if(!P.helpSeen)helpDlg(true);
 })();
 })();

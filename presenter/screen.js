@@ -51,6 +51,7 @@ const CSS=`
 .aw-title{font-weight:700;line-height:1.1;margin-bottom:.35em}
 .aw-sub{opacity:.8;font-size:.5em;font-weight:500}
 .aw-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.aw-deck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}.aw-deck canvas{display:block}
 .aw-img.cover{object-fit:cover}
 .aw-cd{font-variant-numeric:tabular-nums;font-weight:700;line-height:1}
 .aw-cdl{font-size:.22em;font-weight:500;opacity:.85;margin-bottom:.5em;line-height:1.2}
@@ -80,6 +81,24 @@ function textStyle(t){
 function fmtCD(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
 
 /* the TV. S = {mode, slide, theme, notice, logo, name, seq} */
+/* sermon decks from Sermon Verse Slides, drawn by the same code that drew them there (/sermon-slides/render.js) */
+const DKIMG={};let DKS=null,DKB=null,DKW={};
+const DKR=G.SSDraw?G.SSDraw({S:()=>DKS,bg:()=>DKB,t:k=>DKW[k]||''}):null;
+function deckBg(src){if(!src)return null;let e=DKIMG[src];if(!e){e=DKIMG[src]={img:new Image(),ok:false,cbs:[]};e.img.onload=()=>{e.ok=true;e.cbs.splice(0).forEach(f=>f())};e.img.src=src}return e}
+function drawDeck(cv,sl,W,H){
+  if(!DKR||!cv||!sl||!sl.s)return;
+  const look=sl.look||{};const bw=look.ratio==='4:3'?1440:1920,bh=1080,sc=Math.min(W/bw,H/bh);
+  cv.width=Math.max(1,Math.round(bw*sc));cv.height=Math.max(1,Math.round(bh*sc));
+  const e=deckBg(sl.bg);
+  const paint=()=>{DKS={...look};DKB=e&&e.ok?e.img:null;DKW=sl.words||{};try{DKR.drawSlide(cv.getContext('2d'),JSON.parse(JSON.stringify(sl.s)),sc)}catch(er){}};
+  paint();if(e&&!e.ok)e.cbs.push(paint);
+  const F=DKR.FONTS[look.font]||DKR.FONTS.serif,doc=cv.ownerDocument;
+  if(doc.fonts){const want=[F.w+' 40px "'+F.f+'"',F.h+' 40px "'+F.f+'"',F.s+' 40px "'+F.f+'"','500 40px "Outfit"','400 40px "Outfit"'];
+    if(!want.every(f=>{try{return doc.fonts.check(f)}catch(er){return true}}))Promise.all(want.map(f=>doc.fonts.load(f).catch(()=>{}))).then(paint)}
+}
+function deckText(s){if(!s)return '';if(s.type==='v')return (s.vs||[]).map(u=>u.t).join(' ');if(s.type==='p'||s.type==='h')return s.text||'';if(s.type==='t')return [s.title,s.spk].filter(Boolean).join(' · ');if(s.type==='c')return (s.lines||[]).join(' ');return ''}
+function deckLabel(s,lang){const tl=lang==='tl';if(!s)return '';if(s.type==='v')return s.ref||'';if(s.type==='h')return 'Header';if(s.type==='p')return 'Main point';if(s.type==='t')return tl?'Pamagat':'Title';if(s.type==='c')return 'Copyright';return ''}
+
 function drawScreen(root,S){
   const doc=root.ownerDocument;ensureCSS(doc);
   let sc=root.querySelector(':scope>.aw-scr');
@@ -88,7 +107,7 @@ function drawScreen(root,S){
   sc.dataset.align=t.align;sc.dataset.pos=t.pos;
   /* background: only touched when it changes, so a video keeps playing */
   const slide=S.slide||{kind:'blank'};
-  const bg=slide.kind==='image'?{type:'preset',v:'black'}:(t.bg||DEF_THEME.bg);
+  const bg=slide.kind==='image'||slide.kind==='deck'?{type:'preset',v:'black'}:(t.bg||DEF_THEME.bg);
   const bgKey=JSON.stringify(bg);
   if(K.bg!==bgKey){K.bg=bgKey;const b=sc.querySelector('.aw-bg');b.innerHTML='';b.style.background='';
     if(bg.type==='preset')b.style.background=BGS[bg.v]||BGS.night;
@@ -97,7 +116,7 @@ function drawScreen(root,S){
       if(bg.video){const v=doc.createElement('video');v.src=u;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;b.appendChild(v);v.play().catch(()=>{})}
       else{const i=doc.createElement('img');i.src=u;i.alt='';b.appendChild(i)}})}}
   const plainBg=bg.type==='preset'&&['black','white','green'].includes(bg.v)||bg.type==='color';
-  sc.querySelector('.aw-dim').style.opacity=plainBg||slide.kind==='image'?0:(t.dim||0)/100;
+  sc.querySelector('.aw-dim').style.opacity=plainBg||slide.kind==='image'||slide.kind==='deck'?0:(t.dim||0)/100;
   /* black screen */
   sc.querySelector('.aw-black').classList.toggle('on',S.mode==='black');
   /* notice ticker */
@@ -128,6 +147,7 @@ function drawScreen(root,S){
     h=`<div class="aw-box"><div style="${style};font-size:${Math.min(W*0.2,H*0.32)}px;text-align:center">${slide.label?`<div class="aw-cdl">${esc(slide.label)}</div>`:''}<div class="aw-cd">${fmtCD(slide.to-Date.now())}</div></div></div>`;
   }
   else if(slide.kind==='image'){fitIt=false;h=`<img class="aw-img${slide.cover?' cover':''}" alt="">`}
+  else if(slide.kind==='deck'){fitIt=false;h='<div class="aw-deck"><canvas></canvas></div>'}
   lay.innerHTML=h+(foot?`<div class="aw-foot" style="${style};font-weight:500;text-transform:none">${esc(foot)}</div>`:'');
   const old=[...sc.querySelectorAll('.aw-layer')];
   sc.insertBefore(lay,sc.querySelector('.aw-black'));
@@ -143,6 +163,7 @@ function drawScreen(root,S){
     holder.remove();tx.style.fontSize=fs+'px';if(foot)lay.style.paddingBottom=(H*0.075+W*0.02)+'px'}}
   if(S.mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}
   if(slide.kind==='image'&&S.mode!=='clear'&&S.mode!=='black'){const im=lay.querySelector('.aw-img');mediaURL(slide.media).then(u=>{if(u)im.src=u})}
+  if(slide.kind==='deck'){const cv=lay.querySelector('.aw-deck canvas');if(cv)drawDeck(cv,slide,W,H)}
   if(slide.kind==='countdown'&&S.mode==='show'){const el=lay.querySelector('.aw-cd');K.cdTimer=setInterval(()=>{if(!el.isConnected){clearInterval(K.cdTimer);return}el.textContent=fmtCD(slide.to-Date.now())},250)}
   const show=()=>{lay.classList.remove('out');old.forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),t.fade?400:0)})};
   if(t.fade)requestAnimationFrame(()=>requestAnimationFrame(show));else{lay.classList.remove('out');old.forEach(o=>o.remove())}
@@ -182,6 +203,7 @@ function drawStage(root,S){
   else if(sl.kind==='lyrics'||sl.kind==='text')body=`<div class="aw-st-plain">${sl.title?`<b>${esc(sl.title)}</b><br>`:''}${(sl.lines||[]).map(esc).join('<br>')}</div>`;
   else if(sl.kind==='countdown')body=`<div class="aw-st-plain">${esc(sl.label||'')} <span class="aw-cd">${fmtCD(sl.to-Date.now())}</span></div>`;
   else if(sl.kind==='image')body='<div class="aw-st-plain" style="color:#888">🖼</div>';
+  else if(sl.kind==='deck'&&sl.s){const d=sl.s;body=`<div class="aw-st-plain">${d.head?`<div style="color:#9a9a9a;font-size:.55em">${esc(d.head)}</div>`:''}${d.type==='v'?`<div style="color:#e3c786;font-size:.6em;margin-bottom:.3em">${esc(d.ref||'')}</div>`:''}${esc(deckText(d))}</div>`}
   main.innerHTML=h+'<div class="aw-st-fit">'+body+'</div>';
   const f=main.querySelector('.aw-st-fit');const inner=f.firstElementChild;
   if(inner){f.style.cssText='position:absolute;inset:2vh 3vw;overflow:hidden';inner.style.width='fit-content';inner.style.maxWidth='100%';
@@ -190,5 +212,5 @@ function drawStage(root,S){
   const nx=st.querySelector('.aw-st-next');
   nx.innerHTML=g.next?`<b>${esc(g.nextLabel||'Next')}</b>${esc(g.next)}`:'';nx.style.display=g.next?'':'none';
 }
-G.AwScreen={drawScreen,drawStage,FONTS,BGS,DEF_THEME,idbGet,idbPut,idbDel,mediaURL,esc};
+G.AwScreen={drawScreen,drawStage,drawDeck,deckText,deckLabel,FONTS,BGS,DEF_THEME,idbGet,idbPut,idbDel,mediaURL,esc};
 })(typeof window!=='undefined'?window:globalThis);

@@ -22,7 +22,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  body:'Lyrics and chords',bodyH:'Write the chords on the line above the words, each chord right over the syllable where it is played. Write part names on their own line: Verse 1, Chorus, Bridge. You can paste a song with chords above the words as it is.',
  preview:'Preview',save:'Save',saveNext:'Save and next',skipOne:'Skip this song',saveAll:n=>'Save all '+n,cancelAll:'Cancel all',cancelAllQ:n=>'Stop importing? The '+n+' songs not yet saved will be left out.',savedN:n=>n+' songs saved',cancel:'Cancel',section:'Section',insChord:'Chord',fixChords:'Place chords from the line above',transpAll:'Change the key of the chords',
  attach:'Attach a PDF',replacePdf:'Replace PDF',removePdf:'Remove PDF',newSet:'New lineup',noSets:'No lineups yet. Make one for this Sunday or your next cell group.',
- setName:'Lineup name',date:'Date',addSongs:'Add songs',play:'Start worship',share:'Send to group',copyText:'Copy as text for Messenger',moveUp:'Move up',moveDown:'Move down',remove:'Remove',
+ deckItem:'Sermon slides',deckSub:n=>n+' slides from Sermon Verse Slides',setName:'Lineup name',date:'Date',addSongs:'Add songs',play:'Start worship',share:'Send to group',copyText:'Copy as text for Messenger',moveUp:'Move up',moveDown:'Move down',remove:'Remove',
  pick:'Choose songs',done:'Done',songOf:(i,n)=>'Song '+i+' of '+n,prev:'Previous',next:'Next',fit:'Fit to screen',
  impT:'Add songs from files',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) from SongBook Pro, OnSong or other apps, text files, or a backup from this app. The lyrics and chords are read for you and placed in the editor so you can check them.',
  choose:'Choose files',drop:'or drop files here',pasteT:'Paste a song',pasteP:'Copy a song from a website, Word or Messenger (chords above the lyrics are fine) and paste it here.',readPaste:'Read pasted song',
@@ -102,7 +102,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  body:'Lyrics at chords',bodyH:'Isulat ang chords sa linya sa itaas ng mga salita, ang bawat chord ay nasa tapat mismo ng pantig kung saan ito tinutugtog. Isulat ang pangalan ng bahagi sa sariling linya: Verse 1, Chorus, Bridge. Puwedeng i-paste nang diretso ang song na nasa itaas ng mga salita ang chords.',
  preview:'Preview',save:'I-save',saveNext:'I-save at susunod',skipOne:'Laktawan ang song na ito',saveAll:n=>'I-save lahat ('+n+')',cancelAll:'Kanselahin lahat',cancelAllQ:n=>'Ihinto ang pag-import? Hindi isasama ang '+n+' song na hindi pa na-save.',savedN:n=>'Na-save ang '+n+' song',cancel:'Kanselahin',section:'Section',insChord:'Chord',fixChords:'Ilipat ang chords mula sa linya sa itaas',transpAll:'Palitan ang key ng chords',
  attach:'Mag-attach ng PDF',replacePdf:'Palitan ang PDF',removePdf:'Alisin ang PDF',newSet:'Bagong lineup',noSets:'Wala pang lineup. Gumawa para sa Linggo o sa susunod na cell group.',
- setName:'Pangalan ng lineup',date:'Petsa',addSongs:'Magdagdag ng songs',play:'Simulan ang worship',share:'Ipadala sa grupo',copyText:'Kopyahin bilang text para sa Messenger',moveUp:'Itaas',moveDown:'Ibaba',remove:'Alisin',
+ deckItem:'Sermon slides',deckSub:n=>n+' slides mula sa Sermon Verse Slides',setName:'Pangalan ng lineup',date:'Petsa',addSongs:'Magdagdag ng songs',play:'Simulan ang worship',share:'Ipadala sa grupo',copyText:'Kopyahin bilang text para sa Messenger',moveUp:'Itaas',moveDown:'Ibaba',remove:'Alisin',
  pick:'Pumili ng songs',done:'Tapos na',songOf:(i,n)=>'Song '+i+' sa '+n,prev:'Nakaraan',next:'Susunod',fit:'Ipagkasya sa screen',
  impT:'Magdagdag ng songs mula sa file',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) mula sa SongBook Pro, OnSong o ibang app, text files, o backup mula sa app na ito. Kusang babasahin ang lyrics at chords at ilalagay sa editor para ma-check mo.',
  choose:'Pumili ng files',drop:'o i-drop ang files dito',pasteT:'Mag-paste ng song',pasteP:'Kopyahin ang song mula sa website, Word o Messenger (puwede ang chords sa itaas ng lyrics) at i-paste dito.',readPaste:'Basahin ang na-paste na song',
@@ -921,18 +921,20 @@ function viewSet(v,id){
   const ro=!canSet(S);/* another section's lineup: look, but do not change */
   const groups=live(D.groups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   const draw=()=>{
-    const items=(S.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted);
+    /* sermon decks sent from Sermon Verse Slides stay in the lineup between the songs */
+    const items=(S.items||[]).filter(i=>i.deck||D.songs[i.song]&&!D.songs[i.song].deleted);
+    const songIdx=[];let sn=0;items.forEach((it,i)=>{songIdx[i]=it.deck?-1:sn++});const nSongs=sn;
     v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/sets">‹ ${T('sets')}</a><div class="sp"></div>
-      <button class="btn ghost sm" data-act="tv" title="${esc(T('tvTip'))}"${items.length?'':' disabled'}>📺 ${T('tvBtn')}</button>      <button class="btn sm" data-act="play"${items.length?'':' disabled'}>▶ ${T('play')}</button>
+      <button class="btn ghost sm" data-act="tv" title="${esc(T('tvTip'))}"${items.length?'':' disabled'}>📺 ${T('tvBtn')}</button>      <button class="btn sm" data-act="play"${nSongs?'':' disabled'}>▶ ${T('play')}</button>
       <details class="menu"><summary class="btn ghost sm" aria-label="More">⋯</summary><div class="mnu">
         <button data-act="text">${T('copyText')}</button>${ro?'':`<button data-act="dup">${T('dup')}</button><button data-act="del" class="danger">${T('del')}</button>`}</div></details></div>
     ${ro?`<p class="impnote">🔒 ${T('lockedSet')}</p>`:''}
     <div class="eg set-h"><label class="f2">${T('setName')}<input id="sn" value="${esc(S.name||'')}" placeholder="${LANG==='tl'?'hal. Sunday Service, Cell Group Biyernes':'e.g. Sunday Service, Friday Cell Group'}"${ro?' readonly':''}></label><label>${T('date')}<input id="sd" type="date" value="${esc(S.date||'')}"${ro?' readonly':''}></label>
       ${wsMeta().team&&canAdmin()&&groups.length?`<label>${T('lineupFor')}<select id="sg"><option value="">${esc(T('secWorship'))}</option>${groups.map(g=>`<option value="${esc(g.id)}"${S.grp===g.id?' selected':''}>${esc(g.name||T('secGroup1'))}</option>`).join('')}</select></label>`:wsMeta().team&&(S.grp||groups.length)?`<p class="soft small">${T('lineupFor')}: ${esc(grpName(S.grp||''))}</p>`:''}</div>
     <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button></div>
-    <ol class="setl" id="setl">${items.map((it,i)=>{const s=D.songs[it.song];return `<li data-i="${i}" draggable="true"><span class="h" aria-hidden="true">⋮⋮</span><span class="n">${i+1}</span>
-      <a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>
-      ${ro?`<span class="k">${esc(setKey(it))}</span>`:`<select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>
+    <ol class="setl" id="setl">${items.map((it,i)=>{const s=it.deck?null:D.songs[it.song];return `<li data-i="${i}" draggable="true"${it.deck?' class="deck"':''}><span class="h" aria-hidden="true">⋮⋮</span><span class="n">${i+1}</span>
+      ${it.deck?`<span class="t">📖 ${esc(it.title||T('deckItem'))}<small>${esc(T('deckSub',it.n||0))}</small></span>`:`<a class="t" href="#/play/${id}/${songIdx[i]}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
+      ${ro?(it.deck?'':`<span class="k">${esc(setKey(it))}</span>`):`${it.deck?'':`<select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>`}
       <button class="ib" data-act="up" data-i="${i}" aria-label="${T('moveUp')}"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" data-i="${i}" aria-label="${T('moveDown')}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" data-i="${i}" aria-label="${T('remove')}">✕</button>`}</li>`}).join('')}</ol>
     ${ro?'':`<button class="btn ghost" data-act="add">+ ${T('addSongs')}</button>`}`;
     if(!ro)S.items=items;

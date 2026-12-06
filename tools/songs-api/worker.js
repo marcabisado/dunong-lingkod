@@ -4,7 +4,8 @@
    Needs one D1 database bound as DB. The tables are made on the first request.
    Routes (all under /api):
      POST   /api/teams                      {name}            -> {id, key}      make a team
-     POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info
+     POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info, sermon decks
+     GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Sermon Verse Slides)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
      GET    /api/t/:id/keys                                   -> {keys}         editor: the worship team link and small group links
      POST   /api/t/:id/keys             {role, grp}           -> {key}          editor: make or renew a "team" (worship team) or "group" (small group) link
@@ -280,7 +281,7 @@ export default {
           const set = await db.prepare("SELECT data, updated FROM items WHERE team = ? AND kind = 'set' AND id = ? AND deleted = 0").bind(sh.team, sh.ref).first();
           if (!set) return fail(req, 'not found', 404);
           const sd = JSON.parse(set.data);
-          const ids = [...new Set((sd.items || []).map(i => i.song))].slice(0, 100);
+          const ids = [...new Set((sd.items || []).map(i => i.song).filter(x => typeof x === 'string' && x))].slice(0, 100);
           const songs = {};
           if (ids.length) {
             const q = `SELECT id, data, updated FROM items WHERE team = ? AND kind = 'song' AND deleted = 0 AND id IN (${ids.map(() => '?').join(',')})`;
@@ -329,10 +330,11 @@ export default {
             if (role === 'admin') return true;
             if (c.kind === 'song' || c.kind === 'file') return role === 'team';
             if (c.kind === 'set') return setAllowed(team, setGrp(c.data), c.id in cur ? cur[c.id] : null);
+            if (c.kind === 'deck') return true; /* sermon slides from Sermon Verse Slides; the lineup change itself is checked above */
             return false; /* team name and groups: editor only */
           };
           ch.forEach((c, i) => {
-            if (!['song', 'set', 'file', 'team', 'grp'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
+            if (!['song', 'set', 'file', 'team', 'grp', 'deck'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
             if (!allowed(c)) { rejected.push({ kind: c.kind, id: c.id }); return; }
             const data = c.data ? JSON.stringify(c.data) : (c.deleted ? null : "{}");
             if (data && data.length > MAX_ITEM) return;
@@ -361,6 +363,14 @@ export default {
               ? { kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null, updated: row.updated, deleted: !!row.deleted } : { kind: r.kind, id: r.id, gone: true });
           }
           return json(req, { items, cursor, more: all.length === 2000, name: team.name, role, grp: team.grp, rejected: back });
+        }
+
+        /* lineups only, so Sermon Verse Slides can add a sermon to one without pulling every song */
+        if (p[3] === 'sets' && req.method === 'GET') {
+          const rs = await db.prepare("SELECT id, data, updated FROM items WHERE team = ? AND kind = 'set' AND deleted = 0").bind(id).all();
+          const sets = rs.results.map(r => ({ id: r.id, data: r.data ? JSON.parse(r.data) : {}, updated: r.updated }))
+            .filter(x => team.role !== 'group' || setGrp(x.data) === team.grp);
+          return json(req, { sets, role: team.role });
         }
 
         if (p[3] === 'live' && req.method === 'POST') {
