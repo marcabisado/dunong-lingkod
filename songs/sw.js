@@ -1,9 +1,9 @@
 /* Awitan: Lyrics & Chords offline support (Dunong Agapay).
    Bump VERSION when anything in FILES changes, so phones get the new files.
    Also change the ?v= on the three script tags in index.html to the same value. */
-const VERSION='2026-12-06tl1';
+const VERSION='2026-12-06ic2';
 const CORE='songs-core-'+VERSION,OCR='songs-ocr-v1';
-const FILES=['/songs/icon.svg','/songs/icon-192.png','/songs/icon-512.png','/songs/apple-touch-icon.png','/songs/','/songs/live/','/songs/core.js','/songs/app.js','/songs/diagrams.js','/songs/manifest.webmanifest',
+const FILES=['/songs/icon.svg','/songs/icon-192.png','/songs/icon-512.png','/songs/awitan-icon-192.png','/songs/awitan-icon-512.png','/songs/apple-touch-icon.png','/songs/','/songs/live/','/songs/core.js','/songs/app.js','/songs/diagrams.js','/songs/manifest.webmanifest',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',
  '/sermon-slides/fonts/outfit-latin-ext-400-normal.woff2','/sermon-slides/fonts/outfit-latin-ext-600-normal.woff2','/sermon-slides/fonts/outfit-latin-ext-700-normal.woff2',
  '/sermon-slides/fonts/lora-latin-400-normal.woff2','/sermon-slides/fonts/lora-latin-700-normal.woff2',
@@ -15,6 +15,8 @@ const timeout=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error(
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);if(u.origin!==location.origin)return;
+  /* the install settings and icons: always the newest from the internet, the saved copy only when offline */
+  if(u.pathname.endsWith('.webmanifest')||/icon-\d+\.png$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{if(res.ok){const cp=res.clone();caches.open(CORE).then(c=>c.put(u.pathname,cp))}return res}).catch(()=>caches.match(u.pathname,{ignoreSearch:true})));return}
   /* the picture reader: saved the first time it is used */
   if(u.pathname.startsWith('/songs/ocr/')){e.respondWith(caches.open(OCR).then(c=>c.match(u.pathname).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(u.pathname,res.clone());return res}))));return}
   /* pages and the app's own scripts: newest from the internet when it answers quickly, else the saved copy */

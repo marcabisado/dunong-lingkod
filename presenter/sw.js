@@ -1,8 +1,8 @@
 /* Awitan Presenter offline support (Dunong Agapay).
    Bump VERSION when anything in FILES changes. Pages and scripts are fetched fresh when the internet answers within 4 seconds. */
-const VERSION='2026-12-06tl1';
+const VERSION='2026-12-06ic2';
 const CORE='presenter-core-'+VERSION,BIB='ss-bibles-v1';
-const FILES=['/presenter/icon.svg','/presenter/icon-192.png','/presenter/icon-512.png','/presenter/apple-touch-icon.png','/presenter/','/presenter/screen/','/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js','/presenter/manifest.webmanifest','/sermon-slides/lib/pdf.min.js','/sermon-slides/lib/pdf.worker.min.js',
+const FILES=['/presenter/icon.svg','/presenter/icon-192.png','/presenter/icon-512.png','/presenter/awitan-presenter-icon-192.png','/presenter/awitan-presenter-icon-512.png','/presenter/apple-touch-icon.png','/presenter/','/presenter/screen/','/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js','/presenter/manifest.webmanifest','/sermon-slides/lib/pdf.min.js','/sermon-slides/lib/pdf.worker.min.js',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',
  '/favicon.svg','/favicon.ico','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CORE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -11,6 +11,8 @@ const timeout=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error(
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);if(u.origin!==location.origin)return;
+  /* the install settings and icons: always the newest from the internet, the saved copy only when offline */
+  if(u.pathname.endsWith('.webmanifest')||/icon-\d+\.png$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{if(res.ok){const cp=res.clone();caches.open(CORE).then(c=>c.put(u.pathname,cp))}return res}).catch(()=>caches.match(u.pathname,{ignoreSearch:true})));return}
   /* Bibles: kept once used (same cache as Pangaral) */
   if(u.pathname.startsWith('/sermon-slides/bibles/')){e.respondWith(caches.open(BIB).then(c=>c.match(u.pathname).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(u.pathname,res.clone());return res}))));return}
   const page=r.mode==='navigate'&&u.pathname.startsWith('/presenter');
