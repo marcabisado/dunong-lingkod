@@ -54,6 +54,7 @@ footer.lfoot a{color:var(--acd)}
 </style>
 <!--lan--><!--/lan-->
 <style>.ghead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.glang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}.glang button{font:600 15px/1 Outfit,system-ui,sans-serif;border:0;background:none;color:inherit;min-height:38px;padding:0 16px;border-radius:999px;cursor:pointer}.glang button[aria-pressed=true]{background:var(--mat);color:#2b2414}[data-glist][hidden]{display:none!important}</style>
+<style>.ggroup{max-width:1000px;margin:0 auto 30px}.ggroup:last-child{margin-bottom:0}.ghd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 14px}.ghd h3{margin:0;font-size:20px;line-height:1.2}.ghd a{font-weight:600;font-size:15px;color:var(--acd);text-decoration:none}.ghd a:hover{text-decoration:underline}.gall{display:inline-block;margin-top:18px;font-weight:600;color:var(--acd)}</style>
 </head>
 <body>
 <header class="hero">
@@ -64,41 +65,65 @@ footer.lfoot a{color:var(--acd)}
 </header>
 <main>
 <div class="ghead" style="max-width:1000px;margin:0 auto 18px"><span></span><div class="glang" role="group" aria-label="Language / Wika"><button type="button" data-gl="en" aria-pressed="true" lang="en">English</button><button type="button" data-gl="tl" aria-pressed="false" lang="fil">Tagalog</button></div></div>
-<div class="cards" data-glist="en" lang="en">
-<a class="card" href="/guides/en/church-tv-lyrics/"><h2>How to put lyrics on the church TV or projector</h2><p>HDMI, extending the display, the TV window on full screen, tips for easy reading, and fixing common problems. With a checklist.</p><span>Read ›</span></a>
-<a class="card" href="/guides/en/awitan-presenter/"><h2>Lyrics on the TV, live from the Awitan lineup</h2><p>The song leader prepares the lineup on a phone, the media team puts it on the TV. Changes show up within seconds, even during the service.</p><span>Read ›</span></a>
-<a class="card" href="/guides/en/quelea-openlp-alternative/"><h2>Awitan Presenter, Quelea, OpenLP or ProPresenter?</h2><p>A fair comparison of church lyrics software: price, installing, Bible, stage screen, lyrics on phones, and which one fits your church.</p><span>Read ›</span></a>
+<div data-glist="en" lang="en">
+<section class="ggroup" data-app="certificate"><div class="ghd"><h3>Certificate Maker</h3><a href="/certificate/">Open Certificate Maker ›</a></div><div class="cards">
+<a class="card" href="/guides/en/certificate-wording/"><h2>Certificate wording examples for church</h2><p>English and Tagalog wording for appreciation, VBS, baptism, child dedication, membership and more.</p><span>Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="raffle"><div class="ghd"><h3>Raffle Draw</h3><a href="/raffle/">Open Raffle Draw ›</a></div><div class="cards">
+<a class="card" href="/guides/en/church-christmas-raffle/"><h2>How to run a fair raffle at the church Christmas party</h2><p>Rules, names, prizes, a fair draw on the TV, absent winners and posting the winners. With a checklist.</p><span>Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="register"><div class="ghd"><h3>Registration Form</h3><a href="/register/">Open Registration Form ›</a></div><div class="cards">
+<a class="card" href="/guides/en/online-registration/"><h2>How to set up online registration for VBS and church events</h2><p>A free registration form with a QR code for VBS, Christmas parties, raffles, Bible classes and more, straight to your own Google Sheet. With screenshots of every step.</p><span>Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="sermon"><div class="ghd"><h3>Sermon Verse Slides</h3><a href="/sermon-slides/">Open Sermon Verse Slides ›</a></div><div class="cards">
+<a class="card" href="/guides/en/sermon-verse-slides/"><h2>How to make Bible verse slides for the Sunday service</h2><p>Prepare the sermon, turn the verses and main points into slides, choose a Bible version, and show them clearly on the TV or projector.</p><span>Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="songs"><div class="ghd"><h3>Awitan: Lyrics &amp; Chords</h3><a href="/songs/">Open Awitan ›</a></div><div class="cards">
+<a class="card" href="/guides/en/lyrics-and-chords-app/"><h2>How to use Awitan, the lyrics and chords app</h2><p>Add songs, import PDF and ChordPro, make setlists and a team link, and share the lyrics with your cell group.</p><span>Read ›</span></a>
 <a class="card" href="/guides/en/awitan-faq/"><h2>Awitan: frequently asked questions</h2><p>Joining a team, editor and worship team links, cell group lineups, Presenter, importing songs, backup and copyright.</p><span>Read ›</span></a>
 <a class="card" href="/guides/en/awitan-team/"><h2>Awitan Team: one song library for the whole worship team</h2><p>Why it fits churches, the three kinds of links, and how cell groups, song leaders and livestreams use it.</p><span>Read ›</span></a>
 <a class="card" href="/guides/en/awitan-team-setup/"><h2>How to start a Team in Awitan and invite your worship team</h2><p>Five minutes: make a team link, send it to the singers and musicians, and save it to the home screen.</p><span>Read ›</span></a>
 <a class="card" href="/guides/en/awitan-team-links/"><h2>Editor, worship team and small group links</h2><p>Locked songs for small groups, separate lineups for each cell group, and who can change what.</p><span>Read ›</span></a>
 <a class="card" href="/guides/en/awitan-lineup-sync/"><h2>Song leaders: a lineup that shows up on the team’s phones</h2><p>Make a lineup, choose the key of each song, and Lead group during worship.</p><span>Read ›</span></a>
-<a class="card" href="/guides/en/awitan-livestream-worship/"><h2>Lyrics for online Bible studies and livestreams</h2><p>On Zoom, Google Meet, Facebook Live or YouTube Live: lyrics on viewers’ phones or on a shared screen.</p><span>Read ›</span></a>
 <a class="card" href="/guides/en/worship-without-tv/"><h2>How to lead cell group worship with no TV, only phones</h2><p>Prepare the setlist, send the lyrics link to the group chat, and worship using only phones. With a checklist.</p><span>Read ›</span></a>
+<a class="card" href="/guides/en/awitan-livestream-worship/"><h2>Lyrics for online Bible studies and livestreams</h2><p>On Zoom, Google Meet, Facebook Live or YouTube Live: lyrics on viewers’ phones or on a shared screen.</p><span>Read ›</span></a>
 <a class="card" href="/guides/en/how-to-transpose-chords/"><h2>How to transpose chords and when to use a capo</h2><p>The 12 notes, the chords of each key, the number system (1 4 5) and a capo chart for guitarists.</p><span>Read ›</span></a>
-<a class="card" href="/guides/en/lyrics-and-chords-app/"><h2>How to use Awitan, the lyrics and chords app</h2><p>Add songs, import PDF and ChordPro, make setlists and a team link, and share the lyrics with your cell group.</p><span>Read ›</span></a>
-<a class="card" href="/guides/en/sermon-verse-slides/"><h2>How to make Bible verse slides for the Sunday service</h2><p>Prepare the sermon, turn the verses and main points into slides, choose a Bible version, and show them clearly on the TV or projector.</p><span>Read ›</span></a>
-<a class="card" href="/guides/en/online-registration/"><h2>How to set up online registration for VBS and church events</h2><p>A free registration form with a QR code for VBS, Christmas parties, raffles, Bible classes and more, straight to your own Google Sheet. With screenshots of every step.</p><span>Read ›</span></a>
-<a class="card" href="/guides/en/church-christmas-raffle/"><h2>How to run a fair raffle at the church Christmas party</h2><p>Rules, names, prizes, a fair draw on the TV, absent winners and posting the winners. With a checklist.</p><span>Read ›</span></a>
-<a class="card" href="/guides/en/certificate-wording/"><h2>Certificate wording examples for church</h2><p>English and Tagalog wording for appreciation, VBS, baptism, child dedication, membership and more.</p><span>Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="presenter"><div class="ghd"><h3>Awitan Presenter</h3><a href="/presenter/">Open Awitan Presenter ›</a></div><div class="cards">
+<a class="card" href="/guides/en/church-tv-lyrics/"><h2>How to put lyrics on the church TV or projector</h2><p>HDMI, extending the display, the TV window on full screen, tips for easy reading, and fixing common problems. With a checklist.</p><span>Read ›</span></a>
+<a class="card" href="/guides/en/awitan-presenter/"><h2>Lyrics on the TV, live from the Awitan lineup</h2><p>The song leader prepares the lineup on a phone, the media team puts it on the TV. Changes show up within seconds, even during the service.</p><span>Read ›</span></a>
+<a class="card" href="/guides/en/quelea-openlp-alternative/"><h2>Awitan Presenter, Quelea, OpenLP or ProPresenter?</h2><p>A fair comparison of church lyrics software: price, installing, Bible, stage screen, lyrics on phones, and which one fits your church.</p><span>Read ›</span></a>
+</div></section>
 </div>
-<div class="cards" data-glist="tl" lang="fil" hidden>
-<a class="card" href="/guides/church-tv-lyrics/"><h2>Paano ilabas ang lyrics sa TV o projector ng church</h2><p>HDMI, pag-Extend ng display, TV window sa full screen, tips para madaling basahin, at pag-ayos ng karaniwang problema. May checklist.</p><span>Basahin ›</span></a>
-<a class="card" href="/guides/awitan-presenter/"><h2>Lyrics sa TV, live mula sa lineup ng Awitan</h2><p>Inihahanda ng song leader ang lineup sa phone, inilalabas ng media sa TV. Lumalabas ang pagbabago sa loob ng ilang segundo, kahit habang nagse-service.</p><span>Basahin ›</span></a>
-<a class="card" href="/guides/quelea-openlp-alternative/"><h2>Awitan Presenter, Quelea, OpenLP o ProPresenter?</h2><p>Patas na paghahambing ng church lyrics software: presyo, install, Bible, stage screen, lyrics sa phones, at kung alin ang bagay sa church ninyo.</p><span>Basahin ›</span></a>
+<div data-glist="tl" lang="fil" hidden>
+<section class="ggroup" data-app="certificate"><div class="ghd"><h3>Certificate Maker</h3><a href="/certificate/">Buksan ang Certificate Maker ›</a></div><div class="cards">
+<a class="card" href="/guides/certificate-wording/"><h2>Certificate wording examples para sa church</h2><p>English at Tagalog na wording para sa appreciation, VBS, baptism, child dedication, membership at iba pa.</p><span>Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="raffle"><div class="ghd"><h3>Raffle Draw</h3><a href="/raffle/">Buksan ang Raffle Draw ›</a></div><div class="cards">
+<a class="card" href="/guides/church-christmas-raffle/"><h2>Paano mag-raffle nang patas sa church Christmas party</h2><p>Rules, names, prizes, patas na draw sa TV, absent winners at pag-post ng winners. May checklist.</p><span>Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="register"><div class="ghd"><h3>Registration Form</h3><a href="/register/">Buksan ang Registration Form ›</a></div><div class="cards">
+<a class="card" href="/guides/online-registration/"><h2>Paano gumawa ng online registration para sa VBS at church events</h2><p>Libreng registration form na may QR code para sa VBS, Christmas party, raffle, Bible class at iba pa, diretso sa sarili mong Google Sheet. May screenshots ng bawat step.</p><span>Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="sermon"><div class="ghd"><h3>Sermon Verse Slides</h3><a href="/sermon-slides/">Buksan ang Sermon Verse Slides ›</a></div><div class="cards">
+<a class="card" href="/guides/sermon-verse-slides/"><h2>Paano gumawa ng Bible verse slides para sa Sunday service</h2><p>Ihanda ang sermon, gawing slides ang verses at main points, pumili ng Bible version, at ipakita nang malinaw sa TV o projector.</p><span>Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="songs"><div class="ghd"><h3>Awitan: Lyrics &amp; Chords</h3><a href="/songs/">Buksan ang Awitan ›</a></div><div class="cards">
+<a class="card" href="/guides/lyrics-and-chords-app/"><h2>Paano gamitin ang Awitan, ang lyrics at chords app</h2><p>Magdagdag ng songs, mag-import ng PDF at ChordPro, gumawa ng setlist at team link, at i-share ang lyrics sa cell group.</p><span>Basahin ›</span></a>
 <a class="card" href="/guides/awitan-faq/"><h2>Awitan: mga madalas itanong</h2><p>Pagsali sa team, editor at worship team links, lineups ng cell groups, Presenter, pag-import ng songs, backup at copyright.</p><span>Basahin ›</span></a>
 <a class="card" href="/guides/awitan-team/"><h2>Awitan Team: iisang song library para sa buong worship team</h2><p>Bakit ito bagay sa church, ang tatlong klase ng link, at kung paano ito ginagamit ng cell groups, song leaders at livestream.</p><span>Basahin ›</span></a>
 <a class="card" href="/guides/awitan-team-setup/"><h2>Paano gumawa ng Team sa Awitan at pasalihin ang worship team</h2><p>Limang minuto: gumawa ng team link, ipadala sa singers at musicians, at i-save sa home screen.</p><span>Basahin ›</span></a>
 <a class="card" href="/guides/awitan-team-links/"><h2>Editor, worship team at small group links</h2><p>Naka-lock na songs para sa small groups, sariling lineups ng bawat cell group, at kung sino ang puwedeng magbago ng ano.</p><span>Basahin ›</span></a>
 <a class="card" href="/guides/awitan-lineup-sync/"><h2>Song leader: lineup na kusang lumalabas sa phone ng team</h2><p>Gumawa ng lineup, piliin ang key bawat song, at mag-Lead group sa oras ng worship.</p><span>Basahin ›</span></a>
-<a class="card" href="/guides/awitan-livestream-worship/"><h2>Lyrics para sa online Bible study at livestream</h2><p>Sa Zoom, Google Meet, Facebook Live o YouTube Live: lyrics sa phone ng viewers o sa share screen.</p><span>Basahin ›</span></a>
 <a class="card" href="/guides/worship-without-tv/"><h2>Paano mag-worship sa cell group kahit walang TV, phones lang</h2><p>Ihanda ang setlist, ipadala ang lyrics link sa group chat, at mag-worship gamit lang ang phones. May checklist.</p><span>Basahin ›</span></a>
+<a class="card" href="/guides/awitan-livestream-worship/"><h2>Lyrics para sa online Bible study at livestream</h2><p>Sa Zoom, Google Meet, Facebook Live o YouTube Live: lyrics sa phone ng viewers o sa share screen.</p><span>Basahin ›</span></a>
 <a class="card" href="/guides/how-to-transpose-chords/"><h2>Paano mag-transpose ng chords at kailan gagamit ng capo</h2><p>Ang 12 notes, chords ng bawat key, number system (1 4 5) at capo chart para sa gitarista.</p><span>Basahin ›</span></a>
-<a class="card" href="/guides/lyrics-and-chords-app/"><h2>Paano gamitin ang Awitan, ang lyrics at chords app</h2><p>Magdagdag ng songs, mag-import ng PDF at ChordPro, gumawa ng setlist at team link, at i-share ang lyrics sa cell group.</p><span>Basahin ›</span></a>
-<a class="card" href="/guides/sermon-verse-slides/"><h2>Paano gumawa ng Bible verse slides para sa Sunday service</h2><p>Ihanda ang sermon, gawing slides ang verses at main points, pumili ng Bible version, at ipakita nang malinaw sa TV o projector.</p><span>Basahin ›</span></a>
-<a class="card" href="/guides/online-registration/"><h2>Paano gumawa ng online registration para sa VBS at church events</h2><p>Libreng registration form na may QR code para sa VBS, Christmas party, raffle, Bible class at iba pa, diretso sa sarili mong Google Sheet. May screenshots ng bawat step.</p><span>Basahin ›</span></a>
-<a class="card" href="/guides/church-christmas-raffle/"><h2>Paano mag-raffle nang patas sa church Christmas party</h2><p>Rules, names, prizes, patas na draw sa TV, absent winners at pag-post ng winners. May checklist.</p><span>Basahin ›</span></a>
-<a class="card" href="/guides/certificate-wording/"><h2>Certificate wording examples para sa church</h2><p>English at Tagalog na wording para sa appreciation, VBS, baptism, child dedication, membership at iba pa.</p><span>Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="presenter"><div class="ghd"><h3>Awitan Presenter</h3><a href="/presenter/">Buksan ang Awitan Presenter ›</a></div><div class="cards">
+<a class="card" href="/guides/church-tv-lyrics/"><h2>Paano ilabas ang lyrics sa TV o projector ng church</h2><p>HDMI, pag-Extend ng display, TV window sa full screen, tips para madaling basahin, at pag-ayos ng karaniwang problema. May checklist.</p><span>Basahin ›</span></a>
+<a class="card" href="/guides/awitan-presenter/"><h2>Lyrics sa TV, live mula sa lineup ng Awitan</h2><p>Inihahanda ng song leader ang lineup sa phone, inilalabas ng media sa TV. Lumalabas ang pagbabago sa loob ng ilang segundo, kahit habang nagse-service.</p><span>Basahin ›</span></a>
+<a class="card" href="/guides/quelea-openlp-alternative/"><h2>Awitan Presenter, Quelea, OpenLP o ProPresenter?</h2><p>Patas na paghahambing ng church lyrics software: presyo, install, Bible, stage screen, lyrics sa phones, at kung alin ang bagay sa church ninyo.</p><span>Basahin ›</span></a>
+</div></section>
 </div>
 </main>
 <script>(function(){var K='agapay-guide-lang',l='en';try{if(localStorage.getItem(K)==='tl')l='tl'}catch(e){}function set(v,save){document.querySelectorAll('[data-glist]').forEach(function(g){g.hidden=g.getAttribute('data-glist')!==v});document.querySelectorAll('[data-gl]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-gl')===v))});if(save){try{localStorage.setItem(K,v)}catch(e){}}}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gl]');if(b)set(b.getAttribute('data-gl'),1);var a=e.target.closest&&e.target.closest('.lsw a[hreflang]');if(a){try{localStorage.setItem(K,a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}});set(l)})();</script>
