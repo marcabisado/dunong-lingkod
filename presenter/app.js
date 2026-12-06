@@ -97,7 +97,7 @@ async function loadData(){
   SRC=curSource();if(!SRC.local)P.src=SRC.id;else P.src='local';saveP();
   if(SRC.local)D=await readAwitanLocal()||{songs:{},sets:{},cursor:0,synced:0};
   else D=await A.idbGet('data',dkey(SRC)).catch(()=>null)||{songs:{},sets:{},cursor:0,synced:0};
-  D.songs=D.songs||{};D.sets=D.sets||{};D.decks=D.decks||{};
+  D.songs=D.songs||{};D.sets=D.sets||{};D.decks=D.decks||{};D.groups=D.groups||{};
 }
 const persist=debounce(()=>{if(SRC&&!SRC.local)A.idbPut('data',dkey(SRC),D).catch(()=>{})},400);
 
@@ -129,6 +129,7 @@ async function pull(){
       const r=await api('/api/t/'+S0.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes:[]}});
       if(SRC!==S0)return;
       for(const it of r.items){
+        if(it.kind==='grp'){D.groups=D.groups||{};D.groups[it.id]={...(it.data||{}),id:it.id,deleted:!!it.deleted,updated:it.updated};changed.sets.add('');continue}/* small group names, for the lineup list */
         const coll=it.kind==='song'?D.songs:it.kind==='set'?D.sets:it.kind==='deck'?D.decks:null;if(!coll)continue;
         const loc=coll[it.id];if(loc&&loc.updated>=it.updated&&!!loc.deleted===!!it.deleted)continue;
         coll[it.id]=it.deleted?{...(it.data||{}),id:it.id,deleted:true,updated:it.updated}:{...it.data,id:it.id,updated:it.updated};
@@ -205,7 +206,14 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 function pinSet(id){P.set[dkey(SRC)]={id,day:today()};saveP()}
 function curSetId(){const k=dkey(SRC);let p=P.set[k];if(typeof p==='string')p={id:p,day:today()};
   if(p&&p.day===today()&&D.sets[p.id]&&!D.sets[p.id].deleted)return p.id;
-  const s=sortedSets()[0];if(s&&lineupItems(s).length)pinSet(s.id);return s?s.id:''}
+  /* on its own, pick today's worship team lineup over a small group's (several groups can have a lineup today) */
+  const L=sortedSets(),s=L.find(x=>!x.grp&&x.date===today()&&lineupItems(x).length)||L[0];if(s&&lineupItems(s).length)pinSet(s.id);return s?s.id:''}
+const grpLabel=g=>g?((D.groups&&D.groups[g]&&!D.groups[g].deleted&&D.groups[g].name)||(LANG==='tl'?'Small group':'Small group')):'Worship team';
+function setOptions(sets,id){const opt=s=>`<option value="${esc(s.id)}"${s.id===id?' selected':''}>${esc((s.name||'—')+(s.date?' · '+fmtDate(s.date):''))}</option>`;
+  if(!sets.some(s=>s.grp))return sets.map(opt).join('');
+  /* worship team lineups first, then each small group under its own name */
+  const keys=[...new Set(['',...sets.map(s=>s.grp||'')])];
+  return keys.map(g=>{const L=sets.filter(s=>(s.grp||'')===g);return L.length?`<optgroup label="${esc(grpLabel(g))}">${L.map(opt).join('')}</optgroup>`:''}).join('')}
 function fmtDate(d){if(!d)return '';try{return new Date(d+'T00:00').toLocaleDateString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric'})}catch(e){return d}}
 
 /* ---------------- songs into slides ---------------- */
@@ -449,7 +457,7 @@ function drawLineup(box,ch,soft){
   const sets=sortedSets();const id=curSetId();
   if(!sets.length){box.innerHTML=`<div class="empty"><b>${T('noSets')}</b>${T('noSetsT')}<p><a class="btn sm" href="/songs/#/sets" target="_blank" rel="noopener">${T('openAwitan')} ↗</a></p></div>`;return}
   const st=D.sets[id];const items=lineupItems(st);
-  box.innerHTML=`<label>${T('pickSet')}<select id="setSel">${sets.map(s=>`<option value="${esc(s.id)}"${s.id===id?' selected':''}>${esc((s.name||'—')+(s.date?' · '+fmtDate(s.date):''))}</option>`).join('')}</select></label>
+  box.innerHTML=`<label>${T('pickSet')}<select id="setSel">${setOptions(sets,id)}</select></label>
     <ul class="list" id="lineup" style="margin-top:8px">${items.map((x,i)=>{if(x.deck){const d=getDeck(x.deck);
         return `<li data-i="${i}" tabindex="0" class="deck${ch&&ch.decks&&ch.decks.has(x.deck)?' flash':''}"><span class="n">${i+1}</span><span class="t"><b>📖 ${esc((d&&d.title)||x.title||T('deck'))}</b><small>${esc(d?T('deckSub',(d.slides||[]).length):T('deckGone'))}</small></span><button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}"${d?'':' disabled'}>▶</button></li>`}
       const s=D.songs[x.song];const k=x.key||s.key||'';
