@@ -766,7 +766,7 @@ function viewSong(v,id){
 }
 document.addEventListener('click',e=>{
   const sb=e.target.closest('.flowbar [data-sec]');
-  if(sb){const secs=$$('#song .sheet .sec');const el=secs[+sb.dataset.sec];if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}
+  if(sb){const secs=$$('#song .sheet .sec');const el=secs[+sb.dataset.sec];if(el){stickyTop();el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}
     if(LEAD&&route[0]==='play')leadSend(+sb.dataset.sec);return}
   const lb=e.target.closest('#song .sheet .sec>.lbl');
   if(lb&&LEAD&&route[0]==='play'){const secs=$$('#song .sheet .sec');leadSend(secs.indexOf(lb.parentElement));return}
@@ -1100,6 +1100,10 @@ async function followStart(setId){
   try{const sid=await shareIdFor(setId);FOLLOW={set:setId,sid,v:0,sec:-1};if(LEAD)leadStop();render();followLoop(FOLLOW)}catch(e){toast(T('syncErr'))}
 }
 function followStop(){FOLLOW=null;if(route[0]==='play')render()}
+/* sticky bars on top (app bar, worship view bar, tools): sections scroll to just below them */
+function stickyTop(){let h=0;for(const el of document.querySelectorAll('.top,.ptop')){const r=el.getBoundingClientRect();if(r.height&&getComputedStyle(el).position==='sticky')h+=r.height}
+  document.documentElement.style.setProperty('--stk',Math.round(h+10)+'px')}
+addEventListener('resize',stickyTop);
 async function followLoop(F){
   let first=true;
   while(FOLLOW===F){
@@ -1112,7 +1116,7 @@ async function followLoop(F){
         const items=playItems(D.sets[F.set]);
         let i=items.findIndex(x=>st.song&&(x.song===st.song||x.deck===st.song));if(i<0)i=Math.min(st.i,items.length-1);
         if(route[0]!=='play'||route[1]!==F.set||+route[2]!==i)go('#/play/'+F.set+'/'+i);
-        setTimeout(()=>{$$('#song .sheet .sec.cur').forEach(x=>x.classList.remove('cur'));const el=$$('#song .sheet .sec')[st.sec];if(el){el.classList.add('cur');el.scrollIntoView({behavior:'smooth',block:'start'})}},120)}
+        setTimeout(()=>{$$('#song .sheet .sec.cur').forEach(x=>x.classList.remove('cur'));const el=$$('#song .sheet .sec')[st.sec];if(el){stickyTop();el.classList.add('cur');el.scrollIntoView({behavior:'smooth',block:'start'})}},120)}
     }catch(e){await new Promise(r=>setTimeout(r,5000))}
   }
 }

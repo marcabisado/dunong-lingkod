@@ -14,7 +14,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffdf8,#121009);--ink:light-dark(#241e10,#f6f0e2);--soft:light-dark(#6f6450,#b9ad94);--line:light-dark(#ece2c9,#352d1d);--card:light-dark(#fff,#1c1810);--mat:light-dark(#e3c786,#4a3b17);--chord:light-dark(#b5501b,#f0a35e);--fs:22px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:150px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hh,140px) + 12px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
@@ -129,6 +129,9 @@ function msg(t){$('#m').innerHTML=`<p class="msg">${esc(t)}</p>`}
 async function inflate(b64){b64=b64.replace(/-/g,'+').replace(/_/g,'/');const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
   const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(bin);w.close();return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
 let lastUp=0;
+/* the sticky header grows (song buttons wrap, the red "following" ribbon appears): scroll below it, never under it */
+const setHH=(()=>{const h=document.querySelector('header');const set=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');set();
+  if(window.ResizeObserver)new ResizeObserver(set).observe(h);else addEventListener('resize',set);return set})();
 /* following the worship leader */
 let LIVE={v:0,on:false},FOL=true,looping=false;
 function leadBar(){const b=$('#lead');if(!LIVE.on||!DATA||DATA.kind!=='set'){b.hidden=true;return}b.hidden=false;b.classList.toggle('off',!FOL);$('#leadt').textContent=FOL?'● '+T('fol'):'';$('#leadb').textContent=FOL?T('stop'):T('fol2')}
@@ -140,7 +143,7 @@ function applyLive(){
   document.querySelectorAll('.sec.cur').forEach(x=>x.classList.remove('cur'));
   const sec=LIVE.sec>=0?art.querySelectorAll('.sheet .sec')[LIVE.sec]:null;
   if(sec)sec.classList.add('cur');
-  (sec||art).scrollIntoView({behavior:'smooth',block:'start'});
+  setHH();(sec||art).scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function liveLoop(){
   if(looping)return;looping=true;
