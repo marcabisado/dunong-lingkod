@@ -4,6 +4,7 @@
 const C=window.Chords;
 const API=(window.SONGS_API||'https://songs-api.dunong.org').replace(/\/$/,'');
 const SITE='https://agapay.dunong.org';
+const SHEET_COPY='https://docs.google.com/spreadsheets/d/1n2Iya5WuMGeUydFFm-5MI16TsGAup91QIzmkgybysNU/copy';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=C.esc;
 const uid=(n=10)=>{const a='abcdefghijkmnopqrstuvwxyz23456789';let s='';const b=crypto.getRandomValues(new Uint8Array(n));for(const x of b)s+=a[x%a.length];return s};
@@ -53,13 +54,15 @@ en:{songs:'Songs',sets:'Setlists',imp:'Import',team:'Team & sharing',search:'Sea
  flow:'Order (optional)',flowP:'e.g. V1 C V2 C B C C',flowH:'Tap a section to add it. Leave empty to show the song as written. Cx2 repeats a section.',repeats:'Repeats as names',diag:'Diagrams',guitar:'Guitar',uke:'Ukulele',piano:'Piano',
  lead:'Lead',leadOn:'You are leading. Members with the setlist link follow your song and section. Tap a section name to show it to them.',leadOff:'Stopped leading.',leadNeed:'Leading needs a team link.',
  follow:'Follow the leader',following:'Following the worship leader',stopFollow:'Stop following',noLeader:'The leader is not leading right now.',
- gdocT:'Import from Google Docs',gdocP:'In Google Docs, tap Share and choose “Anyone with the link”, then paste the link here. Or choose File › Download › Microsoft Word (.docx) and import that file.',gdocBtn:'Import the Google Doc',
+ gdocT:'Import from Google Docs or Google Sheets',gdocP:'Tap Share and choose “Anyone with the link”, then paste the link here. Or download it (Word .docx, or Excel .xlsx / .csv for a sheet) and import that file.',gdocBtn:'Import',
  ocrLoad:'Getting the text reader ready (first time only, about 7 MB)…',ocrRun:p=>'Reading the picture… '+p+'%',ocrNote:'Read from a picture. Check the chords and words, since some may be read wrong.',
  shareSong:'Share this song',shareSongT:'Share this song',shareSongP:'Send this link to another church, a musician or your group. They can view the song and add it to their own Awitan.',
  addLink:'Add these songs to my Awitan',addT:'Add shared songs',addP:n=>'This link has '+n+' song'+(n===1?'':'s')+'. Choose the ones to add to this library.',addSet:'Also make the setlist',addBtn:'Add songs',sharedBy:t=>'Shared by '+t,
  terms:'Terms of Use',termsAgree:'By using Awitan, your church agrees to the',termsResp:'You decide what songs to add and share, and your church is responsible for having the right to use them.',
  report:'Report a problem',reportT:'Report a problem with this song',reportP:'Tell us what is wrong. Copyright owners can ask for a song or link to be taken down.',rReason:'Reason',rCopy:'I own the copyright and want it removed',rWrong:'Wrong lyrics or chords',rOther:'Something else',rDetails:'Details',rContact:'Your email or phone (optional, so we can reply)',rSend:'Send report',rSent:'Thank you. Your report was sent.',
  reportsT:'Reports',noReports:'No reports.',rmLib:'Remove from library',offLink:'Turn off this link',rDone:'Done',openIt:'Open',
+ sheetGet:'Get the Google Sheet',sheetP:'Your own copy of the Awitan Library in Google Sheets, with a tab for your church\'s songs. It fills in new library songs by itself.',libCsv:'Download as spreadsheet',
+ sheetsT:'Spreadsheet (Google Sheets, Excel)',sheetsP:n=>'Found '+n+' song'+(n===1?'':'s')+' in the sheet.',sheetsUpd:n=>n+' of them are already in this library. Update them from the sheet',bkCsv:'Download as spreadsheet (.csv) for Google Sheets or Excel',noRows:'No songs were found. The sheet needs a "Title" column.',
  teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Free songs you can add to your own library: public domain hymns, and songs shared with the writer\'s permission. Copyrighted songs are listed with their details only.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' with lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Loading the library…',libOff:'Could not reach the library. Showing the copy saved on this device.',libNone:'The library is not available yet.',
  allLangs:'All languages',withLy:'With lyrics only',addMine:'Add to my songs',added:'In my songs',updMine:'Update my copy',updAvail:'Updated',openMine:'Open my copy',addAll:'Add all songs with lyrics',addAllQ:n=>'Add '+n+' songs to this library?',addedN:n=>n+' songs added.',
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
@@ -106,13 +109,15 @@ tl:{songs:'Songs',sets:'Setlists',imp:'Mag-import',team:'Team at pag-share',sear
  flow:'Ayos ng song (optional)',flowP:'hal. V1 C V2 C B C C',flowH:'I-tap ang section para idagdag. Iwanang blangko para ipakita ang song kung paano ito isinulat. Inuulit ng Cx2 ang section.',repeats:'Pangalan lang ng inuulit',diag:'Diagrams',guitar:'Gitara',uke:'Ukulele',piano:'Piano',
  lead:'Mag-lead',leadOn:'Ikaw ang nagli-lead. Susunod sa song at section mo ang members na may setlist link. I-tap ang pangalan ng section para ipakita ito sa kanila.',leadOff:'Tumigil na sa pag-lead.',leadNeed:'Kailangan ng team link para mag-lead.',
  follow:'Sundan ang leader',following:'Sinusundan ang worship leader',stopFollow:'Huwag nang sundan',noLeader:'Hindi nagli-lead ang leader ngayon.',
- gdocT:'Mag-import mula sa Google Docs',gdocP:'Sa Google Docs, i-tap ang Share at piliin ang “Anyone with the link”, tapos i-paste dito ang link. O piliin ang File › Download › Microsoft Word (.docx) at i-import ang file na iyon.',gdocBtn:'I-import ang Google Doc',
+ gdocT:'Mag-import mula sa Google Docs o Google Sheets',gdocP:'I-tap ang Share at piliin ang “Anyone with the link”, tapos i-paste dito ang link. O i-download ito (Word .docx, o Excel .xlsx / .csv para sa sheet) at i-import ang file.',gdocBtn:'I-import',
  ocrLoad:'Inihahanda ang pambasa ng text (sa unang beses lang, mga 7 MB)…',ocrRun:p=>'Binabasa ang larawan… '+p+'%',ocrNote:'Binasa mula sa larawan. I-check ang chords at mga salita, dahil may ilang puwedeng mali ang basa.',
  shareSong:'I-share ang song',shareSongT:'I-share ang song na ito',shareSongP:'Ipadala ang link na ito sa ibang church, musician o grupo. Makikita nila ang song at puwede nila itong idagdag sa sarili nilang Awitan.',
  addLink:'Idagdag ang songs na ito sa Awitan ko',addT:'Magdagdag ng shared songs',addP:n=>'May '+n+' song'+(n===1?'':'s')+' sa link na ito. Piliin ang idadagdag sa library na ito.',addSet:'Gawin ding setlist',addBtn:'Idagdag ang songs',sharedBy:t=>'Ibinahagi ng '+t,
  terms:'Terms of Use',termsAgree:'Sa paggamit ng Awitan, sumasang-ayon ang church ninyo sa',termsResp:'Kayo ang magpapasya kung anong songs ang idadagdag at ishe-share, at responsibilidad ng church ninyo na may karapatan kayong gamitin ang mga ito.',
  report:'Mag-report ng problema',reportT:'Mag-report ng problema sa song na ito',reportP:'Sabihin sa amin kung ano ang mali. Puwedeng ipatanggal ng copyright owner ang song o link.',rReason:'Dahilan',rCopy:'Ako ang may copyright at gusto kong ipatanggal ito',rWrong:'Mali ang lyrics o chords',rOther:'Iba pa',rDetails:'Detalye',rContact:'Email o phone mo (optional, para makasagot kami)',rSend:'Ipadala ang report',rSent:'Salamat. Naipadala na ang report mo.',
  reportsT:'Reports',noReports:'Walang report.',rmLib:'Alisin sa library',offLink:'Patayin ang link na ito',rDone:'Tapos na',openIt:'Buksan',
+ sheetGet:'Kunin ang Google Sheet',sheetP:'Sariling kopya mo ng Awitan Library sa Google Sheets, may tab para sa songs ng church ninyo. Kusa itong nadadagdagan ng bagong library songs.',libCsv:'I-download bilang spreadsheet',
+ sheetsT:'Spreadsheet (Google Sheets, Excel)',sheetsP:n=>'May '+n+' song'+(n===1?'':'s')+' sa sheet.',sheetsUpd:n=>n+' sa mga ito ay nasa library na. I-update sila mula sa sheet',bkCsv:'I-download bilang spreadsheet (.csv) para sa Google Sheets o Excel',noRows:'Walang nakitang song. Kailangan ng sheet ang column na "Title".',
  teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Libreng songs na puwedeng idagdag sa sarili mong library: public domain hymns, at songs na ibinahagi nang may pahintulot ng sumulat. Details lang ang nakalista para sa copyrighted songs.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' may lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Kinukuha ang library…',libOff:'Hindi maabot ang library. Ang kopyang naka-save sa device na ito ang ipinapakita.',libNone:'Hindi pa bukas ang library.',
  allLangs:'Lahat ng wika',withLy:'May lyrics lang',addMine:'Idagdag sa songs ko',added:'Nasa songs ko',updMine:'I-update ang kopya ko',updAvail:'May update',openMine:'Buksan ang kopya ko',addAll:'Idagdag lahat ng songs na may lyrics',addAllQ:n=>'Idagdag ang '+n+' songs sa library na ito?',addedN:n=>n+' songs ang naidagdag.',
  rPd:'Public domain',rOwn:'Sariling song ng church',rPerm:'May pahintulot',rDet:'Details lang',detNote:'Wala ang lyrics dahil copyrighted ang song na ito. Idagdag ang lyrics sa sarili ninyong library, sakop ng license ng church ninyo (halimbawa CCLI).',
@@ -137,6 +142,7 @@ function viewLibrary(v){
     const keys=[...new Set(S.map(s=>s.key).filter(Boolean))].sort(),arts=[...new Set(S.map(s=>s.artist).filter(Boolean))].sort(),langs=[...new Set(S.map(s=>s.lang).filter(Boolean))].sort();
     v.innerHTML=`<h2 class="vh">📚 ${T('libT')}</h2><p class="lead">${T('libP')}</p>
     <p class="libstats"><b>${T('libStats',LIB.count||S.length,LIB.withLyrics||0,LIB.artists||0)}</b></p>
+    <div class="card sheetcard"><p>📗 ${T('sheetP')}</p><div class="row"><a class="btn" href="${SHEET_COPY}" target="_blank" rel="noopener">${T('sheetGet')}</a><a class="btn ghost" href="${API}/api/lib.csv" download>${T('libCsv')} (.csv)</a></div></div>
     <div class="bar wrap"><input id="lq" type="search" placeholder="${esc(T('search'))}" value="${esc(LF.q)}" aria-label="${esc(T('search'))}"><button class="btn ghost" data-act="addall"${(LIB.withLyrics||0)?'':' disabled'}>+ ${T('addAll')}</button></div>
     <div class="filters">
       <select id="lk2" aria-label="${T('key')}"><option value="">${T('allKeys')}</option>${keys.map(k=>`<option${k===LF.key?' selected':''}>${esc(k)}</option>`).join('')}</select>
@@ -915,10 +921,10 @@ async function drawQR(box,url){
 /* ---------------- import ---------------- */
 function viewImport(v){
   v.innerHTML=`<h2 class="vh">${T('impT')}</h2><p class="lead">${T('impP')}</p>
-  <div class="drop" id="drop"><label class="btn">${T('choose')}<input type="file" id="fi" multiple hidden accept=".pdf,.docx,.odt,.cho,.chopro,.chordpro,.crd,.pro,.txt,.onsong,.json,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><span class="soft">${T('drop')}</span>
-    <p class="soft fmts">PDF · Word (.docx) · OpenDocument (.odt) · ChordPro · Text · ${T('shotT')} (PNG, JPG)</p>
+  <div class="drop" id="drop"><label class="btn">${T('choose')}<input type="file" id="fi" multiple hidden accept=".pdf,.docx,.odt,.xlsx,.csv,.tsv,.cho,.chopro,.chordpro,.crd,.pro,.txt,.onsong,.json,.png,.jpg,.jpeg,.webp,.gif,.bmp,image/*,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><span class="soft">${T('drop')}</span>
+    <p class="soft fmts">PDF · Word (.docx) · Excel / Google Sheets (.xlsx, .csv) · OpenDocument (.odt) · ChordPro · Text · ${T('shotT')} (PNG, JPG)</p>
     <label class="chk"><input type="checkbox" id="pp"> ${T('perPage')}</label><p id="ist" class="soft" aria-live="polite"></p></div>
-  <h3>${T('gdocT')}</h3><p class="soft">${T('gdocP')}</p><div class="linkbox"><input id="gd" type="url" placeholder="https://docs.google.com/document/d/…"><button class="btn" data-act="gdoc">${T('gdocBtn')}</button></div>
+  <h3>${T('gdocT')}</h3><p class="soft">${T('gdocP')}</p><div class="linkbox"><input id="gd" type="url" placeholder="https://docs.google.com/…"><button class="btn" data-act="gdoc">${T('gdocBtn')}</button></div>
   <h3>${T('pasteT')}</h3><p class="soft">${T('pasteP')} ${T('shotP')}</p><textarea id="pa" rows="10" spellcheck="false"></textarea><p><button class="btn" data-act="paste">${T('readPaste')}</button></p>
   <h3>${T('bkT')}</h3><p><button class="btn ghost" data-act="bk">${T('backup')}</button></p>`;
   $('#fi').onchange=e=>importFiles([...e.target.files]);
@@ -927,7 +933,7 @@ function viewImport(v){
   $('#pa').addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(x=>x.type.startsWith('image/'));if(!it)return;e.preventDefault();const f=it.getAsFile();importFiles([new File([f],'screenshot.png',{type:f.type})])});
   v.onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;
     if(b.dataset.act==='paste'){const t=$('#pa').value;if(!t.trim())return;IMPQ=[draftFromText(t,'')].map((d,i,a)=>({...d,_i:1,_n:1,_name:LANG==='tl'?'na-paste':'pasted'}));go('#/edit/draft')}
-    if(b.dataset.act==='gdoc')importGdoc($('#gd').value);
+    if(b.dataset.act==='gdoc'){const u=$('#gd').value;if(/\/spreadsheets\//.test(u))importGsheet(u);else importGdoc(u)}
     if(b.dataset.act==='bk')backupDialog()};
 }
 /* ---------- Word, OpenDocument and Google Docs ---------- */
@@ -971,6 +977,89 @@ async function importGdoc(link){
     const texts=await docxTexts(buf,per);st.textContent='';
     queueDrafts(texts.map((t,k)=>({...draftFromText(t,'Google Doc'),_name:'Google Doc'+(texts.length>1?' · '+(k+1):'')})));
   }catch(e){st.textContent='';toast(/fetch|network|Failed/i.test(e.message)?T('serverOff'):e.message,6000)}
+}
+
+/* ---------- spreadsheets (Google Sheets, Excel, CSV) ---------- */
+const SCOLS=['ID','Title','Artist','Key','Capo','Tempo','Time','Tags','Language','CCLI No.','Order','Rights','Lyrics & Chords','Notes','Updated'];
+const RNAME={pd:'Public domain',own:"Church's own song",permission:'Shared with permission',details:'Details only'};
+function parseCSV(t,sep=','){
+  t=String(t).replace(/^﻿/,'');const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+    else if(c==='"'&&cell==='')q=true;else if(c===sep){row.push(cell);cell=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}
+    else cell+=c}
+  if(cell!==''||row.length){row.push(cell);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+function csvOut(rows){return '﻿'+rows.map(r=>r.map(v=>{let t=String(v==null?'':v);if(/^[=+@]/.test(t))t="'"+t;return /[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}).join(',')).join('\r\n')}
+async function xlsxRows(buf){
+  await loadScript('/sermon-slides/lib/jszip.min.js');const z=await JSZip.loadAsync(buf);
+  const P=s=>new DOMParser().parseFromString(s,'application/xml');
+  const ss=[];const sf=z.file('xl/sharedStrings.xml');
+  if(sf){const x=P(await sf.async('string'));for(const si of x.getElementsByTagName('si'))ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join(''))}
+  /* every sheet except a "How to use" one; songs from all of them are combined */
+  let targets=[];
+  try{const wb=P(await z.file('xl/workbook.xml').async('string'));const rel=P(await z.file('xl/_rels/workbook.xml.rels').async('string'));
+    for(const sh of wb.getElementsByTagName('sheet')){if(/how to|paano/i.test(sh.getAttribute('name')))continue;
+      const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+      const r=[...rel.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid);if(r)targets.push('xl/'+r.getAttribute('Target').replace(/^\/?xl\//,'').replace(/^\//,''))}}catch(e){}
+  if(!targets.length)targets=['xl/worksheets/sheet1.xml'];
+  const colN=ref=>{const m=/^([A-Z]+)/.exec(ref);let n=0;for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;return n-1};
+  const all=[];
+  for(const tg of targets){const f=z.file(tg);if(!f)continue;const x=P(await f.async('string'));const rows=[];
+    for(const r of x.getElementsByTagName('row')){const row=[];
+      for(const c of r.getElementsByTagName('c')){const i=colN(c.getAttribute('r')||'A1');const t=c.getAttribute('t');let v='';
+        if(t==='s'){const vv=c.getElementsByTagName('v')[0];v=vv?ss[+vv.textContent]||'':''}
+        else if(t==='inlineStr'){v=[...c.getElementsByTagName('t')].map(z=>z.textContent).join('')}
+        else{const vv=c.getElementsByTagName('v')[0];v=vv?vv.textContent:''}
+        row[i]=v}
+      rows.push([...row].map(v=>v==null?'':v))}
+    all.push(rows.filter(r=>r.some(v=>String(v).trim())))}
+  return all;
+}
+function rowsToSongs(rows){
+  if(!rows.length)return [];
+  const hi=rows.findIndex(r=>r.some(c=>/^\s*(title|pamagat|song|song title)\s*$/i.test(c)));if(hi<0)return [];
+  const H=rows[hi].map(h=>String(h).trim().toLowerCase());
+  const col=(...names)=>H.findIndex(h=>names.includes(h));
+  const ix={id:col('id'),title:col('title','pamagat','song','song title'),artist:col('artist','author','composer','singer','writer'),key:col('key','tono'),capo:col('capo'),tempo:col('tempo','bpm'),time:col('time','time signature'),
+    tags:col('tags','tag','category'),lang:col('language','wika','lang'),ccli:col('ccli no.','ccli','ccli number','ccli #'),flow:col('order','flow','arrangement'),rights:col('rights'),
+    body:col('lyrics & chords','lyrics and chords','lyrics','chords','body','chordpro','song text'),notes:col('notes','note','remarks'),updated:col('updated')};
+  const g=(r,k)=>ix[k]>=0?String(r[ix[k]]==null?'':r[ix[k]]).replace(/⏎/g,'\n').trim():'';
+  const rv=t=>{t=t.toLowerCase();return /public/.test(t)?'pd':/own|sarili/.test(t)?'own':/permission|pahintulot/.test(t)?'permission':/detail/.test(t)?'details':''};
+  return rows.slice(hi+1).map(r=>{const title=g(r,'title');if(!title)return null;let body=g(r,'body');if(body&&!/\[[^\]]+\]/.test(body))body=C.toChordPro(body);else if(body)body=body.replace(/\r\n?/g,'\n')+'\n';
+    return {sid:g(r,'id'),title,artist:g(r,'artist'),key:g(r,'key').replace(/\s/g,''),capo:+g(r,'capo')||0,tempo:g(r,'tempo'),time:g(r,'time'),tags:g(r,'tags'),lang:g(r,'lang'),ccli:g(r,'ccli'),flow:g(r,'flow'),rights:rv(g(r,'rights')),body,notes:g(r,'notes')}}).filter(Boolean);
+}
+function sheetRows(rows,name,multi){
+  const list=multi?rows.flatMap(r=>rowsToSongs(r)):rowsToSongs(rows);if(!list.length){toast(T('noRows'),5000);return}
+  const match=x=>x.sid&&live(D.songs).find(s=>s.id===x.sid||s.libId===x.sid);
+  const nUpd=list.filter(match).length;
+  modal(`<h2>${T('sheetsT')}</h2><p>${T('sheetsP',list.length)} <span class="soft">${esc(name||'')}</span></p>
+    <ul class="pick">${list.slice(0,300).map((x,i)=>`<li><label><input type="checkbox" value="${i}" checked> <span>${esc(x.title)}</span> <small>${esc(x.artist)}</small> <b>${esc(x.key)}</b></label></li>`).join('')}</ul>
+    ${nUpd?`<label class="chk"><input type="checkbox" id="supd" checked> ${T('sheetsUpd',nUpd)}</label>`:''}
+    <p class="soft small">${T('termsResp')} <a href="/songs/terms/" target="_blank">${T('terms')}</a></p>
+    <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button><button class="btn" data-a="yes">${T('addBtn')}</button></div>`,{wide:true});
+  $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return}
+    const upd=$('#supd')&&$('#supd').checked;let n=0;
+    for(const el of $$('#dlg .pick input:checked')){const x=list[+el.value];const ex=match(x);if(ex&&!upd)continue;
+      const id=ex?ex.id:uid();const keep=ex||{};
+      D.songs[id]={...keep,id,title:x.title,artist:x.artist,key:x.key,capo:x.capo,tempo:x.tempo,time:x.time,tags:x.tags,ccli:x.ccli,flow:x.flow,lang:x.lang,
+        body:x.body||keep.body||'',notes:x.notes||keep.notes||'',file:keep.file||'',created:keep.created||now(),libId:keep.libId||(x.rights&&x.sid&&!/^example/.test(x.sid)?x.sid:undefined)};
+      touch('song',id);n++}
+    closeModal();toast(T('addedN',n));go('#/songs');render()};
+}
+async function importGsheet(link){
+  const m=/\/spreadsheets\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]{20,})/.exec(link||'');if(!m){toast(T('badLink'));return}
+  const gid=(/[#&?]gid=(\d+)/.exec(link)||[])[1]||'';const st=$('#ist');st.textContent=T('reading')+' Google Sheet…';
+  try{const r=await fetch(API+'/api/gsheet?id='+m[1]+(gid?'&gid='+gid:''));
+    if(!r.ok){let msg='';try{msg=(await r.json()).error}catch(e){}throw new Error(msg||T('serverOff'))}
+    st.textContent='';sheetRows(parseCSV(await r.text()),'Google Sheet')}
+  catch(e){st.textContent='';toast(/fetch|network|Failed/i.test(e.message)?T('serverOff'):e.message,6000)}
+}
+function exportCSV(){
+  const rows=[SCOLS,...live(D.songs).sort(songSort).map(s=>[s.libId||s.id,s.title,s.artist,s.key,s.capo||'',s.tempo,s.time,s.tags,s.lang||'',s.ccli,s.flow||'','',s.body,s.notes,new Date(s.updated||now()).toISOString().slice(0,10)])];
+  download(fileSafe(wsName(wsMeta()))+' songs '+new Date().toISOString().slice(0,10)+'.csv',csvOut(rows),'text/csv');
 }
 /* ---------- reading pictures (screenshots, photos, scanned PDFs) ---------- */
 let ocrWorker=null;
@@ -1021,6 +1110,8 @@ async function importFiles(files){
         const res=await readPdf(f,per);
         res.forEach((r,k)=>{if(!r.body){toast(T('noText'),5000)}drafts.push({...r,title:r.title||f.name.replace(/\.pdf$/i,'')+(res.length>1?' '+(k+1):''),_file:per?null:f,_name:f.name+(r.page?' p.'+r.page:'')})});
       }else if(/\.docx$/i.test(f.name)){const t=await docxTexts(await f.arrayBuffer(),per);t.forEach((x,k)=>drafts.push({...draftFromText(x,f.name),_name:f.name+(t.length>1?' · '+(k+1):'')}))}
+      else if(/\.(csv|tsv)$/i.test(f.name)){sheetRows(parseCSV(await f.text(),/\.tsv$/i.test(f.name)?'\t':','),f.name);continue}
+      else if(/\.xlsx$/i.test(f.name)){sheetRows(await xlsxRows(await f.arrayBuffer()),f.name,true);continue}
       else if(/\.odt$/i.test(f.name)){const t=await odtTexts(await f.arrayBuffer(),per);t.forEach((x,k)=>drafts.push({...draftFromText(x,f.name),_name:f.name+(t.length>1?' · '+(k+1):'')}))}
       else if(/\.doc$/i.test(f.name)){toast(LANG==='tl'?'Hindi mabasa ang lumang .doc. I-save ito bilang .docx sa Word o Google Docs.':'Old .doc files cannot be read. Save it as .docx in Word or Google Docs.',6000)}
       else if(f.type.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name)){const r=await readImage(f);
@@ -1042,12 +1133,13 @@ function queueDrafts(drafts){
 function backupDialog(){
   modal(`<h2>${T('bkT')}</h2><p>${T('bkP')}</p><label class="chk"><input type="checkbox" id="bkp"> ${T('bkPdf')}</label>
     <div class="row"><button class="btn" data-a="dl">${T('bkDl')}</button><label class="btn ghost">${T('bkRestore')}<input type="file" accept=".json,application/json" hidden id="bkf"></label></div>
-    <p><button class="btn ghost sm" data-a="zip">${T('bkCho')}</button></p>`);
+    <p><button class="btn ghost sm" data-a="csv">${T('bkCsv')}</button> <button class="btn ghost sm" data-a="zip">${T('bkCho')}</button></p>`);
   $('#bkf').onchange=e=>{const f=e.target.files[0];if(f){closeModal();restoreFile(f)}};
   $('#dlg-in').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;
     if(a.dataset.a==='dl'){const inc=$('#bkp').checked;const out={app:'dunong-lyrics-chords',v:1,exported:new Date().toISOString(),library:wsName(wsMeta()),songs:live(D.songs),sets:live(D.sets),files:[]};
       if(inc)for(const f of live(D.files)){const b=await getBlob(f.id).catch(()=>null);if(b)out.files.push({...f,up:undefined,data:await blobB64(b)})}
       download('Awitan-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out),'application/json')}
+    if(a.dataset.a==='csv'){exportCSV();return}
     if(a.dataset.a==='zip'){await loadScript('/sermon-slides/lib/jszip.min.js');const z=new JSZip();const used={};
       for(const s of live(D.songs)){let n=fileSafe(s.title);if(used[n])n+=' '+(++used[n]);else used[n]=1;z.file(n+'.cho',toChoFile(s))}
       download('Awitan-ChordPro.zip',await z.generateAsync({type:'blob'}))}};

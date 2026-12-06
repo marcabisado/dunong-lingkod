@@ -23,6 +23,9 @@
      GET    /api/t/:id/reports                                -> {reports}      curator teams only
      DELETE /api/t/:id/reports/:rid                                            curator: mark a report done
      DELETE /api/t/:id/admin/shares/:sid                                       curator: turn off any shared link
+     GET    /api/lib.csv                                      -> the library as a spreadsheet (CSV). ?sheet=1 writes line breaks as ⏎
+                                                                 for =ARRAYFORMULA(SUBSTITUTE(IMPORTDATA(url&"?sheet=1"),"⏎",CHAR(10))) in Google Sheets
+     GET    /api/gsheet?id=ID&gid=GID                         -> CSV of a Google Sheet shared as "anyone with the link"
      GET    /api/gdoc?id=DOCID                                -> .docx bytes    a Google Doc shared as "anyone with the link"
    Curators: set the Worker variable CURATOR_TEAMS to one or more team IDs (comma between them).
    Library rights: pd (public domain), own (the church's own song), permission (the writer allows it), details (no lyrics kept).
@@ -77,6 +80,14 @@ const isCurator = (env, id) => String(env.CURATOR_TEAMS || '').split(',').map(x 
 function libSummary(d, rights, updated) {
   return { id: d.id, title: d.title || '', artist: d.artist || '', key: d.key || '', tempo: d.tempo || '', time: d.time || '', tags: d.tags || '',
     lang: d.lang || '', ccli: d.ccli || '', rights, lyrics: rights !== 'details' && !!d.body, updated };
+}
+const LIB_COLS = ['ID', 'Title', 'Artist', 'Key', 'Capo', 'Tempo', 'Time', 'Tags', 'Language', 'CCLI No.', 'Order', 'Rights', 'Lyrics & Chords', 'Notes', 'Updated'];
+const RIGHT_NAMES = { pd: 'Public domain', own: "Church's own song", permission: 'Shared with permission', details: 'Details only' };
+function csvCell(v, sheet) {
+  let t = String(v == null ? '' : v);
+  if (sheet) t = t.replace(/\r?\n/g, '⏎');
+  if (/^[=+@]/.test(t)) t = "'" + t;
+  return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -144,6 +155,28 @@ export default {
       }
 
       /* the public Awitan Library */
+      if (p[1] === 'lib.csv' && req.method === 'GET') {
+        const sheet = url.searchParams.get('sheet') === '1';
+        const rs = await db.prepare('SELECT data, rights, updated FROM lib ORDER BY updated DESC').all();
+        const rows = rs.results.map(r => { const d = JSON.parse(r.data);
+          return [d.id, d.title, d.artist, d.key, d.capo || '', d.tempo, d.time, d.tags, d.lang, d.ccli, d.flow, RIGHT_NAMES[r.rights] || r.rights,
+            r.rights === 'details' ? '' : d.body, [r.rights === 'details' ? '' : d.notes, d.credit].filter(Boolean).join(' · '), new Date(r.updated).toISOString().slice(0, 10)]; })
+          .sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+        const csv = [LIB_COLS, ...rows].map(r => r.map(c => csvCell(c, sheet)).join(',')).join('\r\n');
+        return new Response((sheet ? '' : '\ufeff') + csv, { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'inline; filename="Awitan-Library.csv"', 'Cache-Control': 'public, max-age=300', ...cors(req) } });
+      }
+
+      if (p[1] === 'gsheet' && req.method === 'GET') {
+        const id = url.searchParams.get('id') || '', gid = (url.searchParams.get('gid') || '').replace(/\D/g, '');
+        if (!/^[A-Za-z0-9_-]{20,80}$/.test(id)) return fail(req, 'bad id');
+        const r = await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=csv${gid ? '&gid=' + gid : ''}`, { redirect: 'follow' });
+        const type = r.headers.get('Content-Type') || '';
+        if (!r.ok || /text\/html/.test(type)) return fail(req, 'This Google Sheet is not shared. In Google Sheets, tap Share and choose "Anyone with the link".', 403);
+        const buf = await r.arrayBuffer();
+        if (buf.byteLength > 15e6) return fail(req, 'This sheet is too big.', 413);
+        return new Response(buf, { headers: { 'Content-Type': 'text/csv; charset=utf-8', ...cors(req) } });
+      }
+
       if (p[1] === 'lib' && req.method === 'GET') {
         const cache = { 'Cache-Control': 'public, max-age=60' };
         if (p.length === 2) {
