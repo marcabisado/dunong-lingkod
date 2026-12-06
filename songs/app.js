@@ -55,6 +55,11 @@ en:{songs:'Songs',sets:'Setlists',imp:'Import',team:'Team & sharing',search:'Sea
  follow:'Follow the leader',following:'Following the worship leader',stopFollow:'Stop following',noLeader:'The leader is not leading right now.',
  gdocT:'Import from Google Docs',gdocP:'In Google Docs, tap Share and choose “Anyone with the link”, then paste the link here. Or choose File › Download › Microsoft Word (.docx) and import that file.',gdocBtn:'Import the Google Doc',
  ocrLoad:'Getting the text reader ready (first time only, about 7 MB)…',ocrRun:p=>'Reading the picture… '+p+'%',ocrNote:'Read from a picture. Check the chords and words, since some may be read wrong.',
+ shareSong:'Share this song',shareSongT:'Share this song',shareSongP:'Send this link to another church, a musician or your group. They can view the song and add it to their own Awitan.',
+ addLink:'Add these songs to my Awitan',addT:'Add shared songs',addP:n=>'This link has '+n+' song'+(n===1?'':'s')+'. Choose the ones to add to this library.',addSet:'Also make the setlist',addBtn:'Add songs',sharedBy:t=>'Shared by '+t,
+ terms:'Terms of Use',termsAgree:'By using Awitan, your church agrees to the',termsResp:'You decide what songs to add and share, and your church is responsible for having the right to use them.',
+ report:'Report a problem',reportT:'Report a problem with this song',reportP:'Tell us what is wrong. Copyright owners can ask for a song or link to be taken down.',rReason:'Reason',rCopy:'I own the copyright and want it removed',rWrong:'Wrong lyrics or chords',rOther:'Something else',rDetails:'Details',rContact:'Your email or phone (optional, so we can reply)',rSend:'Send report',rSent:'Thank you. Your report was sent.',
+ reportsT:'Reports',noReports:'No reports.',rmLib:'Remove from library',offLink:'Turn off this link',rDone:'Done',openIt:'Open',
  teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Free songs you can add to your own library: public domain hymns, and songs shared with the writer\'s permission. Copyrighted songs are listed with their details only.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' with lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Loading the library…',libOff:'Could not reach the library. Showing the copy saved on this device.',libNone:'The library is not available yet.',
  allLangs:'All languages',withLy:'With lyrics only',addMine:'Add to my songs',added:'In my songs',updMine:'Update my copy',updAvail:'Updated',openMine:'Open my copy',addAll:'Add all songs with lyrics',addAllQ:n=>'Add '+n+' songs to this library?',addedN:n=>n+' songs added.',
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
@@ -103,6 +108,11 @@ tl:{songs:'Songs',sets:'Setlists',imp:'Mag-import',team:'Team at pag-share',sear
  follow:'Sundan ang leader',following:'Sinusundan ang worship leader',stopFollow:'Huwag nang sundan',noLeader:'Hindi nagli-lead ang leader ngayon.',
  gdocT:'Mag-import mula sa Google Docs',gdocP:'Sa Google Docs, i-tap ang Share at piliin ang “Anyone with the link”, tapos i-paste dito ang link. O piliin ang File › Download › Microsoft Word (.docx) at i-import ang file na iyon.',gdocBtn:'I-import ang Google Doc',
  ocrLoad:'Inihahanda ang pambasa ng text (sa unang beses lang, mga 7 MB)…',ocrRun:p=>'Binabasa ang larawan… '+p+'%',ocrNote:'Binasa mula sa larawan. I-check ang chords at mga salita, dahil may ilang puwedeng mali ang basa.',
+ shareSong:'I-share ang song',shareSongT:'I-share ang song na ito',shareSongP:'Ipadala ang link na ito sa ibang church, musician o grupo. Makikita nila ang song at puwede nila itong idagdag sa sarili nilang Awitan.',
+ addLink:'Idagdag ang songs na ito sa Awitan ko',addT:'Magdagdag ng shared songs',addP:n=>'May '+n+' song'+(n===1?'':'s')+' sa link na ito. Piliin ang idadagdag sa library na ito.',addSet:'Gawin ding setlist',addBtn:'Idagdag ang songs',sharedBy:t=>'Ibinahagi ng '+t,
+ terms:'Terms of Use',termsAgree:'Sa paggamit ng Awitan, sumasang-ayon ang church ninyo sa',termsResp:'Kayo ang magpapasya kung anong songs ang idadagdag at ishe-share, at responsibilidad ng church ninyo na may karapatan kayong gamitin ang mga ito.',
+ report:'Mag-report ng problema',reportT:'Mag-report ng problema sa song na ito',reportP:'Sabihin sa amin kung ano ang mali. Puwedeng ipatanggal ng copyright owner ang song o link.',rReason:'Dahilan',rCopy:'Ako ang may copyright at gusto kong ipatanggal ito',rWrong:'Mali ang lyrics o chords',rOther:'Iba pa',rDetails:'Detalye',rContact:'Email o phone mo (optional, para makasagot kami)',rSend:'Ipadala ang report',rSent:'Salamat. Naipadala na ang report mo.',
+ reportsT:'Reports',noReports:'Walang report.',rmLib:'Alisin sa library',offLink:'Patayin ang link na ito',rDone:'Tapos na',openIt:'Buksan',
  teamTab:'Team',lib:'Library',libT:'Awitan Library',libP:'Libreng songs na puwedeng idagdag sa sarili mong library: public domain hymns, at songs na ibinahagi nang may pahintulot ng sumulat. Details lang ang nakalista para sa copyrighted songs.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' may lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Kinukuha ang library…',libOff:'Hindi maabot ang library. Ang kopyang naka-save sa device na ito ang ipinapakita.',libNone:'Hindi pa bukas ang library.',
  allLangs:'Lahat ng wika',withLy:'May lyrics lang',addMine:'Idagdag sa songs ko',added:'Nasa songs ko',updMine:'I-update ang kopya ko',updAvail:'May update',openMine:'Buksan ang kopya ko',addAll:'Idagdag lahat ng songs na may lyrics',addAllQ:n=>'Idagdag ang '+n+' songs sa library na ito?',addedN:n=>n+' songs ang naidagdag.',
  rPd:'Public domain',rOwn:'Sariling song ng church',rPerm:'May pahintulot',rDet:'Details lang',detNote:'Wala ang lyrics dahil copyrighted ang song na ito. Idagdag ang lyrics sa sarili ninyong library, sakop ng license ng church ninyo (halimbawa CCLI).',
@@ -165,9 +175,10 @@ async function viewLibSong(v,lid){
       ${m?`<a class="btn ghost sm" href="#/song/${m.id}">${T('openMine')}</a>${x.updated>(m.libUpdated||0)?`<button class="btn sm" data-act="add">${T('updMine')}</button>`:`<span class="lb ok">✓ ${T('added')}</span>`}`:`<button class="btn sm" data-act="add">+ ${T('addMine')}</button>`}</div>
       <p class="rights"><span class="lb">${esc(RLBL(x.rights))}</span>${x.lang?` <span class="lb">${esc(x.lang)}</span>`:''}${x.ccli?` <span class="soft">CCLI ${esc(x.ccli)}</span>`:''}</p>
       ${x.credit?`<p class="soft">${esc(x.credit)}</p>`:''}
-      <article class="song ${colsClass()}" id="song">${sheetHTML({...x,body:x.body||''},0,+x.capo||0)}${x.rights==='details'?`<p class="warn">${T('detNote')}</p>`:''}</article>`};
+      <article class="song ${colsClass()}" id="song">${sheetHTML({...x,body:x.body||''},0,+x.capo||0)}${x.rights==='details'?`<p class="warn">${T('detNote')}</p>`:''}</article>
+      <p><button class="btn ghost sm" data-act="report">⚑ ${T('report')}</button></p>`};
   draw();
-  v.onclick=e=>{if(e.target.closest('[data-act=add]')){addFromLib(x);draw()}};
+  v.onclick=e=>{if(e.target.closest('[data-act=add]')){addFromLib(x);draw()}if(e.target.closest('[data-act=report]'))reportDialog('lib',x.id)};
 }
 function publishDialog(id){
   const s=D.songs[id];const w=wsMeta();
@@ -176,7 +187,7 @@ function publishDialog(id){
     <label>${T('lang2')}<select id="pl2">${['English','Tagalog','Taglish','Cebuano','Ilocano','Other'].map(l=>`<option>${l}</option>`).join('')}</select></label>
     <label>${T('credit')}<input id="pc" placeholder="${esc(T('creditP'))}" maxlength="300"></label>
     <label class="chk" id="pokl"><input type="checkbox" id="pok"> ${T('pubOk')}</label>
-    <p class="soft" id="pnote"></p>
+    <p class="soft" id="pnote"></p><p class="soft small">${T('termsResp')} <a href="/songs/terms/" target="_blank">${T('terms')}</a></p>
     <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button><button class="btn" data-a="yes">${T('publish')}</button></div>`);
   const upd=()=>{const det=$('#pr').value==='details';$('#pokl').hidden=det;$('#pnote').textContent=det?T('detNote'):''};$('#pr').onchange=upd;upd();
   $('#dlg-in').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return}
@@ -382,6 +393,8 @@ window.addEventListener('hashchange',()=>{stopScroll();closeModal();render()});
 function parseHash(){
   const h=location.hash.slice(1);
   if(h.startsWith('join=')){joinFromHash(h.slice(5));return null}
+  if(h.startsWith('add=')){addFromLink(h.slice(4));return null}
+  if(h.startsWith('report=')){const ref=h.slice(7).replace(/[^A-Za-z0-9]/g,'');history.replaceState(null,'',location.pathname+'#/songs');setTimeout(()=>reportDialog('share',ref),50);return parseHash()}
   return h.replace(/^\//,'').replace(/\?.*$/,'').split('/').map(decodeURIComponent);
 }
 async function joinFromHash(code){
@@ -502,7 +515,7 @@ function viewSong(v,id){
       ${s.file?`<div class="seg"><button class="tg" data-act="tab" data-t2="chart" aria-pressed="${tab==='chart'}">${T('chart')}</button><button class="tg" data-act="tab" data-t2="pdf" aria-pressed="${tab==='pdf'}">${T('pdf')}</button></div>`:''}
       <a class="btn sm" href="#/edit/${id}">${T('edit')}</a>
       <details class="menu"><summary class="btn ghost sm" aria-label="More">⋯</summary><div class="mnu">
-        <button data-act="addset">${T('addToSet')}</button>
+        <button data-act="addset">${T('addToSet')}</button><button data-act="sharesong">🔗 ${T('shareSong')}</button>
         ${st?`<button data-act="savekey">${T('saveKey')}</button>`:''}
         <button data-act="copyly">${T('copyLyrics')}</button><button data-act="copych">${T('copyChart')}</button>
         <button data-act="cho">${T('exportCho')}</button><button data-act="print">${T('print')}</button>
@@ -529,6 +542,7 @@ function viewSong(v,id){
     else if(a==='cho'){closeMenus();download(fileSafe(s.title)+'.cho',toChoFile(s),'text/plain')}
     else if(a==='print'){closeMenus();window.print()}
     else if(a==='dup'){closeMenus();const n=uid();D.songs[n]={...s,id:n,title:s.title+' (2)',created:now()};touch('song',n);go('#/edit/'+n)}
+    else if(a==='sharesong'){closeMenus();shareSong(id)}
     else if(a==='pub'){closeMenus();publishDialog(id)}
     else if(a==='unpub'){closeMenus();if(await ask(T('unpublish')+'?')){try{await api('/api/t/'+wsMeta().team.id+'/lib/'+(s.libId||s.id),{method:'DELETE'});s.libPub=false;touch('song',id);toast(T('unpublished'));draw()}catch(e){toast(e.message,5000)}}}
     else if(a==='del'){closeMenus();if(await ask(T('delQ',s.title))){removeItem('song',id);go('#/songs')}}
@@ -833,21 +847,65 @@ async function b64url(str){const cs=new CompressionStream('deflate-raw');const w
   return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function setPayload(S){const items=(S.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted);
   return {n:S.name||'',d:S.date||'',s:items.map(it=>{const s=D.songs[it.song];return [s.title,s.artist||'',s.key||'',s.body||'',it.key||'',s.flow||'']})}}
+function showShare(url,isLive,title,heading,text){
+  const w=wsMeta();
+  modal(`<h2>${heading||T('liveT')}</h2><p>${text||T('liveP')}</p><div class="linkbox"><input readonly value="${esc(url)}" id="lk"><button class="btn" data-a="copy">${T('copy')}</button></div>
+    <div class="row"><button class="btn ghost" data-a="share">${T('shareBtn')}</button><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">${T('openLive')}</a><button class="btn ghost" data-a="qr">${T('qr')}</button></div>
+    <p class="soft">${isLive?T('liveLive'):T('liveOnce')+(w.team?'':' '+T('orTeam'))}</p>${!isLive&&!w.team?`<p><a href="#/team" data-a="x">${T('makeTeam')} ›</a></p>`:''}<div id="qrbox"></div>
+    <p class="soft small">${T('termsResp')} <a href="/songs/terms/" target="_blank">${T('terms')}</a></p>`);
+  $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;
+    if(a.dataset.a==='copy')copyText(url);if(a.dataset.a==='share')shareLink(url,title);if(a.dataset.a==='qr')drawQR($('#qrbox'),url);if(a.dataset.a==='x')closeModal()};
+}
 async function shareSet(id){
   const S=D.sets[id],w=wsMeta();
-  const show=(url,isLive)=>{
-    modal(`<h2>${T('liveT')}</h2><p>${T('liveP')}</p><div class="linkbox"><input readonly value="${esc(url)}" id="lk"><button class="btn" data-a="copy">${T('copy')}</button></div>
-      <div class="row"><button class="btn ghost" data-a="share">${T('shareBtn')}</button><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">${T('openLive')}</a><button class="btn ghost" data-a="qr">${T('qr')}</button></div>
-      <p class="soft">${isLive?T('liveLive'):T('liveOnce')+(w.team?'':' '+T('orTeam'))}</p>${!isLive&&!w.team?`<p><a href="#/team" data-a="x">${T('makeTeam')} ›</a></p>`:''}<div id="qrbox"></div>`);
-    $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;
-      if(a.dataset.a==='copy')copyText(url);if(a.dataset.a==='share')shareLink(url,S.name||'Setlist');if(a.dataset.a==='qr')drawQR($('#qrbox'),url);if(a.dataset.a==='x')closeModal()};
-  };
   if(w.team){
-    try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:id}});await sync();show(SITE+'/songs/live/#'+r.sid,true);return}
+    try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:id}});await sync();showShare(SITE+'/songs/live/#'+r.sid,true,S.name||'Setlist');return}
     catch(e){if(e.code===401){toast(T('badLink'),5000);return}toast(T('syncErr'),4000)}
   }
-  const url=SITE+'/songs/live/#d='+await b64url(JSON.stringify(setPayload(S)));
-  show(url,false);
+  showShare(SITE+'/songs/live/#d='+await b64url(JSON.stringify(setPayload(S))),false,S.name||'Setlist');
+}
+async function shareSong(id){
+  const s=D.songs[id],w=wsMeta();
+  if(w.team){
+    try{await sync();const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'song',ref:id}});showShare(SITE+'/songs/live/#'+r.sid,true,s.title,T('shareSongT'),T('shareSongP'));return}
+    catch(e){if(e.code===401){toast(T('badLink'),5000);return}toast(T('syncErr'),4000)}
+  }
+  const pl={n:s.title,d:'',s:[[s.title,s.artist||'',s.key||'',s.body||'','',s.flow||'']]};
+  showShare(SITE+'/songs/live/#d='+await b64url(JSON.stringify(pl)),false,s.title,T('shareSongT'),T('shareSongP'));
+}
+/* ---------- adding songs from a shared link ---------- */
+async function inflateB64(b64){b64=b64.replace(/-/g,'+').replace(/_/g,'/');const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(bin);w.close();return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
+async function addFromLink(code){
+  history.replaceState(null,'',location.pathname+'#/songs');render();
+  let data;
+  try{
+    if(code.startsWith('d=')){const j=JSON.parse(await inflateB64(code.slice(2)));data={kind:'set',name:j.n,date:j.d,team:'',songs:j.s.map(a=>({title:a[0],artist:a[1],key:a[2],body:a[3],setKey:a[4]||'',flow:a[5]||''}))}}
+    else{const r=await fetch(API+'/api/s/'+encodeURIComponent(code.replace(/[^A-Za-z0-9]/g,'')));if(!r.ok)throw new Error(T('badLink'));data=await r.json()}
+  }catch(e){toast(e.message||T('badLink'),5000);return}
+  const songs=data.songs||[];if(!songs.length)return;
+  modal(`<h2>${T('addT')}</h2><p>${T('addP',songs.length)}</p>${data.team?`<p class="soft">${esc(T('sharedBy',data.team))}</p>`:''}
+    <ul class="pick">${songs.map((s,i)=>`<li><label><input type="checkbox" value="${i}" checked> <span>${esc(s.title)}</span> <small>${esc(s.artist||'')}</small> <b>${esc(s.setKey||s.key||'')}</b></label></li>`).join('')}</ul>
+    ${data.kind==='set'&&songs.length>1?`<label class="chk"><input type="checkbox" id="mkset" checked> ${T('addSet')}${data.name?' “'+esc(data.name)+'”':''}</label>`:''}
+    <p class="soft small">${T('termsResp')} <a href="/songs/terms/" target="_blank">${T('terms')}</a></p>
+    <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button><button class="btn" data-a="yes">${T('addBtn')}</button></div>`,{wide:true});
+  $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return}
+    const pick=$$('#dlg .pick input:checked').map(x=>songs[+x.value]);const items=[];
+    for(const x of pick){const id=uid();D.songs[id]={id,title:x.title||'',artist:x.artist||'',key:x.key||'',capo:+x.capo||0,tempo:'',time:'',tags:'',ccli:'',flow:x.flow||'',body:x.body||'',
+      notes:data.team?T('sharedBy',data.team):'',file:'',created:now()};touch('song',id);items.push({song:id,key:x.setKey&&x.setKey!==x.key?x.setKey:'',note:x.note||''})}
+    if($('#mkset')&&$('#mkset').checked&&items.length){const sid=uid();D.sets[sid]={id:sid,name:data.name||'',date:data.date||nextSunday(),items,updated:now()};touch('set',sid);closeModal();toast(T('addedN',items.length));go('#/set/'+sid);return}
+    closeModal();toast(T('addedN',items.length));render()};
+}
+/* ---------- reports ---------- */
+function reportDialog(kind,ref){
+  modal(`<h2>${T('reportT')}</h2><p>${T('reportP')}</p>
+    <label>${T('rReason')}<select id="rr"><option value="copyright">${T('rCopy')}</option><option value="wrong">${T('rWrong')}</option><option value="other">${T('rOther')}</option></select></label>
+    <label>${T('rDetails')}<textarea id="rd" rows="4" maxlength="3000"></textarea></label>
+    <label>${T('rContact')}<input id="rc" maxlength="200"></label>
+    <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button><button class="btn" data-a="yes">${T('rSend')}</button></div>`);
+  $('#dlg-in').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='no'){closeModal();return}
+    try{const r=await fetch(API+'/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,ref,reason:$('#rr').value,details:$('#rd').value,contact:$('#rc').value})});
+      if(!r.ok)throw 0;closeModal();toast(T('rSent'),4000)}catch(err){toast(T('syncErr'),4000)}};
 }
 async function drawQR(box,url){
   try{await loadScript('/register/qrcode.js');const q=qrcode(0,url.length>600?'L':'M');q.addData(url);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});box.firstElementChild.style.maxWidth='280px'}
@@ -1014,7 +1072,7 @@ async function viewTeam(v){
   if(!w.team){
     v.innerHTML=`<h2 class="vh">${T('teamT')}</h2><p class="lead">${T('teamP')}</p>
     <form class="card" id="mk"><h3>${T('makeTeam')}</h3><label>${T('teamName')}<input name="n" required placeholder="${esc(T('teamNameP'))}" maxlength="80"></label>
-      <label class="chk"><input type="checkbox" name="c" checked> ${T('copyMine')}</label><p><button class="btn">${T('makeTeam')}</button></p><p class="soft" id="mkst" aria-live="polite"></p></form>
+      <label class="chk"><input type="checkbox" name="c" checked> ${T('copyMine')}</label><p class="soft small">${T('termsAgree')} <a href="/songs/terms/" target="_blank">${T('terms')}</a>. ${T('termsResp')}</p><p><button class="btn">${T('makeTeam')}</button></p><p class="soft" id="mkst" aria-live="polite"></p></form>
     <form class="card" id="jn"><h3>${T('join')}</h3><p class="soft">${T('joinP')}</p><input name="l" placeholder="${SITE}/songs/#join=…"><p><button class="btn ghost">${T('joinBtn')}</button></p></form>
     <section class="card"><h3>${T('bkT')}</h3><p class="soft">${T('bkP')}</p><button class="btn ghost" data-act="bk">${T('backup')}</button></section>`;
     $('#mk').onsubmit=async e=>{e.preventDefault();const f=e.target;$('#mkst').textContent='…';
@@ -1039,6 +1097,7 @@ async function viewTeam(v){
   <section class="card"><h3>${T('bookT')}</h3><p class="soft">${T('bookP')}</p><div id="book"></div></section>
   <section class="card"><h3>${T('setLinks')}</h3><ul class="pick" id="shl"><li class="soft">…</li></ul></section>
   <section class="card"><h3>${T('bkT')}</h3><button class="btn ghost" data-act="bk">${T('backup')}</button></section>
+  ${CURATOR[CUR]?`<section class="card"><h3>⚑ ${T('reportsT')}</h3><ul class="pick" id="rpl"><li class="soft">…</li></ul></section>`:''}
   <section class="card"><button class="btn ghost danger" data-act="rekey">${T('rekey')}</button> <button class="btn ghost danger" data-act="leave">${T('leave')}</button></section>`;
   $('#syt').textContent=D.synced?T('synced',timeAgo(D.synced)):'';
   $('#tn').onchange=e=>{w.name=e.target.value;saveWSL();renderHeader();teamRename(e.target.value)};
@@ -1049,7 +1108,16 @@ async function viewTeam(v){
       $('#shl').innerHTML=sets.length?sets.map(s=>{const st=D.sets[s.ref];return `<li><span>${esc(st&&!st.deleted?(st.name||T('setName')):'—')}</span> <button class="btn sm ghost" data-act="copyurl" data-u="${SITE}/songs/live/#${s.sid}">${T('copy')}</button> <button class="btn sm ghost" data-act="revoke" data-s="${s.sid}">${T('revoke')}</button></li>`}).join(''):`<li class="soft">${T('noLinks')}</li>`;
     }catch(e){$('#shl').innerHTML=`<li class="soft">${esc(e.code===401?T('badLink'):T('syncErr'))}</li>`;$('#book').textContent=''}};
   loadShares();
+  const loadReports=async()=>{if(!$('#rpl'))return;try{const r=await api('/api/t/'+w.team.id+'/reports');
+    $('#rpl').innerHTML=r.reports.length?r.reports.map(x=>`<li class="rep"><b>${esc({copyright:T('rCopy'),wrong:T('rWrong'),other:T('rOther')}[x.reason]||x.reason)}</b> <small>${new Date(x.created).toLocaleString()}</small><br>
+      <span>${esc(x.details||'')}</span>${x.contact?`<br><small>${esc(x.contact)}</small>`:''}<div class="row">
+      ${x.kind==='lib'?`<a class="btn sm ghost" href="#/lib/${esc(x.ref)}">${T('openIt')}</a><button class="btn sm ghost danger" data-act="rmlib" data-r="${esc(x.ref)}">${T('rmLib')}</button>`:x.kind==='share'?`<a class="btn sm ghost" target="_blank" href="/songs/live/#${esc(x.ref)}">${T('openIt')}</a><button class="btn sm ghost danger" data-act="offlink" data-r="${esc(x.ref)}">${T('offLink')}</button>`:''}
+      <button class="btn sm" data-act="rdone" data-id="${x.id}">${T('rDone')}</button></div></li>`).join(''):`<li class="soft">${T('noReports')}</li>`}catch(e){$('#rpl').innerHTML=`<li class="soft">${T('syncErr')}</li>`}};
+  loadReports();
   v.onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+    if(a==='rmlib'){if(await ask(T('rmLib')+'?')){await api('/api/t/'+w.team.id+'/lib/'+b.dataset.r,{method:'DELETE'}).catch(()=>toast(T('syncErr')));LIB=null;toast('✓')}return}
+    if(a==='offlink'){if(await ask(T('offLink')+'?')){await api('/api/t/'+w.team.id+'/admin/shares/'+b.dataset.r,{method:'DELETE'}).catch(()=>toast(T('syncErr')));toast('✓')}return}
+    if(a==='rdone'){await api('/api/t/'+w.team.id+'/reports/'+b.dataset.id,{method:'DELETE'}).catch(()=>{});loadReports();return}
     if(a==='copy')copyText(link);if(a==='share')shareLink(link,w.name);if(a==='qr')drawQR($('#qrbox'),link);
     if(a==='sync'){await sync();$('#syt').textContent=syncState==='ok'?T('synced',timeAgo(D.synced)):(lastErr||T('syncErr'))}
     if(a==='copyurl')copyText(b.dataset.u);

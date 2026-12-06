@@ -49,6 +49,7 @@ main{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 30px}
 .search{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;margin:12px 0}
 .list{list-style:none;padding:0;margin:0}.list li{border-bottom:1px solid var(--line)}.list a{display:flex;gap:10px;padding:12px 2px;text-decoration:none}.list a span{flex:1;font-weight:600}.list small{color:var(--soft)}
 .back{display:inline-block;margin:12px 0 0;font-weight:600}
+.acts{text-align:center;padding:18px 10px 0}.abtn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none}
 footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}footer a{color:var(--soft)}
 .ad{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
 @media print{header .chips,.bar,footer{display:none}body{padding:0}}
@@ -64,16 +65,17 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}foot
   <button type="button" data-a="dk" aria-label="Dark mode" id="bdk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
   <button type="button" data-a="lang" id="blang">TL</button>
 </div>
-<footer><a href="/songs/" id="fl">Awitan: Lyrics &amp; Chords</a> · <a href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></footer>
+<div class="acts" id="acts" hidden><a class="abtn" id="addl" href="/songs/"></a></div>
+<footer><a href="/songs/" id="fl">Awitan: Lyrics &amp; Chords</a> · <a href="/songs/terms/" id="ft">Terms of Use</a> · <a href="/songs/#report=" id="rpt">Report a problem</a> · <a href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></footer>
 <script src="/songs/core.js"></script>
 <script>
 'use strict';
 const C=window.Chords,esc=C.esc,API=(window.SONGS_API||'https://songs-api.dunong.org');
 const $=s=>document.querySelector(s);
 const TX={en:{load:'Loading songs…',none:'This link is not working anymore. Ask your worship leader for a new link.',off:'No internet. Showing the songs saved on this phone.',offNone:'No internet, and these songs are not saved on this phone yet. Connect to the internet and open the link again.',
-  upd:'The songs were updated.',fol:'Following the worship leader',stop:'Stop following',fol2:'Follow the leader',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',lang:'TL',app:'Awitan'},
+  upd:'The songs were updated.',fol:'Following the worship leader',stop:'Stop following',fol2:'Follow the leader',add:'Add these songs to my Awitan',addOne:'Add this song to my Awitan',rep:'Report a problem',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',lang:'TL',app:'Awitan'},
  tl:{load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
-  upd:'Na-update ang songs.',fol:'Sinusundan ang worship leader',stop:'Huwag nang sundan',fol2:'Sundan ang leader',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',lang:'EN',app:'Awitan'}};
+  upd:'Na-update ang songs.',fol:'Sinusundan ang worship leader',stop:'Huwag nang sundan',fol2:'Sundan ang leader',add:'Idagdag ang songs na ito sa Awitan ko',addOne:'Idagdag ang song na ito sa Awitan ko',rep:'Mag-report ng problema',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',lang:'EN',app:'Awitan'}};
 let P={fs:22,chords:false,theme:'',lang:''};try{Object.assign(P,JSON.parse(localStorage.getItem('songs-live')||'{}'))}catch(e){}
 if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
 const T=(k,...a)=>{const v=TX[P.lang][k];return typeof v==='function'?v(...a):v};
@@ -91,6 +93,9 @@ function draw(){
   $('#h1').textContent=d.name||d.team||T('app');
   let dt='';if(d.date){try{dt=new Date(d.date+'T00:00').toLocaleDateString(P.lang==='tl'?'fil-PH':'en-PH',{weekday:'long',month:'long',day:'numeric'})}catch(e){dt=d.date}}
   $('#hp').textContent=[d.kind==='set'&&d.team?d.team:'',dt,T('songs',d.songs.length)].filter(Boolean).join(' · ');
+  const hash=location.hash.slice(1);
+  $('#acts').hidden=d.kind==='book'&&view==null;$('#addl').textContent=d.songs.length===1?T('addOne'):T('add');$('#addl').href='/songs/#add='+(hash.startsWith('d=')?hash:SID);
+  $('#ft').textContent=T('terms');$('#rpt').textContent=T('rep');$('#rpt').href='/songs/#report='+(SID||'');$('#rpt').hidden=!SID;
   if(d.kind==='book'&&view==null){
     $('#chips').innerHTML='';
     $('#m').innerHTML=`<input class="search" id="q" type="search" placeholder="${T('search')}" aria-label="${T('search')}"><ul class="list" id="L"></ul>`;
@@ -100,7 +105,7 @@ function draw(){
     return;
   }
   if(d.kind==='book'){$('#chips').innerHTML='';$('#m').innerHTML=`<a href="#" class="back" id="bk">${T('back')}</a>`+songHTML(d.songs[view],0);$('#bk').onclick=e=>{e.preventDefault();view=null;draw()};return}
-  $('#chips').innerHTML=d.songs.map((s,i)=>`<a href="#s${i}" data-j="${i}">${i+1}. ${esc(s.title)}</a>`).join('');
+  $('#chips').innerHTML=d.songs.length<2?'':d.songs.map((s,i)=>`<a href="#s${i}" data-j="${i}">${i+1}. ${esc(s.title)}</a>`).join('');
   $('#m').innerHTML=d.songs.map(songHTML).join('');
 }
 document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){e.preventDefault();const el=document.getElementById('s'+j.dataset.j);el&&el.scrollIntoView({behavior:'smooth'})}});

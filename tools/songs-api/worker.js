@@ -7,7 +7,7 @@
      POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info
      POST   /api/t/:id/rekey                                  -> {key}          new team link (old one stops working)
      GET    /api/t/:id/shares                                 -> {shares}
-     POST   /api/t/:id/shares               {kind, ref}       -> {sid}          kind: "set" (one setlist) or "book" (all songs)
+     POST   /api/t/:id/shares               {kind, ref}       -> {sid}          kind: "set" (one setlist), "song" (one song) or "book" (all songs)
      DELETE /api/t/:id/shares/:sid
      PUT    /api/t/:id/f/:fid/:part         raw bytes                           PDF pieces (up to 1.5 MB each)
      GET    /api/t/:id/f/:fid/:part
@@ -19,6 +19,10 @@
      GET    /api/t/:id/lib                                    -> {curator}      can this team publish?
      POST   /api/t/:id/lib                  {song, rights, lang}               publish or update (curator teams only)
      DELETE /api/t/:id/lib/:sid                                                remove from the library
+     POST   /api/report                     {kind, ref, reason, details, contact}   anyone: report a song or link (e.g. a copyright owner)
+     GET    /api/t/:id/reports                                -> {reports}      curator teams only
+     DELETE /api/t/:id/reports/:rid                                            curator: mark a report done
+     DELETE /api/t/:id/admin/shares/:sid                                       curator: turn off any shared link
      GET    /api/gdoc?id=DOCID                                -> .docx bytes    a Google Doc shared as "anyone with the link"
    Curators: set the Worker variable CURATOR_TEAMS to one or more team IDs (comma between them).
    Library rights: pd (public domain), own (the church's own song), permission (the writer allows it), details (no lyrics kept).
@@ -36,6 +40,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS files (team TEXT NOT NULL, fid TEXT NOT NULL, part INTEGER NOT NULL, data BLOB, PRIMARY KEY (team, fid, part))`,
   `CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL, day TEXT NOT NULL, n INTEGER, PRIMARY KEY (ip, day))`,
   `CREATE TABLE IF NOT EXISTS live (sid TEXT PRIMARY KEY, state TEXT, v INTEGER NOT NULL, updated INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, ref TEXT, reason TEXT, details TEXT, contact TEXT, ip TEXT, created INTEGER)`,
   `CREATE TABLE IF NOT EXISTS lib (id TEXT PRIMARY KEY, data TEXT NOT NULL, rights TEXT NOT NULL, team TEXT, added INTEGER, updated INTEGER)`
 ];
 let ready = false;
@@ -123,6 +128,21 @@ export default {
         return new Response(buf, { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ...cors(req) } });
       }
 
+      /* reports from anyone, such as a copyright owner asking for a song to be taken down */
+      if (p[1] === 'report' && req.method === 'POST') {
+        const ip = req.headers.get('CF-Connecting-IP') || 'x', day = new Date().toISOString().slice(0, 10);
+        const r = await db.prepare('SELECT n FROM rate WHERE ip = ? AND day = ?').bind('r:' + ip, day).first();
+        if (r && r.n >= 30) return fail(req, 'Too many reports today.', 429);
+        const b = await req.json().catch(() => ({}));
+        const kind = ['lib', 'share'].includes(b.kind) ? b.kind : 'other';
+        await db.batch([
+          db.prepare('INSERT INTO reports (kind, ref, reason, details, contact, ip, created) VALUES (?, ?, ?, ?, ?, ?, ?)')
+            .bind(kind, String(b.ref || '').slice(0, 60), String(b.reason || '').slice(0, 40), String(b.details || '').slice(0, 3000), String(b.contact || '').slice(0, 200), ip, Date.now()),
+          db.prepare('INSERT INTO rate (ip, day, n) VALUES (?, ?, 1) ON CONFLICT(ip, day) DO UPDATE SET n = n + 1').bind('r:' + ip, day)
+        ]);
+        return json(req, { ok: true });
+      }
+
       /* the public Awitan Library */
       if (p[1] === 'lib' && req.method === 'GET') {
         const cache = { 'Cache-Control': 'public, max-age=60' };
@@ -172,6 +192,12 @@ export default {
           }
           const list = (sd.items || []).filter(i => songs[i.song]).map(i => ({ ...songs[i.song], setKey: i.key || '', note: i.note || '' }));
           return json(req, { kind: 'set', team: team ? team.name : '', name: sd.name || '', date: sd.date || '', songs: list, updated: set.updated, live: await liveState(db, p[2]) }, 200, cache);
+        }
+        if (sh.kind === 'song') {
+          const r = await db.prepare("SELECT data, updated FROM items WHERE team = ? AND kind = 'song' AND id = ? AND deleted = 0").bind(sh.team, sh.ref).first();
+          if (!r) return fail(req, 'not found', 404);
+          const sg = pick(JSON.parse(r.data));
+          return json(req, { kind: 'song', team: team ? team.name : '', name: sg.title, songs: [sg], updated: r.updated }, 200, cache);
         }
         const rs = await db.prepare("SELECT data, updated FROM items WHERE team = ? AND kind = 'song' AND deleted = 0").bind(sh.team).all();
         let up = 0; const list = rs.results.map(r => { up = Math.max(up, r.updated); return pick(JSON.parse(r.data)); })
@@ -250,6 +276,22 @@ export default {
           }
         }
 
+        if (p[3] === 'reports' || p[3] === 'admin') {
+          if (!isCurator(env, id)) return fail(req, 'curator only', 403);
+          if (p[3] === 'reports' && req.method === 'GET') {
+            const rs = await db.prepare('SELECT id, kind, ref, reason, details, contact, created FROM reports ORDER BY created DESC LIMIT 200').all();
+            return json(req, { reports: rs.results });
+          }
+          if (p[3] === 'reports' && req.method === 'DELETE' && p[4]) {
+            await db.prepare('DELETE FROM reports WHERE id = ?').bind(+p[4]).run();
+            return json(req, { ok: true });
+          }
+          if (p[3] === 'admin' && p[4] === 'shares' && p[5] && req.method === 'DELETE') {
+            await db.batch([db.prepare('DELETE FROM shares WHERE sid = ?').bind(p[5]), db.prepare('DELETE FROM live WHERE sid = ?').bind(p[5])]);
+            return json(req, { ok: true });
+          }
+        }
+
         if (p[3] === 'rekey' && req.method === 'POST') {
           const key = rid(22);
           await db.prepare('UPDATE teams SET keyhash = ? WHERE id = ?').bind(await sha(key), id).run();
@@ -263,7 +305,7 @@ export default {
           }
           if (req.method === 'POST' && p.length === 4) {
             const b = await req.json().catch(() => ({}));
-            const kind = b.kind === 'book' ? 'book' : 'set', ref = kind === 'set' ? String(b.ref || '').slice(0, 40) : '';
+            const kind = ['book', 'song'].includes(b.kind) ? b.kind : 'set', ref = kind === 'book' ? '' : String(b.ref || '').slice(0, 40);
             const ex = await db.prepare('SELECT sid FROM shares WHERE team = ? AND kind = ? AND ref = ?').bind(id, kind, ref).first();
             if (ex) return json(req, { sid: ex.sid });
             const sid = rid(9);
