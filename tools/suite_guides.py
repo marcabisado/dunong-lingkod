@@ -7,6 +7,7 @@ import team_guides as G
 page=G.page
 
 VERSION='1.0'
+FB='https://www.facebook.com/share/193kXb8V5a/'  # Dunong Facebook page (feedback and problem reports)
 U=lambda t:f'<span class="ui">{t}</span>'
 
 def links(EN):
@@ -23,7 +24,8 @@ def links(EN):
 def cta(EN,app='suite'):
     A={'suite':('/songs/','Open Awitan ›','Buksan ang Awitan ›'),'presenter':('/presenter/','Open Awitan Presenter ›','Buksan ang Awitan Presenter ›'),'pangaral':('/sermon-slides/','Open Pangaral ›','Buksan ang Pangaral ›')}[app]
     t='Free, with no sign-up and no password to remember.' if EN else 'Libre, walang sign-up at walang password na kailangang tandaan.'
-    return lambda s,E:f'<div class="cta"><p>{t}</p><a class="btn" href="{A[0]}">{A[1] if EN else A[2]}</a></div>'+links(EN)
+    fb=('Found a problem, or have an idea? <a href="'+FB+'" target="_blank" rel="noopener">Message us on Facebook</a>. Please include the version number (now '+VERSION+'), the app, and your phone or computer.') if EN else ('May napansing problema, o may mungkahi? <a href="'+FB+'" target="_blank" rel="noopener">Mag-message sa amin sa Facebook</a>. Pakisama ang version number (ngayon ay '+VERSION+'), ang app, at ang phone o computer mo.')
+    return lambda s,E:f'<div class="cta"><p>{t}</p><a class="btn" href="{A[0]}">{A[1] if EN else A[2]}</a></div>'+f'<p class="note">💬 {fb}</p>'+links(EN)
 def toc(groups):return [(gid,gh) for gh,gid,_ in groups]
 
 APPS_EN='''<div class="feat">
@@ -193,6 +195,8 @@ NEW_EN=f'''
 </ul>
 <h2 id="numbers">How the versions are numbered</h2>
 <p><b>1.0</b> is this first release. Bug fixes and small improvements will be <b>1.1, 1.2</b> and so on. Big changes, like a new way the apps work together, will be <b>2.0</b>. The apps update by themselves: reload the page to get the newest version. If something looks wrong, please mention the version number when you report it.</p>
+<h2 id="report">Report a problem or share an idea</h2>
+<p><a href="{FB}" target="_blank" rel="noopener">Message us on Facebook</a>. Tell us the version number, which app you were using (Awitan, Awitan Presenter or Pangaral), your phone or computer and browser, and what happened. A screenshot helps a lot. Fixes come in the next version.</p>
 '''
 NEW_FIL=f'''
 <p>Ang Worship Service Suite ay ang <b>Awitan</b>, <b>Awitan Presenter</b> at <b>Pangaral</b>. Iisa ang version number ng tatlong app, dahil madalas na naaapektuhan ng pagbabago sa isa ang iba pa. Para malaman ang version ninyo, tingnan ang ibaba ng page ng bawat app o ang help nito.</p>
@@ -233,6 +237,8 @@ NEW_FIL=f'''
 </ul>
 <h2 id="numbers">Paano binibilang ang versions</h2>
 <p>Ang <b>1.0</b> ang unang release na ito. Ang bug fixes at maliliit na improvements ay magiging <b>1.1, 1.2</b> at iba pa. Ang malalaking pagbabago, gaya ng bagong paraan ng pagtutulungan ng apps, ay magiging <b>2.0</b>. Kusang nag-a-update ang apps: i-reload lang ang page para makuha ang pinakabagong version. Kapag may napansing mali, pakibanggit ang version number sa pag-report.</p>
+<h2 id="report">Mag-report ng problema o magbigay ng mungkahi</h2>
+<p><a href="{FB}" target="_blank" rel="noopener">Mag-message sa amin sa Facebook</a>. Sabihin ang version number, aling app ang gamit mo (Awitan, Awitan Presenter o Pangaral), ang phone o computer at browser mo, at kung ano ang nangyari. Malaking tulong ang screenshot. Lalabas ang ayos sa susunod na version.</p>
 '''
 page('whats-new',
  'Ano ang Bago sa Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
@@ -240,7 +246,7 @@ page('whats-new',
  'Ano ang bago',
  'Ang nagbago sa bawat version ng Awitan, Awitan Presenter at Pangaral.',
  'Worship Service Suite · Version '+VERSION,
- [('v1-0','Version 1.0'),('numbers','Paano binibilang ang versions')],
+ [('v1-0','Version 1.0'),('numbers','Paano binibilang ang versions'),('report','Mag-report ng problema')],
  NEW_FIL,None,lang='fil',ser=cta(False))
 page('whats-new',
  'What\'s New in the Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
@@ -248,7 +254,7 @@ page('whats-new',
  'What’s new',
  'What changed in each version of Awitan, Awitan Presenter and Pangaral.',
  'Worship Service Suite · Version '+VERSION,
- [('v1-0','Version 1.0'),('numbers','How versions are numbered')],
+ [('v1-0','Version 1.0'),('numbers','How versions are numbered'),('report','Report a problem')],
  NEW_EN,None,lang='en',ser=cta(True))
 
 # ======================= 3. Awitan Presenter FAQ =======================
