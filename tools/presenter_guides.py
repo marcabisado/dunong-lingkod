@@ -222,7 +222,7 @@ page('awitan-presenter',
  'Lyrics sa TV, live mula sa lineup ng Awitan',
  'Inihahanda ng song leader ang lineup. Nagpe-present ang media volunteer. Hindi na kailangang magpasahan ng file.',
  'Gabay · Awitan Team · Bahagi 6',
- [('kilala','Pamilyar ba ito?'),('paano','Paano ito gumagana'),('tungkulin','Sino ang gagawa ng ano'),('kabit','Ikabit ang Presenter sa team'),('linggo','Isang Linggo, hakbang-hakbang'),('live','Pagbabago habang nagse-service'),('dagdag','Iba pang magagawa'),('faq','FAQ')],
+ [('kilala','Pamilyar ba ito?'),('paano','Paano ito gumagana'),('tungkulin','Sino ang gagawa ng ano'),('kabit','Ikabit ang Presenter sa team'),('linggo','Isang Linggo, hakbang-hakbang'),('live','Pagbabago habang nagse-service'),('sermon','Sermon slides sa lineup'),('dagdag','Iba pang magagawa'),('faq','FAQ')],
  f'''<h2 id="kilala">Pamilyar ba ito?</h2>
 <p class="story">Linggo ng umaga, alas-otso. Nasa media table ang volunteer, hawak ang PowerPoint na ginawa noong Sabado. Biglang nag-message ang song leader: “Pinalitan ko ang song number 2, at nag-add tayo ng isa pagkatapos ng offering.” Kailangang hanapin ang lyrics, i-type sa bagong slide, at sana walang typo. Sampung minuto na lang bago ang worship.</p>
 <p>Ito ang inaayos ng <b>Awitan Presenter</b>. Ang lineup sa TV ay ang mismong lineup sa <a href="/songs/">Awitan</a> ng worship team. Kapag may binago ang song leader sa phone niya, lalabas ito sa laptop ng media sa loob ng ilang segundo, handa nang ilabas sa TV.</p>
@@ -266,11 +266,21 @@ page('awitan-presenter',
 <p>Napansin ng song leader na mali ang isang salita sa chorus? Aayusin niya ito sa Awitan at ise-save. Sa loob ng ilang segundo, magbabago ang slide, <b>kahit nasa TV na ito</b>, at mananatili ang TV sa parehong bahagi ng kanta. May lalabas na maliit na notice sa laptop ng media: “Updated from Awitan”.</p>
 <p>Kapag inilipat ang order o nagdagdag ng kanta, magbabago rin ang lineup sa Presenter. Hindi nito gagalawin ang nasa TV hanggang i-click ng media ang susunod.</p>
 
+<h2 id="sermon">Sermon slides sa parehong lineup</h2>
+<p>Gagawin ng pastor ang sermon slides sa <a href="/sermon-slides/">Sermon Verse Slides</a>: i-upload ang Word file, at magiging slide ang bawat Bible verse at naka-bold na main point. Pagkatapos, i-tap ang <b>Ipadala sa Awitan Presenter</b>, piliin ang team at lineup (halimbawa “Linggo 9 AM”), at i-tap ang <b>Ipadala sa lineup</b>.</p>
+<p>Lalabas ang sermon sa lineup bilang isang item, “📖” at ang pamagat nito, kasama ng songs. Ilipat ito sa Awitan sa tamang puwesto, halimbawa pagkatapos ng worship songs. Sa Presenter, i-click ito gaya ng kanta: lalabas ang slides sa TV kung paano ito ginawa ng pastor, pareho ang kulay, letra at pagkakahati ng verses, at gagana ang clicker. Pagkatapos ng huling sermon slide, susunod na ang kasunod na item sa lineup.</p>
+<p>Kung may inayos ang pastor bago mag-service, ipadala lang ulit. Papalitan nito ang slides sa parehong puwesto, at lalabas ang bago sa Presenter sa loob ng ilang segundo. Iisang laptop lang ang gamit? Sa Sermon Verse Slides, i-tap na lang ang <b>Buksan sa Presenter sa computer na ito</b>; lalabas din ang slides sa “Iba pa › Sermon slides”.</p>
+<p>Sinimulan ang slides sa ibang phone o computer? Sa pagpapadala, makikita ng Sermon Verse Slides na may sermon slides na ang lineup at itatanong kung <b>papalitan</b> ito, kaya iisang sermon pa rin ang nasa puwesto nito. Magtatanong din ito kapag bagong sermon (bagong file, o pagkatapos ng <b>Clear</b>), kaya hindi mababago nang di-sinasadya ang slides noong nakaraang linggo.</p>
+<p>Gusto mong kapareho ng songs ang itsura ng sermon? Sa Presenter, buksan ang <b>Itsura › Sermon slides › Kapareho ng itsura ng songs</b>. Kapag <b>Ibaba (livestream)</b>, laging itsura ng songs ang gamit ng sermon slides, kaya nasa ibaba ang mga salita, sa ibabaw ng kuha ng camera.</p>
+<p>Cell group na phones lang ang gamit? Lalabas din sa phones ang sermon: sa <b>Simulan ang worship</b> ng Awitan, nasa pagitan ito ng songs bilang madaling basahing text kasama ang verses, at kasama rin ito sa lineup link mula sa <b>Ipadala sa grupo</b> at sa <b>Kopyahin bilang text para sa Messenger</b>. Kapag naka-on ang <b>Sumunod ang phones</b>, iha-highlight ng phones ang slide na nasa TV.</p>
+<p class="note">Para maipadala sa lineup, kailangan ang na-update na Awitan team server (Disyembre 6, 2026). Ang nag-set up nito ang magpe-paste ng bagong <code>worker.js</code> nang isang beses, gaya ng dati.</p>
+
 <h2 id="dagdag">Iba pang magagawa</h2>
 <div class="feat">
 <div><span class="i">🎸</span><b>Stage screen</b><p>Para sa singers at band: chords sa key ng lineup, ang susunod na bahagi, orasan, at message mula sa media gaya ng “Ulitin ang chorus”.</p></div>
 <div><span class="i">📱</span><b>Phones follow</b><p>I-check ang Phones follow, at lahat ng nagbukas ng lineup link mula sa Awitan ay makikita sa phone kung aling bahagi ang nasa TV.</p></div>
 <div><span class="i">📖</span><b>Bible verses</b><p>I-type ang Juan 3:16 o John 3:16-18. May KJV, Berean Standard Bible at Ang Biblia 1905.</p></div>
+<div><span class="i">🗒</span><b>Sermon slides</b><p>Nasa lineup kasama ng songs ang slides mula sa Sermon Verse Slides, at lumalabas ito kung paano ito ginawa ng pastor.</p></div>
 <div><span class="i">⏱</span><b>Countdown at notices</b><p>Countdown bago ang service, announcement slides, pictures, at text na tumatakbo sa ibaba ng screen.</p></div>
 </div>
 {CTA.format('Libre at walang sign-up. Gamitin kasama ang team library ninyo sa Awitan.')}''',
@@ -286,7 +296,7 @@ page('awitan-presenter',
  'Lyrics on the TV, live from the Awitan lineup',
  'The song leader prepares the lineup. The media volunteer presents. No more passing files around.',
  'Guide · Awitan Team · Part 6',
- [('familiar','Sound familiar?'),('how','How it works'),('roles','Who does what'),('connect','Connect the Presenter to the team'),('sunday','One Sunday, step by step'),('live','Changes during the service'),('more','What else it does'),('faq','FAQ')],
+ [('familiar','Sound familiar?'),('how','How it works'),('roles','Who does what'),('connect','Connect the Presenter to the team'),('sunday','One Sunday, step by step'),('live','Changes during the service'),('sermon','Sermon slides in the lineup'),('more','What else it does'),('faq','FAQ')],
  f'''<h2 id="familiar">Sound familiar?</h2>
 <p class="story">Sunday, 8 a.m. The media volunteer sits at the media table with the PowerPoint made on Saturday. Then the song leader messages: “I changed song number 2, and we're adding one after the offering.” Now someone has to find the lyrics, type a new slide and hope there are no typos. Ten minutes to go before worship.</p>
 <p>That is what <b>Awitan Presenter</b> fixes. The lineup on the TV is the worship team's own lineup in <a href="/songs/">Awitan</a>. When the song leader changes something on a phone, it shows up on the media laptop within seconds, ready to put on the TV.</p>
@@ -330,11 +340,21 @@ page('awitan-presenter',
 <p>The song leader spots a wrong word in the chorus? Fix it in Awitan and save. Within seconds the slide changes, <b>even if it is already on the TV</b>, and the TV stays on the same part of the song. A small notice appears on the media laptop: “Updated from Awitan”.</p>
 <p>When the order changes or a song is added, the Presenter's lineup changes too. It does not touch what is on the TV until the media volunteer moves on.</p>
 
+<h2 id="sermon">Sermon slides in the same lineup</h2>
+<p>The pastor makes the sermon slides in <a href="/sermon-slides/">Sermon Verse Slides</a>: upload the Word file, and every Bible verse and bold main point becomes a slide. Then tap <b>Send to Awitan Presenter</b>, pick the team and the lineup (for example “Sunday 9 AM”), and tap <b>Send to the lineup</b>.</p>
+<p>The sermon appears in the lineup as one item, “📖” and its title, between the songs. Move it in Awitan to where it belongs, for example after the worship set. In the Presenter, click it like a song: the slides show on the TV exactly as the pastor made them, with the same colors, letters and verse splits, and the clicker moves through them. After the last sermon slide, the next item in the lineup comes up.</p>
+<p>If the pastor fixes something before the service, sending again replaces the slides in the same place, and the Presenter shows the new ones within seconds. One laptop for everything? In Sermon Verse Slides, tap <b>Open in Presenter on this computer</b> instead; the slides also appear under “More › Sermon slides”.</p>
+<p>Started the slides on another phone or computer? When you send, Sermon Verse Slides sees that the lineup already has sermon slides and asks whether to <b>replace</b> them, so the lineup keeps one sermon in its place. A new sermon (a new file, or after <b>Clear</b>) asks too, so last week’s slides are never changed by mistake.</p>
+<p>Want the sermon to look like the songs? In the Presenter, open <b>Look › Sermon slides › Same look as the songs</b>. With <b>Bottom (livestream)</b>, sermon slides always use the songs’ look, so the words sit low over the camera picture.</p>
+<p>Cell group with phones only? The sermon shows on the phones too: in Awitan’s <b>Start worship</b> it comes between the songs as easy-to-read text with the verses, and it is in the lineup link from <b>Send to group</b> and in <b>Copy as text for Messenger</b>. When <b>Phones follow</b> is on, the phones highlight the slide that is on the TV.</p>
+<p class="note">Sending to a lineup needs the updated Awitan team server (December 6, 2026). Whoever set it up pastes the new <code>worker.js</code> once, the same way as before.</p>
+
 <h2 id="more">What else it does</h2>
 <div class="feat">
 <div><span class="i">🎸</span><b>Stage screen</b><p>For singers and band: chords in the lineup's key, the next part, a clock and messages from the media table like “Repeat chorus”.</p></div>
 <div><span class="i">📱</span><b>Phones follow</b><p>Tick Phones follow, and everyone who opened the lineup link from Awitan sees on their phone which part is on the TV.</p></div>
 <div><span class="i">📖</span><b>Bible verses</b><p>Type John 3:16 or Juan 3:16-18. KJV, Berean Standard Bible and Ang Biblia 1905 are built in.</p></div>
+<div><span class="i">🗒</span><b>Sermon slides</b><p>Slides from Sermon Verse Slides sit in the lineup with the songs and show exactly as the pastor made them.</p></div>
 <div><span class="i">⏱</span><b>Countdown and notices</b><p>A countdown before the service, announcement slides, pictures, and text that scrolls along the bottom of the screen.</p></div>
 </div>
 {CTAE.format('Free with no sign-up. Use it with your team library in Awitan.')}''',

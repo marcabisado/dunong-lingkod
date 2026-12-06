@@ -22,7 +22,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  body:'Lyrics and chords',bodyH:'Write the chords on the line above the words, each chord right over the syllable where it is played. Write part names on their own line: Verse 1, Chorus, Bridge. You can paste a song with chords above the words as it is.',
  preview:'Preview',save:'Save',saveNext:'Save and next',skipOne:'Skip this song',saveAll:n=>'Save all '+n,cancelAll:'Cancel all',cancelAllQ:n=>'Stop importing? The '+n+' songs not yet saved will be left out.',savedN:n=>n+' songs saved',cancel:'Cancel',section:'Section',insChord:'Chord',fixChords:'Place chords from the line above',transpAll:'Change the key of the chords',
  attach:'Attach a PDF',replacePdf:'Replace PDF',removePdf:'Remove PDF',newSet:'New lineup',noSets:'No lineups yet. Make one for this Sunday or your next cell group.',
- deckItem:'Sermon slides',deckSub:n=>n+' slides from Sermon Verse Slides',setName:'Lineup name',date:'Date',addSongs:'Add songs',play:'Start worship',share:'Send to group',copyText:'Copy as text for Messenger',moveUp:'Move up',moveDown:'Move down',remove:'Remove',
+ deckItem:'Sermon slides',deckSub:n=>n+' slides from Sermon Verse Slides',itemOf:(i,n)=>i+' of '+n,deckWait:'These sermon slides are still on their way to this phone. Check the internet; they show up here by themselves.',deckMsgr:'SERMON',setName:'Lineup name',date:'Date',addSongs:'Add songs',play:'Start worship',share:'Send to group',copyText:'Copy as text for Messenger',moveUp:'Move up',moveDown:'Move down',remove:'Remove',
  pick:'Choose songs',done:'Done',songOf:(i,n)=>'Song '+i+' of '+n,prev:'Previous',next:'Next',fit:'Fit to screen',
  impT:'Add songs from files',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) from SongBook Pro, OnSong or other apps, text files, or a backup from this app. The lyrics and chords are read for you and placed in the editor so you can check them.',
  choose:'Choose files',drop:'or drop files here',pasteT:'Paste a song',pasteP:'Copy a song from a website, Word or Messenger (chords above the lyrics are fine) and paste it here.',readPaste:'Read pasted song',
@@ -105,7 +105,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  body:'Lyrics at chords',bodyH:'Isulat ang chords sa linya sa itaas ng mga salita, ang bawat chord ay nasa tapat mismo ng pantig kung saan ito tinutugtog. Isulat ang pangalan ng bahagi sa sariling linya: Verse 1, Chorus, Bridge. Puwedeng i-paste nang diretso ang song na nasa itaas ng mga salita ang chords.',
  preview:'Preview',save:'I-save',saveNext:'I-save at susunod',skipOne:'Laktawan ang song na ito',saveAll:n=>'I-save lahat ('+n+')',cancelAll:'Kanselahin lahat',cancelAllQ:n=>'Ihinto ang pag-import? Hindi isasama ang '+n+' song na hindi pa na-save.',savedN:n=>'Na-save ang '+n+' song',cancel:'Kanselahin',section:'Section',insChord:'Chord',fixChords:'Ilipat ang chords mula sa linya sa itaas',transpAll:'Palitan ang key ng chords',
  attach:'Mag-attach ng PDF',replacePdf:'Palitan ang PDF',removePdf:'Alisin ang PDF',newSet:'Bagong lineup',noSets:'Wala pang lineup. Gumawa para sa Linggo o sa susunod na cell group.',
- deckItem:'Sermon slides',deckSub:n=>n+' slides mula sa Sermon Verse Slides',setName:'Pangalan ng lineup',date:'Petsa',addSongs:'Magdagdag ng songs',play:'Simulan ang worship',share:'Ipadala sa grupo',copyText:'Kopyahin bilang text para sa Messenger',moveUp:'Itaas',moveDown:'Ibaba',remove:'Alisin',
+ deckItem:'Sermon slides',deckSub:n=>n+' slides mula sa Sermon Verse Slides',itemOf:(i,n)=>i+' sa '+n,deckWait:'Papunta pa sa phone na ito ang sermon slides. Tingnan ang internet; kusa itong lalabas dito.',deckMsgr:'SERMON',setName:'Pangalan ng lineup',date:'Petsa',addSongs:'Magdagdag ng songs',play:'Simulan ang worship',share:'Ipadala sa grupo',copyText:'Kopyahin bilang text para sa Messenger',moveUp:'Itaas',moveDown:'Ibaba',remove:'Alisin',
  pick:'Pumili ng songs',done:'Tapos na',songOf:(i,n)=>'Song '+i+' sa '+n,prev:'Nakaraan',next:'Susunod',fit:'Ipagkasya sa screen',
  impT:'Magdagdag ng songs mula sa file',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) mula sa SongBook Pro, OnSong o ibang app, text files, o backup mula sa app na ito. Kusang babasahin ang lyrics at chords at ilalagay sa editor para ma-check mo.',
  choose:'Pumili ng files',drop:'o i-drop ang files dito',pasteT:'Mag-paste ng song',pasteP:'Kopyahin ang song mula sa website, Word o Messenger (puwede ang chords sa itaas ng lyrics) at i-paste dito.',readPaste:'Basahin ang na-paste na song',
@@ -376,14 +376,18 @@ const wsName=w=>w.id==='local'?T('local'):(w.name||'Team');
 async function loadWS(){
   if(D&&D._ws)await idb.put('data',D._ws,D).catch(()=>{});
   const id=CUR;
-  const nd=await idb.get('data',id).catch(()=>null)||{songs:{},sets:{},files:{},groups:{},cursor:0,dirty:{},synced:0};
+  const nd=await idb.get('data',id).catch(()=>null)||{songs:{},sets:{},files:{},groups:{},decks:{},cursor:0,dirty:{},synced:0,deckPull:1};
   nd._ws=id;D=nd;
-  for(const k of ['songs','sets','files','groups','dirty'])D[k]=D[k]||{};
+  for(const k of ['songs','sets','files','groups','decks','dirty'])D[k]=D[k]||{};
+  /* sermon slides used to be skipped here: get the team's items once more so the ones already sent show up */
+  if(!D.deckPull){D.deckPull=1;if(id!=='local')D.cursor=0}
   if(CUR==='local'&&!localStorage.getItem('songs-seeded')){seed();localStorage.setItem('songs-seeded','1');persist()}
 }
 const persist=debounce(()=>{if(D)idb.put('data',D._ws,D).catch(e=>console.warn(e))},300);
 function persistNow(){return D?idb.put('data',D._ws,D):Promise.resolve()}
-const collOf=kind=>kind==='song'?D.songs:kind==='set'?D.sets:kind==='grp'?D.groups:kind==='file'?D.files:null;
+const collOf=kind=>kind==='song'?D.songs:kind==='set'?D.sets:kind==='grp'?D.groups:kind==='file'?D.files:kind==='deck'?D.decks:null;
+/* sermon slides kept for reading on the phone: no background picture, and only what the reading view needs */
+const slimDeck=d=>d?{id:d.id,title:d.title||'',spk:d.spk||'',date:d.date||'',slides:d.slides||[],deleted:d.deleted}:d;
 /* ---------- who may change what: editor link (admin), worship team link (team), small group link (group) ---------- */
 const ROLE=()=>{const w=wsMeta();return w&&w.team&&w.team.role||'admin'};
 const MYGRP=()=>{const w=wsMeta();return w&&w.team&&w.team.grp||''};
@@ -508,6 +512,7 @@ async function sync(){
         if(loc&&loc.updated>it.updated)continue;
         if(loc&&loc.updated===it.updated&&!!loc.deleted===!!it.deleted)continue;
         if(it.deleted)coll[it.id]={...(it.data||{}),id:it.id,deleted:true,deletedAt:(it.data&&it.data.deletedAt)||it.updated,updated:it.updated};
+        else if(it.kind==='deck')coll[it.id]={...slimDeck(it.data||{}),id:it.id,updated:it.updated};
         else{const keep=loc&&loc.up;coll[it.id]={...it.data,updated:it.updated};if(it.kind==='file'){coll[it.id].up=true}if(keep)coll[it.id].up=true}
         delete D.dirty[it.kind+':'+it.id];changed=true;
       }
@@ -939,9 +944,8 @@ function viewSet(v,id){
   const draw=()=>{
     /* sermon decks sent from Sermon Verse Slides stay in the lineup between the songs */
     const items=(S.items||[]).filter(i=>i.deck||D.songs[i.song]&&!D.songs[i.song].deleted);
-    const songIdx=[];let sn=0;items.forEach((it,i)=>{songIdx[i]=it.deck?-1:sn++});const nSongs=sn;
     v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/sets">‹ ${T('sets')}</a><div class="sp"></div>
-      <button class="btn ghost sm" data-act="tv" title="${esc(T('tvTip'))}"${items.length?'':' disabled'}>📺 ${T('tvBtn')}</button>      <button class="btn sm" data-act="play"${nSongs?'':' disabled'}>▶ ${T('play')}</button>
+      <button class="btn ghost sm" data-act="tv" title="${esc(T('tvTip'))}"${items.length?'':' disabled'}>📺 ${T('tvBtn')}</button>      <button class="btn sm" data-act="play"${items.length?'':' disabled'}>▶ ${T('play')}</button>
       <details class="menu"><summary class="btn ghost sm" aria-label="More">⋯</summary><div class="mnu">
         <button data-act="text">${T('copyText')}</button>${ro?'':`<button data-act="dup">${T('dup')}</button><button data-act="del" class="danger">${T('del')}</button>`}</div></details></div>
     ${ro?`<p class="impnote">🔒 ${T('lockedSet')}</p>`:''}
@@ -949,7 +953,7 @@ function viewSet(v,id){
       ${wsMeta().team&&canAdmin()&&groups.length?`<label>${T('lineupFor')}<select id="sg"><option value="">${esc(T('secWorship'))}</option>${groups.map(g=>`<option value="${esc(g.id)}"${S.grp===g.id?' selected':''}>${esc(g.name||T('secGroup1'))}</option>`).join('')}</select></label>`:wsMeta().team&&(S.grp||groups.length)?`<p class="soft small">${T('lineupFor')}: ${esc(grpName(S.grp||''))}</p>`:''}</div>
     <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button></div>
     <ol class="setl" id="setl">${items.map((it,i)=>{const s=it.deck?null:D.songs[it.song];return `<li data-i="${i}" draggable="true"${it.deck?' class="deck"':''}><span class="h" aria-hidden="true">⋮⋮</span><span class="n">${i+1}</span>
-      ${it.deck?`<span class="t">📖 ${esc(it.title||T('deckItem'))}<small>${esc(T('deckSub',it.n||0))}</small></span>`:`<a class="t" href="#/play/${id}/${songIdx[i]}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
+      ${it.deck?`<a class="t" href="#/play/${id}/${i}">📖 ${esc((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem'))}<small>${esc(T('deckSub',it.n||0))}</small></a>`:`<a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
       ${ro?(it.deck?'':`<span class="k">${esc(setKey(it))}</span>`):`${it.deck?'':`<select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>`}
       <button class="ib" data-act="up" data-i="${i}" aria-label="${T('moveUp')}"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" data-i="${i}" aria-label="${T('moveDown')}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" data-i="${i}" aria-label="${T('remove')}">✕</button>`}</li>`}).join('')}</ol>
     ${ro?'':`<button class="btn ghost" data-act="add">+ ${T('addSongs')}</button>`}`;
@@ -978,8 +982,8 @@ function viewSet(v,id){
   v.onchange=e=>{if(ro)return;if(e.target.dataset.act==='ik'){const i=+e.target.dataset.i;const s=D.songs[S.items[i].song];const val=e.target.value;S.items[i].key=val&&val!==(s.key||'')?val:'';touch('set',id)}};
 }
 function setText(S){
-  const items=(S.items||[]).filter(i=>D.songs[i.song]&&!D.songs[i.song].deleted);
-  return [(S.name||'Lineup')+(S.date?' · '+fmtDate(S.date):''),'',...items.map((it,i)=>{const s=D.songs[it.song];return (i+1)+'. '+s.title.toUpperCase()+'\n\n'+C.lyricsText(s.body)}).join('\n\n— — —\n\n').split('\n')].join('\n')+'\n\n'+(LANG==='tl'?'Ginawa gamit ang':'Made with')+' '+SITE+'/songs/';
+  const items=playItems(S);
+  return [(S.name||'Lineup')+(S.date?' · '+fmtDate(S.date):''),'',...items.map((it,i)=>{if(it.deck){const d=D.decks[it.deck];return (i+1)+'. '+T('deckMsgr')+': '+((d&&d.title)||it.title||'').toUpperCase()+(d?'\n\n'+C.deckPlain(d):'')}const s=D.songs[it.song];return (i+1)+'. '+s.title.toUpperCase()+'\n\n'+C.lyricsText(s.body)}).join('\n\n— — —\n\n').split('\n')].join('\n')+'\n\n'+(LANG==='tl'?'Ginawa gamit ang':'Made with')+' '+SITE+'/songs/';
 }
 function pickSongs(setId,after){
   const S=D.sets[setId];const chosen=new Set();
@@ -999,14 +1003,41 @@ function pickSet(songId){
 }
 
 /* ---------------- play a setlist ---------------- */
+/* what is played from a lineup: its songs and the sermon slides between them */
+function playItems(S){return (S&&S.items||[]).filter(x=>x&&(x.deck||D.songs[x.song]&&!D.songs[x.song].deleted))}
+const itemName=it=>it.deck?'📖 '+((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem')):D.songs[it.song].title;
+function viewDeck(v,id,i,items){
+  const it=items[i],d=D.decks[it.deck];const dl=d&&!d.deleted&&d.slides&&d.slides.length?d:null;
+  v.innerHTML=`<div class="play" id="play">
+    <div class="ptop"><a class="btn ghost sm" href="#/set/${id}">✕</a><span class="pi">${T('itemOf',i+1,items.length)}</span><div class="sp"></div>
+      <button class="ib" data-act="sz" data-d="-2">A−</button><button class="ib" data-act="sz" data-d="2">A+</button>
+      ${wsMeta().team?`<button class="tg" data-act="follow" aria-pressed="${!!(FOLLOW&&FOLLOW.set===id)}">${T('follow')}</button>`:''}
+      <button class="ib" data-act="full">⛶</button></div>
+    <article class="song deck" id="song"><h1>📖 ${esc((dl&&dl.title)||it.title||T('deckItem'))}</h1>${dl&&(dl.spk||dl.date)?`<p class="soft">${esc([dl.spk,dl.date].filter(Boolean).join(' · '))}</p>`:''}
+      ${dl?`<div class="sheet">${C.deckHTML(dl)}</div>`:`<p class="impnote">${T('deckWait')}</p>`}</article>
+    <nav class="pnav">${i>0?`<a class="btn ghost" href="#/play/${id}/${i-1}">‹ ${esc(itemName(items[i-1]))}</a>`:'<span></span>'}${i<items.length-1?`<a class="btn" href="#/play/${id}/${i+1}">${esc(itemName(items[i+1]))} ›</a>`:''}</nav></div>`;
+  v.onclick=e=>{const sc=e.target.closest('#song .sheet .sec');if(sc&&LEAD&&LEAD.set===id){leadSend($$('#song .sheet .sec').indexOf(sc));return}
+    const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+    if(a==='sz'){P.size=Math.max(12,Math.min(44,P.size+ +b.dataset.d));P.fit=false;saveP();render()}
+    if(a==='follow'){if(FOLLOW&&FOLLOW.set===id)followStop();else followStart(id)}
+    if(a==='full')fullScreen($('#play'))};
+  if(LEAD&&LEAD.set===id&&LEAD.song!==it.deck){LEAD.i=i;LEAD.song=it.deck;leadSend(-1)}
+  if(LEAD&&LEAD.set!==id)leadStop();
+  if(FOLLOW&&FOLLOW.set===id&&FOLLOW.sec>=0){const el=$$('#song .sheet .sec')[FOLLOW.sec];if(el)el.classList.add('cur')}
+  let sx=null,sy=0;const el=$('#song');
+  el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  el.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*2){go('#/play/'+id+'/'+(dx<0?i+1:i-1))}},{passive:true});
+}
 function viewPlay(v,id,i){
-  const S=D.sets[id];const items=(S.items||[]).filter(x=>D.songs[x.song]&&!D.songs[x.song].deleted);
+  const S=D.sets[id];const items=playItems(S);
   if(!items.length){go('#/set/'+id);return}
   i=Math.max(0,Math.min(items.length-1,i));
+  if(items[i].deck){viewDeck(v,id,i,items);return}
   const it=items[i],s=D.songs[it.song];const k=setKey(it);
   const st=s.key&&k?((C.semis(s.key,k)+6)%12)-6:0;const capo=(VP[s.id]||{}).capo!=null?VP[s.id].capo:(+s.capo||0);
   v.innerHTML=`<div class="play" id="play">
-    <div class="ptop"><a class="btn ghost sm" href="#/set/${id}">✕</a><span class="pi">${T('songOf',i+1,items.length)}</span><div class="sp"></div>
+    <div class="ptop"><a class="btn ghost sm" href="#/set/${id}">✕</a><span class="pi">${items.some(x=>x.deck)?T('itemOf',i+1,items.length):T('songOf',i+1,items.length)}</span><div class="sp"></div>
       <button class="ib" data-act="sz" data-d="-2">A−</button><button class="ib" data-act="sz" data-d="2">A+</button>
       ${simple()?'':`<select data-act="cols" aria-label="${T('cols')}">${['auto','1','2','3'].map(n=>`<option value="${n}"${P.cols===n?' selected':''}>${n==='auto'?T('auto'):n+' col'}</option>`).join('')}</select>`}
       <button class="tg" data-act="chords" aria-pressed="${P.chords}">${T('chords')}</button>${simple()?'':`<button class="tg" data-act="fit" aria-pressed="${P.fit}">${T('fit')}</button>
@@ -1014,7 +1045,7 @@ function viewPlay(v,id,i){
       ${wsMeta().team?`<button class="tg lead" data-act="lead" aria-pressed="${!!(LEAD&&LEAD.set===id)}">📡 ${T('lead')}</button><button class="tg" data-act="follow" aria-pressed="${!!(FOLLOW&&FOLLOW.set===id)}">${T('follow')}</button>`:''}
       <button class="ib" data-act="full">⛶</button></div>
     <article class="song ${colsClass()}${P.fit?' fit':''}" id="song">${sheetHTML(s,st,capo)}${it.note?`<p class="notes">${esc(it.note)}</p>`:''}</article>
-    <nav class="pnav">${i>0?`<a class="btn ghost" href="#/play/${id}/${i-1}">‹ ${esc(D.songs[items[i-1].song].title)}</a>`:'<span></span>'}${i<items.length-1?`<a class="btn" href="#/play/${id}/${i+1}">${esc(D.songs[items[i+1].song].title)} ›</a>`:''}</nav></div>`;
+    <nav class="pnav">${i>0?`<a class="btn ghost" href="#/play/${id}/${i-1}">‹ ${esc(itemName(items[i-1]))}</a>`:'<span></span>'}${i<items.length-1?`<a class="btn" href="#/play/${id}/${i+1}">${esc(itemName(items[i+1]))} ›</a>`:''}</nav></div>`;
   if(P.fit)fitSong();
   v.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
     if(a==='sz'){P.size=Math.max(12,Math.min(44,P.size+ +b.dataset.d));P.fit=false;saveP();render()}
@@ -1040,8 +1071,8 @@ let LEAD=null,FOLLOW=null;
 async function shareIdFor(setId){const w=wsMeta();const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:setId}});return r.sid}
 async function leadStart(setId){
   const w=wsMeta();if(!w.team){toast(T('leadNeed'));return}
-  try{await sync();const sid=await shareIdFor(setId);const [,,i]=route;const items=(D.sets[setId].items||[]).filter(x=>D.songs[x.song]&&!D.songs[x.song].deleted);
-    LEAD={set:setId,sid,i:+i||0,song:(items[+i||0]||{}).song||''};if(FOLLOW)followStop();await leadSend(-1);toast(T('leadOn'),6000);render()}
+  try{await sync();const sid=await shareIdFor(setId);const [,,i]=route;const items=playItems(D.sets[setId]);const x0=items[+i||0]||{};
+    LEAD={set:setId,sid,i:+i||0,song:x0.deck||x0.song||''};if(FOLLOW)followStop();await leadSend(-1);toast(T('leadOn'),6000);render()}
   catch(e){toast(e.code===401?T('badLink'):T('syncErr'),4000)}
 }
 async function leadSend(sec){
@@ -1062,8 +1093,9 @@ async function followLoop(F){
       if(!st.on){if(first)toast(T('noLeader'));F.v=st.v||F.v;await new Promise(r=>setTimeout(r,15000));first=false;continue}
       first=false;
       if(st.v!==F.v){F.v=st.v;F.sec=st.sec;
-        const items=(D.sets[F.set].items||[]).filter(x=>D.songs[x.song]&&!D.songs[x.song].deleted);
-        let i=items.findIndex(x=>x.song===st.song);if(i<0)i=st.i;
+        /* "song" is the song's id, or the sermon slides' id when they are on the TV */
+        const items=playItems(D.sets[F.set]);
+        let i=items.findIndex(x=>st.song&&(x.song===st.song||x.deck===st.song));if(i<0)i=Math.min(st.i,items.length-1);
         if(route[0]!=='play'||route[1]!==F.set||+route[2]!==i)go('#/play/'+F.set+'/'+i);
         setTimeout(()=>{$$('#song .sheet .sec.cur').forEach(x=>x.classList.remove('cur'));const el=$$('#song .sheet .sec')[st.sec];if(el){el.classList.add('cur');el.scrollIntoView({behavior:'smooth',block:'start'})}},120)}
     }catch(e){await new Promise(r=>setTimeout(r,5000))}

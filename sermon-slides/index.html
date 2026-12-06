@@ -52,7 +52,7 @@ html{scroll-behavior:smooth}
 .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
 .awp[hidden],#awTeamBox[hidden]{display:none!important}
 .awp{margin:10px 0 0;padding:14px;border:2px solid #e3c786;border-radius:14px;background:#fffcf4;display:grid;gap:10px}.awp p{margin:0}
-.awp label{display:grid;gap:4px;font-weight:600}.awp select{font:inherit;padding:8px;border-radius:10px;border:1px solid #d8c8a0;background:#fff}
+.awp label{display:grid;gap:4px;font-weight:600}.awr[hidden]{display:none!important}.awr{display:grid;gap:6px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #ecdcb2}.awr label{display:flex;gap:8px;align-items:flex-start;font-weight:500}.awr input{margin-top:4px;width:18px;height:18px;flex:none}.awp select{font:inherit;padding:8px;border-radius:10px;border:1px solid #d8c8a0;background:#fff}
 #awTeamBox{display:grid;gap:10px}.awm{font-weight:600;color:#6b4e12}.awm a{color:inherit}.awf{font-size:.9em;color:#6f6450}.awnt a,.awf a{color:#8a6516}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
 button:disabled{opacity:.5;cursor:default}
@@ -192,6 +192,7 @@ body.tv #stage .hud{display:none}
       <div id="awTeamBox">
         <label><span data-t="awTeam">Team</span><select id="awTeam"></select></label>
         <label><span data-t="awSet">Lineup</span><select id="awSet"></select></label>
+        <div class="awr" id="awRep" hidden></div>
         <button type="button" class="pri" id="awSend" data-t="awSend">Send to the lineup</button>
       </div>
       <p class="awnt" id="awNoTeam" hidden><span data-t="awNoTeam">This device has not joined a worship team yet.</span> <a href="/songs/#/team" target="_blank" rel="noopener" data-t="awJoin">Open Awitan › Team</a></p>
@@ -566,6 +567,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  awBig:'These slides are too big to send. Remove the background picture and try again.',awBgDrop:'The background picture was too big to send, so the slides use the plain color there.',
  awEmpty:'Make the slides first.',awOpened:'Opened in Awitan Presenter. Changes you make here show up there too.',awOpenP:'Open Awitan Presenter',
  awFam:'Part of the Awitan Team: Awitan (lyrics and chords), Awitan Presenter and Sermon Verse Slides.',awGuide:'How it works',
+ awRepQ:'This lineup already has sermon slides. Did you start them on another phone or computer?',awRep:n=>'Replace “'+n+'” with these slides',awAdd:'Add these as another sermon',
  offT:'Use it without internet',offP:'Once this page has been opened with internet, it keeps working offline on this device: open it, make slides, present and download. Save the Bibles too so they are ready.',
  offSave:'Save all 3 Bibles for offline (about 4 MB)',offInstall:'Install as an app',offIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”.',offHow:'In Chrome: tap ⋮ at the top right, then “Install app” or “Add to Home screen”. In Samsung Internet: tap ☰, then “Add page to”, then “Home screen”.',offInstalled:'Installed: open it from your home screen.',
  offState:l=>'Ready offline: the app'+(l.length?', '+l.join(', '):'. No Bible saved yet; the one you use is saved when you make slides.'),offNotYet:'Getting ready for offline use…',
@@ -611,6 +613,7 @@ const TX={en:{h1:'Free Sermon Verse Slides',intro:'Upload your sermon and get a 
  awBig:'Masyadong malaki ang slides para maipadala. Alisin ang background na larawan at subukan ulit.',awBgDrop:'Masyadong malaki ang background na larawan kaya hindi ito naisama; plain na kulay ang gagamitin doon.',
  awEmpty:'Gumawa muna ng slides.',awOpened:'Nabuksan na sa Awitan Presenter. Lalabas din doon ang mga babaguhin mo rito.',awOpenP:'Buksan ang Awitan Presenter',
  awFam:'Bahagi ng Awitan Team: Awitan (lyrics at chords), Awitan Presenter at Sermon Verse Slides.',awGuide:'Paano ito gumagana',
+ awRepQ:'May sermon slides na ang lineup na ito. Sinimulan mo ba ito sa ibang phone o computer?',awRep:n=>'Palitan ang “'+n+'” ng slides na ito',awAdd:'Idagdag bilang isa pang sermon',
  h1:'Libreng Sermon Verse Slides',intro:'I-upload ang sermon mo at may slide na ang bawat Bible verse na nasa sermon, ayon sa pagkakasunod. Kusa nitong hahanapin ang verses. Ipakita sa church TV o projector, o i-download bilang PowerPoint o PDF.',
  ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',
  offT:'Gamitin kahit walang internet',offP:'Kapag nabuksan na ang page na ito nang may internet, gagana na ito offline sa device na ito: buksan, gumawa ng slides, ipakita at i-download. I-save din ang Bibles para handa sila.',
@@ -1246,7 +1249,7 @@ $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)takeFile
 async function takeFile(f){
   msg(t('reading'));
   try{const r=await readFile(f);const tx=r.text;if(!tx||!tx.trim())throw{u:'noText'};S.bold=(r.bold||[]).map(o=>o.t);S.heads=headsOf(r.bold||[],r.body);S.ital=r.ital||[];
-    S.text=tx.replace(/\r\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();$('text').value=S.text;S.tTitle='';
+    S.text=tx.replace(/\r\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();$('text').value=S.text;S.tTitle='';delete S.deckId;
     $('dropTxt').textContent=f.name;await find();if(S.items.length)msg('')}
   catch(e){msg(e&&e.u?t(e.u):t('err'))}
 }
@@ -1255,11 +1258,12 @@ $('text').addEventListener('paste',e=>{
   let h='';try{h=e.clipboardData.getData('text/html')}catch(_){}
   const ta=$('text'),whole=!ta.value.trim()||(ta.selectionStart===0&&ta.selectionEnd===ta.value.length);
   const st=h?stylesFromHtml(h):{bold:[],ital:[],body:0};const hb=st.bold.map(o=>o.t),hh=headsOf(st.bold,st.body);
+  if(whole)delete S.deckId;
   S.bold=whole?hb:(S.bold||[]).concat(hb);S.heads=whole?hh:(S.heads||[]).concat(hh);S.ital=whole?st.ital:(S.ital||[]).concat(st.ital);
 });
 $('text').addEventListener('paste',()=>setTimeout(()=>{S.text=$('text').value;if(S.text.trim().length>40){S.tTitle='';find()}},30));
 $('findBtn').onclick=()=>{S.text=$('text').value;find()};
-$('clearBtn').onclick=()=>{S.text='';S.bold=[];S.heads=[];S.ital=[];$('text').value='';$('dropTxt').textContent=t('drop');save();$('text').focus()};
+$('clearBtn').onclick=()=>{delete S.deckId;S.text='';S.bold=[];S.heads=[];S.ital=[];$('text').value='';$('dropTxt').textContent=t('drop');save();$('text').focus()};
 $('resetBtn').onclick=()=>{if(!confirm(t('resetQ')))return;const keep={mode:S.mode,boldOn:S.boldOn,italOn:S.italOn,ver:S.ver,ver2:S.ver2,size:S.size,theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,ownName:S.ownName,ownCredit:S.ownCredit};
   S=Object.assign(def(),keep);save();syncForm();$('dropTxt').textContent=t('drop');renderList();rebuild()};
 
@@ -1354,6 +1358,7 @@ async function awLoadSets(){
     sel.innerHTML=awSets.map(x=>'<option value="'+x.id.replace(/"/g,'')+'">'+fmtSet(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</option>').join('');
     const had=awSets.find(x=>(x.data.items||[]).some(i=>i.deck===S.deckId));
     if(had)sel.value=had.id;else if(awPrefs.set&&awSets.some(x=>x.id===awPrefs.set))sel.value=awPrefs.set;
+    awRepUI();
     awMsg(awSets.length?'':t('awNoSets'));$('awSend').disabled=!awSets.length}
   catch(e){awMsg(e.status===404?t('awOld'):e.status===401?t('awBad'):t('awErr'))}
 }
@@ -1367,10 +1372,24 @@ function awUI(){
 }
 $('awBtn').onclick=()=>{const open=$('awp').hidden;$('awp').hidden=!open;$('awBtn').setAttribute('aria-expanded',open);if(open){awUI();$('awp').scrollIntoView({block:'nearest',behavior:'smooth'})}};
 $('awTeam').onchange=()=>{awPrefs.team=$('awTeam').value;awSave();awLoadSets()};
-$('awSet').onchange=()=>{awPrefs.set=$('awSet').value;awSave()};
+$('awSet').onchange=()=>{awPrefs.set=$('awSet').value;awSave();awRepUI()};
+/* the lineup already has sermon slides that this device did not send (made on another phone or computer):
+   replace them, so the lineup keeps one sermon in its place, or add these as another */
+function awRepUI(){
+  const box=$('awRep'),st=awSets.find(x=>x.id===$('awSet').value);
+  const mine=st&&(st.data.items||[]).some(i=>i&&i.deck&&i.deck===S.deckId);
+  const others=st&&!mine?(st.data.items||[]).filter(i=>i&&i.deck&&i.deck!==S.deckId):[];
+  if(!others.length){box.hidden=true;box.innerHTML='';return}
+  const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML='<p>'+e(t('awRepQ'))+'</p>'+others.map((i,k)=>'<label><input type="radio" name="awr" value="'+e(i.deck)+'"'+(k===others.length-1?' checked':'')+'> <span>'+e(t('awRep')(i.title||'Sermon'))+'</span></label>').join('')+'<label><input type="radio" name="awr" value=""> <span>'+e(t('awAdd'))+'</span></label>';
+  box.hidden=false;
+}
 $('awSend').onclick=async()=>{
   if(!slides.length){awMsg(t('awEmpty'));return}
   const tm=awTeams().find(x=>x.id===$('awTeam').value);if(!tm)return;
+  /* replacing sermon slides made on another device: take their place (and their id), so sending again from either device updates the same slides */
+  const rp=$('awRep').hidden?null:document.querySelector('input[name=awr]:checked');
+  if(rp&&rp.value){S.deckId=rp.value;save()}
   const {d,dropped,size}=deckData(185000);if(size>195000){awMsg(t('awBig'));return}
   $('awSend').disabled=true;awMsg(t('awSending'));
   try{
@@ -1382,6 +1401,7 @@ $('awSend').onclick=async()=>{
     const sr=await awApi(tm,'/api/t/'+tm.id+'/sync',{method:'POST',body:{since:9e15,changes:[{kind:'deck',id:d.id,data:{...d,updated:now},updated:now},{kind:'set',id:st.id,data,updated:now}]}});
     if((sr.rejected||[]).some(x=>x.kind==='set')){awMsg(t('awNoRight'));return}
     awPrefs.team=tm.id;awPrefs.set=st.id;awSave();
+    const sv=awSets.find(x=>x.id===st.id);if(sv)sv.data=data;awRepUI();
     awMsg((upd?t('awUpd'):t('awDone'))(fmtSet({data}).split(' · ')[0])+(dropped?' '+t('awBgDrop'):''),true);
   }catch(e){awMsg(e.status===404?t('awOld'):e.status===401?t('awBad'):t('awErr'))}
   finally{$('awSend').disabled=false}

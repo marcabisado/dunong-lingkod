@@ -512,6 +512,37 @@ function splitTextSongs(text,force){
   return out;
 }
 
-G.Chords={KEYS,MKEYS,SHARP,FLAT,parseChord,isChord,isChordLine,transposeChord,transposeKey,semis,useFlats,keyRoot,isMinorKey,nashville,
+/* ---------- sermon slides (from Sermon Verse Slides) as text to read on a phone ----------
+   One .sec per slide, so "follow the leader" can highlight the slide on the TV by its number. */
+function deckVerseText(s,key){return (s.vs||[]).map(u=>{const t=(u[key]||'').trim();if(!t)return '';const n=!u.nonum&&!u.all&&!(u.part>0)?u.v:'';return (n?'<sup class="dvn">'+esc(String(n))+'</sup>':'')+esc(t)}).filter(Boolean).join(' ')}
+function deckHTML(d){
+  const sl=(d&&d.slides)||[];let lastRef='',lastHead='';
+  return sl.map(s=>{
+    let h='';
+    if(s.head&&s.head!==lastHead&&s.type!=='h'){h+='<div class="dhd">'+esc(s.head)+'</div>'}
+    if(s.type==='h'||s.type==='p'||s.type==='t')lastRef='';
+    if(s.head)lastHead=s.head;
+    if(s.type==='t')h+='<div class="dtt">'+esc(s.title||'')+'</div>'+(s.spk||s.date?'<div class="dsub">'+esc([s.spk,s.date].filter(Boolean).join(' · '))+'</div>':'');
+    else if(s.type==='h'){lastHead=s.text||'';h+='<div class="dhd big">'+esc(s.text||'')+'</div>'}
+    else if(s.type==='p')h+='<div class="dpt">'+esc(s.text||'')+'</div>';
+    else if(s.type==='v'){const ref=(s.ref||'').replace(/\s*\((continued|karugtong)\)$/i,'');
+      if(ref!==lastRef)h+='<div class="dref">'+esc(ref)+(s.label?' <small>'+esc(s.label)+'</small>':'')+'</div>';lastRef=ref;
+      h+='<p class="dvs">'+deckVerseText(s,'t')+'</p>';const b=deckVerseText(s,'t2');if(b)h+='<p class="dvs d2">'+b+'</p>'}
+    else if(s.type==='c')h+='<p class="dcr">'+(s.lines||[]).map(esc).join('<br>')+'</p>';
+    return '<div class="sec dk">'+h+'</div>'}).join('');
+}
+function deckPlain(d){
+  const sl=(d&&d.slides)||[];let lastRef='';const out=[];
+  const vt=(s,k)=>(s.vs||[]).map(u=>{const t=(u[k]||'').trim();if(!t)return '';const n=!u.nonum&&!u.all&&!(u.part>0)?u.v:'';return (n?n+' ':'')+t}).filter(Boolean).join(' ');
+  sl.forEach(s=>{
+    if(s.type==='h'){out.push('',(s.text||'').toUpperCase());lastRef=''}
+    else if(s.type==='p'){out.push('','• '+(s.text||''));lastRef=''}
+    else if(s.type==='v'){const ref=(s.ref||'').replace(/\s*\((continued|karugtong)\)$/i,'');if(ref!==lastRef)out.push('',ref+(s.label?' ('+s.label+')':''));lastRef=ref;out.push(vt(s,'t'));const b=vt(s,'t2');if(b)out.push(b)}
+    else if(s.type==='c')out.push('',(s.lines||[]).join(' '));
+  });
+  return out.join('\n').replace(/^\n+/,'');
+}
+
+G.Chords={deckHTML,deckPlain,KEYS,MKEYS,SHARP,FLAT,parseChord,isChord,isChordLine,transposeChord,transposeKey,semis,useFlats,keyRoot,isMinorKey,nashville,
   toChordPro,toChordsAbove,parse,render,pdfToSongs,splitTextSongs,pdfRows,lyricsText,arrange,sections,sectionList,secKey,abbr,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
 })(typeof window!=='undefined'?window:globalThis);

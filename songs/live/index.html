@@ -53,6 +53,11 @@ main{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 30px}
 footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}footer a{color:var(--soft)}
 .ad{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
 @media print{header .chips,.bar,footer{display:none}body{padding:0}}
+.song.deck .sheet{font-family:Lora,Georgia,serif;max-width:46em}
+.sec.dk{margin:0 0 .9em}.dref{font-family:Outfit,system-ui,sans-serif;font-weight:700;color:light-dark(#8a6516,#e3c786);margin:1em 0 .2em;font-size:.85em}.dref small{font-weight:500;opacity:.75}
+.dvs{margin:0 0 .3em;line-height:1.5}.dvs.d2{opacity:.75;font-size:.9em}.dvn{font-size:.6em;font-weight:700;color:light-dark(#8a6516,#e3c786);margin-right:.2em}
+.dhd{font-family:Outfit,system-ui,sans-serif;font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin-top:.6em}.dhd.big{font-size:1.15em;opacity:1;text-transform:none;letter-spacing:0;border-bottom:2px solid #e3c786;padding-bottom:.2em}
+.dpt{font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:1.1em;margin-top:.8em}.dtt{font-weight:700;font-size:1.2em}.dsub,.dcr{font-size:.7em;opacity:.7}
 </style>
 </head>
 <body>
@@ -67,15 +72,15 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}foot
 </div>
 <div class="acts" id="acts" hidden><a class="abtn" id="addl" href="/songs/"></a></div>
 <footer><a href="/songs/" id="fl">Awitan: Lyrics &amp; Chords</a> · <a href="/songs/terms/" id="ft">Terms of Use</a> · <a href="/songs/#report=" id="rpt">Report a problem</a> · <a href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></footer>
-<script src="/songs/core.js"></script>
+<script src="/songs/core.js?v=2026-12-06w"></script>
 <script>
 'use strict';
 const C=window.Chords,esc=C.esc,API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev');
 const $=s=>document.querySelector(s);
 const TX={en:{load:'Loading songs…',none:'This link is not working anymore. Ask your worship leader for a new link.',off:'No internet. Showing the songs saved on this phone.',offNone:'No internet, and these songs are not saved on this phone yet. Connect to the internet and open the link again.',
-  upd:'The songs were updated.',fol:'Following the worship leader',stop:'Stop following',fol2:'Follow the leader',add:'Add these songs to my Awitan',addOne:'Add this song to my Awitan',rep:'Report a problem',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',lang:'TL',app:'Awitan'},
+  upd:'The songs were updated.',fol:'Following the worship leader',stop:'Stop following',fol2:'Follow the leader',add:'Add these songs to my Awitan',addOne:'Add this song to my Awitan',rep:'Report a problem',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',sermon:'Sermon',lang:'TL',app:'Awitan'},
  tl:{load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
-  upd:'Na-update ang songs.',fol:'Sinusundan ang worship leader',stop:'Huwag nang sundan',fol2:'Sundan ang leader',add:'Idagdag ang songs na ito sa Awitan ko',addOne:'Idagdag ang song na ito sa Awitan ko',rep:'Mag-report ng problema',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',lang:'EN',app:'Awitan'}};
+  upd:'Na-update ang songs.',fol:'Sinusundan ang worship leader',stop:'Huwag nang sundan',fol2:'Sundan ang leader',add:'Idagdag ang songs na ito sa Awitan ko',addOne:'Idagdag ang song na ito sa Awitan ko',rep:'Mag-report ng problema',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',sermon:'Sermon',lang:'EN',app:'Awitan'}};
 let P={fs:22,chords:false,theme:'',lang:''};try{Object.assign(P,JSON.parse(localStorage.getItem('songs-live')||'{}'))}catch(e){}
 if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
 const T=(k,...a)=>{const v=TX[P.lang][k];return typeof v==='function'?v(...a):v};
@@ -87,6 +92,9 @@ function songHTML(s,i){
   const o={st,chords:P.chords,flats:k?C.useFlats(k):undefined};
   return `<article class="song" id="s${i}"><h2>${esc(s.title)}</h2>${s.artist||(P.chords&&k)?`<p class="by">${esc(s.artist||'')}${P.chords&&k?` · ${T('key')} <span class="k">${esc(k)}</span>`:''}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="sheet">${C.render(C.arrange(s.body,s.flow||''),o)}</div></article>`;
 }
+/* the lineup in order: songs, and sermon slides from Sermon Verse Slides between them */
+function rows(){const d=DATA;if(d&&Array.isArray(d.order)&&d.order.length)return d.order.map(o=>o.d?{d:o.d}:{s:d.songs[o.s]}).filter(x=>x.d||x.s);return d.songs.map(s=>({s}))}
+function deckArt(dk,i){return `<article class="song deck" id="s${i}"><h2>📖 ${esc(dk.title||T('sermon'))}</h2>${dk.spk||dk.date?`<p class="by">${esc([dk.spk,dk.date].filter(Boolean).join(' · '))}</p>`:''}<div class="sheet">${C.deckHTML(dk)}</div></article>`}
 function draw(){
   apply();if(!DATA)return;
   const d=DATA;document.title=(d.name||T('app'))+' · '+T('app');
@@ -105,8 +113,9 @@ function draw(){
     return;
   }
   if(d.kind==='book'){$('#chips').innerHTML='';$('#m').innerHTML=`<a href="#" class="back" id="bk">${T('back')}</a>`+songHTML(d.songs[view],0);$('#bk').onclick=e=>{e.preventDefault();view=null;draw()};return}
-  $('#chips').innerHTML=d.songs.length<2?'':d.songs.map((s,i)=>`<a href="#s${i}" data-j="${i}">${i+1}. ${esc(s.title)}</a>`).join('');
-  $('#m').innerHTML=d.songs.map(songHTML).join('');
+  const L=rows();
+  $('#chips').innerHTML=L.length<2?'':L.map((x,i)=>`<a href="#s${i}" data-j="${i}">${i+1}. ${x.d?'📖 ':''}${esc(x.d?x.d.title||T('sermon'):x.s.title)}</a>`).join('');
+  $('#m').innerHTML=L.map((x,i)=>x.d?deckArt(x.d,i):songHTML(x.s,i)).join('');
 }
 document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){e.preventDefault();const el=document.getElementById('s'+j.dataset.j);el&&el.scrollIntoView({behavior:'smooth'})}});
 $('.bar').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -125,7 +134,8 @@ let LIVE={v:0,on:false},FOL=true,looping=false;
 function leadBar(){const b=$('#lead');if(!LIVE.on||!DATA||DATA.kind!=='set'){b.hidden=true;return}b.hidden=false;b.classList.toggle('off',!FOL);$('#leadt').textContent=FOL?'● '+T('fol'):'';$('#leadb').textContent=FOL?T('stop'):T('fol2')}
 function applyLive(){
   leadBar();if(!LIVE.on||!FOL||!DATA||DATA.kind!=='set')return;
-  let i=DATA.songs.findIndex(s=>s.id&&s.id===LIVE.song);if(i<0)i=LIVE.i||0;
+  /* "song" is the song's id, or the sermon slides' id while they are on the TV */
+  let i=rows().findIndex(x=>LIVE.song&&(x.d?x.d.id===LIVE.song:x.s.id===LIVE.song));if(i<0)i=LIVE.i||0;
   const art=document.getElementById('s'+i);if(!art)return;
   document.querySelectorAll('.sec.cur').forEach(x=>x.classList.remove('cur'));
   const sec=LIVE.sec>=0?art.querySelectorAll('.sheet .sec')[LIVE.sec]:null;

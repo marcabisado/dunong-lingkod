@@ -103,6 +103,8 @@ with sync_playwright() as pw:
         c = L.locator('#mk input[name=c]')
         if c.is_checked(): c.uncheck()
         L.click('#mk button.btn')
+        L.wait_for_timeout(500)
+        if L.locator('#dlg [data-a=yes]').count(): L.locator('#dlg [data-a=yes]').click()  # "make a new team?" confirm
         ok = wait_for(lambda: L.locator('.linkbox input').count() and 'join=' in L.locator('.linkbox input').first.input_value())
         check('Awitan: team created', ok)
         link = L.locator('.linkbox input').first.input_value()

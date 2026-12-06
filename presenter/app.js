@@ -31,6 +31,7 @@ const TX={en:{
   pics:'Pictures',picsAdd:'Add pictures',picsT:'Posters and announcement pictures. They stay on this laptop.',
   notice:'Scrolling notice',noticePh:'e.g. Please silence your phones · Fellowship lunch after the service',noticeOn:'Show',noticeOff:'Stop',
   blank:'Blank slide (background only)',logoS:'Logo screen',saved:'Saved',del:'Delete',edit:'Edit',
+  deckLook:'Sermon slides',deckOwn:'As made in Sermon Verse Slides',deckMatch:'Same look as the songs',deckLookT:'With “Bottom (livestream)”, sermon slides always use the same look as the songs.',
   lookT:'Look of the TV',font:'Font',size:'Text size',color:'Text color',shadow:'Shadow',outline:'Outline',upper:'ALL CAPITAL LETTERS',boldT:'Bold',align:'Alignment',center:'Center',left:'Left',pos:'Where',middle:'Middle',bottom:'Bottom (livestream)',top:'Top',
   dim:'Darken the background',bgT:'Background',bgAdd:'+ Picture or video',bgColor:'Color',linesPer:'Lines per slide',whole:'Whole part',songInfo:'Song title and writer on the first slide',labelT:'Show the part name (Verse, Chorus)',fade:'Fade between slides',
   logoT:'Logo and church name',logoUp:'Upload logo',logoRm:'Remove logo',church:'Church name (shown on the logo screen)',done:'Done',
@@ -59,6 +60,7 @@ const TX={en:{
   pics:'Pictures',picsAdd:'Magdagdag ng pictures',picsT:'Posters at announcement pictures. Nasa laptop na ito lang.',
   notice:'Tumatakbong notice',noticePh:'hal. Paki-silent ang phones · May fellowship lunch pagkatapos ng service',noticeOn:'Ipakita',noticeOff:'Itigil',
   blank:'Blank slide (background lang)',logoS:'Logo screen',saved:'Na-save',del:'Burahin',edit:'I-edit',
+  deckLook:'Sermon slides',deckOwn:'Gaya ng ginawa sa Sermon Verse Slides',deckMatch:'Kapareho ng itsura ng songs',deckLookT:'Kapag “Ibaba (livestream)”, laging kapareho ng itsura ng songs ang sermon slides.',
   lookT:'Itsura ng TV',font:'Font',size:'Laki ng text',color:'Kulay ng text',shadow:'Shadow',outline:'Outline',upper:'LAHAT CAPITAL LETTERS',boldT:'Bold',align:'Ayos',center:'Gitna',left:'Kaliwa',pos:'Saan',middle:'Gitna',bottom:'Ibaba (livestream)',top:'Itaas',
   dim:'Padilimin ang background',bgT:'Background',bgAdd:'+ Picture o video',bgColor:'Kulay',linesPer:'Lines bawat slide',whole:'Buong bahagi',songInfo:'Title at writer ng kanta sa unang slide',labelT:'Ipakita ang pangalan ng bahagi (Verse, Chorus)',fade:'Fade sa pagitan ng slides',
   logoT:'Logo at pangalan ng church',logoUp:'I-upload ang logo',logoRm:'Alisin ang logo',church:'Pangalan ng church (nasa logo screen)',done:'Tapos',
@@ -194,7 +196,20 @@ function rowItem(st,items,k){const x=items[k];if(!x)return null;if(x.deck)return
 /* sermon decks: from the team (Sermon Verse Slides › Send to the lineup) or this computer (› Open in Presenter) */
 function localDecks(){try{return JSON.parse(localStorage.getItem('ss-decks')||'{}')}catch(e){return {}}}
 function getDeck(id){let d=D.decks&&D.decks[id];if(!d||d.deleted||!d.slides)d=null;let l=localDecks()[id];if(!l||!l.slides)l=null;if(d&&l)return (l.updated||0)>(d.updated||0)?l:d;return d||l}
-function deckSlides(d){return (d.slides||[]).map(s=>({kind:'deck',s,look:d.look||{},bg:d.bg||'',words:d.words||{},label:A.deckLabel(s,LANG)}))}
+/* sermon slides as made in Sermon Verse Slides (their own colors), or in this Presenter's look like the songs.
+   The livestream position (Bottom) always uses the Presenter's look, so the words sit low over the camera picture.
+   Either way there is one slide here for each slide there, so phones can follow by number. */
+const deckMatch=()=>P.deckLook==='match'||(P.theme&&P.theme.pos==='bottom');
+function deckToSlide(s,base){
+  const vn=u=>!u.nonum&&!u.all&&!(u.part>0)?String(u.v):'';
+  if(s.type==='v')return {...base,kind:'bible',head:s.head||'',verses:(s.vs||[]).filter(u=>(u.t||'').trim()).map(u=>({n:vn(u),t:u.t})),alt:(s.vs||[]).map(u=>u.t2||'').filter(Boolean).join(' '),ref:(s.ref||'')+(s.label?' · '+s.label:'')};
+  if(s.type==='h')return {...base,kind:'text',title:s.text||'',lines:[]};
+  if(s.type==='p')return {...base,kind:'text',head:s.head||'',title:s.text||'',lines:[]};
+  if(s.type==='t')return {...base,kind:'text',title:s.title||'',lines:[s.spk,s.date].filter(Boolean)};
+  if(s.type==='c')return {...base,kind:'text',title:'',lines:s.lines||[],small:true};
+  return {...base,kind:'blank'};
+}
+function deckSlides(d){const m=deckMatch();return (d.slides||[]).map(s=>{const base={s,label:A.deckLabel(s,LANG),fromDeck:true};return m?deckToSlide(s,base):{...base,kind:'deck',look:d.look||{},bg:d.bg||'',words:d.words||{}}})}
 function sortedSets(){const today=new Date().toLocaleDateString('en-CA');
   return liveSets().sort((a,b)=>{const da=a.date||'',db=b.date||'';
     /* today first, then the coming ones (nearest first), then the past ones (newest first) */
@@ -404,7 +419,7 @@ function state(){
       if(LV.item.setId){const items=lineupItems(D.sets[LV.item.setId]);g.pos=(LV.item.idx+1)+'/'+items.length}}
     if(sl&&sl.stage){g.cur=sl.stage;g.label=sl.label}
     const nx=LV.slides[LV.i+1];
-    if(nx){g.nextLabel=nx.label||(LANG==='tl'?'Susunod':'Next');g.next=(nx.lines||[]).join(' / ')||(nx.verses||[]).map(v=>v.t).join(' ').slice(0,140)||(nx.kind==='deck'?A.deckText(nx.s).slice(0,140):'')}
+    if(nx){g.nextLabel=nx.label||(LANG==='tl'?'Susunod':'Next');g.next=(nx.lines||[]).join(' / ')||(nx.verses||[]).map(v=>v.t).join(' ').slice(0,140)||(nx.s?A.deckText(nx.s).slice(0,140):'')}
     else{const ni=nextLineupItem();if(ni){g.nextLabel=ni.type==='deck'?(LANG==='tl'?'Susunod':'Next'):(LANG==='tl'?'Susunod na kanta':'Next song');g.next=itemTitle(ni)+(ni.type==='song'&&(ni.setKey||(D.songs[ni.song]||{}).key)?' ('+(ni.setKey||D.songs[ni.song].key)+')':'')}}
   }
   S.stage=g;return S;
@@ -427,11 +442,13 @@ async function openScreen(role){
 /* ---------------- phones follow the TV (Awitan's Lead) ---------------- */
 const SIDS={};let lastLead='';
 const lead=debounce(async()=>{
-  if(!P.follow||!SRC||SRC.local||!LV||LV.item.type!=='song'||!LV.item.setId)return;
+  if(!P.follow||!SRC||SRC.local||!LV||(LV.item.type!=='song'&&LV.item.type!=='deck')||!LV.item.setId)return;
   const sl=LV.slides[LV.i];if(!sl)return;const setId=LV.item.setId;
-  const key=setId+'|'+LV.item.song+'|'+LV.item.idx+'|'+sl.sec;if(key===lastLead)return;
+  /* sermon slides: phones show the sermon text and highlight the slide on the TV ("song" carries the slides' id) */
+  const ref=LV.item.type==='deck'?LV.item.deck:LV.item.song,sec=LV.item.type==='deck'?LV.i:sl.sec;
+  const key=setId+'|'+ref+'|'+LV.item.idx+'|'+sec;if(key===lastLead)return;
   try{if(!SIDS[setId])SIDS[setId]=(await api('/api/t/'+SRC.id+'/shares',{method:'POST',body:{kind:'set',ref:setId}})).sid;
-    await api('/api/t/'+SRC.id+'/live',{method:'POST',body:{sid:SIDS[setId],state:{on:true,i:LV.item.idx,song:LV.item.song,sec:sl.sec}}});lastLead=key}catch(e){}
+    await api('/api/t/'+SRC.id+'/live',{method:'POST',body:{sid:SIDS[setId],state:{on:true,i:LV.item.idx,song:ref,sec}}});lastLead=key}catch(e){}
 },350);
 function leadStop(){if(!SRC||SRC.local)return;for(const sid of Object.values(SIDS))api('/api/t/'+SRC.id+'/live',{method:'POST',keepalive:true,body:{sid,state:{on:false,i:0,song:'',sec:-1}}}).catch(()=>{});lastLead=''}
 /* the TV window stays open when this page reloads or closes, so the congregation never sees the laptop screen */
@@ -634,6 +651,8 @@ function lookDlg(){
     <label class="chk"><input type="checkbox" id="sinfo"${P.songInfo?' checked':''}>${T('songInfo')}</label>
     <label class="chk"><input type="checkbox" data-k="label"${t.label?' checked':''}>${T('labelT')}</label>
     <label class="chk"><input type="checkbox" data-k="fade"${t.fade?' checked':''}>${T('fade')}</label>
+    <label>📖 ${T('deckLook')}<select id="dlook"><option value="own"${P.deckLook!=='match'?' selected':''}>${T('deckOwn')}</option><option value="match"${P.deckLook==='match'?' selected':''}>${T('deckMatch')}</option></select></label>
+    <p class="hint" style="margin-top:2px">${T('deckLookT')}</p>
     <div class="sec-h">${T('logoT')}</div>
     <div class="row"><label class="btn sm">${T('logoUp')}<input type="file" id="logoIn" accept="image/*" hidden></label>${P.logo?`<button class="btn sm" type="button" id="logoRm">${T('logoRm')}</button>`:''}</div>
     <label style="margin-top:6px">${T('church')}<input id="cname" value="${esc(P.name||'')}" maxlength="80"></label>
@@ -648,6 +667,7 @@ function lookDlg(){
     if(k==='size')$('#szv').textContent=e.target.value+'%';if(k==='dim')$('#dmv').textContent=e.target.value+'%';apply()};
   box.onchange=async e=>{const id=e.target.id;
     if(id==='lpp'){P.lines=+e.target.value;apply()}
+    if(id==='dlook'){P.deckLook=e.target.value;apply()}
     if(id==='sinfo'){P.songInfo=e.target.checked;apply()}
     if(id==='cname'){P.name=e.target.value.trim();apply()}
     if(id==='bgC'){P.theme.bg={type:'color',v:e.target.value};apply();lookDlg()}

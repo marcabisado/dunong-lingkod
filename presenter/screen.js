@@ -49,6 +49,8 @@ const CSS=`
 .aw-ref{font-size:.55em;opacity:.85;margin-top:.7em;font-weight:600;letter-spacing:.02em}
 .aw-vn{font-size:.55em;vertical-align:.55em;opacity:.75;margin-right:.15em;font-weight:600}
 .aw-title{font-weight:700;line-height:1.1;margin-bottom:.35em}
+.aw-hd{font-size:.42em;font-weight:600;opacity:.75;margin-bottom:.7em;text-transform:none;letter-spacing:.02em}
+.aw-alt{font-size:.62em;opacity:.8;margin-top:.6em;font-weight:500}
 .aw-sub{opacity:.8;font-size:.5em;font-weight:500}
 .aw-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .aw-deck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}.aw-deck canvas{display:block}
@@ -138,10 +140,10 @@ function drawScreen(root,S){
     foot=slide.foot||'';
   }
   else if(slide.kind==='bible'){
-    h=`<div class="aw-box"><div class="aw-txt" style="${style};text-wrap:pretty">${(slide.verses||[]).map(v=>`<span class="aw-vn">${esc(v.n)}</span>${esc(v.t)}`).join(' ')}<div class="aw-ref">${esc(slide.ref||'')}</div></div></div>`;
+    h=`<div class="aw-box"><div class="aw-txt" style="${style};text-wrap:pretty">${slide.head?`<div class="aw-hd">${esc(slide.head)}</div>`:''}${(slide.verses||[]).map(v=>`${v.n?`<span class="aw-vn">${esc(v.n)}</span>`:''}${esc(v.t)}`).join(' ')}${slide.alt?`<div class="aw-alt">${esc(slide.alt)}</div>`:''}<div class="aw-ref">${esc(slide.ref||'')}</div></div></div>`;
   }
   else if(slide.kind==='text'){
-    h=`<div class="aw-box"><div class="aw-txt" style="${style}">${slide.title?`<div class="aw-title">${esc(slide.title)}</div>`:''}${(slide.lines||[]).length?`<div class="aw-sub" style="font-size:${slide.title?'.6em':'1em'}">${slide.lines.map(l=>`<span class="l">${esc(l)||'&nbsp;'}</span>`).join('')}</div>`:''}</div></div>`;
+    h=`<div class="aw-box"><div class="aw-txt" style="${style}">${slide.head?`<div class="aw-hd">${esc(slide.head)}</div>`:''}${slide.title?`<div class="aw-title">${esc(slide.title)}</div>`:''}${(slide.lines||[]).length?`<div class="aw-sub" style="font-size:${slide.title?'.6em':'1em'}">${slide.lines.map(l=>`<span class="l">${esc(l)||'&nbsp;'}</span>`).join('')}</div>`:''}</div></div>`;
   }
   else if(slide.kind==='countdown'){fitIt=false;
     h=`<div class="aw-box"><div style="${style};font-size:${Math.min(W*0.2,H*0.32)}px;text-align:center">${slide.label?`<div class="aw-cdl">${esc(slide.label)}</div>`:''}<div class="aw-cd">${fmtCD(slide.to-Date.now())}</div></div></div>`;
@@ -156,7 +158,7 @@ function drawScreen(root,S){
     /* measure a copy in a box the size of the space the text may use */
     const holder=doc.createElement('div');holder.style.cssText=`position:absolute;left:0;top:0;visibility:hidden;overflow:hidden;width:${bw}px;height:${bh}px`;
     const probe=tx.cloneNode(true);probe.style.width='fit-content';probe.style.maxWidth=bw+'px';holder.appendChild(probe);sc.appendChild(holder);
-    const max=base*(slide.kind==='bible'?0.82:1);let fs;
+    const max=base*(slide.kind==='bible'?0.82:slide.small?0.32:1);let fs;
     /* songs: keep each line whole when it can still be read from the back; otherwise let long lines wrap */
     if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);if(fs>=max*0.6)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
     else fs=fit(probe,holder,max,12);

@@ -290,8 +290,18 @@ export default {
             for (const r of rs.results) { songs[r.id] = pick(JSON.parse(r.data)); up = Math.max(up, r.updated); }
             set.updated = up;
           }
+          /* sermon slides from Sermon Verse Slides, without the background picture: read on the phone between the songs */
+          const dids = [...new Set((sd.items || []).map(i => i.deck).filter(x => typeof x === 'string' && x))].slice(0, 20);
+          const decks = {};
+          if (dids.length) {
+            const rs = await db.prepare(`SELECT id, data, updated FROM items WHERE team = ? AND kind = 'deck' AND deleted = 0 AND id IN (${dids.map(() => '?').join(',')})`).bind(sh.team, ...dids).all();
+            for (const r of rs.results) { const d = JSON.parse(r.data || '{}'); decks[r.id] = { id: r.id, title: d.title || '', spk: d.spk || '', date: d.date || '', slides: Array.isArray(d.slides) ? d.slides : [] }; set.updated = Math.max(set.updated, r.updated); }
+          }
           const list = (sd.items || []).filter(i => songs[i.song]).map(i => ({ ...songs[i.song], setKey: i.key || '', note: i.note || '' }));
-          return json(req, { kind: 'set', team: team ? team.name : '', name: sd.name || '', date: sd.date || '', songs: list, updated: set.updated, live: await liveState(db, p[2]) }, 200, cache);
+          /* the whole lineup in order: {s: index in songs} or {d: sermon slides}; older pages only read "songs" */
+          let si = 0; const order = [];
+          for (const i of sd.items || []) { if (i && songs[i.song]) order.push({ s: si++ }); else if (i && i.deck && decks[i.deck]) order.push({ d: decks[i.deck] }); }
+          return json(req, { kind: 'set', team: team ? team.name : '', name: sd.name || '', date: sd.date || '', songs: list, order, updated: set.updated, live: await liveState(db, p[2]) }, 200, cache);
         }
         if (sh.kind === 'song') {
           const r = await db.prepare("SELECT data, updated FROM items WHERE team = ? AND kind = 'song' AND id = ? AND deleted = 0").bind(sh.team, sh.ref).first();
