@@ -118,6 +118,14 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .ctl .btn{flex:1 1 auto}
 .ctl .big{flex:2 1 120px;min-height:44px;font-size:16px}
 .phq{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}.phq .qrw{background:#fff;border-radius:10px;padding:8px}.phq .qrw svg{width:100%;height:auto;display:block}@media(max-width:640px){.phq{grid-template-columns:1fr}.phq .qrw{max-width:240px}}
+.sl.th{padding:20px 6px 6px}.sl.th .ft{display:none}
+.tvt{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#000;pointer-events:none}.tvv{position:absolute;left:0;top:0;transform-origin:0 0}
+.cutslide{display:flex;gap:10px;align-items:flex-start}.cutbody{flex:1;min-width:0}.cutslide>.tvt{flex:none;width:190px;margin-top:2px}
+.cutl{display:flex;align-items:center;gap:4px;padding:3px 0}.ws{display:flex;flex-wrap:wrap;align-items:center}
+.w{padding:1px 0}.wb{width:10px;min-height:22px;border:0;background:none;cursor:pointer;padding:0;position:relative;border-radius:3px}
+.wb:hover,.wb:focus-visible{background:var(--link);opacity:.55}.wb:hover::after,.wb:focus-visible::after{content:'↵';position:absolute;top:-16px;left:-3px;font-size:11px;font-weight:800;color:var(--link)}
+.cj{flex:none;min-width:24px;min-height:24px;border:1px solid var(--line);border-radius:6px;background:var(--pane);cursor:pointer;font-size:12px;color:var(--soft);padding:0}.cj:hover{color:var(--ink);border-color:var(--link)}.cj0{width:24px;flex:none}
+@media(max-width:1250px){.cutslide{flex-direction:column}.cutslide>.tvt{width:100%;max-width:260px}}
 .cuts .cutpart{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;background:var(--pane2)}
 .cutpt{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}.cutpt b{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--link)}
 .cutslide{background:var(--slbg);border:2px solid var(--slb);border-radius:8px;padding:6px 10px 8px}
@@ -285,7 +293,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <script src="/songs/core.js?v=p3wd"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
 <script src="/presenter/screen.js?v=p11"></script>
-<script src="/presenter/app.js?v=p12f"></script>
+<script src="/presenter/app.js?v=p13"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>

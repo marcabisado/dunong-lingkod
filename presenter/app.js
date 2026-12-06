@@ -17,8 +17,8 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 const TX={en:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',media:'Media',
   stop:'Stop',stopT:'Take everything off the TV (X). The TV keeps only the background.',
-  editCuts:'Edit slides',cutsDone:'Done',cutHere:'✂ Cut here',joinUp:'Join with the slide above',autoCuts:'Automatic',resetCuts:'Back to automatic',
-  cutsHint:'Click between two lines to start a new slide there. A− and A+ make that slide smaller or bigger (bigger only while it still fits). Saved on this laptop for this song.',
+  editCuts:'Edit slides',cutsDone:'Done',cutHere:'✂ New slide here',joinUp:'Join with the slide above',autoCuts:'Automatic',resetCuts:'Back to automatic',joinLine:'Join with the line above',newLine:'New line here',tvOnly:'Line breaks and cuts here are for the TV on this laptop. The song in Awitan stays as written. Fix wrong words in Awitan.',
+  cutsHint:'Click between two words to start a new line there. ⤴ joins a line to the one above. Click between two lines to start a new slide. A− and A+ make a slide smaller or bigger (bigger only while it fits). The small TV shows exactly what goes on the screen.',
   slideN:n=>'Slide '+n,cutsOn:'Own slide cuts',
   outB:'Livestream',outT:'Lyrics on the livestream',outP:'Put the lyrics, Bible verses and sermon points over the camera picture in OBS Studio, vMix or any streaming app that can show a web page or capture a window. Only the words show, in the look you choose here. Pictures, videos and the countdown stay on the church TV.',outA:'Way 1: OBS browser source (see-through, best)',outAP:'In OBS, add a source: + › Browser. Paste this link as the URL, set Width 1920 and Height 1080, and click OK. It works on this laptop or on a separate streaming computer.',outAOn:'Send the words to the livestream link',outANeed:'Way 1 needs a team library from Awitan and internet. Choose or add a team library at the top left, or use Way 2.',outB2:'Way 2: window capture (works offline, no team needed)',outBP:'Click the button to open a green window on this laptop. In OBS add + › Window Capture and pick “Awitan Presenter · Livestream”. Right-click the source › Filters › add Chroma Key (green). The green disappears and only the words stay.',outOpen:'Open livestream window',outStyle:'Style',outBox:'Words on a dark band (easiest to read)',outPlain:'Words only, with a shadow',outTip:'When you blank the TV or hide the words, they leave the livestream too. Song credits and the verse label stay off the livestream.',outDelay:'Over the internet the words arrive about 1 second after the TV. Livestreams usually run 5 to 30 seconds behind, so viewers do not notice.',outGuide:'Step-by-step guide',olT:'Look of the words on the livestream',olNote:'Separate from the church TV, so the TV can keep big words in the middle.',olRows:'Lines on screen',olAsTV:'Same as each TV slide',ol2:'Two lines',ol1:'One line',olPos:'Place',olBottom:'Bottom',olTop:'Top',olOff:'Distance from the edge',olBand:'Behind the words',olFull:'Wide band',olFit:'Box around the words',olNone:'Nothing (shadow only)',olDark:'How dark',olPv:'Preview over a camera picture. The livestream changes right away.',
   phones:'Phones',phT:'Lyrics on phones',phP:'Members open this link on their phones: the lyrics of the whole lineup in big letters, with a Chords button for musicians. No app and no sign-up. Their phones follow the part on the TV.',
@@ -65,8 +65,8 @@ const TX={en:{
 },tl:{
   home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',media:'Media',
   stop:'Stop',stopT:'Alisin ang lahat sa TV (X). Background na lang ang matitira.',
-  editCuts:'Ayusin ang slides',cutsDone:'Tapos',cutHere:'✂ Hatiin dito',joinUp:'Isama sa slide sa itaas',autoCuts:'Automatic',resetCuts:'Ibalik sa automatic',
-  cutsHint:'I-click ang pagitan ng dalawang line para magsimula ng bagong slide doon. Ang A− at A+ ay nagpapaliit o nagpapalaki ng slide na iyon (lumalaki lang hangga\'t kasya). Naka-save sa laptop na ito para sa kantang ito.',
+  editCuts:'Ayusin ang slides',cutsDone:'Tapos',cutHere:'✂ Bagong slide dito',joinUp:'Isama sa slide sa itaas',autoCuts:'Automatic',resetCuts:'Ibalik sa automatic',joinLine:'Isama sa line sa itaas',newLine:'Bagong line dito',tvOnly:'Para sa TV sa laptop na ito ang hati ng lines at slides dito. Hindi nagbabago ang kanta sa Awitan. Ayusin sa Awitan ang maling salita.',
+  cutsHint:'I-click ang pagitan ng dalawang salita para magsimula ng bagong line doon. Ang ⤴ ay nagsasama ng line sa nasa itaas. I-click ang pagitan ng dalawang line para sa bagong slide. Ang A− at A+ ay nagpapaliit o nagpapalaki ng slide (lumalaki lang hangga\'t kasya). Ang maliit na TV ang eksaktong lalabas sa screen.',
   slideN:n=>'Slide '+n,cutsOn:'Sariling hati ng slides',
   outB:'Livestream',outT:'Lyrics sa livestream',outP:'Ilagay ang lyrics, Bible verses at sermon points sa ibabaw ng camera sa OBS Studio, vMix o kahit anong streaming app na kayang magpakita ng web page o mag-capture ng window. Words lang ang lalabas, sa itsurang pipiliin mo rito. Mananatili sa church TV ang pictures, videos at countdown.',outA:'Paraan 1: OBS browser source (see-through, pinakamaganda)',outAP:'Sa OBS, magdagdag ng source: + › Browser. I-paste ang link na ito bilang URL, gawing 1920 ang Width at 1080 ang Height, at i-click ang OK. Gumagana ito sa laptop na ito o sa hiwalay na streaming computer.',outAOn:'Ipadala ang words sa livestream link',outANeed:'Kailangan ng Paraan 1 ang team library mula sa Awitan at internet. Pumili o magdagdag ng team library sa kaliwang itaas, o gamitin ang Paraan 2.',outB2:'Paraan 2: window capture (gumagana kahit offline, walang team na kailangan)',outBP:'I-click ang button para magbukas ng green na window sa laptop na ito. Sa OBS, magdagdag ng + › Window Capture at piliin ang “Awitan Presenter · Livestream”. I-right-click ang source › Filters › magdagdag ng Chroma Key (green). Mawawala ang green at words na lang ang matitira.',outOpen:'Buksan ang livestream window',outStyle:'Style',outBox:'Words sa madilim na band (pinakamadaling basahin)',outPlain:'Words lang, may shadow',outTip:'Kapag binlangko mo ang TV o itinago ang words, mawawala rin sila sa livestream. Hindi lumalabas sa livestream ang song credits at label ng verse.',outDelay:'Sa internet, mga 1 segundo pagkatapos ng TV dumarating ang words. Karaniwang 5 hanggang 30 segundong huli ang livestreams, kaya hindi ito napapansin ng viewers.',outGuide:'Hakbang-hakbang na gabay',olT:'Itsura ng words sa livestream',olNote:'Hiwalay sa TV ng church, kaya puwedeng manatiling malaki at nasa gitna ang words sa TV.',olRows:'Lines sa screen',olAsTV:'Kapareho ng bawat slide sa TV',ol2:'Dalawang line',ol1:'Isang line',olPos:'Puwesto',olBottom:'Ibaba',olTop:'Itaas',olOff:'Layo mula sa gilid',olBand:'Sa likod ng words',olFull:'Malapad na band',olFit:'Box sa paligid ng words',olNone:'Wala (shadow lang)',olDark:'Gaano kadilim',olPv:'Preview sa ibabaw ng camera. Nagbabago agad ang livestream.',
   phones:'Phones',phT:'Lyrics sa phones',phP:'Bubuksan ng members ang link na ito sa phone nila: lyrics ng buong lineup sa malalaking letters, may Chords button para sa musicians. Walang app at walang sign-up. Sumusunod ang phones nila sa bahaging nasa TV.',
@@ -302,6 +302,15 @@ function chordLine(segs,st,flats){let cl='',ly='';
   for(const s of segs){if(s.c!=null){const c=C.isChord(s.c)?C.transposeChord(s.c,st,flats):s.c;if(cl.length>ly.length)ly+=' '.repeat(cl.length-ly.length);if(cl.length<ly.length)cl+=' '.repeat(ly.length-cl.length);cl+=c+' '}ly+=s.t}
   return {c:cl.replace(/\s+$/,''),l:ly.replace(/\s+$/,'')}}
 /* the parts of a song, in its order, the same way Awitan draws them (so "sec" matches the phones' highlight) */
+/* the words of a lyric line, each with the chords that sit on it ({w, ch:[{off, c}]}) */
+function wordsOf(segs,st,flats,plain){let F='';const P=[];
+  for(const g of segs){if(!plain&&g.c!=null&&g.c!=='')P.push({pos:F.length,c:C.isChord(g.c)?C.transposeChord(g.c,st,flats):g.c});F+=g.t||''}
+  const W=[];const re=/\S+/g;let m;while((m=re.exec(F)))W.push({w:m[0],s:m.index,ch:[]});
+  for(const p of P){if(!W.length)break;let x=W.find(t=>p.pos>=t.s&&p.pos<t.s+t.w.length);if(!x)x=W.find(t=>t.s>=p.pos)||W[W.length-1];x.ch.push({off:Math.max(0,Math.min(x.w.length,p.pos-x.s)),c:p.c})}
+  return W.map(t=>({w:t.w,ch:t.ch}))}
+/* chords over lyrics for the stage screen, from words */
+function stageOf(toks){let l='',c='';for(const t of toks){if(l)l+=' ';for(const h of t.ch){let p=l.length+h.off;if(c.length&&c.length>=p){const pad=c.length+1-p;l+=' '.repeat(pad);p+=pad}c=c.padEnd(p,' ')+h.c}l+=t.w}
+  return c.trim()?{c:c.replace(/\s+$/,''),l}:{l}}
 function songBlocks(song,key){
   const st=key&&song.key?C.semis(song.key,key):0,flats=C.useFlats(key||song.key||'C');
   const {lines}=C.parse(C.arrange(song.body||'',song.flow||''));
@@ -319,30 +328,41 @@ function songBlocks(song,key){
     if(l.type==='tab')continue;
     if(l.type==='chords'){cur.ln.push({c:l.segs.map(s=>s.c?(C.isChord(s.c)?C.transposeChord(s.c,st,flats):s.c):s.t.trim()).filter(Boolean).join('  ')});continue}
     const text=l.segs.map(s=>s.t).join('').replace(/\s+/g,' ').trim();
-    if(l.type==='text'){cur.ln.push({t:text,l:text});continue}
-    const cl=chordLine(l.segs,st,flats);cur.ln.push({t:text,c:cl.c,l:cl.l});
+    if(l.type==='text'){cur.ln.push({t:text,l:text,w:wordsOf(l.segs,0,flats,true)});continue}
+    const cl=chordLine(l.segs,st,flats);cur.ln.push({t:text,c:cl.c,l:cl.l,w:wordsOf(l.segs,st,flats)});
   }
   close();return blocks;
 }
-/* where a part of a song is cut into slides: the automatic way (Lines per slide), or the cuts made by hand in Edit slides.
-   Cuts are kept per song and per part name, so a chorus sung three times is cut the same way each time. */
+/* How a part of a song is laid out on the TV. Everything is counted in words, so a line can be split between any two
+   words, joined to the line above, and cut into slides; the song in Awitan is not changed. Kept per song and per part
+   name in P.cuts[songId].p[partName] = {n: words in the part, L: [words where a line starts] or null (as written),
+   S: [words where a slide starts] or null (automatic, from Lines per slide)}; sizes in .s['partName#slide'].
+   If the words of the part change in Awitan (n differs), the part goes back to as written. */
 const partKey=(b,bi)=>b.label||('#'+bi);
 function autoBreaks(textN){const N=+P.lines||0;if(!N)return [];const k=Math.ceil(textN/N),per=Math.ceil(textN/k);const br=[];for(let i=per;i<textN;i+=per)br.push(i);return br}
-function partBreaks(songId,pk,textN){const c=P.cuts[songId];const own=c&&c.b&&c.b[pk];
-  if(Array.isArray(own))return [...new Set(own.filter(n=>Number.isInteger(n)&&n>0&&n<textN))].sort((a,b)=>a-b);return autoBreaks(textN)}
+function partLayout(song,b,bi){
+  const toks=[],orig=[],pre={};
+  for(const x of b.ln){if(x.w&&x.w.length){orig.push(toks.length);toks.push(...x.w)}else if(x.c||x.cmt){(pre[toks.length]=pre[toks.length]||[]).push(x.c?{c:x.c}:{l:'('+x.cmt+')'})}}
+  const n=toks.length,pk=partKey(b,bi),cut=P.cuts[song.id]||{};
+  let e=cut.p&&cut.p[pk];if(e&&e.n!==n)e=null;
+  /* cuts made before words were counted (line numbers) */
+  if(!e&&cut.b&&Array.isArray(cut.b[pk]))e={n,L:null,S:cut.b[pk].filter(i=>i>0&&i<orig.length).map(i=>orig[i])};
+  const clean=a=>[0,...new Set((a||[]).filter(i=>Number.isInteger(i)&&i>0&&i<n))].sort((x,y)=>x-y);
+  const L=e&&e.L?clean(e.L):orig.slice();
+  const S=e&&e.S?clean(e.S).filter(i=>L.includes(i)):[0,...autoBreaks(L.length).map(i=>L[i])];
+  return {pk,n,toks,L,S,pre,own:!!e,orig};
+}
 function songSlides(song,key,o){
   o=o||{};const blocks=songBlocks(song,key);const out=[];const cut=P.cuts[song.id]||{};
   blocks.forEach((b,bi)=>{
-    const textN=b.ln.filter(x=>x.t).length;if(!textN)return;
-    const pk=partKey(b,bi),brk=partBreaks(song.id,pk,textN),k=brk.length+1;
-    let chunk=[],stage=[],cnt=0,part=0,seen=0;
-    const flush=()=>{if(!cnt)return;const sz=cut.s&&cut.s[pk+'#'+part];out.push({kind:'lyrics',sec:bi,part,pk,label:b.label+(k>1?' ('+(part+1)+'/'+k+')':''),baseLabel:b.label,chorus:b.chorus,lines:chunk,stage,...(sz&&sz!==100?{size:sz}:{})});part++;chunk=[];stage=[];cnt=0};
-    for(const x of b.ln){
-      if(x.t){if(cnt&&brk.includes(seen))flush();chunk.push(x.t);cnt++;seen++;stage.push(x.c?{c:x.c,l:x.l}:{l:x.l})}
-      else if(x.c)stage.push({c:x.c});
-      else if(x.cmt)stage.push({l:'('+x.cmt+')'});
-    }
-    flush();
+    const P0=partLayout(song,b,bi);if(!P0.n)return;const {pk,n,toks,L,S,pre}=P0,k=S.length;
+    S.forEach((s0,part)=>{const s1=part+1<k?S[part+1]:n;const lines=[],stage=[];
+      L.filter(i=>i>=s0&&i<s1).forEach((l0,j,arr)=>{const l1=j+1<arr.length?arr[j+1]:s1;const t=toks.slice(l0,l1);
+        for(let q=l0;q<l1;q++)if(pre[q]&&(q===l0||!L.includes(q)))stage.push(...pre[q]);
+        lines.push(t.map(x=>x.w).join(' '));stage.push(stageOf(t))});
+      if(s1===n&&pre[n])stage.push(...pre[n]);
+      const sz=cut.s&&cut.s[pk+'#'+part];
+      out.push({kind:'lyrics',sec:bi,part,pk,ws:s0,we:s1,label:b.label+(k>1?' ('+(part+1)+'/'+k+')':''),baseLabel:b.label,chorus:b.chorus,lines,stage,...(sz&&sz!==100?{size:sz}:{})})});
   });
   if(out.length&&P.songInfo){const info=[song.title,song.artist].filter(Boolean).join(' · ')+(song.ccli?' · CCLI '+song.ccli:'');out[0].foot=info}
   return out;
@@ -818,16 +838,14 @@ function markLists(){
 function slideCard(s,i,o){
   const hk=o.hk&&o.hk[i]?`<span class="hk">${o.hk[i]}</span>`:'';
   let body='';
-  if(s.kind==='lyrics')body=s.lines.map(esc).join('<br>');
-  else if(s.kind==='bible')body=s.verses.map(v=>`<sup>${esc(v.n)}</sup> ${esc(v.t)}`).join(' ')+`<div class="ft">${esc(s.ref)}</div>`;
-  else if(s.kind==='text')body=(s.title?`<b>${esc(s.title)}</b><br>`:'')+s.lines.map(esc).join('<br>');
+  if(THUMB_KINDS.includes(s.kind))body='<div class="tvt"><div class="tvv"></div></div>';
   else if(s.kind==='image')body=`<img data-src="${esc(s.media)}" alt="">`;
   else if(s.kind==='qr')body=`<img src="${esc(s.svg)}" alt="" style="max-height:80px;background:#fff;padding:4px;border-radius:6px"><div class="ft">${esc(s.url)}</div>`;
   else if(s.kind==='video')body=`${s.thumb?`<img data-src="${esc(s.thumb)}" alt="">`:''}<div class="ft">▶ ${esc(fmtDur(s.dur))}</div>`;
   else if(s.kind==='countdown')body='⏱ '+esc(s.label||'');
   else if(s.kind==='deck')body='<canvas class="dk"></canvas>';
   else body='<span class="soft">—</span>';
-  return `<div class="sl${s.chorus?' chorus':''}${s.size?' sized':''}${o.cur===i?' cur':''}${o.cur!=null&&o.cur+1===i?' nxt':''}" data-i="${i}">${s.kind!=='countdown'&&s.label?`<span class="lb">${esc(s.kind==='video'?'Video':s.label)}</span>`:''}${hk}${body}${s.foot?`<div class="ft">${esc(s.foot)}</div>`:''}</div>`;
+  return `<div class="sl${THUMB_KINDS.includes(s.kind)?' th':''}${s.chorus?' chorus':''}${s.size?' sized':''}${o.cur===i?' cur':''}${o.cur!=null&&o.cur+1===i?' nxt':''}" data-i="${i}">${s.kind!=='countdown'&&s.label?`<span class="lb">${esc(s.kind==='video'?'Video':s.label)}</span>`:''}${hk}${body}${s.foot?`<div class="ft">${esc(s.foot)}</div>`:''}</div>`;
 }
 function hotkeys(slides){const hk={};let n=0;slides.forEach((s,i)=>{if(s.kind==='lyrics'&&s.part===0&&n<9){hk[i]=++n}});return hk}
 function fillImgs(root,slides){$$('img[data-src]',root).forEach(im=>A.mediaURL(im.dataset.src).then(u=>{if(u)im.src=u}));
@@ -835,34 +853,61 @@ function fillImgs(root,slides){$$('img[data-src]',root).forEach(im=>A.mediaURL(i
 function cutsChanged(songId){saveP();
   if(PV&&PV.item.type==='song'&&PV.item.song===songId)PV.slides=slidesFor(PV.item);
   if(LV&&LV.item.type==='song'&&LV.item.song===songId){const old=LV.slides[LV.i]||{};LV.slides=slidesFor(LV.item);
-    /* stay on the slide that now holds the line that was on the TV */
-    const first=(old.lines||[])[0];let j=LV.slides.findIndex(x=>x.sec===old.sec&&first!=null&&(x.lines||[]).includes(first));if(j<0)j=LV.slides.findIndex(x=>x.sec===old.sec&&x.part===old.part);if(j<0)j=LV.slides.findIndex(x=>x.sec===old.sec);LV.i=Math.max(0,j<0?Math.min(LV.i,LV.slides.length-1):j);drawLive();sendState()}
+    /* stay on the slide that now holds the first word that was on the TV */
+    let j=LV.slides.findIndex(x=>x.sec===old.sec&&old.ws!=null&&old.ws>=x.ws&&old.ws<x.we);if(j<0)j=LV.slides.findIndex(x=>x.sec===old.sec);
+    LV.i=Math.max(0,j<0?Math.min(LV.i,LV.slides.length-1):j);drawLive();sendState()}
   drawPreview()}
 function drawCuts(box){
   const it=PV.item,song=D.songs[it.song];if(!song){box.innerHTML='';return}
-  const blocks=songBlocks(song,it.setKey||song.key),cut=P.cuts[song.id]||{},seenPk=new Set();let h='';
-  blocks.forEach((b,bi)=>{const lines=b.ln.filter(x=>x.t).map(x=>x.t);if(!lines.length)return;const pk=partKey(b,bi);if(seenPk.has(pk))return;seenPk.add(pk);
-    const brk=partBreaks(song.id,pk,lines.length),own=!!(cut.b&&Array.isArray(cut.b[pk]));
-    const sizeOf=p=>(cut.s&&cut.s[pk+'#'+p])||100;
-    const head=p=>`<div class="cuth"><span>${esc(T('slideN',p+1))}</span><span class="cutsz"><button class="ib" data-sz="-10" data-pk="${esc(pk)}" data-p="${p}" title="A−">A−</button><b>${sizeOf(p)}%</b><button class="ib" data-sz="10" data-pk="${esc(pk)}" data-p="${p}" title="A+">A+</button></span></div>`;
-    h+=`<div class="cutpart"><div class="cutpt"><b>${esc(b.label||'—')}</b>${own?`<button class="btn sm" data-auto="${esc(pk)}">↺ ${esc(T('autoCuts'))}</button>`:''}</div><div class="cutslide">${head(0)}`;
-    let p=0;lines.forEach((l,i)=>{
-      if(i>0){if(brk.includes(i)){p++;h+=`</div><button class="cutjoin" data-join="${i}" data-pk="${esc(pk)}" data-n="${lines.length}">⤒ ${esc(T('joinUp'))}</button><div class="cutslide">${head(p)}`}
-        else h+=`<button class="cutgap" data-cut="${i}" data-pk="${esc(pk)}" data-n="${lines.length}"><span>${esc(T('cutHere'))}</span></button>`}
-      h+=`<div class="cutl">${esc(l)}</div>`});
-    h+='</div></div>'});
-  box.innerHTML=`<div class="cuts" style="grid-column:1/-1"><p class="hint">${esc(T('cutsHint'))}</p>${h}<div class="row" style="justify-content:flex-end;margin-top:10px">${P.cuts[song.id]?`<button class="btn sm" id="cutReset">↺ ${esc(T('resetCuts'))}</button>`:''}<button class="btn sm gold" id="cutDone">${esc(T('cutsDone'))}</button></div></div>`;
-  const C0=()=>P.cuts[song.id]||(P.cuts[song.id]={b:{},s:{}});
+  const blocks=songBlocks(song,it.setKey||song.key),cut=P.cuts[song.id]||{},seen=new Set(),parts=[];let h='';
+  blocks.forEach((b,bi)=>{const pl=partLayout(song,b,bi);if(!pl.n||seen.has(pl.pk))return;seen.add(pl.pk);parts.push(pl);
+    const {pk,n,toks,L,S}=pl;const sizeOf=p=>(cut.s&&cut.s[pk+'#'+p])||100;
+    h+=`<div class="cutpart" data-pk="${esc(pk)}"><div class="cutpt"><b>${esc(b.label||'—')}</b>${pl.own?`<button class="btn sm" data-auto="1">↺ ${esc(T('autoCuts'))}</button>`:''}</div>`;
+    S.forEach((s0,p)=>{const s1=p+1<S.length?S[p+1]:n;
+      if(p>0)h+=`<button class="cutjoin" data-join="${s0}">⤒ ${esc(T('joinUp'))}</button>`;
+      h+=`<div class="cutslide"><div class="cutbody"><div class="cuth"><span>${esc(T('slideN',p+1))}</span><span class="cutsz"><button class="ib" data-sz="-10" data-p="${p}" title="A−">A−</button><b>${sizeOf(p)}%</b><button class="ib" data-sz="10" data-p="${p}" title="A+">A+</button></span></div>`;
+      const ls=L.filter(i=>i>=s0&&i<s1);
+      ls.forEach((l0,j)=>{const l1=j+1<ls.length?ls[j+1]:s1;
+        if(j>0)h+=`<button class="cutgap" data-cut="${l0}"><span>${esc(T('cutHere'))}</span></button>`;
+        h+=`<div class="cutl">${l0>0?`<button class="cj" data-jl="${l0}" title="${esc(T('joinLine'))}" aria-label="${esc(T('joinLine'))}">⤴</button>`:'<span class="cj0"></span>'}<span class="ws">`;
+        for(let q=l0;q<l1;q++){if(q>l0)h+=`<button class="wb" data-nl="${q}" title="${esc(T('newLine'))}" aria-label="${esc(T('newLine'))}"> </button>`;h+=`<span class="w">${esc(toks[q].w)}</span>`}
+        h+='</span></div>'});
+      h+=`</div><div class="tvt" data-pk="${esc(pk)}" data-p="${p}"><div class="tvv"></div></div></div>`});
+    h+='</div>'});
+  box.innerHTML=`<div class="cuts" style="grid-column:1/-1"><p class="hint">${esc(T('cutsHint'))}</p><p class="hint" style="margin-top:-4px">ⓘ ${esc(T('tvOnly'))}</p>${h}<div class="row" style="justify-content:flex-end;margin-top:10px">${P.cuts[song.id]?`<button class="btn sm" id="cutReset">↺ ${esc(T('resetCuts'))}</button>`:''}<button class="btn sm gold" id="cutDone">${esc(T('cutsDone'))}</button></div></div>`;
+  /* the small TVs: the same drawing as the real TV */
+  const sl=PV.slides;$$('.tvt',box).forEach(t=>{const x=sl.find(z=>z.pk===t.dataset.pk&&z.part===+t.dataset.p);if(x)drawThumb(t,x)});
+  const entry=pk=>{const c=P.cuts[song.id]||(P.cuts[song.id]={});c.p=c.p||{};c.s=c.s||{};const pl=parts.find(z=>z.pk===pk);
+    if(!c.p[pk]||c.p[pk].n!==pl.n)c.p[pk]={n:pl.n,L:null,S:null};if(c.b)delete c.b[pk];return {c,e:c.p[pk],pl}};
+  const clearSizes=(c,pk)=>Object.keys(c.s||{}).filter(k=>k.startsWith(pk+'#')).forEach(k=>delete c.s[k]);
+  const tidy=()=>{const c=P.cuts[song.id];if(!c)return;if(c.p)for(const k of Object.keys(c.p)){const e=c.p[k];if(!e.L&&!e.S)delete c.p[k]}
+    if(c.b&&!Object.keys(c.b).length)delete c.b;if(c.s&&!Object.keys(c.s).length)delete c.s;if(c.p&&!Object.keys(c.p).length)delete c.p;if(!Object.keys(c).length)delete P.cuts[song.id]};
   box.onclick=e=>{const t=e.target.closest('button');if(!t)return;
     if(t.id==='cutDone'){PV.edit=false;drawPreview();return}
     if(t.id==='cutReset'){delete P.cuts[song.id];cutsChanged(song.id);return}
-    if(t.dataset.auto){const c=C0();delete c.b[t.dataset.auto];Object.keys(c.s).filter(k=>k.startsWith(t.dataset.auto+'#')).forEach(k=>delete c.s[k]);if(!Object.keys(c.b).length&&!Object.keys(c.s).length)delete P.cuts[song.id];cutsChanged(song.id);return}
-    if(t.dataset.cut||t.dataset.join){const pk=t.dataset.pk,n=+t.dataset.n,at=+(t.dataset.cut||t.dataset.join);const c=C0();
-      let br=partBreaks(song.id,pk,n);br=t.dataset.cut?[...br,at]:br.filter(x=>x!==at);c.b[pk]=[...new Set(br)].sort((a,b)=>a-b);
-      Object.keys(c.s).filter(k=>k.startsWith(pk+'#')).forEach(k=>delete c.s[k]);cutsChanged(song.id);return}
-    if(t.dataset.sz){const c=C0(),k=t.dataset.pk+'#'+t.dataset.p;const v=Math.max(50,Math.min(200,((c.s[k]||100)+ +t.dataset.sz)));if(v===100)delete c.s[k];else c.s[k]=v;cutsChanged(song.id);return}
+    const pk=(t.closest('.cutpart')||{}).dataset?t.closest('.cutpart').dataset.pk:null;if(pk==null)return;
+    if(t.dataset.auto){const c=P.cuts[song.id];if(c){if(c.p)delete c.p[pk];if(c.b)delete c.b[pk];clearSizes(c,pk);tidy()}cutsChanged(song.id);return}
+    if(t.dataset.sz){const c=P.cuts[song.id]||(P.cuts[song.id]={});c.s=c.s||{};const k=pk+'#'+t.dataset.p;const v=Math.max(50,Math.min(200,((c.s[k]||100)+ +t.dataset.sz)));if(v===100)delete c.s[k];else c.s[k]=v;tidy();cutsChanged(song.id);return}
+    const {c,e:en,pl}=entry(pk);let L=pl.L.slice(),S=pl.S.slice();
+    if(t.dataset.nl){L.push(+t.dataset.nl);en.L=L.filter(i=>i>0);if(en.S==null){/* keep the slides as they look now */en.S=S.filter(i=>i>0)}}
+    else if(t.dataset.jl){const q=+t.dataset.jl;L=L.filter(i=>i!==q);S=S.filter(i=>i!==q);en.L=L.filter(i=>i>0);en.S=S.filter(i=>i>0)}
+    else if(t.dataset.cut){S.push(+t.dataset.cut);en.S=S.filter(i=>i>0);if(en.L==null&&L.join()!==pl.orig.join())en.L=L.filter(i=>i>0)}
+    else if(t.dataset.join){const q=+t.dataset.join;en.S=S.filter(i=>i>0&&i!==q);if(en.L==null&&L.join()!==pl.orig.join())en.L=L.filter(i=>i>0)}
+    else return;
+    if(en.L&&en.L.join()===pl.orig.filter(i=>i>0).join())en.L=null;
+    clearSizes(c,pk);tidy();cutsChanged(song.id);
   };
 }
+/* a small copy of the TV for one slide (Preview, Live and the slide editor) */
+const THUMB_W=640;
+function thumbTheme(){const t={...P.theme,trans:'cut'};if(t.bg&&t.bg.type==='media'&&t.bg.video)t.bg={type:'preset',v:'night'};return t}
+function drawThumb(t,slide){const v=t.querySelector('.tvv');const ar=TVSIZE.w/TVSIZE.h>0.5&&TVSIZE.w/TVSIZE.h<4?TVSIZE.w/TVSIZE.h:16/9;
+  t.style.aspectRatio=String(ar);v.style.width=THUMB_W+'px';v.style.height=Math.round(THUMB_W/ar)+'px';
+  A.drawScreen(v,{mode:'show',slide:{...slide,stage:undefined},theme:thumbTheme(),logo:P.logo,name:P.name});scaleThumb(t)}
+function scaleThumb(t){const v=t.querySelector('.tvv');if(v&&t.clientWidth)v.style.transform=`scale(${t.clientWidth/THUMB_W})`}
+const THUMB_KINDS=['lyrics','bible','text'];
+function thumbs(root,slides){$$('.sl',root).forEach(el=>{const s=slides[+el.dataset.i];const t=el.querySelector('.tvt');if(s&&t)drawThumb(t,s)})}
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>$$('.tvt').forEach(scaleThumb));['#pv','#lv'].forEach(q=>{const el=document.querySelector(q);if(el)ro.observe(el)})}
 function drawPreview(){
   const box=$('#pv');box.onclick=null;
   const ec=$('#editCuts');if(ec){const isSong=!!(PV&&PV.item&&PV.item.type==='song'&&D.songs[PV.item.song]);ec.hidden=!isSong;ec.setAttribute('aria-pressed',!!(PV&&PV.edit));ec.classList.toggle('on',!!(isSong&&P.cuts[PV.item.song]))}
@@ -870,14 +915,15 @@ function drawPreview(){
   if(!PV||!PV.item){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyPv')}</div>`;$('#pvTitle').textContent='';$('#goLive').disabled=true;return}
   const it=PV.item;let sub='';if(it.type==='deck'){const d=getDeck(it.deck);sub=d?[d.spk,T('deckSub',(d.slides||[]).length)].filter(Boolean).join(' · '):''}if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[s.artist,k?T('key')+' '+k:'',it.setId?'':T('notOnSet')].filter(Boolean).join(' · ')}
   $('#pvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');$('#goLive').disabled=!PV.slides.length;
-  box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">${it.type==='deck'?esc(T('deckGone')):'—'}</div>`;fillImgs(box,PV.slides);
+  box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">${it.type==='deck'?esc(T('deckGone')):'—'}</div>`;fillImgs(box,PV.slides);thumbs(box,PV.slides);
 }
 function drawLive(){
   const box=$('#lv');
-  if(!LV){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyLv')}</div>`;$('#lvTitle').textContent='';$('#nextItem').hidden=true;return}
+  if(!LV){box._slides=null;box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyLv')}</div>`;$('#lvTitle').textContent='';$('#nextItem').hidden=true;return}
   const it=LV.item;let sub='';if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[k?T('key')+' '+k:'',it.setId&&it.idx>=0?(it.idx+1)+'/'+lineupItems(D.sets[it.setId]).length:''].filter(Boolean).join(' · ')}
   $('#lvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');
-  box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box,LV.slides);
+  if(box._slides===LV.slides&&box._ar===TVSIZE.w/TVSIZE.h){$$('.sl',box).forEach(el=>{const i=+el.dataset.i;el.classList.toggle('cur',i===LV.i);el.classList.toggle('nxt',i===LV.i+1)})}
+  else{box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box,LV.slides);thumbs(box,LV.slides);box._slides=LV.slides;box._ar=TVSIZE.w/TVSIZE.h}
   const c=$('.sl.cur',box);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});
   $('#nextItem').hidden=!nextLineupItem();
   drawVbar();

@@ -57,11 +57,11 @@ with sync_playwright() as pw:
         # join Verse 1 back into one slide, then cut it after line 2 and line 4
         M.locator('.cutpart').first.locator('.cutjoin').click(); M.wait_for_timeout(200)
         check('Join: Verse 1 is one slide', M.locator('.cutpart').first.locator('.cutslide').count() == 1)
-        M.locator('.cutpart').first.locator('.cutgap[data-cut="2"]').click(); M.wait_for_timeout(150)
-        M.locator('.cutpart').first.locator('.cutgap[data-cut="4"]').click(); M.wait_for_timeout(150)
+        M.locator('.cutpart').first.locator('.cutgap[data-cut="6"]').click(); M.wait_for_timeout(150)
+        M.locator('.cutpart').first.locator('.cutgap[data-cut="12"]').click(); M.wait_for_timeout(150)
         check('Cut after lines 2 and 4: 3 slides', M.locator('.cutpart').first.locator('.cutslide').count() == 3)
-        M.locator('.cutpart').nth(1).locator('.cutgap[data-cut="1"]').hover(); M.wait_for_timeout(150)
-        check('"Cut here" shows on hover', M.locator('.cutpart').nth(1).locator('.cutgap[data-cut="1"] span').is_visible())
+        M.locator('.cutpart').nth(1).locator('.cutgap[data-cut="3"]').hover(); M.wait_for_timeout(150)
+        check('"New slide here" shows on hover', M.locator('.cutpart').nth(1).locator('.cutgap[data-cut="3"] span').is_visible())
         # size: slide 1 of Verse 1 at 130%
         for _ in range(3): M.locator('.cutpart').first.locator('[data-sz="10"][data-p="0"]').click(); M.wait_for_timeout(80)
         check('A+ three times = 130%', '130%' in M.locator('.cutpart').first.locator('.cutslide').first.inner_text())
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
         # changes made while live keep the TV on the same part
         M.locator('#lv .sl[data-i="1"]').click(); M.wait_for_timeout(300)
         M.locator('.cutpart').first.locator('.cutjoin').first.click(); M.wait_for_timeout(500)
-        check('Joining while live stays on the line that was showing', 'Verse line 3' in last().inner_text() and 'Verse line 1' in last().inner_text(), last().inner_text())
+        check('Joining while live stays on the words that were showing', 'Verse line 3' in last().inner_text() and 'Verse line 1' in last().inner_text(), last().inner_text())
         # kept after reload
         M.reload(); M.wait_for_timeout(2500)
         M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(300)
@@ -97,6 +97,56 @@ with sync_playwright() as pw:
         M.click('.tabs [data-tab=bible]'); M.fill('#bref', 'John 3:16'); M.click('#bf button.gold'); M.wait_for_timeout(1500)
         check('Edit slides hidden for Bible verses', M.locator('#editCuts').is_hidden())
     step('cuts', cuts)
+
+    def lines():
+        M.click('.tabs [data-tab=lineup]'); M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(300)
+        M.click('#editCuts'); M.wait_for_timeout(300)
+        v1 = M.locator('.cutpart').first
+        # "Verse line 1" = words 0,1,2: new line before word 1 ("line")
+        v1.locator('.wb[data-nl="1"]').click(); M.wait_for_timeout(250)
+        row = lambda k: ' '.join(M.locator('.cutpart').first.locator('.cutl').nth(k).inner_text().replace('⤴', ' ').split())
+        first, second = row(0), row(1)
+        check('Split a line between two words', first == 'Verse' and second.startswith('line 1'), (first, second))
+        # join "line 1" back
+        M.locator('.cutpart').first.locator('.cj[data-jl="1"]').click(); M.wait_for_timeout(250)
+        check('Join it back to the line above', row(0) == 'Verse line 1', row(0))
+        # bring the word "Verse" of line 2 up to line 1: join line 2, then a new line before word 4 ("line" of line 2)
+        M.locator('.cutpart').first.locator('.cj[data-jl="3"]').click(); M.wait_for_timeout(200)
+        M.locator('.cutpart').first.locator('.wb[data-nl="4"]').click(); M.wait_for_timeout(250)
+        l1 = M.locator('.cutpart').first.locator('.cutl').nth(0).inner_text().replace('⤴', '').split(); l2 = M.locator('.cutpart').first.locator('.cutl').nth(1).inner_text().replace('⤴', '').split()
+        check('A word moved up to the line above', l1 == ['Verse', 'line', '1', 'Verse'] and l2[:2] == ['line', '2'], (l1, l2))
+        check('Small TV in the editor shows the new line', 'line 1 Verse' in M.locator('.cutpart').first.locator('.tvt').first.inner_text(), M.locator('.cutpart').first.locator('.tvt').first.inner_text())
+        M.click('#cutDone'); M.wait_for_timeout(300)
+        M.locator('#pv .sl[data-i="0"]').click(); M.wait_for_timeout(700)
+        tv_lines = [x for x in last().inner_text().split('\n') if x.strip()]
+        th_lines = [x for x in M.locator('#pv .sl[data-i="0"] .tvt').inner_text().split('\n') if x.strip()]
+        check('Preview small TV shows exactly what the TV shows', tv_lines == th_lines, (tv_lines, th_lines))
+        check('TV shows the moved word', tv_lines[0] == 'Verse line 1 Verse', tv_lines)
+        live_th = [x for x in M.locator('#lv .sl.cur .tvt').inner_text().split('\n') if x.strip()]
+        check('Live small TV matches too', live_th == tv_lines, live_th)
+        M.click('#editCuts'); M.click('#cutReset'); M.click('#cutDone'); M.wait_for_timeout(300)
+    step('lines', lines)
+
+    def stage_chords():
+        now2 = int(time.time() * 1000)
+        api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [{'kind': 'song', 'id': 'ch1', 'data': {'id': 'ch1', 'title': 'Chord Song', 'key': 'G', 'body': 'Verse:\n[G]Amazing grace how [C]sweet the [G]sound\nThat [G]saved a wretch like [D]me'}, 'updated': now2}]})
+        M.wait_for_timeout(4000)
+        M.click('.tabs [data-tab=songs]'); M.fill('#q', 'Chord Song'); M.wait_for_timeout(200); M.locator('#songl li').first.click(); M.wait_for_timeout(300)
+        M.click('#editCuts'); M.wait_for_timeout(200)
+        # "Amazing grace how sweet the sound": new line before "sweet" (word 3)
+        M.locator('.cutpart').first.locator('.wb[data-nl="3"]').click(); M.wait_for_timeout(250); M.click('#cutDone')
+        with M.expect_popup() as p2: M.click('#openStage')
+        st = p2.value; st.set_viewport_size({'width': 1200, 'height': 700}); st.wait_for_timeout(500)
+        M.locator('#pv .sl[data-i="0"]').click(); M.wait_for_timeout(700)
+        txt = st.locator('.aw-st-cur').inner_text()
+        lines_ = txt.split('\n')
+        i = next(k for k, x in enumerate(lines_) if x.startswith('sweet'))
+        check('Stage: chord C stays on "sweet" after the split', lines_[i - 1].startswith('C') and lines_[i].startswith('sweet the sound'), lines_)
+        check('Stage: chord G stays on "Amazing"', any(x.startswith('Amazing grace how') for x in lines_) and lines_[lines_.index('Amazing grace how') - 1].startswith('G'), lines_)
+        st.close()
+        M.click('#editCuts'); M.click('#cutReset'); M.click('#cutDone')
+        M.click('.tabs [data-tab=lineup]')
+    step('stage chords', stage_chords)
 
     def topbar():
         fit = lambda: M.evaluate("document.querySelector('.top').dataset.fit")
