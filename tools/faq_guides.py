@@ -110,7 +110,7 @@ EN=[
   ('Can it read a screenshot or photo of a song?','Yes. Choose a picture in From files or paste a screenshot. The lyrics and chords are read for you, but always check afterwards, because a few things can be misread.'),
  ]),
  ('Sharing and backup','backup',[
-  ('Can we share our whole song library with another church?',f'Yes. In the ⋯ menu, choose {U("Share our songs with another church")} and send the file. In their Awitan, they choose it in {U("From files")} and pick the songs to add. The file holds only songs: no lineups and no team link. There's also an Excel (.xlsx) version if they prefer a spreadsheet; both import in From files and become a separate copy in their own library. You can also send the song book link from Team.'),
+  ('Can we share our whole song library with another church?',f'Yes. In the ⋯ menu, choose {U("Share our songs with another church")} and send the file. In their Awitan, they choose it in {U("From files")} and pick the songs to add. The file holds only songs: no lineups and no team link. There is also an Excel (.xlsx) version if they prefer a spreadsheet; both import in From files and become a separate copy in their own library. You can also send the song book link from Team.'),
   ('How do we back up, and can it go to Google Sheets?',f'In the ⋯ menu, choose {U("Save a copy (backup)")}. Download a backup file, or an Excel / Google Sheets (.xlsx) file with Songs and Lineups tabs. Either can be restored on any device. Keep it in Google Drive.'),
   ('What if something gets deleted by mistake?','Deleted items stay in “Recently deleted” at the bottom of the song list for 30 days. Tap Restore and it comes back for the whole team.'),
  ]),
