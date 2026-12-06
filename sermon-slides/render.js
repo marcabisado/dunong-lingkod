@@ -1,5 +1,5 @@
-/* Sermon Verse Slides: how a slide is drawn (Dunong Agapay). Made by Dunong (https://dunong.org).
-   Shared by Sermon Verse Slides and Awitan Presenter, so a sermon deck looks the same on both.
+/* Pangaral: how a slide is drawn (Dunong Agapay). Made by Dunong (https://dunong.org).
+   Shared by Pangaral and Awitan Presenter, so a sermon deck looks the same on both.
    SSDraw(env) gives the drawing functions; env.S() is the slide settings (theme, font, align, ratio, nums, size),
    env.bg() an Image for a background picture or null, env.t(key) the words 'scrip', 'empty' and 'emptySub'. */
 (function(G){

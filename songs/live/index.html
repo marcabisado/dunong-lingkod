@@ -92,7 +92,7 @@ function songHTML(s,i){
   const o={st,chords:P.chords,flats:k?C.useFlats(k):undefined};
   return `<article class="song" id="s${i}"><h2>${esc(s.title)}</h2>${s.artist||(P.chords&&k)?`<p class="by">${esc(s.artist||'')}${P.chords&&k?` · ${T('key')} <span class="k">${esc(k)}</span>`:''}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="sheet">${C.render(C.arrange(s.body,s.flow||''),o)}</div></article>`;
 }
-/* the lineup in order: songs, and sermon slides from Sermon Verse Slides between them */
+/* the lineup in order: songs, and sermon slides from Pangaral between them */
 function rows(){const d=DATA;if(d&&Array.isArray(d.order)&&d.order.length)return d.order.map(o=>o.d?{d:o.d}:{s:d.songs[o.s]}).filter(x=>x.d||x.s);return d.songs.map(s=>({s}))}
 function deckArt(dk,i){return `<article class="song deck" id="s${i}"><h2>📖 ${esc(dk.title||T('sermon'))}</h2>${dk.spk||dk.date?`<p class="by">${esc([dk.spk,dk.date].filter(Boolean).join(' · '))}</p>`:''}<div class="sheet">${C.deckHTML(dk)}</div></article>`}
 function draw(){

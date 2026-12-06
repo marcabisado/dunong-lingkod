@@ -5,7 +5,7 @@
    Routes (all under /api):
      POST   /api/teams                      {name}            -> {id, key}      make a team
      POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info, sermon decks
-     GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Sermon Verse Slides)
+     GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Pangaral)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
      GET    /api/t/:id/keys                                   -> {keys}         editor: the worship team link and small group links
      POST   /api/t/:id/keys             {role, grp}           -> {key}          editor: make or renew a "team" (worship team) or "group" (small group) link
@@ -290,7 +290,7 @@ export default {
             for (const r of rs.results) { songs[r.id] = pick(JSON.parse(r.data)); up = Math.max(up, r.updated); }
             set.updated = up;
           }
-          /* sermon slides from Sermon Verse Slides, without the background picture: read on the phone between the songs */
+          /* sermon slides from Pangaral, without the background picture: read on the phone between the songs */
           const dids = [...new Set((sd.items || []).map(i => i.deck).filter(x => typeof x === 'string' && x))].slice(0, 20);
           const decks = {};
           if (dids.length) {
@@ -340,7 +340,7 @@ export default {
             if (role === 'admin') return true;
             if (c.kind === 'song' || c.kind === 'file') return role === 'team';
             if (c.kind === 'set') return setAllowed(team, setGrp(c.data), c.id in cur ? cur[c.id] : null);
-            if (c.kind === 'deck') return true; /* sermon slides from Sermon Verse Slides; the lineup change itself is checked above */
+            if (c.kind === 'deck') return true; /* sermon slides from Pangaral; the lineup change itself is checked above */
             return false; /* team name and groups: editor only */
           };
           ch.forEach((c, i) => {
@@ -375,7 +375,7 @@ export default {
           return json(req, { items, cursor, more: all.length === 2000, name: team.name, role, grp: team.grp, rejected: back });
         }
 
-        /* lineups only, so Sermon Verse Slides can add a sermon to one without pulling every song */
+        /* lineups only, so Pangaral can add a sermon to one without pulling every song */
         if (p[3] === 'sets' && req.method === 'GET') {
           const rs = await db.prepare("SELECT id, data, updated FROM items WHERE team = ? AND kind = 'set' AND deleted = 0").bind(id).all();
           const sets = rs.results.map(r => ({ id: r.id, data: r.data ? JSON.parse(r.data) : {}, updated: r.updated }))

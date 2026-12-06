@@ -85,7 +85,7 @@ function textStyle(t){
 }
 function fmtCD(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
 
-/* sermon decks from Sermon Verse Slides, drawn by the same code that drew them there (/sermon-slides/render.js) */
+/* sermon decks from Pangaral, drawn by the same code that drew them there (/sermon-slides/render.js) */
 const DKIMG={};let DKS=null,DKB=null,DKW={};
 const DKR=G.SSDraw?G.SSDraw({S:()=>DKS,bg:()=>DKB,t:k=>DKW[k]||''}):null;
 function deckBg(src){if(!src)return null;let e=DKIMG[src];if(!e){e=DKIMG[src]={img:new Image(),ok:false,cbs:[]};e.img.onload=()=>{e.ok=true;e.cbs.splice(0).forEach(f=>f())};e.img.src=src}return e}

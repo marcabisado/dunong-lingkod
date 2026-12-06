@@ -1,5 +1,5 @@
 """End-to-end check of sermon slides across the Awitan Team (run: node tools/tests/server.mjs, then python3 tools/tests/sermon_e2e.py):
-Sermon Verse Slides -> lineup, Awitan reading view and Messenger text, replacing from a second device, Presenter looks, phones following."""
+Pangaral -> lineup, Awitan reading view and Messenger text, replacing from a second device, Presenter looks, phones following."""
 import re,time,json,urllib.request
 from playwright.sync_api import sync_playwright
 B='http://localhost:8800';ERR=[];RES=[]

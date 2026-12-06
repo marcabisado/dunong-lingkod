@@ -1,6 +1,6 @@
 /* Awitan Presenter offline support (Dunong Agapay).
    Bump VERSION when anything in FILES changes. Pages and scripts are fetched fresh when the internet answers within 4 seconds. */
-const VERSION='2026-12-06e';
+const VERSION='2026-12-06f';
 const CORE='presenter-core-'+VERSION,BIB='ss-bibles-v1';
 const FILES=['/presenter/','/presenter/screen/','/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js','/presenter/manifest.webmanifest','/sermon-slides/lib/pdf.min.js','/sermon-slides/lib/pdf.worker.min.js',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',
@@ -11,7 +11,7 @@ const timeout=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error(
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);if(u.origin!==location.origin)return;
-  /* Bibles: kept once used (same cache as Sermon Verse Slides) */
+  /* Bibles: kept once used (same cache as Pangaral) */
   if(u.pathname.startsWith('/sermon-slides/bibles/')){e.respondWith(caches.open(BIB).then(c=>c.match(u.pathname).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(u.pathname,res.clone());return res}))));return}
   const page=r.mode==='navigate'&&u.pathname.startsWith('/presenter');
   if(page||['/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js'].includes(u.pathname)){

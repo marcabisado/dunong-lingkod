@@ -1,7 +1,7 @@
 {
- "name": "Sermon Verse Slides · Dunong Agapay",
- "short_name": "Verse Slides",
- "description": "Turn the Bible verses and main points of your sermon into slides. Works offline.",
+ "name": "Pangaral: Sermon Verse Slides",
+ "short_name": "Pangaral",
+ "description": "A free slide maker for sermons and Bible classes. Turn the Bible verses and main points of your sermon into slides. Works offline.",
  "start_url": "/sermon-slides/",
  "scope": "/sermon-slides/",
  "display": "standalone",

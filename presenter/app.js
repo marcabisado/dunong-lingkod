@@ -36,7 +36,7 @@ const TX={en:{
   pickSet:'Lineup',noSets:'No lineups yet',noSetsT:'Make a lineup in Awitan. It will show up here by itself.',openAwitan:'Open Awitan',
   noSongs:'No songs yet',noSongsT:'Add songs in Awitan. They show up here by itself.',search:'Search songs',
   emptyPv:'Click a song, verse or slide on the left to see it here.',emptyLv:'Nothing on the TV yet. Click a slide to show it.',
-  deck:'Sermon slides',deckSub:n=>n+' slides · Sermon Verse Slides',deckGone:'These sermon slides have not arrived yet. Check the internet, or send them again from Sermon Verse Slides.',deckChanged:'The sermon slides were updated',decks:'Sermon slides',decksT:'Made in Sermon Verse Slides: send a sermon to a lineup there, or open it in Presenter on this computer.',makeDeck:'Open Sermon Verse Slides',
+  deck:'Sermon slides',deckSub:n=>n+' slides · Pangaral',deckGone:'These sermon slides have not arrived yet. Check the internet, or send them again from Pangaral.',deckChanged:'The sermon slides were updated',decks:'Sermon slides',decksT:'Made in Pangaral: send a sermon to a lineup there, or open it in Presenter on this computer.',makeDeck:'Open Pangaral',
   notOnSet:'Not in the lineup',key:'Key',updated:'Updated from Awitan',songChanged:t=>'Updated from Awitan: '+t,lineupChanged:'The lineup was changed in Awitan',removed:'This song was removed in Awitan',
   ref:'Bible verses',refPh:'e.g. John 3:16-18, Awit 23',version:'Version',showVerses:'Show verses',versesPer:'Verses per slide',auto:'Auto',badRef:'I could not read that verse. Try John 3:16 or Juan 3:16-18.',loadingBible:'Loading the Bible…',bibleErr:'Could not load this Bible. Check the internet once, after that it works offline.',
   recent:'Recent',
@@ -45,7 +45,7 @@ const TX={en:{
   pics:'Pictures',picsAdd:'Add pictures',picsT:'Posters and announcement pictures. They stay on this laptop.',
   notice:'Scrolling notice',noticePh:'e.g. Please silence your phones · Fellowship lunch after the service',noticeOn:'Show',noticeOff:'Stop',
   blank:'Blank slide (background only)',logoS:'Logo screen',saved:'Saved',del:'Delete',edit:'Edit',
-  deckLook:'Sermon slides',deckOwn:'As made in Sermon Verse Slides',deckMatch:'Same look as the songs',deckLookT:'With “Bottom (livestream)”, sermon slides always use the same look as the songs.',
+  deckLook:'Sermon slides',deckOwn:'As made in Pangaral',deckMatch:'Same look as the songs',deckLookT:'With “Bottom (livestream)”, sermon slides always use the same look as the songs.',
   lookT:'Look of the TV',font:'Font',size:'Text size',color:'Text color',shadow:'Shadow',outline:'Outline',upper:'ALL CAPITAL LETTERS',boldT:'Bold',align:'Alignment',center:'Center',left:'Left',pos:'Where',middle:'Middle',bottom:'Bottom (livestream)',top:'Top',
   dim:'Darken the background',bgT:'Background',bgAdd:'+ Picture or video',bgColor:'Color',linesPer:'Lines per slide',whole:'Whole part',songInfo:'Song title and writer on the first slide',labelT:'Show the part name (Verse, Chorus)',fade:'Fade between slides',
   logoT:'Logo and church name',logoUp:'Upload logo',logoRm:'Remove logo',church:'Church name (shown on the logo screen)',done:'Done',
@@ -79,7 +79,7 @@ const TX={en:{
   pickSet:'Lineup',noSets:'Wala pang lineup',noSetsT:'Gumawa ng lineup sa Awitan. Lalabas ito rito nang kusa.',openAwitan:'Buksan ang Awitan',
   noSongs:'Wala pang songs',noSongsT:'Magdagdag ng songs sa Awitan. Lalabas ang mga ito rito nang kusa.',search:'Hanapin ang kanta',
   emptyPv:'I-click ang kanta, verse o slide sa kaliwa para makita rito.',emptyLv:'Wala pang nasa TV. I-click ang slide para ilabas.',
-  deck:'Sermon slides',deckSub:n=>n+' slides · Sermon Verse Slides',deckGone:'Hindi pa dumarating ang sermon slides na ito. Tingnan ang internet, o ipadala ulit mula sa Sermon Verse Slides.',deckChanged:'Na-update ang sermon slides',decks:'Sermon slides',decksT:'Gawa sa Sermon Verse Slides: ipadala roon ang sermon sa isang lineup, o buksan ito sa Presenter sa computer na ito.',makeDeck:'Buksan ang Sermon Verse Slides',
+  deck:'Sermon slides',deckSub:n=>n+' slides · Pangaral',deckGone:'Hindi pa dumarating ang sermon slides na ito. Tingnan ang internet, o ipadala ulit mula sa Pangaral.',deckChanged:'Na-update ang sermon slides',decks:'Sermon slides',decksT:'Gawa sa Pangaral: ipadala roon ang sermon sa isang lineup, o buksan ito sa Presenter sa computer na ito.',makeDeck:'Buksan ang Pangaral',
   notOnSet:'Wala sa lineup',key:'Key',updated:'Na-update mula sa Awitan',songChanged:t=>'Na-update mula sa Awitan: '+t,lineupChanged:'Binago ang lineup sa Awitan',removed:'Tinanggal ang kantang ito sa Awitan',
   ref:'Bible verses',refPh:'hal. Juan 3:16-18, Awit 23',version:'Version',showVerses:'Ipakita ang verses',versesPer:'Verses bawat slide',auto:'Auto',badRef:'Hindi ko mabasa ang verse. Subukan ang Juan 3:16 o John 3:16-18.',loadingBible:'Nilo-load ang Bible…',bibleErr:'Hindi ma-load ang Bible. Mag-internet muna minsan, pagkatapos gagana na kahit offline.',
   recent:'Kamakailan',
@@ -88,7 +88,7 @@ const TX={en:{
   pics:'Pictures',picsAdd:'Magdagdag ng pictures',picsT:'Posters at announcement pictures. Nasa laptop na ito lang.',
   notice:'Tumatakbong notice',noticePh:'hal. Paki-silent ang phones · May fellowship lunch pagkatapos ng service',noticeOn:'Ipakita',noticeOff:'Itigil',
   blank:'Blank slide (background lang)',logoS:'Logo screen',saved:'Na-save',del:'Burahin',edit:'I-edit',
-  deckLook:'Sermon slides',deckOwn:'Gaya ng ginawa sa Sermon Verse Slides',deckMatch:'Kapareho ng itsura ng songs',deckLookT:'Kapag “Ibaba (livestream)”, laging kapareho ng itsura ng songs ang sermon slides.',
+  deckLook:'Sermon slides',deckOwn:'Gaya ng ginawa sa Pangaral',deckMatch:'Kapareho ng itsura ng songs',deckLookT:'Kapag “Ibaba (livestream)”, laging kapareho ng itsura ng songs ang sermon slides.',
   lookT:'Itsura ng TV',font:'Font',size:'Laki ng text',color:'Kulay ng text',shadow:'Shadow',outline:'Outline',upper:'LAHAT CAPITAL LETTERS',boldT:'Bold',align:'Ayos',center:'Gitna',left:'Kaliwa',pos:'Saan',middle:'Gitna',bottom:'Ibaba (livestream)',top:'Itaas',
   dim:'Padilimin ang background',bgT:'Background',bgAdd:'+ Picture o video',bgColor:'Kulay',linesPer:'Lines bawat slide',whole:'Buong bahagi',songInfo:'Title at writer ng kanta sa unang slide',labelT:'Ipakita ang pangalan ng bahagi (Verse, Chorus)',fade:'Fade sa pagitan ng slides',
   logoT:'Logo at pangalan ng church',logoUp:'I-upload ang logo',logoRm:'Alisin ang logo',church:'Pangalan ng church (nasa logo screen)',done:'Tapos',
@@ -241,12 +241,12 @@ function addSongToLineup(songId){
   const id=curSetId(),st=D.sets[id];if(!st){toast(T('noLineup'),5000);return}
   st.items=st.items||[];st.items.push({song:songId,key:'',note:''});saveSet(st);
   toast(T('addedTo',(D.songs[songId]||{}).title||'',st.name||T('lineup')))}
-/* one lineup row as a Presenter item: a song, or sermon slides from Sermon Verse Slides */
+/* one lineup row as a Presenter item: a song, or sermon slides from Pangaral */
 function rowItem(st,items,k){const x=items[k];if(!x)return null;if(x.deck)return {type:'deck',deck:x.deck,setId:st.id,idx:k,title:x.title||''};return {type:'song',song:x.song,setId:st.id,idx:k,setKey:x.key||'',note:x.note||''}}
-/* sermon decks: from the team (Sermon Verse Slides › Send to the lineup) or this computer (› Open in Presenter) */
+/* sermon decks: from the team (Pangaral › Send to the lineup) or this computer (› Open in Presenter) */
 function localDecks(){try{return JSON.parse(localStorage.getItem('ss-decks')||'{}')}catch(e){return {}}}
 function getDeck(id){let d=D.decks&&D.decks[id];if(!d||d.deleted||!d.slides)d=null;let l=localDecks()[id];if(!l||!l.slides)l=null;if(d&&l)return (l.updated||0)>(d.updated||0)?l:d;return d||l}
-/* sermon slides as made in Sermon Verse Slides (their own colors), or in this Presenter's look like the songs.
+/* sermon slides as made in Pangaral (their own colors), or in this Presenter's look like the songs.
    The livestream position (Bottom) always uses the Presenter's look, so the words sit low over the camera picture.
    Either way there is one slide here for each slide there, so phones can follow by number. */
 const deckMatch=()=>P.deckLook==='match'||(P.theme&&P.theme.pos==='bottom');

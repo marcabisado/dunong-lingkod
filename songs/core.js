@@ -512,7 +512,7 @@ function splitTextSongs(text,force){
   return out;
 }
 
-/* ---------- sermon slides (from Sermon Verse Slides) as text to read on a phone ----------
+/* ---------- sermon slides (from Pangaral) as text to read on a phone ----------
    One .sec per slide, so "follow the leader" can highlight the slide on the TV by its number. */
 function deckVerseText(s,key){return (s.vs||[]).map(u=>{const t=(u[key]||'').trim();if(!t)return '';const n=!u.nonum&&!u.all&&!(u.part>0)?u.v:'';return (n?'<sup class="dvn">'+esc(String(n))+'</sup>':'')+esc(t)}).filter(Boolean).join(' ')}
 function deckHTML(d){
