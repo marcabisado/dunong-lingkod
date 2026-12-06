@@ -73,7 +73,7 @@ INTRO_EN=f'''
 <table class="tbl"><tr><th>Person</th><th>App</th><th>What they do</th></tr>
 <tr><td>Song leader</td><td>Awitan</td><td>Prepares the lineup and keys, fixes lyrics, can lead the phones with 📡 Lead group</td></tr>
 <tr><td>Pastor</td><td>Pangaral</td><td>Makes the sermon slides and sends them to the lineup; sends again after any fix</td></tr>
-<tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Shows the lineup on the TV, plus Bible verses, announcements and media; ticks Phones follow</td></tr>
+<tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Shows the lineup on the TV, plus Bible verses, announcements and media; clicks 📱 Phones so phones follow the TV</td></tr>
 <tr><td>Musicians</td><td>Awitan</td><td>Read the chord charts in the lineup’s keys; tap Follow the leader</td></tr>
 <tr><td>Members</td><td>Lineup link</td><td>Read the lyrics and the sermon verses on their phones</td></tr>
 </table>
@@ -116,7 +116,7 @@ INTRO_FIL=f'''
 <table class="tbl"><tr><th>Sino</th><th>App</th><th>Gagawin</th></tr>
 <tr><td>Song leader</td><td>Awitan</td><td>Inihahanda ang lineup at keys, inaayos ang lyrics, puwedeng mag-lead sa phones gamit ang 📡 Lead group</td></tr>
 <tr><td>Pastor</td><td>Pangaral</td><td>Ginagawa ang sermon slides at ipinapadala sa lineup; ipinapadala ulit kapag may inayos</td></tr>
-<tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Inilalabas ang lineup sa TV, pati Bible verses, announcements at media; chine-check ang Phones follow</td></tr>
+<tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Inilalabas ang lineup sa TV, pati Bible verses, announcements at media; kini-click ang 📱 Phones para sumunod sa TV ang phones</td></tr>
 <tr><td>Musicians</td><td>Awitan</td><td>Binabasa ang chord charts sa key ng lineup; tina-tap ang Follow the leader</td></tr>
 <tr><td>Members</td><td>Lineup link</td><td>Binabasa ang lyrics at sermon verses sa phones nila</td></tr>
 </table>
@@ -263,7 +263,7 @@ P_EN=[
  ('During the service','service',[
   ('How do I put the words on the TV?','Click “Open TV screen” and move the window to the TV (Chrome and Edge can do this for you). Click a song in the lineup, then click a slide. Use the arrow keys or a clicker to go on; at the last slide, Next goes to the next song.'),
   ('What if the song leader changes a word or the order during the service?','The change comes in within a few seconds, even on the slide that is on the TV. The TV stays on the same part of the song.'),
-  ('How do members follow on their phones?','Click 📱 Phones for the lineup link and its QR code, and show the QR code on the TV if you like. Tick “Phones follow”: their phones highlight the part on the TV, for songs and for sermon slides. Bible verses, announcements and media show on the TV only.'),
+  ('How do members follow on their phones?','Click 📱 Phones for the lineup link and its QR code, and show the QR code on the TV if you like. Opening 📱 Phones also turns on “Phones follow the TV”: their phones highlight the part on the TV, for songs and for sermon slides. Bible verses, announcements and media show on the TV only.'),
   ('How do I show the sermon slides?','The pastor sends them from Pangaral into the lineup. They appear as “📖” and the sermon title, between the songs. Click it like a song. If the pastor sends again after a fix, the new slides come in by themselves.'),
   ('Can the sermon slides look like the songs?','Yes. Open Look › Sermon slides and choose “Same look as the songs”. With the Bottom (livestream) position, sermon slides always use the songs’ look.'),
   ('Is there a screen for the singers and band?','Yes. Click “Stage screen” and put it on a second monitor or TV facing the stage. It shows the chords in the lineup’s key, the next part, a clock and messages you send, like “Repeat chorus”.'),
@@ -286,7 +286,7 @@ P_FIL=[
  ('Habang nagse-service','service',[
   ('Paano ilalabas ang lyrics sa TV?','I-click ang “Buksan ang TV screen” at ilipat ang window sa TV (kaya itong gawin ng Chrome at Edge para sa iyo). I-click ang kanta sa lineup, tapos i-click ang slide. Gamitin ang arrow keys o clicker; sa huling slide, ang Susunod ay pupunta sa susunod na kanta.'),
   ('Paano kung binago ng song leader ang isang salita o ang order habang nagse-service?','Papasok ang pagbabago sa loob ng ilang segundo, kahit sa slide na nasa TV. Mananatili ang TV sa parehong bahagi ng kanta.'),
-  ('Paano sasabay ang members sa phones nila?','I-click ang 📱 Phones para sa lineup link at QR code nito, at ilabas ang QR code sa TV kung gusto mo. I-check ang “Sumunod ang phones”: iha-highlight ng phones ang bahaging nasa TV, sa songs at sa sermon slides. Sa TV lang lumalabas ang Bible verses, announcements at media.'),
+  ('Paano sasabay ang members sa phones nila?','I-click ang 📱 Phones para sa lineup link at QR code nito, at ilabas ang QR code sa TV kung gusto mo. Kapag binuksan ang 📱 Phones, naka-on na rin ang “Sumunod ang phones sa TV”: iha-highlight ng phones ang bahaging nasa TV, sa songs at sa sermon slides. Sa TV lang lumalabas ang Bible verses, announcements at media.'),
   ('Paano ilalabas ang sermon slides?','Ipinapadala ito ng pastor mula sa Pangaral papunta sa lineup. Lalabas ito bilang “📖” at ang pamagat ng sermon, sa pagitan ng songs. I-click ito gaya ng kanta. Kapag ipinadala ulit ng pastor pagkatapos mag-ayos, kusang papasok ang bagong slides.'),
   ('Puwede bang kapareho ng songs ang itsura ng sermon slides?','Oo. Buksan ang Itsura › Sermon slides at piliin ang “Kapareho ng itsura ng songs”. Kapag Ibaba (livestream) ang position, laging itsura ng songs ang gamit ng sermon slides.'),
   ('May screen ba para sa singers at band?','Oo. I-click ang “Stage screen” at ilagay ito sa pangalawang monitor o TV na nakaharap sa stage. Makikita roon ang chords sa key ng lineup, ang susunod na bahagi, orasan at messages na ipapadala mo, gaya ng “Ulitin ang chorus”.'),
@@ -332,7 +332,7 @@ G_EN=[
   ('How do the slides get into the worship team’s lineup?','The device needs to be on your church’s Awitan team: open the team link in Awitan once on it. Then tap “Send to Awitan Presenter”, pick the team and the lineup, and tap “Send to the lineup”. The slides appear between the songs in Awitan and in the Presenter.'),
   ('I fixed a typo after sending. Do I send again?','Yes. Sending again replaces the slides in the same place in the lineup, and the Presenter shows the new ones within seconds, even if they are on the TV.'),
   ('I started the slides on my laptop and fixed them on my phone. Will there be two sermons?','No, if you choose to replace. When the lineup already has sermon slides made on another device, Pangaral asks whether to replace them or add these as another sermon. A new sermon file, or tapping Clear, starts new slides, so last week’s slides are never changed by mistake.'),
-  ('Can members read the verses on their phones?','Yes. In Awitan’s Start worship and in the lineup link, the sermon shows between the songs as easy-to-read text with the verse references. When Phones follow is on in the Presenter, the phones highlight the slide on the TV.'),
+  ('Can members read the verses on their phones?','Yes. In Awitan’s Start worship and in the lineup link, the sermon shows between the songs as easy-to-read text with the verse references. When “Phones follow the TV” is on in the Presenter’s 📱 Phones, the phones highlight the slide on the TV.'),
   ('Our church has only one laptop. Do we need a team?','No. Tap “Open in Presenter on this computer” and the slides show up in Awitan Presenter under More › Sermon slides on the same laptop.'),
  ]),
 ]
@@ -352,7 +352,7 @@ G_FIL=[
   ('Paano papasok ang slides sa lineup ng worship team?','Kailangang kasali ang device sa team ng church ninyo sa Awitan: buksan nang isang beses dito ang team link sa Awitan. Pagkatapos, i-tap ang “Ipadala sa Awitan Presenter”, piliin ang team at lineup, at i-tap ang “Ipadala sa lineup”. Lalabas ang slides sa pagitan ng songs sa Awitan at sa Presenter.'),
   ('May inayos akong typo pagkatapos magpadala. Ipapadala ko ba ulit?','Oo. Papalitan ng bagong padala ang slides sa parehong puwesto sa lineup, at ilalabas ng Presenter ang bago sa loob ng ilang segundo, kahit nasa TV na ito.'),
   ('Sinimulan ko sa laptop at inayos sa phone. Magiging dalawa ba ang sermon?','Hindi, kung pipiliin mong palitan. Kapag may sermon slides na ang lineup na ginawa sa ibang device, itatanong ng Pangaral kung papalitan ito o idadagdag bilang isa pang sermon. Ang bagong sermon file, o ang pag-tap sa Clear, ay nagsisimula ng bagong slides, kaya hindi mababago nang di-sinasadya ang slides noong nakaraang linggo.'),
-  ('Mababasa ba ng members ang verses sa phones nila?','Oo. Sa Simulan ang worship ng Awitan at sa lineup link, lumalabas ang sermon sa pagitan ng songs bilang madaling basahing text kasama ang verse references. Kapag naka-on ang Sumunod ang phones sa Presenter, iha-highlight ng phones ang slide na nasa TV.'),
+  ('Mababasa ba ng members ang verses sa phones nila?','Oo. Sa Simulan ang worship ng Awitan at sa lineup link, lumalabas ang sermon sa pagitan ng songs bilang madaling basahing text kasama ang verse references. Kapag naka-on ang “Sumunod ang phones sa TV” sa 📱 Phones ng Presenter, iha-highlight ng phones ang slide na nasa TV.'),
   ('Isang laptop lang ang church namin. Kailangan ba ng team?','Hindi. I-tap ang “Buksan sa Presenter sa computer na ito” at lalabas ang slides sa Awitan Presenter sa ilalim ng Iba pa › Sermon slides sa parehong laptop.'),
  ]),
 ]

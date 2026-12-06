@@ -86,7 +86,7 @@ with sync_playwright() as pw:
     ck('presenter lineup has deck',P.locator('#lineup li.deck').count()==1)
     with c3.expect_page() as pi:P.locator('button',has_text='Open TV screen').first.click(force=True)
     TV=w(pi.value,'TV');TV.wait_for_timeout(1200)
-    P.locator('#follow').check(force=True);P.wait_for_timeout(500)
+    P.locator('#lineup li').first.click(force=True);P.wait_for_timeout(300);P.locator('#phonesBtn').click(force=True);P.wait_for_timeout(2500);P.locator('#phOk').click(force=True);P.wait_for_timeout(500)  # 📱 Phones turns on Phones follow
     P.locator('#lineup li.deck').click(force=True);P.wait_for_timeout(1000);P.locator('#pv .sl').nth(1).click(force=True);P.wait_for_timeout(2000)
     ck('TV: own look canvas',TV.locator('.aw-deck canvas').count()==1)
     ph=br.new_context(viewport={'width':400,'height':800});route(ph)
