@@ -6,7 +6,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import team_guides as G
 page=G.page
 
-VERSION='1.0'
+VERSION='1.1'
 FB='https://www.facebook.com/share/193kXb8V5a/'  # Dunong Facebook page (feedback and problem reports)
 MAIL='balitangpanalo@gmail.com'
 MA=f'<a href="mailto:{MAIL}?subject=Worship%20Service%20Suite%20feedback">{MAIL}</a>'
@@ -45,6 +45,17 @@ APPS_FIL='''<div class="feat">
 INTRO_EN=f'''
 <p>The <b>Worship Service Suite</b> is three free apps from Dunong Agapay that work as one for the worship service: the song leader prepares the songs, the pastor prepares the sermon, and the media volunteer shows it all on the church TV, while members follow along on their phones.</p>
 {APPS_EN}
+<h2 id="why">What makes it different</h2>
+<p>This is not another copy of PowerPoint or of the big presentation programs. It was built for the way small churches and cell groups actually run a service: one laptop, a few phones, volunteers who change every week, and a signal that comes and goes.</p>
+<div class="feat">
+<div><span class="i">📖</span><b>The sermon makes its own slides</b><p>Upload the pastor’s Word or PDF sermon. Every Bible reference, in English or Tagalog (Juan 3:16, Mga Gawa 2:38), and every bold main point becomes a slide, in preaching order, in about a minute. No retyping verses.</p></div>
+<div><span class="i">📱</span><b>The leader’s phone runs the lineup</b><p>The song leader changes a word or the song order on a phone, and the TV, the singers’ stage screen and every member’s phone change within seconds, even in the middle of a song.</p></div>
+<div><span class="i">🎥</span><b>Lyrics on the livestream too</b><p>The same words go low on the camera picture in OBS, vMix or Streamlabs, in step with the TV. No second operator, no second program.</p></div>
+<div><span class="i">🔗</span><b>One link, no accounts, no install</b><p>It runs in the browser on the old church laptop or any phone. No sign-up, no passwords, no seats to buy. Works offline once opened.</p></div>
+<div><span class="i">👥</span><b>Members follow on their phones</b><p>A QR code on the TV or a link in the group chat. No app to install. Perfect for house churches and cell groups with no TV at all.</p></div>
+<div><span class="i">🇵🇭</span><b>Made for Filipino churches</b><p>Tagalog and English, Ang Biblia 1905 built in, text that pastes cleanly into Messenger, and it keeps working on weak, prepaid data.</p></div>
+</div>
+<p class="tip"><b>Who it is for:</b> churches, cell groups and Bible classes that use PowerPoint, typed slides, printed song sheets or nothing at all today. If your church runs a full video production team with multi-camera timelines, keep your current software for that and try the suite for small groups and the sermon slides. <b>Easiest way to try it:</b> run it next Sunday beside your current setup. There is nothing to install, so the backup laptop can open the same link.</p>
 <h2 id="alone">Each app works on its own</h2>
 <p>You don’t have to use all three. Each app is complete by itself:</p>
 <ul>
@@ -88,6 +99,17 @@ INTRO_EN=f'''
 INTRO_FIL=f'''
 <p>Ang <b>Worship Service Suite</b> ay tatlong libreng app mula sa Dunong Agapay na nagtutulungan para sa worship service: inihahanda ng song leader ang songs, inihahanda ng pastor ang sermon, at ipinapakita ng media volunteer ang lahat sa TV ng church, habang sumasabay ang members sa phones nila.</p>
 {APPS_FIL}
+<h2 id="bakit">Bakit iba ito</h2>
+<p>Hindi ito kopya ng PowerPoint o ng malalaking presentation programs. Ginawa ito para sa totoong takbo ng service sa maliliit na church at cell groups: isang laptop, ilang phones, volunteers na nagpapalit linggo-linggo, at signal na nawawala-wala.</p>
+<div class="feat">
+<div><span class="i">📖</span><b>Ang sermon mismo ang gumagawa ng slides</b><p>I-upload ang Word o PDF na sermon ng pastor. Magiging slide ang bawat Bible reference, English man o Tagalog (Juan 3:16, Mga Gawa 2:38), at ang bawat naka-bold na main point, ayon sa pagkakasunod ng pangangaral, sa loob ng mga isang minuto. Wala nang pagta-type ulit ng verses.</p></div>
+<div><span class="i">📱</span><b>Phone ng leader ang nagpapatakbo ng lineup</b><p>Binago ng song leader ang isang salita o ang order ng songs sa phone, at magbabago sa loob ng ilang segundo ang TV, ang stage screen ng singers at ang phone ng bawat member, kahit nasa gitna ng kanta.</p></div>
+<div><span class="i">🎥</span><b>Lyrics pati sa livestream</b><p>Napupunta rin ang parehong words sa ibaba ng camera sa OBS, vMix o Streamlabs, kasabay ng TV. Walang pangalawang operator, walang pangalawang program.</p></div>
+<div><span class="i">🔗</span><b>Isang link, walang account, walang install</b><p>Tumatakbo sa browser ng lumang laptop ng church o kahit anong phone. Walang sign-up, walang password, walang seats na bibilhin. Gumagana offline kapag nabuksan na.</p></div>
+<div><span class="i">👥</span><b>Sumasabay ang members sa phones nila</b><p>QR code sa TV o link sa group chat. Walang app na ii-install. Bagay sa house churches at cell groups na walang TV.</p></div>
+<div><span class="i">🇵🇭</span><b>Gawa para sa simbahang Pilipino</b><p>Tagalog at English, may Ang Biblia 1905, text na malinis i-paste sa Messenger, at gumagana kahit mahina o prepaid ang data.</p></div>
+</div>
+<p class="tip"><b>Para kanino ito:</b> churches, cell groups at Bible classes na PowerPoint, typed slides, printed song sheets o wala pang gamit ngayon. Kung may buong video production team ang church ninyo na may multi-camera timelines, ituloy ang kasalukuyang software para doon, at subukan ang suite sa small groups at sa sermon slides. <b>Pinakamadaling paraan ng pagsubok:</b> gamitin ito sa susunod na Linggo katabi ng kasalukuyang setup. Walang ii-install, kaya mabubuksan ng backup laptop ang parehong link.</p>
 <h2 id="mag-isa">Gumagana ang bawat app kahit mag-isa</h2>
 <p>Hindi kailangang gamitin ang tatlo. Buo na ang bawat app kahit mag-isa:</p>
 <ul>
@@ -142,24 +164,30 @@ INTRO_FAQ_FIL=[
 ]
 page('worship-service-suite',
  'Worship Service Suite: Paano Gamitin Nang Sabay ang Awitan, Awitan Presenter at Pangaral · Gabay',
- 'Simulan dito: paano gumagana nang sabay ang Awitan (lyrics at chords), Awitan Presenter (lyrics sa TV) at Pangaral (sermon verse slides). Unahin ang Awitan dahil dito ginagawa ang team link.',
+ 'Tatlong libreng app para sa worship service: sermon na kusang nagiging slides, lineup na pinapatakbo mula sa phone ng leader, lyrics sa TV, sa livestream (OBS) at sa phones. Walang install, walang account. Simulan dito.',
  'Worship Service Suite: simulan dito',
- 'Tatlong libreng app para sa worship service. Gumagana ang bawat isa kahit mag-isa, pero mas malakas kapag magkakasama. Unahin ang Awitan.',
+ 'Mula sa sermon ng pastor at phone ng worship leader, diretso sa TV, sa livestream at sa phone ng bawat member. Walang install, walang account, libre. Unahin ang Awitan.',
  'Gabay · Worship Service Suite · Version '+VERSION,
- [('mag-isa','Kahit mag-isa'),('sama-sama','Kapag magkakasama'),('una','Simulan sa Awitan'),('tungkulin','Sino ang gagawa ng ano'),('version','Versions'),('faq','FAQ')],
+ [('bakit','Bakit iba ito'),('mag-isa','Kahit mag-isa'),('sama-sama','Kapag magkakasama'),('una','Simulan sa Awitan'),('tungkulin','Sino ang gagawa ng ano'),('version','Versions'),('faq','FAQ')],
  INTRO_FIL,INTRO_FAQ_FIL,lang='fil',ser=cta(False))
 page('worship-service-suite',
  'Worship Service Suite: How Awitan, Awitan Presenter and Pangaral Work Together · Guide',
- 'Start here: how Awitan (lyrics and chords), Awitan Presenter (lyrics on the TV) and Pangaral (sermon verse slides) work together. Start with Awitan, because it makes the team link.',
+ 'Three free apps for the worship service: the sermon turns itself into slides, the leader’s phone runs the lineup, and lyrics show on the TV, the livestream (OBS) and phones. No install, no accounts. Start here.',
  'Worship Service Suite: start here',
- 'Three free apps for the worship service. Each works on its own, and they are more powerful together. Start with Awitan.',
+ 'From the pastor’s sermon and the worship leader’s phone, straight to the TV, the livestream and every member’s phone. No install, no accounts, free. Start with Awitan.',
  'Guide · Worship Service Suite · Version '+VERSION,
- [('alone','On its own'),('together','Together'),('first','Start with Awitan'),('roles','Who does what'),('version','Versions'),('faq','FAQ')],
+ [('why','What makes it different'),('alone','On its own'),('together','Together'),('first','Start with Awitan'),('roles','Who does what'),('version','Versions'),('faq','FAQ')],
  INTRO_EN,INTRO_FAQ_EN,lang='en',ser=cta(True))
 
 # ======================= 2. What's new =======================
 NEW_EN=f'''
 <p>The Worship Service Suite is <b>Awitan</b>, <b>Awitan Presenter</b> and <b>Pangaral</b>. The three apps get one version number together, because a change in one often touches the others. To see which version you have, look at the bottom of each app’s page or its help.</p>
+<h2 id="v1-1">Version 1.1 · December 6, 2026</h2>
+<ul>
+<li>🎥 <b>Lyrics on the livestream.</b> Awitan Presenter’s new <b>Livestream</b> button puts the lyrics, Bible verses and sermon points low on the camera picture in OBS Studio, vMix or Streamlabs, in step with the church TV. Use the see-through browser source link, or the green livestream window with chroma key (works offline). See <a href="/guides/en/awitan-livestream-worship/#obs">the livestream guide</a>.</li>
+<li>🌐 <b>The whole Dunong Agapay site in Tagalog.</b> One English / Tagalog toggle now switches every page and remembers your choice across all the apps.</li>
+<li>📲 <b>Install icons fixed.</b> When the phone offers to install Awitan, Awitan Presenter or Pangaral, it now shows each app’s own icon instead of the old star.</li>
+</ul>
 <h2 id="v1-0">Version 1.0 · December 6, 2026</h2>
 <p>The first release of the suite.</p>
 <h3>🎵 Awitan: lyrics and chords</h3>
@@ -202,6 +230,12 @@ NEW_EN=f'''
 '''
 NEW_FIL=f'''
 <p>Ang Worship Service Suite ay ang <b>Awitan</b>, <b>Awitan Presenter</b> at <b>Pangaral</b>. Iisa ang version number ng tatlong app, dahil madalas na naaapektuhan ng pagbabago sa isa ang iba pa. Para malaman ang version ninyo, tingnan ang ibaba ng page ng bawat app o ang help nito.</p>
+<h2 id="v1-1">Version 1.1 · December 6, 2026</h2>
+<ul>
+<li>🎥 <b>Lyrics sa livestream.</b> Ang bagong <b>Livestream</b> button ng Awitan Presenter ay naglalagay ng lyrics, Bible verses at sermon points sa ibaba ng camera sa OBS Studio, vMix o Streamlabs, kasabay ng TV ng church. Gamitin ang see-through na browser source link, o ang green na livestream window na may chroma key (gumagana offline). Tingnan ang <a href="/guides/awitan-livestream-worship/#obs">gabay sa livestream</a>.</li>
+<li>🌐 <b>Tagalog na ang buong Dunong Agapay site.</b> Iisang English / Tagalog toggle na ang nagpapalit sa bawat page, at natatandaan ang pinili mo sa lahat ng apps.</li>
+<li>📲 <b>Naayos ang install icons.</b> Kapag nag-alok ang phone na i-install ang Awitan, Awitan Presenter o Pangaral, sariling icon na ng bawat app ang lalabas sa halip na ang lumang star.</li>
+</ul>
 <h2 id="v1-0">Version 1.0 · December 6, 2026</h2>
 <p>Ang unang release ng suite.</p>
 <h3>🎵 Awitan: lyrics at chords</h3>
@@ -244,19 +278,19 @@ NEW_FIL=f'''
 '''
 page('whats-new',
  'Ano ang Bago sa Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
- 'Ang mga pagbabago sa bawat version ng Awitan, Awitan Presenter at Pangaral. Version 1.0: ang unang release ng Worship Service Suite.',
+ 'Ang mga pagbabago sa bawat version ng Awitan, Awitan Presenter at Pangaral. Version 1.1: lyrics sa livestream (OBS, vMix), buong site sa Tagalog, at naayos ang install icons.',
  'Ano ang bago',
  'Ang nagbago sa bawat version ng Awitan, Awitan Presenter at Pangaral.',
  'Worship Service Suite · Version '+VERSION,
- [('v1-0','Version 1.0'),('numbers','Paano binibilang ang versions'),('report','Mag-report ng problema')],
+ [('v1-1','Version 1.1'),('v1-0','Version 1.0'),('numbers','Paano binibilang ang versions'),('report','Mag-report ng problema')],
  NEW_FIL,None,lang='fil',ser=cta(False))
 page('whats-new',
  'What\'s New in the Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
- 'What changed in each version of Awitan, Awitan Presenter and Pangaral. Version 1.0: the first release of the Worship Service Suite.',
+ 'What changed in each version of Awitan, Awitan Presenter and Pangaral. Version 1.1: lyrics on the livestream (OBS, vMix), the whole site in Tagalog, and fixed install icons.',
  'What’s new',
  'What changed in each version of Awitan, Awitan Presenter and Pangaral.',
  'Worship Service Suite · Version '+VERSION,
- [('v1-0','Version 1.0'),('numbers','How versions are numbered'),('report','Report a problem')],
+ [('v1-1','Version 1.1'),('v1-0','Version 1.0'),('numbers','How versions are numbered'),('report','Report a problem')],
  NEW_EN,None,lang='en',ser=cta(True))
 
 # ======================= 3. Awitan Presenter FAQ =======================
@@ -279,7 +313,7 @@ P_EN=[
  ('Slides, media and look','media',[
   ('Can we show a PowerPoint or Canva presentation?','Save it as a PDF first, then add the PDF in the Media tab. Every page becomes a slide. Photos and videos (MP4) can be added there too, and they stay on the laptop.'),
   ('Can we change the font, colors and background?','Yes, in Look: font, size, color, shadow, outline, capital letters, alignment and position, backgrounds from the list or your own picture or video, and the change between slides (fade, cut or slide).'),
-  ('We livestream the service. Can the words go at the bottom?','Yes. In Look, set “Where” to “Bottom (livestream)” and choose a plain or green background for your streaming software.'),
+  ('We livestream the service. Can the lyrics go on the camera picture in OBS or vMix?','Yes, and the church TV keeps its normal look. Click 🎥 Livestream. Copy the link into an OBS Browser source (1920 × 1080) for see-through lyrics, or open the green livestream window and capture it with a Chroma Key filter (works offline). Only the words go to the stream; Black and hiding the words clear it too. See <a href="/guides/en/awitan-livestream-worship/#obs">the livestream guide</a>.'),
   ('Which keys and clickers work?','→, Space and Page Down go forward; ← and Page Up go back. B shows a black screen, H hides the words, L shows the logo screen, C goes to the chorus, and 1 to 9 jump to a part. Most presentation clickers send these keys.'),
  ]),
 ]
@@ -302,7 +336,7 @@ P_FIL=[
  ('Slides, media at itsura','media',[
   ('Puwede bang ilabas ang PowerPoint o Canva presentation?','I-save muna ito bilang PDF, tapos idagdag ang PDF sa Media tab. Magiging slide ang bawat page. Puwede ring magdagdag doon ng photos at videos (MP4), at nakatago sila sa laptop.'),
   ('Puwede bang palitan ang font, kulay at background?','Oo, sa Itsura: font, laki, kulay, shadow, outline, capital letters, ayos at position, backgrounds mula sa listahan o sariling picture o video, at ang palit sa pagitan ng slides (fade, cut o slide).'),
-  ('Nagla-livestream kami. Puwede bang nasa ibaba ang lyrics?','Oo. Sa Itsura, gawing “Ibaba (livestream)” ang “Saan”, at pumili ng plain o green na background para sa streaming software ninyo.'),
+  ('Nagla-livestream kami. Puwede bang ilagay ang lyrics sa camera sa OBS o vMix?','Oo, at hindi nagbabago ang itsura ng TV ng church. I-click ang 🎥 Livestream. Kopyahin ang link papunta sa OBS Browser source (1920 × 1080) para sa see-through na lyrics, o buksan ang green na livestream window at i-capture ito na may Chroma Key filter (gumagana offline). Words lang ang napupunta sa stream; nawawala rin ito kapag Black o itinago ang words. Tingnan ang <a href="/guides/awitan-livestream-worship/#obs">gabay sa livestream</a>.'),
   ('Anong keys at clickers ang gumagana?','Pasulong ang →, Space at Page Down; pabalik ang ← at Page Up. Black screen ang B, itinatago ng H ang lyrics, logo screen ang L, pumupunta sa chorus ang C, at tumatalon sa bahagi ng kanta ang 1 hanggang 9. Ito rin ang keys na ipinapadala ng karamihan ng presentation clickers.'),
  ]),
 ]

@@ -24,7 +24,7 @@ FIL=[
   ('Kailangan ko bang gamitin ang Presenter at Pangaral?','Hindi. Buo na ang Awitan kahit mag-isa, lalo na para sa cell group na phones lang ang gamit. Gamitin ang Presenter kapag may TV, at ang Pangaral kapag gusto ninyong nasa lineup din ang sermon slides.'),
   ('Lalabas ba sa phones ang sermon slides mula sa Pangaral?',f'Oo. Nasa lineup ang sermon, sa pagitan ng songs. Sa {U("Simulan ang worship")} at sa lineup link, lumalabas ito bilang madaling basahing text kasama ang verse references, at kasama rin ito sa {U("Kopyahin bilang text para sa Messenger")}.'),
   ('Saan kami magre-report ng problema o magbibigay ng mungkahi?','<a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Mag-message sa amin sa Facebook</a> o mag-email sa <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a>. Pakisama ang version number, ang app, ang phone o computer mo, at screenshot kung puwede.'),
-  ('Anong version ang gamit namin?','Iisang version number ang gamit ng tatlong app. Version 1.0 ang kasalukuyan (December 2026). Tingnan ang <a href="/guides/whats-new/">Ano ang bago</a>. Kusang nag-a-update ang apps: i-reload lang ang page.'),
+  ('Anong version ang gamit namin?','Iisang version number ang gamit ng tatlong app. Version 1.1 ang kasalukuyan (December 2026). Tingnan ang <a href="/guides/whats-new/">Ano ang bago</a>. Kusang nag-a-update ang apps: i-reload lang ang page.'),
  ]),
  ('Pagsisimula','simula',[
   ('Libre ba ang Awitan?','Oo. Libre itong gamitin ng kahit anong church o grupo, at walang bayad bawat member. Huwag lang alisin ang “Made by Dunong” at huwag itong ibenta.'),
@@ -74,7 +74,7 @@ EN=[
   ('Do I have to use the Presenter and Pangaral?','No. Awitan is complete on its own, especially for a cell group with only phones. Add the Presenter when you have a TV, and Pangaral when you want the sermon slides in the lineup too.'),
   ('Do sermon slides from Pangaral show on phones?',f'Yes. The sermon sits in the lineup, between the songs. In {U("Start worship")} and in the lineup link, it shows as easy-to-read text with the verse references, and {U("Copy as text for Messenger")} includes it too.'),
   ('Where do we report a problem or share an idea?','<a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Message us on Facebook</a> or email <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a>. Please include the version number, the app, your phone or computer, and a screenshot if you can.'),
-  ('Which version are we using?','The three apps share one version number. The current one is version 1.0 (December 2026). See <a href="/guides/en/whats-new/">What’s new</a>. The apps update by themselves: just reload the page.'),
+  ('Which version are we using?','The three apps share one version number. The current one is version 1.1 (December 2026). See <a href="/guides/en/whats-new/">What’s new</a>. The apps update by themselves: just reload the page.'),
  ]),
  ('Getting started','start',[
   ('Is Awitan free?','Yes. Any church or group can use it for free, with no per-member fee. Please keep the “Made by Dunong” credit and do not sell it.'),
