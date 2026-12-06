@@ -57,6 +57,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:10px 0}
 .sync::before{content:'';width:10px;height:10px;border-radius:50%;background:#2f7a3a}
 .sync.busy::before{background:#c98a12;animation:pulse 1s infinite}.sync.off::before{background:#888}.sync.err::before{background:#a3202c}
 .sync[hidden]{display:none}@keyframes pulse{50%{opacity:.3}}
+.top .home{border-color:rgba(43,36,20,.25);padding:0 12px;color:#2b2414}:root[data-theme=dark] .top .home{color:#f4eee0;border-color:rgba(255,255,255,.25)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top .home{color:#f4eee0;border-color:rgba(255,255,255,.25)}}@media(max-width:620px){.top .home .ht{display:none}.top .home{padding:0 10px}}
 .lang{display:flex;border:1px solid rgba(43,36,20,.25);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:transparent;min-height:34px;padding:0 10px;font-size:13.5px;cursor:pointer;color:#2b2414}
 .lang button[aria-pressed=true]{background:#2b2414;color:#fbf3dc}
@@ -217,6 +218,7 @@ noscript p{padding:20px}
 </head>
 <body data-view="songs">
 <header class="top">
+  <a class="btn ghost sm home" href="/" title="Back to Dunong Agapay: all the free church tools" aria-label="Back to Dunong Agapay">‹<span class="ht"> Agapay</span></a>
   <a class="brand" href="#/songs" aria-label="Awitan: Lyrics & Chords"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2b2414"/><path d="M12 22.5V9l11-2.5v13" fill="none" stroke="#e3c786" stroke-width="2.4" stroke-linejoin="round"/><circle cx="9.5" cy="22.5" r="3" fill="#e3c786"/><circle cx="20.5" cy="20" r="3" fill="#e3c786"/></svg><span class="bt"><b>Awitan</b><small>Lyrics &amp; Chords</small></span></a>
   <select id="ws" aria-label="Song library"></select>
   <button class="sync" id="sync" hidden onclick="location.hash='#/team'"><span class="sync-t"></span></button>
