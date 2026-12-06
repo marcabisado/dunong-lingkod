@@ -241,6 +241,20 @@ with sync_playwright() as pw:
         check('Presenter stays on today\'s lineup', M.locator('#setSel').input_value() == TEAM['set'])
     step('new lineup', new_lineup)
 
+    def small_group():
+        now = int(time.time() * 1000)
+        api(f"/api/t/{TEAM['id']}/sync", TEAM['key'], 'POST', {'since': 0, 'changes': [
+            {'kind': 'grp', 'id': 'g1', 'data': {'id': 'g1', 'name': 'Cell Group Biyernes', 'updated': now}, 'updated': now},
+            {'kind': 'set', 'id': 'gset1', 'data': {'id': 'gset1', 'name': 'Friday worship', 'date': TODAY, 'grp': 'g1', 'items': [{'song': IDS['Long Song'], 'key': '', 'note': ''}], 'updated': now + 5}, 'updated': now + 5}]})
+        ok = wait_for(lambda: M.locator('#setSel optgroup[label="Cell Group Biyernes"] option').count() == 1, 15)
+        check('Small group lineup listed under its group', ok, M.locator('#setSel').inner_html()[:300])
+        check('Church TV stays on the worship team lineup', M.locator('#setSel').input_value() == TEAM['set'])
+        cZ = br.new_context(); route(cZ); Z = watch(cZ.new_page(), 'PRESENTER-FRESH')
+        Z.goto(B + f"/presenter/#join={TEAM['id']}.{TEAM['key']}"); Z.wait_for_timeout(2500)
+        check('Fresh Presenter picks the worship team lineup, not the small group one', Z.locator('#setSel').input_value() == TEAM['set'], Z.locator('#setSel').input_value())
+        cZ.close()
+    step('small group', small_group)
+
     def follow():
         M.click('#lineup li[data-i="0"] [data-go]'); M.wait_for_timeout(300)
         M.check('#follow'); M.wait_for_timeout(1500)
@@ -323,18 +337,16 @@ with sync_playwright() as pw:
         check('Notice on TV', tv.locator('.aw-notice.on').count() == 1 and 'silence' in tv.locator('.aw-notice').inner_text())
         M.click('#ntGo'); M.wait_for_timeout(400)
         check('Notice stops', tv.locator('.aw-notice.on').count() == 0)
-        # picture
-        import base64, os
-        png = POSTER
-        if not os.path.exists(png):
-            from PIL import Image; Image.new('RGB', (800, 450), (200, 60, 60)).save(png)
-        M.set_input_files('#picIn', png); M.wait_for_timeout(800)
-        check('Picture added', M.locator('#pics [data-img]').count() == 1)
-        M.locator('#pics [data-img]').first.click(); M.wait_for_timeout(300)
-        M.click('#goLive'); M.wait_for_timeout(900)
-        check('Picture on TV', tv.locator('.aw-img').count() >= 1 and (tv.locator('.aw-img').last.get_attribute('src') or '').startswith('blob:'))
-        M.locator('#pics [data-rm]').first.click(); M.wait_for_timeout(300)
-        check('Picture removed', M.locator('#pics [data-img]').count() == 0)
+        # picture (Media tab)
+        from PIL import Image
+        if not os.path.exists(POSTER): Image.new('RGB', (800, 450), (200, 60, 60)).save(POSTER)
+        M.click('.tabs [data-tab=media]'); M.set_input_files('#mIn', POSTER); M.wait_for_timeout(1200)
+        check('Picture added in Media', M.locator('#mlist li').count() == 1)
+        M.locator('#mlist li [data-go]').first.click(); M.wait_for_timeout(900)
+        check('Picture on TV', (tv.locator('.aw-layer').last.locator('img').get_attribute('src') or '').startswith('blob:'))
+        M.locator('#mlist li [data-del]').first.click(); M.click('#dYes'); M.wait_for_timeout(300)
+        check('Picture removed', M.locator('#mlist li').count() == 0)
+        M.click('.tabs [data-tab=more]')
         # blank
         M.locator('li[data-blank] [data-go]').click(); M.wait_for_timeout(600)
         check('Blank slide: no text on TV', tv.locator('.aw-layer').last.inner_text().strip() == '')

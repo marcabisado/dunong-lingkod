@@ -1,8 +1,8 @@
 /* Awitan Presenter offline support (Dunong Agapay).
    Bump VERSION when anything in FILES changes. Pages and scripts are fetched fresh when the internet answers within 4 seconds. */
-const VERSION='2026-12-06d';
+const VERSION='2026-12-06e';
 const CORE='presenter-core-'+VERSION,BIB='ss-bibles-v1';
-const FILES=['/presenter/','/presenter/screen/','/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js','/presenter/manifest.webmanifest',
+const FILES=['/presenter/','/presenter/screen/','/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js','/presenter/manifest.webmanifest','/sermon-slides/lib/pdf.min.js','/sermon-slides/lib/pdf.worker.min.js',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',
  '/favicon.svg','/favicon.ico','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CORE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});

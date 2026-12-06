@@ -17,7 +17,7 @@ const BGS={
   white:'#ffffff',
   green:'#00b140'
 };
-const DEF_THEME={font:'outfit',size:100,color:'#ffffff',shadow:true,outline:false,upper:false,bold:true,align:'center',pos:'middle',dim:25,label:false,fade:true,bg:{type:'preset',v:'night'}};
+const DEF_THEME={font:'outfit',size:100,color:'#ffffff',shadow:true,outline:false,upper:false,bold:true,align:'center',pos:'middle',dim:25,label:false,trans:'fade',speed:'normal',bg:{type:'preset',v:'night'}};
 
 /* pictures and videos kept on this computer (IndexedDB awitan-presenter › media) */
 let dbp=null;
@@ -34,7 +34,8 @@ const CSS=`
 .aw-bg,.aw-dim,.aw-layer,.aw-black,.aw-notice{position:absolute;inset:0}
 .aw-bg{background:#000 center/cover no-repeat}.aw-bg video,.aw-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .aw-dim{background:#000;pointer-events:none}
-.aw-layer{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5.5% 6%;transition:opacity .35s ease}
+.aw-layer{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5.5% 6%}
+.aw-layer.anim{transition:opacity var(--td,380ms) ease,transform var(--td,380ms) ease}
 .aw-layer.out{opacity:0}
 .aw-box{width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .aw-scr[data-align=left] .aw-box{align-items:flex-start;text-align:left}
@@ -82,7 +83,6 @@ function textStyle(t){
 }
 function fmtCD(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
 
-/* the TV. S = {mode, slide, theme, notice, logo, name, seq} */
 /* sermon decks from Sermon Verse Slides, drawn by the same code that drew them there (/sermon-slides/render.js) */
 const DKIMG={};let DKS=null,DKB=null,DKW={};
 const DKR=G.SSDraw?G.SSDraw({S:()=>DKS,bg:()=>DKB,t:k=>DKW[k]||''}):null;
@@ -101,15 +101,22 @@ function drawDeck(cv,sl,W,H){
 function deckText(s){if(!s)return '';if(s.type==='v')return (s.vs||[]).map(u=>u.t).join(' ');if(s.type==='p'||s.type==='h')return s.text||'';if(s.type==='t')return [s.title,s.spk].filter(Boolean).join(' · ');if(s.type==='c')return (s.lines||[]).join(' ');return ''}
 function deckLabel(s,lang){const tl=lang==='tl';if(!s)return '';if(s.type==='v')return s.ref||'';if(s.type==='h')return 'Header';if(s.type==='p')return 'Main point';if(s.type==='t')return tl?'Pamagat':'Title';if(s.type==='c')return 'Copyright';return ''}
 
-function drawScreen(root,S){
+/* the TV. S = {mode, slide, theme, notice, logo, name, dir, vol, seq}. opt.mute: the operator's small copy (no sound) */
+const SPEED={quick:200,normal:380,slow:750};
+function trans(t){if(t.trans)return {k:t.trans,ms:SPEED[t.speed]||SPEED.normal};return {k:t.fade===false?'cut':'fade',ms:SPEED.normal}}
+const media=k=>k==='image'||k==='video'||k==='deck';/* full-screen pictures: black behind, no darkening */
+const keepKey=k=>k==='image'||k==='video';/* redrawn only when the picture or video itself changes */
+function drawScreen(root,S,opt){
+  opt=opt||{};
   const doc=root.ownerDocument;ensureCSS(doc);
   let sc=root.querySelector(':scope>.aw-scr');
   if(!sc){sc=doc.createElement('div');sc.className='aw-scr';sc.innerHTML='<div class="aw-bg"></div><div class="aw-dim"></div><div class="aw-black"></div><div class="aw-notice"><span></span></div>';root.appendChild(sc);sc._k={}}
   const t={...DEF_THEME,...(S.theme||{})};const K=sc._k;const W=sc.clientWidth||1920,H=sc.clientHeight||1080;
   sc.dataset.align=t.align;sc.dataset.pos=t.pos;
+  const tr=trans(t);sc.style.setProperty('--td',tr.ms+'ms');
   /* background: only touched when it changes, so a video keeps playing */
   const slide=S.slide||{kind:'blank'};
-  const bg=slide.kind==='image'||slide.kind==='deck'?{type:'preset',v:'black'}:(t.bg||DEF_THEME.bg);
+  const bg=media(slide.kind)?{type:'preset',v:'black'}:(t.bg||DEF_THEME.bg);
   const bgKey=JSON.stringify(bg);
   if(K.bg!==bgKey){K.bg=bgKey;const b=sc.querySelector('.aw-bg');b.innerHTML='';b.style.background='';
     if(bg.type==='preset')b.style.background=BGS[bg.v]||BGS.night;
@@ -118,23 +125,26 @@ function drawScreen(root,S){
       if(bg.video){const v=doc.createElement('video');v.src=u;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;b.appendChild(v);v.play().catch(()=>{})}
       else{const i=doc.createElement('img');i.src=u;i.alt='';b.appendChild(i)}})}}
   const plainBg=bg.type==='preset'&&['black','white','green'].includes(bg.v)||bg.type==='color';
-  sc.querySelector('.aw-dim').style.opacity=plainBg||slide.kind==='image'||slide.kind==='deck'?0:(t.dim||0)/100;
-  /* black screen */
+  sc.querySelector('.aw-dim').style.opacity=plainBg||media(slide.kind)?0:(t.dim||0)/100;
+  /* black screen: a cover over everything, so a video or countdown underneath keeps going */
   sc.querySelector('.aw-black').classList.toggle('on',S.mode==='black');
+  const mode=S.mode==='black'?(K.mode||'show'):S.mode;K.mode=mode;
+  /* volume changes reach a playing video without starting it again */
+  const cv=currentVideo(root);if(cv&&!opt.mute&&S.vol!=null){cv.volume=Math.max(0,Math.min(1,S.vol));}
   /* notice ticker */
   const nt=sc.querySelector('.aw-notice');const nOn=!!(S.notice&&S.notice.on&&S.notice.text);
   nt.classList.toggle('on',nOn&&S.mode!=='black');
   if(nOn&&K.notice!==S.notice.text){K.notice=S.notice.text;const sp=nt.querySelector('span');sp.textContent=S.notice.text;sp.style.setProperty('--d',Math.max(12,S.notice.text.length*0.28)+'s')}
   /* content */
-  const ck=JSON.stringify([S.mode,slide,t.font,t.size,t.color,t.shadow,t.outline,t.upper,t.bold,t.align,t.pos,t.label,S.logo,S.name,W,H]);
+  const ck=JSON.stringify(keepKey(slide.kind)&&mode==='show'?[mode,slide.kind,slide.media,slide.cover,W,H]:[mode,slide,t.font,t.size,t.color,t.shadow,t.outline,t.upper,t.bold,t.align,t.pos,t.label,S.logo,S.name,W,H]);
   if(K.content===ck)return;K.content=ck;
   if(K.cdTimer){clearInterval(K.cdTimer);K.cdTimer=null}
-  const lay=doc.createElement('div');lay.className='aw-layer'+(t.fade?' out':'');
+  const lay=doc.createElement('div');lay.className='aw-layer';
   const style=textStyle(t);
   const base=Math.min(W*0.075,H*0.12)*(t.size||100)/100*(t.pos==='bottom'?0.55:1);
   let h='',fitIt=true,foot='';
-  if(S.mode==='clear'||S.mode==='black'||slide.kind==='blank'){h='';fitIt=false}
-  else if(S.mode==='logo'){fitIt=false;h=`<div class="aw-box" style="${style}">${S.logo?'<img class="aw-logo" alt="">':''}${S.name?`<div class="aw-name">${esc(S.name)}</div>`:''}</div>`}
+  if(mode==='clear'||slide.kind==='blank'){h='';fitIt=false}
+  else if(mode==='logo'){fitIt=false;h=`<div class="aw-box" style="${style}">${S.logo?'<img class="aw-logo" alt="">':''}${S.name?`<div class="aw-name">${esc(S.name)}</div>`:''}</div>`}
   else if(slide.kind==='lyrics'){
     h=`<div class="aw-box"><div class="aw-txt" style="${style}">${t.label&&slide.label?`<div class="aw-lbl">${esc(slide.label)}</div>`:''}${(slide.lines||[]).map(l=>`<span class="l">${esc(l)}</span>`).join('')}</div></div>`;
     foot=slide.foot||'';
@@ -150,8 +160,11 @@ function drawScreen(root,S){
   }
   else if(slide.kind==='image'){fitIt=false;h=`<img class="aw-img${slide.cover?' cover':''}" alt="">`}
   else if(slide.kind==='deck'){fitIt=false;h='<div class="aw-deck"><canvas></canvas></div>'}
+  else if(slide.kind==='video'){fitIt=false;h='<video class="aw-img aw-vid" playsinline preload="auto"></video>'}
   lay.innerHTML=h+(foot?`<div class="aw-foot" style="${style};font-weight:500;text-transform:none">${esc(foot)}</div>`:'');
   const old=[...sc.querySelectorAll('.aw-layer')];
+  /* the old slide's video stops when it is replaced */
+  old.forEach(o=>{const v=o.querySelector('video');if(v){try{v.pause()}catch(e){}}});
   sc.insertBefore(lay,sc.querySelector('.aw-black'));
   if(fitIt){const tx=lay.querySelector('.aw-txt');if(tx){
     const bw=W*0.88,bh=t.pos==='bottom'?H*0.3:H-W*0.11-(foot?H*0.075:0);
@@ -163,13 +176,26 @@ function drawScreen(root,S){
     if(slide.kind==='lyrics'){probe.style.whiteSpace='nowrap';fs=fit(probe,holder,max,12);if(fs>=max*0.6)tx.style.whiteSpace='nowrap';else{probe.style.whiteSpace='';fs=fit(probe,holder,max,12)}}
     else fs=fit(probe,holder,max,12);
     holder.remove();tx.style.fontSize=fs+'px';if(foot)lay.style.paddingBottom=(H*0.075+W*0.02)+'px'}}
-  if(S.mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}
-  if(slide.kind==='image'&&S.mode!=='clear'&&S.mode!=='black'){const im=lay.querySelector('.aw-img');mediaURL(slide.media).then(u=>{if(u)im.src=u})}
+  if(mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}
+  if(mode==='show'&&slide.kind==='image'){const im=lay.querySelector('.aw-img');mediaURL(slide.media).then(u=>{if(u)im.src=u})}
+  if(mode==='show'&&slide.kind==='video'){const v=lay.querySelector('video');v.loop=!!slide.loop;v.muted=!!opt.mute;if(!opt.mute&&S.vol!=null)v.volume=Math.max(0,Math.min(1,S.vol));
+    mediaURL(slide.media).then(u=>{if(!u||!v.isConnected)return;v.src=u;
+      if(slide.paused)return;
+      const p=v.play();if(p&&p.catch)p.catch(e=>{
+        /* the browser blocks sound until someone clicks in this window: play without sound and say so */
+        if(e&&e.name==='NotAllowedError'&&!v.muted){v.muted=true;v._blocked=true;v.play().catch(()=>{})}})})}
   if(slide.kind==='deck'){const cv=lay.querySelector('.aw-deck canvas');if(cv)drawDeck(cv,slide,W,H)}
-  if(slide.kind==='countdown'&&S.mode==='show'){const el=lay.querySelector('.aw-cd');K.cdTimer=setInterval(()=>{if(!el.isConnected){clearInterval(K.cdTimer);return}el.textContent=fmtCD(slide.to-Date.now())},250)}
-  const show=()=>{lay.classList.remove('out');old.forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),t.fade?400:0)})};
-  if(t.fade)requestAnimationFrame(()=>requestAnimationFrame(show));else{lay.classList.remove('out');old.forEach(o=>o.remove())}
+  if(slide.kind==='countdown'&&mode==='show'){const el=lay.querySelector('.aw-cd');K.cdTimer=setInterval(()=>{if(!el.isConnected){clearInterval(K.cdTimer);return}el.textContent=fmtCD(slide.to-Date.now())},250)}
+  /* fade, cut or slide in from the side (from the left when going back) */
+  const drop=o=>o.remove();
+  if(tr.k==='cut'||!old.length){old.forEach(drop);return}
+  if(tr.k==='slide'){const d=S.dir<0?-1:1;lay.style.transform=`translateX(${d*100}%)`;lay.getBoundingClientRect();
+    requestAnimationFrame(()=>{lay.classList.add('anim');lay.style.transform='translateX(0)';old.forEach(o=>{o.classList.add('anim');o.style.transform=`translateX(${-d*100}%)`;setTimeout(()=>drop(o),tr.ms+60)})});return}
+  lay.classList.add('out');lay.getBoundingClientRect();
+  requestAnimationFrame(()=>{lay.classList.add('anim');lay.classList.remove('out');old.forEach(o=>{o.classList.add('anim','out');setTimeout(()=>drop(o),tr.ms+60)})});
 }
+/* the video on the TV now, if any */
+function currentVideo(root){const sc=root.querySelector(':scope>.aw-scr');if(!sc)return null;const ls=sc.querySelectorAll('.aw-layer');const l=ls[ls.length-1];return l?l.querySelector('video'):null}
 
 /* the singers' and band's screen: chords, next part, clock, message */
 const STAGE_CSS=`
@@ -185,6 +211,7 @@ const STAGE_CSS=`
 .aw-st-next b{color:#e3c786;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;margin-right:.6em}
 .aw-st-msg{margin:1.2vh 3vw 0;background:#c0262d;color:#fff;font-weight:800;text-align:center;border-radius:12px;padding:.25em .5em;font-size:min(4.4vw,7vh);z-index:2;animation:awblink 1.2s ease-in-out 3}
 @keyframes awblink{50%{opacity:.45}}
+.aw-st-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .aw-st-black{position:absolute;right:2vw;bottom:1vh;color:#c0262d;font-weight:800;font-size:min(2vw,3.2vh)}
 `;
 function drawStage(root,S){
@@ -204,15 +231,18 @@ function drawStage(root,S){
   else if(sl.kind==='bible')body=`<div class="aw-st-plain">${(sl.verses||[]).map(v=>`<sup>${esc(v.n)}</sup> ${esc(v.t)}`).join(' ')}<div style="color:#e3c786;font-size:.6em;margin-top:.4em">${esc(sl.ref||'')}</div></div>`;
   else if(sl.kind==='lyrics'||sl.kind==='text')body=`<div class="aw-st-plain">${sl.title?`<b>${esc(sl.title)}</b><br>`:''}${(sl.lines||[]).map(esc).join('<br>')}</div>`;
   else if(sl.kind==='countdown')body=`<div class="aw-st-plain">${esc(sl.label||'')} <span class="aw-cd">${fmtCD(sl.to-Date.now())}</span></div>`;
-  else if(sl.kind==='image')body='<div class="aw-st-plain" style="color:#888">🖼</div>';
+  else if(sl.kind==='image')body='<img class="aw-st-img" alt="">';
+  else if(sl.kind==='video')body=`<div class="aw-st-plain">▶ ${esc(sl.label||'Video')}</div>`;
   else if(sl.kind==='deck'&&sl.s){const d=sl.s;body=`<div class="aw-st-plain">${d.head?`<div style="color:#9a9a9a;font-size:.55em">${esc(d.head)}</div>`:''}${d.type==='v'?`<div style="color:#e3c786;font-size:.6em;margin-bottom:.3em">${esc(d.ref||'')}</div>`:''}${esc(deckText(d))}</div>`}
   main.innerHTML=h+'<div class="aw-st-fit">'+body+'</div>';
   const f=main.querySelector('.aw-st-fit');const inner=f.firstElementChild;
+  if(inner&&inner.classList.contains('aw-st-img')){f.style.cssText='position:absolute;inset:2vh 3vw';mediaURL(sl.media).then(u=>{if(u)inner.src=u});
+    const nx0=st.querySelector('.aw-st-next');nx0.innerHTML=g.next?`<b>${esc(g.nextLabel||'Next')}</b>${esc(g.next)}`:'';nx0.style.display=g.next?'':'none';return}
   if(inner){f.style.cssText='position:absolute;inset:2vh 3vw;overflow:hidden';inner.style.width='fit-content';inner.style.maxWidth='100%';
     if(inner.classList.contains('aw-st-plain'))inner.style.maxWidth='100%';
     const H=main.clientHeight||600;fit(inner,f,H*0.2,12)}
   const nx=st.querySelector('.aw-st-next');
   nx.innerHTML=g.next?`<b>${esc(g.nextLabel||'Next')}</b>${esc(g.next)}`:'';nx.style.display=g.next?'':'none';
 }
-G.AwScreen={drawScreen,drawStage,drawDeck,deckText,deckLabel,FONTS,BGS,DEF_THEME,idbGet,idbPut,idbDel,mediaURL,esc};
+G.AwScreen={drawScreen,drawStage,drawDeck,deckText,deckLabel,currentVideo,FONTS,BGS,DEF_THEME,idbGet,idbPut,idbDel,mediaURL,esc};
 })(typeof window!=='undefined'?window:globalThis);

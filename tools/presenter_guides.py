@@ -73,6 +73,7 @@ page('church-tv-lyrics',
 <ul>
 <li>Dumating nang 30 minuto bago ang service para i-set up at i-test ang TV.</li>
 <li>Ipakita ang <b>countdown</b> (tab na More) habang naghihintay ang congregation, o ang <b>logo screen</b> (<span class="ui">L</span>).</li>
+<li>Kung may PowerPoint ang pastor, i-save ito bilang PDF at idagdag sa tab na <b>Media</b> bago ang service, kasama ang videos at photos. Nasa laptop na sila at gumagana kahit walang internet.</li>
 <li>I-click ang bawat kanta sa lineup at silipin ang slides. Kung may typo, sabihin sa song leader na ayusin sa Awitan. Lalabas ang pagbabago sa Presenter sa loob ng ilang segundo.</li>
 <li>Patayin ang notifications ng laptop (Windows: Focus o Do not disturb; Mac: Focus). Isaksak ang charger, at itakda na hindi mag-sleep ang laptop habang nakasaksak.</li>
 <li>Kung may singers sa harap na hindi nakakakita ng TV, buksan ang <span class="ui">🎤 Stage screen</span> sa pangalawang TV o sa tablet sa harap nila.</li>
@@ -170,6 +171,7 @@ page('church-tv-lyrics',
 <ul>
 <li>Arrive 30 minutes before the service to set up and test the TV.</li>
 <li>Show a <b>countdown</b> (More tab) while people arrive, or the <b>logo screen</b> (<span class="ui">L</span>).</li>
+<li>If the pastor has a PowerPoint, save it as PDF and add it in the <b>Media</b> tab before the service, with any videos and photos. They are kept on the laptop and work without internet.</li>
 <li>Click through every song in the lineup. If you see a typo, tell the song leader to fix it in Awitan. The fix shows up in the Presenter within seconds.</li>
 <li>Turn off the laptop's notifications (Windows: Focus or Do not disturb; Mac: Focus). Plug in the charger and set the laptop not to sleep while plugged in.</li>
 <li>If singers in front cannot see the TV, open the <span class="ui">🎤 Stage screen</span> on a second TV or a tablet in front of them.</li>
@@ -374,7 +376,8 @@ ROWS_FIL=[('Presyo','Libre','Libre (open source)','Libre (open source)','May bay
  ('Lyrics sa phones ng congregation','✓ Lineup link at Phones follow, kahit saan may internet','✓ Mobile Lyrics, sa iisang network','Sa stage view sa browser, sa iisang network','Sa dagdag na tools'),
  ('Stage screen na may chords','✓','✓ Stage View','✓ Stage at Chord view','✓'),
  ('Bible','KJV, BSB, Ang Biblia 1905','Maraming version (puwedeng mag-import)','Maraming version (puwedeng mag-download o mag-import)','Maraming version (may bayad ang iba)'),
- ('PowerPoint at video na may tunog','Wala pa','✓','✓','✓'),
+ ('PowerPoint','I-save bilang PDF, saka idagdag (bawat page ay slide)','✓ (kailangan ng PowerPoint o LibreOffice)','✓ (kailangan ng PowerPoint o LibreOffice)','✓'),
+ ('Video na may tunog','✓','✓','✓','✓'),
  ('Remote control mula sa phone','Wala pa','✓ Mobile Remote','✓ Web remote at apps','✓'),
  ('Pag-import mula sa ibang software','Sa Awitan: PDF, Word, ChordPro, screenshots, spreadsheet','✓ Marami','✓ Marami','✓')]
 ROWS_EN=[('Price','Free','Free (open source)','Free (open source)','Paid; subscription for new users'),
@@ -384,7 +387,8 @@ ROWS_EN=[('Price','Free','Free (open source)','Free (open source)','Paid; subscr
  ('Lyrics on the congregation\'s phones','✓ Lineup link and Phones follow, anywhere with internet','✓ Mobile Lyrics, on the same network','Through the browser stage view, on the same network','With extra tools'),
  ('Stage screen with chords','✓','✓ Stage View','✓ Stage and Chord views','✓'),
  ('Bible','KJV, BSB, Ang Biblia 1905','Many versions (can import)','Many versions (download or import)','Many versions (some paid)'),
- ('PowerPoint and video with sound','Not yet','✓','✓','✓'),
+ ('PowerPoint','Save as PDF, then add it (each page is a slide)','✓ (needs PowerPoint or LibreOffice)','✓ (needs PowerPoint or LibreOffice)','✓'),
+ ('Video with sound','✓','✓','✓','✓'),
  ('Remote control from a phone','Not yet','✓ Mobile Remote','✓ Web remote and apps','✓'),
  ('Import from other software','In Awitan: PDF, Word, ChordPro, screenshots, spreadsheets','✓ Many','✓ Many','✓')]
 def table(rows,head):
@@ -400,7 +404,7 @@ page('quelea-openlp-alternative',
  f'''<h2 id="maikli">Ang maikling sagot</h2>
 <ul>
 <li><b>Maliit na church, iisang laptop, song leader na naghahanda sa phone:</b> Awitan Presenter. Walang install, at ang lineup ng worship team ang mismong lumalabas sa TV.</li>
-<li><b>Kailangan ng PowerPoint, video na may tunog, o remote control mula sa phone:</b> Quelea o OpenLP. Parehong libre at matagal nang ginagamit ng churches.</li>
+<li><b>Kailangang patakbuhin ang PowerPoint mismo (may animations), o remote control mula sa phone:</b> Quelea o OpenLP. Parehong libre at matagal nang ginagamit ng churches.</li>
 <li><b>Malaking church na may livestream production at budget:</b> ProPresenter.</li>
 </ul>
 <p>Puwede ring pagsamahin: Awitan para sa songs at lineup ng worship team at sa phones ng cell groups, at ibang software sa TV kung kailangan ninyo ng features na wala pa sa Presenter.</p>
@@ -416,7 +420,7 @@ page('quelea-openlp-alternative',
 <li><b>Gumagamit na ng Awitan</b> ang worship team para sa chords, kaya nandoon na ang songs.</li>
 <li><b>Gusto ninyong nasa phones din ang lyrics</b> ng cell groups at ng mga nasa livestream, hindi lang sa loob ng church.</li>
 </ul>
-<p>Ang wala pa: pagpapalabas ng PowerPoint at video na may tunog, remote control mula sa phone, at pag-import ng songs diretso mula sa ibang presentation software. Para sa mga iyon, Quelea o OpenLP ang mas bagay sa ngayon.</p>
+<p>Para sa PowerPoint, i-save muna ito bilang PDF, saka idagdag sa tab na Media: bawat page ay nagiging slide. Hindi kasama ang animations sa loob ng slide, gaya rin ng “import as images” ng ibang software. Ang wala pa: remote control mula sa phone, at pag-import ng songs diretso mula sa ibang presentation software. Para sa mga iyon, Quelea o OpenLP ang mas bagay sa ngayon.</p>
 
 <h2 id="quelea">Kailan ang Quelea</h2>
 <p>Libreng open-source software ang Quelea na ginawa para sa churches. Bagay ito kung gusto ninyo ng program na naka-install sa computer, na may video backgrounds, notices, stage view, Bible search, at <b>Mobile Lyrics</b> at <b>Mobile Remote</b> na gumagana sa phones na nakakonekta sa parehong Wi-Fi ng computer. Kaya rin nitong mag-import ng songs mula sa maraming ibang program.</p>
@@ -436,7 +440,7 @@ page('quelea-openlp-alternative',
 <p>Basahin ang <a href="/guides/lyrics-and-chords-app/">Paano gamitin ang Awitan</a> para sa detalye ng import.</p>
 {CTA.format('Subukan nang libre ngayon. Walang install at walang sign-up.')}''',
  [('Libre ba talaga ang Awitan Presenter?','Oo. Libre at walang sign-up. Huwag lang alisin ang “Made by Dunong” at huwag itong ibenta.'),
-  ('Alin ang pinakamadali para sa hindi techy na volunteer?','Para sa karamihan, ang Awitan Presenter, dahil walang install at nandoon na ang lineup na inihanda ng song leader. Kung PowerPoint ang nakasanayan ng volunteer, mas madali sa kanya ang OpenLP o Quelea na kayang magpalabas ng PowerPoint.'),
+  ('Alin ang pinakamadali para sa hindi techy na volunteer?','Para sa karamihan, ang Awitan Presenter, dahil walang install at nandoon na ang lineup na inihanda ng song leader. Ang PowerPoint ay puwedeng i-save bilang PDF at idagdag sa tab na Media.'),
   ('Puwede bang gamitin ang Awitan kasama ang Quelea o OpenLP?','Oo. Puwedeng Awitan ang gamitin para sa chords at lineup ng worship team at sa phones ng cell groups, at ibang software sa TV. I-export ang songs mula sa Awitan bilang ChordPro kung kailangang ilipat.'),
   ('Kailangan ba ng internet?','Kailangan ng internet sa unang bukas at para sa updates mula sa worship team. Pagkatapos, gumagana ang Awitan Presenter kahit offline. Ang Quelea at OpenLP ay hindi kailangan ng internet sa service, maliban sa ilang features.')],
  ser=pser)
@@ -451,7 +455,7 @@ page('quelea-openlp-alternative',
  f'''<h2 id="short">The short answer</h2>
 <ul>
 <li><b>A small church, one laptop, a song leader who prepares on a phone:</b> Awitan Presenter. Nothing to install, and the worship team's own lineup is what shows up on the TV.</li>
-<li><b>You need PowerPoint, video with sound or remote control from a phone:</b> Quelea or OpenLP. Both are free and have served churches for years.</li>
+<li><b>You need to run PowerPoint itself (with animations) or remote control from a phone:</b> Quelea or OpenLP. Both are free and have served churches for years.</li>
 <li><b>A large church with livestream production and a budget:</b> ProPresenter.</li>
 </ul>
 <p>You can also combine them: Awitan for the worship team's songs and lineups and for cell groups' phones, and other software on the TV if you need features the Presenter does not have yet.</p>
@@ -467,7 +471,7 @@ page('quelea-openlp-alternative',
 <li><b>Your worship team already uses Awitan</b> for chords, so the songs are already there.</li>
 <li><b>You want the lyrics on phones too</b>, for cell groups and people watching the livestream, not only inside the church.</li>
 </ul>
-<p>Not there yet: showing PowerPoint and video with sound, remote control from a phone, and importing songs straight from other presentation software. For those, Quelea or OpenLP fit better for now.</p>
+<p>For PowerPoint, save it as a PDF first, then add it in the Media tab: each page becomes a slide. Animations inside a slide do not carry over, the same as other software's “import as images”. Not there yet: remote control from a phone, and importing songs straight from other presentation software. For those, Quelea or OpenLP fit better for now.</p>
 
 <h2 id="quelea">When to choose Quelea</h2>
 <p>Quelea is free, open-source software made for churches. It fits if you want a program installed on the computer, with video backgrounds, notices, a stage view, Bible search, and <b>Mobile Lyrics</b> and <b>Mobile Remote</b> for phones on the same Wi-Fi as the computer. It can also import songs from many other programs.</p>
@@ -487,7 +491,7 @@ page('quelea-openlp-alternative',
 <p>Read <a href="/guides/lyrics-and-chords-app/">how to use Awitan</a> for import details.</p>
 {CTAE.format('Try it free now. Nothing to install and no sign-up.')}''',
  [('Is Awitan Presenter really free?','Yes. Free with no sign-up. Just keep the “Made by Dunong” credit and do not sell it.'),
-  ('Which is easiest for a volunteer who is not techy?','For most, Awitan Presenter, because there is nothing to install and the song leader\'s lineup is already there. If the volunteer is used to PowerPoint, OpenLP or Quelea, which can show PowerPoint, may feel easier.'),
+  ('Which is easiest for a volunteer who is not techy?','For most, Awitan Presenter, because there is nothing to install and the song leader\'s lineup is already there. A PowerPoint can be saved as PDF and added in the Media tab.'),
   ('Can Awitan be used with Quelea or OpenLP?','Yes. You can use Awitan for the worship team\'s chords and lineups and for cell groups\' phones, and other software on the TV. Export songs from Awitan as ChordPro if you need to move them.'),
   ('Do we need internet?','Internet is needed the first time and for updates from the worship team. After that, Awitan Presenter works offline. Quelea and OpenLP do not need internet during the service, except for some features.')],
  lang='en',ser=pser)

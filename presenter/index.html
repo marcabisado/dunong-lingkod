@@ -67,7 +67,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .scroll{overflow:auto;flex:1;padding:8px}
 /* left tabs */
 .tabs{display:flex;border-bottom:1px solid var(--line);background:var(--pane2)}
-.tabs button{flex:1;border:0;background:none;padding:10px 4px;font-weight:600;font-size:13.5px;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button{flex:1;border:0;background:none;padding:10px 2px;font-weight:600;font-size:13.5px;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--link)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent;user-select:none}
@@ -109,6 +109,9 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .ctl{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
 .ctl .btn{flex:1 1 auto}
 .ctl .big{flex:2 1 120px;min-height:44px;font-size:16px}
+.vbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--pane2)}.vbar #vSeek{flex:1}.vbar #vTime{font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.vvol{display:flex;align-items:center;gap:4px;margin:0;color:var(--ink)}.vvol input{width:80px}
+.mthumb{width:64px;height:36px;flex:none;border-radius:5px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}.mthumb img{max-width:100%;max-height:100%}
+.sl img{display:block;margin:0 auto}
 .stagebar{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:var(--pane2)}
 .stagebar input{min-height:34px}
 /* dialog */
@@ -162,6 +165,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
       <button role="tab" data-tab="lineup" data-t="lineup">Lineup</button>
       <button role="tab" data-tab="songs" data-t="songs">Songs</button>
       <button role="tab" data-tab="bible" data-t="bible">Bible</button>
+      <button role="tab" data-tab="media" data-t="media">Media</button>
       <button role="tab" data-tab="more" data-t="more">More</button>
     </div>
     <div class="scroll" id="left"></div>
@@ -179,6 +183,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
       <button class="btn warn" id="bClear" type="button" aria-pressed="false" title="H"><span data-t="clear">Hide text</span></button>
       <button class="btn warn" id="bLogo" type="button" aria-pressed="false" title="L"><span data-t="logo">Logo</span></button>
     </div>
+    <div class="vbar" id="vbar" hidden><button class="btn sm" id="vPlay" type="button">▶</button><button class="btn sm" id="vRestart" type="button" title="From the start">⏮</button><input type="range" id="vSeek" min="0" max="1" step="0.1" value="0" aria-label="Position"><span id="vTime" class="soft">0:00 / 0:00</span><button class="btn sm" id="vLoop" type="button" aria-pressed="false" title="Repeat">🔁</button><label class="vvol" title="Volume">🔊<input type="range" id="vVol" min="0" max="100" value="100" aria-label="Volume"></label></div>
     <div class="ph"><span class="tag live" data-t="live">LIVE</span><h2 id="lvTitle"></h2><button class="btn sm" id="nextItem" type="button" hidden><span data-t="nextItem">Next song</span> ⏭</button></div>
     <div class="scroll"><div class="slides" id="lv"></div></div>
     <form class="stagebar" id="stageForm"><input id="stageMsg" maxlength="80" data-tp="stageMsg" placeholder="Message to singers (stage screen)"><button class="btn sm" data-t="send">Send</button><button class="btn sm" type="button" id="stageClr" data-t="clearMsg">Clear</button></form>
@@ -196,7 +201,8 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <div><h3>Preview, then show on TV</h3><p>Click a song in the lineup to see its slides. Click a slide to show it on the TV. Use the arrow keys, the space bar or a presentation clicker. Press <kbd>C</kbd> to jump back to the chorus, or a number for a part of the song.</p></div>
 <div><h3>Lyrics that fit the screen</h3><p>Each part of the song (verse, chorus, bridge) becomes a slide in the song's order, with the words made as big as the screen allows. Pick the font, color, shadow, how many lines per slide and a background picture, color or video loop.</p></div>
 <div><h3>Bible verses</h3><p>Type a reference such as John 3:16-18 or Juan 3:16 and choose the King James Version, the Berean Standard Bible or Ang Biblia 1905. The verses are split into slides that are easy to read.</p></div>
-<div><h3>Announcements, countdown and notices</h3><p>Make an announcement slide, a countdown before the service starts, or a line of text that scrolls along the bottom of the screen while the lyrics stay up. Add pictures such as event posters.</p></div>
+<div><h3>Announcements, countdown and notices</h3><p>Make an announcement slide, a countdown before the service starts, or a line of text that scrolls along the bottom of the screen while the lyrics stay up.</p></div>
+<div><h3>PDF slides, videos and photos</h3><p>Save the pastor's PowerPoint, Google Slides or Canva slides as a PDF and add it in the Media tab: every page becomes a slide you move with the arrows or clicker. Videos play with sound on the TV, with pause, restart, repeat and volume. Everything stays on the laptop and works offline.</p></div>
 <div><h3>Black screen, hide text and logo</h3><p>During prayer or preaching, blank the screen, hide the words but keep the background, or show the church logo with one click or key (<kbd>B</kbd>, <kbd>H</kbd>, <kbd>L</kbd>).</p></div>
 <div><h3>Sermon slides in the same lineup</h3><p>The pastor makes the sermon slides in <a href="/sermon-slides/">Sermon Verse Slides</a> and sends them to the lineup. They sit between the songs and show on the TV exactly as the pastor made them.</p></div>
 <div><h3>Stage screen for the singers</h3><p>Open a second screen for the singers and band with the chords in the lineup's key, the next part, a clock and short messages from the media table such as "Repeat chorus".</p></div>
@@ -220,7 +226,8 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <div><h3>Preview, saka ilabas sa TV</h3><p>I-click ang kanta sa lineup para makita ang slides nito. I-click ang slide para ilabas sa TV. Gamitin ang arrow keys, space bar o presentation clicker. Pindutin ang <kbd>C</kbd> para bumalik sa chorus, o ang number ng bahagi ng kanta.</p></div>
 <div><h3>Lyrics na sakto sa screen</h3><p>Bawat bahagi ng kanta (verse, chorus, bridge) ay nagiging slide ayon sa order ng kanta, at pinalalaki ang letters hangga't kasya. Pumili ng font, kulay, shadow, ilang lines bawat slide at background na picture, kulay o video loop.</p></div>
 <div><h3>Bible verses</h3><p>I-type ang reference gaya ng John 3:16-18 o Juan 3:16 at piliin ang King James Version, Berean Standard Bible o Ang Biblia 1905. Hinahati ang verses sa slides na madaling basahin.</p></div>
-<div><h3>Announcements, countdown at notices</h3><p>Gumawa ng announcement slide, countdown bago magsimula ang service, o text na tumatakbo sa ibaba ng screen habang nasa taas pa ang lyrics. Puwede ring maglagay ng pictures gaya ng event posters.</p></div>
+<div><h3>Announcements, countdown at notices</h3><p>Gumawa ng announcement slide, countdown bago magsimula ang service, o text na tumatakbo sa ibaba ng screen habang nasa taas pa ang lyrics.</p></div>
+<div><h3>PDF slides, videos at photos</h3><p>I-save bilang PDF ang PowerPoint, Google Slides o Canva slides ng pastor at idagdag sa tab na Media: bawat page ay nagiging slide na inililipat gamit ang arrows o clicker. Nagpe-play nang may tunog sa TV ang videos, na may pause, restart, ulit at volume. Nasa laptop lang ang lahat at gumagana kahit offline.</p></div>
 <div><h3>Black screen, itago ang text at logo</h3><p>Habang nagdarasal o nagpe-preach, i-blank ang screen, itago ang lyrics pero iwan ang background, o ipakita ang logo ng church sa isang click o key (<kbd>B</kbd>, <kbd>H</kbd>, <kbd>L</kbd>).</p></div>
 <div><h3>Sermon slides sa parehong lineup</h3><p>Gagawin ng pastor ang sermon slides sa <a href="/sermon-slides/">Sermon Verse Slides</a> at ipapadala sa lineup. Nasa pagitan ito ng songs at lumalabas sa TV kung paano ito ginawa ng pastor.</p></div>
 <div><h3>Stage screen para sa singers</h3><p>Magbukas ng pangalawang screen para sa singers at band na may chords sa key ng lineup, ang susunod na bahagi, orasan at maiikling message mula sa media table gaya ng "Ulitin ang chorus".</p></div>
@@ -241,8 +248,8 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
 <script src="/songs/core.js?v=p2"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
-<script src="/presenter/screen.js?v=p3"></script>
-<script src="/presenter/app.js?v=p4"></script>
+<script src="/presenter/screen.js?v=p5"></script>
+<script src="/presenter/app.js?v=p5"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>

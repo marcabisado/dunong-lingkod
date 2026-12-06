@@ -15,7 +15,15 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 
 /* ---------------- words ---------------- */
 const TX={en:{
-  home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',preview:'PREVIEW',live:'LIVE',goLive:'Show on TV',prev:'Back',next:'Next',black:'Black',clear:'Hide text',logo:'Logo',
+  home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',media:'Media',
+  mediaAdd:'Add PDF, photos or videos',mediaP:'PDF slides (from PowerPoint, Google Slides or Canva), photos and videos. They stay on this laptop and work without internet.',mediaDrop:'You can also drop files here.',
+  adding:(n,i,k)=>'Adding '+n+': '+i+' of '+k+'…',addingV:n=>'Adding '+n+'…',added:n=>'Added: '+n,photosN:n=>n+' photos',pagesN:n=>n+(n===1?' slide':' slides'),
+  pdfErr:'This PDF could not be opened. If it has a password, save it again without one.',vidErr:'This video cannot play in this browser. Save or convert it as MP4 (H.264). iPhone videos: in Settings › Camera › Formats, choose Most Compatible, or share the video as MP4.',
+  notSupported:n=>'This kind of file cannot be added: '+n,
+  pptT:'Save the slides as a PDF first',pptP:'Awitan Presenter shows slides from a PDF. Save the PowerPoint as a PDF with your own app, then add the PDF here. Every page becomes a slide.',pptApp:'App',pptHow:'How to save as PDF',pptPick:'Choose the PDF',
+  storageUse:(m,f)=>'Media on this laptop: '+m+(f?' · free space: '+f:''),delQ:n=>'Delete "'+n+'" from this laptop?',delBtn:'Delete',cancel:'Cancel',
+  vPlay:'Play',vPause:'Pause',vRestart:'From the start',vLoop:'Repeat',vVol:'Volume',soundBlocked:'The TV is playing the video without sound. Click the TV window once to turn the sound on.',
+  trans:'Change between slides',tFade:'Fade',tCut:'Cut (instant)',tSlide:'Slide',speed:'Speed',sQuick:'Quick',sNormal:'Normal',sSlow:'Slow',preview:'PREVIEW',live:'LIVE',goLive:'Show on TV',prev:'Back',next:'Next',black:'Black',clear:'Hide text',logo:'Logo',
   nextItem:'Next song',send:'Send',clearMsg:'Clear',stageMsg:'Message to singers (stage screen)',openTV:'Open TV screen',stage:'Stage screen',look:'Look',follow:'Phones follow',
   followTip:'Phones that opened this lineup\'s link from Awitan highlight the part on the TV',
   local:'This laptop (Awitan)',addTeam:'+ Add a team library…',synced:t=>'Updated '+t,syncing:'Checking…',offline:'Offline: showing saved songs',syncErr:'Cannot reach the team server: showing saved songs',badLink:'This team link does not work anymore. Ask for the new one.',
@@ -44,7 +52,15 @@ const TX={en:{
   slides:n=>n+(n===1?' slide':' slides'),
   tl:'Tagalog'
 },tl:{
-  home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',preview:'PREVIEW',live:'LIVE',goLive:'Ilabas sa TV',prev:'Bumalik',next:'Susunod',black:'Black',clear:'Itago ang text',logo:'Logo',
+  home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',media:'Media',
+  mediaAdd:'Magdagdag ng PDF, photos o videos',mediaP:'PDF slides (mula sa PowerPoint, Google Slides o Canva), photos at videos. Nasa laptop na ito lang sila at gumagana kahit walang internet.',mediaDrop:'Puwede ring i-drop dito ang files.',
+  adding:(n,i,k)=>'Idinadagdag ang '+n+': '+i+' sa '+k+'…',addingV:n=>'Idinadagdag ang '+n+'…',added:n=>'Naidagdag: '+n,photosN:n=>n+' photos',pagesN:n=>n+' slide'+(n===1?'':'s'),
+  pdfErr:'Hindi mabuksan ang PDF na ito. Kung may password, i-save ulit nang walang password.',vidErr:'Hindi ma-play ang video na ito sa browser. I-save o i-convert bilang MP4 (H.264). Sa iPhone: Settings › Camera › Formats, piliin ang Most Compatible, o i-share ang video bilang MP4.',
+  notSupported:n=>'Hindi puwedeng idagdag ang ganitong file: '+n,
+  pptT:'I-save muna bilang PDF ang slides',pptP:'Sa PDF kumukuha ng slides ang Awitan Presenter. I-save ang PowerPoint bilang PDF gamit ang sarili mong app, saka idagdag dito ang PDF. Bawat page ay magiging slide.',pptApp:'App',pptHow:'Paano i-save bilang PDF',pptPick:'Piliin ang PDF',
+  storageUse:(m,f)=>'Media sa laptop na ito: '+m+(f?' · bakanteng space: '+f:''),delQ:n=>'Burahin ang "'+n+'" sa laptop na ito?',delBtn:'Burahin',cancel:'Huwag na',
+  vPlay:'I-play',vPause:'I-pause',vRestart:'Mula sa simula',vLoop:'Ulitin',vVol:'Lakas ng tunog',soundBlocked:'Walang tunog ang video sa TV. I-click nang isang beses ang TV window para lumabas ang tunog.',
+  trans:'Paglipat ng slides',tFade:'Fade',tCut:'Cut (biglaan)',tSlide:'Slide',speed:'Bilis',sQuick:'Mabilis',sNormal:'Katamtaman',sSlow:'Mabagal',preview:'PREVIEW',live:'LIVE',goLive:'Ilabas sa TV',prev:'Bumalik',next:'Susunod',black:'Black',clear:'Itago ang text',logo:'Logo',
   nextItem:'Susunod na kanta',send:'Ipadala',clearMsg:'Alisin',stageMsg:'Message sa singers (stage screen)',openTV:'Buksan ang TV screen',stage:'Stage screen',look:'Itsura',follow:'Sumunod ang phones',
   followTip:'Ang phones na nagbukas ng lineup link mula sa Awitan ay magha-highlight ng bahaging nasa TV',
   local:'Ang laptop na ito (Awitan)',addTeam:'+ Magdagdag ng team library…',synced:t=>'Updated '+t,syncing:'Tinitingnan…',offline:'Offline: naka-save na songs ang ipinapakita',syncErr:'Hindi maabot ang team server: naka-save na songs ang ipinapakita',badLink:'Hindi na gumagana ang team link na ito. Hingin ang bago.',
@@ -79,7 +95,7 @@ const T=(k,...a)=>{const v=(TX[LANG]||TX.en)[k];return typeof v==='function'?v(.
 /* ---------------- settings on this laptop ---------------- */
 const PKEY='presenter-prefs';
 const P=Object.assign({src:'',set:{},theme:{...A.DEF_THEME},lines:4,songInfo:true,logo:'',name:'',media:[],extras:[],notice:'',recent:[],ver:'kjv',vps:0,helpSeen:false,follow:false,cdMin:5,cdLabel:''},JSON.parse(localStorage.getItem(PKEY)||'{}'));
-P.theme={...A.DEF_THEME,...P.theme};
+P.theme={...A.DEF_THEME,...P.theme};if(P.theme.fade===false&&!P.theme.transSet){P.theme.trans='cut'}delete P.theme.fade;if(P.vol==null)P.vol=1;
 const saveP=debounce(()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}},200);
 let TEAMS=[];try{TEAMS=JSON.parse(localStorage.getItem('presenter-teams')||'[]')}catch(e){}
 const saveTeams=()=>{try{localStorage.setItem('presenter-teams',JSON.stringify(TEAMS))}catch(e){}};
@@ -106,7 +122,7 @@ const persist=debounce(()=>{if(SRC&&!SRC.local)A.idbPut('data',dkey(SRC),D).catc
 /* Awitan's own library on this computer (IndexedDB dunong-songs › data › local), read only */
 function readAwitanLocal(){return new Promise(ok=>{let r;try{r=indexedDB.open('dunong-songs',1)}catch(e){ok(null);return}
   r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('data'))d.createObjectStore('data');if(!d.objectStoreNames.contains('blobs'))d.createObjectStore('blobs')};
-  r.onerror=()=>ok(null);r.onsuccess=()=>{const d=r.result;try{const q=d.transaction('data').objectStore('data').get('local');q.onsuccess=()=>{d.close();ok(q.result?{songs:q.result.songs||{},sets:q.result.sets||{},synced:now()}:null)};q.onerror=()=>{d.close();ok(null)}}catch(e){d.close();ok(null)}}})}
+  r.onerror=()=>ok(null);r.onsuccess=()=>{const d=r.result;try{const q=d.transaction('data').objectStore('data').get('local');q.onsuccess=()=>{d.close();ok(q.result?{songs:q.result.songs||{},sets:q.result.sets||{},groups:q.result.groups||{},synced:now()}:null)};q.onerror=()=>{d.close();ok(null)}}catch(e){d.close();ok(null)}}})}
 
 /* ---------------- staying in step with Awitan ---------------- */
 let syncState='',syncing=false,syncT=null,fails=0;
@@ -149,7 +165,7 @@ function applyAll(nd){
   const changed={songs:new Set(),sets:new Set(),decks:new Set()};
   for(const k of ['songs','sets'])for(const [id,x] of Object.entries(nd[k]||{})){const o=D[k][id];if(!o||o.updated!==x.updated||!!o.deleted!==!!x.deleted)changed[k].add(id)}
   for(const k of ['songs','sets'])for(const id of Object.keys(D[k]))if(!(nd[k]||{})[id])changed[k].add(id);
-  D.songs=nd.songs||{};D.sets=nd.sets||{};
+  D.songs=nd.songs||{};D.sets=nd.sets||{};D.groups=nd.groups||{};
   if(changed.songs.size||changed.sets.size)onChanged(changed);
 }
 function loop(){clearTimeout(syncT);const vis=document.visibilityState==='visible'||TVW&&!TVW.closed;
@@ -216,6 +232,7 @@ function sortedSets(){const today=new Date().toLocaleDateString('en-CA');
     const ra=da===today?0:da>today?1:2,rb=db===today?0:db>today?1:2;if(ra!==rb)return ra-rb;
     if(ra===1&&da!==db)return da.localeCompare(db);if(da!==db)return db.localeCompare(da);
     const ea=lineupItems(a).length?0:1,eb=lineupItems(b).length?0:1;return ea-eb||(b.updated||0)-(a.updated||0)})}
+/* small group lineups (Awitan "grp"): listed under the group's name, after the worship team's */
 /* the lineup on screen: the one picked (or shown) today stays put, even when the team adds another lineup for today */
 const today=()=>new Date().toLocaleDateString('en-CA');
 function pinSet(id){P.set[dkey(SRC)]={id,day:today()};saveP()}
@@ -279,6 +296,7 @@ function songSlides(song,key,o){
 function slidesFor(it){
   if(it.type==='song'){const s=D.songs[it.song];if(!s)return [];return songSlides(s,it.setKey||s.key)}
   if(it.type==='deck'){const d=getDeck(it.deck);return d?deckSlides(d):[]}
+  if(it.type==='media'){const x=(P.extras||[]).find(y=>y.id===it.id);if(!x)return it.slides||[];return mediaSlides(x)}
   if(it.slides)return it.slides;
   return [];
 }
@@ -385,17 +403,17 @@ async function bibleItem(refText,ver){
 }
 
 /* ---------------- preview and live ---------------- */
-let PV=null,LV=null;let MODE='show';let NOTICE={on:false,text:P.notice||''};let STAGEMSG='';
+let PV=null,LV=null;let MODE='show';let DIR=1;let NOTICE={on:false,text:P.notice||''};let STAGEMSG='';
 function setPreview(it){if(!it)return;PV={item:it,slides:slidesFor(it)};drawPreview();markLists()}
 function goLive(it,i){if(!it)return;const sl=slidesFor(it);LV={item:it,slides:sl,i:Math.max(0,Math.min(i||0,sl.length-1))};if(MODE==='logo'||MODE==='clear')setMode('show',true);
   if(it.type==='countdown'){const s=sl[0];if(s){s.to=it.until?nextTime(it.until):now()+(it.min||5)*60000}}
   drawLive();sendState();markLists();lead()}
-function liveTo(i){if(!LV)return;const n=LV.slides.length;if(i<0||i>=n)return;LV.i=i;if(MODE==='clear'||MODE==='logo')setMode('show',true);drawLive();sendState();lead()}
+function liveTo(i){if(!LV)return;const n=LV.slides.length;if(i<0||i>=n)return;DIR=i<LV.i?-1:1;LV.i=i;if(MODE==='clear'||MODE==='logo')setMode('show',true);drawLive();sendState();lead()}
 function step(d){
   if(!LV){if(PV)goLive(PV.item,0);return}
   const j=LV.i+d;
   if(j>=LV.slides.length){const nx=nextLineupItem();if(nx){goLive(nx,0);setPreview(nextLineupItem()||nx)}return}
-  if(j<0){const pv=prevLineupItem();if(pv){const sl=slidesFor(pv);goLive(pv,sl.length-1)}return}
+  if(j<0){const pv=prevLineupItem();if(pv){const sl=slidesFor(pv);DIR=-1;goLive(pv,sl.length-1);DIR=1}return}
   liveTo(j);
 }
 function lineupNeighbor(d){if(!LV||!LV.item||!LV.item.setId)return null;const st=D.sets[LV.item.setId];const items=lineupItems(st);const k=LV.item.idx+d;
@@ -411,7 +429,7 @@ const ch=new BroadcastChannel('awitan-presenter');
 let TVW=null,STW=null,TVSIZE={w:1920,h:1080};
 function state(){
   const sl=LV?LV.slides[LV.i]:null;
-  const S={mode:MODE,slide:sl?{...sl,stage:undefined}:{kind:'blank'},theme:P.theme,notice:NOTICE,logo:P.logo,name:P.name,seq:now()};
+  const S={mode:MODE,slide:sl?{...sl,stage:undefined}:{kind:'blank'},theme:P.theme,notice:NOTICE,logo:P.logo,name:P.name,dir:DIR,vol:P.vol,seq:now()};
   /* stage screen */
   const g={msg:STAGEMSG};
   if(LV){g.title=itemTitle(LV.item);
@@ -419,7 +437,7 @@ function state(){
       if(LV.item.setId){const items=lineupItems(D.sets[LV.item.setId]);g.pos=(LV.item.idx+1)+'/'+items.length}}
     if(sl&&sl.stage){g.cur=sl.stage;g.label=sl.label}
     const nx=LV.slides[LV.i+1];
-    if(nx){g.nextLabel=nx.label||(LANG==='tl'?'Susunod':'Next');g.next=(nx.lines||[]).join(' / ')||(nx.verses||[]).map(v=>v.t).join(' ').slice(0,140)||(nx.s?A.deckText(nx.s).slice(0,140):'')}
+    if(nx){g.nextLabel=nx.kind==='image'?(LANG==='tl'?'Susunod':'Next'):(nx.label||(LANG==='tl'?'Susunod':'Next'));g.next=nx.kind==='image'?'Slide '+(LV.i+2)+'/'+LV.slides.length:(nx.lines||[]).join(' / ')||(nx.verses||[]).map(v=>v.t).join(' ').slice(0,140)||(nx.s?A.deckText(nx.s).slice(0,140):'')}
     else{const ni=nextLineupItem();if(ni){g.nextLabel=ni.type==='deck'?(LANG==='tl'?'Susunod':'Next'):(LANG==='tl'?'Susunod na kanta':'Next song');g.next=itemTitle(ni)+(ni.type==='song'&&(ni.setKey||(D.songs[ni.song]||{}).key)?' ('+(ni.setKey||D.songs[ni.song].key)+')':'')}}
   }
   S.stage=g;return S;
@@ -428,6 +446,7 @@ function sendState(){const S=state();try{ch.postMessage({t:'state',S})}catch(e){
 ch.onmessage=e=>{const m=e.data||{};
   if(m.t==='hello'){if(m.role==='tv'&&m.w){TVSIZE={w:m.w,h:m.h};sizeMirror()}sendState();if(m.role==='tv')$('#mstat').classList.add('on')}
   if(m.t==='key')onKey({key:m.key,preventDefault(){},target:document.body});
+  if(m.t==='vstat')onVstat(m);
   if(m.t==='bye'&&m.role==='tv')setTimeout(()=>{if(!TVW||TVW.closed)$('#mstat').classList.remove('on')},500);
 };
 async function openScreen(role){
@@ -469,6 +488,7 @@ function drawLeft(soft,ch){
   if(soft)return;
   if(TAB==='bible')return drawBible(box);
   if(TAB==='more')return drawMore(box);
+  if(TAB==='media')return drawMedia(box);
 }
 function drawLineup(box,ch,soft){
   const sets=sortedSets();const id=curSetId();
@@ -532,11 +552,7 @@ function drawMore(box){
   <div class="card"><h3>⏱ ${T('cd')}</h3><div class="g2"><label>${T('cdMin')}<input id="cdM" type="number" min="1" max="180" value="${+P.cdMin||5}"></label><label>${T('cdUntil')}<input id="cdU" type="time" value="${esc(P.cdUntil||'')}"></label></div>
     <label style="margin-top:6px">${T('cdLabel')}<input id="cdL" value="${esc(P.cdLabel||T('cdLabelDef'))}"></label><div class="row" style="margin-top:8px"><button class="btn sm gold" id="cdGo">▶ ${T('cdShow')}</button></div></div>
   <div class="card"><h3>📜 ${T('notice')}</h3><input id="ntx" placeholder="${esc(T('noticePh'))}" value="${esc(NOTICE.text||'')}"><div class="row" style="margin-top:8px"><button class="btn sm ${NOTICE.on?'red':'gold'}" id="ntGo">${NOTICE.on?T('noticeOff'):T('noticeOn')}</button></div></div>
-  <div class="card"><h3>🖼 ${T('pics')}</h3><p class="hint">${T('picsT')}</p>
-    <div class="slides" id="pics" style="grid-template-columns:repeat(auto-fill,minmax(90px,1fr))">${ex.filter(x=>x.kind==='image').map(x=>`<div class="sl" data-img="${esc(x.id)}" style="padding:6px;min-height:0"><img alt="${esc(x.name||'')}" data-src="${esc(x.media)}"><button class="btn sm" data-rm="${esc(x.id)}" style="position:absolute;right:2px;top:2px;min-height:22px;padding:0 6px" aria-label="${T('del')}">✕</button></div>`).join('')}</div>
-    <label class="btn sm" style="margin-top:8px;display:inline-flex">${T('picsAdd')}<input type="file" id="picIn" accept="image/*" multiple hidden></label></div>
   <div class="card"><ul class="list"><li data-blank="1"><span class="t"><b>${T('blank')}</b></span><button class="btn sm go" data-go="1">▶</button></li><li data-logo="1"><span class="t"><b>${T('logoS')}</b><small>L</small></span><button class="btn sm go" data-go="1">▶</button></li></ul></div>`;
-  $$('#pics img').forEach(im=>A.mediaURL(im.dataset.src).then(u=>{if(u)im.src=u}));
   box.onclick=async e=>{
     const ed=e.target.closest('[data-edit]');if(ed){const x=ex.find(y=>y.id===ed.dataset.edit);$('#annId').value=x.id;$('#annT').value=x.title||'';$('#annB').value=x.body||'';$('#annDel').hidden=false;$('#annT').focus();return}
     const dk=e.target.closest('li[data-deck]');if(dk){const it={type:'deck',deck:dk.dataset.deck};setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0);return}
@@ -553,8 +569,124 @@ function drawMore(box){
   $('#annF').onsubmit=e=>{e.preventDefault();const id=$('#annId').value||uid();const x={id,kind:'text',title:$('#annT').value.trim(),body:$('#annB').value};if(!x.title&&!x.body.trim())return;
     P.extras=[...ex.filter(y=>y.id!==id),x];saveP();toast(T('saved'));const it=textItem(x);drawMore(box);setPreview(it)};
   $('#ntx').onchange=e=>{NOTICE.text=e.target.value.trim();P.notice=NOTICE.text;saveP();if(NOTICE.on)sendState()};
-  $('#picIn').onchange=async e=>{for(const f of e.target.files){const mid='m'+uid();await A.idbPut('media',mid,f);P.extras.push({id:uid(),kind:'image',media:mid,name:f.name.replace(/\.[^.]+$/,'')})}saveP();drawMore(box)};
 }
+/* ---------------- media: PDF slides, photos, videos (kept on this laptop) ---------------- */
+const fmtDur=x=>{x=Math.round(x||0);const m=Math.floor(x/60),s=x%60;return m+':'+String(s).padStart(2,'0')};
+const fmtMB=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':b>=1e6?Math.round(b/1e6)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+const mediaItems=()=>(P.extras||[]).filter(x=>['deck','video','image'].includes(x.kind));
+function mediaSlides(x){
+  if(x.kind==='deck')return x.pages.map((m,i)=>({kind:'image',media:m,label:(i+1)+'/'+x.pages.length}));
+  if(x.kind==='video')return [{kind:'video',media:x.media,thumb:x.thumb,dur:x.dur,loop:!!x.loop,label:x.name}];
+  if(x.kind==='image')return [{kind:'image',media:x.media,label:x.name||''}];
+  return [];
+}
+const mediaItem=x=>({type:'media',id:x.id,title:x.name||T('media'),slides:mediaSlides(x)});
+let ADDING='';
+let pdfp=null;
+function pdfLib(){return pdfp||(pdfp=new Promise((ok,no)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement('script');sc.src='/sermon-slides/lib/pdf.min.js';
+  sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='/sermon-slides/lib/pdf.worker.min.js';ok(window.pdfjsLib)};sc.onerror=()=>{pdfp=null;no(new Error('pdfjs'))};document.head.appendChild(sc)}))}
+const canvasBlob=(c,q)=>new Promise(ok=>c.toBlob(ok,'image/jpeg',q||0.9));
+function setAdding(t){ADDING=t;const el=$('#mprog');if(el){el.textContent=t;el.hidden=!t}}
+async function addPdf(f){
+  const name=f.name.replace(/\.pdf$/i,'');
+  try{const lib=await pdfLib();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;const n=doc.numPages;const pages=[];let size=0;
+    for(let i=1;i<=n;i++){setAdding(T('adding',name,i,n));
+      const pg=await doc.getPage(i);const v1=pg.getViewport({scale:1});const sc=Math.min(4,Math.min(1920/v1.width,1080/v1.height));const vp=pg.getViewport({scale:sc});
+      const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:cx,viewport:vp}).promise;const b=await canvasBlob(c,0.9);const mid='m'+uid();await A.idbPut('media',mid,b);pages.push(mid);size+=b.size;pg.cleanup&&pg.cleanup()}
+    try{doc.destroy()}catch(e){}
+    const x={id:uid(),kind:'deck',src:'pdf',name,pages,size,added:now()};P.extras.push(x);saveP();return x}
+  catch(e){console.warn(e);toast(T('pdfErr'),6000);return null}
+}
+async function addPhotos(files){
+  const pages=[];let size=0;for(const f of files){const mid='m'+uid();await A.idbPut('media',mid,f);pages.push(mid);size+=f.size}
+  const name=files.length===1?files[0].name.replace(/\.[^.]+$/,''):T('photosN',files.length);
+  const x={id:uid(),kind:'deck',src:'photos',name,pages,size,added:now()};P.extras.push(x);saveP();return x}
+function videoInfo(f){return new Promise(ok=>{const v=document.createElement('video');const u=URL.createObjectURL(f);let done=false;
+  const end=r=>{if(done)return;done=true;URL.revokeObjectURL(u);ok(r)};
+  v.muted=true;v.preload='auto';v.src=u;
+  v.onerror=()=>end(null);setTimeout(()=>end(null),15000);
+  v.onloadeddata=()=>{if(!v.videoWidth){end(null);return}const dur=isFinite(v.duration)?v.duration:0;v.currentTime=Math.min(1,dur/3||0)};
+  v.onseeked=async()=>{const c=document.createElement('canvas');const w=480;c.width=w;c.height=Math.round(w*v.videoHeight/v.videoWidth)||270;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    end({dur:isFinite(v.duration)?v.duration:0,thumb:await canvasBlob(c,0.8)})}})}
+async function addVideo(f){
+  const name=f.name.replace(/\.[^.]+$/,'');setAdding(T('addingV',name));
+  const info=await videoInfo(f);if(!info){toast(T('vidErr'),9000);return null}
+  const mid='m'+uid(),tid='m'+uid();await A.idbPut('media',mid,f);await A.idbPut('media',tid,info.thumb);
+  const x={id:uid(),kind:'video',name,media:mid,thumb:tid,dur:info.dur,size:f.size,loop:false,added:now()};P.extras.push(x);saveP();return x}
+const PPT=/\.(pptx?|ppsx?|potx?|key|odp)$/i;
+async function addFiles(list){
+  const files=[...list];if(!files.length)return;
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  const ppt=files.filter(f=>PPT.test(f.name)),photos=files.filter(f=>/^image\//.test(f.type)),pdfs=files.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name)),vids=files.filter(f=>/^video\//.test(f.type)||/\.(mp4|m4v|webm|mov)$/i.test(f.name));
+  const other=files.filter(f=>!ppt.includes(f)&&!photos.includes(f)&&!pdfs.includes(f)&&!vids.includes(f));
+  TAB='media';localStorage.setItem('presenter-tab',TAB);drawLeft();
+  let last=null;
+  for(const f of pdfs){const x=await addPdf(f);if(x){last=x;drawMedia($('#left'))}}
+  if(photos.length){last=await addPhotos(photos)}
+  for(const f of vids){const x=await addVideo(f);if(x)last=x}
+  setAdding('');drawLeft();
+  if(last){toast(T('added',last.name));setPreview(mediaItem(last))}
+  if(other.length&&!ppt.length)toast(T('notSupported',other.map(f=>f.name).join(', ')),6000);
+  if(ppt.length)pptDlg();
+}
+function pptDlg(){
+  const rows=[['PowerPoint (Windows, Mac)','File › Save As › PDF'],['Google Slides','File › Download › PDF document'],['Canva','Share › Download › PDF Standard'],['Keynote (Mac)','File › Export To › PDF'],['LibreOffice Impress, WPS','File › Export as PDF'],['PowerPoint app (phone)','⋯ › Export › PDF']];
+  openDlg(`<h2>${T('pptT')}</h2><p>${T('pptP')}</p><table class="keys"><tr><th style="text-align:left">${T('pptApp')}</th><th style="text-align:left">${T('pptHow')}</th></tr>${rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="pptNo">${T('done')}</button><label class="btn gold">${T('pptPick')}<input type="file" id="pptIn" accept="application/pdf,.pdf" hidden></label></div>`);
+  $('#pptNo').onclick=closeDlg;$('#pptIn').onchange=e=>{const f=[...e.target.files];closeDlg();addFiles(f)};
+}
+async function delMedia(x){
+  const ids=x.kind==='deck'?x.pages:[x.media,x.thumb].filter(Boolean);
+  P.extras=P.extras.filter(y=>y!==x);saveP();for(const id of ids)A.idbDel('media',id).catch(()=>{});
+  if(PV&&PV.item.type==='media'&&PV.item.id===x.id){PV=null;drawPreview()}
+}
+function drawMedia(box){
+  const items=mediaItems().slice().sort((a,b)=>(b.added||0)-(a.added||0));
+  const icon=x=>x.kind==='video'?'🎬':x.src==='pdf'?'📄':'🖼';
+  const meta=x=>x.kind==='video'?fmtDur(x.dur)+' · '+fmtMB(x.size||0):x.kind==='deck'?T('pagesN',x.pages.length)+' · '+fmtMB(x.size||0):'';
+  box.innerHTML=`<div class="card" id="mdrop"><p class="hint" style="margin-top:0">${T('mediaP')}</p>
+    <label class="btn gold" style="width:100%">＋ ${T('mediaAdd')}<input type="file" id="mIn" multiple accept="application/pdf,.pdf,image/*,video/*,.mp4,.m4v,.webm,.mov,.ppt,.pptx,.key,.odp" hidden></label>
+    <p class="hint" style="margin:6px 0 0;text-align:center">${T('mediaDrop')}</p><p class="soft" id="mprog" ${ADDING?'':'hidden'} style="margin:6px 0 0">${esc(ADDING)}</p></div>
+    <ul class="list" id="mlist">${items.map(x=>`<li data-m="${esc(x.id)}" tabindex="0"><span class="mthumb"><img data-src="${esc(x.kind==='deck'?x.pages[0]:x.kind==='video'?x.thumb:x.media)}" alt=""></span><span class="t"><b>${icon(x)} ${esc(x.name||'')}</b><small>${esc(meta(x))}</small></span><button class="btn sm" data-del="${esc(x.id)}" aria-label="${esc(T('delBtn'))}" title="${esc(T('delBtn'))}">🗑</button><button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>
+    <p class="hint" id="mstore"></p>`;
+  fillImgs(box);
+  const total=items.reduce((a,x)=>a+(x.size||0),0);
+  const st=$('#mstore');st.textContent=T('storageUse',fmtMB(total),'');
+  if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{if(st.isConnected&&e.quota)st.textContent=T('storageUse',fmtMB(total),fmtMB(Math.max(0,e.quota-e.usage)))}).catch(()=>{});
+  $('#mIn').onchange=e=>{const f=[...e.target.files];e.target.value='';addFiles(f)};
+  $('#mlist').onclick=e=>{const li=e.target.closest('li');if(!li)return;const x=mediaItems().find(y=>y.id===li.dataset.m);if(!x)return;
+    const d=e.target.closest('[data-del]');if(d){openDlg(`<h2>${esc(T('delQ',x.name||''))}</h2><div class="row" style="justify-content:flex-end"><button class="btn" id="dNo">${T('cancel')}</button><button class="btn red" id="dYes">${T('delBtn')}</button></div>`);
+      $('#dNo').onclick=closeDlg;$('#dYes').onclick=async()=>{closeDlg();await delMedia(x);drawMedia(box)};return}
+    const it=mediaItem(x);setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0)};
+  $('#mlist').ondblclick=e=>{const li=e.target.closest('li');if(!li)return;const x=mediaItems().find(y=>y.id===li.dataset.m);if(x){const it=mediaItem(x);setPreview(it);goLive(it,0)}};
+}
+/* files dropped anywhere on the page */
+document.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();e.dataTransfer.dropEffect='copy'}});
+document.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();addFiles(e.dataTransfer.files)}});
+
+/* ---------------- video controls ---------------- */
+let VST={on:false,cur:0,dur:0,paused:true,t:0},blockedTold=false;
+const liveVideo=()=>LV&&LV.slides[LV.i]&&LV.slides[LV.i].kind==='video'?LV.slides[LV.i]:null;
+const mirrorVideo=()=>A.currentVideo($('#mirror'));
+const tvOn=()=>now()-VST.t<1600;
+function vidCmd(cmd,extra){try{ch.postMessage({t:'vid',cmd,...(extra||{})})}catch(e){}
+  const mv=mirrorVideo();if(mv){if(cmd==='play')mv.play().catch(()=>{});else if(cmd==='pause')mv.pause();else if(cmd==='restart'){mv.currentTime=0;mv.play().catch(()=>{})}else if(cmd==='seek')mv.currentTime=extra.time;else if(cmd==='loop')mv.loop=!!extra.on}
+  setTimeout(drawVbar,120)}
+function vidState(){if(tvOn())return VST;const v=mirrorVideo();return v?{on:true,cur:v.currentTime,dur:isFinite(v.duration)?v.duration:0,paused:v.paused}:{on:false}}
+function vidToggle(){const st=vidState();vidCmd(st.paused?'play':'pause')}
+function onVstat(m){VST={...m,t:now()};
+  const mv=mirrorVideo();if(mv&&m.on){if(Math.abs(mv.currentTime-m.cur)>0.8)mv.currentTime=m.cur;if(m.paused&&!mv.paused)mv.pause();if(!m.paused&&mv.paused)mv.play().catch(()=>{})}
+  if(m.blocked&&!blockedTold){blockedTold=true;toast(T('soundBlocked'),8000)}if(!m.blocked)blockedTold=false;
+  drawVbar()}
+function drawVbar(){const bar=$('#vbar');if(!bar)return;const sl=liveVideo();bar.hidden=!sl;if(!sl)return;
+  const st=vidState();const x=(P.extras||[]).find(y=>y.media===sl.media);
+  $('#vPlay').textContent=st.paused?'▶':'⏸';$('#vPlay').title=st.paused?T('vPlay'):T('vPause');
+  const seek=$('#vSeek');if(document.activeElement!==seek){seek.max=Math.max(1,st.dur||sl.dur||1);seek.value=st.cur||0}
+  $('#vTime').textContent=fmtDur(st.cur)+' / '+fmtDur(st.dur||sl.dur);
+  $('#vLoop').setAttribute('aria-pressed',!!(x&&x.loop));if(document.activeElement!==$('#vVol'))$('#vVol').value=Math.round((P.vol??1)*100)}
+setInterval(()=>{if(liveVideo()&&!tvOn())drawVbar()},500);
+
 function markLists(){
   const pv=PV&&PV.item,lv=LV&&LV.item;
   $$('#lineup li').forEach(li=>{const i=+li.dataset.i;li.classList.toggle('sel',!!(pv&&pv.setId&&pv.idx===i));li.classList.toggle('on',!!(lv&&lv.setId&&lv.idx===i&&lv.setId===curSetId()))});
@@ -567,10 +699,11 @@ function slideCard(s,i,o){
   else if(s.kind==='bible')body=s.verses.map(v=>`<sup>${esc(v.n)}</sup> ${esc(v.t)}`).join(' ')+`<div class="ft">${esc(s.ref)}</div>`;
   else if(s.kind==='text')body=(s.title?`<b>${esc(s.title)}</b><br>`:'')+s.lines.map(esc).join('<br>');
   else if(s.kind==='image')body=`<img data-src="${esc(s.media)}" alt="">`;
+  else if(s.kind==='video')body=`${s.thumb?`<img data-src="${esc(s.thumb)}" alt="">`:''}<div class="ft">▶ ${esc(fmtDur(s.dur))}</div>`;
   else if(s.kind==='countdown')body='⏱ '+esc(s.label||'');
   else if(s.kind==='deck')body='<canvas class="dk"></canvas>';
   else body='<span class="soft">—</span>';
-  return `<div class="sl${s.chorus?' chorus':''}${o.cur===i?' cur':''}${o.cur!=null&&o.cur+1===i?' nxt':''}" data-i="${i}">${s.kind!=='countdown'&&s.label?`<span class="lb">${esc(s.label)}</span>`:''}${hk}${body}${s.foot?`<div class="ft">${esc(s.foot)}</div>`:''}</div>`;
+  return `<div class="sl${s.chorus?' chorus':''}${o.cur===i?' cur':''}${o.cur!=null&&o.cur+1===i?' nxt':''}" data-i="${i}">${s.kind!=='countdown'&&s.label?`<span class="lb">${esc(s.kind==='video'?'Video':s.label)}</span>`:''}${hk}${body}${s.foot?`<div class="ft">${esc(s.foot)}</div>`:''}</div>`;
 }
 function hotkeys(slides){const hk={};let n=0;slides.forEach((s,i)=>{if(s.kind==='lyrics'&&s.part===0&&n<9){hk[i]=++n}});return hk}
 function fillImgs(root,slides){$$('img[data-src]',root).forEach(im=>A.mediaURL(im.dataset.src).then(u=>{if(u)im.src=u}));
@@ -590,12 +723,13 @@ function drawLive(){
   box.innerHTML=LV.slides.map((s,i)=>slideCard(s,i,{cur:LV.i,hk:hotkeys(LV.slides)})).join('');fillImgs(box,LV.slides);
   const c=$('.sl.cur',box);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});
   $('#nextItem').hidden=!nextLineupItem();
+  drawVbar();
 }
 /* the small copy of the TV */
 function sizeMirror(){const mb=$('#mbox');const ar=TVSIZE.w/TVSIZE.h;mb.style.aspectRatio=ar>0.5&&ar<4?String(ar):'16/9';
   const W=mb.clientWidth;const vw=Math.max(800,Math.min(2560,TVSIZE.w)),vh=vw/(ar>0.5&&ar<4?ar:16/9);
   const m=$('#mirror');m.style.width=vw+'px';m.style.height=vh+'px';m.style.transform=`scale(${W/vw})`;}
-function drawMirror(S){sizeMirror();A.drawScreen($('#mirror'),S);const st=$('#mstat');
+function drawMirror(S){sizeMirror();A.drawScreen($('#mirror'),S,{mute:true});const st=$('#mstat');
   const on=TVW&&!TVW.closed;st.textContent=on?(LANG==='tl'?'NASA TV':'ON TV'):(LANG==='tl'?'TV: SARADO':'TV: CLOSED');st.classList.toggle('on',!!on);$('#mbox').classList.toggle('onair',!!on)}
 addEventListener('resize',debounce(()=>{sizeMirror();drawMirror(state())},150));
 setInterval(()=>{const st=$('#mstat');const on=TVW&&!TVW.closed;if(st.classList.contains('on')!==!!on)drawMirror(state())},2000);
@@ -605,7 +739,8 @@ function onKey(e){
   if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;if(!$('#dlg').hidden){if(e.key==='Escape')closeDlg();return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key;
-  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();step(1)}
+  if(k===' '&&liveVideo()){e.preventDefault();vidToggle()}
+  else if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();step(1)}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();step(-1)}
   else if(k==='Home'){e.preventDefault();if(LV)liveTo(0)}
   else if(k==='End'){e.preventDefault();if(LV)liveTo(LV.slides.length-1)}
@@ -650,7 +785,8 @@ function lookDlg(){
     <label>${T('linesPer')}<select id="lpp">${[2,3,4,5,6,8,0].map(n=>`<option value="${n}"${+P.lines===n?' selected':''}>${n||T('whole')}</option>`).join('')}</select></label>
     <label class="chk"><input type="checkbox" id="sinfo"${P.songInfo?' checked':''}>${T('songInfo')}</label>
     <label class="chk"><input type="checkbox" data-k="label"${t.label?' checked':''}>${T('labelT')}</label>
-    <label class="chk"><input type="checkbox" data-k="fade"${t.fade?' checked':''}>${T('fade')}</label>
+    <div class="g2"><label>${T('trans')}<select data-k="trans">${[['fade','tFade'],['cut','tCut'],['slide','tSlide']].map(([v,k])=>`<option value="${v}"${t.trans===v?' selected':''}>${T(k)}</option>`).join('')}</select></label>
+    <label>${T('speed')}<select data-k="speed">${[['quick','sQuick'],['normal','sNormal'],['slow','sSlow']].map(([v,k])=>`<option value="${v}"${t.speed===v?' selected':''}>${T(k)}</option>`).join('')}</select></label></div>
     <label>📖 ${T('deckLook')}<select id="dlook"><option value="own"${P.deckLook!=='match'?' selected':''}>${T('deckOwn')}</option><option value="match"${P.deckLook==='match'?' selected':''}>${T('deckMatch')}</option></select></label>
     <p class="hint" style="margin-top:2px">${T('deckLookT')}</p>
     <div class="sec-h">${T('logoT')}</div>
@@ -704,6 +840,7 @@ function helpDlg(first){
   <table class="keys"><tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></td><td>${en?'Next slide (then the next song)':'Susunod na slide (tapos susunod na kanta)'}</td></tr>
   <tr><td><kbd>←</kbd> <kbd>PgUp</kbd></td><td>${en?'Back':'Bumalik'}</td></tr>
   <tr><td><kbd>C</kbd></td><td>${en?'Go to the chorus':'Pumunta sa chorus'}</td></tr>
+  <tr><td><kbd>Space</kbd></td><td>${en?'On a video: play or pause':'Sa video: i-play o i-pause'}</td></tr>
   <tr><td><kbd>1</kbd>…<kbd>9</kbd></td><td>${en?'Go to a part of the song (the small number on each slide)':'Pumunta sa bahagi ng kanta (ang maliit na number sa slide)'}</td></tr>
   <tr><td><kbd>B</kbd> <kbd>.</kbd></td><td>${en?'Black screen (press again to show)':'Black screen (pindutin ulit para ipakita)'}</td></tr>
   <tr><td><kbd>H</kbd></td><td>${en?'Hide the words, keep the background':'Itago ang lyrics, iwan ang background'}</td></tr>
@@ -740,6 +877,10 @@ $('#pv').onclick=e=>{const s=e.target.closest('.sl');if(s&&PV)goLive(PV.item,+s.
 $('#lv').onclick=e=>{const s=e.target.closest('.sl');if(s)liveTo(+s.dataset.i)};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#nextItem').onclick=()=>{const n=nextLineupItem();if(n){goLive(n,0);setPreview(nextLineupItem()||n)}};
+$('#vPlay').onclick=vidToggle;$('#vRestart').onclick=()=>vidCmd('restart');
+$('#vSeek').onchange=e=>vidCmd('seek',{time:+e.target.value});
+$('#vLoop').onclick=()=>{const sl=liveVideo();if(!sl)return;const x=(P.extras||[]).find(y=>y.media===sl.media);if(!x)return;x.loop=!x.loop;sl.loop=x.loop;saveP();vidCmd('loop',{on:x.loop})};
+$('#vVol').oninput=e=>{P.vol=+e.target.value/100;saveP();sendState()};
 $('#bBlack').onclick=()=>setMode('black');$('#bClear').onclick=()=>setMode('clear');$('#bLogo').onclick=()=>setMode('logo');
 $('#openTV').onclick=()=>openScreen('tv');$('#openStage').onclick=()=>openScreen('stage');
 $('#lookBtn').onclick=lookDlg;

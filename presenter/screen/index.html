@@ -36,12 +36,26 @@ const ch=new BroadcastChannel('awitan-presenter');
 let S=null,got=false;
 function draw(){if(!S)return;if(role==='stage')AwScreen.drawStage(el,S);else AwScreen.drawScreen(el,S)}
 ch.onmessage=e=>{const m=e.data||{};if(m.t==='state'){S=m.S;got=true;wait.style.display='none';draw()}
-  if(m.t==='close')window.close()};
+  if(m.t==='vid'&&role==='tv')vidCmd(m)};
+/* videos: the laptop sends play, pause, restart and seek; this window reports where the video is */
+function vidCmd(m){const v=AwScreen.currentVideo(el);if(!v)return;
+  if(m.cmd==='play'){v.play().catch(()=>{})}
+  else if(m.cmd==='pause')v.pause();
+  else if(m.cmd==='restart'){v.currentTime=0;v.play().catch(()=>{})}
+  else if(m.cmd==='seek'&&isFinite(m.time))v.currentTime=Math.max(0,m.time);
+  else if(m.cmd==='loop')v.loop=!!m.on;
+  report()}
+function report(){if(role!=='tv')return;const v=AwScreen.currentVideo(el);
+  ch.postMessage({t:'vstat',on:!!v,cur:v?v.currentTime:0,dur:v&&isFinite(v.duration)?v.duration:0,paused:v?v.paused:true,ended:v?v.ended:false,blocked:!!(v&&v._blocked&&v.muted),err:!!(v&&v.error)})}
+setInterval(report,500);
+/* a click here lets the browser play sound */
+function unblock(){const v=AwScreen.currentVideo(el);if(v&&v._blocked){v.muted=false;v._blocked=false;report()}}
+addEventListener('pointerdown',unblock);addEventListener('keydown',unblock);
 function hello(){ch.postMessage({t:'hello',role,w:innerWidth,h:innerHeight})}
 hello();setTimeout(()=>{if(!got){wait.style.display='block';const iv=setInterval(()=>{if(got){clearInterval(iv);return}hello()},2000)}},1500);
 addEventListener('resize',()=>{hello();if(S){draw()}});
 /* full screen needs a click in this window */
-const full=()=>{const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>{});go.style.display='none'};
+const full=()=>{unblock();const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>{});go.style.display='none'};
 go.onclick=full;go.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();full()}};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)go.style.display=''});
 /* keys and the clicker work in this window too: they are sent to the operator */
