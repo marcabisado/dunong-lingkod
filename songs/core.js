@@ -106,6 +106,25 @@ function toChordPro(text){
   return out.join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\n+|\s+$/g,'')+'\n';
 }
 
+
+/* ChordPro → chords on the line above the words (for editing in a monospace box).
+   Directive lines ({…}), section names and plain lines stay as they are. toChordPro() turns it back. */
+function toChordsAbove(body){
+  const out=[];
+  for(const raw of String(body||'').replace(/\r\n?/g,'\n').split('\n')){
+    if(!/\[[^\]]*\]/.test(raw)||/^\s*\{.*\}\s*$/.test(raw)||/^\s*#/.test(raw)){out.push(raw);continue}
+    let cl='',ly='';const re=/\[([^\]]*)\]/g;let last=0,m;
+    while((m=re.exec(raw))){ly+=raw.slice(last,m.index);last=re.lastIndex;
+      let at=ly.length;if(cl.length>at){/* chords too close: keep one space between them */ at=cl.length}
+      cl=cl.padEnd(at,' ')+m[1]+' ';}
+    ly+=raw.slice(last);
+    cl=cl.replace(/\s+$/,'');
+    if(!ly.trim()){/* a line of chords only */ out.push(cl);continue}
+    /* a chord past the end of the words would land on the next line: pad the words */
+    out.push(cl);out.push(ly.replace(/\s+$/,''));
+  }
+  return out.join('\n');
+}
 /* ---------- ChordPro parse ---------- */
 const DIR_ALIAS={t:'title',st:'subtitle',su:'subtitle',a:'artist',c:'comment',ci:'comment',cb:'comment',soc:'start_of_chorus',eoc:'end_of_chorus',sov:'start_of_verse',eov:'end_of_verse',sob:'start_of_bridge',eob:'end_of_bridge',sot:'start_of_tab',eot:'end_of_tab',comment_italic:'comment',comment_box:'comment',highlight:'comment',composer:'artist',lyricist:'artist'};
 function parse(body){
@@ -407,5 +426,5 @@ function pdfToSong(pages){
 }
 
 G.Chords={KEYS,MKEYS,SHARP,FLAT,parseChord,isChord,isChordLine,transposeChord,transposeKey,semis,useFlats,keyRoot,isMinorKey,nashville,
-  toChordPro,parse,render,lyricsText,arrange,sections,sectionList,secKey,abbr,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
+  toChordPro,toChordsAbove,parse,render,lyricsText,arrange,sections,sectionList,secKey,abbr,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
 })(typeof window!=='undefined'?window:globalThis);

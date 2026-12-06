@@ -19,7 +19,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Add to lineup',copyLyrics:'Copy lyrics',copyChart:'Copy chord chart',exportCho:'Download ChordPro',print:'Print or save as PDF',dup:'Duplicate',del:'Delete',
  chart:'Chart',pdf:'PDF',sounds:'sounds in',shapes:'chord shapes in',saveKey:'Make this the song key',
  title:'Title',artist:'Artist',key:'Key',tempo:'Tempo (BPM)',time:'Time',tags:'Tags',tagsP:'e.g. fast, communion, Tagalog',ccli:'CCLI song number',notes:'Notes',
- body:'Lyrics and chords',bodyH:'Type each chord inside [ ] just before the word: [G]Amazing [C]grace. Or paste a song with the chords above the words, and they will be put in place for you. Write part names on their own line: Verse 1, Chorus, Bridge.',
+ body:'Lyrics and chords',bodyH:'Write the chords on the line above the words, each chord right over the syllable where it is played. Write part names on their own line: Verse 1, Chorus, Bridge. You can paste a song with chords above the words as it is.',
  preview:'Preview',save:'Save',saveNext:'Save and next',cancel:'Cancel',section:'Section',insChord:'Chord',fixChords:'Place chords from the line above',transpAll:'Change the key of the chords',
  attach:'Attach a PDF',replacePdf:'Replace PDF',removePdf:'Remove PDF',newSet:'New lineup',noSets:'No lineups yet. Make one for this Sunday or your next cell group.',
  setName:'Lineup name',date:'Date',addSongs:'Add songs',play:'Start worship',share:'Send to group',copyText:'Copy as text for Messenger',moveUp:'Move up',moveDown:'Move down',remove:'Remove',
@@ -61,6 +61,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  terms:'Terms of Use',termsAgree:'By using Awitan, your church agrees to the',termsResp:'You decide what songs to add and share, and your church is responsible for having the right to use them.',
  report:'Report a problem',reportT:'Report a problem with this song',reportP:'Tell us what is wrong. Copyright owners can ask for a song or link to be taken down.',rReason:'Reason',rCopy:'I own the copyright and want it removed',rWrong:'Wrong lyrics or chords',rOther:'Something else',rDetails:'Details',rContact:'Your email or phone (optional, so we can reply)',rSend:'Send report',rSent:'Thank you. Your report was sent.',
  reportsT:'Reports',noReports:'No reports.',rmLib:'Remove from library',offLink:'Turn off this link',rDone:'Done',openIt:'Open',
+ styleAbove:'Chords above the words',styleBr:'Chords in [brackets]',bodyHB:'Put each chord inside [ ] just before the syllable: [G]Amazing [C]grace. Write part names on their own line: Verse 1, Chorus, Bridge.',
  mode:'Mode',simple:'Simple',full2:'Full',simpleD:'Only the buttons most people need. Best for pastors and cell group leaders.',fullD:'Every tool: capo, columns, chord diagrams, song order, auto-scroll and more. For musicians.',moreTools:'More tools',lessTools:'Fewer tools',moreDetails:'More details (capo, tempo, tags, song order, CCLI)',moreWays:'More ways to add songs (Google Docs, Google Sheets, backup)',setupGuide:'Setup guide',switchFull:'Switch to Full mode',switchSimple:'Switch to Simple mode',
  wzSkip:'Skip setup',wzNext:'Next',wzBack:'Back',wzStart:'Start using Awitan',
  wz0T:'Welcome to Awitan',wz0P:'Lyrics and chords for your worship team and cell group. Free, no sign-up, works even without internet. Choose your language.',
@@ -86,7 +87,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa lineup',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
  chart:'Chart',pdf:'PDF',sounds:'tunog sa',shapes:'chord shapes sa',saveKey:'Gawin itong key ng song',
  title:'Title',artist:'Artist',key:'Key',tempo:'Tempo (BPM)',time:'Time',tags:'Tags',tagsP:'hal. fast, communion, Tagalog',ccli:'CCLI song number',notes:'Notes',
- body:'Lyrics at chords',bodyH:'I-type ang bawat chord sa loob ng [ ] bago ang salita: [G]Amazing [C]grace. O i-paste ang song na nasa itaas ng mga salita ang chords, at kusa silang ilalagay sa tamang puwesto. Isulat ang pangalan ng bahagi sa sariling linya: Verse 1, Chorus, Bridge.',
+ body:'Lyrics at chords',bodyH:'Isulat ang chords sa linya sa itaas ng mga salita, ang bawat chord ay nasa tapat mismo ng pantig kung saan ito tinutugtog. Isulat ang pangalan ng bahagi sa sariling linya: Verse 1, Chorus, Bridge. Puwedeng i-paste nang diretso ang song na nasa itaas ng mga salita ang chords.',
  preview:'Preview',save:'I-save',saveNext:'I-save at susunod',cancel:'Kanselahin',section:'Section',insChord:'Chord',fixChords:'Ilipat ang chords mula sa linya sa itaas',transpAll:'Palitan ang key ng chords',
  attach:'Mag-attach ng PDF',replacePdf:'Palitan ang PDF',removePdf:'Alisin ang PDF',newSet:'Bagong lineup',noSets:'Wala pang lineup. Gumawa para sa Linggo o sa susunod na cell group.',
  setName:'Pangalan ng lineup',date:'Petsa',addSongs:'Magdagdag ng songs',play:'Simulan ang worship',share:'Ipadala sa grupo',copyText:'Kopyahin bilang text para sa Messenger',moveUp:'Itaas',moveDown:'Ibaba',remove:'Alisin',
@@ -128,6 +129,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  terms:'Terms of Use',termsAgree:'Sa paggamit ng Awitan, sumasang-ayon ang church ninyo sa',termsResp:'Kayo ang magpapasya kung anong songs ang idadagdag at ishe-share, at responsibilidad ng church ninyo na may karapatan kayong gamitin ang mga ito.',
  report:'Mag-report ng problema',reportT:'Mag-report ng problema sa song na ito',reportP:'Sabihin sa amin kung ano ang mali. Puwedeng ipatanggal ng copyright owner ang song o link.',rReason:'Dahilan',rCopy:'Ako ang may copyright at gusto kong ipatanggal ito',rWrong:'Mali ang lyrics o chords',rOther:'Iba pa',rDetails:'Detalye',rContact:'Email o phone mo (optional, para makasagot kami)',rSend:'Ipadala ang report',rSent:'Salamat. Naipadala na ang report mo.',
  reportsT:'Reports',noReports:'Walang report.',rmLib:'Alisin sa library',offLink:'Patayin ang link na ito',rDone:'Tapos na',openIt:'Buksan',
+ styleAbove:'Chords sa itaas ng mga salita',styleBr:'Chords sa loob ng [ ]',bodyHB:'Ilagay ang bawat chord sa loob ng [ ] bago ang pantig: [G]Amazing [C]grace. Isulat ang pangalan ng bahagi sa sariling linya: Verse 1, Chorus, Bridge.',
  mode:'Mode',simple:'Simple',full2:'Full',simpleD:'Ang buttons lang na kailangan ng karamihan. Para sa pastors at cell group leaders.',fullD:'Lahat ng tools: capo, columns, chord diagrams, ayos ng song, auto-scroll at iba pa. Para sa musicians.',moreTools:'Iba pang tools',lessTools:'Mas kaunting tools',moreDetails:'Iba pang detalye (capo, tempo, tags, ayos ng song, CCLI)',moreWays:'Iba pang paraan (Google Docs, Google Sheets, backup)',setupGuide:'Setup guide',switchFull:'Lumipat sa Full mode',switchSimple:'Lumipat sa Simple mode',
  wzSkip:'Laktawan',wzNext:'Susunod',wzBack:'Bumalik',wzStart:'Simulang gamitin ang Awitan',
  wz0T:'Welcome sa Awitan',wz0P:'Lyrics at chords para sa worship team at cell group ninyo. Libre, walang sign-up, gumagana kahit walang internet. Piliin ang wika.',
@@ -313,7 +315,7 @@ function setupWizard(){
 }
 /* ---------------- settings ---------------- */
 const PKEY='songs-prefs';
-let P={mode:'simple',size:20,cols:'auto',chords:true,nums:false,compact:false,diag:false,inst:'guitar',theme:'sys',font:'sans',chordColor:'#b5501b',welcome:true,speed:30,fit:false,sort:'title'};
+let P={chordStyle:'above',mode:'simple',size:20,cols:'auto',chords:true,nums:false,compact:false,diag:false,inst:'guitar',theme:'sys',font:'sans',chordColor:'#b5501b',welcome:true,speed:30,fit:false,sort:'title'};
 try{Object.assign(P,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
 function applyTheme(){const r=document.documentElement;r.dataset.theme=P.theme==='sys'?'':P.theme;r.style.setProperty('--chord',P.chordColor);r.dataset.font=P.font}
@@ -620,6 +622,7 @@ function sheetHTML(s,st,capo,opts={}){
 }
 function colsClass(){return P.cols==='auto'?'cauto':'c'+P.cols}
 let TOOLSOPEN=false;
+const above=()=>P.chordStyle!=='brackets'||simple();
 const simple=()=>P.mode==='simple';
 function toolsHTML(s,st,capo){
   const k=s.key?C.transposeKey(s.key,st):(st?(st>0?'+':'')+st:'0');
@@ -776,11 +779,12 @@ function viewEdit(v,id){
         <div class="etools">
           <select id="secins" aria-label="${T('section')}"><option value="">+ ${T('section')}</option>${Object.values(T('sec')).map(x=>`<option>${x}</option>`).join('')}</select>
           <select id="chins" aria-label="${T('insChord')}"${simple()?' hidden':''}></select>
-          <button type="button" class="btn sm ghost" data-act="fix">${T('fixChords')}</button>
+          ${simple()?'':`<select id="cstyle" aria-label="${T('styleAbove')}"><option value="above"${above()?' selected':''}>${T('styleAbove')}</option><option value="brackets"${above()?'':' selected'}>${T('styleBr')}</option></select>`}
+          <button type="button" class="btn sm ghost" data-act="fix"${above()?' hidden':''}>${T('fixChords')}</button>
           <span class="grp sm"${simple()?' hidden':''}>${T('transpAll')} <button type="button" class="ib" data-act="tb" data-d="-1">−</button><button type="button" class="ib" data-act="tb" data-d="1">+</button></span>
         </div>
-        <textarea name="body" id="body" spellcheck="false" rows="20">${esc(s.body||'')}</textarea>
-        <p class="hint">${T('bodyH')}</p>
+        <textarea name="body" id="body" spellcheck="false" rows="20" wrap="off" autocapitalize="off" autocomplete="off">${esc(above()?C.toChordsAbove(s.body||''):(s.body||''))}</textarea>
+        <p class="hint" id="bhint">${above()?T('bodyH'):T('bodyHB')}</p>
         <label>${T('notes')}<textarea name="notes" rows="3">${esc(s.notes||'')}</textarea></label>
         <div class="pdfrow" id="pdfrow"></div>
       </div>
@@ -789,12 +793,13 @@ function viewEdit(v,id){
     ${isNew?'':`<p><button type="button" class="btn ghost sm danger" data-act="del">${T('del')}</button></p>`}
   </form>`;
   const f=$('#ef'),body=$('#body');
-  const cur=()=>({...s,title:f.title.value,artist:f.artist.value,key:f.key.value,capo:+f.capo.value||0,tempo:f.tempo.value,time:f.time.value,body:body.value,notes:f.notes.value});
+  const toCP=()=>above()?C.toChordPro(body.value):body.value;
+  const cur=()=>({...s,title:f.title.value,artist:f.artist.value,key:f.key.value,capo:+f.capo.value||0,tempo:f.tempo.value,time:f.time.value,body:toCP(),notes:f.notes.value});
   const prev=()=>{if(!document.body.contains(f))return;const c=cur();c.flow=f.flow.value;$('#pv').innerHTML=sheetHTML(c,0,0,{noMeta:true});
-    const L=C.sectionList(body.value);$('#fchips').innerHTML=L.length>1?`<span class="hint">${T('flowH')}</span> `+L.map(x=>`<button type="button" class="tg" data-addsec="${esc(C.abbr(x.key))}" title="${esc(x.label)}">${esc(C.abbr(x.key))}</button>`).join(' '):''};
-  const chordOpts=()=>{if(!document.body.contains(f))return;const k=f.key.value||C.guessKey(body.value)||'C';const minor=C.isMinorKey(k);const r=C.keyRoot(k);
+    const L=C.sectionList(toCP());$('#fchips').innerHTML=L.length>1?`<span class="hint">${T('flowH')}</span> `+L.map(x=>`<button type="button" class="tg" data-addsec="${esc(C.abbr(x.key))}" title="${esc(x.label)}">${esc(C.abbr(x.key))}</button>`).join(' '):''};
+  const chordOpts=()=>{if(!document.body.contains(f))return;const cp=toCP();const k=f.key.value||C.guessKey(cp)||'C';const minor=C.isMinorKey(k);const r=C.keyRoot(k);
     const deg=minor?[[0,'m'],[2,'dim'],[3,''],[5,'m'],[7,'m'],[7,''],[8,''],[10,'']]:[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[11,'dim'],[0,'/E']];
-    const fl=C.useFlats(k);const used=C.chordsIn(body.value);
+    const fl=C.useFlats(k);const used=C.chordsIn(cp);
     const list=[...new Set([...deg.map(([n,q])=>q==='/E'?C.transposeChord(r+'/'+C.transposeChord(r,4,fl),0,fl):C.transposeChord(r,n,fl)+q),...used])];
     $('#chins').innerHTML=`<option value="">+ ${T('insChord')}</option>`+list.map(c=>`<option>${esc(c)}</option>`).join('')};
   const pdfRow=()=>{const has=(s.file&&!removePdf)||pendingFile;const nm=pendingFile?pendingFile.name:(s.file&&D.files[s.file]?D.files[s.file].name:'');
@@ -804,13 +809,16 @@ function viewEdit(v,id){
   prev();chordOpts();pdfRow();
   body.addEventListener('input',debounce(()=>{prev();chordOpts()},250));
   f.addEventListener('input',e=>{if(e.target!==body)prev()});
-  body.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text');if(!t||!t.split('\n').some(C.isChordLine))return;e.preventDefault();ins(C.toChordPro(t));toast(T('fixChords')+' ✓')});
+  body.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text');if(!t)return;
+    if(above()){/* chords already above the words: paste as it is; [bracket] chords are moved above */ if(/\[[A-G][^\]\s]{0,9}\]/.test(t)&&!t.split('\n').some(C.isChordLine)){e.preventDefault();ins(C.toChordsAbove(t))}return}
+    if(!t.split('\n').some(C.isChordLine))return;e.preventDefault();ins(C.toChordPro(t));toast(T('fixChords')+' ✓')});
+  if($('#cstyle'))$('#cstyle').onchange=e=>{const cp=toCP();P.chordStyle=e.target.value;saveP();body.value=above()?C.toChordsAbove(cp):cp;$('#bhint').textContent=above()?T('bodyH'):T('bodyHB');f.querySelector('[data-act=fix]').hidden=above();prev()};
   $('#secins').onchange=e=>{if(!e.target.value)return;const a=body.selectionStart;const pre=body.value.slice(0,a);ins((pre&&!pre.endsWith('\n\n')?(pre.endsWith('\n')?'\n':'\n\n'):'')+e.target.value+':\n');e.target.value=''};
-  $('#chins').onchange=e=>{if(!e.target.value)return;ins('['+e.target.value+']');e.target.value=''};
+  $('#chins').onchange=e=>{if(!e.target.value)return;ins(above()?e.target.value+' ':'['+e.target.value+']');e.target.value=''};
   f.addEventListener('click',async e=>{const ad=e.target.closest('[data-addsec]');if(ad){f.flow.value=(f.flow.value.trim()+' '+ad.dataset.addsec).trim();prev();return}
     const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
     if(a==='fix'){body.value=C.toChordPro(body.value);prev();chordOpts()}
-    if(a==='tb'){const d=+b.dataset.d;const nk=f.key.value?C.transposeKey(f.key.value,d):'';if(nk){if(![...f.key.options].some(o=>o.value===nk))f.key.add(new Option(nk,nk));f.key.value=nk}body.value=transposeBody(body.value,d,nk?C.useFlats(nk):d<0);prev();chordOpts()}
+    if(a==='tb'){const d=+b.dataset.d;const nk=f.key.value?C.transposeKey(f.key.value,d):'';if(nk){if(![...f.key.options].some(o=>o.value===nk))f.key.add(new Option(nk,nk));f.key.value=nk}{const t=transposeBody(toCP(),d,nk?C.useFlats(nk):d<0);body.value=above()?C.toChordsAbove(t):t}prev();chordOpts()}
     if(a==='rmpdf'){pendingFile=null;removePdf=true;pdfRow()}
     if(a==='cancel'&&draft){e.preventDefault();IMPQ.shift();go(IMPQ.length?'#/edit/draft?'+now():'#/import')}
     if(a==='del'){if(await ask(T('delQ',s.title))){removeItem('song',id);go('#/songs')}}});
