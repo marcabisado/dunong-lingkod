@@ -14,11 +14,11 @@ U=lambda t:f'<span class="ui">{t}</span>'
 
 def links(EN):
     if EN:
-        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
+        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/install-apps/','How to install the apps'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
            ('/guides/en/awitan-faq/','Awitan FAQ'),('/guides/en/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/en/pangaral-faq/','Pangaral FAQ'),
            ('/guides/en/awitan-team-setup/','Start a Team in Awitan'),('/guides/en/awitan-presenter/','Lyrics on the TV, live from the lineup'),('/guides/en/sermon-verse-slides/','Bible verse slides for the Sunday service')]
         return '<aside class="series" aria-label="Guides"><b>📦 Worship Service Suite guides</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
-    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
+    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/install-apps/','Paano i-install ang apps'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
        ('/guides/awitan-faq/','Awitan FAQ'),('/guides/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/pangaral-faq/','Pangaral FAQ'),
        ('/guides/awitan-team-setup/','Paano gumawa ng Team sa Awitan'),('/guides/awitan-presenter/','Lyrics sa TV, live mula sa lineup'),('/guides/sermon-verse-slides/','Bible verse slides para sa Sunday service')]
     return '<aside class="series" aria-label="Mga gabay"><b>📦 Gabay sa Worship Service Suite</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
@@ -154,12 +154,14 @@ INTRO_FAQ_EN=[
  ('Which app should we open first?','Awitan. It makes the team link that joins the three apps. Awitan Presenter and Pangaral use that same team, so set up the team in Awitan before connecting the others.'),
  ('Do we have to use all three apps?','No. Each app works on its own. A cell group with only phones needs only Awitan. A church that only wants verse slides can use Pangaral by itself. Use all three when you want one lineup for the whole service.'),
  ('Do the apps cost anything or need an account?','No. They are free, with no sign-up, no email and no password. Please keep the “Made by Dunong” credit and do not sell them.'),
+ ('Can we install the apps on our phones and the church laptop?','Yes, straight from the browser, with no app store. Open the app in Chrome or Safari (not inside Messenger) and choose Install or Add to Home Screen. See <a href="/guides/en/install-apps/">How to install the apps</a>.'),
  ('What if we don’t have internet at church?','Each app keeps working offline on a device where it was opened once with internet. Changes made offline sync when the internet comes back. Live updates between devices and phones following the TV need internet.'),
 ]
 INTRO_FAQ_FIL=[
  ('Aling app ang unang bubuksan?','Ang Awitan. Ito ang gumagawa ng team link na nagdudugtong sa tatlong app. Iisang team ang gamit ng Awitan Presenter at Pangaral, kaya i-setup muna ang team sa Awitan bago ikabit ang dalawa.'),
  ('Kailangan bang gamitin ang tatlong app?','Hindi. Gumagana ang bawat app kahit mag-isa. Awitan lang ang kailangan ng cell group na phones lang ang gamit. Puwedeng Pangaral lang ang gamitin ng church na verse slides lang ang kailangan. Gamitin ang tatlo kapag gusto ninyo ng iisang lineup para sa buong service.'),
  ('May bayad ba o kailangan ng account?','Wala. Libre sila, walang sign-up, walang email at walang password. Huwag lang alisin ang “Made by Dunong” at huwag silang ibenta.'),
+ ('Puwede bang i-install ang apps sa phones at sa laptop ng church?','Oo, diretso sa browser, walang app store. Buksan ang app sa Chrome o Safari (hindi sa loob ng Messenger) at piliin ang Install o Add to Home Screen. Tingnan ang <a href="/guides/install-apps/">Paano i-install ang apps</a>.'),
  ('Paano kung walang internet sa church?','Gumagana offline ang bawat app sa device na nabuksan na ito nang may internet. Magsi-sync ang changes na ginawa offline pagbalik ng internet. Kailangan ng internet ang live updates sa pagitan ng devices at ang pagsunod ng phones sa TV.'),
 ]
 page('worship-service-suite',
@@ -404,6 +406,164 @@ page('which-app',
  'Guide · Worship Service Suite · Version '+VERSION,
  [(ie,te) for ie,ifl,te,tf,rows in WA]+[('people','Who opens which app'),('faq','FAQ')],
  wa_body(True),WA_FAQ_EN,lang='en',ser=cta(True))
+
+
+# ======================= Install the apps =======================
+APPL='<ul class="chk"><li><b>Awitan</b>: <a href="/songs/">agapay.dunong.org/songs/</a></li><li><b>Awitan Presenter</b>: <a href="/presenter/">agapay.dunong.org/presenter/</a></li><li><b>Pangaral</b>: <a href="/sermon-slides/">agapay.dunong.org/sermon-slides/</a></li></ul>'
+INST_EN=f'''<p>Awitan, Awitan Presenter and Pangaral are web apps. You install them straight from the browser, with no Play Store, no App Store and no account. Once installed, each one gets its own icon, opens full screen like any app, starts faster and keeps working without internet.</p>
+<div class="tip"><b>Before you start:</b> open the app in <b>Chrome</b> (Android, Windows, Mac) or <b>Safari</b> (iPhone, iPad), with internet, and wait for the page to finish loading. Not inside Messenger or Facebook: <a href="#messenger">see why</a>.</div>
+<p>Each app installs on its own, so you can have one, two or all three icons:</p>
+{APPL}
+<h2 id="android">Android phone or tablet</h2>
+<ol class="steps">
+<li>Open the app’s link in <b>Chrome</b>.</li>
+<li>If a bar or pop-up says <span class="ui">Install app</span>, tap it. If not, tap <span class="ui">⋮</span> at the top right, then <span class="ui">Add to home screen</span> › <span class="ui">Install</span>.</li>
+<li>The icon appears on the home screen and in the app drawer. Open the app from there from now on.</li>
+</ol>
+<p class="note">In <b>Samsung Internet</b>, tap <span class="ui">☰</span> › <span class="ui">Add page to</span> › <span class="ui">Home screen</span>.</p>
+<h2 id="iphone">iPhone or iPad</h2>
+<ol class="steps">
+<li>Open the app’s link in <b>Safari</b>.</li>
+<li>Tap the Share button <span class="ui">⬆︎</span>. On iOS 26, it may be inside the <span class="ui">⋯</span> menu next to the address bar.</li>
+<li>Scroll down and tap <span class="ui">Add to Home Screen</span>. Keep <span class="ui">Open as Web App</span> turned on, then tap <span class="ui">Add</span>.</li>
+</ol>
+<div class="tip"><b>Important on iPhone and iPad:</b> an app on the home screen keeps its own storage, separate from Safari. So after installing, <b>open the app from its icon and join your team again</b>:
+<ul>
+<li><b>Awitan:</b> Team tab › <span class="ui">Join a team</span> › paste the team link.</li>
+<li><b>Awitan Presenter:</b> the library list at the top left › <span class="ui">+ Add a team library…</span> › paste the team link.</li>
+<li><b>Pangaral:</b> <span class="ui">Send to Awitan Presenter</span> › paste the team link under <i>Or paste the team link here</i>.</li>
+</ul>Songs you kept only in Safari (not in a team) stay in Safari. Put them in the team first, or back them up and restore them in the app.</div>
+<p class="note">Chrome on iPhone can also add to the home screen: tap <span class="ui">Share</span> › <span class="ui">Add to Home Screen</span>.</p>
+<h2 id="computer">Windows, Mac or Chromebook (the church laptop)</h2>
+<p>Installing the <b>Presenter</b> on the laptop connected to the TV is the most useful: it opens in its own window, without tabs and the address bar, and the TV screen still opens as a second window.</p>
+<ol class="steps">
+<li><b>Chrome:</b> click the install icon at the right end of the address bar. Or click <span class="ui">⋮</span> › <span class="ui">Cast, save, and share</span> › <span class="ui">Install page as app</span>.</li>
+<li><b>Microsoft Edge:</b> click <span class="ui">⋯</span> › <span class="ui">Apps</span> › <span class="ui">Install this site as an app</span>.</li>
+<li><b>Safari on a Mac:</b> <span class="ui">File</span> › <span class="ui">Add to Dock</span>.</li>
+</ol>
+<p>The app appears in the Start menu or Applications folder. Right-click its icon on the taskbar or Dock to keep it there.</p>
+<h2 id="messenger">Links sent through Messenger or Facebook</h2>
+<p>When you tap a link in Messenger, Facebook, Instagram or similar apps, it opens in <b>that app’s own small browser</b>, not in Chrome or Safari. The apps still work there for a quick look, but:</p>
+<ul>
+<li>you <b>cannot install</b> from inside Messenger or Facebook;</li>
+<li>a <b>team link opened there is saved only inside Messenger</b>, so Chrome, Safari and the installed app will not have your team;</li>
+<li>downloads such as PowerPoint and PDF from Pangaral may not save.</li>
+</ul>
+<p>Open the link in your phone’s browser first:</p>
+<ol class="steps">
+<li>Tap the link in Messenger.</li>
+<li>Tap <span class="ui">⋮</span> (Android) or <span class="ui">⋯</span> (iPhone) at the top of the page that opens.</li>
+<li>Choose <span class="ui">Open in browser</span>, <span class="ui">Open in Chrome</span> or <span class="ui">Open in Safari</span>. Then install as above.</li>
+</ol>
+<p class="note">No such button? Long-press the link in Messenger, choose <span class="ui">Copy</span>, open Chrome or Safari, and paste it in the address bar. Awitan and Pangaral show a reminder at the bottom of the screen when they are opened inside Messenger or Facebook, with a <span class="ui">Copy link</span> button.</p>
+<div class="tip"><b>When you send a team link to your worship team,</b> add one line: “Open this in Chrome or Safari, not in Messenger.”</div>
+<h2 id="update">Updates</h2>
+<p>The apps update themselves. When a new version comes out, it is used the next time the app is opened with internet. If something still looks old, close the app completely and open it again. On a computer, Chrome may show <span class="ui">App update available</span> at the top right of the app window: click it to update the name or icon.</p>
+<h2 id="remove">Removing an app</h2>
+<p>Long-press the icon and choose <span class="ui">Uninstall</span>, <span class="ui">Remove</span> or <span class="ui">Delete</span>. On a computer, open the app, click <span class="ui">⋮</span> at the top right and choose <span class="ui">Uninstall</span>, and leave “Also delete data” unticked unless you really mean it. Songs and lineups in a team stay safe on the team server; songs kept only on that device can be lost, so back them up first.</p>
+'''
+INST_FIL=f'''<p>Web apps ang Awitan, Awitan Presenter at Pangaral. Diretso silang ini-install mula sa browser, walang Play Store, walang App Store at walang account. Kapag na-install na, may sariling icon ang bawat isa, bumubukas nang full screen gaya ng ibang apps, mas mabilis magbukas at gumagana kahit walang internet.</p>
+<div class="tip"><b>Bago magsimula:</b> buksan ang app sa <b>Chrome</b> (Android, Windows, Mac) o <b>Safari</b> (iPhone, iPad), habang may internet, at hintaying matapos mag-load ang page. Hindi sa loob ng Messenger o Facebook: <a href="#messenger">alamin kung bakit</a>.</div>
+<p>Hiwalay na ini-install ang bawat app, kaya puwedeng isa, dalawa o tatlong icon ang ilagay:</p>
+{APPL}
+<h2 id="android">Android phone o tablet</h2>
+<ol class="steps">
+<li>Buksan ang link ng app sa <b>Chrome</b>.</li>
+<li>Kung may bar o pop-up na <span class="ui">Install app</span>, i-tap ito. Kung wala, i-tap ang <span class="ui">⋮</span> sa kanang itaas, tapos <span class="ui">Add to home screen</span> › <span class="ui">Install</span>.</li>
+<li>Lalabas ang icon sa home screen at sa app drawer. Doon na buksan ang app mula ngayon.</li>
+</ol>
+<p class="note">Sa <b>Samsung Internet</b>, i-tap ang <span class="ui">☰</span> › <span class="ui">Add page to</span> › <span class="ui">Home screen</span>.</p>
+<h2 id="iphone">iPhone o iPad</h2>
+<ol class="steps">
+<li>Buksan ang link ng app sa <b>Safari</b>.</li>
+<li>I-tap ang Share button <span class="ui">⬆︎</span>. Sa iOS 26, puwedeng nasa loob ito ng <span class="ui">⋯</span> menu sa tabi ng address bar.</li>
+<li>Mag-scroll pababa at i-tap ang <span class="ui">Add to Home Screen</span>. Iwanang naka-on ang <span class="ui">Open as Web App</span>, tapos i-tap ang <span class="ui">Add</span>.</li>
+</ol>
+<div class="tip"><b>Mahalaga sa iPhone at iPad:</b> may sariling storage ang app sa home screen, hiwalay sa Safari. Kaya pagkatapos mag-install, <b>buksan ang app mula sa icon nito at sumali ulit sa team</b>:
+<ul>
+<li><b>Awitan:</b> Team tab › <span class="ui">Sumali sa team</span> › i-paste ang team link.</li>
+<li><b>Awitan Presenter:</b> listahan ng library sa kaliwang itaas › <span class="ui">+ Magdagdag ng team library…</span> › i-paste ang team link.</li>
+<li><b>Pangaral:</b> <span class="ui">Ipadala sa Awitan Presenter</span> › i-paste ang team link sa <i>O i-paste dito ang team link</i>.</li>
+</ul>Mananatili sa Safari ang songs na sa Safari lang naka-save (wala sa team). Ilagay muna ang mga ito sa team, o i-backup at i-restore sa app.</div>
+<p class="note">Kaya rin ng Chrome sa iPhone na magdagdag sa home screen: i-tap ang <span class="ui">Share</span> › <span class="ui">Add to Home Screen</span>.</p>
+<h2 id="computer">Windows, Mac o Chromebook (laptop ng church)</h2>
+<p>Pinakakapaki-pakinabang na i-install ang <b>Presenter</b> sa laptop na nakakabit sa TV: bumubukas ito sa sariling window, walang tabs at address bar, at bumubukas pa rin ang TV screen bilang pangalawang window.</p>
+<ol class="steps">
+<li><b>Chrome:</b> i-click ang install icon sa dulong kanan ng address bar. O i-click ang <span class="ui">⋮</span> › <span class="ui">Cast, save, and share</span> › <span class="ui">Install page as app</span>.</li>
+<li><b>Microsoft Edge:</b> i-click ang <span class="ui">⋯</span> › <span class="ui">Apps</span> › <span class="ui">Install this site as an app</span>.</li>
+<li><b>Safari sa Mac:</b> <span class="ui">File</span> › <span class="ui">Add to Dock</span>.</li>
+</ol>
+<p>Lalabas ang app sa Start menu o sa Applications folder. I-right-click ang icon nito sa taskbar o Dock para manatili ito roon.</p>
+<h2 id="messenger">Links na ipinadala sa Messenger o Facebook</h2>
+<p>Kapag nag-tap ka ng link sa Messenger, Facebook, Instagram o katulad na apps, bumubukas ito sa <b>sariling maliit na browser ng app na iyon</b>, hindi sa Chrome o Safari. Gumagana pa rin doon ang apps para sa mabilisang tingin, pero:</p>
+<ul>
+<li><b>hindi ka makakapag-install</b> mula sa loob ng Messenger o Facebook;</li>
+<li><b>sa loob lang ng Messenger mase-save ang team link na binuksan doon</b>, kaya hindi makikita ng Chrome, Safari at ng naka-install na app ang team ninyo;</li>
+<li>puwedeng hindi ma-save ang downloads gaya ng PowerPoint at PDF mula sa Pangaral.</li>
+</ul>
+<p>Buksan muna ang link sa browser ng phone:</p>
+<ol class="steps">
+<li>I-tap ang link sa Messenger.</li>
+<li>I-tap ang <span class="ui">⋮</span> (Android) o <span class="ui">⋯</span> (iPhone) sa itaas ng page na bumukas.</li>
+<li>Piliin ang <span class="ui">Open in browser</span>, <span class="ui">Open in Chrome</span> o <span class="ui">Open in Safari</span>. Tapos mag-install gaya ng nasa itaas.</li>
+</ol>
+<p class="note">Walang ganoong button? I-long-press ang link sa Messenger, piliin ang <span class="ui">Copy</span>, buksan ang Chrome o Safari, at i-paste sa address bar. Nagpapakita ang Awitan at Pangaral ng paalala sa ibaba ng screen kapag binuksan sila sa loob ng Messenger o Facebook, may <span class="ui">Kopyahin ang link</span> button.</p>
+<div class="tip"><b>Kapag nagpadala ka ng team link sa worship team,</b> magdagdag ng isang linya: “Buksan ito sa Chrome o Safari, hindi sa Messenger.”</div>
+<h2 id="update">Updates</h2>
+<p>Kusang nag-a-update ang apps. Kapag may bagong version, gagamitin ito sa susunod na pagbukas ng app habang may internet. Kung luma pa rin ang itsura, isara nang tuluyan ang app at buksan ulit. Sa computer, puwedeng magpakita ang Chrome ng <span class="ui">App update available</span> sa kanang itaas ng window ng app: i-click ito para ma-update ang pangalan o icon.</p>
+<h2 id="remove">Pag-alis ng app</h2>
+<p>I-long-press ang icon at piliin ang <span class="ui">Uninstall</span>, <span class="ui">Remove</span> o <span class="ui">Delete</span>. Sa computer, buksan ang app, i-click ang <span class="ui">⋮</span> sa kanang itaas at piliin ang <span class="ui">Uninstall</span>, at huwag i-tsek ang “Also delete data” maliban kung sigurado ka. Ligtas sa team server ang songs at lineups na nasa team; puwedeng mawala ang songs na sa device lang naka-save, kaya i-backup muna.</p>
+'''
+IF_EN=[
+ ('Installing','fix-install',[
+  ('There is no Install or Add to Home Screen option.','Check three things. 1) You are in Chrome or Safari, not inside Messenger or Facebook (see <a href="#messenger">above</a>). 2) You are not in a private or incognito tab. 3) The page finished loading with internet. If the app is already installed, the browser may hide the option: look for the icon on your home screen or app list.'),
+  ('The install icon still shows a star instead of the app’s icon.','Your phone kept an old copy. Open the app’s page in Chrome, close the tab, and open it again. If the star stays, clear the site’s data in Chrome (⋮ › tap the icon next to the address › Site settings › Delete data). If the app is already installed with the star, remove it and install it again. Back up songs that are not in a team first.'),
+  ('I installed it, but it opens in the browser with the address bar.','On iPhone, “Open as Web App” was turned off: remove the icon and add it again with the switch on. On a computer, you may have made a shortcut instead of installing: use “Install page as app” (Chrome) or “Install this site as an app” (Edge).'),
+  ('Can I install it from the Play Store or App Store?','No, and you do not need to. The apps install from the browser and are always the newest version.')]),
+ ('Team and songs','fix-team',[
+  ('After installing, my team or songs are missing.','On iPhone and iPad, the installed app has its own storage, separate from Safari: open the app and join with the team link again (see <a href="#iphone">iPhone or iPad</a>). If you first opened the team link inside Messenger, the team was saved only in Messenger: open the team link in Chrome or Safari. Ask your team’s editor for the link, or copy it from the Team tab on another device.'),
+  ('Pangaral says this device has not joined a worship team.','Paste the team link right there under “Or paste the team link here”, or open the team link in Awitan once on the same browser. On an installed iPhone app, pasting is the only way.'),
+  ('I opened the team link and now there are two teams.','You made a new team instead of joining. In Awitan, use the team link from the person who made the first team, and remove the extra team from this device in Team › Remove or delete.')]),
+ ('Offline, updates and screens','fix-other',[
+  ('It does not work without internet.','Each app has to be opened once with internet on that device so it can save itself. After that it opens offline. Live updates between devices, phones following the leader and the OBS livestream link still need internet.'),
+  ('I see an old version, or a change from the team does not show.','Close the app completely (swipe it away) and open it again with internet. On a computer, press Ctrl + Shift + R (Cmd + Shift + R on a Mac) in the browser.'),
+  ('The Presenter’s TV window does not open.','The browser blocked the pop-up. Click the blocked pop-up icon at the right of the address bar and allow pop-ups for agapay.dunong.org. When Chrome or Edge asks to “manage windows on all your displays”, click Allow so the TV window can go straight to the TV.'),
+  ('The TV window opens on the laptop screen, not on the TV.','Set the displays to Extend: on Windows press Windows key + P › Extend; on a Mac open Displays and turn off mirroring. Then drag the window to the TV and click it to fill the screen.'),
+  ('Pangaral’s PowerPoint or PDF download does nothing.','You are probably inside Messenger or Facebook. Open Pangaral in Chrome or Safari, then download again.'),
+  ('Members’ phones do not follow the TV or the leader.','Check that the phones have internet, that they opened the lineup link (not a screenshot), and that “Follow the leader” is on. In the Presenter, 📱 Phones must be on; in Awitan, the leader taps 📡 Lead group.')])]
+IF_FIL=[
+ ('Pag-install','fix-install',[
+  ('Walang Install o Add to Home Screen.','Tingnan ang tatlong bagay. 1) Nasa Chrome o Safari ka, hindi sa loob ng Messenger o Facebook (tingnan sa <a href="#messenger">itaas</a>). 2) Hindi ka nasa private o incognito tab. 3) Natapos mag-load ang page habang may internet. Kung naka-install na ang app, puwedeng itago ng browser ang option: hanapin ang icon sa home screen o sa listahan ng apps.'),
+  ('Star pa rin ang icon sa install sa halip na icon ng app.','May lumang kopya ang phone mo. Buksan ang page ng app sa Chrome, isara ang tab, at buksan ulit. Kung star pa rin, i-clear ang data ng site sa Chrome (⋮ › i-tap ang icon sa tabi ng address › Site settings › Delete data). Kung naka-install na ito na may star, alisin ito at i-install ulit. I-backup muna ang songs na wala sa team.'),
+  ('Na-install ko na, pero bumubukas sa browser na may address bar.','Sa iPhone, naka-off ang “Open as Web App”: alisin ang icon at idagdag ulit nang naka-on ang switch. Sa computer, baka shortcut ang nagawa sa halip na install: gamitin ang “Install page as app” (Chrome) o “Install this site as an app” (Edge).'),
+  ('Puwede bang i-install mula sa Play Store o App Store?','Hindi, at hindi na kailangan. Sa browser ini-install ang apps at laging pinakabagong version ang gamit.')]),
+ ('Team at songs','fix-team',[
+  ('Pagkatapos mag-install, nawala ang team o songs ko.','Sa iPhone at iPad, may sariling storage ang naka-install na app, hiwalay sa Safari: buksan ang app at sumali ulit gamit ang team link (tingnan ang <a href="#iphone">iPhone o iPad</a>). Kung sa loob ng Messenger mo unang binuksan ang team link, sa Messenger lang na-save ang team: buksan ang team link sa Chrome o Safari. Hingin ang link sa editor ng team, o kopyahin ito sa Team tab ng ibang device.'),
+  ('Sinasabi ng Pangaral na hindi pa sumasali sa worship team ang device na ito.','I-paste ang team link doon mismo sa “O i-paste dito ang team link”, o buksan nang isang beses ang team link sa Awitan sa parehong browser. Sa naka-install na app sa iPhone, pag-paste lang ang paraan.'),
+  ('Binuksan ko ang team link at dalawa na ang team.','Gumawa ka ng bagong team sa halip na sumali. Sa Awitan, gamitin ang team link mula sa taong gumawa ng unang team, at alisin ang sobrang team sa device na ito sa Team › Alisin o burahin.')]),
+ ('Offline, updates at screens','fix-other',[
+  ('Hindi gumagana kapag walang internet.','Kailangang mabuksan nang isang beses habang may internet ang bawat app sa device na iyon para ma-save nito ang sarili. Pagkatapos, bubukas na ito offline. Kailangan pa rin ng internet ang live updates sa pagitan ng devices, ang pagsunod ng phones sa leader at ang OBS livestream link.'),
+  ('Luma ang version na nakikita ko, o hindi lumalabas ang change mula sa team.','Isara nang tuluyan ang app (i-swipe palayo) at buksan ulit habang may internet. Sa computer, pindutin ang Ctrl + Shift + R (Cmd + Shift + R sa Mac) sa browser.'),
+  ('Hindi bumubukas ang TV window ng Presenter.','Hinarangan ng browser ang pop-up. I-click ang icon ng blocked pop-up sa kanan ng address bar at payagan ang pop-ups para sa agapay.dunong.org. Kapag nagtanong ang Chrome o Edge kung puwedeng “manage windows on all your displays”, i-click ang Allow para diretsong mapunta sa TV ang TV window.'),
+  ('Sa screen ng laptop bumubukas ang TV window, hindi sa TV.','Gawing Extend ang displays: sa Windows pindutin ang Windows key + P › Extend; sa Mac buksan ang Displays at i-off ang mirroring. Tapos i-drag ang window sa TV at i-click para mapuno ang screen.'),
+  ('Walang nangyayari sa PowerPoint o PDF download ng Pangaral.','Malamang nasa loob ka ng Messenger o Facebook. Buksan ang Pangaral sa Chrome o Safari, tapos mag-download ulit.'),
+  ('Hindi sumusunod sa TV o sa leader ang phones ng members.','Tingnan kung may internet ang phones, kung binuksan nila ang lineup link (hindi screenshot), at kung naka-on ang “Follow the leader”. Sa Presenter, dapat naka-on ang 📱 Phones; sa Awitan, i-tap ng leader ang 📡 Lead group.')])]
+page('install-apps',
+ 'Paano I-install ang Awitan, Awitan Presenter at Pangaral sa Phone at Laptop · Gabay',
+ 'I-install ang Awitan, Awitan Presenter at Pangaral sa Android, iPhone, Windows, Mac o Chromebook nang walang Play Store. Paano buksan ang links mula sa Messenger, at ano ang gagawin kapag hindi gumagana.',
+ 'Paano i-install ang apps',
+ 'Sa Android, iPhone, Windows, Mac at Chromebook, walang Play Store at walang account. Kasama ang links mula sa Messenger at mga sagot kapag hindi gumagana.',
+ 'Gabay · Worship Service Suite · Version '+VERSION,
+ [('android','Android'),('iphone','iPhone o iPad'),('computer','Windows, Mac, Chromebook'),('messenger','Links mula sa Messenger'),('update','Updates'),('remove','Pag-alis'),('fix-install','Kapag ayaw mag-install'),('fix-team','Team at songs'),('fix-other','Offline, updates at screens')],
+ INST_FIL,IF_FIL,lang='fil',ser=cta(False))
+page('install-apps',
+ 'How to Install Awitan, Awitan Presenter and Pangaral on Phones and Laptops · Guide',
+ 'Install Awitan, Awitan Presenter and Pangaral on Android, iPhone, Windows, Mac or Chromebook with no app store. How to open links from Messenger, and what to do when something is not working.',
+ 'How to install the apps',
+ 'On Android, iPhone, Windows, Mac and Chromebook, with no app store and no account. Includes links from Messenger and answers for when something is not working.',
+ 'Guide · Worship Service Suite · Version '+VERSION,
+ [('android','Android'),('iphone','iPhone or iPad'),('computer','Windows, Mac, Chromebook'),('messenger','Links from Messenger'),('update','Updates'),('remove','Removing'),('fix-install','When it won’t install'),('fix-team','Team and songs'),('fix-other','Offline, updates and screens')],
+ INST_EN,IF_EN,lang='en',ser=cta(True))
 
 # ======================= 3. Awitan Presenter FAQ =======================
 P_EN=[

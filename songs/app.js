@@ -1738,4 +1738,22 @@ setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
   render();sync();checkCurator();
   if(!P.setupDone){if(/join=|add=|report=/.test(H0)){P.setupDone=1;P.welcome=false;saveP()}else setupWizard()}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/songs/sw.js',{scope:'/songs/'}).catch(()=>{});
+  inAppNote(H0);
 })();
+/* Opened inside Messenger, Facebook or another app's browser: it works, but it cannot be installed there,
+   and a team joined there is saved only inside that app. Show how to open it in the phone's browser. */
+function inAppNote(h0){
+  if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent||''))return;
+  try{if(sessionStorage.getItem('songs-iab-x'))return}catch(e){}
+  const tl=LANG==='tl',join=/join=/.test(h0||'');
+  const txt=join?(tl?'<b>Bumukas ang team link sa loob ng Messenger o Facebook.</b> Dito lang sa loob nila mase-save ang team. Buksan muna ito sa browser: i-tap ang ⋮ o ⋯ at piliin ang <b>Open in browser</b> (Chrome o Safari). O kopyahin ang link at i-paste sa browser.':'<b>This team link opened inside Messenger or Facebook.</b> The team would be saved only inside that app. Open it in your browser first: tap ⋮ or ⋯ and choose <b>Open in browser</b> (Chrome or Safari). Or copy the link and paste it in your browser.')
+    :(tl?'<b>Nasa loob ka ng Messenger o Facebook.</b> Gumagana ang Awitan dito, pero para ma-install ito at manatili ang songs at team, buksan ito sa browser: i-tap ang ⋮ o ⋯ at piliin ang <b>Open in browser</b>.':'<b>You are inside Messenger or Facebook.</b> Awitan works here, but to install it and keep your songs and team, open it in your browser: tap ⋮ or ⋯ and choose <b>Open in browser</b>.');
+  const d=document.createElement('div');d.className='iabnote';d.setAttribute('role','note');
+  d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#2b2414;color:#fff8e6;border-radius:14px;padding:12px 14px;font:15px/1.4 Outfit,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+  d.innerHTML='<div>'+txt+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><button type="button" data-k="copy" style="font:inherit;font-weight:700;background:#e3c786;color:#2b2414;border:0;border-radius:999px;padding:7px 14px">'+(tl?'Kopyahin ang link':'Copy link')+'</button><a href="'+(tl?'/guides/install-apps/#messenger':'/guides/en/install-apps/#messenger')+'" style="color:#e3c786;font-weight:700">'+(tl?'Paano? ›':'How? ›')+'</a><button type="button" data-k="x" aria-label="'+(tl?'Isara':'Close')+'" style="margin-left:auto;font:inherit;background:none;border:0;color:#fff8e6;font-size:20px;padding:2px 8px">✕</button></div>';
+  d.onclick=async e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+    if(k==='x'){d.remove();try{sessionStorage.setItem('songs-iab-x','1')}catch(x){}return}
+    const u=join?location.origin+location.pathname+'#'+String(h0).replace(/^#/,''):location.href.split('#')[0];
+    try{await navigator.clipboard.writeText(u);e.target.textContent=tl?'Nakopya na ✓':'Copied ✓'}catch(x){prompt(tl?'Kopyahin ang link:':'Copy the link:',u)}};
+  document.body.appendChild(d);
+}
