@@ -44,7 +44,7 @@ delGroup:'Delete group',delGroupQ:g=>'Delete the group “'+g+'”? Its link sto
 keysOld:'The team server needs the latest update for these links. In Cloudflare, paste the new worker.js (see tools/songs-api/README.md).',cardBtn:'Save the editor link (card)',cardT:'Save your editor link now',cardP:'This link controls your whole team: songs, lineups and every other link. Awitan has no accounts, so if it is lost it cannot be recovered. Save the card (a picture with the link and a QR code), print it or keep it in the church files, and do not post it publicly.',
 cardSaved:t=>'Editor link card saved '+t+'.',cardNot:'You have not saved the editor link yet. If it is lost, it cannot be recovered.',cardSkipQ:'You have not saved the editor link. If it is lost, no one can recover it. Continue anyway?',
 cardTitle:'Awitan editor link',cardKeep:'Keep this safe. Whoever has this link can change or delete all of the team’s songs and links. Do not post it publicly.',cardLost:'If this link is lost, it cannot be recovered. Keep this card with the church records.',cardHow:'To open the team on a new phone or computer, scan the QR code or open the link.',cardDate:'Saved',
-wzInvT:'Invite your singers and musicians',wzInvP:'Send them the worship team link. They can add and change songs and worship team lineups, but not team settings or links.',wzInvBtn:'Send the worship team link',join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
+wzInvT:'Invite your singers and musicians',wzInvP:'Send them the worship team link. They can add and change songs and worship team lineups, but not team settings or links.',wzInvBtn:'Send the worship team link',countSets:n=>n+' lineup'+(n===1?'':'s'),perShow:'Show',perAll:'All',pgPrev:'Previous',pgNext:'Next',pgOf:(a,b,n)=>a+'–'+b+' of '+n,join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
  copy:'Copy',copied:'Copied',shareBtn:'Share',qr:'QR code',bookT:'Song book link (read-only)',bookP:'All your songs, lyrics only by default, for the whole church. Nobody can change anything with it.',
  makeLink:'Make the link',setLinks:'Lineup links',noLinks:'No lineup links yet. Open a lineup and tap Share link.',revoke:'Stop this link',revokeQ:'Stop this link? People who have it will not see the songs anymore.',
  rekey:'Make a new team link',rekeyQ:'Make a new team link? The old link will stop working, so send the new one to your team.',leave:'Remove this team from this device',leaveQ:'Remove this team from this device? The songs stay with the team; open the team link again to get them back.',
@@ -127,7 +127,7 @@ delGroup:'Burahin ang grupo',delGroupQ:g=>'Burahin ang grupong “'+g+'”? Hind
 keysOld:'Kailangan ng pinakabagong update ng team server para sa links na ito. Sa Cloudflare, i-paste ang bagong worker.js (tingnan ang tools/songs-api/README.md).',cardBtn:'I-save ang editor link (card)',cardT:'I-save na ang editor link',cardP:'Kontrolado ng link na ito ang buong team: songs, lineups at lahat ng ibang link. Walang account ang Awitan, kaya kapag nawala ito, hindi na ito maibabalik. I-save ang card (larawan na may link at QR code), i-print o itago sa files ng church, at huwag i-post sa public.',
 cardSaved:t=>'Na-save ang editor link card '+t+'.',cardNot:'Hindi mo pa nase-save ang editor link. Kapag nawala ito, hindi na ito maibabalik.',cardSkipQ:'Hindi mo pa nase-save ang editor link. Kapag nawala ito, walang makakabawi nito. Ituloy pa rin?',
 cardTitle:'Awitan editor link',cardKeep:'Itago ito nang maingat. Kahit sino ang may hawak ng link na ito ay puwedeng magbago o magbura ng lahat ng songs at links ng team. Huwag itong i-post sa public.',cardLost:'Kapag nawala ang link na ito, hindi na ito maibabalik. Itago ang card na ito kasama ng records ng church.',cardHow:'Para buksan ang team sa bagong phone o computer, i-scan ang QR code o buksan ang link.',cardDate:'Na-save',
-wzInvT:'Imbitahan ang singers at musicians',wzInvP:'Ipadala sa kanila ang worship team link. Puwede silang magdagdag at magbago ng songs at worship team lineups, pero hindi ng team settings o links.',wzInvBtn:'Ipadala ang worship team link',join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
+wzInvT:'Imbitahan ang singers at musicians',wzInvP:'Ipadala sa kanila ang worship team link. Puwede silang magdagdag at magbago ng songs at worship team lineups, pero hindi ng team settings o links.',wzInvBtn:'Ipadala ang worship team link',countSets:n=>n+' lineup'+(n===1?'':'s'),perShow:'Ipakita',perAll:'Lahat',pgPrev:'Nakaraan',pgNext:'Susunod',pgOf:(a,b,n)=>a+'–'+b+' sa '+n,join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
  copy:'Kopyahin',copied:'Nakopya na',shareBtn:'I-share',qr:'QR code',bookT:'Song book link (basa lang)',bookP:'Lahat ng songs ninyo, lyrics lang sa simula, para sa buong church. Walang makakapagbago ng kahit ano gamit ito.',
  makeLink:'Gawin ang link',setLinks:'Lineup links',noLinks:'Wala pang lineup link. Magbukas ng lineup at i-tap ang I-share ang link.',revoke:'Itigil ang link',revokeQ:'Itigil ang link na ito? Hindi na makikita ng may hawak nito ang songs.',
  rekey:'Gumawa ng bagong team link',rekeyQ:'Gumawa ng bagong team link? Hindi na gagana ang luma, kaya ipadala ang bago sa team.',leave:'Alisin ang team sa device na ito',leaveQ:'Alisin ang team sa device na ito? Nasa team pa rin ang songs; buksan ulit ang team link para makuha ulit sila.',
@@ -622,6 +622,14 @@ function renderHeader(){
 
 /* ---------------- songs list ---------------- */
 let F={q:'',key:'',artist:'',tag:''};
+/* long lists: show 10, 20, 50 or all, with Previous / Next */
+let SPAGE=0,LPAGE=0;
+const PER_OPTS=[10,20,50,0];
+const perOf=k=>{const n=P[k];return n===undefined?20:+n};
+const perSelect=(id,k)=>`<label class="persel">${T('perShow')} <select id="${id}">${PER_OPTS.map(n=>`<option value="${n}"${perOf(k)===n?' selected':''}>${n?n:T('perAll')}</option>`).join('')}</select></label>`;
+function pageSlice(L,k,page){const per=perOf(k);if(!per||L.length<=per)return {items:L,page:0,pages:1};
+  const pages=Math.ceil(L.length/per);page=Math.max(0,Math.min(page,pages-1));return {items:L.slice(page*per,page*per+per),page,pages,from:page*per+1,to:Math.min(L.length,page*per+per),total:L.length}}
+const pagerHTML=r=>r.pages<=1?'':`<nav class="pager" aria-label="Pages"><button class="btn ghost sm" data-pg="-1"${r.page?'':' disabled'}>‹ ${T('pgPrev')}</button><span class="soft">${T('pgOf',r.from,r.to,r.total)}</span><button class="btn ghost sm" data-pg="1"${r.page<r.pages-1?'':' disabled'}>${T('pgNext')} ›</button></nav>`;
 function viewSongs(v){
   const songs=live(D.songs);
   const artists=[...new Set(songs.map(s=>s.artist).filter(Boolean))].sort();
@@ -638,9 +646,9 @@ function viewSongs(v){
     <select id="fa" aria-label="${T('artist')}"><option value="">${T('allArtists')}</option>${artists.map(k=>`<option${k===F.artist?' selected':''}>${esc(k)}</option>`).join('')}</select>
     ${tags.length?`<select id="ft" aria-label="${T('tags')}"><option value="">${T('allTags')}</option>${tags.map(k=>`<option${k===F.tag?' selected':''}>${esc(k)}</option>`).join('')}</select>`:''}
     <select id="fs" aria-label="Sort">${[['title','sortTitle'],['artist','sortArtist'],['key','sortKey'],['new','sortNew']].map(([k,l])=>`<option value="${k}"${P.sort===k?' selected':''}>${T(l)}</option>`).join('')}</select>
-    <span class="soft" id="cnt"></span>
+    ${perSelect('fper','per')}<span class="soft" id="cnt"></span>
   </div>
-  <ul class="list" id="sl"></ul>
+  <ul class="list" id="sl"></ul><div id="pgs"></div>
   <p class="trashlink">${(n=>n?`<a href="#/trash">🗑 ${T('trashT')} (${n})</a>`:'')(trashed().length)}</p>`;
   const nS=songs.length;const lastB=D.lastBackup||0,snooze=D.backupSnooze||0;
   if(nS>=5&&now()-lastB>30*864e5&&now()>snooze&&now()-Math.min(...songs.map(x=>x.created||now()))>3*864e5){
@@ -656,14 +664,17 @@ function viewSongs(v){
     else if(P.sort==='new')L.sort((a,b)=>b.updated-a.updated);
     else L.sort(songSort);
     $('#cnt').textContent=T('count',L.length);
-    $('#sl').innerHTML=L.length?L.map(s=>`<li><a href="#/song/${s.id}"><span class="t">${esc(s.title||T('untitled'))}</span><span class="a">${esc(s.artist||'')}</span>${s.file?`<span class="pdfb" title="PDF">PDF</span>`:''}<span class="k">${esc(s.key||'')}</span></a></li>`).join('')
+    const r=pageSlice(L,'per',SPAGE);SPAGE=r.page;$('#pgs').innerHTML=pagerHTML(r);
+    $('#sl').innerHTML=L.length?r.items.map(s=>`<li><a href="#/song/${s.id}"><span class="t">${esc(s.title||T('untitled'))}</span><span class="a">${esc(s.artist||'')}</span>${s.file?`<span class="pdfb" title="PDF">PDF</span>`:''}<span class="k">${esc(s.key||'')}</span></a></li>`).join('')
       :`<li class="empty">${songs.length?T('noMatch'):T('noSongs')}</li>`;
   };
   draw();
-  $('#q').addEventListener('input',e=>{F.q=e.target.value;draw()});
-  $('#fk').onchange=e=>{F.key=e.target.value;draw()};$('#fa').onchange=e=>{F.artist=e.target.value;draw()};
-  if($('#ft'))$('#ft').onchange=e=>{F.tag=e.target.value;draw()};
-  $('#fs').onchange=e=>{P.sort=e.target.value;saveP();draw()};
+  $('#q').addEventListener('input',e=>{F.q=e.target.value;SPAGE=0;draw()});
+  $('#fk').onchange=e=>{F.key=e.target.value;SPAGE=0;draw()};$('#fa').onchange=e=>{F.artist=e.target.value;SPAGE=0;draw()};
+  if($('#ft'))$('#ft').onchange=e=>{F.tag=e.target.value;SPAGE=0;draw()};
+  $('#fper').onchange=e=>{P.per=+e.target.value;saveP();SPAGE=0;draw()};
+  $('#pgs').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b)return;SPAGE+=+b.dataset.pg;draw();$('#q').scrollIntoView({block:'nearest'});window.scrollTo({top:0})};
+  $('#fs').onchange=e=>{P.sort=e.target.value;saveP();SPAGE=0;draw()};
 }
 
 /* ---------------- song view ---------------- */
@@ -913,6 +924,7 @@ async function saveDraftAsIs(d){
 /* ---------------- setlists ---------------- */
 let SETF=null;/* which lineup section is shown: null = all, '' = worship team, or a small group id */
 try{const x=localStorage.getItem('songs-setf');if(x!=null)SETF=x==='*'?null:x}catch(e){}
+let PG=null;
 function viewSets(v){
   const all=live(D.sets).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.updated-a.updated);
   const groups=live(D.groups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
@@ -925,9 +937,12 @@ function viewSets(v){
   const chip=(val,label)=>`<button class="tg" data-sec="${val==null?'*':esc(val)}" aria-pressed="${SETF===val}">${esc(label)}</button>`;
   v.innerHTML=`<div class="bar"><h2 class="vh">${T('sets')}${role==='group'?' · '+esc(grpName(MYGRP())):''}</h2><button class="btn" data-act="new">+ ${T('newSet')}</button></div>
   ${showSec?`<div class="row secrow">${chip(null,T('allSec'))}${chip('',T('secWorship'))}${groups.map(g=>chip(g.id,g.name||T('secGroup1'))).join('')}</div>`:''}
+  ${sets.length>10?`<div class="filters">${perSelect('lper','perSets')}<span class="soft">${T('countSets',sets.length)}</span></div>`:''}
   <p class="trashlink">${(n=>n?`<a href="#/trash">🗑 ${T('trashT')} (${n})</a>`:'')(trashed().filter(x=>x[0]==='set').length)}</p>
-  <ul class="list sets">${sets.length?sets.map(row).join(''):`<li class="empty">${T('noSets')}</li>`}</ul>`;
-  v.onclick=e=>{const c=e.target.closest('[data-sec]');if(c){SETF=c.dataset.sec==='*'?null:c.dataset.sec;try{localStorage.setItem('songs-setf',c.dataset.sec)}catch(err){}viewSets(v);return}
+  <ul class="list sets">${sets.length?(PG=pageSlice(sets,'perSets',LPAGE),LPAGE=PG.page,PG.items).map(row).join(''):`<li class="empty">${T('noSets')}</li>`}</ul>${sets.length?pagerHTML(PG):''}`;
+  if($('#lper'))$('#lper').onchange=e=>{P.perSets=+e.target.value;saveP();LPAGE=0;viewSets(v)};
+  v.onclick=e=>{const pb=e.target.closest('[data-pg]');if(pb){LPAGE+=+pb.dataset.pg;viewSets(v);window.scrollTo({top:0});return}
+    const c=e.target.closest('[data-sec]');if(c){SETF=c.dataset.sec==='*'?null:c.dataset.sec;LPAGE=0;try{localStorage.setItem('songs-setf',c.dataset.sec)}catch(err){}viewSets(v);return}
     if(e.target.closest('[data-act=new]')){
       /* a new lineup goes to the section being looked at, the small group of a small group link, or the worship team */
       let grp=role==='group'?MYGRP():role==='admin'&&SETF?SETF:'';
