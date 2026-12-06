@@ -325,7 +325,7 @@ function charStarts(str,w,font){
   const cw=w/Math.max(1,n);for(let k=0;k<n;k++)out[k]=cw*k;return out;
 }
 /* items: pdf.js text items of one or more pages, each {str, transform, width, height, fontName}, page (number) */
-function pdfToSong(pages){
+function pdfRows(pages){
   /* 1. lines from positioned text */
   const all=[];
   pages.forEach((items,pi)=>{
@@ -370,15 +370,20 @@ function pdfToSong(pages){
     }
     r.text=s.replace(/\s+$/,'');r.map=map;r.x0=r.items[0].x;
   }
+  return {all,bodySize};
+}
+function rowsSong(all,bodySize,opt){
+  opt=opt||{};if(!all.length)return null;
   const chordRow=r=>isChordLine(r.text);
   const idxAt=(r,x)=>{/* the character that starts nearest to the chord; past the end of the line, the end */
     if(!r.map.length)return 0;const last=r.map[r.map.length-1];if(x>last[0]+(r.items[r.items.length-1].w/Math.max(1,r.items[r.items.length-1].s.length))*1.2)return r.text.length;
     let best=0,bd=1e9;for(const [mx,ci] of r.map){const d=Math.abs(mx-x);if(d<bd-0.01){bd=d;best=ci}}return best};
   /* 3. title, artist, key, footer */
-  const p1=all.filter(r=>r.page===0);
+  const p1=all.filter(r=>r.page===all[0].page);
   let title='',artist='',key='',tempo='',time='',notes=[],used=new Set();
-  const big=p1.slice(0,6).filter(r=>!chordRow(r)&&r.text.trim()).sort((a,b)=>b.size-a.size)[0];
-  if(big&&big.size>=bodySize*1.12){title=big.text.trim();used.add(big)}
+  let big=p1.slice(0,6).filter(r=>!chordRow(r)&&r.text.trim()).sort((a,b)=>b.size-a.size)[0];
+  if(opt.title){title=opt.title;(opt.headRows||[]).forEach(r=>used.add(r));big=opt.headRows&&opt.headRows[opt.headRows.length-1]}
+  else if(big&&big.size>=bodySize*1.12){title=big.text.trim();used.add(big)}
   else{const f=p1.find(r=>r.text.trim()&&!chordRow(r)&&!isSection(r.text));if(f&&f.text.trim().length<60){title=f.text.trim();used.add(f)}}
   for(const r of all){
     const t=r.text.trim();let m;
@@ -392,7 +397,7 @@ function pdfToSong(pages){
     if(/^(page\s*)?\d+\s*(\/|of)\s*\d+$|^\d+$/i.test(t)){used.add(r);continue}
   }
   if(title){
-    const ti=all.indexOf([...used].find(r=>r.text.trim()===title)||big);
+    const ti=opt.title?all.indexOf(big):all.indexOf([...used].find(r=>r.text.trim()===title)||big);
     const nx=all[ti+1];
     if(nx&&!used.has(nx)&&!chordRow(nx)&&!isSection(nx.text)&&nx.text.trim().length<70&&(nx.size<(all[ti]||{}).size||/^(by|words|music|written|lyrics|artist)\b/i.test(nx.text.trim()))){
       artist=nx.text.trim().replace(/^(by|words and music by|words & music by|written by|artist)\s*[:\-–]?\s*/i,'');used.add(nx)}
@@ -422,9 +427,63 @@ function pdfToSong(pages){
   let text=body.join('\n').replace(/\n{3,}/g,'\n\n').trim();
   /* lyric lines with inline [chords] already (PDF printed from ChordPro) need no change */
   if(!key)key=guessKey(text);
-  return {title,artist,key,tempo,time,notes:notes.join('\n'),body:text?text+'\n':''};
+  return {title,artist,key,tempo,time,notes:notes.join('\n'),body:text?text+'\n':'',num:opt.num||''};
+}
+function pdfToSong(pages){const R=pdfRows(pages);return R?rowsSong(R.all,R.bodySize):null}
+/* ---------- several songs in one file: find numbered song titles ---------- */
+/* "125. Amazing Grace", "#12 Here I Am", "No. 7 – Holy", "Song 3: Title", or a number alone with the title on the next line */
+const NUMHEAD=/^\s*(?:#|no\.?\s*|song\s*|awit\s*|blg\.?\s*|hymn\s*)?(\d{1,4})\s*[.):\-–—]?\s+(\S.{0,80})$/i;
+const NUMONLY=/^\s*(?:#|no\.?\s*|song\s*|awit\s*|blg\.?\s*|hymn\s*)?(\d{1,4})\s*[.):]?\s*$/i;
+function titleLike(t){t=t.trim();const w=t.split(/\s+/);return w.length<=10&&!/[,;]$/.test(t)&&/^[\p{Lu}\d"'“(]/u.test(t)&&!isChordLine(t)&&!isSection(t)}
+/* lines: [{text, size, prevChord, nextKind}] → heading indexes */
+function findHeads(L,bodySize,force){
+  const cand=[];
+  for(let i=0;i<L.length;i++){
+    const t=L[i].text;let m=NUMHEAD.exec(t),title='',rows=[i];
+    if(m&&titleLike(m[2]))title=m[2].trim();
+    else if((m=NUMONLY.exec(t))&&L[i+1]&&titleLike(L[i+1].text)){title=L[i+1].text.trim();rows=[i,i+1]}
+    else continue;
+    /* a numbered line with chords right above it is a sung line (verse 1, 2, …), not a song title */
+    if(i>0&&isChordLine(L[i-1].text)&&!L[i-1].gap)continue;
+    cand.push({i,rows,num:+m[1],title,size:Math.max(...rows.map(r=>L[r].size||0))});
+  }
+  if(!cand.length)return [];
+  const bigs=cand.filter(c=>bodySize&&c.size>=bodySize*1.12);
+  if(bigs.length>=2||(force&&bigs.length>=1))return bigs;
+  if(!force)return [];
+  /* same size as the words: trust it only if the numbers go up and never repeat (verse numbers start again at 1) */
+  for(let k=1;k<cand.length;k++)if(cand[k].num<=cand[k-1].num)return [];
+  return cand.length>=2?cand:[];
+}
+function pdfToSongs(pages,opt){
+  opt=opt||{};const R=pdfRows(pages);if(!R)return [];
+  const {all,bodySize}=R;
+  const L=all.map((r,i)=>({text:r.text,size:r.size,gap:i>0&&(all[i-1].page!==r.page||all[i-1].y-r.y>all[i-1].size*2.1)}));
+  const heads=findHeads(L,bodySize,opt.force);
+  if(heads.length){
+    const out=[];
+    const pre=all.slice(0,heads[0].i).filter(r=>r.text.trim());
+    if(pre.length>3){const s0=rowsSong(pre,bodySize);if(s0&&s0.body.trim())out.push(s0)}
+    heads.forEach((h,k)=>{const end=k+1<heads.length?heads[k+1].i:all.length;const seg=all.slice(h.i,end);
+      const s1=rowsSong(seg,bodySize,{title:h.title,headRows:h.rows.map(r=>all[r]),num:String(h.num)});if(s1)out.push(s1)});
+    return out;
+  }
+  if(opt.perPage){const pg=[...new Set(all.map(r=>r.page))];return pg.map(p=>{const s2=rowsSong(all.filter(r=>r.page===p),bodySize);return s2&&{...s2,page:p+1}}).filter(Boolean)}
+  const one=rowsSong(all,bodySize);return one?[one]:[];
+}
+/* plain text (Word, pasted, text files) with numbered song titles */
+function splitTextSongs(text,force){
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n');
+  const L=lines.map((t,i)=>({text:t,size:0,gap:i>0&&!lines[i-1].trim()}));
+  const heads=findHeads(L,0,force);
+  if(!heads.length)return null;
+  const out=[];const pre=lines.slice(0,heads[0].i).join('\n').trim();
+  if(pre.split('\n').length>3)out.push({text:pre,num:''});
+  heads.forEach((h,k)=>{const end=k+1<heads.length?heads[k+1].i:lines.length;
+    out.push({title:h.title,num:String(h.num),text:lines.slice(h.rows[h.rows.length-1]+1,end).join('\n').replace(/^\n+|\s+$/g,'')})});
+  return out;
 }
 
 G.Chords={KEYS,MKEYS,SHARP,FLAT,parseChord,isChord,isChordLine,transposeChord,transposeKey,semis,useFlats,keyRoot,isMinorKey,nashville,
-  toChordPro,toChordsAbove,parse,render,lyricsText,arrange,sections,sectionList,secKey,abbr,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
+  toChordPro,toChordsAbove,parse,render,pdfToSongs,splitTextSongs,lyricsText,arrange,sections,sectionList,secKey,abbr,chordSheetText,chordsIn,guessKey,pdfToSong,isSection,esc};
 })(typeof window!=='undefined'?window:globalThis);

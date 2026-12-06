@@ -20,13 +20,13 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  chart:'Chart',pdf:'PDF',sounds:'sounds in',shapes:'chord shapes in',saveKey:'Make this the song key',
  title:'Title',artist:'Artist',key:'Key',tempo:'Tempo (BPM)',time:'Time',tags:'Tags',tagsP:'e.g. fast, communion, Tagalog',ccli:'CCLI song number',notes:'Notes',
  body:'Lyrics and chords',bodyH:'Write the chords on the line above the words, each chord right over the syllable where it is played. Write part names on their own line: Verse 1, Chorus, Bridge. You can paste a song with chords above the words as it is.',
- preview:'Preview',save:'Save',saveNext:'Save and next',cancel:'Cancel',section:'Section',insChord:'Chord',fixChords:'Place chords from the line above',transpAll:'Change the key of the chords',
+ preview:'Preview',save:'Save',saveNext:'Save and next',skipOne:'Skip this song',saveAll:n=>'Save all '+n,cancelAll:'Cancel all',cancelAllQ:n=>'Stop importing? The '+n+' songs not yet saved will be left out.',savedN:n=>n+' songs saved',cancel:'Cancel',section:'Section',insChord:'Chord',fixChords:'Place chords from the line above',transpAll:'Change the key of the chords',
  attach:'Attach a PDF',replacePdf:'Replace PDF',removePdf:'Remove PDF',newSet:'New lineup',noSets:'No lineups yet. Make one for this Sunday or your next cell group.',
  setName:'Lineup name',date:'Date',addSongs:'Add songs',play:'Start worship',share:'Send to group',copyText:'Copy as text for Messenger',moveUp:'Move up',moveDown:'Move down',remove:'Remove',
  pick:'Choose songs',done:'Done',songOf:(i,n)=>'Song '+i+' of '+n,prev:'Previous',next:'Next',fit:'Fit to screen',
  impT:'Add songs from files',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) from SongBook Pro, OnSong or other apps, text files, or a backup from this app. The lyrics and chords are read for you and placed in the editor so you can check them.',
  choose:'Choose files',drop:'or drop files here',pasteT:'Paste a song',pasteP:'Copy a song from a website, Word or Messenger (chords above the lyrics are fine) and paste it here.',readPaste:'Read pasted song',
- perPage:'One file has many songs (one per page, or each song starts with a heading)',reading:'Reading…',impOf:(i,n,f)=>'Imported song '+i+' of '+n+' · '+f,noText:'No text was found in this PDF (it may be a scan). It was saved as a PDF-only song you can still open and show.',
+ perPage:'One file has many songs (split by page, heading, or song number like “125. Title”)',reading:'Reading…',impOf:(i,n,f)=>'Imported song '+i+' of '+n+' · '+f,noText:'No text was found in this PDF (it may be a scan). It was saved as a PDF-only song you can still open and show.',
  teamT:'Team library',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and lineups, and every change shows up for the others. No sign-up, no password.',
  makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
  join:'Join a team',joinP:'Paste the team link someone sent you.',joinBtn:'Join',yourTeam:'Your team link',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
@@ -88,13 +88,13 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  chart:'Chart',pdf:'PDF',sounds:'tunog sa',shapes:'chord shapes sa',saveKey:'Gawin itong key ng song',
  title:'Title',artist:'Artist',key:'Key',tempo:'Tempo (BPM)',time:'Time',tags:'Tags',tagsP:'hal. fast, communion, Tagalog',ccli:'CCLI song number',notes:'Notes',
  body:'Lyrics at chords',bodyH:'Isulat ang chords sa linya sa itaas ng mga salita, ang bawat chord ay nasa tapat mismo ng pantig kung saan ito tinutugtog. Isulat ang pangalan ng bahagi sa sariling linya: Verse 1, Chorus, Bridge. Puwedeng i-paste nang diretso ang song na nasa itaas ng mga salita ang chords.',
- preview:'Preview',save:'I-save',saveNext:'I-save at susunod',cancel:'Kanselahin',section:'Section',insChord:'Chord',fixChords:'Ilipat ang chords mula sa linya sa itaas',transpAll:'Palitan ang key ng chords',
+ preview:'Preview',save:'I-save',saveNext:'I-save at susunod',skipOne:'Laktawan ang song na ito',saveAll:n=>'I-save lahat ('+n+')',cancelAll:'Kanselahin lahat',cancelAllQ:n=>'Ihinto ang pag-import? Hindi isasama ang '+n+' song na hindi pa na-save.',savedN:n=>'Na-save ang '+n+' song',cancel:'Kanselahin',section:'Section',insChord:'Chord',fixChords:'Ilipat ang chords mula sa linya sa itaas',transpAll:'Palitan ang key ng chords',
  attach:'Mag-attach ng PDF',replacePdf:'Palitan ang PDF',removePdf:'Alisin ang PDF',newSet:'Bagong lineup',noSets:'Wala pang lineup. Gumawa para sa Linggo o sa susunod na cell group.',
  setName:'Pangalan ng lineup',date:'Petsa',addSongs:'Magdagdag ng songs',play:'Simulan ang worship',share:'Ipadala sa grupo',copyText:'Kopyahin bilang text para sa Messenger',moveUp:'Itaas',moveDown:'Ibaba',remove:'Alisin',
  pick:'Pumili ng songs',done:'Tapos na',songOf:(i,n)=>'Song '+i+' sa '+n,prev:'Nakaraan',next:'Susunod',fit:'Ipagkasya sa screen',
  impT:'Magdagdag ng songs mula sa file',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) mula sa SongBook Pro, OnSong o ibang app, text files, o backup mula sa app na ito. Kusang babasahin ang lyrics at chords at ilalagay sa editor para ma-check mo.',
  choose:'Pumili ng files',drop:'o i-drop ang files dito',pasteT:'Mag-paste ng song',pasteP:'Kopyahin ang song mula sa website, Word o Messenger (puwede ang chords sa itaas ng lyrics) at i-paste dito.',readPaste:'Basahin ang na-paste na song',
- perPage:'Maraming song sa isang file (isa bawat page, o nagsisimula ang bawat song sa heading)',reading:'Binabasa…',impOf:(i,n,f)=>'Na-import na song '+i+' sa '+n+' · '+f,noText:'Walang text sa PDF na ito (baka scan ito). Na-save ito bilang PDF-only song na puwede pa ring buksan at ipakita.',
+ perPage:'Maraming song sa isang file (hatiin bawat page, heading, o song number gaya ng “125. Title”)',reading:'Binabasa…',impOf:(i,n,f)=>'Na-import na song '+i+' sa '+n+' · '+f,noText:'Walang text sa PDF na ito (baka scan ito). Na-save ito bilang PDF-only song na puwede pa ring buksan at ipakita.',
  teamT:'Team library',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at lineups, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
  makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
  join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
@@ -742,8 +742,8 @@ async function readPdf(file,perPage){
       const vp=pg.getViewport({scale:2.2});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
       await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;items=await ocrCanvas(prepCanvas(cv,cv.width,cv.height));ocred=true}
     pages.push(items)}
-  if(perPage)return pages.map((p,i)=>({...(C.pdfToSong([p])||{}),page:i+1,_ocr:ocred}));
-  return [{...(C.pdfToSong(pages)||{}),_ocr:ocred}];
+  const res=C.pdfToSongs(pages,{perPage,force:perPage});
+  return (res.length?res:[{}]).map(r=>({...r,_ocr:ocred}));
 }
 
 /* ---------------- editor ---------------- */
@@ -755,8 +755,9 @@ function viewEdit(v,id){
   if(!isNew&&!D.songs[id]){go('#/songs');return}
   let pendingFile=draft&&draft._file||null,removePdf=false;
   v.innerHTML=`<form class="editing" id="ef" autocomplete="off">
-    ${draft?`<p class="impnote">${esc(T('impOf',draft._i,draft._n,draft._name))}${draft._ocr?`<br><span class="soft">${T('ocrNote')}</span>`:''}</p>`:''}
-    <div class="songtop"><a class="btn ghost sm" href="${isNew?'#/songs':'#/song/'+id}" data-act="cancel">‹ ${T('cancel')}</a><div class="sp"></div>
+    ${draft?`<div class="impnote">${esc(T('impOf',draft._i,draft._n,draft._name))}${draft._ocr?`<br><span class="soft">${T('ocrNote')}</span>`:''}
+      ${IMPQ.length>1?`<div class="row impbtns"><button class="btn ghost sm" type="button" data-act="skip">${T('skipOne')}</button><button class="btn sm" type="submit" data-all="1">${T('saveAll',IMPQ.length)}</button><button class="btn ghost sm" type="button" data-act="cancelall">✕ ${T('cancelAll')}</button></div>`:''}</div>`:''}
+    <div class="songtop">${draft&&IMPQ.length>1?'':`<a class="btn ghost sm" href="${isNew?'#/songs':'#/song/'+id}" data-act="cancel">‹ ${T('cancel')}</a>`}<div class="sp"></div>
       ${draft&&IMPQ.length>1?`<button class="btn sm" type="submit" data-next="1">${T('saveNext')}</button>`:''}<button class="btn sm" type="submit">${T('save')}</button></div>
     <div class="eg">
       <label class="f2">${T('title')}<input name="title" value="${esc(s.title)}" required></label>
@@ -820,18 +821,29 @@ function viewEdit(v,id){
     if(a==='fix'){body.value=C.toChordPro(body.value);prev();chordOpts()}
     if(a==='tb'){const d=+b.dataset.d;const nk=f.key.value?C.transposeKey(f.key.value,d):'';if(nk){if(![...f.key.options].some(o=>o.value===nk))f.key.add(new Option(nk,nk));f.key.value=nk}{const t=transposeBody(toCP(),d,nk?C.useFlats(nk):d<0);body.value=above()?C.toChordsAbove(t):t}prev();chordOpts()}
     if(a==='rmpdf'){pendingFile=null;removePdf=true;pdfRow()}
-    if(a==='cancel'&&draft){e.preventDefault();IMPQ.shift();go(IMPQ.length?'#/edit/draft?'+now():'#/import')}
+    if((a==='cancel'||a==='skip')&&draft){e.preventDefault();IMPQ.shift();go(IMPQ.length?'#/edit/draft?'+now():'#/import')}
+    if(a==='cancelall'&&draft){if(IMPQ.length<2||await ask(T('cancelAllQ',IMPQ.length))){IMPQ=[];go('#/import')}}
     if(a==='del'){if(await ask(T('delQ',s.title))){removeItem('song',id);go('#/songs')}}});
-  f.addEventListener('submit',async e=>{e.preventDefault();const next=e.submitter&&e.submitter.dataset.next;
+  f.addEventListener('submit',async e=>{e.preventDefault();const next=e.submitter&&e.submitter.dataset.next;const all=e.submitter&&e.submitter.dataset.all;
     const c=cur();c.tags=f.tags.value;c.ccli=f.ccli.value;c.flow=f.flow.value.trim();if(!c.title.trim())c.title=T('untitled');
-    delete c._file;delete c._i;delete c._n;delete c._name;delete c._ocr;
+    delete c._file;delete c._i;delete c._n;delete c._name;delete c._ocr;delete c.page;delete c.num;
     if(removePdf&&s.file){removeItem('file',s.file);idb.del('blobs',s.file);c.file=''}
-    if(pendingFile){const fid=uid(12);await idb.put('blobs',fid,pendingFile);D.files[fid]={id:fid,name:pendingFile.name,size:pendingFile.size,type:'application/pdf',updated:now()};
-      if(pendingFile.size>6e6){D.files[fid].local=true;toast(T('tooBig'),4000)}touch('file',fid);if(s.file&&!removePdf)removeItem('file',s.file);c.file=fid}
+    if(pendingFile){if(s.file&&!removePdf)removeItem('file',s.file);c.file=await keepPdf(pendingFile)}
     if(isNew)c.created=now();
-    D.songs[c.id]=c;touch('song',c.id);await persistNow();toast(T('saved'));
+    D.songs[c.id]=c;touch('song',c.id);
+    if(draft&&all){const rest=IMPQ.slice(1);IMPQ=[];for(const d of rest)await saveDraftAsIs(d);await persistNow();toast(T('savedN',rest.length+1));go('#/songs');return}
+    await persistNow();toast(T('saved'));
     if(draft){IMPQ.shift();if(IMPQ.length){go('#/edit/draft?'+now());return}}
     go('#/song/'+c.id)});
+}
+
+async function keepPdf(file){const fid=uid(12);await idb.put('blobs',fid,file);D.files[fid]={id:fid,name:file.name,size:file.size,type:'application/pdf',updated:now()};
+  if(file.size>6e6){D.files[fid].local=true;toast(T('tooBig'),4000)}touch('file',fid);return fid}
+/* "Save all": keep the rest of the import queue without opening each one */
+async function saveDraftAsIs(d){
+  const c={id:uid(),title:(d.title||'').trim()||T('untitled'),artist:d.artist||'',key:d.key||'',capo:+d.capo||0,tempo:d.tempo||'',time:d.time||'',tags:d.tags||'',ccli:d.ccli||'',notes:d.notes||'',body:d.body||'',flow:d.flow||'',file:'',created:now()};
+  if(d._file)c.file=await keepPdf(d._file);
+  D.songs[c.id]=c;touch('song',c.id);
 }
 
 /* ---------------- setlists ---------------- */
@@ -1074,7 +1086,7 @@ function viewImport(v){
   dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');importFiles([...e.dataTransfer.files])};
   $('#pa').addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(x=>x.type.startsWith('image/'));if(!it)return;e.preventDefault();const f=it.getAsFile();importFiles([new File([f],'screenshot.png',{type:f.type})])});
   v.onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;
-    if(b.dataset.act==='paste'){const t=$('#pa').value;if(!t.trim())return;IMPQ=[draftFromText(t,'')].map((d,i,a)=>({...d,_i:1,_n:1,_name:LANG==='tl'?'na-paste':'pasted'}));go('#/edit/draft')}
+    if(b.dataset.act==='paste'){const t=$('#pa').value;if(!t.trim())return;queueDrafts(textDrafts([t],LANG==='tl'?'na-paste':'pasted',$('#pp')&&$('#pp').checked))}
     if(b.dataset.act==='gdoc'){const u=$('#gd').value;if(/\/spreadsheets\//.test(u))importGsheet(u);else importGdoc(u)}
     if(b.dataset.act==='bk')backupDialog()};
 }
@@ -1117,7 +1129,7 @@ async function importGdoc(link){
     if(!r.ok){let msg='';try{msg=(await r.json()).error}catch(e){}throw new Error(msg||T('serverOff'))}
     const buf=await r.arrayBuffer();const per=$('#pp')&&$('#pp').checked;
     const texts=await docxTexts(buf,per);st.textContent='';
-    queueDrafts(texts.map((t,k)=>({...draftFromText(t,'Google Doc'),_name:'Google Doc'+(texts.length>1?' · '+(k+1):'')})));
+    queueDrafts(textDrafts(texts,'Google Doc',per));
   }catch(e){st.textContent='';toast(/fetch|network|Failed/i.test(e.message)?T('serverOff'):e.message,6000)}
 }
 
@@ -1254,6 +1266,14 @@ function draftFromText(text,name){
   if(!title)title=(name||'').replace(/\.[^.]+$/,'');
   return {title,artist,key:meta.key?meta.key.replace(/\s/g,''):C.guessKey(body),capo:+meta.capo||0,tempo:meta.tempo||'',time:meta.time||'',ccli:meta.ccli||'',notes:meta.copyright||'',body};
 }
+/* text chunks → drafts; with "many songs" ticked, also split where numbered titles start ("125. Amazing Grace") */
+function textDrafts(texts,name,per){
+  const out=[];let k=0;
+  texts.forEach(t=>{const parts=C.splitTextSongs(t,per)||[{text:t}];
+    parts.forEach(p=>{const d=draftFromText(p.title?p.title+'\n'+p.text:p.text,name);if(p.num)d.num=p.num;out.push(d)})});
+  const many=out.length>1;
+  return out.map(d=>({...d,_name:name+(many?' · '+(d.num?'#'+d.num:++k):'')}));
+}
 async function importFiles(files){
   const st=$('#ist');const drafts=[];const per=$('#pp')&&$('#pp').checked;
   for(const f of files){
@@ -1262,15 +1282,15 @@ async function importFiles(files){
       if(/\.json$/i.test(f.name)){await restoreFile(f);continue}
       if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){
         const res=await readPdf(f,per);
-        res.forEach((r,k)=>{if(!r.body){toast(T('noText'),5000)}drafts.push({...r,title:r.title||f.name.replace(/\.pdf$/i,'')+(res.length>1?' '+(k+1):''),_file:per?null:f,_name:f.name+(r.page?' p.'+r.page:'')})});
-      }else if(/\.docx$/i.test(f.name)){const t=await docxTexts(await f.arrayBuffer(),per);t.forEach((x,k)=>drafts.push({...draftFromText(x,f.name),_name:f.name+(t.length>1?' · '+(k+1):'')}))}
+        res.forEach((r,k)=>{if(!r.body){toast(T('noText'),5000)}drafts.push({...r,title:r.title||f.name.replace(/\.pdf$/i,'')+(res.length>1?' '+(k+1):''),_file:res.length===1?f:null,_name:f.name+(r.page?' p.'+r.page:r.num?' · #'+r.num:'')})});
+      }else if(/\.docx$/i.test(f.name)){drafts.push(...textDrafts(await docxTexts(await f.arrayBuffer(),per),f.name,per))}
       else if(/\.(csv|tsv)$/i.test(f.name)){sheetRows(parseCSV(await f.text(),/\.tsv$/i.test(f.name)?'\t':','),f.name);continue}
       else if(/\.xlsx$/i.test(f.name)){sheetRows(await xlsxRows(await f.arrayBuffer()),f.name,true);continue}
-      else if(/\.odt$/i.test(f.name)){const t=await odtTexts(await f.arrayBuffer(),per);t.forEach((x,k)=>drafts.push({...draftFromText(x,f.name),_name:f.name+(t.length>1?' · '+(k+1):'')}))}
+      else if(/\.odt$/i.test(f.name)){drafts.push(...textDrafts(await odtTexts(await f.arrayBuffer(),per),f.name,per))}
       else if(/\.doc$/i.test(f.name)){toast(LANG==='tl'?'Hindi mabasa ang lumang .doc. I-save ito bilang .docx sa Word o Google Docs.':'Old .doc files cannot be read. Save it as .docx in Word or Google Docs.',6000)}
       else if(f.type.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name)){const r=await readImage(f);
         drafts.push({...r,title:r.title||f.name.replace(/\.[^.]+$/,''),_ocr:true,_name:f.name})}
-      else{drafts.push({...draftFromText(await f.text(),f.name),_name:f.name})}
+      else{drafts.push(...textDrafts([await f.text()],f.name,per))}
     }catch(e){toast(f.name+': '+e.message,5000)}
   }
   st.textContent='';
@@ -1279,7 +1299,10 @@ async function importFiles(files){
 function queueDrafts(drafts){
   drafts=drafts.filter(d=>d&&(d.body||d.title||d._file));
   if(!drafts.length)return;
-  IMPQ=drafts.map((d,i)=>({...d,_i:i+1,_n:drafts.length}));
+  IMPQ=drafts.map((d,i)=>{d={...d};
+    /* song number from a songbook: keep it as a tag (#125) so it can be searched, not in the title */
+    if(d.num){d.tags=[d.tags,'#'+d.num].filter(Boolean).join(', ')}
+    delete d.num;return {...d,_i:i+1,_n:drafts.length}});
   go('#/edit/draft?'+Date.now());
 }
 
