@@ -59,7 +59,7 @@ FIL=[
   ('Puwede bang basahin ang screenshot o litrato ng song?','Oo. Pumili ng larawan sa From files o i-paste ang screenshot. Babasahin ang lyrics at chords, pero laging i-check pagkatapos dahil may ilang puwedeng mali ang basa.'),
  ]),
  ('Pag-share at backup','backup',[
-  ('Puwede bang i-share ang buong song library namin sa ibang church?',f'Oo. Sa menu (⋯), piliin ang {U("Share our songs with another church")} at ipadala ang file. Sa Awitan nila, pipiliin nila ito sa {U("From files")} at pipili ng songs na idadagdag. Songs lang ang laman ng file: walang lineups at walang team link. Puwede ring ipadala ang song book link mula sa Team.'),
+  ('Puwede bang i-share ang buong song library namin sa ibang church?',f'Oo. Sa menu (⋯), piliin ang {U("Share our songs with another church")} at ipadala ang file. Sa Awitan nila, pipiliin nila ito sa {U("From files")} at pipili ng songs na idadagdag. Songs lang ang laman ng file: walang lineups at walang team link. May Excel (.xlsx) din kung mas gusto nila ng spreadsheet; pareho itong ini-import sa From files at nagiging hiwalay na kopya sa library nila. Puwede ring ipadala ang song book link mula sa Team.'),
   ('Paano mag-backup, at puwede ba sa Google Sheets?',f'Sa menu (⋯), piliin ang {U("Save a copy (backup)")}. Puwedeng i-download bilang backup file o bilang Excel / Google Sheets (.xlsx) na may tab ng Songs at Lineups. Puwede itong i-restore sa kahit anong device. Itago ito sa Google Drive.'),
   ('Paano kung may nabura nang hindi sinasadya?','Nasa “Recently deleted” sa ibaba ng listahan ng songs ang nabura nang 30 araw. I-tap ang Restore at babalik ito para sa buong team.'),
  ]),
@@ -110,7 +110,7 @@ EN=[
   ('Can it read a screenshot or photo of a song?','Yes. Choose a picture in From files or paste a screenshot. The lyrics and chords are read for you, but always check afterwards, because a few things can be misread.'),
  ]),
  ('Sharing and backup','backup',[
-  ('Can we share our whole song library with another church?',f'Yes. In the ⋯ menu, choose {U("Share our songs with another church")} and send the file. In their Awitan, they choose it in {U("From files")} and pick the songs to add. The file holds only songs: no lineups and no team link. You can also send the song book link from Team.'),
+  ('Can we share our whole song library with another church?',f'Yes. In the ⋯ menu, choose {U("Share our songs with another church")} and send the file. In their Awitan, they choose it in {U("From files")} and pick the songs to add. The file holds only songs: no lineups and no team link. There's also an Excel (.xlsx) version if they prefer a spreadsheet; both import in From files and become a separate copy in their own library. You can also send the song book link from Team.'),
   ('How do we back up, and can it go to Google Sheets?',f'In the ⋯ menu, choose {U("Save a copy (backup)")}. Download a backup file, or an Excel / Google Sheets (.xlsx) file with Songs and Lineups tabs. Either can be restored on any device. Keep it in Google Drive.'),
   ('What if something gets deleted by mistake?','Deleted items stay in “Recently deleted” at the bottom of the song list for 30 days. Tap Restore and it comes back for the whole team.'),
  ]),
