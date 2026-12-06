@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- Raffle sign-up · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/raffle/ -->
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b2419">
+<title>Raffle sign-up · Dunong Agapay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2419;--gold:#e3c786;--ink:#f6efdd;--mut:#b6c6b9;--line:rgba(227,199,134,.35)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;background:radial-gradient(800px 400px at 50% -10%,#1f5b40,transparent 70%),var(--bg);display:flex;flex-direction:column}
+main{flex:1;width:min(520px,100%);margin:0 auto;padding:22px 18px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.k{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink);font:600 14px Outfit,sans-serif;min-height:40px;padding:0 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#2a1d05}
+h1{font:800 clamp(28px,8vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0 0 6px}
+p{margin:0 0 14px}.mut{color:var(--mut);font-size:15px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input,select{display:block;width:100%;font:18px Outfit,sans-serif;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px}
+input:focus,select:focus{outline:3px solid var(--gold);outline-offset:1px}
+button.go{display:block;width:100%;margin-top:20px;min-height:56px;border:0;border-radius:999px;background:var(--gold);color:#2a1d05;font:800 19px Outfit,sans-serif;cursor:pointer}
+button.go[disabled]{opacity:.5}
+.alt{display:block;width:100%;margin-top:12px;min-height:48px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 16px Outfit,sans-serif;cursor:pointer}
+.box{margin-top:18px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(227,199,134,.08)}
+.box.ok{border-color:#6fcf8f;background:rgba(111,207,143,.12)}.box.warn{border-color:#e0b25a;background:rgba(224,178,90,.12)}.box.bad{border-color:#e07a6f;background:rgba(224,122,111,.12)}
+.big{font:800 24px/1.2 Outfit,sans-serif;margin:0 0 6px}
+.no{font:800 34px/1 Outfit,sans-serif;color:var(--gold);margin:6px 0}
+ul{margin:6px 0 0;padding-left:1.2em}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:16px}footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<footer><span id="fns"></span> · <a href="https://agapay.dunong.org/raffle/" target="_blank" rel="noopener">Made by Dunong</a></footer>
+<script>
+{
+const T={
+ en:{k:'Raffle sign-up',h:'Join the raffle',p:'Type your full name to join. Each name can join only once.',name:'Your full name',nameP:'e.g. Juan Dela Cruz',grp:'Your group',choose:'Choose…',go:'Join the raffle',sending:'Sending…',
+  ok:'You’re in the raffle!',okNo:'Entry No.',okP:'Wait for the draw. Good luck!',dup:'This name is already in the raffle',dupP:(n,no)=>`“${n}” joined already${no?' (Entry No. '+no+')':''}. No need to sign up again.`,
+  closed:'Sign-up is closed',closedP:'The raffle sign-up has ended. Please ask the organizers.',tooMany:'This phone has signed up many names already. Please ask the organizers.',
+  noName:'Please type your full name.',noGrp:'Please choose your group.',fail:'Could not send. Check your internet, then tap Join again.',bad:'This sign-up link is incomplete. Please scan the QR code again.',
+  another:'Sign up someone else (e.g. a family member)',fromPhone:'Signed up from this phone:',ns:'No account or password needed'},
+ tl:{k:'Raffle sign-up',h:'Sumali sa raffle',p:'I-type ang buong pangalan mo para sumali. Isang beses lang puwedeng sumali ang bawat pangalan.',name:'Buong pangalan mo',nameP:'hal. Juan Dela Cruz',grp:'Grupo mo',choose:'Pumili…',go:'Sumali sa raffle',sending:'Pinapadala…',
+  ok:'Kasali ka na sa raffle!',okNo:'Entry No.',okP:'Hintayin ang draw. Good luck!',dup:'Nasa raffle na ang pangalang ito',dupP:(n,no)=>`Nakasali na si “${n}”${no?' (Entry No. '+no+')':''}. Hindi na kailangang mag-sign up ulit.`,
+  closed:'Sarado na ang sign-up',closedP:'Tapos na ang sign-up para sa raffle. Magtanong sa organizers.',tooMany:'Marami nang pangalan ang na-sign up mula sa phone na ito. Magtanong sa organizers.',
+  noName:'Pakitype ang buong pangalan mo.',noGrp:'Pakipili ang grupo mo.',fail:'Hindi naipadala. Tingnan ang internet mo, tapos i-tap ulit ang Sumali.',bad:'Kulang ang sign-up link na ito. Paki-scan ulit ang QR code.',
+  another:'Mag-sign up ng iba pa (hal. kapamilya)',fromPhone:'Na-sign up mula sa phone na ito:',ns:'Walang account o password na kailangan'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))};
+let C=null;try{C=JSON.parse(unb64(location.hash.replace(/^#j=/,'')))}catch(e){}
+const okUrl=u=>/^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+\/s|macros\/s)\/[\w-]{20,}\/exec$/.test(u||'');
+let L=(()=>{try{return localStorage.getItem('raffle-join-lang')}catch(e){return null}})()||(C&&C.l)||'tl';if(L!=='en')L='tl';
+const app=document.getElementById('app');
+const KEYD='raffle-join-dev',KEYS='raffle-join-'+(C&&C.e||'');
+let dev='';try{dev=localStorage.getItem(KEYD)||'';if(!dev){dev=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(36).padStart(2,'0')).join('');localStorage.setItem(KEYD,dev)}}catch(e){}
+const mine=()=>{try{return JSON.parse(localStorage.getItem(KEYS)||'[]')}catch(e){return[]}};
+const remember=(n,no)=>{try{const m=mine();if(!m.some(x=>norm(x.n)===norm(n))){m.push({n,no});localStorage.setItem(KEYS,JSON.stringify(m))}}catch(e){}};
+let view='form',msg=null,last=null;
+function draw(){
+  const t=T[L];document.documentElement.lang=L==='tl'?'fil':'en';document.getElementById('fns').textContent=t.ns;
+  const top=`<div class="top"><span class="k">${t.k}</span><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="${L==='en'}">English</button><button data-l="tl" aria-pressed="${L==='tl'}">Tagalog</button></div></div>`;
+  if(!C||!okUrl(C.u)||!C.e){app.innerHTML=top+`<div class="box bad"><p class="big">${t.bad}</p></div>`;return}
+  const gs=Array.isArray(C.g)?C.g:[],m=mine();
+  const list=m.length?`<div class="box"><p style="margin:0">${t.fromPhone}</p><ul>${m.map(x=>`<li>${esc(x.n)}${x.no?' · '+t.okNo+' '+esc(x.no):''}</li>`).join('')}</ul></div>`:'';
+  let body='';
+  if(view==='done'&&last){
+    body=last.dup?`<div class="box warn"><p class="big">${t.dup}</p><p style="margin:0">${esc(t.dupP(last.name,last.no))}</p></div>`
+      :`<div class="box ok"><p class="big">${t.ok}</p><p style="margin:0">${t.okNo}</p><p class="no">${esc(last.no)}</p><p style="margin:0">${esc(last.name)}</p><p class="mut" style="margin:8px 0 0">${t.okP}</p></div>`;
+    body+=`<button class="alt" id="again">${t.another}</button>`+(last.dup?'':list.replace('class="box"','class="box" style="margin-top:14px"'));
+  }else if(view==='closed'){
+    body=`<div class="box bad"><p class="big">${t.closed}</p><p style="margin:0">${t.closedP}</p></div>`+list;
+  }else{
+    body=`<p>${t.p}</p><form id="f" novalidate><label for="nm">${t.name}</label><input id="nm" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="${esc(t.nameP)}" value="${esc(msg&&msg.keep||'')}">`+
+      (gs.length>1?`<label for="gp">${t.grp}</label><select id="gp"><option value="">${t.choose}</option>${gs.map(g=>`<option value="${esc(g[0])}">${esc(g[1])}</option>`).join('')}</select>`:'')+
+      `<button class="go" id="go">${t.go}</button></form>`+(msg&&msg.err?`<div class="box bad"><p style="margin:0">${esc(msg.err)}</p></div>`:'')+list;
+  }
+  app.innerHTML=top+`<h1>${esc(C.t||t.h)}</h1>`+(C.t?`<p class="k" style="margin:-2px 0 14px">${t.h}</p>`:'')+body;
+  const f=document.getElementById('f');if(f)f.onsubmit=submit;
+  const a=document.getElementById('again');if(a)a.onclick=()=>{view='form';msg=null;draw();setTimeout(()=>{const n=document.getElementById('nm');if(n)n.focus()},50)};
+}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;L=b.dataset.l;try{localStorage.setItem('raffle-join-lang',L)}catch(x){}const n=document.getElementById('nm');if(n)msg=Object.assign({},msg,{keep:n.value});draw()});
+async function submit(e){
+  e.preventDefault();const t=T[L],nm=document.getElementById('nm'),gp=document.getElementById('gp');
+  const name=nm.value.replace(/\s+/g,' ').trim(),gs=C.g||[];
+  if(norm(name).length<2){msg={err:t.noName,keep:nm.value};draw();document.getElementById('nm').focus();return}
+  let grp=gs.length===1?gs[0][0]:(gp?gp.value:'');if(gs.length>1&&!grp){msg={err:t.noGrp,keep:nm.value};draw();return}
+  const had=mine().find(x=>norm(x.n)===norm(name));
+  if(had){last={dup:true,name:had.n,no:had.no};view='done';draw();return}
+  const go=document.getElementById('go');go.disabled=true;go.textContent=t.sending;
+  try{
+    const c=new AbortController(),tm=setTimeout(()=>c.abort(),25000);
+    const r=await (await fetch(C.u+'?a=join&ev='+encodeURIComponent(C.e)+'&name='+encodeURIComponent(name)+'&grp='+encodeURIComponent(grp)+'&dev='+encodeURIComponent(dev),{redirect:'follow',cache:'no-store',signal:c.signal})).json();
+    clearTimeout(tm);
+    if(r.ok){last={dup:!!r.dup,name:r.name||name,no:r.no};if(!r.dup)remember(last.name,r.no);view='done';msg=null}
+    else if(r.error==='closed'){view='closed'}
+    else{msg={err:r.error==='too-many'?t.tooMany:r.error==='no-name'?t.noName:t.fail,keep:name}}
+  }catch(err){msg={err:t.fail,keep:name}}
+  draw();
+}
+draw();
+}
+</script>
+</body>
+</html>
