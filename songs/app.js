@@ -584,6 +584,10 @@ const songSort=(a,b)=>(a.title||'').localeCompare(b.title||'',undefined,{sensiti
 let route=[];
 function go(h){if(location.hash!==h)location.hash=h;else render()}
 window.addEventListener('hashchange',()=>{stopScroll();closeModal();render()});
+/* a tab (Songs, Lineups, Free songs, From files, Team) always opens at the top, even if the last one was scrolled down */
+document.addEventListener('click',e=>{const t=e.target.closest('.tabs a');if(!t)return;
+  const go=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
+  if(t.getAttribute('href')===location.hash){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}else setTimeout(go,0)});
 function parseHash(){
   const h=location.hash.slice(1);
   if(h.startsWith('join=')){joinFromHash(h.slice(5));return null}
