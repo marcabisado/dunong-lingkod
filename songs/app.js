@@ -1057,7 +1057,7 @@ function viewPlay(v,id,i){
       ${simple()?'':`<select data-act="cols" aria-label="${T('cols')}">${['auto','1','2','3'].map(n=>`<option value="${n}"${P.cols===n?' selected':''}>${n==='auto'?T('auto'):n+' col'}</option>`).join('')}</select>`}
       <button class="tg" data-act="chords" aria-pressed="${P.chords}">${T('chords')}</button>${simple()?'':`<button class="tg" data-act="fit" aria-pressed="${P.fit}">${T('fit')}</button>
       <button class="tg" data-act="scroll" aria-pressed="false">▶</button>`}
-      ${wsMeta().team?`<button class="tg lead" data-act="lead" aria-pressed="${!!(LEAD&&LEAD.set===id)}">📡 ${T('lead')}</button><button class="tg" data-act="follow" aria-pressed="${!!(FOLLOW&&FOLLOW.set===id)}">${T('follow')}</button>`:''}
+      ${wsMeta().team?`<span class="leadgrp"><button class="tg leadbtn" data-act="lead" aria-pressed="${!!(LEAD&&LEAD.set===id)}">📡 ${T('lead')}</button><button class="tg" data-act="follow" aria-pressed="${!!(FOLLOW&&FOLLOW.set===id)}">${T('follow')}</button></span>`:''}
       <button class="ib" data-act="full">⛶</button></div>
     <article class="song ${colsClass()}${P.fit?' fit':''}" id="song">${sheetHTML(s,st,capo)}${it.note?`<p class="notes">${esc(it.note)}</p>`:''}</article>
     <nav class="pnav">${i>0?`<a class="btn ghost" href="#/play/${id}/${i-1}">‹ ${esc(itemName(items[i-1]))}</a>`:'<span></span>'}${i<items.length-1?`<a class="btn" href="#/play/${id}/${i+1}">${esc(itemName(items[i+1]))} ›</a>`:''}</nav></div>`;
