@@ -4,7 +4,7 @@
 const C=window.Chords;
 const API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev').replace(/\/$/,'');
 const SITE='https://agapay.dunong.org';
-const SHEET_COPY='https://docs.google.com/spreadsheets/d/11nUgC5NSGv7rfZ6WYJwyRcE_FEZiI6-ikX3v5DQ5JBg/copy';
+const SHEET_COPY='https://docs.google.com/spreadsheets/d/1c9IJnN5PZqyGj4ItRh-EGFCEdD6FMvKO36VbggCahpg/copy';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=C.esc;
 const uid=(n=10)=>{const a='abcdefghijkmnopqrstuvwxyz23456789';let s='';const b=crypto.getRandomValues(new Uint8Array(n));for(const x of b)s+=a[x%a.length];return s};
