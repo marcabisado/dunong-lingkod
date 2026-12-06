@@ -1,0 +1,373 @@
+# Worship Service Suite guides (Taglish + English): the getting-started guide, What's new,
+# and the FAQs for Awitan Presenter and Pangaral. Run: python3 tools/suite_guides.py, then python3 tools/build.py
+# Uses page() from team_guides.py (importing it also rebuilds the Awitan Team guides).
+import os,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import team_guides as G
+page=G.page
+
+VERSION='1.0'
+U=lambda t:f'<span class="ui">{t}</span>'
+
+def links(EN):
+    if EN:
+        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
+           ('/guides/en/awitan-faq/','Awitan FAQ'),('/guides/en/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/en/pangaral-faq/','Pangaral FAQ'),
+           ('/guides/en/awitan-team-setup/','Start a Team in Awitan'),('/guides/en/awitan-presenter/','Lyrics on the TV, live from the lineup'),('/guides/en/sermon-verse-slides/','Bible verse slides for the Sunday service')]
+        return '<aside class="series" aria-label="Guides"><b>📦 Worship Service Suite guides</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
+    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
+       ('/guides/awitan-faq/','Awitan FAQ'),('/guides/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/pangaral-faq/','Pangaral FAQ'),
+       ('/guides/awitan-team-setup/','Paano gumawa ng Team sa Awitan'),('/guides/awitan-presenter/','Lyrics sa TV, live mula sa lineup'),('/guides/sermon-verse-slides/','Bible verse slides para sa Sunday service')]
+    return '<aside class="series" aria-label="Mga gabay"><b>📦 Gabay sa Worship Service Suite</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
+
+def cta(EN,app='suite'):
+    A={'suite':('/songs/','Open Awitan ›','Buksan ang Awitan ›'),'presenter':('/presenter/','Open Awitan Presenter ›','Buksan ang Awitan Presenter ›'),'pangaral':('/sermon-slides/','Open Pangaral ›','Buksan ang Pangaral ›')}[app]
+    t='Free, with no sign-up and no password to remember.' if EN else 'Libre, walang sign-up at walang password na kailangang tandaan.'
+    return lambda s,E:f'<div class="cta"><p>{t}</p><a class="btn" href="{A[0]}">{A[1] if EN else A[2]}</a></div>'+links(EN)
+def toc(groups):return [(gid,gh) for gh,gid,_ in groups]
+
+APPS_EN='''<div class="feat">
+<div><span class="i">🎵</span><b>Awitan</b><p>Lyrics and chords. The song library, the lineups and the <span style="font-weight:700">team link</span> live here.</p></div>
+<div><span class="i">📺</span><b>Awitan Presenter</b><p>For the laptop connected to the TV. Shows the lineup, Bible verses, announcements and media.</p></div>
+<div><span class="i">📖</span><b>Pangaral</b><p>Sermon verse slides. Upload the sermon and every Bible verse becomes a slide.</p></div>
+</div>'''
+APPS_FIL='''<div class="feat">
+<div><span class="i">🎵</span><b>Awitan</b><p>Lyrics at chords. Dito nakatira ang song library, ang lineups at ang <span style="font-weight:700">team link</span>.</p></div>
+<div><span class="i">📺</span><b>Awitan Presenter</b><p>Para sa laptop na nakakabit sa TV. Ipinapakita ang lineup, Bible verses, announcements at media.</p></div>
+<div><span class="i">📖</span><b>Pangaral</b><p>Sermon verse slides. I-upload ang sermon at magiging slide ang bawat Bible verse.</p></div>
+</div>'''
+
+# ======================= 1. Getting started (intro) =======================
+INTRO_EN=f'''
+<p>The <b>Worship Service Suite</b> is three free apps from Dunong Agapay that work as one for the worship service: the song leader prepares the songs, the pastor prepares the sermon, and the media volunteer shows it all on the church TV, while members follow along on their phones.</p>
+{APPS_EN}
+<h2 id="alone">Each app works on its own</h2>
+<p>You don’t have to use all three. Each app is complete by itself:</p>
+<ul>
+<li><b>Awitan alone</b> is enough for a cell group with phones only: chord charts for the musicians, and a lineup link in the group chat so everyone reads the lyrics on their phone.</li>
+<li><b>Awitan Presenter alone</b> shows Bible verses, announcements, a countdown, pictures, videos and PDF slides on the TV. On a laptop that already has songs in Awitan, it shows those songs too.</li>
+<li><b>Pangaral alone</b> makes the sermon verse slides, shows them on the TV from its own TV screen, and downloads them as PowerPoint or PDF.</li>
+</ul>
+<h2 id="together">…and they are more powerful together</h2>
+<p>Joined by one team, the three apps share the same lineup:</p>
+<ul>
+<li>The song leader changes a word or the song order in Awitan, and the TV changes within seconds, even in the middle of a song.</li>
+<li>The pastor sends the sermon slides from Pangaral into the same lineup, between the songs, so the media volunteer runs the whole service from one screen.</li>
+<li>Members’ phones follow what is on the TV, songs and sermon slides alike, and the lineup link in the group chat always shows the latest version.</li>
+<li>Nobody sends files back and forth, and nobody has to retype the lyrics or the verses.</li>
+</ul>
+<h2 id="first">Start with Awitan: it makes the team link</h2>
+<p>The <b>team link</b> is what joins the three apps, and it is made in Awitan. So Awitan is the first app to open. There is no sign-up and no password: the team link itself is the key to your church’s team.</p>
+<ol class="steps">
+<li><b>Open Awitan and start your team.</b> Open <a href="/songs/">Awitan</a>. In the setup guide, tap {U("Start our team library")} and type your church’s name. This makes your team and its <b>editor link</b>.</li>
+<li><b>Keep the editor link safe.</b> Tap {U("Save the editor link (card)")} and print it or keep it in the church files. Awitan has no accounts, so this card is how you get back into your team on a new device.</li>
+<li><b>Add your songs.</b> Type them in, or bring them in from PDF songbooks, Word files, Google Docs or screenshots in {U("From files")}. Free public domain hymns are in {U("Free songs")}.</li>
+<li><b>Invite the worship team.</b> In the {U("Team")} tab, open {U("Team links")} and send the <b>worship team link</b> to your singers and musicians, and a <b>small group link</b> to each cell group’s song leader.</li>
+<li><b>Make Sunday’s lineup.</b> In {U("Lineups")}, tap {U("New lineup")}, set the date and add the songs with their keys.</li>
+<li><b>Connect the church laptop.</b> In the Team tab, copy the link under <i>Lyrics on the church TV</i> and open it on the laptop connected to the TV. Awitan Presenter opens with your team’s songs and lineups.</li>
+<li><b>Connect the pastor.</b> On the device where the pastor makes the slides, open the team link in Awitan once. Then, in <a href="/sermon-slides/">Pangaral</a>, upload the sermon, tap {U("Send to Awitan Presenter")} and pick Sunday’s lineup.</li>
+<li><b>Send the lineup to the church.</b> In Awitan, tap {U("Send to group")}, or in the Presenter click 📱 <b>Phones</b> to show a QR code on the TV. Members open it with no app and no sign-up.</li>
+</ol>
+<p class="tip">Already made a team? Don’t make a second one on another device. Open the same team link there instead, so everyone stays in one library.</p>
+<h2 id="roles">Who does what on Sunday</h2>
+<table class="tbl"><tr><th>Person</th><th>App</th><th>What they do</th></tr>
+<tr><td>Song leader</td><td>Awitan</td><td>Prepares the lineup and keys, fixes lyrics, can lead the phones with 📡 Lead group</td></tr>
+<tr><td>Pastor</td><td>Pangaral</td><td>Makes the sermon slides and sends them to the lineup; sends again after any fix</td></tr>
+<tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Shows the lineup on the TV, plus Bible verses, announcements and media; ticks Phones follow</td></tr>
+<tr><td>Musicians</td><td>Awitan</td><td>Read the chord charts in the lineup’s keys; tap Follow the leader</td></tr>
+<tr><td>Members</td><td>Lineup link</td><td>Read the lyrics and the sermon verses on their phones</td></tr>
+</table>
+<h2 id="version">Versions</h2>
+<p>The three apps are released together as one suite. This is <b>version {VERSION}</b> (December 2026). Bug fixes and small improvements come as 1.1, 1.2 and so on; big changes as 2.0. See <a href="/guides/en/whats-new/">What’s new</a> for what changed in each version. The apps update by themselves: just reload the page.</p>
+'''
+INTRO_FIL=f'''
+<p>Ang <b>Worship Service Suite</b> ay tatlong libreng app mula sa Dunong Agapay na nagtutulungan para sa worship service: inihahanda ng song leader ang songs, inihahanda ng pastor ang sermon, at ipinapakita ng media volunteer ang lahat sa TV ng church, habang sumasabay ang members sa phones nila.</p>
+{APPS_FIL}
+<h2 id="mag-isa">Gumagana ang bawat app kahit mag-isa</h2>
+<p>Hindi kailangang gamitin ang tatlo. Buo na ang bawat app kahit mag-isa:</p>
+<ul>
+<li><b>Awitan lang</b> ay sapat na para sa cell group na phones lang ang gamit: chord charts para sa musicians, at lineup link sa group chat para mabasa ng lahat ang lyrics sa phone nila.</li>
+<li><b>Awitan Presenter lang</b> ay naglalabas sa TV ng Bible verses, announcements, countdown, pictures, videos at PDF slides. Sa laptop na may songs na sa Awitan, maipapakita rin nito ang songs na iyon.</li>
+<li><b>Pangaral lang</b> ay gumagawa ng sermon verse slides, naglalabas nito sa TV gamit ang sarili nitong TV screen, at nagda-download bilang PowerPoint o PDF.</li>
+</ul>
+<h2 id="sama-sama">…pero mas malakas kapag magkakasama</h2>
+<p>Kapag pinagsama ng iisang team, iisang lineup ang gamit ng tatlong app:</p>
+<ul>
+<li>Binago ng song leader ang isang salita o ang order ng songs sa Awitan, at magbabago ang TV sa loob ng ilang segundo, kahit nasa gitna ng kanta.</li>
+<li>Ipinapadala ng pastor ang sermon slides mula sa Pangaral papunta sa parehong lineup, sa pagitan ng songs, kaya iisang screen lang ang hawak ng media volunteer sa buong service.</li>
+<li>Sumusunod sa TV ang phones ng members, songs man o sermon slides, at laging pinakabago ang lineup link sa group chat.</li>
+<li>Walang nagpapadala ng files pabalik-balik, at walang kailangang mag-type ulit ng lyrics o verses.</li>
+</ul>
+<h2 id="una">Simulan sa Awitan: dito ginagawa ang team link</h2>
+<p>Ang <b>team link</b> ang nagdudugtong sa tatlong app, at ginagawa ito sa Awitan. Kaya Awitan ang unang bubuksan. Walang sign-up at walang password: ang team link mismo ang susi sa team ng church ninyo.</p>
+<ol class="steps">
+<li><b>Buksan ang Awitan at simulan ang team.</b> Buksan ang <a href="/songs/">Awitan</a>. Sa setup guide, i-tap ang {U("Simulan ang team library namin")} at i-type ang pangalan ng church. Gagawin nito ang team ninyo at ang <b>editor link</b>.</li>
+<li><b>Ingatan ang editor link.</b> I-tap ang {U("Save the editor link (card)")} at i-print ito o itago sa files ng church. Walang account ang Awitan, kaya ang card na ito ang paraan para makapasok ulit sa team sa bagong device.</li>
+<li><b>Idagdag ang songs.</b> I-type, o mag-import mula sa PDF songbooks, Word files, Google Docs o screenshots sa {U("Mula sa file")}. Nasa {U("Libreng songs")} ang libreng public domain hymns.</li>
+<li><b>Pasalihin ang worship team.</b> Sa tab na {U("Team")}, buksan ang {U("Team links")} at ipadala ang <b>worship team link</b> sa singers at musicians, at ang <b>small group link</b> sa song leader ng bawat cell group.</li>
+<li><b>Gawin ang lineup sa Linggo.</b> Sa {U("Lineups")}, i-tap ang {U("Bagong lineup")}, ilagay ang petsa at idagdag ang songs kasama ang keys.</li>
+<li><b>Ikabit ang laptop ng church.</b> Sa Team tab, kopyahin ang link sa ilalim ng <i>Lyrics sa TV ng church</i> at buksan ito sa laptop na nakakabit sa TV. Bubukas ang Awitan Presenter dala ang songs at lineups ng team.</li>
+<li><b>Ikabit ang pastor.</b> Sa device na gagawan ng pastor ng slides, buksan nang isang beses ang team link sa Awitan. Pagkatapos, sa <a href="/sermon-slides/">Pangaral</a>, i-upload ang sermon, i-tap ang {U("Ipadala sa Awitan Presenter")} at piliin ang lineup sa Linggo.</li>
+<li><b>Ipadala ang lineup sa church.</b> Sa Awitan, i-tap ang {U("Ipadala sa grupo")}, o sa Presenter i-click ang 📱 <b>Phones</b> para ilabas ang QR code sa TV. Mabubuksan ito ng members nang walang app at walang sign-up.</li>
+</ol>
+<p class="tip">May team na kayo? Huwag nang gumawa ng pangalawa sa ibang device. Buksan na lang doon ang parehong team link, para iisang library lang ang gamit ng lahat.</p>
+<h2 id="tungkulin">Sino ang gagawa ng ano sa Linggo</h2>
+<table class="tbl"><tr><th>Sino</th><th>App</th><th>Gagawin</th></tr>
+<tr><td>Song leader</td><td>Awitan</td><td>Inihahanda ang lineup at keys, inaayos ang lyrics, puwedeng mag-lead sa phones gamit ang 📡 Lead group</td></tr>
+<tr><td>Pastor</td><td>Pangaral</td><td>Ginagawa ang sermon slides at ipinapadala sa lineup; ipinapadala ulit kapag may inayos</td></tr>
+<tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Inilalabas ang lineup sa TV, pati Bible verses, announcements at media; chine-check ang Phones follow</td></tr>
+<tr><td>Musicians</td><td>Awitan</td><td>Binabasa ang chord charts sa key ng lineup; tina-tap ang Follow the leader</td></tr>
+<tr><td>Members</td><td>Lineup link</td><td>Binabasa ang lyrics at sermon verses sa phones nila</td></tr>
+</table>
+<h2 id="version">Versions</h2>
+<p>Sabay na inilalabas ang tatlong app bilang iisang suite. Ito ang <b>version {VERSION}</b> (December 2026). Ang bug fixes at maliliit na improvements ay 1.1, 1.2 at iba pa; ang malalaking pagbabago ay 2.0. Tingnan ang <a href="/guides/whats-new/">Ano ang bago</a> para sa nagbago sa bawat version. Kusang nag-a-update ang apps: i-reload lang ang page.</p>
+'''
+INTRO_FAQ_EN=[
+ ('Which app should we open first?','Awitan. It makes the team link that joins the three apps. Awitan Presenter and Pangaral use that same team, so set up the team in Awitan before connecting the others.'),
+ ('Do we have to use all three apps?','No. Each app works on its own. A cell group with only phones needs only Awitan. A church that only wants verse slides can use Pangaral by itself. Use all three when you want one lineup for the whole service.'),
+ ('Do the apps cost anything or need an account?','No. They are free, with no sign-up, no email and no password. Please keep the “Made by Dunong” credit and do not sell them.'),
+ ('What if we don’t have internet at church?','Each app keeps working offline on a device where it was opened once with internet. Changes made offline sync when the internet comes back. Live updates between devices and phones following the TV need internet.'),
+]
+INTRO_FAQ_FIL=[
+ ('Aling app ang unang bubuksan?','Ang Awitan. Ito ang gumagawa ng team link na nagdudugtong sa tatlong app. Iisang team ang gamit ng Awitan Presenter at Pangaral, kaya i-setup muna ang team sa Awitan bago ikabit ang dalawa.'),
+ ('Kailangan bang gamitin ang tatlong app?','Hindi. Gumagana ang bawat app kahit mag-isa. Awitan lang ang kailangan ng cell group na phones lang ang gamit. Puwedeng Pangaral lang ang gamitin ng church na verse slides lang ang kailangan. Gamitin ang tatlo kapag gusto ninyo ng iisang lineup para sa buong service.'),
+ ('May bayad ba o kailangan ng account?','Wala. Libre sila, walang sign-up, walang email at walang password. Huwag lang alisin ang “Made by Dunong” at huwag silang ibenta.'),
+ ('Paano kung walang internet sa church?','Gumagana offline ang bawat app sa device na nabuksan na ito nang may internet. Magsi-sync ang changes na ginawa offline pagbalik ng internet. Kailangan ng internet ang live updates sa pagitan ng devices at ang pagsunod ng phones sa TV.'),
+]
+page('worship-service-suite',
+ 'Worship Service Suite: Paano Gamitin Nang Sabay ang Awitan, Awitan Presenter at Pangaral · Gabay',
+ 'Simulan dito: paano gumagana nang sabay ang Awitan (lyrics at chords), Awitan Presenter (lyrics sa TV) at Pangaral (sermon verse slides). Unahin ang Awitan dahil dito ginagawa ang team link.',
+ 'Worship Service Suite: simulan dito',
+ 'Tatlong libreng app para sa worship service. Gumagana ang bawat isa kahit mag-isa, pero mas malakas kapag magkakasama. Unahin ang Awitan.',
+ 'Gabay · Worship Service Suite · Version '+VERSION,
+ [('mag-isa','Kahit mag-isa'),('sama-sama','Kapag magkakasama'),('una','Simulan sa Awitan'),('tungkulin','Sino ang gagawa ng ano'),('version','Versions'),('faq','FAQ')],
+ INTRO_FIL,INTRO_FAQ_FIL,lang='fil',ser=cta(False))
+page('worship-service-suite',
+ 'Worship Service Suite: How Awitan, Awitan Presenter and Pangaral Work Together · Guide',
+ 'Start here: how Awitan (lyrics and chords), Awitan Presenter (lyrics on the TV) and Pangaral (sermon verse slides) work together. Start with Awitan, because it makes the team link.',
+ 'Worship Service Suite: start here',
+ 'Three free apps for the worship service. Each works on its own, and they are more powerful together. Start with Awitan.',
+ 'Guide · Worship Service Suite · Version '+VERSION,
+ [('alone','On its own'),('together','Together'),('first','Start with Awitan'),('roles','Who does what'),('version','Versions'),('faq','FAQ')],
+ INTRO_EN,INTRO_FAQ_EN,lang='en',ser=cta(True))
+
+# ======================= 2. What's new =======================
+NEW_EN=f'''
+<p>The Worship Service Suite is <b>Awitan</b>, <b>Awitan Presenter</b> and <b>Pangaral</b>. The three apps get one version number together, because a change in one often touches the others. To see which version you have, look at the bottom of each app’s page or its help.</p>
+<h2 id="v1-0">Version 1.0 · December 6, 2026</h2>
+<p>The first release of the suite.</p>
+<h3>🎵 Awitan: lyrics and chords</h3>
+<ul>
+<li>Chord charts with the chords above the words; transpose, capo, chords as numbers (1 4 5) and chord diagrams for guitar, ukulele and piano.</li>
+<li>Import songs from PDF songbooks (even two-column, numbered songbooks), Word, Google Docs, ChordPro files, screenshots and photos.</li>
+<li>Lineups with their own keys and song order. Send a lineup to the group chat with one link; phones need no app and no sign-up.</li>
+<li>Team links with no account: editor, worship team and small group links, locked songs for cell groups, and an editor link card to keep safe.</li>
+<li>📡 Lead group and Follow the leader: phones move with the song leader.</li>
+<li>Sermon slides from Pangaral sit in the lineup and can be read on phones, between the songs. Copy as text for Messenger includes the verses.</li>
+<li>Simple and Full modes, a first-time setup guide, offline use, backup to a file or Excel / Google Sheets, and the free Awitan Library of public domain hymns.</li>
+</ul>
+<h3>📺 Awitan Presenter: lyrics on the church TV</h3>
+<ul>
+<li>Shows the lineup from Awitan on the TV, and takes in changes from the worship team within seconds, even on the slide that is on the TV.</li>
+<li>Bible verses (KJV, Berean Standard Bible, Ang Biblia 1905), announcements, countdown, scrolling notice, logo screen and black screen.</li>
+<li>Media tab: PDF slides from PowerPoint, Google Slides or Canva, photos and videos with sound, kept on the laptop and working offline.</li>
+<li>Stage screen for singers and band, with chords in the lineup’s key, the next part and messages from the media table.</li>
+<li>📱 Phones: the lineup link and a QR code, which can be shown on the TV. Phones follow the TV, songs and sermon slides alike.</li>
+<li>Look: fonts, colors, backgrounds (pictures and videos), transitions, and a Bottom position for livestreams. Sermon slides can keep the look they were made with, or match the songs.</li>
+<li>Reorder, remove and add lineup items right from the Presenter; works with keyboard shortcuts and clickers.</li>
+</ul>
+<h3>📖 Pangaral: sermon verse slides</h3>
+<ul>
+<li>Upload a sermon (Word, PDF, OpenDocument or text) and every Bible verse becomes a slide, in order. Bold main points get their own slides.</li>
+<li>KJV, Berean Standard Bible and Ang Biblia 1905 built in, or two versions on one slide. NKJV and other versions by typing the verses in italics in the sermon.</li>
+<li>Lecture or Bible class mode: big bold headers stay on top while the points and verses change below.</li>
+<li>Present on the TV, or download PowerPoint or PDF. Works offline.</li>
+<li>Send to Awitan Presenter: the slides join the worship team’s lineup and update when sent again. If the lineup already has slides made on another device, Pangaral asks whether to replace them.</li>
+</ul>
+<h3>🔗 Working together</h3>
+<ul>
+<li>One team link from Awitan joins all three apps.</li>
+<li>Each app has its own icon on the browser tab and the phone’s home screen.</li>
+</ul>
+<h2 id="numbers">How the versions are numbered</h2>
+<p><b>1.0</b> is this first release. Bug fixes and small improvements will be <b>1.1, 1.2</b> and so on. Big changes, like a new way the apps work together, will be <b>2.0</b>. The apps update by themselves: reload the page to get the newest version. If something looks wrong, please mention the version number when you report it.</p>
+'''
+NEW_FIL=f'''
+<p>Ang Worship Service Suite ay ang <b>Awitan</b>, <b>Awitan Presenter</b> at <b>Pangaral</b>. Iisa ang version number ng tatlong app, dahil madalas na naaapektuhan ng pagbabago sa isa ang iba pa. Para malaman ang version ninyo, tingnan ang ibaba ng page ng bawat app o ang help nito.</p>
+<h2 id="v1-0">Version 1.0 · December 6, 2026</h2>
+<p>Ang unang release ng suite.</p>
+<h3>🎵 Awitan: lyrics at chords</h3>
+<ul>
+<li>Chord charts na nasa itaas ng salita ang chords; transpose, capo, chords bilang numbers (1 4 5) at chord diagrams para sa gitara, ukulele at piano.</li>
+<li>Mag-import ng songs mula sa PDF songbooks (kahit dalawang column at may song numbers), Word, Google Docs, ChordPro files, screenshots at litrato.</li>
+<li>Lineups na may sariling keys at order ng songs. Ipadala ang lineup sa group chat gamit ang isang link; walang app at walang sign-up sa phones.</li>
+<li>Team links na walang account: editor, worship team at small group links, naka-lock na songs para sa cell groups, at editor link card na dapat ingatan.</li>
+<li>📡 Lead group at Follow the leader: sumasabay ang phones sa song leader.</li>
+<li>Nasa lineup ang sermon slides mula sa Pangaral at nababasa ito sa phones, sa pagitan ng songs. Kasama ang verses sa Kopyahin bilang text para sa Messenger.</li>
+<li>Simple at Full modes, setup guide sa unang bukas, gumagana offline, backup sa file o Excel / Google Sheets, at ang libreng Awitan Library ng public domain hymns.</li>
+</ul>
+<h3>📺 Awitan Presenter: lyrics sa TV ng church</h3>
+<ul>
+<li>Inilalabas sa TV ang lineup mula sa Awitan, at natatanggap ang changes ng worship team sa loob ng ilang segundo, kahit sa slide na nasa TV.</li>
+<li>Bible verses (KJV, Berean Standard Bible, Ang Biblia 1905), announcements, countdown, scrolling notice, logo screen at black screen.</li>
+<li>Media tab: PDF slides mula sa PowerPoint, Google Slides o Canva, photos at videos na may tunog, nakatago sa laptop at gumagana offline.</li>
+<li>Stage screen para sa singers at band, may chords sa key ng lineup, ang susunod na bahagi at messages mula sa media table.</li>
+<li>📱 Phones: ang lineup link at QR code, na puwedeng ilabas sa TV. Sumusunod sa TV ang phones, songs man o sermon slides.</li>
+<li>Itsura: fonts, kulay, backgrounds (pictures at videos), transitions, at Bottom position para sa livestream. Puwedeng manatili ang itsura ng sermon slides gaya ng pagkagawa, o gawing kapareho ng songs.</li>
+<li>Ilipat, alisin at magdagdag ng items sa lineup mula mismo sa Presenter; gumagana sa keyboard shortcuts at clickers.</li>
+</ul>
+<h3>📖 Pangaral: sermon verse slides</h3>
+<ul>
+<li>I-upload ang sermon (Word, PDF, OpenDocument o text) at magiging slide ang bawat Bible verse, ayon sa pagkakasunod. May sariling slide din ang naka-bold na main points.</li>
+<li>May KJV, Berean Standard Bible at Ang Biblia 1905, o dalawang version sa isang slide. Ang NKJV at ibang versions ay sa pag-type ng verses nang naka-italic sa sermon.</li>
+<li>Lecture o Bible class mode: nananatili sa itaas ang malalaking bold na headers habang nagpapalit sa ibaba ang points at verses.</li>
+<li>Ilabas sa TV, o i-download bilang PowerPoint o PDF. Gumagana offline.</li>
+<li>Ipadala sa Awitan Presenter: papasok ang slides sa lineup ng worship team at mag-a-update kapag ipinadala ulit. Kung may slides na ang lineup na ginawa sa ibang device, tatanungin ng Pangaral kung papalitan ito.</li>
+</ul>
+<h3>🔗 Magkakasama</h3>
+<ul>
+<li>Iisang team link mula sa Awitan ang nagdudugtong sa tatlong app.</li>
+<li>May sariling icon ang bawat app sa browser tab at sa home screen ng phone.</li>
+</ul>
+<h2 id="numbers">Paano binibilang ang versions</h2>
+<p>Ang <b>1.0</b> ang unang release na ito. Ang bug fixes at maliliit na improvements ay magiging <b>1.1, 1.2</b> at iba pa. Ang malalaking pagbabago, gaya ng bagong paraan ng pagtutulungan ng apps, ay magiging <b>2.0</b>. Kusang nag-a-update ang apps: i-reload lang ang page para makuha ang pinakabagong version. Kapag may napansing mali, pakibanggit ang version number sa pag-report.</p>
+'''
+page('whats-new',
+ 'Ano ang Bago sa Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
+ 'Ang mga pagbabago sa bawat version ng Awitan, Awitan Presenter at Pangaral. Version 1.0: ang unang release ng Worship Service Suite.',
+ 'Ano ang bago',
+ 'Ang nagbago sa bawat version ng Awitan, Awitan Presenter at Pangaral.',
+ 'Worship Service Suite · Version '+VERSION,
+ [('v1-0','Version 1.0'),('numbers','Paano binibilang ang versions')],
+ NEW_FIL,None,lang='fil',ser=cta(False))
+page('whats-new',
+ 'What\'s New in the Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
+ 'What changed in each version of Awitan, Awitan Presenter and Pangaral. Version 1.0: the first release of the Worship Service Suite.',
+ 'What’s new',
+ 'What changed in each version of Awitan, Awitan Presenter and Pangaral.',
+ 'Worship Service Suite · Version '+VERSION,
+ [('v1-0','Version 1.0'),('numbers','How versions are numbered')],
+ NEW_EN,None,lang='en',ser=cta(True))
+
+# ======================= 3. Awitan Presenter FAQ =======================
+P_EN=[
+ ('Getting started','start',[
+  ('What do we need to use Awitan Presenter?','A laptop connected to the TV or projector with an HDMI cable, and Chrome, Edge or Safari. Nothing to install and no sign-up. On Windows press Win + P and choose Extend; on a Mac, don’t mirror the displays.'),
+  ('Do we need Awitan to use the Presenter?','For songs, yes: the songs and lineups come from Awitan. Without songs, the Presenter still shows Bible verses, announcements, a countdown, a scrolling notice, pictures, videos and PDF slides.'),
+  ('How do we connect the Presenter to our team?','In Awitan, open the Team tab and copy the link under “Lyrics on the church TV”, then open it on the church laptop. Or, in the Presenter, choose “+ Add a team library…” at the top left and paste the team link.'),
+  ('Can I use it without a team, on one laptop?','Yes. If the songs are in Awitan on that same laptop, choose “This laptop (Awitan)” at the top left. Live updates from other phones need a team.'),
+  ('Does it work without internet?','Yes, once it was opened with internet on that laptop. The team’s songs are kept on the laptop, and media files are stored there too. Updates from the worship team come in when the internet is back.'),
+ ]),
+ ('During the service','service',[
+  ('How do I put the words on the TV?','Click “Open TV screen” and move the window to the TV (Chrome and Edge can do this for you). Click a song in the lineup, then click a slide. Use the arrow keys or a clicker to go on; at the last slide, Next goes to the next song.'),
+  ('What if the song leader changes a word or the order during the service?','The change comes in within a few seconds, even on the slide that is on the TV. The TV stays on the same part of the song.'),
+  ('How do members follow on their phones?','Click 📱 Phones for the lineup link and its QR code, and show the QR code on the TV if you like. Tick “Phones follow”: their phones highlight the part on the TV, for songs and for sermon slides. Bible verses, announcements and media show on the TV only.'),
+  ('How do I show the sermon slides?','The pastor sends them from Pangaral into the lineup. They appear as “📖” and the sermon title, between the songs. Click it like a song. If the pastor sends again after a fix, the new slides come in by themselves.'),
+  ('Can the sermon slides look like the songs?','Yes. Open Look › Sermon slides and choose “Same look as the songs”. With the Bottom (livestream) position, sermon slides always use the songs’ look.'),
+  ('Is there a screen for the singers and band?','Yes. Click “Stage screen” and put it on a second monitor or TV facing the stage. It shows the chords in the lineup’s key, the next part, a clock and messages you send, like “Repeat chorus”.'),
+ ]),
+ ('Slides, media and look','media',[
+  ('Can we show a PowerPoint or Canva presentation?','Save it as a PDF first, then add the PDF in the Media tab. Every page becomes a slide. Photos and videos (MP4) can be added there too, and they stay on the laptop.'),
+  ('Can we change the font, colors and background?','Yes, in Look: font, size, color, shadow, outline, capital letters, alignment and position, backgrounds from the list or your own picture or video, and the change between slides (fade, cut or slide).'),
+  ('We livestream the service. Can the words go at the bottom?','Yes. In Look, set “Where” to “Bottom (livestream)” and choose a plain or green background for your streaming software.'),
+  ('Which keys and clickers work?','→, Space and Page Down go forward; ← and Page Up go back. B shows a black screen, H hides the words, L shows the logo screen, C goes to the chorus, and 1 to 9 jump to a part. Most presentation clickers send these keys.'),
+ ]),
+]
+P_FIL=[
+ ('Pagsisimula','simula',[
+  ('Ano ang kailangan para gamitin ang Awitan Presenter?','Laptop na nakakabit sa TV o projector gamit ang HDMI cable, at Chrome, Edge o Safari. Walang ii-install at walang sign-up. Sa Windows, pindutin ang Win + P at piliin ang Extend; sa Mac, huwag i-mirror ang displays.'),
+  ('Kailangan ba ng Awitan para magamit ang Presenter?','Para sa songs, oo: galing sa Awitan ang songs at lineups. Kahit walang songs, kaya pa ring ilabas ng Presenter ang Bible verses, announcements, countdown, scrolling notice, pictures, videos at PDF slides.'),
+  ('Paano ikakabit ang Presenter sa team namin?','Sa Awitan, buksan ang Team tab at kopyahin ang link sa ilalim ng “Lyrics sa TV ng church”, tapos buksan ito sa laptop ng church. O kaya, sa Presenter, piliin ang “+ Magdagdag ng team library…” sa kaliwang itaas at i-paste ang team link.'),
+  ('Puwede ba itong gamitin nang walang team, sa iisang laptop?','Oo. Kung nasa Awitan sa parehong laptop ang songs, piliin ang “Ang laptop na ito (Awitan)” sa kaliwang itaas. Kailangan ng team para sa live updates mula sa ibang phones.'),
+  ('Gumagana ba ito kahit walang internet?','Oo, basta nabuksan na ito nang may internet sa laptop na iyon. Nakatago sa laptop ang songs ng team, pati ang media files. Papasok ang updates ng worship team pagbalik ng internet.'),
+ ]),
+ ('Habang nagse-service','service',[
+  ('Paano ilalabas ang lyrics sa TV?','I-click ang “Buksan ang TV screen” at ilipat ang window sa TV (kaya itong gawin ng Chrome at Edge para sa iyo). I-click ang kanta sa lineup, tapos i-click ang slide. Gamitin ang arrow keys o clicker; sa huling slide, ang Susunod ay pupunta sa susunod na kanta.'),
+  ('Paano kung binago ng song leader ang isang salita o ang order habang nagse-service?','Papasok ang pagbabago sa loob ng ilang segundo, kahit sa slide na nasa TV. Mananatili ang TV sa parehong bahagi ng kanta.'),
+  ('Paano sasabay ang members sa phones nila?','I-click ang 📱 Phones para sa lineup link at QR code nito, at ilabas ang QR code sa TV kung gusto mo. I-check ang “Sumunod ang phones”: iha-highlight ng phones ang bahaging nasa TV, sa songs at sa sermon slides. Sa TV lang lumalabas ang Bible verses, announcements at media.'),
+  ('Paano ilalabas ang sermon slides?','Ipinapadala ito ng pastor mula sa Pangaral papunta sa lineup. Lalabas ito bilang “📖” at ang pamagat ng sermon, sa pagitan ng songs. I-click ito gaya ng kanta. Kapag ipinadala ulit ng pastor pagkatapos mag-ayos, kusang papasok ang bagong slides.'),
+  ('Puwede bang kapareho ng songs ang itsura ng sermon slides?','Oo. Buksan ang Itsura › Sermon slides at piliin ang “Kapareho ng itsura ng songs”. Kapag Ibaba (livestream) ang position, laging itsura ng songs ang gamit ng sermon slides.'),
+  ('May screen ba para sa singers at band?','Oo. I-click ang “Stage screen” at ilagay ito sa pangalawang monitor o TV na nakaharap sa stage. Makikita roon ang chords sa key ng lineup, ang susunod na bahagi, orasan at messages na ipapadala mo, gaya ng “Ulitin ang chorus”.'),
+ ]),
+ ('Slides, media at itsura','media',[
+  ('Puwede bang ilabas ang PowerPoint o Canva presentation?','I-save muna ito bilang PDF, tapos idagdag ang PDF sa Media tab. Magiging slide ang bawat page. Puwede ring magdagdag doon ng photos at videos (MP4), at nakatago sila sa laptop.'),
+  ('Puwede bang palitan ang font, kulay at background?','Oo, sa Itsura: font, laki, kulay, shadow, outline, capital letters, ayos at position, backgrounds mula sa listahan o sariling picture o video, at ang palit sa pagitan ng slides (fade, cut o slide).'),
+  ('Nagla-livestream kami. Puwede bang nasa ibaba ang lyrics?','Oo. Sa Itsura, gawing “Ibaba (livestream)” ang “Saan”, at pumili ng plain o green na background para sa streaming software ninyo.'),
+  ('Anong keys at clickers ang gumagana?','Pasulong ang →, Space at Page Down; pabalik ang ← at Page Up. Black screen ang B, itinatago ng H ang lyrics, logo screen ang L, pumupunta sa chorus ang C, at tumatalon sa bahagi ng kanta ang 1 hanggang 9. Ito rin ang keys na ipinapadala ng karamihan ng presentation clickers.'),
+ ]),
+]
+page('awitan-presenter-faq',
+ 'Awitan Presenter FAQ: Mga Madalas Itanong Tungkol sa Lyrics sa TV ng Church · Gabay',
+ 'Mga sagot tungkol sa Awitan Presenter: pagkabit sa TV at sa team ng Awitan, sermon slides mula sa Pangaral, phones na sumusunod, stage screen, PowerPoint at media, livestream at clickers.',
+ 'Awitan Presenter: mga madalas itanong',
+ 'Mabilis na sagot tungkol sa pagkabit sa TV, sermon slides, phones, media at livestream.',
+ 'Gabay · Awitan Presenter FAQ',toc(P_FIL),
+ '<p>Narito ang mga tanong na madalas itanong ng media volunteers at pastors tungkol sa Awitan Presenter, ang app para sa laptop na nakakabit sa TV ng church.</p>',
+ P_FIL,lang='fil',ser=cta(False,'presenter'))
+page('awitan-presenter-faq',
+ 'Awitan Presenter FAQ: Questions About Lyrics on the Church TV · Guide',
+ 'Answers about Awitan Presenter: connecting the TV and your Awitan team, sermon slides from Pangaral, phones that follow, the stage screen, PowerPoint and media, livestreams and clickers.',
+ 'Awitan Presenter: frequently asked questions',
+ 'Quick answers about connecting the TV, sermon slides, phones, media and livestreams.',
+ 'Guide · Awitan Presenter FAQ',toc(P_EN),
+ '<p>Here are the questions media volunteers and pastors ask most about Awitan Presenter, the app for the laptop connected to the church TV.</p>',
+ P_EN,lang='en',ser=cta(True,'presenter'))
+
+# ======================= 4. Pangaral FAQ =======================
+G_EN=[
+ ('Making the slides','make',[
+  ('How does Pangaral find the verses?','Upload the sermon (Word .docx, PDF, OpenDocument or text) or paste it. Pangaral reads references like “John 3:16”, “Juan 3:16-18” or “Rom. 8:28” and makes one slide per verse, in the order of the sermon. Check the list in step 2: untick a verse you won’t show, or fix a reference by typing over it.'),
+  ('Can main points have their own slides?','Yes. Words in bold in your sermon each get a slide, in sermon order. In “Lecture or Bible class” mode, big bold headers stay at the top while the points and verses under them change below.'),
+  ('Which Bible versions are built in?','The King James Version, the Berean Standard Bible and Ang Biblia 1905 (Tagalog). You can show two at once, for example English with Tagalog below it.'),
+  ('How do we use the NKJV, NIV or another version?','Those versions are copyrighted, so they can’t be built into a free tool. Type or paste the verses in italics next to their references in your sermon, like “John 3:16 (NKJV) <i>For God so loved the world…</i>”. Those exact words go on the slides. For NKJV, the required copyright line is filled in for you on the last slide.'),
+  ('Is my sermon uploaded anywhere?','No. The file is read inside your browser and stays on your device. Only when you tap “Send to Awitan Presenter” are the slides themselves sent to your team’s lineup.'),
+ ]),
+ ('Showing the slides','show',[
+  ('How do I show the slides on the TV?','With a laptop connected to the TV, tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from the Pangaral page or with a clicker. You can also download PowerPoint or PDF.'),
+  ('Does it work without internet?','Yes, after it was opened once with internet on that device. Tap “Save all 3 Bibles for offline” so every version is ready.'),
+ ]),
+ ('With Awitan and Awitan Presenter','together',[
+  ('How do the slides get into the worship team’s lineup?','The device needs to be on your church’s Awitan team: open the team link in Awitan once on it. Then tap “Send to Awitan Presenter”, pick the team and the lineup, and tap “Send to the lineup”. The slides appear between the songs in Awitan and in the Presenter.'),
+  ('I fixed a typo after sending. Do I send again?','Yes. Sending again replaces the slides in the same place in the lineup, and the Presenter shows the new ones within seconds, even if they are on the TV.'),
+  ('I started the slides on my laptop and fixed them on my phone. Will there be two sermons?','No, if you choose to replace. When the lineup already has sermon slides made on another device, Pangaral asks whether to replace them or add these as another sermon. A new sermon file, or tapping Clear, starts new slides, so last week’s slides are never changed by mistake.'),
+  ('Can members read the verses on their phones?','Yes. In Awitan’s Start worship and in the lineup link, the sermon shows between the songs as easy-to-read text with the verse references. When Phones follow is on in the Presenter, the phones highlight the slide on the TV.'),
+  ('Our church has only one laptop. Do we need a team?','No. Tap “Open in Presenter on this computer” and the slides show up in Awitan Presenter under More › Sermon slides on the same laptop.'),
+ ]),
+]
+G_FIL=[
+ ('Paggawa ng slides','make',[
+  ('Paano hinahanap ng Pangaral ang verses?','I-upload ang sermon (Word .docx, PDF, OpenDocument o text) o i-paste ito. Binabasa ng Pangaral ang references gaya ng “John 3:16”, “Juan 3:16-18” o “Rom. 8:28” at gumagawa ng isang slide bawat verse, ayon sa pagkakasunod sa sermon. I-check ang listahan sa step 2: alisin ang check sa verse na hindi ipapakita, o ayusin ang reference sa pag-type sa ibabaw nito.'),
+  ('Puwede bang may sariling slide ang main points?','Oo. May sariling slide ang bawat salitang naka-bold sa sermon, ayon sa pagkakasunod. Sa “Lecture o Bible class” mode, nananatili sa itaas ang malalaking bold na headers habang nagpapalit sa ibaba ang points at verses.'),
+  ('Anong Bible versions ang kasama na?','Ang King James Version, ang Berean Standard Bible at ang Ang Biblia 1905 (Tagalog). Puwedeng sabay ang dalawa, halimbawa English na may Tagalog sa ibaba.'),
+  ('Paano gagamitin ang NKJV, NIV o ibang version?','Copyrighted ang mga version na iyon, kaya hindi sila maisasama sa libreng tool. I-type o i-paste ang verses nang naka-italic sa tabi ng references sa sermon, gaya ng “John 3:16 (NKJV) <i>For God so loved the world…</i>”. Ang eksaktong mga salitang iyon ang ilalagay sa slides. Para sa NKJV, kusang inilalagay ang kailangang copyright line sa huling slide.'),
+  ('Ina-upload ba kung saan ang sermon ko?','Hindi. Binabasa ang file sa loob ng browser mo at nananatili sa device mo. Kapag i-tap mo lang ang “Ipadala sa Awitan Presenter” saka ipinapadala ang slides mismo sa lineup ng team ninyo.'),
+ ]),
+ ('Pagpapakita ng slides','show',[
+  ('Paano ilalabas ang slides sa TV?','Sa laptop na nakakabit sa TV, i-tap ang “TV screen”, i-drag ang bagong window sa TV at gawing full screen. Kontrolin ang slides mula sa Pangaral page o gamit ang clicker. Puwede ring i-download bilang PowerPoint o PDF.'),
+  ('Gumagana ba kahit walang internet?','Oo, pagkatapos itong mabuksan nang isang beses nang may internet sa device na iyon. I-tap ang “I-save ang 3 Bible para sa offline” para handa ang bawat version.'),
+ ]),
+ ('Kasama ang Awitan at Awitan Presenter','together',[
+  ('Paano papasok ang slides sa lineup ng worship team?','Kailangang kasali ang device sa team ng church ninyo sa Awitan: buksan nang isang beses dito ang team link sa Awitan. Pagkatapos, i-tap ang “Ipadala sa Awitan Presenter”, piliin ang team at lineup, at i-tap ang “Ipadala sa lineup”. Lalabas ang slides sa pagitan ng songs sa Awitan at sa Presenter.'),
+  ('May inayos akong typo pagkatapos magpadala. Ipapadala ko ba ulit?','Oo. Papalitan ng bagong padala ang slides sa parehong puwesto sa lineup, at ilalabas ng Presenter ang bago sa loob ng ilang segundo, kahit nasa TV na ito.'),
+  ('Sinimulan ko sa laptop at inayos sa phone. Magiging dalawa ba ang sermon?','Hindi, kung pipiliin mong palitan. Kapag may sermon slides na ang lineup na ginawa sa ibang device, itatanong ng Pangaral kung papalitan ito o idadagdag bilang isa pang sermon. Ang bagong sermon file, o ang pag-tap sa Clear, ay nagsisimula ng bagong slides, kaya hindi mababago nang di-sinasadya ang slides noong nakaraang linggo.'),
+  ('Mababasa ba ng members ang verses sa phones nila?','Oo. Sa Simulan ang worship ng Awitan at sa lineup link, lumalabas ang sermon sa pagitan ng songs bilang madaling basahing text kasama ang verse references. Kapag naka-on ang Sumunod ang phones sa Presenter, iha-highlight ng phones ang slide na nasa TV.'),
+  ('Isang laptop lang ang church namin. Kailangan ba ng team?','Hindi. I-tap ang “Buksan sa Presenter sa computer na ito” at lalabas ang slides sa Awitan Presenter sa ilalim ng Iba pa › Sermon slides sa parehong laptop.'),
+ ]),
+]
+page('pangaral-faq',
+ 'Pangaral FAQ: Mga Madalas Itanong Tungkol sa Sermon Verse Slides · Gabay',
+ 'Mga sagot tungkol sa Pangaral: paano hinahanap ang Bible verses sa sermon, main points, Bible versions at NKJV, pagpapakita sa TV, offline, at pagpapadala sa lineup ng Awitan Presenter.',
+ 'Pangaral: mga madalas itanong',
+ 'Mabilis na sagot tungkol sa paggawa ng sermon verse slides, Bible versions, pagpapakita sa TV at pagpapadala sa Awitan Presenter.',
+ 'Gabay · Pangaral FAQ',toc(G_FIL),
+ '<p>Narito ang mga tanong na madalas itanong ng pastors at Bible teachers tungkol sa Pangaral, ang libreng sermon verse slide maker.</p>',
+ G_FIL,lang='fil',ser=cta(False,'pangaral'))
+page('pangaral-faq',
+ 'Pangaral FAQ: Questions About Sermon Verse Slides · Guide',
+ 'Answers about Pangaral: how the Bible verses in a sermon are found, main points, Bible versions and NKJV, showing slides on the TV, offline use, and sending them to the Awitan Presenter lineup.',
+ 'Pangaral: frequently asked questions',
+ 'Quick answers about making sermon verse slides, Bible versions, showing them on the TV and sending them to Awitan Presenter.',
+ 'Guide · Pangaral FAQ',toc(G_EN),
+ '<p>Here are the questions pastors and Bible teachers ask most about Pangaral, the free sermon verse slide maker.</p>',
+ G_EN,lang='en',ser=cta(True,'pangaral'))
+print('suite guides ok')

@@ -5,8 +5,8 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import team_guides as G
 page=G.page
 
-PS=[('church-tv-lyrics','Paano ilabas ang lyrics sa TV o projector ng church'),('awitan-presenter','Lyrics sa TV, live mula sa lineup ng Awitan'),('quelea-openlp-alternative','Awitan Presenter, Quelea, OpenLP o ProPresenter?')]
-PS_EN=[('church-tv-lyrics','How to put lyrics on the church TV or projector'),('awitan-presenter','Lyrics on the TV, live from the Awitan lineup'),('quelea-openlp-alternative','Awitan Presenter, Quelea, OpenLP or ProPresenter?')]
+PS=[('church-tv-lyrics','Paano ilabas ang lyrics sa TV o projector ng church'),('awitan-presenter','Lyrics sa TV, live mula sa lineup ng Awitan'),('quelea-openlp-alternative','Awitan Presenter, Quelea, OpenLP o ProPresenter?'),('awitan-presenter-faq','Awitan Presenter: mga madalas itanong'),('worship-service-suite','Worship Service Suite: simulan dito')]
+PS_EN=[('church-tv-lyrics','How to put lyrics on the church TV or projector'),('awitan-presenter','Lyrics on the TV, live from the Awitan lineup'),('quelea-openlp-alternative','Awitan Presenter, Quelea, OpenLP or ProPresenter?'),('awitan-presenter-faq','Awitan Presenter: frequently asked questions'),('worship-service-suite','Worship Service Suite: start here')]
 def pser(slug,EN):
     if EN:return G.series(slug,PS_EN,('📺 Series: Lyrics on the church TV','you are reading this','Guide series'),'/guides/en/')
     return G.series(slug,PS,('📺 Serye: Lyrics sa TV ng church','binabasa mo','Serye ng gabay'))

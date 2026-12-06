@@ -7,17 +7,24 @@ page=G.page
 
 def links(EN):
     if EN:
-        L=[('/guides/en/lyrics-and-chords-app/','How to use Awitan'),('/guides/en/awitan-team/','Awitan Team'),('/guides/en/awitan-team-setup/','Start a Team'),
-           ('/guides/en/awitan-team-links/','Editor, worship team and small group links'),('/guides/en/awitan-lineup-sync/','Lineups that sync'),('/guides/en/awitan-presenter/','Awitan Presenter')]
+        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/lyrics-and-chords-app/','How to use Awitan'),('/guides/en/awitan-team/','Awitan Team'),('/guides/en/awitan-team-setup/','Start a Team'),
+           ('/guides/en/awitan-team-links/','Editor, worship team and small group links'),('/guides/en/awitan-lineup-sync/','Lineups that sync'),('/guides/en/awitan-presenter/','Awitan Presenter'),('/guides/en/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/en/pangaral-faq/','Pangaral FAQ'),('/guides/en/whats-new/','What’s new')]
         return '<aside class="series" aria-label="Guides"><b>📚 Step-by-step guides</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
-    L=[('/guides/lyrics-and-chords-app/','Paano gamitin ang Awitan'),('/guides/awitan-team/','Awitan Team'),('/guides/awitan-team-setup/','Paano gumawa ng Team'),
-       ('/guides/awitan-team-links/','Editor, worship team at small group links'),('/guides/awitan-lineup-sync/','Lineup na kusang nagsi-sync'),('/guides/awitan-presenter/','Awitan Presenter')]
+    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/lyrics-and-chords-app/','Paano gamitin ang Awitan'),('/guides/awitan-team/','Awitan Team'),('/guides/awitan-team-setup/','Paano gumawa ng Team'),
+       ('/guides/awitan-team-links/','Editor, worship team at small group links'),('/guides/awitan-lineup-sync/','Lineup na kusang nagsi-sync'),('/guides/awitan-presenter/','Awitan Presenter'),('/guides/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/pangaral-faq/','Pangaral FAQ'),('/guides/whats-new/','Ano ang bago')]
     return '<aside class="series" aria-label="Mga gabay"><b>📚 Hakbang-hakbang na gabay</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
 
 U=lambda t:f'<span class="ui">{t}</span>'
 
 # ======================= TAGLISH =======================
 FIL=[
+ ('Worship Service Suite','suite',[
+  ('Ano ang Worship Service Suite?','Tatlong libreng app na nagtutulungan para sa worship service: Awitan (lyrics at chords), Awitan Presenter (lyrics sa TV ng church) at Pangaral (sermon verse slides). Gumagana ang bawat isa kahit mag-isa, pero mas malakas kapag magkakasama. Basahin ang <a href="/guides/worship-service-suite/">Simulan dito</a>.'),
+  ('Bakit Awitan ang unang dapat buksan?','Dahil sa Awitan ginagawa ang team link. Iyon din ang team na ginagamit ng Awitan Presenter at Pangaral, kaya kapag naka-setup na ang team sa Awitan, madali nang ikabit ang dalawa.'),
+  ('Kailangan ko bang gamitin ang Presenter at Pangaral?','Hindi. Buo na ang Awitan kahit mag-isa, lalo na para sa cell group na phones lang ang gamit. Gamitin ang Presenter kapag may TV, at ang Pangaral kapag gusto ninyong nasa lineup din ang sermon slides.'),
+  ('Lalabas ba sa phones ang sermon slides mula sa Pangaral?',f'Oo. Nasa lineup ang sermon, sa pagitan ng songs. Sa {U("Simulan ang worship")} at sa lineup link, lumalabas ito bilang madaling basahing text kasama ang verse references, at kasama rin ito sa {U("Kopyahin bilang text para sa Messenger")}.'),
+  ('Anong version ang gamit namin?','Iisang version number ang gamit ng tatlong app. Version 1.0 ang kasalukuyan (December 2026). Tingnan ang <a href="/guides/whats-new/">Ano ang bago</a>. Kusang nag-a-update ang apps: i-reload lang ang page.'),
+ ]),
  ('Pagsisimula','simula',[
   ('Libre ba ang Awitan?','Oo. Libre itong gamitin ng kahit anong church o grupo, at walang bayad bawat member. Huwag lang alisin ang “Made by Dunong” at huwag itong ibenta.'),
   ('Kailangan ba ng account o password?','Hindi. Walang sign-up, email o password. Ang team link mismo ang susi para makapasok sa team.'),
@@ -60,6 +67,13 @@ FIL=[
  ]),
 ]
 EN=[
+ ('Worship Service Suite','suite',[
+  ('What is the Worship Service Suite?','Three free apps that work together for the worship service: Awitan (lyrics and chords), Awitan Presenter (lyrics on the church TV) and Pangaral (sermon verse slides). Each works on its own, and they are more powerful together. Read <a href="/guides/en/worship-service-suite/">Start here</a>.'),
+  ('Why should Awitan be the first app we open?','Because Awitan makes the team link. Awitan Presenter and Pangaral use that same team, so once the team is set up in Awitan, connecting the other two is easy.'),
+  ('Do I have to use the Presenter and Pangaral?','No. Awitan is complete on its own, especially for a cell group with only phones. Add the Presenter when you have a TV, and Pangaral when you want the sermon slides in the lineup too.'),
+  ('Do sermon slides from Pangaral show on phones?',f'Yes. The sermon sits in the lineup, between the songs. In {U("Start worship")} and in the lineup link, it shows as easy-to-read text with the verse references, and {U("Copy as text for Messenger")} includes it too.'),
+  ('Which version are we using?','The three apps share one version number. The current one is version 1.0 (December 2026). See <a href="/guides/en/whats-new/">What’s new</a>. The apps update by themselves: just reload the page.'),
+ ]),
  ('Getting started','start',[
   ('Is Awitan free?','Yes. Any church or group can use it for free, with no per-member fee. Please keep the “Made by Dunong” credit and do not sell it.'),
   ('Do we need an account or password?','No. There is no sign-up, email or password. The team link itself is the key to the team.'),

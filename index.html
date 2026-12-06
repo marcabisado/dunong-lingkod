@@ -37,6 +37,8 @@ a.tool:focus-visible{outline:3px solid var(--acd);outline-offset:3px}
 .suite{max-width:1240px;margin:0 0 26px;padding:clamp(18px,3vw,30px);border-radius:24px;background:light-dark(#fbf3df,#231d12);border:2px solid var(--mat);box-shadow:0 18px 40px -26px rgba(58,46,18,.5)}
 .suite .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .appic{display:block;width:48px;height:48px;border-radius:12px}
+.suite-v{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;background:#2b2414;color:#e3c786;font-size:13px;font-weight:700;letter-spacing:.03em}
+.suite-links{margin:14px 0 0;font-size:15px;color:var(--soft)}.suite-links a{font-weight:700;color:var(--acd);margin-left:10px;white-space:nowrap}
 .suite-hd{margin:0 0 18px;max-width:52em}.suite-k{margin:0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acd)}
 .suite-hd h2{margin:2px 0 8px;font-size:clamp(26px,3.4vw,34px);line-height:1.1}.suite-hd>p{margin:0;color:var(--soft)}.suite-hd b{color:var(--ink)}
 .suite-flow{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:600;font-size:15px}.suite-flow li:nth-child(odd){padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}.suite-flow li:nth-child(even){color:var(--acd)}@media(max-width:560px){.suite-flow li:nth-child(even){display:none}}
@@ -62,9 +64,10 @@ footer a{color:var(--acd)}
   <section class="suite" aria-labelledby="suite-h">
     <div class="suite-hd">
       <p class="suite-k">3 apps that work as one</p>
-      <h2 id="suite-h">Worship Service Suite</h2>
+      <h2 id="suite-h">Worship Service Suite <span class="suite-v">Version 1.0</span></h2>
       <p>Everything for the worship service, from the song lineup to the sermon. The song leader prepares the songs in <b>Awitan</b>, the pastor sends the sermon slides from <b>Pangaral</b>, and <b>Awitan Presenter</b> shows them all on the church TV, while members follow along on their phones. A change in one app shows up in the others within seconds.</p>
       <ul class="suite-flow" aria-label="How the apps connect"><li>🎵 Songs and lineup</li><li aria-hidden="true">→</li><li>📺 On the church TV</li><li aria-hidden="true">←</li><li>📖 Sermon slides</li></ul>
+      <p class="suite-links">Each app works on its own, and they are more powerful together. New here? Start with Awitan, because it makes your team link. <a href="/guides/en/worship-service-suite/">Start here ›</a> <a href="/guides/en/whats-new/">What’s new ›</a></p>
     </div>
     <div class="grid">
       <a class="tool" href="/songs/">
@@ -131,6 +134,23 @@ footer a{color:var(--acd)}
   </div>
   <div class="ghead" style="max-width:1240px;margin:44px 0 14px"><h2 style="margin:0;font-size:clamp(24px,3vw,30px)">Guides</h2><div class="glang" role="group" aria-label="Language / Wika"><button type="button" data-gl="en" aria-pressed="true" lang="en">English</button><button type="button" data-gl="tl" aria-pressed="false" lang="fil">Tagalog</button></div></div>
   <div data-glist="en" lang="en">
+<section class="ggroup" data-app="suite"><div class="ghd"><h3>Worship Service Suite</h3><a href="/guides/en/worship-service-suite/">Start here ›</a></div><div class="grid">
+<a class="tool" href="/guides/en/worship-service-suite/"><h2>Start here: Awitan, Awitan Presenter and Pangaral together</h2><p>Start with Awitan, because it makes the team link. Each app works on its own, and they are more powerful together.</p><span class="go">Read ›</span></a>
+<a class="tool" href="/guides/en/whats-new/"><h2>What’s new (version 1.0)</h2><p>What changed in each version of the three apps.</p><span class="go">Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="songs"><div class="ghd"><h3>Awitan: Lyrics &amp; Chords</h3><a href="/songs/">Open Awitan ›</a></div><div class="grid">
+<a class="tool" href="/guides/en/lyrics-and-chords-app/"><h2>How to use Awitan, the lyrics and chords app</h2><p>Songs, PDF import, setlists, team link and sharing lyrics with your cell group.</p><span class="go">Read ›</span></a>
+<a class="tool" href="/guides/en/worship-without-tv/"><h2>How to lead cell group worship with no TV, only phones</h2><p>Prepare the setlist, send the lyrics link to the group chat, and worship using only phones. With a checklist.</p><span class="go">Read ›</span></a>
+<a class="tool" href="/guides/en/how-to-transpose-chords/"><h2>How to transpose chords and when to use a capo</h2><p>The 12 notes, the chords of each key, the number system (1 4 5) and a capo chart for guitarists.</p><span class="go">Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="presenter"><div class="ghd"><h3>Awitan Presenter</h3><a href="/presenter/">Open Awitan Presenter ›</a></div><div class="grid">
+<a class="tool" href="/guides/en/church-tv-lyrics/"><h2>How to put lyrics on the church TV or projector</h2><p>HDMI, Extend display, full screen and tips for easy reading. Free with Awitan Presenter.</p><span class="go">Read ›</span></a>
+<a class="tool" href="/guides/en/awitan-presenter-faq/"><h2>Awitan Presenter: frequently asked questions</h2><p>Connecting the TV and the team, sermon slides, phones that follow, stage screen, PowerPoint, media and livestreams.</p><span class="go">Read ›</span></a>
+</div></section>
+<section class="ggroup" data-app="sermon"><div class="ghd"><h3>Pangaral: Sermon Verse Slides</h3><a href="/sermon-slides/">Open Pangaral ›</a></div><div class="grid">
+<a class="tool" href="/guides/en/sermon-verse-slides/"><h2>How to make Bible verse slides for the Sunday service</h2><p>Prepare the sermon, turn the verses and main points into slides, choose a Bible version, and show them clearly on the TV or projector.</p><span class="go">Read ›</span></a>
+<a class="tool" href="/guides/en/pangaral-faq/"><h2>Pangaral: frequently asked questions</h2><p>Finding the verses, main points, NKJV and other versions, the TV, offline use, and sending slides to the lineup.</p><span class="go">Read ›</span></a>
+</div></section>
 <section class="ggroup" data-app="certificate"><div class="ghd"><h3>Certificate Maker</h3><a href="/certificate/">Open Certificate Maker ›</a></div><div class="grid">
 <a class="tool" href="/guides/en/certificate-wording/"><h2>Certificate wording examples for church</h2><p>English and Tagalog wording for appreciation, VBS, baptism, child dedication, membership and more, with a Bible verse.</p><span class="go">Read ›</span></a>
 </div></section>
@@ -140,28 +160,12 @@ footer a{color:var(--acd)}
 <section class="ggroup" data-app="register"><div class="ghd"><h3>Registration Form</h3><a href="/register/">Open Registration Form ›</a></div><div class="grid">
 <a class="tool" href="/guides/en/online-registration/"><h2>How to set up online registration for VBS and church events</h2><p>A registration form with a QR code for VBS, Christmas parties, raffles and Bible classes, straight to your Google Sheet. With screenshots of every step.</p><span class="go">Read ›</span></a>
 </div></section>
-<section class="ggroup" data-app="songs"><div class="ghd"><h3>Awitan: Lyrics &amp; Chords</h3><a href="/songs/">Open Awitan ›</a></div><div class="grid">
-<a class="tool" href="/guides/en/lyrics-and-chords-app/"><h2>How to use Awitan, the lyrics and chords app</h2><p>Songs, PDF import, setlists, team link and sharing lyrics with your cell group.</p><span class="go">Read ›</span></a>
-<a class="tool" href="/guides/en/worship-without-tv/"><h2>How to lead cell group worship with no TV, only phones</h2><p>Prepare the setlist, send the lyrics link to the group chat, and worship using only phones. With a checklist.</p><span class="go">Read ›</span></a>
-<a class="tool" href="/guides/en/how-to-transpose-chords/"><h2>How to transpose chords and when to use a capo</h2><p>The 12 notes, the chords of each key, the number system (1 4 5) and a capo chart for guitarists.</p><span class="go">Read ›</span></a>
-</div></section>
-<section class="ggroup" data-app="presenter"><div class="ghd"><h3>Awitan Presenter</h3><a href="/presenter/">Open Awitan Presenter ›</a></div><div class="grid">
-<a class="tool" href="/guides/en/church-tv-lyrics/"><h2>How to put lyrics on the church TV or projector</h2><p>HDMI, Extend display, full screen and tips for easy reading. Free with Awitan Presenter.</p><span class="go">Read ›</span></a>
-</div></section>
-<section class="ggroup" data-app="sermon"><div class="ghd"><h3>Pangaral: Sermon Verse Slides</h3><a href="/sermon-slides/">Open Pangaral ›</a></div><div class="grid">
-<a class="tool" href="/guides/en/sermon-verse-slides/"><h2>How to make Bible verse slides for the Sunday service</h2><p>Prepare the sermon, turn the verses and main points into slides, choose a Bible version, and show them clearly on the TV or projector.</p><span class="go">Read ›</span></a>
-</div></section>
 <a class="gall" href="/guides/">See all guides ›</a>
 </div>
   <div data-glist="tl" lang="fil" hidden>
-<section class="ggroup" data-app="certificate"><div class="ghd"><h3>Certificate Maker</h3><a href="/certificate/">Buksan ang Certificate Maker ›</a></div><div class="grid">
-<a class="tool" href="/guides/certificate-wording/"><h2>Certificate wording examples para sa church</h2><p>English at Tagalog na wording para sa appreciation, VBS, baptism, child dedication, membership at iba pa, may Bible verse.</p><span class="go">Basahin ›</span></a>
-</div></section>
-<section class="ggroup" data-app="raffle"><div class="ghd"><h3>Raffle Draw</h3><a href="/raffle/">Buksan ang Raffle Draw ›</a></div><div class="grid">
-<a class="tool" href="/guides/church-christmas-raffle/"><h2>Paano mag-raffle nang patas sa church Christmas party</h2><p>Rules, names, prizes, patas na draw sa TV, absent winners at pag-post ng winners. May checklist.</p><span class="go">Basahin ›</span></a>
-</div></section>
-<section class="ggroup" data-app="register"><div class="ghd"><h3>Registration Form</h3><a href="/register/">Buksan ang Registration Form ›</a></div><div class="grid">
-<a class="tool" href="/guides/online-registration/"><h2>Paano gumawa ng online registration para sa VBS at church events</h2><p>Registration form na may QR code para sa VBS, Christmas party, raffle at Bible class, diretso sa Google Sheet mo. May screenshots ng bawat step.</p><span class="go">Basahin ›</span></a>
+<section class="ggroup" data-app="suite"><div class="ghd"><h3>Worship Service Suite</h3><a href="/guides/worship-service-suite/">Simulan dito ›</a></div><div class="grid">
+<a class="tool" href="/guides/worship-service-suite/"><h2>Simulan dito: Awitan, Awitan Presenter at Pangaral nang sabay</h2><p>Unahin ang Awitan dahil dito ginagawa ang team link. Gumagana ang bawat app kahit mag-isa, pero mas malakas kapag magkakasama.</p><span class="go">Basahin ›</span></a>
+<a class="tool" href="/guides/whats-new/"><h2>Ano ang bago (version 1.0)</h2><p>Ang nagbago sa bawat version ng tatlong app.</p><span class="go">Basahin ›</span></a>
 </div></section>
 <section class="ggroup" data-app="songs"><div class="ghd"><h3>Awitan: Lyrics &amp; Chords</h3><a href="/songs/">Buksan ang Awitan ›</a></div><div class="grid">
 <a class="tool" href="/guides/lyrics-and-chords-app/"><h2>Paano gamitin ang Awitan, ang lyrics at chords app</h2><p>Songs, PDF import, setlists, team link at pag-share ng lyrics sa cell group.</p><span class="go">Basahin ›</span></a>
@@ -170,9 +174,20 @@ footer a{color:var(--acd)}
 </div></section>
 <section class="ggroup" data-app="presenter"><div class="ghd"><h3>Awitan Presenter</h3><a href="/presenter/">Buksan ang Awitan Presenter ›</a></div><div class="grid">
 <a class="tool" href="/guides/church-tv-lyrics/"><h2>Paano ilabas ang lyrics sa TV o projector ng church</h2><p>HDMI, Extend display, full screen at tips para madaling basahin. Libre gamit ang Awitan Presenter.</p><span class="go">Basahin ›</span></a>
+<a class="tool" href="/guides/awitan-presenter-faq/"><h2>Awitan Presenter: mga madalas itanong</h2><p>Pagkabit sa TV at sa team, sermon slides, phones na sumusunod, stage screen, PowerPoint, media at livestream.</p><span class="go">Basahin ›</span></a>
 </div></section>
 <section class="ggroup" data-app="sermon"><div class="ghd"><h3>Pangaral: Sermon Verse Slides</h3><a href="/sermon-slides/">Buksan ang Pangaral ›</a></div><div class="grid">
 <a class="tool" href="/guides/sermon-verse-slides/"><h2>Paano gumawa ng Bible verse slides para sa Sunday service</h2><p>Ihanda ang sermon, gawing slides ang verses at main points, pumili ng Bible version, at ipakita nang malinaw sa TV o projector.</p><span class="go">Basahin ›</span></a>
+<a class="tool" href="/guides/pangaral-faq/"><h2>Pangaral: mga madalas itanong</h2><p>Paghanap ng verses, main points, NKJV at ibang versions, TV, offline, at pagpapadala ng slides sa lineup.</p><span class="go">Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="certificate"><div class="ghd"><h3>Certificate Maker</h3><a href="/certificate/">Buksan ang Certificate Maker ›</a></div><div class="grid">
+<a class="tool" href="/guides/certificate-wording/"><h2>Certificate wording examples para sa church</h2><p>English at Tagalog na wording para sa appreciation, VBS, baptism, child dedication, membership at iba pa, may Bible verse.</p><span class="go">Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="raffle"><div class="ghd"><h3>Raffle Draw</h3><a href="/raffle/">Buksan ang Raffle Draw ›</a></div><div class="grid">
+<a class="tool" href="/guides/church-christmas-raffle/"><h2>Paano mag-raffle nang patas sa church Christmas party</h2><p>Rules, names, prizes, patas na draw sa TV, absent winners at pag-post ng winners. May checklist.</p><span class="go">Basahin ›</span></a>
+</div></section>
+<section class="ggroup" data-app="register"><div class="ghd"><h3>Registration Form</h3><a href="/register/">Buksan ang Registration Form ›</a></div><div class="grid">
+<a class="tool" href="/guides/online-registration/"><h2>Paano gumawa ng online registration para sa VBS at church events</h2><p>Registration form na may QR code para sa VBS, Christmas party, raffle at Bible class, diretso sa Google Sheet mo. May screenshots ng bawat step.</p><span class="go">Basahin ›</span></a>
 </div></section>
 <a class="gall" href="/guides/">Tingnan lahat ng guides ›</a>
 </div>

@@ -162,6 +162,7 @@ body.tv>*:not(#stage){display:none!important}
 body.tv #stage .hud{display:none}
 .tvwait{position:fixed;inset:0;display:grid;place-items:center;color:#bbb;font:20px/1.5 Outfit,system-ui,sans-serif;text-align:center;padding:24px}
 @media(prefers-reduced-motion:reduce){#stage .hud{transition:none}}
+.suitev{margin:14px 0 0;padding:10px 14px;border:1px solid #e3c786;border-radius:12px;font-size:15px}.suitev a{font-weight:600}
 </style>
 <!--lan--><!--/lan-->
 </head>
@@ -200,7 +201,7 @@ body.tv #stage .hud{display:none}
       <p class="awnt" id="awNoTeam" hidden><span data-t="awNoTeam">This device has not joined a worship team yet.</span> <a href="/songs/#/team" target="_blank" rel="noopener" data-t="awJoin">Open Awitan › Team</a></p>
       <button type="button" id="awLocal" data-t="awLocal">Open in Presenter on this computer</button>
       <p class="awm" id="awMsg" role="status" aria-live="polite"></p>
-      <p class="awf"><span data-t="awFam">Part of the Awitan Team: Awitan (lyrics and chords), Awitan Presenter and Pangaral (sermon slides).</span> <a href="/guides/en/awitan-presenter/" data-t="awGuide">How it works</a></p>
+      <p class="awf"><span data-t="awFam">Part of the Worship Service Suite (version 1.0): Awitan (lyrics and chords), Awitan Presenter and Pangaral (sermon slides). Each works on its own, and they are more powerful together.</span> <a href="/guides/en/worship-service-suite/" data-t="awGuide">How it works</a></p>
     </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <p class="tip"><span id="live" class="live" hidden></span> <span data-t="tvH">Laptop connected to a TV? Tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from here or with a clicker.</span></p>
@@ -336,7 +337,8 @@ body.tv #stage .hud{display:none}
       <p>Open this page once with internet and it keeps working offline on that device, even at a church with no Wi-Fi. Tap “Save all 3 Bibles for offline” in step 4, or install it as an app on your laptop or phone.</p>
       <h3>Is my sermon uploaded?</h3>
       <p>No. Your file is read inside your browser and never leaves your device. There is no sign-up, no account and no password.</p>
-      <p>New to making verse slides? Read the <a href="/guides/sermon-verse-slides/">step-by-step guide (Taglish)</a>.</p>
+      <p>New to making verse slides? Read the step-by-step guide in <a href="/guides/en/sermon-verse-slides/">English</a> or <a href="/guides/sermon-verse-slides/">Taglish</a>, and the <a href="/guides/en/pangaral-faq/">Pangaral FAQ</a>.</p>
+      <p class="suitev">📦 <b>Worship Service Suite · Version 1.0</b> (December 2026). Awitan, Awitan Presenter and Pangaral each work on their own, and are more powerful together. <a href="/guides/en/worship-service-suite/">Start here</a> · <a href="/guides/en/whats-new/">What’s new</a></p>
       <p>See <a href="/sermon-slides/copyright/">Bible versions and copyright lines</a> for the built-in versions and how to credit the ones you add.</p>
       <p>Need more tools for Sunday? Try the <a href="/bible-illustrations/">free Bible illustrations for kids</a>, the <a href="/certificate/">Certificate Maker</a> and the <a href="/raffle/">Raffle Draw Maker</a>.</p>
     </div>
@@ -568,7 +570,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  awErr:'Could not send. Check the internet and try again.',awNoRight:'This device’s team link can’t change that lineup (it belongs to another group). Pick another lineup, or ask the Awitan editor.',awBad:'This team link no longer works on this device. Join the team again in Awitan.',
  awBig:'These slides are too big to send. Remove the background picture and try again.',awBgDrop:'The background picture was too big to send, so the slides use the plain color there.',
  awEmpty:'Make the slides first.',awOpened:'Opened in Awitan Presenter. Changes you make here show up there too.',awOpenP:'Open Awitan Presenter',
- awFam:'Part of the Awitan Team: Awitan (lyrics and chords), Awitan Presenter and Pangaral (sermon slides).',awGuide:'How it works',
+ awFam:'Part of the Worship Service Suite (version 1.0): Awitan (lyrics and chords), Awitan Presenter and Pangaral (sermon slides). Each works on its own, and they are more powerful together.',awGuide:'How it works',
  awRepQ:'This lineup already has sermon slides. Did you start them on another phone or computer?',awRep:n=>'Replace “'+n+'” with these slides',awAdd:'Add these as another sermon',
  offT:'Use it without internet',offP:'Once this page has been opened with internet, it keeps working offline on this device: open it, make slides, present and download. Save the Bibles too so they are ready.',
  offSave:'Save all 3 Bibles for offline (about 4 MB)',offInstall:'Install as an app',offIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”.',offHow:'In Chrome: tap ⋮ at the top right, then “Install app” or “Add to Home screen”. In Samsung Internet: tap ☰, then “Add page to”, then “Home screen”.',offInstalled:'Installed: open it from your home screen.',
@@ -614,7 +616,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  awErr:'Hindi naipadala. Tingnan ang internet at subukan ulit.',awNoRight:'Hindi mapapalitan ng team link ng device na ito ang lineup na iyon (sa ibang grupo ito). Pumili ng ibang lineup, o sabihan ang editor ng Awitan.',awBad:'Hindi na gumagana ang team link sa device na ito. Sumali ulit sa team sa Awitan.',
  awBig:'Masyadong malaki ang slides para maipadala. Alisin ang background na larawan at subukan ulit.',awBgDrop:'Masyadong malaki ang background na larawan kaya hindi ito naisama; plain na kulay ang gagamitin doon.',
  awEmpty:'Gumawa muna ng slides.',awOpened:'Nabuksan na sa Awitan Presenter. Lalabas din doon ang mga babaguhin mo rito.',awOpenP:'Buksan ang Awitan Presenter',
- awFam:'Bahagi ng Awitan Team: Awitan (lyrics at chords), Awitan Presenter at Pangaral (sermon slides).',awGuide:'Paano ito gumagana',
+ awFam:'Bahagi ng Worship Service Suite (version 1.0): Awitan (lyrics at chords), Awitan Presenter at Pangaral (sermon slides). Gumagana ang bawat isa kahit mag-isa, pero mas malakas kapag magkakasama.',awGuide:'Paano ito gumagana',
  awRepQ:'May sermon slides na ang lineup na ito. Sinimulan mo ba ito sa ibang phone o computer?',awRep:n=>'Palitan ang “'+n+'” ng slides na ito',awAdd:'Idagdag bilang isa pang sermon',
  h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'Libreng slide maker para sa sermon at Bible class',intro:'I-upload ang sermon mo at may slide na ang bawat Bible verse na nasa sermon, ayon sa pagkakasunod. Kusa nitong hahanapin ang verses. Ipakita sa church TV o projector, o i-download bilang PowerPoint o PDF.',
  ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',
@@ -1366,7 +1368,7 @@ async function awLoadSets(){
 }
 function awUI(){
   const teams=awTeams();$('awNoTeam').hidden=!!teams.length;$('awTeamBox').hidden=!teams.length;
-  const g=document.querySelector('.awf a');if(g)g.href=LANG==='tl'?'/guides/awitan-presenter/':'/guides/en/awitan-presenter/';
+  const g=document.querySelector('.awf a');if(g)g.href=LANG==='tl'?'/guides/worship-service-suite/':'/guides/en/worship-service-suite/';
   if(!teams.length){awMsg('');return}
   const sel=$('awTeam');sel.innerHTML=teams.map(x=>'<option value="'+x.id+'">'+(x.name||'Team '+x.id.slice(0,4)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</option>').join('');
   if(awPrefs.team&&teams.some(x=>x.id===awPrefs.team))sel.value=awPrefs.team;
