@@ -57,7 +57,8 @@ function cleanSection(line){return line.trim().replace(/^[\[(]\s*|\s*[\])]$/g,''
 /* ---------- chords-over-lyrics → ChordPro ---------- */
 const IGNORE_TOK=/^(\||\|\||\/|-|–|%|\.+|:|x\d+|\(x\d+\)|\d+x|\(\d+x\)|\(|\)|N\.?C\.?|riff|\*+)$/i;
 function chordLineTokens(line){
-  const toks=[];const re=/\S+/g;let m;
+  /* "Am-G/B-C" and "D/F#–" are chords joined by dashes: split them, the dashes are not chords */
+  const toks=[];const re=/[^\s\-–—]+/g;let m;
   while((m=re.exec(line)))toks.push({t:m[0],i:m.index});
   return toks;
 }
@@ -412,7 +413,7 @@ function rowsSong(all,bodySize,opt){
       const n=rows[i+1];
       if(n&&n.page===r.page&&r.y-n.y>0&&r.y-n.y<r.size*2.2&&n.text.trim()&&!chordRow(n)&&!isSection(n.text)){
         const toks=[];for(const it of r.items){/* an item can hold several chords with spaces */
-          let x=it.x;const cw=it.w/Math.max(1,it.s.length);const re=/\S+/g;let m;while((m=re.exec(it.s)))toks.push({t:m[0],x:x+cw*m.index})}
+          let x=it.x;const cw=it.w/Math.max(1,it.s.length);const re=/[^\s\-–—]+/g;let m;while((m=re.exec(it.s)))toks.push({t:m[0],x:x+cw*m.index})}
         let line=n.text,shift=0;const ins=[];
         for(const tk of toks){const c=tk.t.replace(/^[(\[]|[)\]]$/g,'');if(!isChord(c))continue;ins.push({at:idxAt(n,tk.x),c})}
         ins.sort((a,b)=>a.at-b.at);
@@ -434,26 +435,37 @@ function pdfToSong(pages){const R=pdfRows(pages);return R?rowsSong(R.all,R.bodyS
 /* "125. Amazing Grace", "#12 Here I Am", "No. 7 – Holy", "Song 3: Title", or a number alone with the title on the next line */
 const NUMHEAD=/^\s*(?:#|no\.?\s*|song\s*|awit\s*|blg\.?\s*|hymn\s*)?(\d{1,4})\s*[.):\-–—]?\s+(\S.{0,80})$/i;
 const NUMONLY=/^\s*(?:#|no\.?\s*|song\s*|awit\s*|blg\.?\s*|hymn\s*)?(\d{1,4})\s*[.):]?\s*$/i;
-function titleLike(t){t=t.trim();const w=t.split(/\s+/);return w.length<=10&&!/[,;]$/.test(t)&&/^[\p{Lu}\d"'“(]/u.test(t)&&!isChordLine(t)&&!isSection(t)}
+function titleLike(t){t=t.trim().replace(/[,;]+$/,'');const w=t.split(/\s+/);return w.length<=10&&/^[\p{Lu}\d"'“(]/u.test(t)&&!isChordLine(t)&&!isSection(t)}
 /* lines: [{text, size, prevChord, nextKind}] → heading indexes */
 function findHeads(L,bodySize,force){
   const cand=[];
   for(let i=0;i<L.length;i++){
     const t=L[i].text;let m=NUMHEAD.exec(t),title='',rows=[i];
-    if(m&&titleLike(m[2]))title=m[2].trim();
-    else if((m=NUMONLY.exec(t))&&L[i+1]&&titleLike(L[i+1].text)){title=L[i+1].text.trim();rows=[i,i+1]}
+    if(m&&titleLike(m[2]))title=m[2].trim().replace(/[,;]+$/,'');
+    else if((m=NUMONLY.exec(t))&&L[i+1]&&titleLike(L[i+1].text)){title=L[i+1].text.trim().replace(/[,;]+$/,'');rows=[i,i+1]}
     else continue;
-    /* a numbered line with chords right above it is a sung line (verse 1, 2, …), not a song title */
-    if(i>0&&isChordLine(L[i-1].text)&&!L[i-1].gap)continue;
-    cand.push({i,rows,num:+m[1],title,size:Math.max(...rows.map(r=>L[r].size||0))});
+    /* chords right above: probably a sung line ("1. Amazing grace…"), not a title */
+    const sung=i>0&&isChordLine(L[i-1].text)&&!L[i-1].gap;
+    cand.push({i,rows,num:+m[1],title,sung,size:Math.max(...rows.map(r=>L[r].size||0))});
   }
   if(!cand.length)return [];
-  const bigs=cand.filter(c=>bodySize&&c.size>=bodySize*1.12);
+  const bigs=cand.filter(c=>!c.sung&&bodySize&&c.size>=bodySize*1.12);
   if(bigs.length>=2||(force&&bigs.length>=1))return bigs;
-  if(!force)return [];
-  /* same size as the words: trust it only if the numbers go up and never repeat (verse numbers start again at 1) */
-  for(let k=1;k<cand.length;k++)if(cand[k].num<=cand[k-1].num)return [];
-  return cand.length>=2?cand:[];
+  /* songbook numbering: the longest run of titles whose numbers keep going up (1, 2, 3 … 619).
+     Small gaps and a repeated number are allowed (books skip or repeat a number); verse numbers that
+     start again at 1, or a lyric that begins with a number, fall out of the run. */
+  const run=cand=>{const n=cand.length;if(!n)return [];const len=new Array(n).fill(1),prev=new Array(n).fill(-1);
+  for(let k=0;k<n;k++){const ck=cand[k];
+    for(let j=k-1;j>=0&&j>=k-60;j--){const d=ck.num-cand[j].num;
+      if(d>=0&&d<=4&&len[j]+1-(cand[j].sung?0.5:0)>len[k]){len[k]=len[j]+1-(cand[j].sung?0.5:0);prev[k]=j}}}
+  let best=0;for(let k=1;k<n;k++)if(len[k]>len[best])best=k;
+  const chain=[];for(let k=best;k>=0;k=prev[k])chain.unshift(cand[k]);return chain};
+  /* a long run is strong evidence on its own; a short one only when the user said the file has many songs,
+     and then without lines that have chords right above them */
+  const chain=run(cand);
+  if(chain.length>=8)return chain;
+  if(force){const c2=run(cand.filter(c=>!c.sung));if(c2.length>=2)return c2}
+  return [];
 }
 function pdfToSongs(pages,opt){
   opt=opt||{};const R=pdfRows(pages);if(!R)return [];
