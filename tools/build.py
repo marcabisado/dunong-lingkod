@@ -411,6 +411,17 @@ for page in sorted(__import__('glob').glob('**/index.html', recursive=True)):
     nh = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
     if nh != hp: open(page, 'w', encoding='utf-8').write(nh)
 
+# share images: Awitan pages use the Awitan card, Presenter pages the Presenter card (not the Certificate Maker's)
+OGMAP = [(('presenter', 'church-tv-lyrics', 'quelea-openlp-alternative'), '/presenter/og.png'),
+         (('awitan', 'songs/', 'lyrics-and-chords-app', 'how-to-transpose-chords', 'worship-without-tv'), '/songs/og.png')]
+for page in sorted(__import__('glob').glob('**/index.html', recursive=True)):
+    if page.startswith(('tools/', 'node_modules/')): continue
+    img = next((i for keys, i in OGMAP if any(k in page for k in keys)), None)
+    if not img: continue
+    hp = open(page, encoding='utf-8').read()
+    nh = hp.replace(B + '/certificate/og.png', B + img)
+    if nh != hp: open(page, 'w', encoding='utf-8').write(nh)
+
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + f'  <url><loc>{B}/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/privacy/</loc><lastmod>{TODAY}</lastmod></url>\n'
