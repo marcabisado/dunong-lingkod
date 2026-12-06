@@ -15,7 +15,7 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 
 /* ---------------- words ---------------- */
 const TX={en:{
-  lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',preview:'PREVIEW',live:'LIVE',goLive:'Show on TV',prev:'Back',next:'Next',black:'Black',clear:'Hide text',logo:'Logo',
+  home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'More',preview:'PREVIEW',live:'LIVE',goLive:'Show on TV',prev:'Back',next:'Next',black:'Black',clear:'Hide text',logo:'Logo',
   nextItem:'Next song',send:'Send',clearMsg:'Clear',stageMsg:'Message to singers (stage screen)',openTV:'Open TV screen',stage:'Stage screen',look:'Look',follow:'Phones follow',
   followTip:'Phones that opened this lineup\'s link from Awitan highlight the part on the TV',
   local:'This laptop (Awitan)',addTeam:'+ Add a team library…',synced:t=>'Updated '+t,syncing:'Checking…',offline:'Offline: showing saved songs',syncErr:'Cannot reach the team server: showing saved songs',badLink:'This team link does not work anymore. Ask for the new one.',
@@ -42,7 +42,7 @@ const TX={en:{
   slides:n=>n+(n===1?' slide':' slides'),
   tl:'Tagalog'
 },tl:{
-  lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',preview:'PREVIEW',live:'LIVE',goLive:'Ilabas sa TV',prev:'Bumalik',next:'Susunod',black:'Black',clear:'Itago ang text',logo:'Logo',
+  home:'Agapay',lineup:'Lineup',songs:'Songs',bible:'Bible',more:'Iba pa',preview:'PREVIEW',live:'LIVE',goLive:'Ilabas sa TV',prev:'Bumalik',next:'Susunod',black:'Black',clear:'Itago ang text',logo:'Logo',
   nextItem:'Susunod na kanta',send:'Ipadala',clearMsg:'Alisin',stageMsg:'Message sa singers (stage screen)',openTV:'Buksan ang TV screen',stage:'Stage screen',look:'Itsura',follow:'Sumunod ang phones',
   followTip:'Ang phones na nagbukas ng lineup link mula sa Awitan ay magha-highlight ng bahaging nasa TV',
   local:'Ang laptop na ito (Awitan)',addTeam:'+ Magdagdag ng team library…',synced:t=>'Updated '+t,syncing:'Tinitingnan…',offline:'Offline: naka-save na songs ang ipinapakita',syncErr:'Hindi maabot ang team server: naka-save na songs ang ipinapakita',badLink:'Hindi na gumagana ang team link na ito. Hingin ang bago.',
@@ -655,7 +655,7 @@ function helpDlg(first){
   <tr><td><kbd>L</kbd></td><td>${en?'Logo screen':'Logo screen'}</td></tr>
   <tr><td><kbd>Esc</kbd></td><td>${en?'Back to the lyrics':'Balik sa lyrics'}</td></tr></table>
   <p class="hint">${en?'The keys also work when the TV window is the one in front. To get the mouse back from a full-screen TV window, press Esc.':'Gumagana rin ang keys kahit ang TV window ang nasa harap. Para makuha ulit ang mouse mula sa full-screen na TV window, pindutin ang Esc.'}</p>
-  <p><a href="/songs/" target="_blank" rel="noopener">Awitan ↗</a> · <a href="/guides/${en?'en/':''}church-tv-lyrics/" target="_blank" rel="noopener">${en?'Setup guide':'Gabay sa setup'} ↗</a> · <a href="/guides/${en?'en/':''}awitan-presenter/" target="_blank" rel="noopener">${en?'Using it with Awitan':'Kasama ang Awitan'} ↗</a> · <a href="/songs/terms/" target="_blank" rel="noopener">Terms of Use ↗</a></p>
+  <p><a href="/">‹ Dunong Agapay</a> · <a href="/songs/" target="_blank" rel="noopener">Awitan ↗</a> · <a href="/guides/${en?'en/':''}church-tv-lyrics/" target="_blank" rel="noopener">${en?'Setup guide':'Gabay sa setup'} ↗</a> · <a href="/guides/${en?'en/':''}awitan-presenter/" target="_blank" rel="noopener">${en?'Using it with Awitan':'Kasama ang Awitan'} ↗</a> · <a href="/songs/terms/" target="_blank" rel="noopener">Terms of Use ↗</a></p>
   <div class="row" style="justify-content:flex-end"><button class="btn gold" id="hOk">${T('setupDone')}</button></div>`,true);
   $('#hOk').onclick=()=>{P.helpSeen=true;saveP();closeDlg()};
 }
@@ -673,7 +673,7 @@ function applyLang(){
   $$('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});$$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
   $$('[data-ab]').forEach(e=>e.hidden=e.dataset.ab!==LANG);
-  $('#followWrap').title=T('followTip');applyTheme();
+  $('#followWrap').title=T('followTip');const hm=$('.home');if(hm)hm.title=LANG==='tl'?'Bumalik sa Dunong Agapay: lahat ng libreng church tools':'Back to Dunong Agapay: all the free church tools';applyTheme();
 }
 
 /* ---------------- wiring ---------------- */
