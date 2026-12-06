@@ -110,7 +110,7 @@ details.menu{position:relative}details.menu summary{list-style:none}details.menu
 .sec{break-inside:avoid;margin:0 0 1.1em;scroll-margin-top:var(--stk,130px)}
 .sec.chorus{border-left:3px solid var(--mat);padding-left:.7em}
 .lbl{font-weight:700;font-size:.72em;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-bottom:.15em}
-.ln{white-space:pre-wrap;line-height:1.35;overflow-wrap:anywhere;padding-left:1em;text-indent:-1em}.cw,.ln.co{text-indent:0}.ln.co{padding-left:0}
+.ln{white-space:pre-wrap;line-height:1.35;overflow-wrap:break-word;padding-left:1em;text-indent:-1em}.cw,.ln.co{text-indent:0}.wd{white-space:nowrap}.wd .cw{vertical-align:baseline}.ln.co{padding-left:0}
 .ln.wc{line-height:1.25;margin-top:.15em}
 .cw{display:inline-block;vertical-align:baseline}
 .ch{display:block;color:var(--chord);font-weight:700;font-size:.82em;line-height:1.15;padding-right:.4em;white-space:nowrap;font-family:Outfit,system-ui,sans-serif}
@@ -141,6 +141,8 @@ details.menu{position:relative}details.menu summary{list-style:none}details.menu
 .secrow{margin:4px 0 8px}.secb{display:inline-block;font-size:12px;font-weight:600;padding:0 8px;border-radius:999px;background:var(--hi);border:1px solid var(--line);margin-left:6px;vertical-align:middle}
 .persel{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.persel select{width:auto}
 hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+.playpick{display:grid;gap:10px;margin:8px 0 14px}.pp{display:block;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;cursor:pointer;color:inherit;font:inherit}.pp b{display:block;font-size:18px}.pp span{color:var(--soft);font-size:14px}.pp.on{border-color:var(--ink)}
+.play.band .tools{margin:6px 0 10px}
 .fontprev{font-size:20px;margin:2px 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
 .keyrow{border-top:1px solid var(--line);padding:10px 0}.keyrow h4,.sech{margin:6px 0 2px;font-size:16px}.keyrow .kqr{margin-top:8px}
@@ -300,8 +302,8 @@ noscript p{padding:20px}
 </section>
 <!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
-<script src="/songs/core.js?v=2026-12-07ba"></script>
+<script src="/songs/core.js?v=2026-12-07wd"></script>
 <script src="/songs/diagrams.js?v=2026-12-07ba"></script>
-<script src="/songs/app.js?v=2026-12-07fo"></script>
+<script src="/songs/app.js?v=2026-12-07pm"></script>
 </body>
 </html>

@@ -52,7 +52,7 @@ emptyLib:'Empty the library',emptyLibP:'Moves every song to Recently deleted. Th
 delTeam:'Delete this team',delTeamP:'Deletes the team from the server: all songs, lineups, PDFs and every link (editor, worship team and small groups). This cannot be undone.',
 delTeamQ1:t=>'Delete the team “'+t+'” for everyone? All its songs, lineups and links will be gone, and this cannot be undone.',
 delTeamQ2:t=>'Last check. To delete “'+t+'” forever, type DELETE below.',delTeamType:'Type DELETE',delTeamBtn:'Delete forever',delTeamDone:t=>'The team “'+t+'” was deleted.',
-dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer only. The team and its songs stay for everyone else, and the link still works.',join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
+dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer only. The team and its songs stay for everyone else, and the link still works.',playHow:'Start worship as…',playSing:'Singers',playSingP:'Big, simple lyrics. Chords can be turned on.',playBand:'Musicians',playBandP:'Every tool: key, capo, 1 4 5, chord diagrams, columns and more.',join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
  copy:'Copy',copied:'Copied',shareBtn:'Share',qr:'QR code',bookT:'Song book link (read-only)',bookP:'All your songs, lyrics only by default, for the whole church. Nobody can change anything with it.',
  makeLink:'Make the link',setLinks:'Lineup links',noLinks:'No lineup links yet. Open a lineup and tap Share link.',revoke:'Stop this link',revokeQ:'Stop this link? People who have it will not see the songs anymore.',
  rekey:'Make a new team link',rekeyQ:'Make a new team link? The old link will stop working, so send the new one to your team.',leave:'Remove this team from this device',leaveQ:'Remove this team from this device? The songs stay with the team; open the team link again to get them back.',
@@ -143,7 +143,7 @@ emptyLib:'Burahin ang laman ng library',emptyLibP:'Ililipat ang lahat ng songs s
 delTeam:'Burahin ang team na ito',delTeamP:'Buburahin ang team sa server: lahat ng songs, lineups, PDFs at lahat ng link (editor, worship team at small groups). Hindi na ito maibabalik.',
 delTeamQ1:t=>'Burahin ang team na “'+t+'” para sa lahat? Mawawala ang lahat ng songs, lineups at links nito, at hindi na ito maibabalik.',
 delTeamQ2:t=>'Huling tanong. Para burahin nang tuluyan ang “'+t+'”, i-type ang DELETE sa ibaba.',delTeamType:'I-type ang DELETE',delTeamBtn:'Burahin nang tuluyan',delTeamDone:t=>'Nabura na ang team na “'+t+'”.',
-dangerT:'Alisin o burahin',leaveP:'Aalisin ang team sa phone o computer na ito lang. Mananatili ang team at ang songs nito para sa iba, at gagana pa rin ang link.',join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
+dangerT:'Alisin o burahin',leaveP:'Aalisin ang team sa phone o computer na ito lang. Mananatili ang team at ang songs nito para sa iba, at gagana pa rin ang link.',playHow:'Simulan ang worship bilang…',playSing:'Singers',playSingP:'Malaki at simpleng lyrics. Puwedeng ipakita ang chords.',playBand:'Musicians',playBandP:'Lahat ng tools: key, capo, 1 4 5, chord diagrams, columns at iba pa.',join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
  copy:'Kopyahin',copied:'Nakopya na',shareBtn:'I-share',qr:'QR code',bookT:'Song book link (basa lang)',bookP:'Lahat ng songs ninyo, lyrics lang sa simula, para sa buong church. Walang makakapagbago ng kahit ano gamit ito.',
  makeLink:'Gawin ang link',setLinks:'Lineup links',noLinks:'Wala pang lineup link. Magbukas ng lineup at i-tap ang I-share ang link.',revoke:'Itigil ang link',revokeQ:'Itigil ang link na ito? Hindi na makikita ng may hawak nito ang songs.',
  rekey:'Gumawa ng bagong team link',rekeyQ:'Gumawa ng bagong team link? Hindi na gagana ang luma, kaya ipadala ang bago sa team.',leave:'Alisin ang team sa device na ito',leaveQ:'Alisin ang team sa device na ito? Nasa team pa rin ang songs; buksan ulit ang team link para makuha ulit sila.',
@@ -755,9 +755,9 @@ function colsClass(){return P.cols==='auto'?'cauto':'c'+P.cols}
 let TOOLSOPEN=false;
 const above=()=>P.chordStyle!=='brackets'||simple();
 const simple=()=>P.mode==='simple';
-function toolsHTML(s,st,capo){
+function toolsHTML(s,st,capo,full){
   const k=s.key?C.transposeKey(s.key,st):(st?(st>0?'+':'')+st:'0');
-  if(simple()&&!TOOLSOPEN)return `<div class="tools" role="toolbar">
+  if(simple()&&!TOOLSOPEN&&!full)return `<div class="tools" role="toolbar">
     <div class="grp" aria-label="${T('transpose')}"><span class="glbl">${T('key')}</span><button class="ib" data-act="tr" data-d="-1" aria-label="${T('transpose')} −1">♭</button><span class="kv">${esc(k)}</span><button class="ib" data-act="tr" data-d="1" aria-label="${T('transpose')} +1">♯</button></div>
     <div class="grp" aria-label="${T('size')}"><button class="ib" data-act="sz" data-d="-2" aria-label="A−">A−</button><button class="ib" data-act="sz" data-d="2" aria-label="A+">A+</button></div>
     <button class="tg" data-act="chords" aria-pressed="${P.chords}">${T('chords')}</button>
@@ -774,7 +774,7 @@ function toolsHTML(s,st,capo){
     <button class="tg" data-act="compact" aria-pressed="${P.compact}" title="${T('repeats')}">↺ ${T('repeats')}</button>
     <button class="tg" data-act="scroll" aria-pressed="false">▶ ${T('scroll')}</button>
     <button class="ib" data-act="full" aria-label="${T('full')}" title="${T('full')}">⛶</button>
-    ${simple()?`<button class="tg ghostt" data-act="moretools">${T('lessTools')}</button>`:''}
+    ${simple()&&!full?`<button class="tg ghostt" data-act="moretools">${T('lessTools')}</button>`:''}
   </div>`;
 }
 function viewSong(v,id){
@@ -1044,7 +1044,11 @@ function viewSet(v,id){
     if(a==='dn'&&i<S.items.length-1){[S.items[i+1],S.items[i]]=[S.items[i],S.items[i+1]];touch('set',id);draw()}
     if(a==='rm'){S.items.splice(i,1);touch('set',id);draw()}
     if(a==='add')pickSongs(id,draw);
-    if(a==='play')go('#/play/'+id+'/0');
+    if(a==='play'){modal(`<h2>▶ ${T('playHow')}</h2><div class="playpick">
+        <button class="pp${P.playMode!=='band'?' on':''}" data-pm="sing"><b>🎤 ${T('playSing')}</b><span>${T('playSingP')}</span></button>
+        <button class="pp${P.playMode==='band'?' on':''}" data-pm="band"><b>🎸 ${T('playBand')}</b><span>${T('playBandP')}</span></button></div>
+        <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button></div>`);
+      $('#dlg-in').onclick=e2=>{const pm=e2.target.closest('[data-pm]');if(pm){P.playMode=pm.dataset.pm;saveP();closeModal();go('#/play/'+id+'/0');return}if(e2.target.closest('[data-a=no]'))closeModal()};return}
     if(a==='tv'){const w=wsMeta();window.open('/presenter/?set='+encodeURIComponent(id)+(w.team?'#team='+w.team.id:'#local'),'awitan-presenter');return}
     if(a==='share')shareSet(id);
     if(a==='text'){closeMenus();copyText(setText(S))}
@@ -1106,15 +1110,19 @@ function viewPlay(v,id,i){
   i=Math.max(0,Math.min(items.length-1,i));
   if(items[i].deck){viewDeck(v,id,i,items);return}
   const it=items[i],s=D.songs[it.song];const k=setKey(it);
-  const st=s.key&&k?((C.semis(s.key,k)+6)%12)-6:0;const capo=(VP[s.id]||{}).capo!=null?VP[s.id].capo:(+s.capo||0);
-  v.innerHTML=`<div class="play" id="play">
+  const band=P.playMode==='band';
+  const pst=band?((VP[s.id]||{}).pst||0):0;/* musicians can move the key on their own phone, on top of the lineup's key */
+  const st0=s.key&&k?((C.semis(s.key,k)+6)%12)-6:0;const st=(((st0+pst)%12+18)%12)-6;const capo=(VP[s.id]||{}).capo!=null?VP[s.id].capo:(+s.capo||0);
+  v.innerHTML=`<div class="play${band?' band':''}" id="play">
     <div class="ptop"><a class="btn ghost sm" href="#/set/${id}">✕</a><span class="pi">${items.some(x=>x.deck)?T('itemOf',i+1,items.length):T('songOf',i+1,items.length)}</span><div class="sp"></div>
-      <button class="ib" data-act="sz" data-d="-2">A−</button><button class="ib" data-act="sz" data-d="2">A+</button>
+      ${band?'':`<button class="ib" data-act="sz" data-d="-2">A−</button><button class="ib" data-act="sz" data-d="2">A+</button>
       ${simple()?'':`<select data-act="cols" aria-label="${T('cols')}">${['auto','1','2','3'].map(n=>`<option value="${n}"${P.cols===n?' selected':''}>${n==='auto'?T('auto'):n+' col'}</option>`).join('')}</select>`}
-      <button class="tg" data-act="chords" aria-pressed="${P.chords}">${T('chords')}</button>${simple()?'':`<button class="tg" data-act="fit" aria-pressed="${P.fit}">${T('fit')}</button>
+      <button class="tg" data-act="chords" aria-pressed="${P.chords}">${T('chords')}</button>`}${simple()&&!band?'':`<button class="tg" data-act="fit" aria-pressed="${P.fit}">${T('fit')}</button>`}${simple()||band?'':`
       <button class="tg" data-act="scroll" aria-pressed="false">▶</button>`}
       ${wsMeta().team?`<span class="leadgrp"><button class="tg leadbtn" data-act="lead" aria-pressed="${!!(LEAD&&LEAD.set===id)}">📡 ${T('lead')}</button><button class="tg" data-act="follow" aria-pressed="${!!(FOLLOW&&FOLLOW.set===id)}">${T('follow')}</button></span>`:''}
-      <button class="ib" data-act="full">⛶</button></div>
+      <button class="tg pm" data-act="pmode" title="${T('playHow')}">${band?'🎤 '+T('playSing'):'🎸 '+T('playBand')}</button>
+      ${band?'':'<button class="ib" data-act="full">⛶</button>'}</div>
+    ${band?toolsHTML({...s,key:k||s.key},pst,capo,true):''}
     <article class="song ${colsClass()}${P.fit?' fit':''}" id="song">${sheetHTML(s,st,capo)}${it.note?`<p class="notes">${esc(it.note)}</p>`:''}</article>
     <nav class="pnav">${i>0?`<a class="btn ghost" href="#/play/${id}/${i-1}">‹ ${esc(itemName(items[i-1]))}</a>`:'<span></span>'}${i<items.length-1?`<a class="btn" href="#/play/${id}/${i+1}">${esc(itemName(items[i+1]))} ›</a>`:''}</nav></div>`;
   if(P.fit)fitSong();
@@ -1125,11 +1133,17 @@ function viewPlay(v,id,i){
     if(a==='scroll')toggleScroll(b);
     if(a==='lead'){if(LEAD&&LEAD.set===id)leadStop();else leadStart(id)}
     if(a==='follow'){if(FOLLOW&&FOLLOW.set===id)followStop();else followStart(id)}
-    if(a==='full')fullScreen($('#play'))};
+    if(a==='full')fullScreen($('#play'));
+    if(a==='pmode'){P.playMode=band?'sing':'band';saveP();render()}
+    if(a==='tr'){let x=((pst+ +b.dataset.d)%12+12)%12;if(x>6)x-=12;VP[s.id]={...VP[s.id],pst:x};saveVP();render()}
+    if(a==='nums'){P.nums=!P.nums;saveP();render()}
+    if(a==='diag'){P.diag=!P.diag;saveP();render()}
+    if(a==='compact'){P.compact=!P.compact;saveP();render()}};
   if(LEAD&&LEAD.set===id&&LEAD.song!==it.song){LEAD.i=i;LEAD.song=it.song;leadSend(-1)}
   if(LEAD&&LEAD.set!==id)leadStop();
   if(FOLLOW&&FOLLOW.set===id&&FOLLOW.sec>=0){const el=$$('#song .sheet .sec')[FOLLOW.sec];if(el)el.classList.add('cur')}
-  v.onchange=e=>{if(e.target.dataset.act==='cols'){P.cols=e.target.value;saveP();render()}};
+  v.onchange=e=>{const a=e.target.dataset.act;if(a==='cols'){P.cols=e.target.value;saveP();render()}
+    if(a==='capo'){VP[s.id]={...VP[s.id],capo:+e.target.value};saveVP();render()}if(a==='inst'){P.inst=e.target.value;saveP();render()}};
   /* swipe between songs */
   let sx=null,sy=0;const el=$('#song');
   el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});

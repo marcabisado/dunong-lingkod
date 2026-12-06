@@ -265,14 +265,23 @@ function render(body,o){
     if(l.type==='tab'){if(showC)h+='<pre class="tab">'+esc(l.text)+'</pre>';continue}
     if(l.type==='chords'){if(!showC)continue;h+='<div class="ln co">'+l.segs.map(s=>(s.c?'<b class="ch">'+esc(chordText(s.c,o))+'</b>':'')+(s.t.trim()?'<span class="ly">'+esc(s.t)+'</span>':'')).join(' ')+'</div>';continue}
     if(l.type==='text'||!showC){h+='<div class="ln">'+esc(l.segs.map(s=>s.t).join('').replace(/\s+/g,' ').trim())+'</div>';continue}
-    let x='<div class="ln wc">';
+    /* pieces of the line: words, spaces and chord+syllable boxes. Pieces with no space between them are one word,
+       kept together so a line never breaks inside a word (the chord moves to the next line with its word) */
+    const P=[];
+    const addText=t=>{for(const part of t.split(/(\s+)/))if(part)P.push(/^\s+$/.test(part)?{sp:part}:{w:esc(part)})};
     for(const s of l.segs){
-      if(s.c==null){x+=esc(s.t);continue}
+      if(s.c==null){addText(s.t);continue}
       const m=/^(\S*)(\s*)([\s\S]*)$/.exec(s.t);
       const first=m[1]||'',gap=m[2],rest=m[3];
-      const glue=first&&!gap&&!rest?'':'';
-      x+='<span class="cw"><b class="ch">'+esc(chordText(s.c,o))+'</b><span class="ly">'+(first?esc(first):'&nbsp;')+'</span></span>'+glue+esc(gap+rest);
+      P.push({w:'<span class="cw"><b class="ch">'+esc(chordText(s.c,o))+'</b><span class="ly">'+(first?esc(first):'&nbsp;')+'</span></span>',cw:1,empty:!first});
+      if(gap||rest)addText(gap+rest);
     }
+    let x='<div class="ln wc">',word=[];
+    const flush=()=>{if(!word.length)return;x+=word.length>1?'<span class="wd">'+word.map(q=>q.w).join('')+'</span>':word[0].w;word=[]};
+    for(const q of P){if(q.sp!=null){flush();x+=esc(q.sp);continue}
+      if(q.cw&&q.empty){flush();x+=q.w;continue}/* a chord over a space stands on its own */
+      word.push(q)}
+    flush();
     h+=x+'</div>';
   }
   close();

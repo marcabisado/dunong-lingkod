@@ -35,7 +35,7 @@ main{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 30px}
 .sheet{font-size:var(--fs);margin-top:12px}
 .sec{margin:0 0 1em}.sec.chorus{border-left:3px solid var(--mat);padding-left:.7em}
 .lbl{font-weight:700;font-size:.66em;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
-.ln{white-space:pre-wrap;line-height:1.4;overflow-wrap:anywhere;padding-left:1em;text-indent:-1em}.cw,.ln.co{text-indent:0}.ln.co{padding-left:0}.ln.wc{line-height:1.25;margin-top:.15em}
+.ln{white-space:pre-wrap;line-height:1.4;overflow-wrap:break-word;padding-left:1em;text-indent:-1em}.cw,.ln.co{text-indent:0}.wd{white-space:nowrap}.wd .cw{vertical-align:baseline}.ln.co{padding-left:0}.ln.wc{line-height:1.25;margin-top:.15em}
 .cw{display:inline-block}.ch{display:block;color:var(--chord);font-weight:700;font-size:.8em;line-height:1.15;padding-right:.4em;white-space:nowrap}.cw .ly{white-space:pre}
 .ln.co{display:flex;flex-wrap:wrap;gap:.2em 1em}.cmt{font-style:italic;color:var(--soft);font-size:.85em}.tab{font-size:.7em;overflow-x:auto}
 .note{color:var(--soft);font-size:15px;font-style:italic}
@@ -73,7 +73,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}foot
 </div>
 <div class="acts" id="acts" hidden><a class="abtn" id="addl" href="/songs/"></a></div>
 <footer><a href="/songs/" id="fl">Awitan: Lyrics &amp; Chords</a> · <a href="/songs/terms/" id="ft">Terms of Use</a> · <a href="/songs/#report=" id="rpt">Report a problem</a> · <a href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></footer>
-<script src="/songs/core.js?v=2026-12-06w"></script>
+<script src="/songs/core.js?v=2026-12-07wd"></script>
 <script>
 'use strict';
 const C=window.Chords,esc=C.esc,API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev');
