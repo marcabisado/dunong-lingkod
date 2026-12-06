@@ -11,7 +11,7 @@ TODAY_LONG = 'December 5, 2026'
 # Site settings. Fill these in, then run this script again.
 FEEDBACK_URL = ''          # e.g. the Facebook page link. Empty hides the "Send feedback" link.
 FEEDBACK_NAME = 'our Facebook page'
-ANALYTICS_TOKEN = ''       # Cloudflare Web Analytics token. Empty adds no analytics.
+ANALYTICS_TOKEN = '77a8cf904a3b4189ab30166551de8e02'       # Cloudflare Web Analytics token. Empty adds no analytics.
 
 def footer():
     fb = f' \u00b7 <a href="{html.escape(FEEDBACK_URL)}" rel="noopener">Send feedback</a>' if FEEDBACK_URL else ''
@@ -397,6 +397,14 @@ for page in ['index.html', 'raffle/index.html', 'id/index.html', 'sermon-slides/
     hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
     hp = _re.sub(r'<!--tpl-->.*?<!--/tpl-->', lambda m: '<!--tpl-->' + tpl_block() + '<!--/tpl-->', hp, flags=_re.S)
     open(page, 'w', encoding='utf-8').write(hp)
+
+# analytics on every other page that has the <!--lan--> slot (lineup links, terms, join pages…)
+for page in sorted(__import__('glob').glob('**/index.html', recursive=True)):
+    if page.startswith(('tools/', 'node_modules/')): continue
+    hp = open(page, encoding='utf-8').read()
+    if '<!--lan-->' not in hp: continue
+    nh = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
+    if nh != hp: open(page, 'w', encoding='utf-8').write(nh)
 
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + f'  <url><loc>{B}/</loc><lastmod>{TODAY}</lastmod></url>\n'
