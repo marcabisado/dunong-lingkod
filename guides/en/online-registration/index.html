@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!-- Made by Dunong (https://dunong.org). Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Set Up Online Registration for VBS and Church Events (Google Sheets + QR Code) · Guide</title>
+<meta name="description" content="A step-by-step guide: make a free registration form with a QR code for VBS, Christmas parties, raffles, Bible classes and other events, and collect the names in your own Google Sheet.">
+<link rel="canonical" href="https://agapay.dunong.org/guides/en/online-registration/"><link rel="alternate" hreflang="fil" href="https://agapay.dunong.org/guides/online-registration/"><link rel="alternate" hreflang="en" href="https://agapay.dunong.org/guides/en/online-registration/"><link rel="alternate" hreflang="x-default" href="https://agapay.dunong.org/guides/online-registration/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="How to set up online registration for VBS and church events"><meta property="og:description" content="A step-by-step guide: make a free registration form with a QR code for VBS, Christmas parties, raffles, Bible classes and other events, and collect the names in your own Google Sheet."><meta property="og:url" content="https://agapay.dunong.org/guides/en/online-registration/">
+<meta property="og:image" content="https://agapay.dunong.org/certificate/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HowTo", "name": "How to set up online registration for VBS and church events (straight to Google Sheets)", "description": "A step-by-step guide: make a free registration form with a QR code for VBS, Christmas parties, raffles, Bible classes and other events, and collect the names in your own Google Sheet.", "url": "https://agapay.dunong.org/guides/en/online-registration/", "inLanguage": "en", "totalTime": "PT10M", "tool": [{"@type": "HowToTool", "name": "Google account"}], "step": [{"@type": "HowToStep", "name": "Make the form", "url": "https://agapay.dunong.org/guides/en/online-registration/#form"}, {"@type": "HowToStep", "name": "Create a Google Sheet", "url": "https://agapay.dunong.org/guides/en/online-registration/#sheet"}, {"@type": "HowToStep", "name": "Paste the code", "url": "https://agapay.dunong.org/guides/en/online-registration/#code"}, {"@type": "HowToStep", "name": "Deploy as a Web app", "url": "https://agapay.dunong.org/guides/en/online-registration/#deploy"}, {"@type": "HowToStep", "name": "Allow the permission", "url": "https://agapay.dunong.org/guides/en/online-registration/#permission"}, {"@type": "HowToStep", "name": "Connect and test", "url": "https://agapay.dunong.org/guides/en/online-registration/#test"}, {"@type": "HowToStep", "name": "Share the link or QR code", "url": "https://agapay.dunong.org/guides/en/online-registration/#share"}], "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}, "dateModified": "2026-12-06"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dunong Agapay", "item": "https://agapay.dunong.org/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://agapay.dunong.org/guides/"}, {"@type": "ListItem", "position": 3, "name": "Online registration", "item": "https://agapay.dunong.org/guides/en/online-registration/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What about children's privacy?", "acceptedAnswer": {"@type": "Answer", "text": "Every form has a short privacy notice: who is collecting the details, what for, who will see them, and that they can be deleted on request. When the form is for children, the parent or guardian answers and consents for the child, and the consent is recorded in the sheet. Permission for photos is separate and optional."}}, {"@type": "Question", "name": "Does it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dunong Agapay's registration form is free, and Google Sheets and Apps Script are free too as long as you have a Google account."}}, {"@type": "Question", "name": "Why does Google say the app isn't verified?", "acceptedAnswer": {"@type": "Answer", "text": "This appears for every script a person makes for themselves. The code you paste has the line @OnlyCurrentDoc, so it can only open that one sheet. Click Advanced, then Go to (project name), then Allow."}}, {"@type": "Question", "name": "Can Dunong see the registrations?", "acceptedAnswer": {"@type": "Answer", "text": "No. The answers go straight from the registrant's phone to your Google Sheet. Nothing passes through or stays with Dunong."}}, {"@type": "Question", "name": "Can one sheet be used for many events?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each event name gets its own tab in the same sheet. You only do the setup once."}}, {"@type": "Question", "name": "How do I close registration?", "acceptedAnswer": {"@type": "Answer", "text": "Set a last day to register before sharing the link. To close it right away, open Apps Script, click Deploy, Manage deployments, and archive the deployment."}}, {"@type": "Question", "name": "Anyone isn't in Who has access. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Some church or school Google Workspace accounts only allow access within the organization. Ask the Workspace admin to allow outside sharing, or use a personal Gmail account."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--mat:light-dark(#e3c786,#4a3b17);--acd:light-dark(#8a6516,#ecd59f);--red:light-dark(#a3202c,#f08a8f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acd)}
+.hero{background:var(--mat);padding:20px max(5vw,16px) clamp(36px,5vw,64px);position:relative}
+.hero .nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:clamp(20px,4vw,40px)}
+.hero .nav a{color:#2b2414;font-weight:600;text-decoration:none}.hero .nav a.made{font-weight:400;font-size:13px;opacity:.75}
+.hero small{font-weight:600;font-size:15px;color:#2b2414;opacity:.8}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;margin:6px 0 12px;font-weight:700;color:#2b2414;text-wrap:balance;max-width:20em}
+.hero p{margin:0;max-width:38em;color:#2b2414;font-size:18px}
+@media(prefers-color-scheme:dark){.hero .nav a,.hero small,.hero h1,.hero p{color:#f4eee0}}
+:root[data-theme=dark] .hero *{color:#f4eee0}
+main{padding:clamp(28px,4vw,48px) max(5vw,16px) 56px}
+.art{max-width:740px;margin:0 auto}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;margin:0 0 28px}
+.toc b{width:100%}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:40px 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 4px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:1.3em}li{margin:4px 0}
+.note{color:var(--soft);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:34px 0;padding:20px 22px;border-radius:16px;background:var(--mat);color:#2b2414}
+.cta p{margin:0;flex:1 1 260px;color:#2b2414;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#2b2414;color:#fbf3dc;font-weight:600;text-decoration:none}
+.chk{list-style:none;padding:0}.chk li{position:relative;padding-left:34px;margin:8px 0}.chk li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border:2px solid var(--acd);border-radius:5px}
+.ex{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin:12px 0}
+.ex .lb{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.ex p{margin:0 0 4px;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.5}
+.vs{border-left:4px solid var(--mat);padding:4px 0 4px 14px;margin:12px 0;font-style:italic}
+.vs cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:2px}
+.go{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;max-width:1000px;margin:0 auto}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit}
+.card h2{font-size:22px;margin:0 0 6px}.card p{margin:0;color:var(--soft);font-size:16px}.card span{display:inline-block;margin-top:12px;font-weight:600;color:var(--acd)}
+footer.lfoot a{color:var(--acd)}
+@media print{.hero .nav,.cta,.dfam,.lfoot{display:none!important}}
+.hero .lsw{font-size:14px;color:#2b2414}.hero .lsw b{font-weight:700}.hero .lsw a{font-weight:600}@media(prefers-color-scheme:dark){.hero .lsw{color:#f4eee0}}
+</style>
+<style>.warn{border:2px solid var(--mat);border-radius:14px;padding:14px 18px;margin:16px 0;background:var(--card)}.warn b{display:block;margin-bottom:2px}code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.92em}</style>
+<style>.shot{margin:14px 0 22px;max-width:640px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -14px rgba(58,46,18,.45)}.shot.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.shot.pair figcaption{grid-column:1/-1}.shot figcaption{font-size:14px;color:var(--soft);margin-top:6px}</style>
+<!--lan--><!--/lan-->
+</head>
+<body>
+<header class="hero">
+ <div class="nav"><a href="/guides/">‹ Guides</a><span class="lsw"><a href="/guides/online-registration/" hreflang="fil" lang="fil">Tagalog</a> · <b>English</b> · <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></span></div>
+ <small>Guide · Registration</small>
+ <h1>How to set up online registration for VBS and church events</h1>
+ <p>Just one link or QR code, and every registration goes straight to your own Google Sheet. Free, and nothing to sign up for at Dunong.</p>
+</header>
+<main>
+<article class="art">
+<nav class="toc" aria-label="Contents"><b>In this guide</b><a href="#why">Why online</a><a href="#need">What you need</a><a href="#form">Form</a><a href="#sheet">Sheet</a><a href="#code">Code</a><a href="#deploy">Deploy</a><a href="#permission">Permission</a><a href="#test">Test</a><a href="#share">Share</a><a href="#after">Afterwards</a><a href="#template">Template</a><a href="#faq">FAQ</a></nav>
+<p>For VBS, Christmas parties, raffles, Bible classes, seminars or camps, the sign-up sheet is usually paper: some get lost, handwriting is hard to read, and someone has to type everything again. With Dunong Agapay's <a href="/register/">free Registration Form</a>, the attendees (or the parents, if children are attending) register themselves on their own phones. Each registration shows up as a new row in your Google Sheet within seconds.</p>
+
+<h2 id="why">Why online registration?</h2>
+<ul>
+<li><b>A clean list.</b> Names, ages and contact numbers are already typed.</li>
+<li><b>You know the count right away.</b> See how many have registered so you can prepare materials, food, prizes and chairs.</li>
+<li><b>Fast IDs, raffles and certificates.</b> Just copy the names from the sheet into the <a href="/id/">ID Maker</a>, the <a href="/raffle/">Raffle Draw Maker</a> or the <a href="/certificate/">Certificate Maker</a>.</li>
+<li><b>The data is yours.</b> The sheet is in your own Google account, not on our website.</li>
+</ul>
+
+<h2 id="need">What you need</h2>
+<ul class="chk">
+<li>A Google account (Gmail)</li>
+<li>A laptop or computer for the setup. Apps Script is easier on a big screen. After that, a phone is fine.</li>
+<li>About 10 minutes, only once</li>
+</ul>
+
+<h2 id="form">1. Make the form</h2>
+<p>Open <a href="/register/">agapay.dunong.org/register</a>.</p>
+<ol>
+<li>Type the event name (for example, <b>Vacation Bible School 2027</b>), the church name, and a short message with the date, time and place.</li>
+<li>If you like, set a <b>last day to register</b>. After that date, the form says registration is closed.</li>
+<li>Choose the form's language: English or Tagalog.</li>
+<li>Under <b>Privacy</b>, choose who answers the form. If it's for children (under 18), the parent or guardian answers and consents for the child. If it's for adults, the attendee answers. You can also add a contact person for questions about the data, and ask permission to post photos.</li>
+<li>Adjust the questions. Name, age, parent or guardian, contact number, church and allergies are already set up. Remove what your event doesn't need. You can also add birthday, T-shirt size, “Who invited you?” or your own question.</li>
+</ol>
+<p>On the left (or on top on a phone), you see how the form looks on the registrant's phone.</p>
+
+<h2 id="sheet">2. Create a Google Sheet</h2>
+<ol>
+<li>Open <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>. It makes a new blank sheet in your Google Drive.</li>
+<li>Give it a name, for example <b>VBS Registrations</b>.</li>
+</ol>
+<p class="note">You don't need to add headers. A tab for the event and columns for each question are created automatically when the first registration arrives.</p>
+
+<h2 id="code">3. Paste the code</h2>
+<ol>
+<li>In the sheet, click <b>Extensions › Apps Script</b>. A new tab opens.<figure class="shot"><img src="/guides/online-registration/img/01-extensions.webp" width="1000" height="360" alt="Extensions menu in Google Sheets with Apps Script" loading="lazy"><figcaption>Apps Script is in the sheet's Extensions menu.</figcaption></figure></li>
+<li>Delete everything in the code box (<code>function myFunction() { }</code>).</li>
+<li>Go back to the Registration Form, click <b>Copy the code</b> in step 3, and paste it into the code box.</li>
+<li>Click the Save icon (💾).</li>
+</ol>
+<figure class="shot"><img src="/guides/online-registration/img/02-paste-code.webp" width="1200" height="576" alt="Apps Script editor with the registration code pasted" loading="lazy"><figcaption>This is how it looks after pasting the code: it starts with /** and has @OnlyCurrentDoc below.</figcaption></figure>
+
+<h2 id="deploy">4. Deploy as a Web app</h2>
+<ol>
+<li>Click the blue <b>Deploy</b> at the top right, then <b>New deployment</b>.<figure class="shot"><img src="/guides/online-registration/img/03-new-deployment.webp" width="1138" height="380" alt="Deploy menu with New deployment" loading="lazy"><figcaption>Deploy › New deployment</figcaption></figure></li>
+<li>Click the gear (⚙) next to “Select type” and choose <b>Web app</b>.<figure class="shot"><img src="/guides/online-registration/img/04-select-web-app.webp" width="980" height="775" alt="Select type with Web app" loading="lazy"><figcaption>Click the gear, then Web app.</figcaption></figure></li>
+<li>Under <b>Execute as</b>, choose <b>Me</b>.</li>
+<li>Under <b>Who has access</b>, choose <b>Anyone</b>, the last one on the list. This matters: if something else is chosen (for example “Anyone within” your church's name, or “Anyone with Google account”), other people won't be able to register.<figure class="shot"><img src="/guides/online-registration/img/05-who-has-access.webp" width="980" height="770" alt="Who has access list, pointing to Anyone" loading="lazy"><figcaption>Choose Anyone, not the other options.</figcaption></figure></li>
+<li>Click <b>Deploy</b>.</li>
+</ol>
+<figure class="shot"><img src="/guides/online-registration/img/06-settings.webp" width="1200" height="954" alt="New deployment set to Web app, Execute as Me and Who has access Anyone" loading="lazy"><figcaption>It should look like this before you click Deploy.</figcaption></figure>
+
+<h2 id="permission">5. Allow the permission</h2>
+<p>On the first deploy, Google asks for permission.</p>
+<ol>
+<li>Click <b>Authorize access</b>.<figure class="shot"><img src="/guides/online-registration/img/07-authorize.webp" width="980" height="775" alt="Authorize access button" loading="lazy"></figure></li>
+<li>Choose your Google account. “<b>Untitled project wants access to your Google Account</b>” appears. All it asks for is to open the spreadsheet where the script is installed, meaning only this one sheet.<figure class="shot"><img src="/guides/online-registration/img/08-consent.webp" width="820" height="910" alt="Untitled project wants access to your Google Account" loading="lazy"><figcaption>The only thing it asks for: “View and manage spreadsheets that this application has been installed in.”</figcaption></figure></li>
+<li>Scroll down and click <b>Continue</b> (or <b>Allow</b>).<figure class="shot"><img src="/guides/online-registration/img/09-continue.webp" width="815" height="910" alt="Continue button at the bottom of the permission page" loading="lazy"><figcaption>Click Continue.</figcaption></figure></li>
+</ol>
+<p class="note">Tip: So it doesn't say “Untitled project”, first click “Untitled project” at the top of Apps Script and rename it to something like “VBS Registration” before deploying.</p>
+<div class="warn"><b>If you see “Google hasn’t verified this app”</b>On some accounts, especially personal Gmail, there's an extra warning before this page. Click <b>Advanced</b>, then <b>Go to … (unsafe)</b>, then Continue or Allow. The word “unsafe” sounds scary, but it appears for every script you made yourself that Google hasn't reviewed. Because of the <code>@OnlyCurrentDoc</code> line in the code, it can only open this one sheet: not your other files, not your Gmail. On a church or school Google Workspace account, this warning usually doesn't appear.</div>
+
+<h2 id="test">6. Connect and test</h2>
+<ol>
+<li>After deploying, copy the <b>Web app URL</b>. It starts with <code>https://script.google.com/macros/s/</code> and ends with <code>/exec</code>. Click the <b>Copy</b> under the URL, not the one under Deployment ID.<figure class="shot"><img src="/guides/online-registration/img/10-web-app-url.webp" width="980" height="775" alt="Deployment successfully updated, with the Web app URL and Copy button" loading="lazy"><figcaption>Use the Copy under the Web app URL. (We covered our own URL here.)</figcaption></figure></li>
+<li>Go back to the Registration Form and paste it in step 3.</li>
+<li>Click <b>Test connection</b>. When “Connected to your sheet” appears, the setup is done.</li>
+</ol>
+<figure class="shot"><img src="/guides/online-registration/img/11-connected.webp" width="832" height="330" alt="Connected to your sheet message in the Registration Form" loading="lazy"><figcaption>When you see this, the form is ready.</figcaption></figure>
+<p class="note">If “Could not reach your sheet” appears, check that Who has access is set to Anyone, and that you pasted the URL ending in /exec, not the code editor's address.</p>
+
+<h2 id="share">7. Share the link or QR code</h2>
+<ul>
+<li><b>Copy link</b>: paste it in the church group chat, on the Facebook page, or in a text to parents.</li>
+<li><b>Download QR code</b>: put it on the announcement slides or on a tarpaulin.</li>
+<li><b>Print poster</b>: a poster with the event name, date and a big QR code. Post it on the church door or bulletin board.</li>
+</ul>
+<p>Before sharing, test it: open the form and register as a test. It takes a few seconds before “You are registered!” appears, so just wait while it says “Sending…”.</p>
+<figure class="shot pair"><img src="/guides/online-registration/img/12-filled-form.webp" width="640" height="1108" alt="Registration form on a phone with answers" loading="lazy"><img src="/guides/online-registration/img/13-registered.webp" width="640" height="1108" alt="You are registered, Registration No. 1" loading="lazy"><figcaption>Left: the form with answers. Right: after clicking Register, everyone gets their own registration number.</figcaption></figure>
+<p>When you go back to the sheet, there's a new tab named after the event, with one row for each registration. Just delete the test row afterwards.</p>
+<figure class="shot" style="max-width:none"><img src="/guides/online-registration/img/14-sheet-row.webp" width="1521" height="103" alt="Google Sheet with headers and one registration" loading="lazy"><figcaption>The columns were created automatically: No., Date and time, and one for each question. The leading 0 of the contact number is kept.</figcaption></figure>
+<div class="cta"><p>Ready? Make your event's registration form now.</p><a class="btn" href="/register/">Open the Registration Form</a></div>
+
+<h2 id="after">After registration</h2>
+<h3>Fill in the Class</h3>
+<p>In VBS, the teachers assign the classes (Primary, Middlers, Juniors, Teens), so it isn't asked on the form. Every tab already has its own <b>Class</b> column, next to Date and time. Type each child's class there. For a Christmas party, you can use it for the group: Adults, Youth or Children. To see only one class, click <b>Data › Create a filter</b> and filter the Class column.</p>
+<p class="note">Your sheet has no Class column? The code is old. In the Registration Form, click Test connection; it shows you how to update.</p>
+<h3>Make IDs, certificates and raffles from the sheet</h3>
+<ol>
+<li>In Google Sheets, click <b>File › Download › Microsoft Excel (.xlsx)</b>.</li>
+<li>Open the <a href="/id/">ID Maker</a>, <a href="/certificate/">Certificate Maker</a> or <a href="/raffle/">Raffle Draw Maker</a>, and click <b>Import from Google Sheets or Excel</b>.</li>
+<li>Choose the downloaded file. If there are many tabs (one per event), you pick which one.</li>
+</ol>
+<p><b>Full name</b> and <b>Class</b> are found automatically. In the ID Maker, the class appears on each child's ID. In the Certificate Maker, the class can be used in the wording, for example in a <a href="/certificate/vbs-certificate/">VBS certificate</a> or a <a href="/certificate/bible-class-graduation-certificate/">Bible class graduation certificate</a>. In the Raffle Draw Maker, when Class has 2 or 3 groups (for example Adults, Youth, Children), it asks whether you want to split them into separate draws.</p>
+<p class="note">Even faster: select the whole table in Google Sheets (click the small box at the top left), copy it, and paste it into the tool's names box. The names and class are picked up automatically, and the other columns are left out.</p>
+<h3>Attendance</h3>
+<p>Print the sheet as an attendance list for each class. Filter the Class column first so there's one class per page.</p>
+<h3>Take care of the data</h3>
+<p>Especially when children registered. Share the sheet only with the teachers and workers who really need it, and delete it when the event is over.</p>
+
+<h2 id="template">List template (no online form)</h2>
+<p>Need a list with the same columns but no online form, for example for walk-ins or an old paper sign-up sheet? Make your own copy in Google Sheets:</p>
+<div class="cta" style="margin:16px 0"><p>Google Sheets template</p><a class="btn" href="https://docs.google.com/spreadsheets/d/1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k/copy" target="_blank" rel="noopener">For children</a><a class="btn" href="https://docs.google.com/spreadsheets/d/1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8/copy" target="_blank" rel="noopener">General (all ages)</a></div>
+<p>Click <b>Make a copy</b> on the page that appears. The copy goes to your own Google Drive, and only you have it. We can't see what you write.</p>
+<p>Prefer Excel? Download the same templates:</p>
+<ul>
+<li><a href="/register/templates/registration-list-children.xlsx" download>Registration list for children (.xlsx)</a>: Class, Full name, Age, Parent or guardian, Contact number, Church, Allergies and more. With a Primary, Middlers, Juniors, Teens dropdown.</li>
+<li><a href="/register/templates/registration-list-general.xlsx" download>Registration list, general (.xlsx)</a>: for all ages. Class, Full name, Contact number, Church and more. With an Adults, Youth, Children dropdown.</li>
+</ul>
+<p>Because the column names match, these can also be imported into the ID Maker, Certificate Maker and Raffle Draw Maker.</p>
+
+<h2 id="faq">Questions</h2>
+<h3>What about children's privacy?</h3>
+<p>Every form has a short privacy notice: who is collecting the details, what for, who will see them, and that they can be deleted on request. When the form is for children, it states that the parent or guardian answers and consents for the child, and the consent is recorded in the sheet. Permission for photos is separate and optional.</p>
+<h3>Does it cost anything?</h3>
+<p>No. Dunong Agapay's registration form is free, and Google Sheets and Apps Script are free too as long as you have a Google account.</p>
+<h3>Why does Google say the app isn't verified?</h3>
+<p>This appears for every script a person makes for themselves. The code you paste has the line <code>@OnlyCurrentDoc</code>, so it can only open that one sheet. Click Advanced, then Go to (project name), then Allow.</p>
+<h3>Can Dunong see the registrations?</h3>
+<p>No. The answers go straight from the registrant's phone to your Google Sheet. Nothing passes through or stays with Dunong.</p>
+<h3>Can one sheet be used for many events?</h3>
+<p>Yes. Each event name gets its own tab in the same sheet. You only do the setup once.</p>
+<h3>How do I close registration?</h3>
+<p>Set a last day to register before sharing the link. To close it right away, open Apps Script, click Deploy, Manage deployments, and archive the deployment.</p>
+<h3>Anyone isn't in Who has access. What do I do?</h3>
+<p>Some church or school Google Workspace accounts only allow access within the organization. Ask the Workspace admin to allow outside sharing, or use a personal Gmail account.</p>
+
+<p class="note">This guide uses VBS as the example, but the steps are the same for other events. For a Christmas party or raffle, you can ask only for name, contact number and church. For a Bible class, you can add birthday and address.</p>
+<p class="note">When you change the questions on the form, it makes a new link and QR code. The old link still works, but it has the old questions.</p>
+</article>
+</main>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="/" aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
+</body>
+</html>
