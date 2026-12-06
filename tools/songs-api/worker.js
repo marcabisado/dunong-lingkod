@@ -89,6 +89,19 @@ function csvCell(v, sheet) {
   if (/^[=+@]/.test(t)) t = "'" + t;
   return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
 }
+/* ChordPro → chords on the line above the words (same as toChordsAbove in songs/core.js) */
+function chordsAbove(body) {
+  const out = [];
+  for (const raw of String(body || '').replace(/\r\n?/g, '\n').split('\n')) {
+    if (!/\[[^\]]*\]/.test(raw) || /^\s*\{.*\}\s*$/.test(raw)) { out.push(raw); continue; }
+    let cl = '', ly = '', last = 0, m; const re = /\[([^\]]*)\]/g;
+    while ((m = re.exec(raw))) { ly += raw.slice(last, m.index); last = re.lastIndex; const at = Math.max(ly.length, cl.length); cl = cl.padEnd(at, ' ') + m[1] + ' '; }
+    ly += raw.slice(last); cl = cl.replace(/\s+$/, '');
+    if (!ly.trim()) { out.push(cl); continue; }
+    out.push(cl); out.push(ly.replace(/\s+$/, ''));
+  }
+  return out.join('\n');
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function auth(req, db, id) {
@@ -160,7 +173,7 @@ export default {
         const rs = await db.prepare('SELECT data, rights, updated FROM lib ORDER BY updated DESC').all();
         const rows = rs.results.map(r => { const d = JSON.parse(r.data);
           return [d.id, d.title, d.artist, d.key, d.capo || '', d.tempo, d.time, d.tags, d.lang, d.ccli, d.flow, RIGHT_NAMES[r.rights] || r.rights,
-            r.rights === 'details' ? '' : d.body, [r.rights === 'details' ? '' : d.notes, d.credit].filter(Boolean).join(' · '), new Date(r.updated).toISOString().slice(0, 10)]; })
+            r.rights === 'details' ? '' : chordsAbove(d.body), [r.rights === 'details' ? '' : d.notes, d.credit].filter(Boolean).join(' · '), new Date(r.updated).toISOString().slice(0, 10)]; })
           .sort((a, b) => String(a[1]).localeCompare(String(b[1])));
         const csv = [LIB_COLS, ...rows].map(r => r.map(c => csvCell(c, sheet)).join(',')).join('\r\n');
         return new Response((sheet ? '' : '\ufeff') + csv, { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'inline; filename="Awitan-Library.csv"', 'Cache-Control': 'public, max-age=300', ...cors(req) } });

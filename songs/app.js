@@ -4,7 +4,7 @@
 const C=window.Chords;
 const API=(window.SONGS_API||'https://songs-api.dunong.org').replace(/\/$/,'');
 const SITE='https://agapay.dunong.org';
-const SHEET_COPY='https://docs.google.com/spreadsheets/d/1n2Iya5WuMGeUydFFm-5MI16TsGAup91QIzmkgybysNU/copy';
+const SHEET_COPY='https://docs.google.com/spreadsheets/d/11nUgC5NSGv7rfZ6WYJwyRcE_FEZiI6-ikX3v5DQ5JBg/copy';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=C.esc;
 const uid=(n=10)=>{const a='abcdefghijkmnopqrstuvwxyz23456789';let s='';const b=crypto.getRandomValues(new Uint8Array(n));for(const x of b)s+=a[x%a.length];return s};
@@ -172,7 +172,7 @@ async function exportXlsx(){
   const sheet=(rows,widths,wrapCol)=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=colL(ci)+(ri+1);const st=ri===0?' s="1"':ci===wrapCol?' s="2"':'';
       return typeof v==='number'?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData></worksheet>`;
   const songs=live(D.songs).sort(songSort);
-  const songRows=[SCOLS,...songs.map(s=>[s.id,s.title,s.artist,s.key,s.capo||'',s.tempo,s.time,s.tags,s.lang||'',s.ccli,s.flow||'','',s.body,s.notes,new Date(s.updated||now()).toISOString().slice(0,10)])];
+  const songRows=[SCOLS,...songs.map(s=>[s.id,s.title,s.artist,s.key,s.capo||'',s.tempo,s.time,s.tags,s.lang||'',s.ccli,s.flow||'','',C.toChordsAbove(s.body||''),s.notes,new Date(s.updated||now()).toISOString().slice(0,10)])];
   const setRows=[['Lineup','Date','Position','Song ID','Song name','Key','Note','Lineup ID']];
   for(const st of live(D.sets).sort((a,b)=>(b.date||'').localeCompare(a.date||'')))(st.items||[]).forEach((it,i)=>{const sg=D.songs[it.song];if(!sg||sg.deleted)return;setRows.push([st.name||'',st.date||'',i+1,it.song,sg.title,it.key||sg.key||'',it.note||'',st.id])});
   const z=new JSZip();
@@ -180,8 +180,8 @@ async function exportXlsx(){
   z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
   z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Songs" sheetId="1" r:id="rId1"/><sheet name="Lineups" sheetId="2" r:id="rId2"/></sheets></workbook>');
   z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
-  z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3C786"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
-  z.file('xl/worksheets/sheet1.xml',sheet(songRows,[12,30,24,7,6,8,7,20,11,11,18,20,60,30,12],12));
+  z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><sz val="10"/><name val="Courier New"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3C786"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf fontId="2" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+  z.file('xl/worksheets/sheet1.xml',sheet(songRows,[12,30,24,7,6,8,7,20,11,11,18,20,75,30,12],12));
   z.file('xl/worksheets/sheet2.xml',sheet(setRows,[26,12,9,12,30,7,24,12],-1));
   download(fileSafe(wsName(wsMeta()))+' backup '+new Date().toISOString().slice(0,10)+'.xlsx',await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
   D.lastBackup=now();persist();
@@ -1212,7 +1212,7 @@ async function importGsheet(link){
   catch(e){st.textContent='';toast(/fetch|network|Failed/i.test(e.message)?T('serverOff'):e.message,6000)}
 }
 function exportCSV(){
-  const rows=[SCOLS,...live(D.songs).sort(songSort).map(s=>[s.libId||s.id,s.title,s.artist,s.key,s.capo||'',s.tempo,s.time,s.tags,s.lang||'',s.ccli,s.flow||'','',s.body,s.notes,new Date(s.updated||now()).toISOString().slice(0,10)])];
+  const rows=[SCOLS,...live(D.songs).sort(songSort).map(s=>[s.libId||s.id,s.title,s.artist,s.key,s.capo||'',s.tempo,s.time,s.tags,s.lang||'',s.ccli,s.flow||'','',C.toChordsAbove(s.body||''),s.notes,new Date(s.updated||now()).toISOString().slice(0,10)])];
   download(fileSafe(wsName(wsMeta()))+' songs '+new Date().toISOString().slice(0,10)+'.csv',csvOut(rows),'text/csv');
 }
 /* ---------- reading pictures (screenshots, photos, scanned PDFs) ---------- */
