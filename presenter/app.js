@@ -655,7 +655,7 @@ function helpDlg(first){
   <tr><td><kbd>L</kbd></td><td>${en?'Logo screen':'Logo screen'}</td></tr>
   <tr><td><kbd>Esc</kbd></td><td>${en?'Back to the lyrics':'Balik sa lyrics'}</td></tr></table>
   <p class="hint">${en?'The keys also work when the TV window is the one in front. To get the mouse back from a full-screen TV window, press Esc.':'Gumagana rin ang keys kahit ang TV window ang nasa harap. Para makuha ulit ang mouse mula sa full-screen na TV window, pindutin ang Esc.'}</p>
-  <p><a href="/songs/" target="_blank" rel="noopener">Awitan ↗</a> · <a href="/guides/" target="_blank" rel="noopener">Guides ↗</a> · <a href="/songs/terms/" target="_blank" rel="noopener">Terms of Use ↗</a></p>
+  <p><a href="/songs/" target="_blank" rel="noopener">Awitan ↗</a> · <a href="/guides/${en?'en/':''}church-tv-lyrics/" target="_blank" rel="noopener">${en?'Setup guide':'Gabay sa setup'} ↗</a> · <a href="/guides/${en?'en/':''}awitan-presenter/" target="_blank" rel="noopener">${en?'Using it with Awitan':'Kasama ang Awitan'} ↗</a> · <a href="/songs/terms/" target="_blank" rel="noopener">Terms of Use ↗</a></p>
   <div class="row" style="justify-content:flex-end"><button class="btn gold" id="hOk">${T('setupDone')}</button></div>`,true);
   $('#hOk').onclick=()=>{P.helpSeen=true;saveP();closeDlg()};
 }

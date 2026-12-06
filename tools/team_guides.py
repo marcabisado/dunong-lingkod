@@ -14,13 +14,13 @@ ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment
 B='https://agapay.dunong.org'
 NOTE_FIL='<p class="note" style="margin-top:32px">Gabay mula sa Dunong Agapay, libreng tools para sa church at ministry. Ang church ninyo ang nagpapasya kung anong songs ang idadagdag at ishe-share, at responsable kayo sa paggamit nito. Basahin ang <a href="/songs/terms/">Terms of Use</a>.</p>'
 NOTE_EN='<p class="note" style="margin-top:32px">A guide from Dunong Agapay, free tools for churches and ministries. Your church decides which songs to add and share, and is responsible for how it uses them. Read the <a href="/songs/terms/">Terms of Use</a>.</p>'
-SERIES_EN=[('awitan-team','Why Team is the most useful part of Awitan'),('awitan-team-setup','How to start a Team and invite your worship team'),('awitan-lineup-sync','A lineup that shows up on every team member\'s phone'),('awitan-livestream-worship','Lyrics for online Bible studies and livestreams'),('worship-without-tv','Cell group worship with no TV, only phones')]
-SERIES=[('awitan-team','Bakit Team ang pinakamahalagang feature ng Awitan'),('awitan-team-setup','Paano gumawa ng Team at pasalihin ang worship team'),('awitan-lineup-sync','Lineup na kusang lumalabas sa phone ng buong team'),('awitan-livestream-worship','Lyrics para sa online Bible study at livestream'),('worship-without-tv','Cell group na walang TV, phones lang')]
+SERIES_EN=[('awitan-team','Why Team is the most useful part of Awitan'),('awitan-team-setup','How to start a Team and invite your worship team'),('awitan-lineup-sync','A lineup that shows up on every team member\'s phone'),('awitan-livestream-worship','Lyrics for online Bible studies and livestreams'),('awitan-presenter','Lyrics on the church TV, live from the lineup'),('worship-without-tv','Cell group worship with no TV, only phones')]
+SERIES=[('awitan-team','Bakit Team ang pinakamahalagang feature ng Awitan'),('awitan-team-setup','Paano gumawa ng Team at pasalihin ang worship team'),('awitan-lineup-sync','Lineup na kusang lumalabas sa phone ng buong team'),('awitan-livestream-worship','Lyrics para sa online Bible study at livestream'),('awitan-presenter','Lyrics sa TV ng church, live mula sa lineup'),('worship-without-tv','Cell group na walang TV, phones lang')]
 def series(cur,S=None,lab=('📚 Serye: Awitan Team','binabasa mo','Serye ng gabay'),pre='/guides/'):
     S=S or SERIES
     li=''.join(f'<li class="now">{t} <small>({lab[1]})</small></li>' if s==cur else f'<li><a href="{pre}{s}/">{t}</a></li>' for s,t in S)
     return f'<aside class="series" aria-label="{lab[2]}"><b>{lab[0]}</b><ol>{li}</ol></aside>'
-def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil'):
+def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None):
     fil=f'{B}/guides/{slug}/';en=f'{B}/guides/en/{slug}/'
     url=fil if lang=='fil' else en
     EN=lang=='en'
@@ -63,7 +63,7 @@ def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil'):
 <article class="art">
 {tochtml}
 {body}
-{series(slug,SERIES_EN,('📚 Series: Awitan Team','you are reading this','Guide series'),'/guides/en/') if EN else series(slug)}
+{(ser(slug,EN) if ser else series(slug,SERIES_EN,('📚 Series: Awitan Team','you are reading this','Guide series'),'/guides/en/') if EN else series(slug))}
 {faqhtml}
 {NOTE_EN if EN else NOTE_FIL}
 </article>
