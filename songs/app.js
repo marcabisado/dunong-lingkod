@@ -99,7 +99,7 @@ dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer 
  remindT:'Back up your songs',remindP:n=>'This library has '+n+' songs and has not been backed up in a while. Download a backup and keep it in Google Drive or Messenger.',remindLater:'Later',
  sheetGet:'Get the Google Sheet',sheetP:'Your own copy of the Awitan Library in Google Sheets, with a tab for your church\'s songs. It fills in new library songs by itself.',libCsv:'Download as spreadsheet',
  sheetsT:'Spreadsheet (Google Sheets, Excel)',sheetsP:n=>'Found '+n+' song'+(n===1?'':'s')+' in the sheet.',sheetsUpd:n=>n+' of them are already in this library. Update them from the sheet',bkCsv:'Download as spreadsheet (.csv) for Google Sheets or Excel',noRows:'No songs were found. The sheet needs a "Title" column.',
- teamTab:'Team',lib:'Free songs',libT:'Free Songs (Awitan Library)',libP:'Free songs you can add to your own library: public domain hymns, and songs shared with the writer\'s permission. Copyrighted songs are listed with their details only.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' with lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Loading the library…',libOff:'Could not reach the library. Showing the copy saved on this device.',libNone:'The library is not available yet.',
+ teamTab:'Team',libUpP:'Curator: publish a whole Awitan song file (.json) to the Free songs library at once.',libUpB:'Upload a file to the library',libUpBad:'That file has no songs Awitan can read.',libUpN:n=>n+' songs in this file',libUpFile:'As written in the file',libUpProg:(a,b)=>'Publishing '+a+' of '+b+'…',libUpDone:n=>'✓ Published '+n+' songs.',libUpFail:n=>n+' could not be published. Try the file again.',lib:'Free songs',libT:'Free Songs (Awitan Library)',libP:'Free songs you can add to your own library: public domain hymns, and songs shared with the writer\'s permission. Copyrighted songs are listed with their details only.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' with lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Loading the library…',libOff:'Could not reach the library. Showing the copy saved on this device.',libNone:'The library is not available yet.',
  allLangs:'All languages',withLy:'With lyrics only',addMine:'Add to my songs',added:'In my songs',updMine:'Update my copy',updAvail:'Updated',openMine:'Open my copy',addAll:'Add all songs with lyrics',addAllQ:n=>'Add '+n+' songs to this library?',addedN:n=>n+' songs added.',
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
  publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
@@ -190,7 +190,7 @@ dangerT:'Alisin o burahin',leaveP:'Aalisin ang team sa phone o computer na ito l
  remindT:'Mag-backup ng songs',remindP:n=>'May '+n+' songs ang library na ito at matagal nang hindi naba-backup. Mag-download ng backup at itago sa Google Drive o Messenger.',remindLater:'Mamaya na',
  sheetGet:'Kunin ang Google Sheet',sheetP:'Sariling kopya mo ng Awitan Library sa Google Sheets, may tab para sa songs ng church ninyo. Kusa itong nadadagdagan ng bagong library songs.',libCsv:'I-download bilang spreadsheet',
  sheetsT:'Spreadsheet (Google Sheets, Excel)',sheetsP:n=>'May '+n+' song'+(n===1?'':'s')+' sa sheet.',sheetsUpd:n=>n+' sa mga ito ay nasa library na. I-update sila mula sa sheet',bkCsv:'I-download bilang spreadsheet (.csv) para sa Google Sheets o Excel',noRows:'Walang nakitang song. Kailangan ng sheet ang column na "Title".',
- teamTab:'Team',lib:'Libreng songs',libT:'Libreng Songs (Awitan Library)',libP:'Libreng songs na puwedeng idagdag sa sarili mong library: public domain hymns, at songs na ibinahagi nang may pahintulot ng sumulat. Details lang ang nakalista para sa copyrighted songs.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' may lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Kinukuha ang library…',libOff:'Hindi maabot ang library. Ang kopyang naka-save sa device na ito ang ipinapakita.',libNone:'Hindi pa bukas ang library.',
+ teamTab:'Team',libUpP:'Curator: i-publish ang buong Awitan song file (.json) sa Libreng songs library nang sabay-sabay.',libUpB:'I-upload ang file sa library',libUpBad:'Walang songs na mababasa ng Awitan sa file na iyan.',libUpN:n=>n+' songs sa file na ito',libUpFile:'Ayon sa nakasulat sa file',libUpProg:(a,b)=>'Pina-publish ang '+a+' sa '+b+'…',libUpDone:n=>'✓ Na-publish ang '+n+' songs.',libUpFail:n=>n+' ang hindi na-publish. Subukan ulit ang file.',lib:'Libreng songs',libT:'Libreng Songs (Awitan Library)',libP:'Libreng songs na puwedeng idagdag sa sarili mong library: public domain hymns, at songs na ibinahagi nang may pahintulot ng sumulat. Details lang ang nakalista para sa copyrighted songs.',libStats:(n,l,a)=>n+' song'+(n===1?'':'s')+' · '+l+' may lyrics · '+a+' artist'+(a===1?'':'s'),libLoad:'Kinukuha ang library…',libOff:'Hindi maabot ang library. Ang kopyang naka-save sa device na ito ang ipinapakita.',libNone:'Hindi pa bukas ang library.',
  allLangs:'Lahat ng wika',withLy:'May lyrics lang',addMine:'Idagdag sa songs ko',added:'Nasa songs ko',updMine:'I-update ang kopya ko',updAvail:'May update',openMine:'Buksan ang kopya ko',addAll:'Idagdag lahat ng songs na may lyrics',addAllQ:n=>'Idagdag ang '+n+' songs sa library na ito?',addedN:n=>n+' songs ang naidagdag.',
  rPd:'Public domain',rOwn:'Sariling song ng church',rPerm:'May pahintulot',rDet:'Details lang',detNote:'Wala ang lyrics dahil copyrighted ang song na ito. Idagdag ang lyrics sa sarili ninyong library, sakop ng license ng church ninyo (halimbawa CCLI).',
  publish:'I-publish sa Awitan Library',unpublish:'Alisin sa Awitan Library',pubT:'I-publish sa Awitan Library',pubP:'Makikita at mada-download ng kahit sino ang songs sa library. Lyrics lang na puwedeng ibahagi ang i-publish.',rights:'Karapatan',lang2:'Wika',credit:'Credit line (optional)',creditP:'hal. Words and music by Juan dela Cruz. Used with permission.',pubOk:'Kinukumpirma kong puwedeng ibahagi sa publiko ang lyrics na ito.',published:'Na-publish sa library.',unpublished:'Inalis sa library.',teamId:'Team ID',
@@ -241,7 +241,7 @@ async function exportXlsx(opt){
 }
 /* ---------------- Awitan Library (public songs) ---------------- */
 let CURATOR={};
-async function checkCurator(){const w=wsMeta();if(!w.team||CURATOR[CUR]!=null)return;try{const r=await api('/api/t/'+w.team.id+'/lib');CURATOR[CUR]=!!r.curator;if(r.curator&&route[0]==='song')render()}catch(e){}}
+async function checkCurator(){const w=wsMeta();if(!w.team||CURATOR[CUR]!=null)return;try{const r=await api('/api/t/'+w.team.id+'/lib');CURATOR[CUR]=!!r.curator;if(r.curator&&(route[0]==='song'||route[0]==='library'))render()}catch(e){}}
 const RLBL=r=>({pd:T('rPd'),own:T('rOwn'),permission:T('rPerm'),details:T('rDet')}[r]||r);
 let LIB=null,LF={q:'',key:'',artist:'',lang:'',ly:false};
 try{LIB=JSON.parse(localStorage.getItem('songs-libcache')||'null')}catch(e){}
@@ -255,6 +255,7 @@ function viewLibrary(v){
     v.innerHTML=`<h2 class="vh">📚 ${T('libT')}</h2><p class="lead">${T('libP')}</p>
     <p class="libstats"><b>${T('libStats',LIB.count||S.length,LIB.withLyrics||0,LIB.artists||0)}</b></p>
     <div class="card sheetcard"><p>📗 ${T('sheetP')}</p><div class="row"><a class="btn" href="${SHEET_COPY}" target="_blank" rel="noopener">${T('sheetGet')}</a><a class="btn ghost" href="${API}/api/lib.csv" download>${T('libCsv')} (.csv)</a></div></div>
+    ${CURATOR[CUR]?`<div class="card"><p>📤 ${T('libUpP')}</p><button class="btn" data-act="libup">${T('libUpB')}</button></div>`:''}
     <div class="bar wrap"><input id="lq" type="search" placeholder="${esc(T('search'))}" value="${esc(LF.q)}" aria-label="${esc(T('search'))}"><button class="btn ghost" data-act="addall"${(LIB.withLyrics||0)?'':' disabled'}>+ ${T('addAll')}</button></div>
     <div class="filters">
       <select id="lk2" aria-label="${T('key')}"><option value="">${T('allKeys')}</option>${keys.map(k=>`<option${k===LF.key?' selected':''}>${esc(k)}</option>`).join('')}</select>
@@ -273,10 +274,36 @@ function viewLibrary(v){
   };
   draw();
   loadLib().then(()=>{if(route[0]==='library')draw()}).catch(()=>{const el=$('#lst');if(el)el.textContent=LIB?T('libOff'):T('libNone')});
-  v.onclick=async e=>{const b=e.target.closest('[data-act=addall]');if(!b)return;
+  checkCurator();
+  v.onclick=async e=>{if(e.target.closest('[data-act=libup]')){libUpload(()=>{LIB=null;loadLib().then(()=>{if(route[0]==='library')draw()}).catch(()=>{})});return}
+    const b=e.target.closest('[data-act=addall]');if(!b)return;
     try{const r=await fetch(API+'/api/lib/all');const j=await r.json();const todo=j.songs.filter(x=>!mineFor(x.id));
       if(!todo.length){toast(T('addedN',0));return}if(!await ask(T('addAllQ',todo.length)))return;
       todo.forEach(x=>addFromLib(x,true));persist();scheduleSync();toast(T('addedN',todo.length));draw()}catch(err){toast(T('libOff'))}};
+}
+/* curator only: publish a whole Awitan file (.json) to the Free songs library at once */
+function libUpload(done){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(e){toast(T('libUpBad'),5000);return}
+    let L=Array.isArray(j.songs)?j.songs:(j.songs&&typeof j.songs==='object')?Object.values(j.songs):(j.data&&j.data.songs)?Object.values(j.data.songs):[];
+    L=L.filter(x=>x&&!x.deleted&&String(x.title||'').trim());if(!L.length){toast(T('libUpBad'),5000);return}
+    const slug=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,34);
+    modal(`<h2>📤 ${T('libUpB')}</h2><p><b>${T('libUpN',L.length)}</b> · ${esc(f.name)}</p>
+      <ul class="list" style="max-height:30vh;overflow:auto">${L.map(x=>`<li><span class="t">${esc(x.title)}</span><span class="a">${esc(x.artist||'')}</span></li>`).join('')}</ul>
+      <label>${T('rights')}<select id="ur"><option value="file">${T('libUpFile')}</option>${['pd','own','permission','details'].map(r=>`<option value="${r}">${RLBL(r)}</option>`).join('')}</select></label>
+      <label>${T('lang2')}<select id="ul"><option value="file">${T('libUpFile')}</option>${['English','Tagalog','Taglish','Cebuano','Ilocano','Other'].map(l=>`<option>${l}</option>`).join('')}</select></label>
+      <label class="chk" id="uokl"><input type="checkbox" id="uok"> ${T('pubOk')}</label><p class="soft" id="ust"></p>
+      <div class="row end"><button class="btn ghost" data-a="no">${T('cancel')}</button><button class="btn" data-a="yes">${T('publish')}</button></div>`);
+    let busy=false;
+    $('#dlg-in').onclick=async e=>{const a=e.target.closest('[data-a]');if(!a||busy)return;if(a.dataset.a==='no'){closeModal();return}
+      if(!$('#uok').checked){$('#uokl').classList.add('need');return}
+      busy=true;a.disabled=true;const R=$('#ur').value,Lg=$('#ul').value,w=wsMeta();let ok=0,bad=[];
+      for(const x of L){const rights=R==='file'?(['pd','own','permission','details'].includes(x.rights)?x.rights:'details'):R;
+        const lid=String(x.libId||x.lid||('lib-'+slug(x.title)+(x.artist?'-'+slug(x.artist).slice(0,12):''))).replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+        try{await api('/api/t/'+w.team.id+'/lib',{method:'POST',body:{song:{...x,id:lid},rights,lang:Lg==='file'?(x.lang||''):Lg,credit:x.credit||''}});ok++}catch(err){bad.push(x.title)}
+        $('#ust').textContent=T('libUpProg',ok+bad.length,L.length)}
+      closeModal();toast(T('libUpDone',ok)+(bad.length?' '+T('libUpFail',bad.length):''),7000);done&&done()};
+  };inp.click();
 }
 function addFromLib(x,quiet){
   if(lockedSongs())return null;
