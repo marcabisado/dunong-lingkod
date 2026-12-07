@@ -26,7 +26,7 @@ function idbGet(st,k){return db().then(d=>new Promise((ok,no)=>{const q=d.transa
 function idbPut(st,k,v){return db().then(d=>new Promise((ok,no)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)}))}
 function idbDel(st,k){return db().then(d=>new Promise((ok,no)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).delete(k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)}))}
 const URLS={};
-async function mediaURL(id){if(!id)return '';if(URLS[id])return URLS[id];const b=await idbGet('media',id).catch(()=>null);if(!b)return '';return URLS[id]=URL.createObjectURL(b)}
+async function mediaURL(id){if(!id)return '';if(id.startsWith('data:'))return id;/* a team picture travels with the lineup as a data URL */if(URLS[id])return URLS[id];const b=await idbGet('media',id).catch(()=>null);if(!b)return '';return URLS[id]=URL.createObjectURL(b)}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 const CSS=`

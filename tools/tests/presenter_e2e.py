@@ -94,7 +94,7 @@ with sync_playwright() as pw:
     br = pw.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--autoplay-policy=no-user-gesture-required'])
     # ---------- the song leader: Awitan ----------
     cL = br.new_context(viewport={'width': 1280, 'height': 860}); route(cL)
-    cL.add_init_script("""try{if(location.pathname.startsWith('/songs')&&!localStorage.getItem('songs-prefs'))localStorage.setItem('songs-prefs',JSON.stringify({setupDone:true,mode:'full'}))}catch(e){}""")
+    cL.add_init_script("""try{if(location.pathname.startsWith('/songs')&&!localStorage.getItem('songs-prefs'))localStorage.setItem('songs-prefs',JSON.stringify({setupDone:true,mode:'full',myName:'Tester',nameAsked:1}))}catch(e){}""")
     L = watch(cL.new_page(), 'AWITAN')
     L.goto(B + '/songs/#/team'); L.wait_for_timeout(1200)
     TEAM = {}
@@ -105,9 +105,12 @@ with sync_playwright() as pw:
         L.click('#mk button.btn')
         L.wait_for_timeout(500)
         if L.locator('#dlg [data-a=yes]').count(): L.locator('#dlg [data-a=yes]').click()  # "make a new team?" confirm
-        ok = wait_for(lambda: L.locator('.linkbox input').count() and 'join=' in L.locator('.linkbox input').first.input_value())
+        team_link = lambda: L.evaluate("([...document.querySelectorAll('.linkbox input')].map(i=>i.value).find(v=>v.includes('/songs/#join='))||'')")
+        ok = wait_for(lambda: 'join=' in team_link())
         check('Awitan: team created', ok)
-        link = L.locator('.linkbox input').first.input_value()
+        L.wait_for_timeout(600)
+        if L.locator('#dlg[open] [data-a=no]').count(): L.locator('#dlg [data-a=no]').click(); L.wait_for_timeout(300)  # 'save your editor link' reminder
+        link = team_link()
         m = re.search(r'join=(\w+)\.(\w+)', link); TEAM['id'], TEAM['key'] = m.group(1), m.group(2)
         pl = L.locator('#presLink input')
         wait_for(lambda: '/presenter/#join=' in pl.input_value())

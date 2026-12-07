@@ -26,7 +26,7 @@ def waitf(f,t=15):
         except Exception:pass
         time.sleep(.4)
 TODAY=time.strftime('%Y-%m-%d')
-INIT="""try{if(location.pathname.startsWith('/songs')&&!localStorage.getItem('songs-prefs'))localStorage.setItem('songs-prefs',JSON.stringify({setupDone:true,mode:'full'}))}catch(e){}"""
+INIT="""try{if(location.pathname.startsWith('/songs')&&!localStorage.getItem('songs-prefs'))localStorage.setItem('songs-prefs',JSON.stringify({setupDone:true,mode:'full',myName:'Tester',nameAsked:1}))}catch(e){}"""
 with sync_playwright() as pw:
     br=pw.chromium.launch()
     c=br.new_context(viewport={'width':1280,'height':860});route(c);c.add_init_script(INIT)
@@ -34,6 +34,7 @@ with sync_playwright() as pw:
     L.fill('#mk input[name=n]','Zion');cb=L.locator('#mk input[name=c]')
     if cb.is_checked():cb.uncheck()
     L.click('#mk button.btn');L.wait_for_timeout(500);L.locator('#dlg [data-a=yes]').click();L.wait_for_timeout(3000)
+    if L.locator('#dlg[open] [data-a=no]').count():L.locator('#dlg [data-a=no]').click();L.wait_for_timeout(300)  # 'save your editor link' reminder
     wsl=L.evaluate("localStorage.getItem('songs-wslist')");team=[x for x in json.loads(wsl) if x.get('team')][0]['team'];tid,key=team['id'],team['key']
     plink=L.locator('input[value*="/presenter/#join="]').input_value().replace('https://agapay.dunong.org',B)
     L.goto(B+'/songs/#/edit/new');L.wait_for_timeout(500);L.fill('#ef input[name=title]','Amazing Grace');L.fill('#ef textarea[name=body]','[Verse 1]\nG        C\nAmazing grace how sweet the sound');L.locator('#ef button[type=submit]').last.click();L.wait_for_timeout(600)

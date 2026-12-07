@@ -460,7 +460,9 @@ const persist=debounce(()=>{if(D)idb.put('data',D._ws,D).catch(e=>console.warn(e
 function persistNow(){return D?idb.put('data',D._ws,D):Promise.resolve()}
 const collOf=kind=>kind==='song'?D.songs:kind==='set'?D.sets:kind==='grp'?D.groups:kind==='file'?D.files:kind==='deck'?D.decks:null;
 /* sermon slides kept for reading on the phone: no background picture, and only what the reading view needs */
-const slimDeck=d=>d?{id:d.id,title:d.title||'',spk:d.spk||'',date:d.date||'',slides:d.slides||[],deleted:d.deleted}:d;
+const slimDeck=d=>d?{id:d.id,type:d.type||'',title:d.title||'',spk:d.spk||'',date:d.date||'',slides:d.slides||[],deleted:d.deleted}:d;
+/* lineup rows that are not songs: sermon slides from Pangaral, or an announcement, countdown or picture from the Presenter */
+const dIcon=(d,it)=>{const t=(d&&d.type)||(it&&it.t)||'';return t==='ann'?'📢':t==='cd'?'⏱':t==='pic'?'🖼':'📖'};
 /* ---------- who may change what: editor link (admin), worship team link (team), small group link (group) ---------- */
 const ROLE=()=>{const w=wsMeta();return w&&w.team&&w.team.role||'admin'};
 const MYGRP=()=>{const w=wsMeta();return w&&w.team&&w.team.grp||''};
@@ -1099,7 +1101,7 @@ function viewSet(v,id){
       ${wsMeta().team&&canAdmin()&&groups.length?`<label>${T('lineupFor')}<select id="sg"><option value="">${esc(T('secWorship'))}</option>${groups.map(g=>`<option value="${esc(g.id)}"${S.grp===g.id?' selected':''}>${esc(g.name||T('secGroup1'))}</option>`).join('')}</select></label>`:wsMeta().team&&(S.grp||groups.length)?`<p class="soft small">${T('lineupFor')}: ${esc(grpName(S.grp||''))}</p>`:''}</div>
     <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button></div>
     <ol class="setl" id="setl">${items.map((it,i)=>{const s=it.deck?null:D.songs[it.song];return `<li data-i="${i}" draggable="true"${it.deck?' class="deck"':''}><span class="h" aria-hidden="true">⋮⋮</span><span class="n">${i+1}</span>
-      ${it.deck?`<a class="t" href="#/play/${id}/${i}">📖 ${esc((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem'))}<small>${esc(T('deckSub',it.n||0))}</small></a>`:`<a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
+      ${it.deck?`<a class="t" href="#/play/${id}/${i}">${dIcon(D.decks[it.deck],it)} ${esc((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem'))}<small>${esc((t=>t==='ann'?(it.n||0)+' slide'+((it.n||0)===1?'':'s')+' · announcement':t==='cd'?'Countdown':t==='pic'?'Picture':T('deckSub',it.n||0))((D.decks[it.deck]&&D.decks[it.deck].type)||it.t))}</small></a>`:`<a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
       ${ro?(it.deck?'':`<span class="k">${esc(setKey(it))}</span>`):`${it.deck?'':`<select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>`}
       <button class="ib" data-act="up" data-i="${i}" aria-label="${T('moveUp')}"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" data-i="${i}" aria-label="${T('moveDown')}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" data-i="${i}" aria-label="${T('remove')}">✕</button>`}</li>`}).join('')}</ol>
     ${ro?'':`<button class="btn ghost" data-act="add">+ ${T('addSongs')}</button>`}${byLine(S)}`;
@@ -1132,8 +1134,9 @@ function viewSet(v,id){
   v.onchange=e=>{if(ro)return;if(e.target.dataset.act==='ik'){const i=+e.target.dataset.i;const s=D.songs[S.items[i].song];const val=e.target.value;S.items[i].key=val&&val!==(s.key||'')?val:'';touch('set',id)}};
 }
 function setText(S){
-  const items=playItems(S);
-  return [(S.name||'Lineup')+(S.date?' · '+fmtDate(S.date):''),'',...items.map((it,i)=>{if(it.deck){const d=D.decks[it.deck];return (i+1)+'. '+T('deckMsgr')+': '+((d&&d.title)||it.title||'').toUpperCase()+(d?'\n\n'+C.deckPlain(d):'')}const s=D.songs[it.song];return (i+1)+'. '+s.title.toUpperCase()+'\n\n'+C.lyricsText(s.body)}).join('\n\n— — —\n\n').split('\n')].join('\n')+'\n\n'+(LANG==='tl'?'Ginawa gamit ang':'Made with')+' '+SITE+'/songs/';
+  /* a countdown or a picture from the Presenter has no words to send */
+  const items=playItems(S).filter(it=>!it.deck||!['cd','pic'].includes((D.decks[it.deck]&&D.decks[it.deck].type)||it.t));
+  return [(S.name||'Lineup')+(S.date?' · '+fmtDate(S.date):''),'',...items.map((it,i)=>{if(it.deck){const d=D.decks[it.deck];return (i+1)+'. '+((d&&d.type||it.t)==='ann'?'ANNOUNCEMENT':T('deckMsgr'))+': '+((d&&d.title)||it.title||'').toUpperCase()+(d?'\n\n'+C.deckPlain(d):'')}const s=D.songs[it.song];return (i+1)+'. '+s.title.toUpperCase()+'\n\n'+C.lyricsText(s.body)}).join('\n\n— — —\n\n').split('\n')].join('\n')+'\n\n'+(LANG==='tl'?'Ginawa gamit ang':'Made with')+' '+SITE+'/songs/';
 }
 function pickSongs(setId,after){
   const S=D.sets[setId];const chosen=new Set();
@@ -1155,7 +1158,7 @@ function pickSet(songId){
 /* ---------------- play a setlist ---------------- */
 /* what is played from a lineup: its songs and the sermon slides between them */
 function playItems(S){return (S&&S.items||[]).filter(x=>x&&(x.deck||D.songs[x.song]&&!D.songs[x.song].deleted))}
-const itemName=it=>it.deck?'📖 '+((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem')):D.songs[it.song].title;
+const itemName=it=>it.deck?dIcon(D.decks[it.deck],it)+' '+((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem')):D.songs[it.song].title;
 function viewDeck(v,id,i,items){
   const it=items[i],d=D.decks[it.deck];const dl=d&&!d.deleted&&d.slides&&d.slides.length?d:null;
   v.innerHTML=`<div class="play" id="play">
@@ -1163,7 +1166,7 @@ function viewDeck(v,id,i,items){
       <button class="ib" data-act="sz" data-d="-2">A−</button><button class="ib" data-act="sz" data-d="2">A+</button>
       ${wsMeta().team?`<button class="tg" data-act="follow" aria-pressed="${!!(FOLLOW&&FOLLOW.set===id)}">${T('follow')}</button>`:''}
       <button class="ib" data-act="full">⛶</button></div>
-    <article class="song deck" id="song"><h1>📖 ${esc((dl&&dl.title)||it.title||T('deckItem'))}</h1>${dl&&(dl.spk||dl.date)?`<p class="soft">${esc([dl.spk,dl.date].filter(Boolean).join(' · '))}</p>`:''}
+    <article class="song deck" id="song"><h1>${dIcon(dl,it)} ${esc((dl&&dl.title)||it.title||T('deckItem'))}</h1>${dl&&(dl.spk||dl.date)?`<p class="soft">${esc([dl.spk,dl.date].filter(Boolean).join(' · '))}</p>`:''}
       ${dl?`<div class="sheet">${C.deckHTML(dl)}</div>`:`<p class="impnote">${T('deckWait')}</p>`}</article>
     <nav class="pnav">${i>0?`<a class="btn ghost" href="#/play/${id}/${i-1}">‹ ${esc(itemName(items[i-1]))}</a>`:'<span></span>'}${i<items.length-1?`<a class="btn" href="#/play/${id}/${i+1}">${esc(itemName(items[i+1]))} ›</a>`:''}</nav></div>`;
   v.onclick=e=>{const sc=e.target.closest('#song .sheet .sec');if(sc&&LEAD&&LEAD.set===id){leadSend($$('#song .sheet .sec').indexOf(sc));return}

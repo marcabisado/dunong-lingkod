@@ -472,7 +472,7 @@ export default {
           const decks = {};
           if (dids.length) {
             const rs = await db.prepare(`SELECT id, data, updated FROM items WHERE team = ? AND kind = 'deck' AND deleted = 0 AND id IN (${dids.map(() => '?').join(',')})`).bind(sh.team, ...dids).all();
-            for (const r of rs.results) { const d = JSON.parse(r.data || '{}'); decks[r.id] = { id: r.id, title: d.title || '', spk: d.spk || '', date: d.date || '', slides: Array.isArray(d.slides) ? d.slides : [] }; set.updated = Math.max(set.updated, r.updated); }
+            for (const r of rs.results) { const d = JSON.parse(r.data || '{}'); decks[r.id] = { id: r.id, type: d.type || '', title: d.title || '', spk: d.spk || '', date: d.date || '', slides: Array.isArray(d.slides) ? d.slides : [] }; set.updated = Math.max(set.updated, r.updated); }
           }
           const list = (sd.items || []).filter(i => songs[i.song]).map(i => ({ ...songs[i.song], setKey: i.key || '', note: i.note || '' }));
           /* the whole lineup in order: {s: index in songs} or {d: sermon slides}; older pages only read "songs" */

@@ -96,7 +96,8 @@ function songHTML(s,i){
 }
 /* the lineup in order: songs, and sermon slides from Pangaral between them */
 function rows(){const d=DATA;if(d&&Array.isArray(d.order)&&d.order.length)return d.order.map(o=>o.d?{d:o.d}:{s:d.songs[o.s]}).filter(x=>x.d||x.s);return d.songs.map(s=>({s}))}
-function deckArt(dk,i){return `<article class="song deck" id="s${i}"><h2>📖 ${esc(dk.title||T('sermon'))}</h2>${dk.spk||dk.date?`<p class="by">${esc([dk.spk,dk.date].filter(Boolean).join(' · '))}</p>`:''}<div class="sheet">${C.deckHTML(dk)}</div></article>`}
+const dIc=d=>d&&d.type==='ann'?'📢':d&&d.type==='cd'?'⏱':d&&d.type==='pic'?'🖼':'📖';
+function deckArt(dk,i){return `<article class="song deck" id="s${i}"><h2>${dIc(dk)} ${esc(dk.title||T('sermon'))}</h2>${dk.spk||dk.date?`<p class="by">${esc([dk.spk,dk.date].filter(Boolean).join(' · '))}</p>`:''}<div class="sheet">${C.deckHTML(dk)}</div></article>`}
 function draw(){
   apply();if(!DATA)return;
   const d=DATA;document.title=(d.name||T('app'))+' · '+T('app');
@@ -116,7 +117,7 @@ function draw(){
   }
   if(d.kind==='book'){$('#chips').innerHTML='';$('#m').innerHTML=`<a href="#" class="back" id="bk">${T('back')}</a>`+songHTML(d.songs[view],0);$('#bk').onclick=e=>{e.preventDefault();view=null;draw()};return}
   const L=rows();
-  $('#chips').innerHTML=L.length<2?'':L.map((x,i)=>`<a href="#s${i}" data-j="${i}">${i+1}. ${x.d?'📖 ':''}${esc(x.d?x.d.title||T('sermon'):x.s.title)}</a>`).join('');
+  $('#chips').innerHTML=L.length<2?'':L.map((x,i)=>`<a href="#s${i}" data-j="${i}">${i+1}. ${x.d?dIc(x.d)+' ':''}${esc(x.d?x.d.title||T('sermon'):x.s.title)}</a>`).join('');
   $('#m').innerHTML=L.map((x,i)=>x.d?deckArt(x.d,i):songHTML(x.s,i)).join('');
 }
 document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){e.preventDefault();const el=document.getElementById('s'+j.dataset.j);el&&el.scrollIntoView({behavior:'smooth'})}});
