@@ -345,7 +345,7 @@ body.tv #stage .hud{display:none}
       <h3>Is my sermon uploaded?</h3>
       <p>No. Your file is read inside your browser and never leaves your device. There is no sign-up, no account and no password.</p>
       <p>New to making verse slides? Read the step-by-step guide in <a href="/guides/en/sermon-verse-slides/">English</a> or <a href="/guides/sermon-verse-slides/">Taglish</a>, and the <a href="/guides/en/pangaral-faq/">Pangaral FAQ</a>.</p>
-      <p class="suitev">📦 <b>Worship Service Suite · Version 1.1</b> (December 2026). Awitan, Awitan Presenter and Pangaral each work on their own, and are more powerful together. <a href="/guides/en/worship-service-suite/">Start here</a> · <a href="/guides/en/whats-new/">What’s new</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Report a problem</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a></p>
+      <p class="suitev">📦 <b>Worship Service Suite · Version 1.1.1</b> (December 2026). Awitan, Awitan Presenter and Pangaral each work on their own, and are more powerful together. <a href="/guides/en/worship-service-suite/">Start here</a> · <a href="/guides/en/whats-new/">What’s new</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Report a problem</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a> · <a href="#" data-ag-reload>🔄 Reload the app</a></p>
       <p>See <a href="/sermon-slides/copyright/">Bible versions and copyright lines</a> for the built-in versions and how to credit the ones you add.</p>
       <p>Need more tools for Sunday? Try the <a href="/bible-illustrations/">free Bible illustrations for kids</a>, the <a href="/certificate/">Certificate Maker</a> and the <a href="/raffle/">Raffle Draw Maker</a>.</p>
     </div>
@@ -381,7 +381,7 @@ body.tv #stage .hud{display:none}
       <h3>Ina-upload ba ang sermon ko?</h3>
       <p>Hindi. Binabasa ang file mo sa loob ng browser at hindi ito umaalis sa device mo. Walang sign-up, walang account at walang password.</p>
       <p>Bago sa paggawa ng verse slides? Basahin ang hakbang-hakbang na gabay sa <a href="/guides/sermon-verse-slides/">Taglish</a> o <a href="/guides/en/sermon-verse-slides/">English</a>, at ang <a href="/guides/pangaral-faq/">Pangaral FAQ</a>.</p>
-      <p class="suitev">📦 <b>Worship Service Suite · Version 1.1</b> (Disyembre 2026). Gumagana nang mag-isa ang Awitan, Awitan Presenter at Pangaral, at mas makapangyarihan kapag magkakasama. <a href="/guides/worship-service-suite/">Magsimula dito</a> · <a href="/guides/whats-new/">Ano ang bago</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Mag-report ng problema</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a></p>
+      <p class="suitev">📦 <b>Worship Service Suite · Version 1.1.1</b> (Disyembre 2026). Gumagana nang mag-isa ang Awitan, Awitan Presenter at Pangaral, at mas makapangyarihan kapag magkakasama. <a href="/guides/worship-service-suite/">Magsimula dito</a> · <a href="/guides/whats-new/">Ano ang bago</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Mag-report ng problema</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a> · <a href="#" data-ag-reload>🔄 I-reload ang app</a></p>
       <p>Tingnan ang <a href="/sermon-slides/copyright/">Bible versions at copyright lines</a> para sa mga kasamang version at kung paano i-credit ang idaragdag mo.</p>
       <p>Kailangan pa ng tools para sa Linggo? Subukan ang <a href="/bible-illustrations/">libreng Bible illustrations para sa mga bata</a>, ang <a href="/certificate/">Certificate Maker</a> at ang <a href="/raffle/">Raffle Draw Maker</a>.</p>
     </div>
@@ -851,7 +851,7 @@ function guessTitle(tx){
   const ls=tx.split(/\n/).map(x=>x.trim()).filter(x=>x.length>1);const l=ls[0];
   if(!l||ls.length<2||l.length>80||/[.?!,;]$/.test(l)||l.split(/\s+/).length>12)return'';
   if(parseRefs(l).length)return'';
-  return l.replace(/^(title|pamagat|sermon)\s*:\s*/i,'');
+  return l.replace(/^#{1,3}\s+/,'').replace(/^\*\*(.+)\*\*$|^__(.+)__$/,(m,a,b)=>a||b).replace(/^(title|pamagat|sermon)\s*:\s*/i,'');
 }
 async function find(){
   if(!(await ensureBibles()))return;
@@ -1486,6 +1486,12 @@ if(TVMODE){
   loadBg().then(async()=>{applyLang();if(S.items.length&&await ensureBibles()){renderList();rebuild()}});
 }
 }
+
+/* "Reload the app": fetch fresh files (for a stuck old version). Songs, lineups and settings stay on the device. */
+document.addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('[data-ag-reload]');if(!a)return;e.preventDefault();
+  (async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}catch(_){}
+    try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!/bibles|ocr/.test(k)).map(k=>caches.delete(k)))}catch(_){}
+    const u=new URL(location.href);u.searchParams.set('fresh',Date.now());location.replace(u.href)})()});
 </script>
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
 </body>

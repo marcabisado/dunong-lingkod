@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- Made by Dunong (https://dunong.org). Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en" data-ag-doclang>
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunday Test: Check the Church Laptop, TV, Sound and Sync in 30 Seconds · Worship Service Suite</title>
+<meta name="description" content="A 30-second check before the worship service: the apps open offline, the team server answers, the TV window opens on the second screen, the sound plays, and phones can open the link. For Awitan, Awitan Presenter and Pangaral.">
+<link rel="canonical" href="https://agapay.dunong.org/sunday-test/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay"><meta property="og:title" content="Sunday test: 30 seconds before the service"><meta property="og:description" content="Check the laptop, the TV, the sound, the team server and the phone link before the worship service starts."><meta property="og:url" content="https://agapay.dunong.org/sunday-test/"><meta property="og:image" content="https://agapay.dunong.org/presenter/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"></noscript>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--mat:light-dark(#e3c786,#4a3b17);--acd:light-dark(#8a6516,#ecd59f);--red:light-dark(#a3202c,#f08a8f);--ok:light-dark(#1f7a4d,#7fd3a3);--warn:light-dark(#b8720a,#f0b85a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif}
+a{color:var(--acd)}
+.hero{background:var(--mat);padding:18px max(5vw,16px) 30px}
+.hero .nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:22px;flex-wrap:wrap}
+.hero .nav a{color:#2b2414;font-weight:600;text-decoration:none}.hero .nav a.made{font-weight:400;font-size:13px;opacity:.75}
+.hero small{font-weight:600;font-size:15px;color:#2b2414;opacity:.8}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.06;margin:6px 0 10px;font-weight:700;color:#2b2414;text-wrap:balance;max-width:20em}
+.hero p{margin:0;max-width:40em;color:#2b2414;font-size:18px}
+@media(prefers-color-scheme:dark){.hero .nav a,.hero small,.hero h1,.hero p,.hero .lang button{color:#f4eee0}}
+.lang{display:inline-flex;border:1px solid rgba(43,36,20,.35);border-radius:999px;overflow:hidden;margin-left:8px;vertical-align:middle}
+.lang button{border:0;background:none;color:#2b2414;font:inherit;font-weight:600;font-size:13px;padding:3px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#2b2414;color:#fbf3dc}
+main{padding:26px max(5vw,16px) 56px;max-width:760px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:#2b2414;color:#fbf3dc;font-weight:600;text-decoration:none;border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+ol.ck{list-style:none;padding:0;margin:0}
+.ck li{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:10px 0}
+.ck .ic{font-size:24px;line-height:1.2}
+.ck b{font-size:17px}
+.ck .r{color:var(--soft);font-size:15.5px;line-height:1.45;grid-column:2}
+.ck .r .btn{min-height:38px;padding:0 14px;font-size:14px;margin:6px 8px 0 0}
+.ck li.ok .ic::before{content:"✅"}.ck li.warn .ic::before{content:"⚠️"}.ck li.bad .ic::before{content:"❌"}.ck li.wait .ic::before{content:"⏳"}.ck li.ask .ic::before{content:"👉"}
+.sum{margin:22px 0;padding:16px 18px;border-radius:14px;background:var(--mat);color:#2b2414;font-weight:600}
+@media(prefers-color-scheme:dark){.sum{color:#f4eee0}}
+.note{color:var(--soft);font-size:15px}
+.qr{display:block;width:180px;height:180px;background:#fff;padding:8px;border-radius:10px;margin:8px 0}
+.qr svg{width:100%;height:100%;display:block}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+footer.lfoot{padding:22px max(4vw,16px);text-align:center;font-size:15px}
+/* the TV test window and the phone page */
+body.tv{background:#0b1a33;color:#fff;display:grid;place-items:center;min-height:100vh;text-align:center}
+body.tv main{max-width:none}
+body.tv h1{color:#fff;font-size:clamp(40px,9vw,120px);margin:0}
+body.tv p{color:#e8e0c8;font-size:clamp(18px,3vw,34px);margin:10px 0 0}
+body.tv .clock{font-size:clamp(28px,6vw,80px);font-weight:700;margin-top:.2em;font-variant-numeric:tabular-nums}
+</style>
+<script src="/assets/agapay-lang.js"></script>
+<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
+</head>
+<body>
+<header class="hero" id="hero">
+ <div class="nav"><a href="/presenter/" data-tl="‹ Awitan Presenter">‹ Awitan Presenter</a><span><a href="/guides/en/worship-service-suite/" data-tl-href="/guides/worship-service-suite/" data-tl="Simulan dito">Start here</a> <span class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="en">EN</button><button type="button" data-ag-lang="tl">TL</button></span> · <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></span></div>
+ <small data-tl="Worship Service Suite · Bago ang service">Worship Service Suite · Before the service</small>
+ <h1 data-tl="Sunday test: 30 segundo bago magsimula">Sunday test: 30 seconds before you start</h1>
+ <p data-tl="Buksan ito sa laptop na nakakabit sa TV. Tinitingnan nito kung bubukas ang apps kahit walang internet, kung sumasagot ang team server, kung bubukas ang TV window sa TV, kung may tunog, at kung mabubuksan ng phones ang link.">Open this on the laptop connected to the TV. It checks that the apps open without internet, that the team server answers, that the TV window opens on the TV, that sound plays, and that phones can open the link.</p>
+</header>
+<main id="main">
+<div class="row"><button class="btn" id="run" data-tl="▶ Simulan ang test">▶ Run the test</button><a class="btn ghost" href="/presenter/" data-tl="Buksan ang Awitan Presenter ›">Open Awitan Presenter ›</a></div>
+<ol class="ck" id="ck">
+ <li id="c-browser" class="wait"><span class="ic"></span><b data-tl="Browser">Browser</b><span class="r" data-r></span></li>
+ <li id="c-offline" class="wait"><span class="ic"></span><b data-tl="Bubukas kahit walang internet">Opens without internet</b><span class="r" data-r></span></li>
+ <li id="c-server" class="wait"><span class="ic"></span><b data-tl="Team server">Team server</b><span class="r" data-r></span></li>
+ <li id="c-team" class="wait"><span class="ic"></span><b data-tl="Team link ng church">Your church’s team link</b><span class="r" data-r></span></li>
+ <li id="c-tv" class="wait"><span class="ic"></span><b data-tl="TV window">TV window</b><span class="r" data-r></span></li>
+ <li id="c-sound" class="wait"><span class="ic"></span><b data-tl="Tunog">Sound</b><span class="r" data-r></span></li>
+ <li id="c-phone" class="wait"><span class="ic"></span><b data-tl="Phones">Phones</b><span class="r" data-r></span></li>
+ <li id="c-storage" class="wait"><span class="ic"></span><b data-tl="Space sa laptop">Space on this laptop</b><span class="r" data-r></span></li>
+</ol>
+<div class="sum" id="sum" hidden></div>
+<p class="note" data-tl="Walang sinusulat o binabago ang test na ito sa songs, lineups o settings ninyo. Kung may ❌, basahin ang payo sa tabi nito; kadalasan ay sapat ang isang reload o pag-restart ng laptop. Kung may problema pa rin, <a href=&quot;https://www.facebook.com/share/193kXb8V5a/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>mag-message sa Facebook</a> o mag-email sa <a href=&quot;mailto:balitangpanalo@gmail.com?subject=Sunday%20test&quot;>balitangpanalo@gmail.com</a>.">This test writes nothing and changes none of your songs, lineups or settings. If a line shows ❌, read the advice beside it; a reload or a restart of the laptop usually fixes it. If it still fails, <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">message us on Facebook</a> or email <a href="mailto:balitangpanalo@gmail.com?subject=Sunday%20test">balitangpanalo@gmail.com</a>.</p>
+</main>
+<footer class="lfoot"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer>
+<script src="/register/qrcode.js"></script>
+<script>
+(function(){
+const API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev').replace(/\/+$/,'');
+const Q=new URLSearchParams(location.search);
+const L=()=>(window.AgapayLang?AgapayLang.now():'en')==='tl';
+const $=s=>document.querySelector(s);
+const T=(en,tl)=>L()?tl:en;
+
+/* ---- the TV test window: big text and a clock ---- */
+if(Q.get('tv')){document.body.className='tv';document.title='TV test';
+  $('#hero').remove();$('#main').innerHTML='<div><h1>'+T('TV is working','Gumagana ang TV')+'</h1><p>'+T('If you can read this on the TV, press Esc or close this window.','Kung nababasa mo ito sa TV, pindutin ang Esc o isara ang window na ito.')+'</p><div class="clock" id="clk"></div></div>';
+  document.querySelector('footer').remove();
+  const clk=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})};clk();setInterval(clk,1000);
+  document.addEventListener('dblclick',()=>{try{document.documentElement.requestFullscreen()}catch(e){}});
+  try{const bc=new BroadcastChannel('sunday-test');bc.postMessage({tv:'open',w:screen.width,h:screen.height,left:screenX,top:screenY});addEventListener('pagehide',()=>bc.postMessage({tv:'closed'}))}catch(e){}
+  return}
+
+/* ---- the phone page: the QR code on the laptop opens this ---- */
+if(Q.get('phone')){$('#hero').querySelector('h1').textContent=T('Phone test','Phone test');$('#hero').querySelector('p').textContent='';
+  $('#main').innerHTML='<ol class="ck"><li class="ok"><span class="ic"></span><b>'+T('This phone opened the link','Nabuksan ng phone na ito ang link')+'</b><span class="r">'+T('The church’s site loads on this phone.','Nabubuksan ang site ng church sa phone na ito.')+'</span></li><li id="p-srv" class="wait"><span class="ic"></span><b>'+T('Team server','Team server')+'</b><span class="r" data-r>'+T('Checking…','Tinitingnan…')+'</span></li></ol><p class="note">'+T('On Sunday, members open the lineup link from the group chat or the QR code on the TV, with no app and no sign-up.','Sa Linggo, bubuksan ng members ang lineup link mula sa group chat o sa QR code sa TV, walang app at walang sign-up.')+'</p>';
+  ping().then(ms=>set('#p-srv',ms<0?'bad':'ok',ms<0?T('The team server did not answer on this phone’s data. Lyrics still show on the TV; phones following the TV need signal.','Hindi sumagot ang team server sa data ng phone na ito. Lalabas pa rin ang lyrics sa TV; kailangan ng signal ng phones na sumusunod sa TV.'):T('Answers in '+ms+' ms.','Sumasagot sa loob ng '+ms+' ms.')));
+  return}
+
+function set(id,cls,html){const li=$(id);li.className=cls;li.querySelector('[data-r]').innerHTML=html}
+async function ping(){const t0=Date.now();try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),6000);const r=await fetch(API+'/?t='+t0,{cache:'no-store',signal:c.signal});clearTimeout(tm);if(!r.ok)return -1;return Date.now()-t0}catch(e){return -1}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* 1. browser */
+function cBrowser(){const ua=navigator.userAgent,chromium=!!window.chrome&&/Chrome\//.test(ua)&&!/Edg\/|OPR\//.test(ua),edge=/Edg\//.test(ua),ff=/Firefox\//.test(ua),saf=/Safari\//.test(ua)&&!/Chrome\//.test(ua);
+  const name=edge?'Edge':chromium?'Chrome':ff?'Firefox':saf?'Safari':T('this browser','ang browser na ito');
+  if(chromium||edge)set('#c-browser','ok',name+'. '+T('Good: it can put the TV window on the TV by itself (allow “window management” when asked).','Maganda: kaya nitong ilagay mismo ang TV window sa TV (i-allow ang “window management” kapag tinanong).'));
+  else set('#c-browser','warn',name+'. '+T('It works, but it cannot move the TV window to the TV by itself: drag the window there. Chrome or Edge is easier.','Gumagana, pero hindi nito kayang ilipat mismo ang TV window sa TV: i-drag ito roon. Mas madali sa Chrome o Edge.'))}
+
+/* 2. offline copies of the three apps */
+async function cOffline(){let regs=[];try{regs=await navigator.serviceWorker.getRegistrations()}catch(e){}
+  let keys=[];try{keys=await caches.keys()}catch(e){}
+  const has=(scope,pre)=>regs.some(r=>r.scope.includes(scope))&&keys.some(k=>k.startsWith(pre));
+  const apps=[['Awitan Presenter','/presenter/','presenter-core-','/presenter/'],['Awitan','/songs/','songs-core-','/songs/'],['Pangaral','/sermon-slides/','ss-core-','/sermon-slides/']];
+  const ok=apps.filter(a=>has(a[1],a[2])).map(a=>a[0]),miss=apps.filter(a=>!has(a[1],a[2]));
+  if(!miss.length)set('#c-offline','ok',T('Awitan Presenter, Awitan and Pangaral are saved on this laptop and will open even if the internet drops.','Naka-save sa laptop na ito ang Awitan Presenter, Awitan at Pangaral, at bubukas kahit mawala ang internet.'));
+  else{const names=miss.map(a=>'<a href="'+a[3]+'" target="_blank" rel="noopener">'+a[0]+'</a>').join(', ');
+    set('#c-offline',ok.length?'warn':'bad',(ok.length?T('Saved: '+ok.join(', ')+'. ','Naka-save: '+ok.join(', ')+'. '):'')+T('Not yet saved for offline: '+names+'. Open each one once while the internet is on, wait a few seconds, then run this test again. If you only use the Presenter, Awitan and Pangaral can stay unsaved.','Hindi pa naka-save para offline: '+names+'. Buksan ang bawat isa nang isang beses habang may internet, maghintay ng ilang segundo, at ulitin ang test. Kung Presenter lang ang gamit ninyo, puwedeng hindi naka-save ang Awitan at Pangaral.'))}}
+
+/* 3. the team server */
+async function cServer(){const ms=await ping();
+  if(ms<0)set('#c-server',navigator.onLine?'bad':'warn',navigator.onLine?T('The team server did not answer in 6 seconds. The TV still works from the saved copy; changes from Awitan will wait. Check the church’s internet, then run the test again.','Hindi sumagot ang team server sa loob ng 6 segundo. Gumagana pa rin ang TV mula sa naka-save na kopya; maghihintay ang changes mula sa Awitan. Tingnan ang internet ng church, at ulitin ang test.'):T('This laptop is offline. The Presenter still works from the saved copy; live changes from Awitan and phones following the TV need internet.','Offline ang laptop na ito. Gumagana pa rin ang Presenter mula sa naka-save na kopya; kailangan ng internet ang live changes mula sa Awitan at ang phones na sumusunod sa TV.'));
+  else set('#c-server',ms<2500?'ok':'warn',T('Answers in '+ms+' ms.','Sumasagot sa loob ng '+ms+' ms.')+(ms<2500?'':T(' Slow: changes from Awitan may take longer to reach the TV.',' Mabagal: maaaring matagalan ang changes mula sa Awitan papunta sa TV.')));
+  return ms>=0}
+
+/* 4. the church's team link, as the Presenter and Awitan saved it on this laptop */
+async function cTeam(up){let teams=[];
+  try{(JSON.parse(localStorage.getItem('presenter-teams')||'[]')).forEach(t=>t&&t.id&&t.key&&teams.push({id:t.id,key:t.key,name:t.name||''}))}catch(e){}
+  try{(JSON.parse(localStorage.getItem('songs-wslist')||'[]')).forEach(w=>{if(w&&w.team&&w.team.id&&!teams.some(t=>t.id===w.team.id))teams.push({id:w.team.id,key:w.team.key,name:w.name||''})})}catch(e){}
+  if(!teams.length){set('#c-team','warn',T('No team link on this laptop yet. The Presenter can still show Bible verses, announcements and media. To show the worship team’s lineup, paste the team link from Awitan › Team in the Presenter’s library menu.','Wala pang team link sa laptop na ito. Kaya pa ring maglabas ng Bible verses, announcements at media ang Presenter. Para ilabas ang lineup ng worship team, i-paste sa library menu ng Presenter ang team link mula sa Awitan › Team.'));return}
+  if(!up){set('#c-team','warn',T('Cannot check the team link while the server does not answer. Saved: ','Hindi ma-check ang team link habang hindi sumasagot ang server. Naka-save: ')+teams.map(t=>t.name||t.id).join(', ')+'.');return}
+  const out=[];
+  for(const t of teams){try{const r=await fetch(API+'/api/t/'+encodeURIComponent(t.id)+'/sync',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t.key},body:JSON.stringify({since:9e15,changes:[]})});
+      if(r.status===401)out.push({t,bad:true});else if(r.ok){const j=await r.json();out.push({t,role:j.role||'',name:j.name||t.name})}else out.push({t,err:r.status})}catch(e){out.push({t,err:'x'})}}
+  const bad=out.filter(o=>o.bad),good=out.filter(o=>o.role!==undefined);
+  if(bad.length&&!good.length)set('#c-team','bad',T('This team link does not work anymore (it was changed or the team was deleted). Ask the editor for the new link, then add it in the Presenter’s library menu.','Hindi na gumagana ang team link na ito (pinalitan ito o binura ang team). Hingin sa editor ang bagong link, at idagdag ito sa library menu ng Presenter.'));
+  else if(good.length)set('#c-team',bad.length?'warn':'ok',good.map(o=>'<b>'+esc(o.name||o.t.id)+'</b> ('+(o.role==='admin'?T('editor link','editor link'):o.role==='team'?T('worship team link','worship team link'):o.role==='group'?T('small group link','small group link'):T('link','link'))+')').join(', ')+' · '+T('the lineup will come in from Awitan.','papasok ang lineup mula sa Awitan.')+(bad.length?' '+T('One old link no longer works and can be removed.','May isang lumang link na hindi na gumagana at puwedeng alisin.'):''));
+  else set('#c-team','warn',T('The server answered but could not check the team link. Open the Presenter and look at the sync note at the top.','Sumagot ang server pero hindi na-check ang team link. Buksan ang Presenter at tingnan ang sync note sa itaas.'))}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* 5. TV window: how many screens, and a test window */
+let tvw=null,tvSeen=false;
+try{new BroadcastChannel('sunday-test').onmessage=e=>{if(e.data&&e.data.tv==='open'){tvSeen=true;const li=$('#c-tv');if(!li.classList.contains('ok')){set('#c-tv','ok',T('The test window is open ('+e.data.w+'×'+e.data.h+'). If you see “TV is working” on the TV, this is done. Press Esc or close it.','Bukas ang test window ('+e.data.w+'×'+e.data.h+'). Kung nakikita mo ang “Gumagana ang TV” sa TV, tapos na ito. Pindutin ang Esc o isara ito.'))}}}}catch(e){}
+async function cTV(){let n=1,granted=false;
+  if(window.getScreenDetails){try{const d=await window.getScreenDetails();n=d.screens.length;granted=true}catch(e){}}
+  else if(screen.isExtended!==undefined)n=screen.isExtended?2:1;
+  const btn='<button class="btn" id="tvBtn">📺 '+T('Open a test window on the TV','Magbukas ng test window sa TV')+'</button>';
+  if(n>=2)set('#c-tv','ask',T('A second screen is connected (the TV or projector). ','May nakakabit na pangalawang screen (ang TV o projector). ')+btn+'<br>'+T('Check that it shows on the TV, not on the laptop.','Tingnan kung sa TV ito lumabas, hindi sa laptop.'));
+  else set('#c-tv',granted||!window.getScreenDetails?'warn':'ask',T('Only one screen is seen. If the TV is plugged in, press ⊞ Win + P and choose Extend (Mac: System Settings › Displays, not mirrored), then run the test again. ','Isang screen lang ang nakikita. Kung nakasaksak ang TV, pindutin ang ⊞ Win + P at piliin ang Extend (Mac: System Settings › Displays, hindi mirrored), at ulitin ang test. ')+btn);
+  $('#tvBtn').onclick=async()=>{let feat='popup=1,width=960,height=540';
+    if(window.getScreenDetails){try{const d=await window.getScreenDetails();const other=d.screens.find(s=>!s.isPrimary)||d.screens.find(s=>s!==d.currentScreen);if(other&&d.screens.length>1)feat='popup=1,left='+other.availLeft+',top='+other.availTop+',width='+other.availWidth+',height='+other.availHeight}catch(e){}}
+    tvw=window.open('/sunday-test/?tv=1','sundaytv',feat);
+    if(!tvw){set('#c-tv','bad',T('The browser blocked the window. Allow pop-ups for agapay.dunong.org (the icon at the right of the address bar), then try again.','Hinarang ng browser ang window. I-allow ang pop-ups para sa agapay.dunong.org (ang icon sa kanan ng address bar), at subukan ulit.'));return}
+    set('#c-tv','ask',T('Look at the TV. Do you see “TV is working” and a clock? If it opened on the laptop instead, drag it to the TV; in Chrome or Edge, allow “window management” and try again.','Tingnan ang TV. Nakikita mo ba ang “Gumagana ang TV” at ang orasan? Kung sa laptop ito bumukas, i-drag ito sa TV; sa Chrome o Edge, i-allow ang “window management” at subukan ulit.'))}}
+
+/* 6. sound: a short chime through the laptop's output, which is the TV when HDMI carries the audio */
+function cSound(){set('#c-sound','ask','<button class="btn" id="sndBtn">🔊 '+T('Play a test sound','Mag-play ng test sound')+'</button><br>'+T('Videos in the Presenter use the same output. If you hear it from the laptop instead of the TV, change the output to the TV or HDMI in the sound settings.','Pareho ang output nito at ng videos sa Presenter. Kung sa laptop mo narinig sa halip na sa TV, palitan ang output sa TV o HDMI sa sound settings.'));
+  const play=async()=>{try{const ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();const t=ac.currentTime;[523.25,659.25,783.99].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.25);g.gain.linearRampToValueAtTime(.4,t+i*.25+.03);g.gain.exponentialRampToValueAtTime(.001,t+i*.25+.6);o.connect(g).connect(ac.destination);o.start(t+i*.25);o.stop(t+i*.25+.65)});
+      let dev='';try{if(ac.sinkId!==undefined&&navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices){const ds=await navigator.mediaDevices.enumerateDevices();const o=ds.filter(d=>d.kind==='audiooutput');if(o.length&&o[0].label){const f=o.find(d=>d.deviceId===(ac.sinkId||'default'));dev=(f&&f.label)||o[0].label}}}catch(e){}
+      set('#c-sound','ok',T('Played a three-note chime.','Nag-play ng tatlong-nota na chime.')+(dev?' '+T('Output: ','Output: ')+esc(dev)+'.':'')+' '+T('Heard it from the TV? Then videos will have sound too. Heard nothing? Check the TV volume and the laptop’s output device.','Narinig mo sa TV? May tunog din ang videos. Walang narinig? Tingnan ang volume ng TV at ang output device ng laptop.')+' <button class="btn" id="sndBtn">🔊 '+T('Play again','I-play ulit')+'</button>');$('#sndBtn').onclick=play}
+    catch(e){set('#c-sound','bad',T('The browser could not play sound. Try again after clicking somewhere on the page, or restart the browser.','Hindi makapag-play ng tunog ang browser. Subukan ulit pagkatapos mag-click kahit saan sa page, o i-restart ang browser.'))}};$('#sndBtn').onclick=play}
+
+/* 7. phones: a QR code that opens the phone page of this test */
+function cPhone(){const u=location.origin+'/sunday-test/?phone=1';let svg='';
+  try{const qr=qrcode(0,'M');qr.addData(u);qr.make();const n=qr.getModuleCount();let p='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))p+='M'+c+' '+r+'h1v1h-1z';svg='<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path d="'+p+'" fill="#000"/></svg>'}catch(e){}
+  set('#c-phone','ask',T('Scan this with a phone on its own data (not the church Wi-Fi). It should open a page that says “This phone opened the link”. That is the same path members use on Sunday.','I-scan ito gamit ang phone na nasa sariling data (hindi sa Wi-Fi ng church). Dapat bumukas ang page na “Nabuksan ng phone na ito ang link”. Ito rin ang daan ng members sa Linggo.')+(svg?'<span class="qr">'+svg+'</span>':'')+'<code>'+u+'</code>')}
+
+/* 8. storage */
+async function cStorage(){try{const e=await navigator.storage.estimate();const used=e.usage||0,quota=e.quota||0;const mb=x=>Math.round(x/1048576);
+    let persisted=false;try{persisted=await navigator.storage.persisted()}catch(_){}
+    if(quota&&quota-used<200*1048576)set('#c-storage','warn',T('Only '+mb(quota-used)+' MB free for the apps. Delete old videos from the Presenter’s Media tab or free space on the laptop.','Mga '+mb(quota-used)+' MB na lang ang libre para sa apps. Burahin ang lumang videos sa Media tab ng Presenter o magbakante ng space sa laptop.'));
+    else set('#c-storage','ok',T('Using '+mb(used)+' MB; plenty of room for songs, slides and media.','Gumagamit ng '+mb(used)+' MB; sapat ang space para sa songs, slides at media.')+(persisted?'':' '+T('Tip: do not clear the browser’s site data on this laptop; that would remove the saved copy.','Tip: huwag burahin ang site data ng browser sa laptop na ito; mawawala ang naka-save na kopya.')))}
+  catch(e){set('#c-storage','warn',T('Could not read the free space. Keep at least a few hundred MB free on the laptop.','Hindi mabasa ang libreng space. Mag-iwan ng ilang daang MB na libre sa laptop.'))}}
+
+async function run(){$('#run').disabled=true;$('#sum').hidden=true;['browser','offline','server','team','tv','sound','phone','storage'].forEach(k=>set('#c-'+k,'wait',T('Checking…','Tinitingnan…')));
+  cBrowser();await cOffline();const up=await cServer();await cTeam(up);await cTV();cSound();cPhone();await cStorage();
+  const bad=document.querySelectorAll('#ck li.bad').length,warn=document.querySelectorAll('#ck li.warn').length;
+  $('#sum').hidden=false;$('#sum').textContent=bad?T('Something needs fixing before the service: see the ❌ lines above.','May kailangang ayusin bago ang service: tingnan ang ❌ sa itaas.'):warn?T('Ready, with notes: read the ⚠️ lines so there are no surprises.','Handa na, may paalala: basahin ang ⚠️ para walang sorpresa.'):T('Ready. Finish the 👉 lines by eye (TV, sound, phone), then open Awitan Presenter.','Handa na. Tapusin ang 👉 (TV, tunog, phone) gamit ang mata at tainga, at buksan ang Awitan Presenter.');
+  $('#run').disabled=false;$('#run').textContent=T('↻ Run it again','↻ Ulitin ang test')}
+$('#run').onclick=run;
+document.addEventListener('agapaylang',()=>{if(!$('#run').disabled&&document.querySelector('#ck li:not(.wait)'))run()});
+})();
+</script>
+</body>
+</html>

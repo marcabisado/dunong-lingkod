@@ -38,7 +38,7 @@ const TX={en:{
   trans:'Change between slides',tFade:'Fade',tCut:'Cut (instant)',tSlide:'Slide',speed:'Speed',sQuick:'Quick',sNormal:'Normal',sSlow:'Slow',preview:'PREVIEW',live:'LIVE',goLive:'Show on TV',prev:'Back',next:'Next',black:'Black',clear:'Hide text',logo:'Logo',
   nextItem:'Next song',send:'Send',clearMsg:'Clear',stageMsg:'Message to singers (stage screen)',openTV:'Open TV screen',stage:'Stage screen',look:'Look',follow:'Phones follow',
   followTip:'Phones that opened this lineup\'s link from Awitan highlight the part on the TV',
-  local:'This laptop (Awitan)',addTeam:'+ Add a team library…',synced:t=>'Updated '+t,syncing:'Checking…',offline:'Offline: showing saved songs',syncErr:'Cannot reach the team server: showing saved songs',badLink:'This team link does not work anymore. Ask for the new one.',
+  local:'This laptop (Awitan)',addTeam:'+ Add a team library…',synced:t=>'Updated '+t,syncing:'Checking…',offline:'Offline: showing saved songs',syncErr:'Cannot reach the team server: showing saved songs',nbOff:'Offline. Using the saved copy of the songs and lineup; the TV still works. Changes made in Awitan will come in when the signal returns.',nbErr:'Cannot reach the team server. Using the saved copy; the TV still works. Changes made in Awitan will come in when it is back.',nbQueued:n=>n+(n>1?' fixes':' fix')+' saved here, waiting to be sent.',badLink:'This team link does not work anymore. Ask for the new one.',
   pickSet:'Lineup',loadingLib:'Loading your team’s songs and lineups… The first time can take a little while; after that it opens at once.',noSets:'No lineups yet',noSetsT:'Make a lineup in Awitan. It will show up here by itself.',openAwitan:'Open Awitan',
   noSongs:'No songs yet',noSongsT:'Add songs in Awitan. They show up here by itself.',search:'Search songs',
   emptyPv:'Click a song, verse or slide on the left to see it here.',emptyLv:'Nothing on the TV yet. Click a slide to show it.',
@@ -87,7 +87,7 @@ const TX={en:{
   trans:'Paglipat ng slides',tFade:'Fade',tCut:'Cut (biglaan)',tSlide:'Slide',speed:'Bilis',sQuick:'Mabilis',sNormal:'Katamtaman',sSlow:'Mabagal',preview:'PREVIEW',live:'LIVE',goLive:'Ilabas sa TV',prev:'Bumalik',next:'Susunod',black:'Black',clear:'Itago ang text',logo:'Logo',
   nextItem:'Susunod na kanta',send:'Ipadala',clearMsg:'Alisin',stageMsg:'Message sa singers (stage screen)',openTV:'Buksan ang TV screen',stage:'Stage screen',look:'Itsura',follow:'Sumunod ang phones',
   followTip:'Ang phones na nagbukas ng lineup link mula sa Awitan ay magha-highlight ng bahaging nasa TV',
-  local:'Ang laptop na ito (Awitan)',addTeam:'+ Magdagdag ng team library…',synced:t=>'Updated '+t,syncing:'Tinitingnan…',offline:'Offline: naka-save na songs ang ipinapakita',syncErr:'Hindi maabot ang team server: naka-save na songs ang ipinapakita',badLink:'Hindi na gumagana ang team link na ito. Hingin ang bago.',
+  local:'Ang laptop na ito (Awitan)',addTeam:'+ Magdagdag ng team library…',synced:t=>'Updated '+t,syncing:'Tinitingnan…',offline:'Offline: naka-save na songs ang ipinapakita',syncErr:'Hindi maabot ang team server: naka-save na songs ang ipinapakita',nbOff:'Offline. Ginagamit ang naka-save na kopya ng songs at lineup; gumagana pa rin ang TV. Papasok ang changes mula sa Awitan pagbalik ng signal.',nbErr:'Hindi maabot ang team server. Ginagamit ang naka-save na kopya; gumagana pa rin ang TV. Papasok ang changes mula sa Awitan pagbalik nito.',nbQueued:n=>n+' fix ang naka-save dito, naghihintay na maipadala.',badLink:'Hindi na gumagana ang team link na ito. Hingin ang bago.',
   pickSet:'Lineup',loadingLib:'Kinukuha ang songs at lineups ng team… Medyo matagal sa unang bukas; pagkatapos noon, mabilis na itong bubukas.',noSets:'Wala pang lineup',noSetsT:'Gumawa ng lineup sa Awitan. Lalabas ito rito nang kusa.',openAwitan:'Buksan ang Awitan',
   noSongs:'Wala pang songs',noSongsT:'Magdagdag ng songs sa Awitan. Lalabas ang mga ito rito nang kusa.',search:'Hanapin ang kanta',
   emptyPv:'I-click ang kanta, verse o slide sa kaliwa para makita rito.',emptyLv:'Wala pang nasa TV. I-click ang slide para ilabas.',
@@ -168,7 +168,10 @@ async function api(path,opt={}){
   return r.json();
 }
 function setSync(s){syncState=s;const el=$('#sync');const map={ok:['',T('synced',ago(D.synced))],busy:['busy',T('syncing')],off:['off',T('offline')],err:['err',T('syncErr')],bad:['err',T('badLink')]};
-  const [c,t]=map[s]||['',''];el.className='sync '+c;el.textContent=s==='ok'?T('synced',ago(D.synced)):t.split(':')[0];el.title=t}
+  const [c,t]=map[s]||['',''];el.className='sync '+c;el.textContent=s==='ok'?T('synced',ago(D.synced)):t.split(':')[0];el.title=t;
+  /* a plain line under the top bar when the team server cannot be reached, so a volunteer knows the TV keeps working */
+  const nb=$('#netbar');if(nb&&!(SRC&&SRC.local)){const q=Object.keys(PENDING).filter(id=>D.sets[id]).length+Object.keys(PSONG).filter(id=>D.songs[id]).length;let m=s==='off'?T('nbOff'):s==='err'?T('nbErr'):s==='bad'?T('badLink'):'';
+    if(m&&q)m+=' '+T('nbQueued',q);const was=nb.hidden;nb.hidden=!m;nb.textContent=m;if(was!==nb.hidden&&typeof fitTop==='function')fitTop()}else if(nb&&!nb.hidden){nb.hidden=true;fitTop()}}
 function ago(t){if(!t)return '';const s=Math.round((now()-t)/1000);if(s<10)return LANG==='tl'?'ngayon lang':'just now';if(s<60)return s+'s';const m=Math.round(s/60);return m<60?m+' min':new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 setInterval(()=>{if(syncState==='ok')setSync('ok')},10000);
 async function pull(){
@@ -1087,7 +1090,7 @@ setInterval(()=>{const st=$('#mstat');const on=TVW&&!TVW.closed;if(st.classList.
 function fitTop(){const top=$('.top');if(!top)return;const items=[...top.children].filter(e=>e.offsetParent!==null&&!e.classList.contains('sp'));
   const one=()=>{const c=items.map(e=>e.offsetTop+e.offsetHeight/2);return Math.max(...c)-Math.min(...c)<6&&top.scrollWidth<=top.clientWidth+1};
   for(let l=0;l<=3;l++){top.dataset.fit=l;if(one())break}
-  document.documentElement.style.setProperty('--toph',top.offsetHeight+'px')}
+  const nb=$('#netbar');document.documentElement.style.setProperty('--toph',top.offsetHeight+(nb&&!nb.hidden?nb.offsetHeight:0)+'px')}
 addEventListener('resize',debounce(fitTop,60));fitTop();
 /* fonts arriving, the sync note changing, a longer library name: measure again (only when the bar's size really changes) */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTop);addEventListener('load',fitTop);
@@ -1241,8 +1244,8 @@ function helpDlg(first){
   <tr><td><kbd>L</kbd></td><td>${en?'Logo screen':'Logo screen'}</td></tr>
   <tr><td><kbd>Esc</kbd></td><td>${en?'Back to the lyrics':'Balik sa lyrics'}</td></tr></table>
   <p class="hint">${en?'The keys also work when the TV window is the one in front. To get the mouse back from a full-screen TV window, press Esc.':'Gumagana rin ang keys kahit ang TV window ang nasa harap. Para makuha ulit ang mouse mula sa full-screen na TV window, pindutin ang Esc.'}</p>
-  <p><a href="/">‹ Dunong Agapay</a> · <a href="/songs/" target="_blank" rel="noopener">Awitan ↗</a> · <a href="/guides/${en?'en/':''}church-tv-lyrics/" target="_blank" rel="noopener">${en?'Setup guide':'Gabay sa setup'} ↗</a> · <a href="/guides/${en?'en/':''}awitan-presenter/" target="_blank" rel="noopener">${en?'Using it with Awitan':'Kasama ang Awitan'} ↗</a> · <a href="/songs/terms/" target="_blank" rel="noopener">Terms of Use ↗</a></p>
-  <p class="hint">📦 Worship Service Suite · ${en?'Version':'Version'} 1.0 · <a href="/guides/${en?'en/':''}awitan-presenter-faq/" target="_blank" rel="noopener">FAQ ↗</a> · <a href="/guides/${en?'en/':''}whats-new/" target="_blank" rel="noopener">${en?'What’s new':'Ano ang bago'} ↗</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">${en?'Report a problem':'Mag-report ng problema'} ↗</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a></p>
+  <p><a href="/">‹ Dunong Agapay</a> · <a href="/songs/" target="_blank" rel="noopener">Awitan ↗</a> · <a href="/sunday-test/" target="_blank" rel="noopener">✅ ${en?'Sunday test (30 seconds before the service)':'Sunday test (30 segundo bago ang service)'} ↗</a> · <a href="/guides/${en?'en/':''}church-tv-lyrics/" target="_blank" rel="noopener">${en?'Setup guide':'Gabay sa setup'} ↗</a> · <a href="/guides/${en?'en/':''}awitan-presenter/" target="_blank" rel="noopener">${en?'Using it with Awitan':'Kasama ang Awitan'} ↗</a> · <a href="/songs/terms/" target="_blank" rel="noopener">Terms of Use ↗</a></p>
+  <p class="hint">📦 Worship Service Suite · Version 1.1.1 · <a href="/guides/${en?'en/':''}awitan-presenter-faq/" target="_blank" rel="noopener">FAQ ↗</a> · <a href="/guides/${en?'en/':''}whats-new/" target="_blank" rel="noopener">${en?'What’s new':'Ano ang bago'} ↗</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">${en?'Report a problem':'Mag-report ng problema'} ↗</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a> · <a href="#" data-ag-reload>🔄 ${en?'Reload the app':'I-reload ang app'}</a></p>
   <div class="row" style="justify-content:flex-end"><button class="btn gold" id="hOk">${T('setupDone')}</button></div>`,true);
   $('#hOk').onclick=()=>{P.helpSeen=true;saveP();closeDlg()};
 }
@@ -1306,3 +1309,9 @@ $$('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;localStorage.se
   else if(!P.helpSeen)helpDlg(true);
 })();
 })();
+
+/* "Reload the app": fetch fresh files (for a stuck old version). Songs, lineups and settings stay on the device. */
+document.addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('[data-ag-reload]');if(!a)return;e.preventDefault();
+  (async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}catch(_){}
+    try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!/bibles|ocr/.test(k)).map(k=>caches.delete(k)))}catch(_){}
+    const u=new URL(location.href);u.searchParams.set('fresh',Date.now());location.replace(u.href)})()});

@@ -49,6 +49,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .brand svg{width:30px;height:30px;flex:none}.brand small{display:block;font-size:11px;color:var(--soft);font-weight:600;line-height:1}
 .top select{width:auto;flex:0 1 230px;min-width:120px;max-width:230px;min-height:34px;padding:3px 8px;font-weight:600}
 .top .sp{flex:1 1 0}
+.netbar{padding:6px 12px 6px 14px;font-size:13.5px;line-height:1.4;background:var(--top);color:var(--ink);border-bottom:1px solid var(--line);border-left:5px solid #c98a12}
 .sync{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);white-space:nowrap;background:none;border:0;cursor:pointer}
 .sync::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--ok)}
 .sync.busy::before{background:#c98a12}.sync.off::before{background:#777}.sync.err::before{background:var(--live)}
@@ -209,6 +210,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="tl">TL</button></div>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
 </header>
+<div class="netbar" id="netbar" hidden role="status"></div>
 <main class="app" id="app">
   <section class="pane left" aria-label="Order of service">
     <div class="tabs" role="tablist">
@@ -270,7 +272,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <li>Pick the lineup, click the first song, and click a slide to show it.</li>
 </ol>
 <p>Step-by-step guides: <a href="/guides/en/church-tv-lyrics/">How to put lyrics on the church TV or projector</a>, <a href="/guides/en/awitan-presenter/">Lyrics on the TV, live from the Awitan lineup</a> and <a href="/guides/en/quelea-openlp-alternative/">Awitan Presenter compared with Quelea, OpenLP and ProPresenter</a>. Read the <a href="/guides/">Dunong Agapay guides</a> for more help, and the <a href="/songs/terms/">Terms of Use</a> on songs and copyright. Churches are responsible for the songs they show.</p>
-<p class="suitev">📦 <b>Worship Service Suite · Version 1.1</b> (December 2026). Awitan, Awitan Presenter and Pangaral each work on their own, and are more powerful together. <a href="/guides/en/worship-service-suite/">Start here</a> · <a href="/guides/en/awitan-presenter-faq/">FAQ</a> · <a href="/guides/en/whats-new/">What’s new</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Report a problem</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a></p>
+<p class="suitev">📦 <b>Worship Service Suite · Version 1.1.1</b> (December 2026). Awitan, Awitan Presenter and Pangaral each work on their own, and are more powerful together. <a href="/guides/en/worship-service-suite/">Start here</a> · <a href="/guides/en/awitan-presenter-faq/">FAQ</a> · <a href="/guides/en/whats-new/">What’s new</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Report a problem</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a> · <a href="#" data-ag-reload>🔄 Reload the app</a></p>
 </div>
 <div data-ab="tl" hidden>
 <h2>Libreng lyrics presenter para sa TV o projector ng church</h2>
@@ -298,7 +300,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <li>Piliin ang lineup, i-click ang unang kanta, at i-click ang slide para ilabas.</li>
 </ol>
 <p>Hakbang-hakbang: <a href="/guides/church-tv-lyrics/">Paano ilabas ang lyrics sa TV o projector ng church</a>, <a href="/guides/awitan-presenter/">Lyrics sa TV, live mula sa lineup ng Awitan</a> at <a href="/guides/quelea-openlp-alternative/">Awitan Presenter kumpara sa Quelea, OpenLP at ProPresenter</a>. Basahin ang <a href="/guides/">Dunong Agapay guides</a> para sa dagdag na tulong, at ang <a href="/songs/terms/">Terms of Use</a> tungkol sa songs at copyright. Responsibilidad ng church ang songs na ipinapakita nila.</p>
-<p class="suitev">📦 <b>Worship Service Suite · Version 1.1</b> (December 2026). Gumagana ang Awitan, Awitan Presenter at Pangaral kahit mag-isa, pero mas malakas kapag magkakasama. <a href="/guides/worship-service-suite/">Simulan dito</a> · <a href="/guides/awitan-presenter-faq/">FAQ</a> · <a href="/guides/whats-new/">Ano ang bago</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Mag-report ng problema</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a></p>
+<p class="suitev">📦 <b>Worship Service Suite · Version 1.1.1</b> (December 2026). Gumagana ang Awitan, Awitan Presenter at Pangaral kahit mag-isa, pero mas malakas kapag magkakasama. <a href="/guides/worship-service-suite/">Simulan dito</a> · <a href="/guides/awitan-presenter-faq/">FAQ</a> · <a href="/guides/whats-new/">Ano ang bago</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Mag-report ng problema</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a> · <a href="#" data-ag-reload>🔄 I-reload ang app</a></p>
 </div>
 </section>
 <!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
@@ -306,7 +308,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <script src="/songs/core.js?v=p3wd"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
 <script src="/presenter/screen.js?v=p13"></script>
-<script src="/presenter/app.js?v=p20"></script>
+<script src="/presenter/app.js?v=p22"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>

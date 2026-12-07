@@ -1845,3 +1845,9 @@ function inAppNote(h0){
     try{await navigator.clipboard.writeText(u);e.target.textContent=tl?'Nakopya na ✓':'Copied ✓'}catch(x){prompt(tl?'Kopyahin ang link:':'Copy the link:',u)}};
   document.body.appendChild(d);
 }
+
+/* "Reload the app": fetch fresh files (for a stuck old version). Songs, lineups and settings stay on the device. */
+document.addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('[data-ag-reload]');if(!a)return;e.preventDefault();
+  (async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}catch(_){}
+    try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!/bibles|ocr/.test(k)).map(k=>caches.delete(k)))}catch(_){}
+    const u=new URL(location.href);u.searchParams.set('fresh',Date.now());location.replace(u.href)})()});

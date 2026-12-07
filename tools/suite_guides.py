@@ -6,7 +6,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import team_guides as G
 page=G.page
 
-VERSION='1.1'
+VERSION='1.1.1'
 FB='https://www.facebook.com/share/193kXb8V5a/'  # Dunong Facebook page (feedback and problem reports)
 MAIL='balitangpanalo@gmail.com'
 MA=f'<a href="mailto:{MAIL}?subject=Worship%20Service%20Suite%20feedback">{MAIL}</a>'
@@ -14,11 +14,11 @@ U=lambda t:f'<span class="ui">{t}</span>'
 
 def links(EN):
     if EN:
-        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/install-apps/','How to install the apps'),('/guides/en/obs-lyrics-overlay/','Lyrics over the camera in OBS'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
+        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/install-apps/','How to install the apps'),('/guides/en/obs-lyrics-overlay/','Lyrics over the camera in OBS'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/sunday-test/','Sunday test: 30 seconds before the service'),('/guides/en/outage-notice/','When sync is down: what to tell the church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
            ('/guides/en/awitan-faq/','Awitan FAQ'),('/guides/en/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/en/pangaral-faq/','Pangaral FAQ'),
            ('/guides/en/awitan-team-setup/','Start a Team in Awitan'),('/guides/en/awitan-presenter/','Lyrics on the TV, live from the lineup'),('/guides/en/sermon-verse-slides/','Bible verse slides for the Sunday service')]
         return '<aside class="series" aria-label="Guides"><b>📦 Worship Service Suite guides</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
-    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/install-apps/','Paano i-install ang apps'),('/guides/obs-lyrics-overlay/','Lyrics sa camera sa OBS'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
+    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/install-apps/','Paano i-install ang apps'),('/guides/obs-lyrics-overlay/','Lyrics sa camera sa OBS'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/sunday-test/','Sunday test: 30 segundo bago ang service'),('/guides/outage-notice/','Kapag down ang sync: ano ang sasabihin sa church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
        ('/guides/awitan-faq/','Awitan FAQ'),('/guides/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/pangaral-faq/','Pangaral FAQ'),
        ('/guides/awitan-team-setup/','Paano gumawa ng Team sa Awitan'),('/guides/awitan-presenter/','Lyrics sa TV, live mula sa lineup'),('/guides/sermon-verse-slides/','Bible verse slides para sa Sunday service')]
     return '<aside class="series" aria-label="Mga gabay"><b>📦 Gabay sa Worship Service Suite</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
@@ -56,6 +56,7 @@ INTRO_EN=f'''
 <div><span class="i">🇵🇭</span><b>Made for Filipino churches</b><p>Tagalog and English, Ang Biblia 1905 built in, text that pastes cleanly into Messenger, and it keeps working on weak, prepaid data.</p></div>
 </div>
 <p class="tip"><b>Who it is for:</b> churches, cell groups and Bible classes that use PowerPoint, typed slides, printed song sheets or nothing at all today. If your church runs a full video production team with multi-camera timelines, keep your current software for that and try the suite for small groups and the sermon slides. <b>Easiest way to try it:</b> run it next Sunday beside your current setup. There is nothing to install, so the backup laptop can open the same link.</p>
+<p class="tip">🧪 <b>Version {VERSION} is a pilot release.</b> It is already used in real services, but it is new, so please run it beside your current setup for the first Sundays and tell us what broke or confused someone: <a href="{FB}" target="_blank" rel="noopener">message us on Facebook</a> or email {MA}. Every report goes into the next version. Before each service, open the <a href="/sunday-test/">Sunday test</a> on the church laptop.</p>
 <h2 id="alone">Each app works on its own</h2>
 <p>You don’t have to use all three. Each app is complete by itself:</p>
 <ul>
@@ -93,6 +94,15 @@ INTRO_EN=f'''
 <tr><td>Members</td><td>Lineup link</td><td>Read the lyrics and the sermon verses on their phones</td></tr>
 </table>
 <p>For a full list of what each app can do, see <a href="/guides/en/which-app/">Which app does what?</a> See the suite in action in <a href="/guides/en/worship-workflows/">4 real-life workflows</a>, from a cell group with phones only to the whole church.</p>
+<h2 id="nosignal">No signal on Sunday?</h2>
+<p>The apps are built for a signal that comes and goes. Here is exactly what keeps working and what pauses, so nobody panics at the media table.</p>
+<table class="tbl"><tr><th>Keeps working without internet</th><th>Pauses until the signal returns</th></tr>
+<tr><td>Awitan Presenter opens and shows the lineup, songs, Bible verses, announcements, countdown and media already on the laptop</td><td>Changes the worship team makes in Awitan reaching the TV (they arrive by themselves when the signal is back)</td></tr>
+<tr><td>Pangaral slides already sent to the lineup, or opened in Pangaral on that laptop</td><td>Members’ phones following the TV, and the lineup link in the group chat updating</td></tr>
+<tr><td>Awitan on each phone, with the songs and lineups it already opened; chord charts, transpose, Start worship</td><td>Follow the leader and Lead group between phones</td></tr>
+<tr><td>Fixes typed in the Presenter or in Awitan (they are saved on the device and sent later)</td><td>Adding a team on a new device, and the Awitan Library</td></tr>
+</table>
+<p>The rule for the media volunteer: <b>when the signal drops, run the service from the laptop like before.</b> The Presenter shows a plain line under the top bar when it cannot reach the team server, and says how many fixes are waiting to be sent. Nothing is lost. To be sure the laptop is ready, run the <a href="/sunday-test/">Sunday test</a> before the service; it checks the offline copies, the server, the TV window, the sound and the phone link in about 30 seconds.</p>
 <h2 id="version">Versions</h2>
 <p>The three apps are released together as one suite. This is <b>version {VERSION}</b> (December 2026). Bug fixes and small improvements come as 1.1, 1.2 and so on; big changes as 2.0. See <a href="/guides/en/whats-new/">What’s new</a> for what changed in each version. The apps update by themselves: just reload the page.</p>
 '''
@@ -110,6 +120,7 @@ INTRO_FIL=f'''
 <div><span class="i">🇵🇭</span><b>Gawa para sa simbahang Pilipino</b><p>Tagalog at English, may Ang Biblia 1905, text na malinis i-paste sa Messenger, at gumagana kahit mahina o prepaid ang data.</p></div>
 </div>
 <p class="tip"><b>Para kanino ito:</b> churches, cell groups at Bible classes na PowerPoint, typed slides, printed song sheets o wala pang gamit ngayon. Kung may buong video production team ang church ninyo na may multi-camera timelines, ituloy ang kasalukuyang software para doon, at subukan ang suite sa small groups at sa sermon slides. <b>Pinakamadaling paraan ng pagsubok:</b> gamitin ito sa susunod na Linggo katabi ng kasalukuyang setup. Walang ii-install, kaya mabubuksan ng backup laptop ang parehong link.</p>
+<p class="tip">🧪 <b>Pilot release ang version {VERSION}.</b> Ginagamit na ito sa totoong services, pero bago pa ito, kaya patakbuhin muna ito katabi ng kasalukuyang setup ninyo sa unang mga Linggo at sabihin sa amin kung ano ang sumira o nakalito: <a href="{FB}" target="_blank" rel="noopener">mag-message sa Facebook</a> o mag-email sa {MA}. Napupunta sa susunod na version ang bawat report. Bago ang bawat service, buksan ang <a href="/sunday-test/">Sunday test</a> sa laptop ng church.</p>
 <h2 id="mag-isa">Gumagana ang bawat app kahit mag-isa</h2>
 <p>Hindi kailangang gamitin ang tatlo. Buo na ang bawat app kahit mag-isa:</p>
 <ul>
@@ -147,6 +158,15 @@ INTRO_FIL=f'''
 <tr><td>Members</td><td>Lineup link</td><td>Binabasa ang lyrics at sermon verses sa phones nila</td></tr>
 </table>
 <p>Para sa buong listahan ng kaya ng bawat app, tingnan ang <a href="/guides/which-app/">Aling app ang gagamitin?</a> Tingnan ang suite sa totoong buhay sa <a href="/guides/worship-workflows/">4 na workflow</a>, mula sa cell group na phones lang hanggang sa buong church.</p>
+<h2 id="walang-signal">Walang signal sa Linggo?</h2>
+<p>Ginawa ang apps para sa signal na nawawala-wala. Narito kung ano mismo ang gumagana pa rin at ano ang naghihintay, para walang mataranta sa media table.</p>
+<table class="tbl"><tr><th>Gumagana pa rin kahit walang internet</th><th>Naghihintay hanggang bumalik ang signal</th></tr>
+<tr><td>Bumubukas ang Awitan Presenter at ipinapakita ang lineup, songs, Bible verses, announcements, countdown at media na nasa laptop na</td><td>Ang changes ng worship team sa Awitan papunta sa TV (kusang darating pagbalik ng signal)</td></tr>
+<tr><td>Ang Pangaral slides na naipadala na sa lineup, o nabuksan na sa Pangaral sa laptop na iyon</td><td>Ang pagsunod ng phones ng members sa TV, at ang pag-update ng lineup link sa group chat</td></tr>
+<tr><td>Ang Awitan sa bawat phone, kasama ang songs at lineups na nabuksan na nito; chord charts, transpose, Start worship</td><td>Follow the leader at Lead group sa pagitan ng phones</td></tr>
+<tr><td>Ang fixes na tina-type sa Presenter o sa Awitan (naka-save sa device at ipapadala mamaya)</td><td>Pagdagdag ng team sa bagong device, at ang Awitan Library</td></tr>
+</table>
+<p>Ang patakaran para sa media volunteer: <b>kapag nawala ang signal, patakbuhin ang service mula sa laptop gaya ng dati.</b> Nagpapakita ang Presenter ng simpleng linya sa ilalim ng top bar kapag hindi nito maabot ang team server, at sinasabi kung ilang fix ang naghihintay na maipadala. Walang mawawala. Para masiguro na handa ang laptop, patakbuhin ang <a href="/sunday-test/">Sunday test</a> bago ang service; tinitingnan nito ang offline copies, ang server, ang TV window, ang tunog at ang phone link sa loob ng mga 30 segundo.</p>
 <h2 id="version">Versions</h2>
 <p>Sabay na inilalabas ang tatlong app bilang iisang suite. Ito ang <b>version {VERSION}</b> (December 2026). Ang bug fixes at maliliit na improvements ay 1.1, 1.2 at iba pa; ang malalaking pagbabago ay 2.0. Tingnan ang <a href="/guides/whats-new/">Ano ang bago</a> para sa nagbago sa bawat version. Kusang nag-a-update ang apps: i-reload lang ang page.</p>
 '''
@@ -157,6 +177,11 @@ INTRO_FAQ_EN=[
  ('Can we install the apps on our phones and the church laptop?','Yes, straight from the browser, with no app store. Open the app in Chrome or Safari (not inside Messenger) and choose Install or Add to Home Screen. See <a href="/guides/en/install-apps/">How to install the apps</a>.'),
  ('What if we don’t have internet at church?','Each app keeps working offline on a device where it was opened once with internet. Changes made offline sync when the internet comes back. Live updates between devices and phones following the TV need internet.'),
 ]
+INTRO_FAQ_EN+=[
+ ('The church laptop died, was replaced, or someone cleared the browser data. Is our library gone?','Not if your songs are in a team. Open Awitan on the new laptop, choose Add a team library and paste the editor link from the card you printed (or ask the editor to share the worship team link). Everything comes back from the team server. Only a library that was never made into a team (“My songs (this device)”) lives on that one device, so for that one, use Awitan › Team › Backup to a file now and then.'),
+ ('We lost the editor link card. Can we get back in?','If a leader’s phone still opens the team as editor, open Awitan › Team › Team links there and save the editor card again. If no device has it anymore, the team cannot be recovered (there are no accounts to reset), so start a new team and bring the songs over from any phone’s backup file or Excel export. This is why the card goes in the church files.'),
+ ('Something looks stuck or old on the laptop. What is the quickest fix?','At the bottom of each app, click 🔄 Reload the app. It fetches fresh files and keeps your songs, lineups and settings. If the Presenter still misbehaves, restart the browser, then run the <a href="/sunday-test/">Sunday test</a>.'),
+]
 INTRO_FAQ_FIL=[
  ('Aling app ang unang bubuksan?','Ang Awitan. Ito ang gumagawa ng team link na nagdudugtong sa tatlong app. Iisang team ang gamit ng Awitan Presenter at Pangaral, kaya i-setup muna ang team sa Awitan bago ikabit ang dalawa.'),
  ('Kailangan bang gamitin ang tatlong app?','Hindi. Gumagana ang bawat app kahit mag-isa. Awitan lang ang kailangan ng cell group na phones lang ang gamit. Puwedeng Pangaral lang ang gamitin ng church na verse slides lang ang kailangan. Gamitin ang tatlo kapag gusto ninyo ng iisang lineup para sa buong service.'),
@@ -164,13 +189,18 @@ INTRO_FAQ_FIL=[
  ('Puwede bang i-install ang apps sa phones at sa laptop ng church?','Oo, diretso sa browser, walang app store. Buksan ang app sa Chrome o Safari (hindi sa loob ng Messenger) at piliin ang Install o Add to Home Screen. Tingnan ang <a href="/guides/install-apps/">Paano i-install ang apps</a>.'),
  ('Paano kung walang internet sa church?','Gumagana offline ang bawat app sa device na nabuksan na ito nang may internet. Magsi-sync ang changes na ginawa offline pagbalik ng internet. Kailangan ng internet ang live updates sa pagitan ng devices at ang pagsunod ng phones sa TV.'),
 ]
+INTRO_FAQ_FIL+=[
+ ('Nasira o napalitan ang laptop ng church, o may bumura ng browser data. Nawala ba ang library namin?','Hindi, kung nasa team ang songs ninyo. Buksan ang Awitan sa bagong laptop, piliin ang Magdagdag ng team library at i-paste ang editor link mula sa card na in-print ninyo (o hingin sa editor ang worship team link). Babalik ang lahat mula sa team server. Ang library lang na hindi ginawang team (“My songs (this device)”) ang nasa isang device lang, kaya para doon, gamitin paminsan-minsan ang Awitan › Team › Backup to a file.'),
+ ('Nawala ang editor link card namin. Makakapasok pa ba kami?','Kung may phone pa ng leader na bumubukas sa team bilang editor, buksan doon ang Awitan › Team › Team links at i-save ulit ang editor card. Kung wala nang device na may hawak nito, hindi na maibabalik ang team (walang account na puwedeng i-reset), kaya gumawa ng bagong team at ilipat ang songs mula sa backup file o Excel export ng kahit anong phone. Kaya nga sa files ng church itinatago ang card.'),
+ ('Parang stuck o luma ang itsura sa laptop. Ano ang pinakamabilis na ayos?','Sa ibaba ng bawat app, i-click ang 🔄 I-reload ang app. Kukuha ito ng bagong files at mananatili ang songs, lineups at settings ninyo. Kung sumasablay pa rin ang Presenter, i-restart ang browser, at patakbuhin ang <a href="/sunday-test/">Sunday test</a>.'),
+]
 page('worship-service-suite',
  'Worship Service Suite: Paano Gamitin Nang Sabay ang Awitan, Awitan Presenter at Pangaral · Gabay',
  'Tatlong libreng app para sa worship service: sermon na kusang nagiging slides, lineup na pinapatakbo mula sa phone ng leader, lyrics sa TV, sa livestream (OBS) at sa phones. Walang install, walang account. Simulan dito.',
  'Worship Service Suite: simulan dito',
  'Mula sa sermon ng pastor at phone ng worship leader, diretso sa TV, sa livestream at sa phone ng bawat member. Walang install, walang account, libre. Unahin ang Awitan.',
  'Gabay · Worship Service Suite · Version '+VERSION,
- [('bakit','Bakit iba ito'),('mag-isa','Kahit mag-isa'),('sama-sama','Kapag magkakasama'),('una','Simulan sa Awitan'),('tungkulin','Sino ang gagawa ng ano'),('version','Versions'),('faq','FAQ')],
+ [('bakit','Bakit iba ito'),('mag-isa','Kahit mag-isa'),('sama-sama','Kapag magkakasama'),('una','Simulan sa Awitan'),('tungkulin','Sino ang gagawa ng ano'),('walang-signal','Walang signal?'),('version','Versions'),('faq','FAQ')],
  INTRO_FIL,INTRO_FAQ_FIL,lang='fil',ser=cta(False))
 page('worship-service-suite',
  'Worship Service Suite: How Awitan, Awitan Presenter and Pangaral Work Together · Guide',
@@ -178,12 +208,21 @@ page('worship-service-suite',
  'Worship Service Suite: start here',
  'From the pastor’s sermon and the worship leader’s phone, straight to the TV, the livestream and every member’s phone. No install, no accounts, free. Start with Awitan.',
  'Guide · Worship Service Suite · Version '+VERSION,
- [('why','What makes it different'),('alone','On its own'),('together','Together'),('first','Start with Awitan'),('roles','Who does what'),('version','Versions'),('faq','FAQ')],
+ [('why','What makes it different'),('alone','On its own'),('together','Together'),('first','Start with Awitan'),('roles','Who does what'),('nosignal','No signal?'),('version','Versions'),('faq','FAQ')],
  INTRO_EN,INTRO_FAQ_EN,lang='en',ser=cta(True))
 
 # ======================= 2. What's new =======================
 NEW_EN=f'''
 <p>The Worship Service Suite is <b>Awitan</b>, <b>Awitan Presenter</b> and <b>Pangaral</b>. The three apps get one version number together, because a change in one often touches the others. To see which version you have, look at the bottom of each app’s page or its help.</p>
+<h2 id="v1-1-1">Version 1.1.1 · December 7, 2026</h2>
+<p>A small release about one thing: being ready for a Sunday when the internet, the laptop or the server misbehaves.</p>
+<ul>
+<li>✅ <b><a href="/sunday-test/">Sunday test</a>:</b> a 30-second check on the church laptop before the service. It confirms that the apps open without internet, that the team server and your team link answer, that the TV window opens on the TV, that sound plays, and that a phone can open the link. Linked from the Presenter’s help (?) and from <a href="/guides/en/worship-service-suite/">Start here</a>.</li>
+<li>📴 <b>A plain offline line in Awitan Presenter.</b> When the team server cannot be reached, a line under the top bar says that the TV still works from the saved copy, that changes from Awitan will come in when the signal returns, and how many fixes are waiting to be sent. The red dot alone was too easy to miss or to misread.</li>
+<li>🔄 <b>Reload the app</b> at the bottom of Awitan, Awitan Presenter and Pangaral (and in the Presenter’s help): fetches fresh files when an old version seems stuck. Songs, lineups and settings stay.</li>
+<li>📘 <b>Guides:</b> <a href="/guides/en/worship-service-suite/#nosignal">No signal on Sunday?</a> (what keeps working, what pauses), a pilot note with the report channel, and answers for a dead laptop, cleared browser data or a lost editor card. New: <a href="/guides/en/outage-notice/">When sync is down: what to tell the church</a>, with a message ready to paste.</li>
+<li>🧹 Fixes: the Presenter’s help said version 1.0; Pangaral showed ** marks in a title pasted from plain-text notes.</li>
+</ul>
 <h2 id="v1-1">Version 1.1 · December 7, 2026</h2>
 <p>Everything added since version 1.0, from reports, questions and testing on the first day.</p>
 <h3>Whole suite</h3>
@@ -267,6 +306,15 @@ NEW_EN=f'''
 '''
 NEW_FIL=f'''
 <p>Ang Worship Service Suite ay ang <b>Awitan</b>, <b>Awitan Presenter</b> at <b>Pangaral</b>. Iisa ang version number ng tatlong app, dahil madalas na naaapektuhan ng pagbabago sa isa ang iba pa. Para malaman ang version ninyo, tingnan ang ibaba ng page ng bawat app o ang help nito.</p>
+<h2 id="v1-1-1">Version 1.1.1 · December 7, 2026</h2>
+<p>Maliit na release tungkol sa iisang bagay: pagiging handa sa Linggo kapag nagloko ang internet, ang laptop o ang server.</p>
+<ul>
+<li>✅ <b><a href="/sunday-test/">Sunday test</a>:</b> 30-segundong check sa laptop ng church bago ang service. Tinitiyak nito na bumubukas ang apps kahit walang internet, na sumasagot ang team server at ang team link ninyo, na bumubukas sa TV ang TV window, na may tunog, at na mabubuksan ng phone ang link. Naka-link sa help (?) ng Presenter at sa <a href="/guides/worship-service-suite/">Simulan dito</a>.</li>
+<li>📴 <b>Simpleng offline na linya sa Awitan Presenter.</b> Kapag hindi maabot ang team server, may linya sa ilalim ng top bar na nagsasabing gumagana pa rin ang TV mula sa naka-save na kopya, na papasok ang changes mula sa Awitan pagbalik ng signal, at kung ilang fix ang naghihintay na maipadala. Madaling makaligtaan o maintindihang mali ang pulang tuldok lang.</li>
+<li>🔄 <b>I-reload ang app</b> sa ibaba ng Awitan, Awitan Presenter at Pangaral (at sa help ng Presenter): kumukuha ng bagong files kapag parang stuck ang lumang version. Nananatili ang songs, lineups at settings.</li>
+<li>📘 <b>Gabay:</b> <a href="/guides/worship-service-suite/#walang-signal">Walang signal sa Linggo?</a> (ano ang gumagana pa rin, ano ang naghihintay), paalala na pilot ito kasama ang report channel, at sagot para sa sirang laptop, naburang browser data o nawalang editor card. Bago: <a href="/guides/outage-notice/">Kapag down ang sync: ano ang sasabihin sa church</a>, may mensaheng handa nang i-paste.</li>
+<li>🧹 Mga ayos: version 1.0 ang nakasulat sa help ng Presenter; nagpapakita ang Pangaral ng ** sa title na pinaste mula sa plain-text notes.</li>
+</ul>
 <h2 id="v1-1">Version 1.1 · December 7, 2026</h2>
 <p>Lahat ng idinagdag mula version 1.0, mula sa reports, tanong at testing sa unang araw.</p>
 <h3>Buong suite</h3>
@@ -350,20 +398,104 @@ NEW_FIL=f'''
 '''
 page('whats-new',
  'Ano ang Bago sa Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
- 'Ang mga pagbabago sa bawat version ng Awitan, Awitan Presenter at Pangaral. Version 1.1: lyrics sa livestream (OBS), buong site sa Tagalog, team links na may pangalan, Singers o Musicians, Stop at Ayusin ang slides sa Presenter, at iba pa.',
+ 'Ang mga pagbabago sa bawat version ng Awitan, Awitan Presenter at Pangaral. Version 1.1.1: Sunday test, offline na linya sa Presenter, I-reload ang app. Version 1.1: lyrics sa livestream (OBS), buong site sa Tagalog, team links na may pangalan, Singers o Musicians, Stop at Ayusin ang slides sa Presenter, at iba pa.',
  'Ano ang bago',
  'Ang nagbago sa bawat version ng Awitan, Awitan Presenter at Pangaral.',
  'Worship Service Suite · Version '+VERSION,
- [('v1-1','Version 1.1'),('v1-0','Version 1.0'),('numbers','Paano binibilang ang versions'),('report','Mag-report ng problema')],
+ [('v1-1-1','Version 1.1.1'),('v1-1','Version 1.1'),('v1-0','Version 1.0'),('numbers','Paano binibilang ang versions'),('report','Mag-report ng problema')],
  NEW_FIL,None,lang='fil',ser=cta(False))
 page('whats-new',
  'What\'s New in the Worship Service Suite (Awitan, Awitan Presenter, Pangaral) · Version '+VERSION,
- 'What changed in each version of Awitan, Awitan Presenter and Pangaral. Version 1.1: lyrics on the livestream (OBS), the whole site in Tagalog, named team links, Singers or Musicians, Stop and Edit slides in the Presenter, and more.',
+ 'What changed in each version of Awitan, Awitan Presenter and Pangaral. Version 1.1.1: Sunday test, offline line in the Presenter, Reload the app. Version 1.1: lyrics on the livestream (OBS), the whole site in Tagalog, named team links, Singers or Musicians, Stop and Edit slides in the Presenter, and more.',
  'What’s new',
  'What changed in each version of Awitan, Awitan Presenter and Pangaral.',
  'Worship Service Suite · Version '+VERSION,
- [('v1-1','Version 1.1'),('v1-0','Version 1.0'),('numbers','How versions are numbered'),('report','Report a problem')],
+ [('v1-1-1','Version 1.1.1'),('v1-1','Version 1.1'),('v1-0','Version 1.0'),('numbers','How versions are numbered'),('report','Report a problem')],
  NEW_EN,None,lang='en',ser=cta(True))
+
+# ======================= Outage notice: what to tell the church =======================
+OUT_EN=f"""
+<p>Some Sunday the team server may not answer: the church’s internet is down, the server is being updated, or something broke on our side. The apps are built for this: <b>the TV keeps working from the saved copy</b>, and changes made in Awitan wait on the phone and are sent later. What people need in that moment is one calm message, not a search for the cause. This page has that message ready.</p>
+<h2 id="first">First, in 20 seconds</h2>
+<ol class="steps">
+<li><b>Look at the Presenter.</b> If it shows a line under the top bar saying it is offline or cannot reach the team server, the laptop is fine: keep running the service from it. Nothing is lost.</li>
+<li><b>Check the church’s internet</b> on any phone (open any website). If the phone has no internet either, it is the church’s connection, not the apps. The service goes on; the lyrics and the sermon slides are already on the laptop.</li>
+<li><b>If phones have internet but the Presenter still says it cannot reach the server</b>, open the <a href="/sunday-test/">Sunday test</a>. If the Team server line is ❌ there too, it is on our side. Send the message below to your team, and tell us.</li>
+</ol>
+<p class="tip">Members following on their phones will see the last lineup they opened. Tell the song leader to say the song titles aloud; the words are in the lineup link they already have.</p>
+<h2 id="team">Message for the worship team and media volunteers</h2>
+<p>For the team’s Messenger group. Copy, adjust the first line, send.</p>
+<div class="ex"><span class="lb">Messenger · worship team</span>
+<p>Team, the Awitan sync is down right now (date, time). The TV keeps working from the saved copy, so the service goes on as usual from the laptop. Any lyric or lineup change you make in Awitan is saved on your phone and will be sent by itself when the sync is back; no need to retype. If you need the TV changed right away, tell (media volunteer’s name) and they will fix it on the laptop. Members can keep using the lineup link they already opened.</p></div>
+<div class="ex"><span class="lb">Messenger · worship team (Tagalog)</span>
+<p>Team, down ngayon ang Awitan sync (petsa, oras). Gumagana pa rin ang TV mula sa naka-save na kopya, kaya tuloy ang service gaya ng dati mula sa laptop. Naka-save sa phone ninyo ang kahit anong pagbabago sa lyrics o lineup sa Awitan at kusang maipapadala pagbalik ng sync; hindi na kailangang i-type ulit. Kung kailangang baguhin agad ang TV, sabihin kay (pangalan ng media volunteer) at aayusin niya sa laptop. Puwedeng gamitin pa rin ng members ang lineup link na nabuksan na nila.</p></div>
+<h2 id="church">Message for the whole church</h2>
+<p>Only needed when members follow on their phones and the service is still some minutes away. For the church’s Facebook page or group chat.</p>
+<div class="ex"><span class="lb">Facebook · church page or group</span>
+<p>Good morning, church! A heads-up for today’s service: the live lyrics sync is down for the moment, so your phone may not follow the TV. The words are still on the TV, and the lineup link we sent still opens with today’s songs. We will say the song titles as we go. See you at (time)!</p></div>
+<div class="ex"><span class="lb">Facebook · church page or group (Tagalog)</span>
+<p>Magandang umaga, church! Paalala para sa service ngayon: pansamantalang down ang live lyrics sync, kaya baka hindi sumunod sa TV ang phone ninyo. Nasa TV pa rin ang lyrics, at bubukas pa rin ang lineup link na ipinadala namin na may songs ngayong araw. Sasabihin namin ang titles ng songs habang nagpapatuloy. Kita-kits sa (oras)!</p></div>
+<h2 id="us">Tell us, in one message</h2>
+<p>If the Sunday test says the team server is down while phones have internet, it is on our side and we want to know the minute it happens. <a href="{FB}" target="_blank" rel="noopener">Message the Dunong page on Facebook</a> or email {MA} with this; it is all we need:</p>
+<div class="ex"><span class="lb">Email or Messenger · to Dunong</span>
+<p>Subject: Team server down. Church: (name). Time: (date and time, Philippine time). Sunday test says: Team server ❌, phones have internet. Team link type: (editor / worship team). App version: {VERSION}.</p></div>
+<p>We post updates about outages on the same Facebook page, so that is also the place to check whether it is already known.</p>
+<h2 id="after">After the service</h2>
+<ul>
+<li>Open Awitan on the leader’s phone and the Presenter on the laptop with internet on. The line under the Presenter’s top bar disappears, and the fixes that were waiting are sent by themselves.</li>
+<li>If a song or lineup was fixed on two devices during the outage, the later fix wins. Glance at next Sunday’s lineup once.</li>
+<li>If the sync was down because of the church’s connection, nothing else to do. If it was on our side, you will see a note in <a href="/guides/en/whats-new/">What’s new</a> about what happened and what changed.</li>
+</ul>
+"""
+OUT_FIL=f"""
+<p>May Linggo na baka hindi sumagot ang team server: down ang internet ng church, ina-update ang server, o may nasira sa amin. Ginawa ang apps para dito: <b>gumagana pa rin ang TV mula sa naka-save na kopya</b>, at naghihintay sa phone ang changes na ginawa sa Awitan at ipapadala mamaya. Ang kailangan ng mga tao sa sandaling iyon ay isang kalmadong mensahe, hindi paghahanap ng dahilan. Nandito na ang mensaheng iyon.</p>
+<h2 id="una">Una, sa loob ng 20 segundo</h2>
+<ol class="steps">
+<li><b>Tingnan ang Presenter.</b> Kung may linya sa ilalim ng top bar na nagsasabing offline ito o hindi maabot ang team server, ayos ang laptop: ituloy ang service mula rito. Walang mawawala.</li>
+<li><b>Tingnan ang internet ng church</b> sa kahit anong phone (magbukas ng kahit anong website). Kung wala ring internet ang phone, ang koneksyon ng church ang problema, hindi ang apps. Tuloy ang service; nasa laptop na ang lyrics at ang sermon slides.</li>
+<li><b>Kung may internet ang phones pero sinasabi pa rin ng Presenter na hindi maabot ang server</b>, buksan ang <a href="/sunday-test/">Sunday test</a>. Kung ❌ din doon ang Team server, sa amin ang problema. Ipadala sa team ang mensahe sa ibaba, at sabihin sa amin.</li>
+</ol>
+<p class="tip">Makikita ng members na sumusunod sa phone ang huling lineup na nabuksan nila. Sabihin sa song leader na banggitin ang titles ng songs; nasa lineup link na hawak na nila ang lyrics.</p>
+<h2 id="team">Mensahe para sa worship team at media volunteers</h2>
+<p>Para sa Messenger group ng team. Kopyahin, ayusin ang unang linya, ipadala.</p>
+<div class="ex"><span class="lb">Messenger · worship team</span>
+<p>Team, down ngayon ang Awitan sync (petsa, oras). Gumagana pa rin ang TV mula sa naka-save na kopya, kaya tuloy ang service gaya ng dati mula sa laptop. Naka-save sa phone ninyo ang kahit anong pagbabago sa lyrics o lineup sa Awitan at kusang maipapadala pagbalik ng sync; hindi na kailangang i-type ulit. Kung kailangang baguhin agad ang TV, sabihin kay (pangalan ng media volunteer) at aayusin niya sa laptop. Puwedeng gamitin pa rin ng members ang lineup link na nabuksan na nila.</p></div>
+<div class="ex"><span class="lb">Messenger · worship team (English)</span>
+<p>Team, the Awitan sync is down right now (date, time). The TV keeps working from the saved copy, so the service goes on as usual from the laptop. Any lyric or lineup change you make in Awitan is saved on your phone and will be sent by itself when the sync is back; no need to retype. If you need the TV changed right away, tell (media volunteer’s name) and they will fix it on the laptop. Members can keep using the lineup link they already opened.</p></div>
+<h2 id="church">Mensahe para sa buong church</h2>
+<p>Kailangan lang kapag sumusunod ang members sa phones at may ilang minuto pa bago ang service. Para sa Facebook page o group chat ng church.</p>
+<div class="ex"><span class="lb">Facebook · church page o group</span>
+<p>Magandang umaga, church! Paalala para sa service ngayon: pansamantalang down ang live lyrics sync, kaya baka hindi sumunod sa TV ang phone ninyo. Nasa TV pa rin ang lyrics, at bubukas pa rin ang lineup link na ipinadala namin na may songs ngayong araw. Sasabihin namin ang titles ng songs habang nagpapatuloy. Kita-kits sa (oras)!</p></div>
+<div class="ex"><span class="lb">Facebook · church page o group (English)</span>
+<p>Good morning, church! A heads-up for today’s service: the live lyrics sync is down for the moment, so your phone may not follow the TV. The words are still on the TV, and the lineup link we sent still opens with today’s songs. We will say the song titles as we go. See you at (time)!</p></div>
+<h2 id="kami">Sabihin sa amin, sa isang mensahe</h2>
+<p>Kung sinasabi ng Sunday test na down ang team server habang may internet ang phones, sa amin ang problema at gusto naming malaman agad. <a href="{FB}" target="_blank" rel="noopener">Mag-message sa Dunong page sa Facebook</a> o mag-email sa {MA} nito; ito lang ang kailangan namin:</p>
+<div class="ex"><span class="lb">Email o Messenger · para sa Dunong</span>
+<p>Subject: Team server down. Church: (pangalan). Oras: (petsa at oras, Philippine time). Sabi ng Sunday test: Team server ❌, may internet ang phones. Uri ng team link: (editor / worship team). App version: {VERSION}.</p></div>
+<p>Sa parehong Facebook page kami nagpo-post ng updates tungkol sa outages, kaya doon din puwedeng tingnan kung alam na namin ito.</p>
+<h2 id="pagkatapos">Pagkatapos ng service</h2>
+<ul>
+<li>Buksan ang Awitan sa phone ng leader at ang Presenter sa laptop habang may internet. Mawawala ang linya sa ilalim ng top bar ng Presenter, at kusang maipapadala ang fixes na naghintay.</li>
+<li>Kung inayos ang isang song o lineup sa dalawang device habang down, mananalo ang mas huling ayos. Tingnan nang isang beses ang lineup sa susunod na Linggo.</li>
+<li>Kung down ang sync dahil sa koneksyon ng church, wala nang gagawin. Kung sa amin ang dahilan, makikita ninyo sa <a href="/guides/whats-new/">Ano ang bago</a> ang paliwanag kung ano ang nangyari at ano ang binago.</li>
+</ul>
+"""
+page('outage-notice',
+ 'Kapag Down ang Sync: Ano ang Sasabihin sa Church · Worship Service Suite',
+ 'Kapag hindi sumagot ang team server sa Linggo: gumagana pa rin ang TV mula sa naka-save na kopya. Handa nang mensahe para sa worship team at sa buong church (Tagalog at English), paano i-check, at ano ang sasabihin sa Dunong.',
+ 'Kapag down ang sync: ano ang sasabihin sa church',
+ 'Gumagana pa rin ang TV. Narito ang 20-segundong check at ang mensaheng handa nang i-paste sa Messenger o Facebook.',
+ 'Gabay · Worship Service Suite · Version '+VERSION,
+ [('una','Una, sa 20 segundo'),('team','Para sa team'),('church','Para sa church'),('kami','Sabihin sa amin'),('pagkatapos','Pagkatapos ng service')],
+ OUT_FIL,None,lang='fil',ser=cta(False,'presenter'))
+page('outage-notice',
+ 'When Sync Is Down: What to Tell the Church · Worship Service Suite',
+ 'When the team server does not answer on a Sunday: the TV keeps working from the saved copy. A ready message for the worship team and for the whole church (English and Tagalog), how to check, and what to tell Dunong.',
+ 'When sync is down: what to tell the church',
+ 'The TV keeps working. Here is the 20-second check and the message ready to paste into Messenger or Facebook.',
+ 'Guide · Worship Service Suite · Version '+VERSION,
+ [('first','First, in 20 seconds'),('team','For the team'),('church','For the church'),('us','Tell us'),('after','After the service')],
+ OUT_EN,None,lang='en',ser=cta(True,'presenter'))
 
 
 # ======================= Which app does what =======================
