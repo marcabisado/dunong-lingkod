@@ -10,11 +10,11 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     def route(c):
         def h(r):
-            try:r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.marc-abisado.workers.dev',B)))
+            try:r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.dunong.org',B)))
             except Exception:
                 try:r.abort()
                 except Exception:pass
-        c.route('https://songs-api.marc-abisado.workers.dev/**',h)
+        c.route('https://songs-api.dunong.org/**',h)
     c=b.new_context();route(c);pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(B+'/sermon-slides/');pg.wait_for_timeout(1200)
     pg.click('#awBtn');pg.wait_for_timeout(400)

@@ -28,14 +28,14 @@ CHROME = os.environ.get('CHROME')  # optional path to Chrome
 
 def route(ctx):
     def h(r):
-        u = r.request.url.replace('https://songs-api.marc-abisado.workers.dev', B)
+        u = r.request.url.replace('https://songs-api.dunong.org', B)
         try:
             resp = r.fetch(url=u)
             r.fulfill(response=resp)
         except Exception:
             try: r.abort()
             except Exception: pass
-    ctx.route('https://songs-api.marc-abisado.workers.dev/**', h)
+    ctx.route('https://songs-api.dunong.org/**', h)
 def watch(pg, tag):
     pg.on('pageerror', lambda e: ERRS.append(f'{tag} PAGEERROR {e}'))
     pg.on('console', lambda m: ERRS.append(f'{tag} console.{m.type}: {m.text}') if m.type == 'error' and 'Failed to load resource' not in m.text and 'net::' not in m.text else None)

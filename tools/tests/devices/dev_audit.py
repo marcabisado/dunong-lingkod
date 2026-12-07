@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     br=pw.chromium.launch()
     for dn,d in DEV.items():
         c=br.new_context(**d)
-        c.route('https://songs-api.marc-abisado.workers.dev/**',lambda r:r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.marc-abisado.workers.dev',B))))
+        c.route('https://songs-api.dunong.org/**',lambda r:r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.dunong.org',B))))
         c.route('**/*',lambda r:r.abort() if ('googletagmanager' in r.request.url or 'cloudflareinsights' in r.request.url or 'fonts.g' in r.request.url) else r.fallback())
         for lang in ('en','tl'):
             for u in pages:

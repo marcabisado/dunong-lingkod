@@ -6,11 +6,11 @@ B='http://localhost:8800';ERR=[];RES=[]
 def ck(n,ok,d=''):RES.append(ok);print(('PASS ' if ok else 'FAIL ')+n+('' if ok else '  -> '+str(d)[:300]),flush=True)
 def route(ctx):
     def h(r):
-        try:r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.marc-abisado.workers.dev',B)))
+        try:r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.dunong.org',B)))
         except Exception:
             try:r.abort()
             except Exception:pass
-    ctx.route('https://songs-api.marc-abisado.workers.dev/**',h)
+    ctx.route('https://songs-api.dunong.org/**',h)
 def w(p,t):
     p.on('pageerror',lambda e:ERR.append(f'{t} PAGEERROR {e}'))
     p.on('console',lambda m:ERR.append(f'{t} {m.text}') if m.type=='error' and 'Failed to load' not in m.text else None);return p

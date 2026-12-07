@@ -13,7 +13,7 @@
 7. **Make yourself the library curator.** In Awitan, open your team's Team & sharing page and copy the Team ID. In the worker: Settings › Variables and Secrets › Add › Type: Text, Name `CURATOR_TEAMS`, Value: your Team ID (for more than one team, put a comma between IDs). Deploy. Only songs from these teams can be published to the public Awitan Library.
 8. **Check it.** Open https://songs-api.dunong.org/ in a browser. It should show `{"ok":true,"app":"Dunong Awitan"}`.
 
-**Current address (December 2026): `https://songs-api.marc-abisado.workers.dev`** (the worker is in a Cloudflare account that does not hold the dunong.org zone, so the custom domain could not be added yet). To move to `songs-api.dunong.org`, set the worker up in the account that has dunong.org, add the custom domain, then replace the address in the files below and in the Google Sheet template's formula.
+**Address: `https://songs-api.dunong.org`** (custom domain added December 8, 2026, once dunong.org was in the same Cloudflare account). The worker's own address, `https://songs-api.marc-abisado.workers.dev`, still answers and stays on as a fallback for devices that cached the apps before the switch; the apps now use the dunong.org address.
 
 That address is set in `songs/index.html` (`window.SONGS_API`) and used by `songs/live/index.html` through `core.js`'s default. If you use a different address (for example the `songs-api.<name>.workers.dev` one), change `window.SONGS_API` in `songs/index.html` and the `API` default in `songs/live/index.html` and `songs/app.js`.
 
@@ -65,7 +65,7 @@ Every church's songs and lineups live only in this D1 database, so the worker no
 3. **Set a key** so only you can list, run or restore backups. Worker › Settings › Variables and Secrets › Add › Type: **Secret**, Name `BACKUP_KEY`, Value: a long random string (keep it in the church files). Deploy.
 4. **Schedule it.** Worker › Settings › Triggers › Cron Triggers › Add › `0 19 * * *` (that is 3:00 AM Manila time, every day). Save.
 5. **Paste the new `worker.js`** (Edit code › paste › Deploy) if you have not already.
-6. **Check it.** From a terminal: `curl -X POST -H "Authorization: Bearer YOUR_KEY" https://songs-api.marc-abisado.workers.dev/api/backup/run` — it answers with the tables and row counts. `curl -H "Authorization: Bearer YOUR_KEY" https://songs-api.marc-abisado.workers.dev/api/backup` lists the backups kept.
+6. **Check it.** From a terminal: `curl -X POST -H "Authorization: Bearer YOUR_KEY" https://songs-api.dunong.org/api/backup/run` — it answers with the tables and row counts. `curl -H "Authorization: Bearer YOUR_KEY" https://songs-api.dunong.org/api/backup` lists the backups kept.
 
 What it keeps: one folder per run, `backups/YYYY-MM-DD/HHMM/` (UTC), with one file per table (`teams`, `keys`, `items`, `shares`, `lib`, `outs`, `reports`; one JSON row per line) and a `done.json` with the counts. PDF pieces (`files`) are skipped unless the variable `BACKUP_FILES` is `1`, because they are the bulk of the database and can be re-uploaded from the phones. The last 35 runs are kept (`BACKUP_KEEP` changes that). Nothing in a backup is sent anywhere else; the bucket is private.
 
@@ -74,7 +74,7 @@ What it keeps: one folder per run, `backups/YYYY-MM-DD/HHMM/` (UTC), with one fi
 ```
 curl -X POST -H "Authorization: Bearer YOUR_KEY" -H "Content-Type: application/json" \
   -d '{"prefix":"backups/2026-12-07/1900","tables":["items"],"confirm":"RESTORE"}' \
-  https://songs-api.marc-abisado.workers.dev/api/backup/restore
+  https://songs-api.dunong.org/api/backup/restore
 ```
 
 Leave out `tables` to restore every text table. For a single church, restore `items` and then ask the team to open Awitan once; the devices keep the newer of each song by its "updated" time.

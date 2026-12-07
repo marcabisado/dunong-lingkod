@@ -7,7 +7,7 @@
 (function(){
 'use strict';
 const C=window.Chords,A=window.AwScreen;
-const API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev').replace(/\/+$/,'');
+const API=(window.SONGS_API||'https://songs-api.dunong.org').replace(/\/+$/,'');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=A.esc,now=()=>Date.now();
 const uid=(n=10)=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';for(const b of crypto.getRandomValues(new Uint8Array(n)))s+=a[b%a.length];return s};

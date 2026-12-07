@@ -41,7 +41,7 @@ const el=document.getElementById('s'),go=document.getElementById('go'),wait=docu
 const ch=new BroadcastChannel('awitan-presenter');
 let S=null,got=false;
 function draw(){if(!S)return;if(role==='stage')AwScreen.drawStage(el,S);else if(role==='stream'){if(S.out)AwScreen.drawScreen(el,S.out,{stream:true,mute:true})}else AwScreen.drawScreen(el,S)}
-if(OUT){const API=(window.SONGS_API||'https://songs-api.marc-abisado.workers.dev').replace(/\/+$/,'');let v=0;
+if(OUT){const API=(window.SONGS_API||'https://songs-api.dunong.org').replace(/\/+$/,'');let v=0;
   (async function loop(){for(;;){try{const r=await fetch(API+'/api/o/'+OUT+'?v='+v,{cache:'no-store'});const d=await r.json();
     if(d.v>v){v=d.v;if(d.state){S={out:d.state};got=true;draw()}}}catch(e){await new Promise(r=>setTimeout(r,3000))}}})()}
 ch.onmessage=e=>{const m=e.data||{};if(m.t==='state'){S=m.S;got=true;wait.style.display='none';draw()}

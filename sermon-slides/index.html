@@ -1363,7 +1363,7 @@ document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{
 
 /* ---------- language ---------- */
 /* ---------- the Awitan Team: send the slides to a team lineup, or open them in Awitan Presenter here ---------- */
-const AW_API=window.SONGS_API||'https://songs-api.marc-abisado.workers.dev';
+const AW_API=window.SONGS_API||'https://songs-api.dunong.org';
 const AWK='sermonslides-aw',DKEY='ss-decks';
 function awTeams(){const m=new Map();const add=(id,key,name)=>{if(id&&key&&!m.has(id))m.set(id,{id,key,name:name||''})};
   try{JSON.parse(localStorage.getItem('songs-wslist')||'[]').forEach(w=>{if(w&&w.team)add(w.team.id,w.team.key,w.name)})}catch(e){}

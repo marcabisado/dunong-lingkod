@@ -9,11 +9,11 @@ def api(path,key=None,body=None):
 def ctx(br,dn,**kw):
     c=br.new_context(**DEV[dn],**kw);c.set_default_timeout(6000)
     def h(r):
-        try:r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.marc-abisado.workers.dev',B)))
+        try:r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.dunong.org',B)))
         except Exception:
             try:r.abort()
             except Exception:pass
-    c.route('https://songs-api.marc-abisado.workers.dev/**',h)
+    c.route('https://songs-api.dunong.org/**',h)
     c.route(re.compile('googletagmanager|cloudflareinsights'),lambda r:r.abort())
     return c
 RES=[]
