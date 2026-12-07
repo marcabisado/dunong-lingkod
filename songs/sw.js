@@ -1,9 +1,9 @@
 /* Awitan: Lyrics & Chords offline support (Dunong Agapay).
    Bump VERSION when anything in FILES changes, so phones get the new files.
    Also change the ?v= on the three script tags in index.html to the same value. */
-const VERSION='2026-12-08tm';
+const VERSION='2026-12-08hy';
 const CORE='songs-core-'+VERSION,OCR='songs-ocr-v1';
-const FILES=['/songs/icon.svg','/songs/icon-192.png','/songs/icon-512.png','/songs/awitan-icon-192.png','/songs/awitan-icon-512.png','/songs/apple-touch-icon.png','/songs/','/songs/live/','/songs/core.js','/songs/app.js','/songs/diagrams.js','/songs/manifest.webmanifest',
+const FILES=['/songs/icon.svg','/songs/icon-192.png','/songs/icon-512.png','/songs/awitan-icon-192.png','/songs/awitan-icon-512.png','/songs/apple-touch-icon.png','/songs/','/songs/live/','/songs/core.js','/songs/app.js','/songs/hymns.json','/songs/diagrams.js','/songs/manifest.webmanifest',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',
  '/sermon-slides/fonts/outfit-latin-ext-400-normal.woff2','/sermon-slides/fonts/outfit-latin-ext-600-normal.woff2','/sermon-slides/fonts/outfit-latin-ext-700-normal.woff2',
  '/sermon-slides/fonts/lora-latin-400-normal.woff2','/sermon-slides/fonts/lora-latin-700-normal.woff2',

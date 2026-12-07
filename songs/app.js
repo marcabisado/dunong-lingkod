@@ -246,17 +246,25 @@ const RLBL=r=>({pd:T('rPd'),own:T('rOwn'),permission:T('rPerm'),details:T('rDet'
 let LIB=null,LF={q:'',key:'',artist:'',lang:'',ly:false};
 try{LIB=JSON.parse(localStorage.getItem('songs-libcache')||'null')}catch(e){}
 function mineFor(libId){return live(D.songs).find(s=>s.libId===libId)}
+/* the public domain hymns that come with Awitan: songs/hymns.json, kept for offline use; shown in Free songs even without the server */
+let HYMNS=null;
+async function loadHymns(){if(HYMNS)return HYMNS;try{const r=await fetch('/songs/hymns.json');HYMNS=(await r.json()).songs||[]}catch(e){HYMNS=[]}return HYMNS}
+const libAll=()=>{const m=new Map();(HYMNS||[]).forEach(x=>m.set(x.id,x));((LIB&&LIB.songs)||[]).forEach(x=>m.set(x.id,{...(m.get(x.id)||{}),...x}));return [...m.values()]};
+async function seedHymns(){const H=await loadHymns();if(!H.length||CUR!=='local')return;
+  const byT=new Map(live(D.songs).map(x=>[String(x.title).toLowerCase(),x]));let n=0;
+  H.forEach(h=>{const ex=byT.get(h.title.toLowerCase());if(ex){if(!ex.libId){ex.libId=h.id;ex.libUpdated=h.updated;touch('song',ex.id)}}else{addFromLib(h,true);n++}});
+  persist();if(route[0]==='songs'||route[0]==='library')render()}
 async function loadLib(){const r=await fetch(API+'/api/lib');if(!r.ok)throw new Error('HTTP '+r.status);LIB=await r.json();try{localStorage.setItem('songs-libcache',JSON.stringify(LIB))}catch(e){}return LIB}
 function viewLibrary(v){
   const draw=()=>{
-    if(!LIB){v.innerHTML=`<h2 class="vh">${T('libT')}</h2><p class="lead">${T('libP')}</p><p class="soft" id="lst">${T('libLoad')}</p>`;return}
-    const S=LIB.songs||[];
+    if(!LIB&&!HYMNS){v.innerHTML=`<h2 class="vh">${T('libT')}</h2><p class="lead">${T('libP')}</p><p class="soft" id="lst">${T('libLoad')}</p>`;return}
+    const S=libAll();
     const keys=[...new Set(S.map(s=>s.key).filter(Boolean))].sort(),arts=[...new Set(S.map(s=>s.artist).filter(Boolean))].sort(),langs=[...new Set(S.map(s=>s.lang).filter(Boolean))].sort();
     v.innerHTML=`<h2 class="vh">📚 ${T('libT')}</h2><p class="lead">${T('libP')}</p>
-    <p class="libstats"><b>${T('libStats',LIB.count||S.length,LIB.withLyrics||0,LIB.artists||0)}</b></p>
+    <p class="libstats"><b>${T('libStats',S.length,S.filter(x=>x.lyrics||x.body).length,new Set(S.map(x=>x.artist).filter(Boolean)).size)}</b></p>
     <div class="card sheetcard"><p>📗 ${T('sheetP')}</p><div class="row"><a class="btn" href="${SHEET_COPY}" target="_blank" rel="noopener">${T('sheetGet')}</a><a class="btn ghost" href="${API}/api/lib.csv" download>${T('libCsv')} (.csv)</a></div></div>
     ${CURATOR[CUR]?`<div class="card"><p>📤 ${T('libUpP')}</p><button class="btn" data-act="libup">${T('libUpB')}</button></div>`:''}
-    <div class="bar wrap"><input id="lq" type="search" placeholder="${esc(T('search'))}" value="${esc(LF.q)}" aria-label="${esc(T('search'))}"><button class="btn ghost" data-act="addall"${(LIB.withLyrics||0)?'':' disabled'}>+ ${T('addAll')}</button></div>
+    <div class="bar wrap"><input id="lq" type="search" placeholder="${esc(T('search'))}" value="${esc(LF.q)}" aria-label="${esc(T('search'))}"><button class="btn ghost" data-act="addall"${S.some(x=>x.lyrics||x.body)?'':' disabled'}>+ ${T('addAll')}</button></div>
     <div class="filters">
       <select id="lk2" aria-label="${T('key')}"><option value="">${T('allKeys')}</option>${keys.map(k=>`<option${k===LF.key?' selected':''}>${esc(k)}</option>`).join('')}</select>
       <select id="la" aria-label="${T('artist')}"><option value="">${T('allArtists')}</option>${arts.map(k=>`<option${k===LF.artist?' selected':''}>${esc(k)}</option>`).join('')}</select>
@@ -264,20 +272,22 @@ function viewLibrary(v){
       <label class="chk inl"><input type="checkbox" id="lly"${LF.ly?' checked':''}> ${T('withLy')}</label><span class="soft" id="lcnt"></span>
     </div><ul class="list" id="ll2"></ul><p class="soft" id="lst"></p>`;
     const list=()=>{const q=LF.q.toLowerCase().trim();
-      let L=S.filter(s=>(!LF.key||s.key===LF.key)&&(!LF.artist||s.artist===LF.artist)&&(!LF.lang||s.lang===LF.lang)&&(!LF.ly||s.lyrics)&&(!q||(s.title+' '+s.artist+' '+s.tags).toLowerCase().includes(q))).sort(songSort);
+      let L=S.filter(s=>(!LF.key||s.key===LF.key)&&(!LF.artist||s.artist===LF.artist)&&(!LF.lang||s.lang===LF.lang)&&(!LF.ly||s.lyrics||s.body)&&(!q||(s.title+' '+s.artist+' '+s.tags).toLowerCase().includes(q))).sort(songSort);
       $('#lcnt').textContent=T('count',L.length);
       $('#ll2').innerHTML=L.length?L.map(s=>{const m=mineFor(s.id);const st=m?(s.updated>(m.libUpdated||0)?`<span class="lb up">${T('updAvail')}</span>`:`<span class="lb ok">✓</span>`):'';
-        return `<li><a href="#/lib/${esc(s.id)}"><span class="t">${esc(s.title)}</span><span class="a">${esc(s.artist||'')}${s.lyrics?'':' · '+T('rDet')}</span><span class="pdfb">${st||esc(s.lang||'')}</span><span class="k">${esc(s.key||'')}</span></a></li>`}).join(''):`<li class="empty">${S.length?T('noMatch'):T('libNone')}</li>`};
+        return `<li><a href="#/lib/${esc(s.id)}"><span class="t">${esc(s.title)}</span><span class="a">${esc(s.artist||'')}${s.lyrics||s.body?'':' · '+T('rDet')}</span><span class="pdfb">${st||esc(s.lang||'')}</span><span class="k">${esc(s.key||'')}</span></a></li>`}).join(''):`<li class="empty">${S.length?T('noMatch'):T('libNone')}</li>`};
     list();
     $('#lq').oninput=e=>{LF.q=e.target.value;list()};$('#lk2').onchange=e=>{LF.key=e.target.value;list()};$('#la').onchange=e=>{LF.artist=e.target.value;list()};
     if($('#ll'))$('#ll').onchange=e=>{LF.lang=e.target.value;list()};$('#lly').onchange=e=>{LF.ly=e.target.checked;list()};
   };
   draw();
-  loadLib().then(()=>{if(route[0]==='library')draw()}).catch(()=>{const el=$('#lst');if(el)el.textContent=LIB?T('libOff'):T('libNone')});
+  loadHymns().then(()=>{if(route[0]==='library')draw()});
+  loadLib().then(()=>{if(route[0]==='library')draw()}).catch(()=>{const el=$('#lst');if(el&&!(HYMNS&&HYMNS.length))el.textContent=LIB?T('libOff'):T('libNone')});
   checkCurator();
   v.onclick=async e=>{if(e.target.closest('[data-act=libup]')){libUpload(()=>{LIB=null;loadLib().then(()=>{if(route[0]==='library')draw()}).catch(()=>{})});return}
     const b=e.target.closest('[data-act=addall]');if(!b)return;
-    try{const r=await fetch(API+'/api/lib/all');const j=await r.json();const todo=j.songs.filter(x=>!mineFor(x.id));
+    try{await loadHymns();let srv=[];try{const r=await fetch(API+'/api/lib/all');if(r.ok)srv=(await r.json()).songs||[]}catch(e){}
+      const m=new Map();HYMNS.forEach(x=>m.set(x.id,x));srv.forEach(x=>m.set(x.id,x));const todo=[...m.values()].filter(x=>!mineFor(x.id)&&(x.body||x.rights==='details'));
       if(!todo.length){toast(T('addedN',0));return}if(!await ask(T('addAllQ',todo.length)))return;
       todo.forEach(x=>addFromLib(x,true));persist();scheduleSync();toast(T('addedN',todo.length));draw()}catch(err){toast(T('libOff'))}};
 }
@@ -314,7 +324,8 @@ function addFromLib(x,quiet){
 }
 async function viewLibSong(v,lid){
   v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/library">‹ ${T('libT')}</a></div><p class="soft">${T('libLoad')}</p>`;
-  let x;try{const r=await fetch(API+'/api/lib/'+encodeURIComponent(lid));if(!r.ok)throw 0;x=await r.json()}catch(e){v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/library">‹ ${T('libT')}</a></div><p class="soft">${T('libOff')}</p>`;return}
+  let x=(await loadHymns()).find(h=>h.id===lid);
+  if(!x)try{const r=await fetch(API+'/api/lib/'+encodeURIComponent(lid));if(!r.ok)throw 0;x=await r.json()}catch(e){v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/library">‹ ${T('libT')}</a></div><p class="soft">${T('libOff')}</p>`;return}
   if(route[0]!=='lib'||route[1]!==lid)return;
   const draw=()=>{const m=mineFor(x.id);
     v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/library">‹ ${T('libT')}</a><div class="sp"></div>
@@ -436,7 +447,7 @@ async function loadWS(){
   for(const k of ['songs','sets','files','groups','decks','dirty'])D[k]=D[k]||{};
   /* sermon slides used to be skipped here: get the team's items once more so the ones already sent show up */
   if(!D.deckPull){D.deckPull=1;if(id!=='local')D.cursor=0}
-  if(CUR==='local'&&!localStorage.getItem('songs-seeded')){seed();localStorage.setItem('songs-seeded','1');persist()}
+  if(CUR==='local'&&!localStorage.getItem('songs-seeded')){seed();localStorage.setItem('songs-seeded','1');persist();setTimeout(seedHymns,0)}
 }
 const persist=debounce(()=>{if(D)idb.put('data',D._ws,D).catch(e=>console.warn(e))},300);
 function persistNow(){return D?idb.put('data',D._ws,D):Promise.resolve()}
