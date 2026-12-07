@@ -101,7 +101,7 @@ page('awitan-team',
 <h2 id="bakit">Bakit ito bagay sa church</h2>
 <div class="feat">
 <div><span class="i">🆓</span><b>Libre at walang account</b><p>Walang sign-up, password o subscription bawat member. Link lang ang kailangan.</p></div>
-<div><span class="i">🔄</span><b>Kusang nagsi-sync</b><p>I-save ng leader ang song o lineup, at lalabas ito sa phone ng lahat: sa loob ng isang minuto kung bukas ang app, o pagbukas nila nito.</p></div>
+<div><span class="i">🔄</span><b>Kusang nagsi-sync</b><p>I-save ng leader ang song o lineup, at lalabas ito sa phone ng lahat: sa loob ng ilang segundo kung bukas ang app, o pagbukas nila nito.</p></div>
 <div><span class="i">📶</span><b>Gumagana kahit walang internet</b><p>Pagkatapos ng unang bukas, nasa phone na ang songs. Ang binago offline ay magsi-sync pagbalik ng signal.</p></div>
 <div><span class="i">🎸</span><b>Tamang key bawat song</b><p>Piliin ang key sa lineup at nakaayos na ang chords para sa lahat. Hindi nito binabago ang orihinal na song.</p></div>
 <div><span class="i">📡</span><b>Lead group</b><p>Sa oras ng worship, susunod ang phones sa song at section na pinili ng leader. Wala nang “Anong song na tayo?”</p></div>
@@ -265,7 +265,7 @@ page('awitan-lineup-sync',
 <li>Sa tab na Lineups, nandoon na ang bagong lineup, kasama ang key na pinili mo.</li>
 <li>Kapag binuksan nila ang song, naka-transpose na ang chords sa key ng lineup.</li>
 <li>Bawat isa ay puwedeng mag-ayos ng sariling view: laki ng letra, columns, chord diagrams para sa gitara, ukulele o piano, at chords bilang numbers (1 4 5). Sa phone lang nila ito; hindi nito binabago ang nakikita ng iba.</li>
-<li>Kapag may binago ka, kahit sa huling minuto, lalabas ito sa phones nila sa loob ng isang minuto habang bukas ang app, o pagbukas nila nito. Puwede nilang i-tap ang <span class="ui">Update now</span> sa Team para siguradong pinakabago.</li>
+<li>Kapag may binago ka, kahit sa huling minuto, lalabas ito sa phones nila sa loob ng ilang segundo habang bukas ang app, o pagbukas nila nito. Puwede nilang i-tap ang <span class="ui">Update now</span> sa Team para siguradong pinakabago.</li>
 </ul>
 
 <h2 id="lead">3. Lead group sa oras ng worship</h2>
@@ -342,28 +342,12 @@ page('awitan-livestream-worship',
 <h2 id="obs">Paraan 3: lyrics sa ibabaw ng camera (OBS, vMix, Streamlabs)</h2>
 <p class="tip">Buong gabay, kasama ang dalawang computer, internet, videos at itsura: <a href="/guides/obs-lyrics-overlay/">Lyrics sa ibabaw ng camera sa OBS</a>.</p>
 <p>Ito ang hitsura ng propesyonal na livestream: nakikita ng viewers ang worship team sa camera, at nasa ibaba ng screen ang lyrics, Bible verses at sermon points. Kasabay ito ng church TV, dahil iisang <a href="/presenter/">Awitan Presenter</a> ang nagpapatakbo sa dalawa. Words lang ang napupunta sa livestream; mananatili sa TV ang pictures, videos at countdown.</p>
-<h3>Paraan A: OBS browser source (see-through, pinakamaganda)</h3>
 <ol class="steps">
-<li>Sa Awitan Presenter (gamit ang team library), i-click ang <span class="ui">🎥 Livestream</span> at kopyahin ang link.</li>
-<li>Sa OBS, i-click ang <span class="ui">+</span> sa Sources at piliin ang <span class="ui">Browser</span>. I-paste ang link sa URL, gawing <b>1920</b> ang Width at <b>1080</b> ang Height, at i-click ang OK.</li>
-<li>Ilagay ang browser source sa ibabaw ng camera source. Tapos na. Kapag pinindot ng operator ang slide sa Presenter, lalabas ito sa TV at sa livestream.</li>
+<li>Sa Awitan Presenter, i-click ang <span class="ui">🎥 Livestream</span> at kopyahin ang link.</li>
+<li>Sa OBS, magdagdag ng <span class="ui">+</span> › <span class="ui">Browser</span>, i-paste ang link, at gawing 1920 × 1080.</li>
+<li>Ilagay ito sa ibabaw ng camera. Lalabas sa TV at sa livestream ang bawat slide na pipindutin ng operator.</li>
 </ol>
-<p class="note">Puwede itong gamitin sa laptop na ito o sa hiwalay na streaming computer, dahil sa internet dumadaan ang words. Mga 1 segundo ang huli nito sa TV, pero karaniwang 5 hanggang 30 segundong huli ang livestreams, kaya hindi ito napapansin.</p>
-<h3>Paraan B: window capture (gumagana kahit offline, walang team na kailangan)</h3>
-<ol class="steps">
-<li>Sa Presenter, i-click ang <span class="ui">🎥 Livestream</span> › <span class="ui">Buksan ang livestream window</span>. Magbubukas ang green na window.</li>
-<li>Sa OBS, magdagdag ng <span class="ui">+</span> › <span class="ui">Window Capture</span> at piliin ang <b>Awitan Presenter · Livestream</b>.</li>
-<li>I-right-click ang source › <span class="ui">Filters</span> › magdagdag ng <span class="ui">Chroma Key</span> (green). Mawawala ang green at words na lang ang matitira.</li>
-</ol>
-<h3>Itsura ng words sa livestream</h3>
-<p>May sariling itsura ang livestream, hiwalay sa TV ng church. Kaya puwedeng malaki at nasa gitna ang words sa TV, pero maliit at nasa ibaba sa camera. Sa 🎥 Livestream window, may preview sa ibabaw ng camera picture habang inaayos mo:</p>
-<ul>
-<li><b>Font, laki at kulay</b>, bold, shadow, outline at ALL CAPS.</li>
-<li><b>Lines sa screen:</b> kapareho ng bawat slide sa TV, <b>dalawang line</b>, o <b>isang line</b>. Pinagdudugtong ang lines ng slide, kaya hindi kailangang pumindot nang mas madalas ang operator. Para sa isang line, gawing 2 ang lines bawat slide sa 🎨 Look para hindi lumiit nang husto ang letters.</li>
-<li><b>Puwesto:</b> ibaba o itaas, at gaano kalayo sa gilid ng screen.</li>
-<li><b>Sa likod ng words:</b> band sa buong lapad, box sa paligid ng words, o wala (shadow lang), at gaano kadilim.</li>
-</ul>
-<div class="tip">Kapag pinindot ang Black o itinago ang words, mawawala rin sila sa livestream. Hindi lumalabas sa livestream ang song credits at label ng verse.</div>
+<p class="note">Walang internet, o walang team? May green na window din para sa window capture. Nasa buong gabay ang paraang iyon, ang itsura ng words, dalawang computer at videos.</p>
 
 <h2 id="delay">Tungkol sa delay ng livestream</h2>
 <p>Sa Facebook Live at YouTube Live, karaniwang ilang segundo ang huli ng video sa viewers. Ang lyrics naman ay sumusunod agad sa leader, kaya minsan nauuna nang kaunti ang lyrics sa naririnig nila. Kung nakakalito ito sa viewer, puwede niyang i-tap ang <span class="ui">Stop following</span> at mag-scroll mag-isa. Sa Zoom at Meet, halos walang delay.</p>
@@ -407,7 +391,7 @@ page('awitan-team',
 <h2 id="why">Why churches love it</h2>
 <div class="feat">
 <div><span class="i">🆓</span><b>Free, no accounts</b><p>No sign-up, no passwords, no per-member subscription. A link is all anyone needs.</p></div>
-<div><span class="i">🔄</span><b>Syncs by itself</b><p>The leader saves a song or lineup and it reaches everyone: within a minute while the app is open, or as soon as they open it.</p></div>
+<div><span class="i">🔄</span><b>Syncs by itself</b><p>The leader saves a song or lineup and it reaches everyone: within a few seconds while the app is open, or as soon as they open it.</p></div>
 <div><span class="i">📶</span><b>Works without internet</b><p>After the first visit the songs live on the phone. Changes made offline sync when the signal returns.</p></div>
 <div><span class="i">🎸</span><b>The right key for every song</b><p>Pick a key in the lineup and the chords are ready for everyone. The original song stays as it is.</p></div>
 <div><span class="i">📡</span><b>Lead group</b><p>During worship, phones follow the song and section the leader picks. No more “Which song are we on?”</p></div>
@@ -569,7 +553,7 @@ page('awitan-lineup-sync',
 <li>The new lineup is in their Lineups tab, with the keys you chose.</li>
 <li>When they open a song, the chords are already transposed to the lineup's key.</li>
 <li>Each person can set up their own view: text size, columns, chord diagrams for guitar, ukulele or piano, and chords as numbers (1 4 5). These stay on their own phone and don't change what others see.</li>
-<li>When you change something, even at the last minute, it reaches their phones within a minute while the app is open, or as soon as they open it. They can tap <span class="ui">Update now</span> in Team to be sure they have the latest.</li>
+<li>When you change something, even at the last minute, it reaches their phones within a few seconds while the app is open, or as soon as they open it. They can tap <span class="ui">Update now</span> in Team to be sure they have the latest.</li>
 </ul>
 
 <h2 id="lead">3. Lead group during worship</h2>
@@ -645,28 +629,12 @@ page('awitan-livestream-worship',
 <h2 id="obs">Option 3: lyrics over the camera (OBS, vMix, Streamlabs)</h2>
 <p class="tip">Full guide, including two computers, internet, videos and the look: <a href="/guides/en/obs-lyrics-overlay/">Lyrics over the camera in OBS</a>.</p>
 <p>This is what a professional livestream looks like: viewers see the worship team on camera, with the lyrics, Bible verses and sermon points low on the screen. It stays in step with the church TV, because one <a href="/presenter/">Awitan Presenter</a> runs both. Only the words go to the livestream; pictures, videos and the countdown stay on the TV.</p>
-<h3>Way A: OBS browser source (see-through, best)</h3>
 <ol class="steps">
-<li>In Awitan Presenter (using a team library), click <span class="ui">🎥 Livestream</span> and copy the link.</li>
-<li>In OBS, click <span class="ui">+</span> under Sources and choose <span class="ui">Browser</span>. Paste the link as the URL, set Width <b>1920</b> and Height <b>1080</b>, and click OK.</li>
-<li>Put the browser source above your camera source. That's it. When the operator clicks a slide in the Presenter, it shows on the TV and in the livestream.</li>
+<li>In Awitan Presenter, click <span class="ui">🎥 Livestream</span> and copy the link.</li>
+<li>In OBS, add <span class="ui">+</span> › <span class="ui">Browser</span>, paste the link, and set it to 1920 × 1080.</li>
+<li>Put it above the camera. Every slide the operator clicks shows on the TV and in the livestream.</li>
 </ol>
-<p class="note">It works on the same laptop or on a separate streaming computer, because the words travel over the internet. They arrive about 1 second after the TV, but livestreams usually run 5 to 30 seconds behind, so nobody notices.</p>
-<h3>Way B: window capture (works offline, no team needed)</h3>
-<ol class="steps">
-<li>In the Presenter, click <span class="ui">🎥 Livestream</span> › <span class="ui">Open livestream window</span>. A green window opens.</li>
-<li>In OBS, add <span class="ui">+</span> › <span class="ui">Window Capture</span> and pick <b>Awitan Presenter · Livestream</b>.</li>
-<li>Right-click the source › <span class="ui">Filters</span> › add <span class="ui">Chroma Key</span> (green). The green disappears and only the words stay.</li>
-</ol>
-<h3>The look of the words on the livestream</h3>
-<p>The livestream has its own look, separate from the church TV. So the TV can show big words in the middle while the camera gets small words at the bottom. The 🎥 Livestream window shows a preview over a camera picture as you adjust:</p>
-<ul>
-<li><b>Font, size and color</b>, bold, shadow, outline and ALL CAPS.</li>
-<li><b>Lines on screen:</b> the same as each TV slide, <b>two lines</b>, or <b>one line</b>. The slide's lines are joined together, so the operator does not have to click more often. For one line, set lines per slide to 2 in 🎨 Look so the letters don't get too small.</li>
-<li><b>Place:</b> bottom or top, and how far from the edge of the screen.</li>
-<li><b>Behind the words:</b> a band across the screen, a box around the words, or nothing (shadow only), and how dark.</li>
-</ul>
-<div class="tip">When you press Black or hide the words, they leave the livestream too. Song credits and the verse label stay off the livestream.</div>
+<p class="note">No internet, or no team? There is also a green window for window capture. The full guide covers that, the look of the words, two computers and videos.</p>
 
 <h2 id="delay">About stream delay</h2>
 <p>On Facebook Live and YouTube Live, viewers usually see the video several seconds late. The lyrics follow the leader right away, so they can run slightly ahead of what viewers hear. If that confuses a viewer, they can tap <span class="ui">Stop following</span> and scroll on their own. Zoom and Meet have almost no delay.</p>
@@ -790,7 +758,7 @@ page('awitan-team-links',
 <tr><td><b>Worship team</b></td><td>Ipakita at ayusin ang worship team lineups. <b>Ito ang para sa laptop ng church.</b></td><td>Ipadala ang sermon sa worship team lineups</td></tr>
 <tr><td><b>Small group</b></td><td>Lineups lang ng grupong iyon, para sa cell group na may TV</td><td>Ipadala ang lesson sa lineups ng grupong iyon</td></tr></table>
 <h3>Ang “Presenter link” sa Team tab</h3>
-<p>Hindi ito ibang klase ng link. Ito ang team link ng device na kinopyahan mo, na may address na bumubukas sa Presenter (<span class="mono">/presenter/#join=…</span>) sa halip na sa Awitan (<span class="mono">/songs/#join=…</span>). <b>Kung kinopya mo ito sa device na may editor link, editor link din ito.</b> Para sa media volunteers, ibigay ang <b>worship team link</b>, at ipa-paste nila ito sa Presenter sa listahan ng library sa kaliwang itaas › <span class="ui">+ Magdagdag ng team library…</span>.</p>
+<p>Hindi ito ibang klase ng link. Team link ito na may address na bumubukas sa Presenter (<span class="mono">/presenter/#join=…</span>) sa halip na sa Awitan (<span class="mono">/songs/#join=…</span>). <b>Worship team link ang dala nito, kahit kinopya sa phone ng editor</b>, kaya ligtas itong ibigay sa media volunteers: kopyahin sa Awitan › Team, sa card na <b>📺 Lyrics sa TV ng church</b>, at ipabukas sa laptop ng church. (Sa phone na small group link ang gamit, small group link ang dala nito.)</p>
 <h3>Kailangan bang gamitin ng lahat ang Awitan?</h3>
 <p>Hindi. Isa o dalawang tao lang ang talagang gumagamit ng Awitan: ang song leader na naghahanda ng songs at lineups, at ang gumawa ng team. Presenter lang ang binubuksan ng media volunteer. Pangaral lang ang ginagamit ng pastor (o i-paste ang team link sa Pangaral). Walang app na kailangan ang members: lineup link lang. Tingnan ang <a href="/guides/which-app/">Aling app ang gagamitin?</a></p>
 
@@ -807,7 +775,7 @@ page('awitan-team-links',
   ('Ilan ang puwedeng small group?','Walang itinakdang limit. Magdagdag ng isa para sa bawat cell group, Bible study o ministry.'),
   ('Paano kung may nagtangkang magbago ng song gamit ang small group link?','Hindi ito tatanggapin ng team server, at ibabalik sa phone niya ang dating song.'),
   ('May sariling editor, worship team at small group links ba ang Presenter at Pangaral?','Wala. Ang parehong team links mula sa Awitan ang gumagana sa tatlong app. Iba lang ang simula ng address: /songs/ para sa Awitan at /presenter/ para sa Presenter, pero pareho ang team at key.'),
-  ('Puwede ko bang i-share ang Presenter link ng church?','Sa mga pinagkakatiwalaan lang, at mas mabuti kung worship team link. Ang Presenter link ay may key ng device na kinopyahan mo, kaya kung galing ito sa phone ng editor, kaya nitong baguhin ang lahat, pati ang team links. Sa members, lineup link o QR code lang. Sa OBS operator, ang 🎥 Livestream link.'),
+  ('Puwede ko bang i-share ang Presenter link ng church?','Sa media volunteers, oo. Worship team link ang dala nito, kahit kinopya sa phone ng editor: kaya nitong ipakita at ayusin ang lineups pero hindi ang team o ang links nito. Huwag itong i-post sa public group. Sa members, lineup link o QR code lang. Sa OBS operator, ang 🎥 Livestream link.'),
   ('Ligtas bang ibigay ang 🎥 Livestream link?','Oo. Words lang ng nasa TV ang ipinapakita nito, at hindi nito mabubuksan o mababago ang songs, lineups o links.')])
 
 page('awitan-team-links',
@@ -856,7 +824,7 @@ page('awitan-team-links',
 <tr><td><b>Worship team</b></td><td>Show and fix worship team lineups. <b>This is the one for the church laptop.</b></td><td>Send the sermon to worship team lineups</td></tr>
 <tr><td><b>Small group</b></td><td>Only that group’s lineups, for a cell group with a TV</td><td>Send the lesson to that group’s lineups</td></tr></table>
 <h3>The “Presenter link” on the Team tab</h3>
-<p>It is not a different kind of link. It is the team link of the device you copied it from, with an address that opens the Presenter (<span class="mono">/presenter/#join=…</span>) instead of Awitan (<span class="mono">/songs/#join=…</span>). <b>If you copied it on a device that has the editor link, it is the editor link.</b> For media volunteers, give the <b>worship team link</b>, and have them paste it in the Presenter under the library list at the top left › <span class="ui">+ Add a team library…</span>.</p>
+<p>It is not a different kind of link. It is a team link with an address that opens the Presenter (<span class="mono">/presenter/#join=…</span>) instead of Awitan (<span class="mono">/songs/#join=…</span>). <b>It carries the worship team link, even when copied from the editor’s phone</b>, so it is safe to give to media volunteers: copy it in Awitan › Team, in the <b>📺 Lyrics on the church TV</b> card, and have them open it on the church laptop. (On a phone that uses a small group link, it carries that small group link.)</p>
 <h3>Does everyone have to use Awitan?</h3>
 <p>No. Only one or two people really use Awitan: the song leader who prepares songs and lineups, and whoever made the team. The media volunteer opens only the Presenter. The pastor uses only Pangaral (or pastes the team link into Pangaral). Members need no app at all: just the lineup link. See <a href="/guides/en/which-app/">Which app does what?</a></p>
 
@@ -873,6 +841,6 @@ page('awitan-team-links',
   ('How many small groups can we have?','There is no set limit. Add one for each cell group, Bible study or ministry.'),
   ('What if someone tries to change a song with a small group link?','The team server will not accept it, and the song goes back to how it was on their phone.'),
   ('Do the Presenter and Pangaral have their own editor, worship team and small group links?','No. The same team links from Awitan work in all three apps. Only the start of the address differs: /songs/ for Awitan and /presenter/ for the Presenter, with the same team and key.'),
-  ('Can I share our church’s Presenter link?','Only with people you trust, and preferably as the worship team link. The Presenter link carries the key of the device you copied it from, so if it came from the editor’s phone, it can change everything, including the team links. Give members the lineup link or the QR code, and the OBS operator the 🎥 Livestream link.'),
+  ('Can I share our church’s Presenter link?','With your media volunteers, yes. It carries the worship team link, even when copied from the editor’s phone: it can show and fix lineups but not the team or its links. Don’t post it in a public group. Give members the lineup link or the QR code, and the OBS operator the 🎥 Livestream link.'),
   ('Is the 🎥 Livestream link safe to give out?','Yes. It shows only the words on the TV, and it cannot open or change songs, lineups or links.')],lang='en')
 print('ok')

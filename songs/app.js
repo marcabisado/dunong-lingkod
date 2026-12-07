@@ -52,7 +52,7 @@ emptyLib:'Empty the library',emptyLibP:'Moves every song to Recently deleted. Th
 delTeam:'Delete this team',delTeamP:'Deletes the team from the server: all songs, lineups, PDFs and every link (editor, worship team and small groups). This cannot be undone.',
 delTeamQ1:t=>'Delete the team “'+t+'” for everyone? All its songs, lineups and links will be gone, and this cannot be undone.',
 delTeamQ2:t=>'Last check. To delete “'+t+'” forever, type DELETE below.',delTeamType:'Type DELETE',delTeamBtn:'Delete forever',delTeamDone:t=>'The team “'+t+'” was deleted.',
-dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer only. The team and its songs stay for everyone else, and the link still works.',toolsBtn:'Tools',playHow:'Start worship as…',playSing:'Singers',playSingP:'Big, simple lyrics. Chords can be turned on.',playBand:'Musicians',playBandP:'Every tool: key, capo, 1 4 5, chord diagrams, columns and more.',newTeamOpt:'＋ Add another team…',newTeamP:'Making a team for another church? Type its name below and leave “Copy the songs…” unticked for an empty library. It gets its own songs and its own links. Switch between your teams from the menu at the top.',join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link (it works like the team link):',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
+dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer only. The team and its songs stay for everyone else, and the link still works.',toolsBtn:'Tools',playHow:'Start worship as…',playSing:'Singers',playSingP:'Big, simple lyrics. Chords can be turned on.',playBand:'Musicians',playBandP:'Every tool: key, capo, 1 4 5, chord diagrams, columns and more.',newTeamOpt:'＋ Add another team…',newTeamP:'Making a team for another church? Type its name below and leave “Copy the songs…” unticked for an empty library. It gets its own songs and its own links. Switch between your teams from the menu at the top.',join:'Join a team',joinP:'Paste the team link someone sent you.',teamHave:'Does your church already have a team in Awitan (made on another phone or computer)? Do not make a new one. Ask for the team link, or copy it from the Team tab on that device, then open it here or paste it under “Join a team”.',teamMine:'Already on this device:',teamOpen:'Open',makeQ:'Make a new, separate team library? If your church already has a team, tap Cancel and open its team link instead.',joinBtn:'Join',yourTeam:'Your team link',tvBtn:'TV',tvTip:'Show this lineup on the church TV with Awitan Presenter',presT:'Lyrics on the church TV',presP:'Open Awitan Presenter on the laptop connected to the TV. It shows this team\'s lineups on the TV and gets every change you save here within a few seconds. Send the media volunteer this link. It carries the worship team link, so it can show and fix lineups but cannot change the team or its links:',presOpen:'Open Presenter',teamWarn:'Anyone with this link can add, change and delete songs. Share it only with your singers and musicians.',
  copy:'Copy',copied:'Copied',shareBtn:'Share',qr:'QR code',bookT:'Song book link (read-only)',bookP:'All your songs, lyrics only by default, for the whole church. Nobody can change anything with it.',
  makeLink:'Make the link',setLinks:'Lineup links',noLinks:'No lineup links yet. Open a lineup and tap Share link.',revoke:'Stop this link',revokeQ:'Stop this link? People who have it will not see the songs anymore.',
  rekey:'Make a new team link',rekeyQ:'Make a new team link? The old link will stop working, so send the new one to your team.',leave:'Remove this team from this device',leaveQ:'Remove this team from this device? The songs stay with the team; open the team link again to get them back.',
@@ -143,7 +143,7 @@ emptyLib:'Burahin ang laman ng library',emptyLibP:'Ililipat ang lahat ng songs s
 delTeam:'Burahin ang team na ito',delTeamP:'Buburahin ang team sa server: lahat ng songs, lineups, PDFs at lahat ng link (editor, worship team at small groups). Hindi na ito maibabalik.',
 delTeamQ1:t=>'Burahin ang team na “'+t+'” para sa lahat? Mawawala ang lahat ng songs, lineups at links nito, at hindi na ito maibabalik.',
 delTeamQ2:t=>'Huling tanong. Para burahin nang tuluyan ang “'+t+'”, i-type ang DELETE sa ibaba.',delTeamType:'I-type ang DELETE',delTeamBtn:'Burahin nang tuluyan',delTeamDone:t=>'Nabura na ang team na “'+t+'”.',
-dangerT:'Alisin o burahin',leaveP:'Aalisin ang team sa phone o computer na ito lang. Mananatili ang team at ang songs nito para sa iba, at gagana pa rin ang link.',toolsBtn:'Tools',playHow:'Simulan ang worship bilang…',playSing:'Singers',playSingP:'Malaki at simpleng lyrics. Puwedeng ipakita ang chords.',playBand:'Musicians',playBandP:'Lahat ng tools: key, capo, 1 4 5, chord diagrams, columns at iba pa.',newTeamOpt:'＋ Magdagdag ng ibang team…',newTeamP:'Gagawa ng team para sa ibang church? I-type ang pangalan nito sa ibaba at huwag i-check ang “Copy the songs…” para walang laman ang library. May sarili itong songs at sariling links. Lumipat sa pagitan ng mga team mo gamit ang menu sa itaas.',join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito (parang team link din ito):',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
+dangerT:'Alisin o burahin',leaveP:'Aalisin ang team sa phone o computer na ito lang. Mananatili ang team at ang songs nito para sa iba, at gagana pa rin ang link.',toolsBtn:'Tools',playHow:'Simulan ang worship bilang…',playSing:'Singers',playSingP:'Malaki at simpleng lyrics. Puwedeng ipakita ang chords.',playBand:'Musicians',playBandP:'Lahat ng tools: key, capo, 1 4 5, chord diagrams, columns at iba pa.',newTeamOpt:'＋ Magdagdag ng ibang team…',newTeamP:'Gagawa ng team para sa ibang church? I-type ang pangalan nito sa ibaba at huwag i-check ang “Copy the songs…” para walang laman ang library. May sarili itong songs at sariling links. Lumipat sa pagitan ng mga team mo gamit ang menu sa itaas.',join:'Sumali sa team',joinP:'I-paste ang team link na ipinadala sa iyo.',teamHave:'May team na ba ang church ninyo sa Awitan (ginawa sa ibang phone o computer)? Huwag nang gumawa ng bago. Hingin ang team link, o kopyahin ito sa Team tab ng device na iyon, tapos buksan dito o i-paste sa “Sumali sa team”.',teamMine:'Nasa device na ito:',teamOpen:'Buksan',makeQ:'Gagawa ng bago at hiwalay na team library? Kung may team na ang church ninyo, i-tap ang Cancel at buksan na lang ang team link nito.',joinBtn:'Sumali',yourTeam:'Ang team link ninyo',tvBtn:'TV',tvTip:'Ipakita ang lineup na ito sa TV ng church gamit ang Awitan Presenter',presT:'Lyrics sa TV ng church',presP:'Buksan ang Awitan Presenter sa laptop na nakakabit sa TV. Ipinapakita nito sa TV ang lineups ng team at natatanggap ang bawat change na sine-save mo rito sa loob ng ilang segundo. Ipadala sa media volunteer ang link na ito. Worship team link ang dala nito, kaya kaya nitong ipakita at ayusin ang lineups pero hindi nito mababago ang team o ang links nito:',presOpen:'Buksan ang Presenter',teamWarn:'Sinumang may link na ito ay puwedeng magdagdag, magbago at magbura ng songs. Sa singers at musicians lang ito ibigay.',
  copy:'Kopyahin',copied:'Nakopya na',shareBtn:'I-share',qr:'QR code',bookT:'Song book link (basa lang)',bookP:'Lahat ng songs ninyo, lyrics lang sa simula, para sa buong church. Walang makakapagbago ng kahit ano gamit ito.',
  makeLink:'Gawin ang link',setLinks:'Lineup links',noLinks:'Wala pang lineup link. Magbukas ng lineup at i-tap ang I-share ang link.',revoke:'Itigil ang link',revokeQ:'Itigil ang link na ito? Hindi na makikita ng may hawak nito ang songs.',
  rekey:'Gumawa ng bagong team link',rekeyQ:'Gumawa ng bagong team link? Hindi na gagana ang luma, kaya ipadala ang bago sa team.',leave:'Alisin ang team sa device na ito',leaveQ:'Alisin ang team sa device na ito? Nasa team pa rin ang songs; buksan ulit ang team link para makuha ulit sila.',
@@ -506,7 +506,7 @@ I in my [E7]Savior am [A]happy and [A7]blest
 
 /* ---------------- sync with the team server ---------------- */
 let syncing=false,syncState='',syncTimer=null,lastErr='';
-function scheduleSync(ms=1500){const w=wsMeta();if(!w||!w.team)return;clearTimeout(syncTimer);syncTimer=setTimeout(sync,ms)}
+function scheduleSync(ms=600){const w=wsMeta();if(!w||!w.team)return;clearTimeout(syncTimer);syncTimer=setTimeout(sync,ms)}
 async function api(path,opt={}){
   const w=opt.ws||wsMeta();const h={'Content-Type':'application/json'};if(w&&w.team&&!opt.noAuth)h.Authorization='Bearer '+w.team.key;
   const r=await fetch(API+path,{method:opt.method||'GET',headers:opt.raw?{Authorization:h.Authorization}:h,body:opt.raw||(opt.body?JSON.stringify(opt.body):undefined)});
@@ -514,6 +514,7 @@ async function api(path,opt={}){
   if(!r.ok){let m='HTTP '+r.status;try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}
   return opt.bin?r.arrayBuffer():r.json();
 }
+let syncFails=0;
 async function sync(){
   const w=wsMeta();if(!w||!w.team||syncing||!D||D._ws!==CUR)return;
   if(!navigator.onLine){setSync('offline');return}
@@ -553,10 +554,12 @@ async function sync(){
     }
     if(D!==D0)return;
     await uploadFiles();
-    D.synced=now();persist();setSync('ok');lastErr='';
+    D.synced=now();persist();setSync('ok');lastErr='';syncFails=0;
   }catch(e){
     if(e.code===401){setSync('bad');}
-    else{lastErr=e.message;setSync(navigator.onLine?'err':'offline')}
+    else{lastErr=e.message;setSync(navigator.onLine?'err':'offline');
+      /* try again soon (8 s, then 16 s … up to a minute) instead of waiting for the once-a-minute sync */
+      syncFails=Math.min(8,(syncFails||0)+1);if(document.visibilityState==='visible')scheduleSync(Math.min(60000,8000*syncFails))}
   }finally{syncing=false}
 }
 async function uploadFiles(){
@@ -1179,9 +1182,10 @@ addEventListener('resize',stickyTop);
 async function followLoop(F){
   let first=true;
   while(FOLLOW===F){
-    try{const r=await fetch(API+'/api/s/'+F.sid+'/live?v='+F.v,{cache:'no-store'});const st=await r.json();
+    try{const t0=Date.now();const r=await fetch(API+'/api/s/'+F.sid+'/live?v='+F.v,{cache:'no-store'});const st=await r.json();
       if(FOLLOW!==F)return;
-      if(!st.on){if(first)toast(T('noLeader'));F.v=st.v||F.v;await new Promise(r=>setTimeout(r,15000));first=false;continue}
+      /* nobody leads yet: the team server keeps the request waiting and answers the moment someone does (an older server answers at once: ask again in 15 s) */
+      if(!st.on){if(first)toast(T('noLeader'));F.v=st.v||F.v;if(Date.now()-t0<1500)await new Promise(r=>setTimeout(r,15000));first=false;continue}
       first=false;
       if(st.v!==F.v){F.v=st.v;F.sec=st.sec;
         /* "song" is the song's id, or the sermon slides' id when they are on the TV */
@@ -1633,7 +1637,7 @@ async function viewTeam(v){
     <p class="soft" id="syt"></p><p class="soft">${T('teamId')}: <code>${esc(w.team.id)}</code></p>
     ${canAdmin()?`<label>${T('teamName')}<input id="tn" value="${esc(w.name||'')}" maxlength="80"></label>`:''}</section>
   ${canAdmin()?`<section class="card"><h3>🔐 ${T('linksT')}</h3><p class="soft">${T('linksP')}</p><div id="keys"><p class="soft">…</p></div></section>`:''}
-  <section class="card"><h3>📺 ${T('presT')}</h3><p class="soft">${T('presP')}</p><div class="linkbox"><input readonly value="${SITE}/presenter/#join=${esc(w.team.id+'.'+w.team.key)}"><button class="btn" data-act="copyurl" data-u="${SITE}/presenter/#join=${esc(w.team.id+'.'+w.team.key)}">${T('copy')}</button></div>
+  <section class="card"><h3>📺 ${T('presT')}</h3><p class="soft">${T('presP')}</p><div class="linkbox" id="presLink"><input readonly value="${ROLE()==='admin'?'…':SITE+'/presenter/#join='+esc(w.team.id+'.'+w.team.key)}"><button class="btn" data-act="copyurl" data-u="${ROLE()==='admin'?'':SITE+'/presenter/#join='+esc(w.team.id+'.'+w.team.key)}">${T('copy')}</button></div>
     <div class="row"><a class="btn ghost" href="/presenter/#team=${esc(w.team.id)}" target="awitan-presenter">${T('presOpen')} ↗</a></div></section>
   ${canSongs()?`<section class="card"><h3>${T('bookT')}</h3><p class="soft">${T('bookP')}</p><div id="book"></div></section>`:''}
   <section class="card"><h3>${T('setLinks')}</h3><ul class="pick" id="shl"><li class="soft">…</li></ul></section>
@@ -1661,7 +1665,14 @@ async function viewTeam(v){
       +`<form class="row" id="gadd"><input name="g" required maxlength="60" placeholder="${esc(T('groupNameP'))}" aria-label="${esc(T('groupName'))}"><button class="btn sm">+ ${T('addGroup')}</button></form>`;
     $('#gadd').onsubmit=async e=>{e.preventDefault();const name=e.target.g.value.trim();if(!name)return;const gid=uid(10);D.groups[gid]={id:gid,name,updated:now()};touch('grp',gid);await persistNow();
       try{await sync();const r=await api('/api/t/'+w.team.id+'/keys',{method:'POST',body:{role:'group',grp:gid}});KEYS.push(r)}catch(err){toast(T('syncErr'))}drawKeys()}};
-  const loadKeys=async()=>{if(!$('#keys'))return;try{KEYS=(await api('/api/t/'+w.team.id+'/keys')).keys||[]}catch(e){KEYS=[];if(e.code===403||e.code===404){$('#keys').innerHTML=`<p class="soft">${T('keysOld')}</p>`;return}}drawKeys()};
+  /* the Presenter link an editor hands out carries the worship team key, never the editor key */
+  const presLink=key=>{const b=$('#presLink');if(!b)return;const u=SITE+'/presenter/#join='+w.team.id+'.'+key;const i=b.querySelector('input');i.value=u;i.setAttribute('value',u);b.querySelector('button').dataset.u=u};
+  const loadKeys=async()=>{if(!$('#keys')){if(ROLE()==='admin')presLink(w.team.key);return}
+    try{KEYS=(await api('/api/t/'+w.team.id+'/keys')).keys||[]}catch(e){KEYS=[];presLink(w.team.key);if(e.code===403||e.code===404){$('#keys').innerHTML=`<p class="soft">${T('keysOld')}</p>`;return}}
+    if(ROLE()==='admin'){let k=KEYS.find(x=>x.role==='team');
+      if(!k){try{k=await api('/api/t/'+w.team.id+'/keys',{method:'POST',body:{role:'team',grp:''}});KEYS.push(k)}catch(e){}}
+      presLink(k?k.key:w.team.key)}
+    drawKeys()};
   loadKeys();
   const loadShares=async()=>{try{const r=await api('/api/t/'+w.team.id+'/shares');if(!$('#shl'))return;/* the page changed meanwhile */
       const book=r.shares.find(s=>s.kind==='book');
@@ -1754,6 +1765,18 @@ $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeModal()});
 window.addEventListener('online',()=>scheduleSync(500));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleSync(300);else persistNow()});
 setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
+/* While Awitan is on screen, the team server answers the moment anything in the team changes, and this phone syncs at once
+   (other phones used to wait up to a minute). An older team server without /wait: the once-a-minute sync above still runs. */
+let watchTok=0,watchOK=true;
+async function watch(){const tok=++watchTok;const again=ms=>setTimeout(()=>{if(tok===watchTok)watch()},ms);const w=wsMeta();
+  if(!watchOK)return;
+  if(!w||!w.team||document.visibilityState!=='visible'||!navigator.onLine||!D||D._ws!==CUR||!D.cursor){again(4000);return}
+  const c0=D.cursor,t0=Date.now();
+  try{const r=await api('/api/t/'+w.team.id+'/wait?since='+c0);if(tok!==watchTok)return;
+    if(r.changed){if(Date.now()-t0<400)await new Promise(r=>setTimeout(r,600));await sync();again(D&&D.cursor===c0?5000:200)}else again(200)}
+  catch(e){if(tok!==watchTok)return;if(/HTTP 40[45]|not found/i.test(e.message||''))watchOK=false;else again(8000)}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')watch()});
+setTimeout(watch,2500);
 (async function start(){
   const H0=location.hash;
   applyTheme();

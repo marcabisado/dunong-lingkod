@@ -1,6 +1,6 @@
 /* Awitan Presenter offline support (Dunong Agapay).
    Bump VERSION when anything in FILES changes. Pages and scripts are fetched fresh when the internet answers within 4 seconds. */
-const VERSION='2026-12-07qa1';
+const VERSION='2026-12-07sp1';
 const CORE='presenter-core-'+VERSION,BIB='ss-bibles-v1';
 const FILES=['/presenter/icon.svg','/presenter/icon-192.png','/presenter/icon-512.png','/presenter/awitan-presenter-icon-192.png','/presenter/awitan-presenter-icon-512.png','/presenter/apple-touch-icon.png','/presenter/','/presenter/screen/','/presenter/app.js','/presenter/screen.js','/songs/core.js','/sermon-slides/render.js','/presenter/manifest.webmanifest','/sermon-slides/lib/pdf.min.js','/sermon-slides/lib/pdf.worker.min.js',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',

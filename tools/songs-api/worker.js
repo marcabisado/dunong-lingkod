@@ -5,6 +5,7 @@
    Routes (all under /api):
      POST   /api/teams                      {name}            -> {id, key}      make a team
      POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info, sermon decks
+     GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 22 s until anything in the team changes
      GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Pangaral)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
      GET    /api/t/:id/keys                                   -> {keys}         editor: the worship team link and small group links
@@ -282,7 +283,8 @@ export default {
         const sid = p[2], since = +url.searchParams.get('v') || 0;
         if (!/^[A-Za-z0-9]{4,20}$/.test(sid)) return fail(req, 'bad link');
         let st = await liveState(db, sid);
-        for (let i = 0; i < 12 && st.v <= since && st.on !== false; i++) { await sleep(2000); st = await liveState(db, sid); }
+        /* also waits while nobody leads, so phones opened early start following the moment the leader does */
+        for (let i = 0; i < 24 && st.v <= since; i++) { await sleep(1000); st = await liveState(db, sid); }
         return json(req, st, 200, { 'Cache-Control': 'no-store' });
       }
 
@@ -404,6 +406,18 @@ export default {
         }
 
         /* lineups only, so Pangaral can add a sermon to one without pulling every song */
+        /* wait until anything in the team changes (long poll, checks every second): devices sync the moment it answers,
+           instead of asking every few seconds */
+        if (p[3] === 'wait' && req.method === 'GET') {
+          const since = Math.max(0, +url.searchParams.get('since') || 0);
+          let hit = null;
+          for (let i = 0; i < 22; i++) {
+            hit = await db.prepare('SELECT seq FROM items WHERE team = ? AND seq > ? LIMIT 1').bind(id, since).first();
+            if (hit) break; await sleep(1000);
+          }
+          return json(req, { changed: !!hit }, 200, { 'Cache-Control': 'no-store' });
+        }
+
         if (p[3] === 'sets' && req.method === 'GET') {
           const rs = await db.prepare("SELECT id, data, updated FROM items WHERE team = ? AND kind = 'set' AND deleted = 0").bind(id).all();
           const sets = rs.results.map(r => ({ id: r.id, data: r.data ? JSON.parse(r.data) : {}, updated: r.updated }))

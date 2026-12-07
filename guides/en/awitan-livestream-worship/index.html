@@ -61,7 +61,7 @@ ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment
 .hero .lsw{font-size:14px;color:#2b2414}.hero .lsw b{font-weight:700}.hero .lsw a{font-weight:600}@media(prefers-color-scheme:dark){.hero .lsw{color:#f4eee0}}
 .ui{display:inline-block;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:600;font-size:.92em}
 </style>
-<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
+<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('agapay-lang',a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}})</script><!--/lan-->
 </head>
 <body>
 <header class="hero">
@@ -104,28 +104,12 @@ ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment
 <h2 id="obs">Option 3: lyrics over the camera (OBS, vMix, Streamlabs)</h2>
 <p class="tip">Full guide, including two computers, internet, videos and the look: <a href="/guides/en/obs-lyrics-overlay/">Lyrics over the camera in OBS</a>.</p>
 <p>This is what a professional livestream looks like: viewers see the worship team on camera, with the lyrics, Bible verses and sermon points low on the screen. It stays in step with the church TV, because one <a href="/presenter/">Awitan Presenter</a> runs both. Only the words go to the livestream; pictures, videos and the countdown stay on the TV.</p>
-<h3>Way A: OBS browser source (see-through, best)</h3>
 <ol class="steps">
-<li>In Awitan Presenter (using a team library), click <span class="ui">🎥 Livestream</span> and copy the link.</li>
-<li>In OBS, click <span class="ui">+</span> under Sources and choose <span class="ui">Browser</span>. Paste the link as the URL, set Width <b>1920</b> and Height <b>1080</b>, and click OK.</li>
-<li>Put the browser source above your camera source. That's it. When the operator clicks a slide in the Presenter, it shows on the TV and in the livestream.</li>
+<li>In Awitan Presenter, click <span class="ui">🎥 Livestream</span> and copy the link.</li>
+<li>In OBS, add <span class="ui">+</span> › <span class="ui">Browser</span>, paste the link, and set it to 1920 × 1080.</li>
+<li>Put it above the camera. Every slide the operator clicks shows on the TV and in the livestream.</li>
 </ol>
-<p class="note">It works on the same laptop or on a separate streaming computer, because the words travel over the internet. They arrive about 1 second after the TV, but livestreams usually run 5 to 30 seconds behind, so nobody notices.</p>
-<h3>Way B: window capture (works offline, no team needed)</h3>
-<ol class="steps">
-<li>In the Presenter, click <span class="ui">🎥 Livestream</span> › <span class="ui">Open livestream window</span>. A green window opens.</li>
-<li>In OBS, add <span class="ui">+</span> › <span class="ui">Window Capture</span> and pick <b>Awitan Presenter · Livestream</b>.</li>
-<li>Right-click the source › <span class="ui">Filters</span> › add <span class="ui">Chroma Key</span> (green). The green disappears and only the words stay.</li>
-</ol>
-<h3>The look of the words on the livestream</h3>
-<p>The livestream has its own look, separate from the church TV. So the TV can show big words in the middle while the camera gets small words at the bottom. The 🎥 Livestream window shows a preview over a camera picture as you adjust:</p>
-<ul>
-<li><b>Font, size and color</b>, bold, shadow, outline and ALL CAPS.</li>
-<li><b>Lines on screen:</b> the same as each TV slide, <b>two lines</b>, or <b>one line</b>. The slide's lines are joined together, so the operator does not have to click more often. For one line, set lines per slide to 2 in 🎨 Look so the letters don't get too small.</li>
-<li><b>Place:</b> bottom or top, and how far from the edge of the screen.</li>
-<li><b>Behind the words:</b> a band across the screen, a box around the words, or nothing (shadow only), and how dark.</li>
-</ul>
-<div class="tip">When you press Black or hide the words, they leave the livestream too. Song credits and the verse label stay off the livestream.</div>
+<p class="note">No internet, or no team? There is also a green window for window capture. The full guide covers that, the look of the words, two computers and videos.</p>
 
 <h2 id="delay">About stream delay</h2>
 <p>On Facebook Live and YouTube Live, viewers usually see the video several seconds late. The lyrics follow the leader right away, so they can run slightly ahead of what viewers hear. If that confuses a viewer, they can tap <span class="ui">Stop following</span> and scroll on their own. Zoom and Meet have almost no delay.</p>

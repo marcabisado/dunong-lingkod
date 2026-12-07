@@ -74,7 +74,7 @@ page('church-tv-lyrics',
 <li>Dumating nang 30 minuto bago ang service para i-set up at i-test ang TV.</li>
 <li>Ipakita ang <b>countdown</b> (tab na More) habang naghihintay ang congregation, o ang <b>logo screen</b> (<span class="ui">L</span>).</li>
 <li>Kung may PowerPoint ang pastor, i-save ito bilang PDF at idagdag sa tab na <b>Media</b> bago ang service, kasama ang videos at photos. Nasa laptop na sila at gumagana kahit walang internet.</li>
-<li>I-click ang bawat kanta sa lineup at silipin ang slides. Kung may typo, sabihin sa song leader na ayusin sa Awitan. Lalabas ang pagbabago sa Presenter sa loob ng ilang segundo.</li>
+<li>I-click ang bawat kanta sa lineup at silipin ang slides. Kung may typo, i-click ang <span class="ui">Ayusin ang slides</span> at i-type sa ibabaw ng maling salita. Naka-save ito para sa buong team.</li>
 <li>Patayin ang notifications ng laptop (Windows: Focus o Do not disturb; Mac: Focus). Isaksak ang charger, at itakda na hindi mag-sleep ang laptop habang nakasaksak.</li>
 <li>Kung may singers sa harap na hindi nakakakita ng TV, buksan ang <span class="ui">🎤 Stage screen</span> sa pangalawang TV o sa tablet sa harap nila.</li>
 </ul>
@@ -107,7 +107,7 @@ page('church-tv-lyrics',
 <li>Tamang song library at lineup ngayong araw</li>
 <li>TV screen bukas at naka-full screen</li>
 <li>Notifications at sleep naka-off</li>
-<li>Bawat kanta nasilip na, at typos naipaalam sa song leader</li>
+<li>Bawat kanta nasilip na, at naayos ang typos</li>
 <li>Countdown o logo screen bago ang service</li>
 </ul>''',
  [('Kailangan bang i-install ang Awitan Presenter?','Hindi. Bubuksan lang ito sa Chrome o Edge. Puwede itong i-install bilang app mula sa browser para bumukas na parang program, kahit walang internet. Tingnan ang <a href="/guides/install-apps/#computer">Paano i-install ang apps</a>.'),
@@ -172,7 +172,7 @@ page('church-tv-lyrics',
 <li>Arrive 30 minutes before the service to set up and test the TV.</li>
 <li>Show a <b>countdown</b> (More tab) while people arrive, or the <b>logo screen</b> (<span class="ui">L</span>).</li>
 <li>If the pastor has a PowerPoint, save it as PDF and add it in the <b>Media</b> tab before the service, with any videos and photos. They are kept on the laptop and work without internet.</li>
-<li>Click through every song in the lineup. If you see a typo, tell the song leader to fix it in Awitan. The fix shows up in the Presenter within seconds.</li>
+<li>Click through every song in the lineup. If you see a typo, click <span class="ui">Edit slides</span> and type over the wrong word. It is saved for the whole team.</li>
 <li>Turn off the laptop's notifications (Windows: Focus or Do not disturb; Mac: Focus). Plug in the charger and set the laptop not to sleep while plugged in.</li>
 <li>If singers in front cannot see the TV, open the <span class="ui">🎤 Stage screen</span> on a second TV or a tablet in front of them.</li>
 </ul>
@@ -205,7 +205,7 @@ page('church-tv-lyrics',
 <li>The right song library and today's lineup</li>
 <li>TV screen open and full screen</li>
 <li>Notifications and sleep turned off</li>
-<li>Every song checked, typos reported to the song leader</li>
+<li>Every song checked, typos fixed</li>
 <li>Countdown or logo screen before the service</li>
 </ul>''',
  [('Do I need to install Awitan Presenter?','No. Open it in Chrome or Edge. You can install it as an app from the browser so it opens like a program, even without internet. See <a href="/guides/en/install-apps/#computer">How to install the apps</a>.'),
@@ -241,7 +241,7 @@ page('awitan-presenter',
 <table class="tbl"><tr><th></th><th>Song leader (Awitan)</th><th>Media volunteer (Presenter)</th></tr>
 <tr><td>Pumili at mag-ayos ng songs</td><td>✓</td><td></td></tr>
 <tr><td>Gumawa ng lineup at pumili ng key</td><td>✓</td><td></td></tr>
-<tr><td>Ayusin ang typo sa lyrics</td><td>✓</td><td>Sasabihan ang song leader</td></tr>
+<tr><td>Ayusin ang typo sa lyrics</td><td>✓</td><td>✓ sa Ayusin ang slides</td></tr>
 <tr><td>Itsura ng TV: font, background, logo</td><td></td><td>✓</td></tr>
 <tr><td>Bible verses, announcements, countdown</td><td></td><td>✓</td></tr>
 <tr><td>Ilipat ang slides habang kumakanta</td><td></td><td>✓</td></tr></table>
@@ -252,7 +252,7 @@ page('awitan-presenter',
 <li>Ang media volunteer: buksan ang link sa laptop na nakakabit sa TV, gamit ang Chrome o Edge. Kusang mapupunta ang team library sa Presenter.</li>
 <li>Kung iisang laptop ang gamit ng song leader at ng media, hindi na kailangan ng link. Sa lineup sa Awitan, i-click lang ang <span class="ui">📺 TV</span>.</li>
 </ol>
-<div class="tip">Parang team link din ang Presenter link: kaya nitong buksan ang songs ng team. Sa media volunteer lang ito ipadala, hindi sa public group.</div>
+<div class="tip">Worship team link ang dala ng Presenter link: kaya nitong ipakita at ayusin ang lineups, pero hindi nito mababago ang team o ang links nito. Sa media volunteer lang ito ipadala, hindi sa public group.</div>
 <p>Para sa pagkabit ng HDMI, pag-Extend ng display at full screen, basahin ang <a href="/guides/church-tv-lyrics/">Paano ilabas ang lyrics sa TV o projector ng church</a>.</p>
 
 <h2 id="linggo">Isang Linggo, hakbang-hakbang</h2>
@@ -319,7 +319,7 @@ page('awitan-presenter',
 <table class="tbl"><tr><th></th><th>Song leader (Awitan)</th><th>Media volunteer (Presenter)</th></tr>
 <tr><td>Choose and edit songs</td><td>✓</td><td></td></tr>
 <tr><td>Make the lineup and choose keys</td><td>✓</td><td></td></tr>
-<tr><td>Fix a typo in the lyrics</td><td>✓</td><td>Tells the song leader</td></tr>
+<tr><td>Fix a typo in the lyrics</td><td>✓</td><td>✓ in Edit slides</td></tr>
 <tr><td>TV look: font, background, logo</td><td></td><td>✓</td></tr>
 <tr><td>Bible verses, announcements, countdown</td><td></td><td>✓</td></tr>
 <tr><td>Move the slides while singing</td><td></td><td>✓</td></tr></table>
@@ -330,7 +330,7 @@ page('awitan-presenter',
 <li>The media volunteer: open the link on the laptop connected to the TV, in Chrome or Edge. The team library is added to the Presenter by itself.</li>
 <li>If the song leader and the media use the same laptop, no link is needed. In the Awitan lineup, just click <span class="ui">📺 TV</span>.</li>
 </ol>
-<div class="tip">The Presenter link works like a team link: it opens the team's songs. Send it only to the media volunteer, never to a public group.</div>
+<div class="tip">The Presenter link carries the worship team link: it can show and fix lineups, but cannot change the team or its links. Send it only to the media volunteer, never to a public group.</div>
 <p>For the HDMI cable, extending the display and full screen, read <a href="/guides/en/church-tv-lyrics/">How to put lyrics on the church TV or projector</a>.</p>
 
 <h2 id="sunday">One Sunday, step by step</h2>

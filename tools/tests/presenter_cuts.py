@@ -23,7 +23,12 @@ api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [
 with sync_playwright() as pw:
     br = pw.chromium.launch(**({'executable_path': CHROME} if CHROME else {}))
     c = br.new_context(viewport={'width': 1440, 'height': 900})
-    c.route('https://songs-api.marc-abisado.workers.dev/**', lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.marc-abisado.workers.dev', B))))
+    def relay(r):  # a waiting request can outlive its page: never let that crash a step
+        try: r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.marc-abisado.workers.dev', B), timeout=40000))
+        except Exception:
+            try: r.abort()
+            except Exception: pass
+    c.route('https://songs-api.marc-abisado.workers.dev/**', relay)
     M = c.new_page(); M.on('pageerror', lambda e: ERRS.append('OP ' + str(e)))
     M.goto(B + f"/presenter/#join={t['id']}.{t['key']}"); M.wait_for_timeout(2500)
     if M.locator('#hOk').count(): M.click('#hOk')
@@ -181,7 +186,7 @@ with sync_playwright() as pw:
         api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [{'kind': 'grp', 'id': 'g1', 'data': {'name': 'Cell'}, 'updated': now2}]})
         gk = api(f"/api/t/{t['id']}/keys", t['key'], {'role': 'group', 'grp': 'g1'})['key']
         c2 = br.new_context(viewport={'width': 1440, 'height': 900})
-        c2.route('https://songs-api.marc-abisado.workers.dev/**', lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace('https://songs-api.marc-abisado.workers.dev', B))))
+        c2.route('https://songs-api.marc-abisado.workers.dev/**', relay)
         G = c2.new_page(); G.on('pageerror', lambda e: ERRS.append('G ' + str(e)))
         G.goto(B + f"/presenter/#join={t['id']}.{gk}"); G.wait_for_timeout(3000)
         if G.locator('#hOk').count(): G.click('#hOk')

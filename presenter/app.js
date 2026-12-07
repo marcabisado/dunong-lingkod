@@ -164,7 +164,7 @@ async function api(path,opt={}){
   const h={'Content-Type':'application/json'};if(SRC&&SRC.key)h.Authorization='Bearer '+SRC.key;
   const r=await fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store',keepalive:!!opt.keepalive});
   if(r.status===401){const e=new Error('badkey');e.code=401;throw e}
-  if(!r.ok){let m='HTTP '+r.status;try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}
+  if(!r.ok){let m='HTTP '+r.status;try{m=(await r.json()).error||m}catch(e){}const e=new Error(m);e.status=r.status;throw e}
   return r.json();
 }
 function setSync(s){syncState=s;const el=$('#sync');const map={ok:['',T('synced',ago(D.synced))],busy:['busy',T('syncing')],off:['off',T('offline')],err:['err',T('syncErr')],bad:['err',T('badLink')]};
@@ -208,8 +208,16 @@ function applyAll(nd){
   D.songs=nd.songs||{};D.sets=nd.sets||{};D.groups=nd.groups||{};
   if(changed.songs.size||changed.sets.size)onChanged(changed);
 }
-function loop(){clearTimeout(syncT);const vis=document.visibilityState==='visible'||TVW&&!TVW.closed;
-  const ms=fails?Math.min(30000,4000*fails):(SRC&&SRC.local?2000:(vis?3000:15000));
+/* With a team: ask the server to answer the moment anything changes (one waiting request instead of asking every 3 s),
+   then pull at once. An older team server without /wait, or any error: fall back to asking every few seconds. */
+let waitOK=true,waitTok=0;
+function loop(){clearTimeout(syncT);const tok=++waitTok;const vis=document.visibilityState==='visible'||TVW&&!TVW.closed;
+  if(waitOK&&!fails&&vis&&SRC&&!SRC.local&&navigator.onLine&&D.synced){const S0=SRC,t0=Date.now();
+    api('/api/t/'+S0.id+'/wait?since='+(D.cursor||0)).then(async()=>{if(tok!==waitTok||SRC!==S0)return;
+        if(Date.now()-t0<400)await new Promise(r=>setTimeout(r,600));if(tok!==waitTok)return;await pull();if(tok===waitTok)loop()},
+      e=>{if(tok!==waitTok||SRC!==S0)return;if(e.status===404||e.status===405)waitOK=false;syncT=setTimeout(async()=>{await pull();loop()},3000)});
+    return}
+  const ms=fails?Math.min(12000,3000*fails):(SRC&&SRC.local?2000:(vis?3000:15000));
   syncT=setTimeout(async()=>{await pull();loop()},ms)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull().then(loop)}});
 addEventListener('storage',e=>{if(e.key==='ss-decks'){const ids=new Set(Object.keys(localDecks()));onChanged({songs:new Set(),sets:new Set(),decks:ids});if(TAB==='more')drawLeft()}});

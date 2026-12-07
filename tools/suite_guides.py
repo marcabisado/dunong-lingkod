@@ -80,7 +80,7 @@ INTRO_EN=f'''
 <li><b>Invite the worship team.</b> In the {U("Team")} tab, open {U("Team links")} and send the <b>worship team link</b> to your singers and musicians, and a <b>small group link</b> to each cell group’s song leader.</li>
 <li><b>Make Sunday’s lineup.</b> In {U("Lineups")}, tap {U("New lineup")}, set the date and add the songs with their keys.</li>
 <li><b>Connect the church laptop.</b> In the Team tab, copy the link under <i>Lyrics on the church TV</i> and open it on the laptop connected to the TV. Awitan Presenter opens with your team’s songs and lineups.</li>
-<li><b>Connect the pastor.</b> On the device where the pastor makes the slides, open the team link in Awitan once. Then, in <a href="/sermon-slides/">Pangaral</a>, upload the sermon, tap {U("Send to Awitan Presenter")} and pick Sunday’s lineup.</li>
+<li><b>Connect the pastor.</b> In <a href="/sermon-slides/">Pangaral</a>, upload the sermon and tap {U("Send to Awitan Presenter")}. The first time on that device, paste the worship team link there. Then pick Sunday’s lineup.</li>
 <li><b>Send the lineup to the church.</b> In Awitan, tap {U("Send to group")}, or in the Presenter click 📱 <b>Phones</b> to show a QR code on the TV. Members open it with no app and no sign-up.</li>
 </ol>
 <p class="tip">Already made a team? Don’t make a second one on another device. Open the same team link there instead, so everyone stays in one library.</p>
@@ -134,7 +134,7 @@ INTRO_FIL=f'''
 <li><b>Pasalihin ang worship team.</b> Sa tab na {U("Team")}, buksan ang {U("Team links")} at ipadala ang <b>worship team link</b> sa singers at musicians, at ang <b>small group link</b> sa song leader ng bawat cell group.</li>
 <li><b>Gawin ang lineup sa Linggo.</b> Sa {U("Lineups")}, i-tap ang {U("Bagong lineup")}, ilagay ang petsa at idagdag ang songs kasama ang keys.</li>
 <li><b>Ikabit ang laptop ng church.</b> Sa Team tab, kopyahin ang link sa ilalim ng <i>Lyrics sa TV ng church</i> at buksan ito sa laptop na nakakabit sa TV. Bubukas ang Awitan Presenter dala ang songs at lineups ng team.</li>
-<li><b>Ikabit ang pastor.</b> Sa device na gagawan ng pastor ng slides, buksan nang isang beses ang team link sa Awitan. Pagkatapos, sa <a href="/sermon-slides/">Pangaral</a>, i-upload ang sermon, i-tap ang {U("Ipadala sa Awitan Presenter")} at piliin ang lineup sa Linggo.</li>
+<li><b>Ikabit ang pastor.</b> Sa <a href="/sermon-slides/">Pangaral</a>, i-upload ang sermon at i-tap ang {U("Ipadala sa Awitan Presenter")}. Sa unang beses sa device na iyon, i-paste doon ang worship team link. Tapos piliin ang lineup sa Linggo.</li>
 <li><b>Ipadala ang lineup sa church.</b> Sa Awitan, i-tap ang {U("Ipadala sa grupo")}, o sa Presenter i-click ang 📱 <b>Phones</b> para ilabas ang QR code sa TV. Mabubuksan ito ng members nang walang app at walang sign-up.</li>
 </ol>
 <p class="tip">May team na kayo? Huwag nang gumawa ng pangalawa sa ibang device. Buksan na lang doon ang parehong team link, para iisang library lang ang gamit ng lahat.</p>
@@ -191,6 +191,7 @@ NEW_EN=f'''
 <li>🎥 <b>Lyrics on the livestream.</b> Awitan Presenter puts the words over the camera in OBS, vMix or Streamlabs, in step with the church TV. See <a href="/guides/en/obs-lyrics-overlay/">Lyrics over the camera in OBS</a>.</li>
 <li>🌐 <b>The whole Dunong Agapay site in Tagalog,</b> with one English / Tagalog toggle that every page and app remembers.</li>
 <li>📲 <b>Install icons fixed:</b> each app shows its own icon when the phone offers to install it. Links shared on Messenger and Facebook show an Awitan or Presenter picture instead of the Certificate Maker’s.</li>
+<li>⚡ <b>Faster sync.</b> A change saved in one app reaches the TV and the other phones in 1 to 2 seconds (other phones used to take up to a minute). Phones that opened the lineup link early start following the moment the operator begins.</li>
 <li>📘 <b>New guides:</b> <a href="/guides/en/which-app/">Which app does what?</a>, <a href="/guides/en/install-apps/">How to install the apps</a> (including links from Messenger), <a href="/guides/en/obs-lyrics-overlay/">Lyrics over the camera in OBS</a>, and “What makes it different” in <a href="/guides/en/worship-service-suite/#why">Start here</a>.</li>
 <li>💬 <b>Report a problem or share an idea</b> from every app, on Facebook or by email.</li>
 </ul>
@@ -219,6 +220,10 @@ NEW_EN=f'''
 <ul>
 <li><b>Join a team by pasting the team link</b> right in “Send to Awitan Presenter”. This is needed for Pangaral installed on an iPhone, which keeps its own storage.</li>
 <li>A link to install help next to the Install button.</li>
+</ul>
+<h3>Team links</h3>
+<ul>
+<li><b>The Presenter link in Awitan › Team is now safe to hand to media volunteers:</b> it carries the worship team link, even when copied from the editor’s phone.</li>
 </ul>
 <h2 id="v1-0">Version 1.0 · December 6, 2026</h2>
 <p>The first release of the suite.</p>
@@ -269,6 +274,7 @@ NEW_FIL=f'''
 <li>🎥 <b>Lyrics sa livestream.</b> Inilalagay ng Awitan Presenter ang words sa ibabaw ng camera sa OBS, vMix o Streamlabs, kasabay ng TV ng church. Tingnan ang <a href="/guides/obs-lyrics-overlay/">Lyrics sa ibabaw ng camera sa OBS</a>.</li>
 <li>🌐 <b>Tagalog na ang buong Dunong Agapay site,</b> may iisang English / Tagalog toggle na natatandaan ng bawat page at app.</li>
 <li>📲 <b>Naayos ang install icons:</b> sariling icon na ng bawat app ang lumalabas kapag nag-alok ang phone na i-install ito. Larawan ng Awitan o Presenter na ang lumalabas sa links na shini-share sa Messenger at Facebook, hindi na ang sa Certificate Maker.</li>
+<li>⚡ <b>Mas mabilis na sync.</b> Dumarating sa TV at sa ibang phones sa loob ng 1 hanggang 2 segundo ang change na na-save sa isang app (dati, umaabot ng isang minuto sa ibang phones). Agad sumusunod ang phones na maagang nagbukas ng lineup link pagsimula ng operator.</li>
 <li>📘 <b>Bagong gabay:</b> <a href="/guides/which-app/">Aling app ang gagamitin?</a>, <a href="/guides/install-apps/">Paano i-install ang apps</a> (kasama ang links mula sa Messenger), <a href="/guides/obs-lyrics-overlay/">Lyrics sa ibabaw ng camera sa OBS</a>, at “Bakit iba ito” sa <a href="/guides/worship-service-suite/#bakit">Simulan dito</a>.</li>
 <li>💬 <b>Mag-report ng problema o magbahagi ng idea</b> mula sa bawat app, sa Facebook o email.</li>
 </ul>
@@ -297,6 +303,10 @@ NEW_FIL=f'''
 <ul>
 <li><b>Sumali sa team sa pag-paste ng team link</b> mismo sa “Ipadala sa Awitan Presenter”. Kailangan ito sa Pangaral na naka-install sa iPhone, na may sariling storage.</li>
 <li>Link sa tulong sa pag-install katabi ng Install button.</li>
+</ul>
+<h3>Team links</h3>
+<ul>
+<li><b>Ligtas nang ibigay sa media volunteers ang Presenter link sa Awitan › Team:</b> worship team link ang dala nito, kahit kinopya sa phone ng editor.</li>
 </ul>
 <h2 id="v1-0">Version 1.0 · December 6, 2026</h2>
 <p>Ang unang release ng suite.</p>
@@ -363,7 +373,7 @@ WA=[
   ('Free, no sign-up, no password','Libre, walang sign-up, walang password','✅','✅','✅'),
   ('Make the church’s team','Gumawa ng team ng church','✅','❌','❌'),
   ('Make, renew or turn off team links','Gumawa, mag-renew o mag-off ng team links','✅','❌','❌'),
-  ('Join a team with a team link','Sumali sa team gamit ang team link','✅','✅',('✅','open the link in Awitan once on that device','buksan muna ang link sa Awitan sa device na iyon')),
+  ('Join a team with a team link','Sumali sa team gamit ang team link','✅','✅',('✅','paste it in Send to Awitan Presenter','i-paste sa Ipadala sa Awitan Presenter')),
   ('Works offline after the first visit','Gumagana offline pagkatapos ng unang bukas','✅','✅','✅'),
   ('Install like an app on phone or laptop','I-install na parang app sa phone o laptop','✅','✅','✅'),
   ('Tagalog and English','Tagalog at English','✅','✅','✅')]),
@@ -440,10 +450,10 @@ def wa_body(EN):
         for r in rows:o.append(f'<tr><td>{r[0] if EN else r[1]}</td><td>{cell(r[2])}</td><td>{cell(r[3])}</td><td>{cell(r[4])}</td></tr>')
         o.append('</tbody></table>')
     if EN:
-        o.append('<h2 id="people">Who opens which app</h2><table class="tbl"><tr><th>Person</th><th>Opens</th><th>Link to use</th></tr><tr><td>Song leader</td><td>Awitan</td><td>Worship team link (or the editor link if they set up the team)</td></tr><tr><td>Pastor</td><td>Pangaral</td><td>Worship team link, opened once in Awitan on that device</td></tr><tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Worship team link (+ Add team)</td></tr><tr><td>Musicians</td><td>Awitan</td><td>Worship team link</td></tr><tr><td>Cell group leader</td><td>Awitan (and the Presenter if there is a TV)</td><td>Small group link</td></tr><tr><td>Livestream operator</td><td>OBS or vMix</td><td>🎥 Livestream link from the Presenter (shows words only)</td></tr><tr><td>Members</td><td>No app</td><td>Lineup link or the QR code on the TV</td></tr></table>')
+        o.append('<h2 id="people">Who opens which app</h2><table class="tbl"><tr><th>Person</th><th>Opens</th><th>Link to use</th></tr><tr><td>Song leader</td><td>Awitan</td><td>Worship team link (or the editor link if they set up the team)</td></tr><tr><td>Pastor</td><td>Pangaral</td><td>Worship team link, pasted once in Pangaral</td></tr><tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Presenter link from Awitan › Team (it carries the worship team link)</td></tr><tr><td>Musicians</td><td>Awitan</td><td>Worship team link</td></tr><tr><td>Cell group leader</td><td>Awitan (and the Presenter if there is a TV)</td><td>Small group link</td></tr><tr><td>Livestream operator</td><td>OBS or vMix</td><td>🎥 Livestream link from the Presenter (shows words only)</td></tr><tr><td>Members</td><td>No app</td><td>Lineup link or the QR code on the TV</td></tr></table>')
         o.append('<p>New here? Read <a href="/guides/en/worship-service-suite/">Start here</a>, then see the suite in action in <a href="/guides/en/worship-workflows/">4 real-life workflows</a>.</p>')
     else:
-        o.append('<h2 id="sino">Sino ang nagbubukas ng aling app</h2><table class="tbl"><tr><th>Sino</th><th>Binubuksan</th><th>Link na gagamitin</th></tr><tr><td>Song leader</td><td>Awitan</td><td>Worship team link (o editor link kung siya ang nag-setup ng team)</td></tr><tr><td>Pastor</td><td>Pangaral</td><td>Worship team link, binuksan nang isang beses sa Awitan sa device na iyon</td></tr><tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Worship team link (+ Add team)</td></tr><tr><td>Musicians</td><td>Awitan</td><td>Worship team link</td></tr><tr><td>Cell group leader</td><td>Awitan (at Presenter kung may TV)</td><td>Small group link</td></tr><tr><td>Livestream operator</td><td>OBS o vMix</td><td>🎥 Livestream link mula sa Presenter (words lang ang ipinapakita)</td></tr><tr><td>Members</td><td>Walang app</td><td>Lineup link o QR code sa TV</td></tr></table>')
+        o.append('<h2 id="sino">Sino ang nagbubukas ng aling app</h2><table class="tbl"><tr><th>Sino</th><th>Binubuksan</th><th>Link na gagamitin</th></tr><tr><td>Song leader</td><td>Awitan</td><td>Worship team link (o editor link kung siya ang nag-setup ng team)</td></tr><tr><td>Pastor</td><td>Pangaral</td><td>Worship team link, i-paste nang isang beses sa Pangaral</td></tr><tr><td>Media volunteer</td><td>Awitan Presenter</td><td>Presenter link mula sa Awitan › Team (worship team link ang dala nito)</td></tr><tr><td>Musicians</td><td>Awitan</td><td>Worship team link</td></tr><tr><td>Cell group leader</td><td>Awitan (at Presenter kung may TV)</td><td>Small group link</td></tr><tr><td>Livestream operator</td><td>OBS o vMix</td><td>🎥 Livestream link mula sa Presenter (words lang ang ipinapakita)</td></tr><tr><td>Members</td><td>Walang app</td><td>Lineup link o QR code sa TV</td></tr></table>')
         o.append('<p>Bago ka rito? Basahin ang <a href="/guides/worship-service-suite/">Simulan dito</a>, tapos tingnan ang suite sa totoong buhay sa <a href="/guides/worship-workflows/">4 na workflow</a>.</p>')
     return '\n'.join(o)
 WA_FAQ_EN=[('Do we have to use all three apps?','No. Each app works on its own. Use the tables to see what you need: a cell group with phones only needs Awitan; a church that only wants verse slides can use Pangaral by itself.'),
@@ -584,7 +594,7 @@ IF_EN=[
   ('Can I install it from the Play Store or App Store?','No, and you do not need to. The apps install from the browser and are always the newest version.')]),
  ('Team and songs','fix-team',[
   ('After installing, my team or songs are missing.','On iPhone and iPad, the installed app has its own storage, separate from Safari: open the app and join with the team link again (see <a href="#iphone">iPhone or iPad</a>). If you first opened the team link inside Messenger, the team was saved only in Messenger: open the team link in Chrome or Safari. Ask your team’s editor for the link, or copy it from the Team tab on another device.'),
-  ('Pangaral says this device has not joined a worship team.','Paste the team link right there under “Or paste the team link here”, or open the team link in Awitan once on the same browser. On an installed iPhone app, pasting is the only way.'),
+  ('Pangaral says this device has not joined a worship team.','Paste the worship team link right there, under “Or paste the team link here”, and tap Join.'),
   ('I opened the team link and now there are two teams.','You made a new team instead of joining. In Awitan, use the team link from the person who made the first team, and remove the extra team from this device in Team › Remove or delete.')]),
  ('Offline, updates and screens','fix-other',[
   ('It does not work without internet.','Each app has to be opened once with internet on that device so it can save itself. After that it opens offline. Live updates between devices, phones following the leader and the OBS livestream link still need internet.'),
@@ -601,7 +611,7 @@ IF_FIL=[
   ('Puwede bang i-install mula sa Play Store o App Store?','Hindi, at hindi na kailangan. Sa browser ini-install ang apps at laging pinakabagong version ang gamit.')]),
  ('Team at songs','fix-team',[
   ('Pagkatapos mag-install, nawala ang team o songs ko.','Sa iPhone at iPad, may sariling storage ang naka-install na app, hiwalay sa Safari: buksan ang app at sumali ulit gamit ang team link (tingnan ang <a href="#iphone">iPhone o iPad</a>). Kung sa loob ng Messenger mo unang binuksan ang team link, sa Messenger lang na-save ang team: buksan ang team link sa Chrome o Safari. Hingin ang link sa editor ng team, o kopyahin ito sa Team tab ng ibang device.'),
-  ('Sinasabi ng Pangaral na hindi pa sumasali sa worship team ang device na ito.','I-paste ang team link doon mismo sa “O i-paste dito ang team link”, o buksan nang isang beses ang team link sa Awitan sa parehong browser. Sa naka-install na app sa iPhone, pag-paste lang ang paraan.'),
+  ('Sinasabi ng Pangaral na hindi pa sumasali sa worship team ang device na ito.','I-paste ang worship team link doon mismo, sa “O i-paste dito ang team link”, at i-tap ang Sumali.'),
   ('Binuksan ko ang team link at dalawa na ang team.','Gumawa ka ng bagong team sa halip na sumali. Sa Awitan, gamitin ang team link mula sa taong gumawa ng unang team, at alisin ang sobrang team sa device na ito sa Team › Alisin o burahin.')]),
  ('Offline, updates at screens','fix-other',[
   ('Hindi gumagana kapag walang internet.','Kailangang mabuksan nang isang beses habang may internet ang bawat app sa device na iyon para ma-save nito ang sarili. Pagkatapos, bubukas na ito offline. Kailangan pa rin ng internet ang live updates sa pagitan ng devices, ang pagsunod ng phones sa leader at ang OBS livestream link.'),
@@ -773,7 +783,7 @@ P_EN=[
   ('What do we need to use Awitan Presenter?','A laptop connected to the TV or projector with an HDMI cable, and Chrome, Edge or Safari. Nothing to install and no sign-up. On Windows press Win + P and choose Extend; on a Mac, don’t mirror the displays.'),
   ('Do we need Awitan to use the Presenter?','For songs, yes: the songs and lineups come from Awitan. Without songs, the Presenter still shows Bible verses, announcements, a countdown, a scrolling notice, pictures, videos and PDF slides.'),
   ('How do we connect the Presenter to our team?','In Awitan, open the Team tab and copy the link under “Lyrics on the church TV”, then open it on the church laptop. Or, in the Presenter, choose “+ Add a team library…” at the top left and paste the team link.'),
-  ('Which team link should the church laptop use? Can I share our Presenter link?','Use the worship team link: it can show and fix lineups but cannot change team settings or links. The “Presenter link” in Awitan carries the key of the device it was copied from, so if it came from the editor’s phone it is the editor link. Share it only with people you trust. Members get the lineup link or the QR code. See <a href="/guides/en/awitan-team-links/#three">the same links in all three apps</a>.'),
+  ('Which link should the church laptop use? Can I share our Presenter link?','Use the Presenter link from Awitan › Team, in the “Lyrics on the church TV” card. It carries the worship team link, even when copied from the editor’s phone: it can show and fix lineups and fix typos, but cannot change the team or its links. Send it only to your media volunteers, never to a public group. Members get the lineup link or the QR code. See <a href="/guides/en/awitan-team-links/#three">the same links in all three apps</a>.'),
   ('Can the media volunteer add a new song in the Presenter?','Not yet. Songs are added in Awitan and show up in the Presenter within seconds. In the Presenter you can search songs, show one that isn’t in the lineup, add, move or remove lineup items, and fix a typo in a song’s words (Edit slides).'),
   ('Can I use it without a team, on one laptop?','Yes. If the songs are in Awitan on that same laptop, choose “This laptop (Awitan)” at the top left. Live updates from other phones need a team.'),
   ('Does it work without internet?','Yes, once it was opened with internet on that laptop. The team’s songs are kept on the laptop, and media files are stored there too. Updates from the worship team come in when the internet is back.'),
@@ -802,7 +812,7 @@ P_FIL=[
   ('Ano ang kailangan para gamitin ang Awitan Presenter?','Laptop na nakakabit sa TV o projector gamit ang HDMI cable, at Chrome, Edge o Safari. Walang ii-install at walang sign-up. Sa Windows, pindutin ang Win + P at piliin ang Extend; sa Mac, huwag i-mirror ang displays.'),
   ('Kailangan ba ng Awitan para magamit ang Presenter?','Para sa songs, oo: galing sa Awitan ang songs at lineups. Kahit walang songs, kaya pa ring ilabas ng Presenter ang Bible verses, announcements, countdown, scrolling notice, pictures, videos at PDF slides.'),
   ('Paano ikakabit ang Presenter sa team namin?','Sa Awitan, buksan ang Team tab at kopyahin ang link sa ilalim ng “Lyrics sa TV ng church”, tapos buksan ito sa laptop ng church. O kaya, sa Presenter, piliin ang “+ Magdagdag ng team library…” sa kaliwang itaas at i-paste ang team link.'),
-  ('Aling team link ang gagamitin ng laptop ng church? Puwede ko bang i-share ang Presenter link namin?','Gamitin ang worship team link: kaya nitong ipakita at ayusin ang lineups pero hindi nito mababago ang team settings o links. Ang “Presenter link” sa Awitan ay may key ng device na kinopyahan, kaya kung galing ito sa phone ng editor, editor link ito. I-share lang sa mga pinagkakatiwalaan. Sa members, lineup link o QR code. Tingnan ang <a href="/guides/awitan-team-links/#tatlo">iisang links sa tatlong app</a>.'),
+  ('Aling link ang gagamitin ng laptop ng church? Puwede ko bang i-share ang Presenter link namin?','Gamitin ang Presenter link mula sa Awitan › Team, sa card na “Lyrics sa TV ng church”. Worship team link ang dala nito, kahit kinopya sa phone ng editor: kaya nitong ipakita at ayusin ang lineups at ayusin ang typos, pero hindi nito mababago ang team o ang links nito. Sa media volunteers lang ito ipadala, hindi sa public group. Sa members, lineup link o QR code. Tingnan ang <a href="/guides/awitan-team-links/#tatlo">iisang links sa tatlong app</a>.'),
   ('Puwede bang magdagdag ng bagong song ang media volunteer sa Presenter?','Hindi pa. Sa Awitan dinadagdag ang songs at lumalabas sa Presenter sa loob ng ilang segundo. Sa Presenter, puwedeng maghanap ng songs, magpakita ng song na wala sa lineup, magdagdag, maglipat o mag-alis sa lineup, at ayusin ang typo sa words ng song (Ayusin ang slides).'),
   ('Puwede ba itong gamitin nang walang team, sa iisang laptop?','Oo. Kung nasa Awitan sa parehong laptop ang songs, piliin ang “Ang laptop na ito (Awitan)” sa kaliwang itaas. Kailangan ng team para sa live updates mula sa ibang phones.'),
   ('Gumagana ba ito kahit walang internet?','Oo, basta nabuksan na ito nang may internet sa laptop na iyon. Nakatago sa laptop ang songs ng team, pati ang media files. Papasok ang updates ng worship team pagbalik ng internet.'),
@@ -858,8 +868,8 @@ G_EN=[
   ('Can I install Pangaral on my phone or laptop?','Yes, from the browser, with no app store: Install as an app in step 4, or Add to Home Screen in Safari. Open it in Chrome or Safari, not inside Messenger. See <a href="/guides/en/install-apps/">How to install the apps</a>.'),
  ]),
  ('With Awitan and Awitan Presenter','together',[
-  ('How do the slides get into the worship team’s lineup?','The device needs to be on your church’s Awitan team: open the team link in Awitan once on it. Then tap “Send to Awitan Presenter”, pick the team and the lineup, and tap “Send to the lineup”. The slides appear between the songs in Awitan and in the Presenter.'),
-  ('Pangaral says this device has not joined a worship team.','Paste the team link right below that message, under “Or paste the team link here”, and tap Join. You can also open the team link in Awitan once on the same browser. On Pangaral installed on an iPhone, pasting is the only way, because the installed app keeps its own storage.'),
+  ('How do the slides get into the worship team’s lineup?','Tap “Send to Awitan Presenter”, pick the team and the lineup, and tap “Send to the lineup”. The first time on a device, paste the worship team link in the box there. The slides appear between the songs in Awitan and in the Presenter.'),
+  ('Pangaral says this device has not joined a worship team.','Paste the worship team link right below that message, under “Or paste the team link here”, and tap Join. You only do this once per device.'),
   ('I fixed a typo after sending. Do I send again?','Yes. Sending again replaces the slides in the same place in the lineup, and the Presenter shows the new ones within seconds, even if they are on the TV.'),
   ('I started the slides on my laptop and fixed them on my phone. Will there be two sermons?','No, if you choose to replace. When the lineup already has sermon slides made on another device, Pangaral asks whether to replace them or add these as another sermon. A new sermon file, or tapping Clear, starts new slides, so last week’s slides are never changed by mistake.'),
   ('Can members read the verses on their phones?','Yes. In Awitan’s Start worship and in the lineup link, the sermon shows between the songs as easy-to-read text with the verse references. When “Phones follow the TV” is on in the Presenter’s 📱 Phones, the phones highlight the slide on the TV.'),
@@ -880,8 +890,8 @@ G_FIL=[
   ('Puwede bang i-install ang Pangaral sa phone o laptop ko?','Oo, mula sa browser, walang app store: I-install bilang app sa step 4, o Add to Home Screen sa Safari. Buksan ito sa Chrome o Safari, hindi sa loob ng Messenger. Tingnan ang <a href="/guides/install-apps/">Paano i-install ang apps</a>.'),
  ]),
  ('Kasama ang Awitan at Awitan Presenter','together',[
-  ('Paano papasok ang slides sa lineup ng worship team?','Kailangang kasali ang device sa team ng church ninyo sa Awitan: buksan nang isang beses dito ang team link sa Awitan. Pagkatapos, i-tap ang “Ipadala sa Awitan Presenter”, piliin ang team at lineup, at i-tap ang “Ipadala sa lineup”. Lalabas ang slides sa pagitan ng songs sa Awitan at sa Presenter.'),
-  ('Sinasabi ng Pangaral na hindi pa sumasali sa worship team ang device na ito.','I-paste ang team link sa ilalim mismo ng mensaheng iyon, sa “O i-paste dito ang team link”, at i-tap ang Sumali. Puwede ring buksan nang isang beses ang team link sa Awitan sa parehong browser. Sa Pangaral na naka-install sa iPhone, pag-paste lang ang paraan, dahil may sariling storage ang naka-install na app.'),
+  ('Paano papasok ang slides sa lineup ng worship team?','I-tap ang “Ipadala sa Awitan Presenter”, piliin ang team at lineup, at i-tap ang “Ipadala sa lineup”. Sa unang beses sa isang device, i-paste ang worship team link sa box doon. Lalabas ang slides sa pagitan ng songs sa Awitan at sa Presenter.'),
+  ('Sinasabi ng Pangaral na hindi pa sumasali sa worship team ang device na ito.','I-paste ang worship team link sa ilalim mismo ng mensaheng iyon, sa “O i-paste dito ang team link”, at i-tap ang Sumali. Isang beses lang ito gagawin sa bawat device.'),
   ('May inayos akong typo pagkatapos magpadala. Ipapadala ko ba ulit?','Oo. Papalitan ng bagong padala ang slides sa parehong puwesto sa lineup, at ilalabas ng Presenter ang bago sa loob ng ilang segundo, kahit nasa TV na ito.'),
   ('Sinimulan ko sa laptop at inayos sa phone. Magiging dalawa ba ang sermon?','Hindi, kung pipiliin mong palitan. Kapag may sermon slides na ang lineup na ginawa sa ibang device, itatanong ng Pangaral kung papalitan ito o idadagdag bilang isa pang sermon. Ang bagong sermon file, o ang pag-tap sa Clear, ay nagsisimula ng bagong slides, kaya hindi mababago nang di-sinasadya ang slides noong nakaraang linggo.'),
   ('Mababasa ba ng members ang verses sa phones nila?','Oo. Sa Simulan ang worship ng Awitan at sa lineup link, lumalabas ang sermon sa pagitan ng songs bilang madaling basahing text kasama ang verse references. Kapag naka-on ang “Sumunod ang phones sa TV” sa 📱 Phones ng Presenter, iha-highlight ng phones ang slide na nasa TV.'),

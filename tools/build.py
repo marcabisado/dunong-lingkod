@@ -403,12 +403,15 @@ for page in ['index.html', 'raffle/index.html', 'id/index.html', 'sermon-slides/
     hp = _re.sub(r'<!--tpl-->.*?<!--/tpl-->', lambda m: '<!--tpl-->' + tpl_block() + '<!--/tpl-->', hp, flags=_re.S)
     open(page, 'w', encoding='utf-8').write(hp)
 
+LANGKEEP = "<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('agapay-lang',a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}})</script>"
 # analytics on every other page that has the <!--lan--> slot (lineup links, terms, join pages…)
 for page in sorted(__import__('glob').glob('**/index.html', recursive=True)):
     if page.startswith(('tools/', 'node_modules/')): continue
     hp = open(page, encoding='utf-8').read()
     if '<!--lan-->' not in hp: continue
-    nh = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
+    # guide pages: tapping the English / Tagalog switch is remembered for the whole site
+    keep = LANGKEEP if page.startswith('guides/') and page != 'guides/index.html' else ''
+    nh = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + keep + '<!--/lan-->', hp, flags=_re.S)
     if nh != hp: open(page, 'w', encoding='utf-8').write(nh)
 
 # share images: Awitan pages use the Awitan card, Presenter pages the Presenter card (not the Certificate Maker's)

@@ -61,7 +61,7 @@ ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment
 .hero .lsw{font-size:14px;color:#2b2414}.hero .lsw b{font-weight:700}.hero .lsw a{font-weight:600}@media(prefers-color-scheme:dark){.hero .lsw{color:#f4eee0}}
 .ui{display:inline-block;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:600;font-size:.92em}
 </style>
-<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
+<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('agapay-lang',a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}})</script><!--/lan-->
 </head>
 <body>
 <header class="hero">
@@ -104,28 +104,12 @@ ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment
 <h2 id="obs">Paraan 3: lyrics sa ibabaw ng camera (OBS, vMix, Streamlabs)</h2>
 <p class="tip">Buong gabay, kasama ang dalawang computer, internet, videos at itsura: <a href="/guides/obs-lyrics-overlay/">Lyrics sa ibabaw ng camera sa OBS</a>.</p>
 <p>Ito ang hitsura ng propesyonal na livestream: nakikita ng viewers ang worship team sa camera, at nasa ibaba ng screen ang lyrics, Bible verses at sermon points. Kasabay ito ng church TV, dahil iisang <a href="/presenter/">Awitan Presenter</a> ang nagpapatakbo sa dalawa. Words lang ang napupunta sa livestream; mananatili sa TV ang pictures, videos at countdown.</p>
-<h3>Paraan A: OBS browser source (see-through, pinakamaganda)</h3>
 <ol class="steps">
-<li>Sa Awitan Presenter (gamit ang team library), i-click ang <span class="ui">🎥 Livestream</span> at kopyahin ang link.</li>
-<li>Sa OBS, i-click ang <span class="ui">+</span> sa Sources at piliin ang <span class="ui">Browser</span>. I-paste ang link sa URL, gawing <b>1920</b> ang Width at <b>1080</b> ang Height, at i-click ang OK.</li>
-<li>Ilagay ang browser source sa ibabaw ng camera source. Tapos na. Kapag pinindot ng operator ang slide sa Presenter, lalabas ito sa TV at sa livestream.</li>
+<li>Sa Awitan Presenter, i-click ang <span class="ui">🎥 Livestream</span> at kopyahin ang link.</li>
+<li>Sa OBS, magdagdag ng <span class="ui">+</span> › <span class="ui">Browser</span>, i-paste ang link, at gawing 1920 × 1080.</li>
+<li>Ilagay ito sa ibabaw ng camera. Lalabas sa TV at sa livestream ang bawat slide na pipindutin ng operator.</li>
 </ol>
-<p class="note">Puwede itong gamitin sa laptop na ito o sa hiwalay na streaming computer, dahil sa internet dumadaan ang words. Mga 1 segundo ang huli nito sa TV, pero karaniwang 5 hanggang 30 segundong huli ang livestreams, kaya hindi ito napapansin.</p>
-<h3>Paraan B: window capture (gumagana kahit offline, walang team na kailangan)</h3>
-<ol class="steps">
-<li>Sa Presenter, i-click ang <span class="ui">🎥 Livestream</span> › <span class="ui">Buksan ang livestream window</span>. Magbubukas ang green na window.</li>
-<li>Sa OBS, magdagdag ng <span class="ui">+</span> › <span class="ui">Window Capture</span> at piliin ang <b>Awitan Presenter · Livestream</b>.</li>
-<li>I-right-click ang source › <span class="ui">Filters</span> › magdagdag ng <span class="ui">Chroma Key</span> (green). Mawawala ang green at words na lang ang matitira.</li>
-</ol>
-<h3>Itsura ng words sa livestream</h3>
-<p>May sariling itsura ang livestream, hiwalay sa TV ng church. Kaya puwedeng malaki at nasa gitna ang words sa TV, pero maliit at nasa ibaba sa camera. Sa 🎥 Livestream window, may preview sa ibabaw ng camera picture habang inaayos mo:</p>
-<ul>
-<li><b>Font, laki at kulay</b>, bold, shadow, outline at ALL CAPS.</li>
-<li><b>Lines sa screen:</b> kapareho ng bawat slide sa TV, <b>dalawang line</b>, o <b>isang line</b>. Pinagdudugtong ang lines ng slide, kaya hindi kailangang pumindot nang mas madalas ang operator. Para sa isang line, gawing 2 ang lines bawat slide sa 🎨 Look para hindi lumiit nang husto ang letters.</li>
-<li><b>Puwesto:</b> ibaba o itaas, at gaano kalayo sa gilid ng screen.</li>
-<li><b>Sa likod ng words:</b> band sa buong lapad, box sa paligid ng words, o wala (shadow lang), at gaano kadilim.</li>
-</ul>
-<div class="tip">Kapag pinindot ang Black o itinago ang words, mawawala rin sila sa livestream. Hindi lumalabas sa livestream ang song credits at label ng verse.</div>
+<p class="note">Walang internet, o walang team? May green na window din para sa window capture. Nasa buong gabay ang paraang iyon, ang itsura ng words, dalawang computer at videos.</p>
 
 <h2 id="delay">Tungkol sa delay ng livestream</h2>
 <p>Sa Facebook Live at YouTube Live, karaniwang ilang segundo ang huli ng video sa viewers. Ang lyrics naman ay sumusunod agad sa leader, kaya minsan nauuna nang kaunti ang lyrics sa naririnig nila. Kung nakakalito ito sa viewer, puwede niyang i-tap ang <span class="ui">Stop following</span> at mag-scroll mag-isa. Sa Zoom at Meet, halos walang delay.</p>

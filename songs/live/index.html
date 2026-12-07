@@ -147,14 +147,18 @@ function applyLive(){
   if(sec)sec.classList.add('cur');
   setHH();(sec||art).scrollIntoView({behavior:'smooth',block:'start'});
 }
+/* One waiting request to the team server: it answers the moment the leader or the TV moves, or starts leading.
+   (Phones opened before the service used to notice only at the once-a-minute refresh.) */
 async function liveLoop(){
-  if(looping)return;looping=true;
-  while(LIVE.on&&SID){
-    if(document.visibilityState!=='visible'){await new Promise(r=>setTimeout(r,3000));continue}
-    try{const r=await fetch(API+'/api/s/'+encodeURIComponent(SID)+'/live?v='+LIVE.v,{cache:'no-store'});const st=await r.json();
-      const moved=st.v!==LIVE.v;const wasOn=LIVE.on;LIVE=st;if(!st.on){leadBar();break}
-      if(moved||!wasOn){await fetchLive();applyLive()}}
-    catch(e){await new Promise(r=>setTimeout(r,5000))}
+  if(looping)return;looping=true;const nap=ms=>new Promise(r=>setTimeout(r,ms));
+  while(SID&&DATA&&DATA.kind==='set'){
+    if(document.visibilityState!=='visible'){await nap(3000);continue}
+    const t0=Date.now();
+    try{const r=await fetch(API+'/api/s/'+encodeURIComponent(SID)+'/live?v='+(LIVE.v||0),{cache:'no-store'});if(!r.ok)throw 0;const st=await r.json();
+      const moved=st.v!==LIVE.v;const wasOn=LIVE.on;LIVE=st;leadBar();
+      if(st.on&&(moved||!wasOn)){applyLive();fetchLive().then(applyLive)}/* move first; then pick up any lyric fix */
+      if(!moved&&Date.now()-t0<1500)await nap(st.on?1000:8000)}/* an older team server answers at once when nobody leads */
+    catch(e){await nap(5000)}
   }
   looping=false;leadBar();
 }
@@ -165,7 +169,7 @@ async function fetchLive(first){
     if(r.status===404){if(first||!DATA){msg(T('none'));$('#h1').textContent=T('app')}return}
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
-    if(d.live){const was=LIVE.on;LIVE=Object.assign({},d.live,{v:Math.max(d.live.v||0,LIVE.v||0)});if(LIVE.on&&!was){setTimeout(applyLive,200);liveLoop()}leadBar()}
+    if(d.live){const was=LIVE.on;LIVE=Object.assign({},d.live,{v:Math.max(d.live.v||0,LIVE.v||0)});if(LIVE.on&&!was)setTimeout(applyLive,200);leadBar()}
     const changed=!DATA||d.updated!==lastUp;
     if(changed){const notice=DATA&&!first;DATA=d;lastUp=d.updated;try{localStorage.setItem('songs-live-'+SID,JSON.stringify(d))}catch(e){}
       const top=nearest();const id=top&&top.id;draw();if(id&&document.getElementById(id)&&!first)document.getElementById(id).scrollIntoView();
@@ -187,6 +191,7 @@ async function start(){
   /* show the saved copy right away, then get the newest */
   try{const c=JSON.parse(localStorage.getItem('songs-live-'+SID)||'null');if(c){DATA=c;lastUp=c.updated;draw()}}catch(e){}
   await fetchLive(true);
+  liveLoop();
   setInterval(()=>{if(document.visibilityState==="visible")fetchLive()},60000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fetchLive()});
 }

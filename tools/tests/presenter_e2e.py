@@ -109,10 +109,13 @@ with sync_playwright() as pw:
         check('Awitan: team created', ok)
         link = L.locator('.linkbox input').first.input_value()
         m = re.search(r'join=(\w+)\.(\w+)', link); TEAM['id'], TEAM['key'] = m.group(1), m.group(2)
-        pl = L.locator('input[value*="/presenter/#join="]')
-        check('Awitan Team page: Presenter link shown', pl.count() == 1)
+        pl = L.locator('#presLink input')
+        wait_for(lambda: '/presenter/#join=' in pl.input_value())
+        check('Awitan Team page: Presenter link shown', '/presenter/#join=' in pl.input_value(), pl.input_value())
         TEAM['plink'] = pl.input_value()
-        check('Presenter link has team id and key', TEAM['id'] + '.' + TEAM['key'] in TEAM['plink'], TEAM['plink'])
+        pk = re.search(r'join=(\w+)\.(\w+)', TEAM['plink'])
+        role = api(f"/api/t/{TEAM['id']}/sync", pk.group(2), 'POST', {'since': 0, 'changes': []}).get('role') if pk else None
+        check('Presenter link from the editor carries the worship team key, not the editor key', pk and pk.group(1) == TEAM['id'] and pk.group(2) != TEAM['key'] and role == 'team', (TEAM['plink'], role))
     step('make team', make_team)
 
     IDS = {}
