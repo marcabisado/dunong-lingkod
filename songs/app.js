@@ -31,7 +31,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'All',lineupFor:'Lineup for',
 lockedSongs:'Songs are locked on this link. Your worship leader can add or change songs.',lockedSet:'This lineup belongs to another group or team. You can look at it, but not change it.',notAllowed:'Some changes were not allowed on this link and were put back.',
-roleAdmin:'Editor link (for leaders)',roleTeam:'Worship team link',roleGroup:'Small group link',
+roleAdmin:'Editor link (for leaders)',nameT:'Your name on changes',nameP:'When you add or change a song or lineup, the team sees "Last changed by" with this name. It stays on this phone. Use the name your team knows you by.',nameEx:'e.g. Marc (keys)',later:'Later',nameSaved:n=>'Saved. Your changes will show "'+n+'".',lastBy:(n,r,w)=>'Last changed by '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Last changed with the '+r+' · '+w,delBy:n=>'deleted by '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>g+' small group link',roleTeam:'Worship team link',roleGroup:'Small group link',
 editorWarn:'The editor link can change everything: songs, all lineups, team settings and links. Keep it with the leaders who manage Awitan. Give singers and musicians the worship team link, and small group leaders their group link.',
 teamLinkP:'For singers and musicians: can add and change songs and worship team lineups, but not team settings or links.',
 groupLinkP:'For a small group’s song leader: makes lineups for this group only. Songs are locked, and only this group’s lineups are shown.',
@@ -122,7 +122,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'Lahat',lineupFor:'Lineup para sa',
 lockedSongs:'Naka-lock ang songs sa link na ito. Ang worship leader ang makakapagdagdag o makakapagbago ng songs.',lockedSet:'Lineup ito ng ibang grupo o team. Puwede mo itong tingnan, pero hindi baguhin.',notAllowed:'May changes na hindi pinapayagan sa link na ito, kaya ibinalik ang dati.',
-roleAdmin:'Editor link (para sa leaders)',roleTeam:'Worship team link',roleGroup:'Small group link',
+roleAdmin:'Editor link (para sa leaders)',nameT:'Pangalan mo sa changes',nameP:'Kapag nagdagdag o nagbago ka ng song o lineup, makikita ng team ang "Huling binago ni" kasama ang pangalang ito. Nasa phone na ito lang ito naka-save. Gamitin ang pangalang kilala ng team mo.',nameEx:'hal. Marc (keys)',later:'Mamaya na',nameSaved:n=>'Na-save. Lalabas ang "'+n+'" sa changes mo.',lastBy:(n,r,w)=>'Huling binago ni '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Huling binago gamit ang '+r+' · '+w,delBy:n=>'binura ni '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>'small group link ng '+g,roleTeam:'Worship team link',roleGroup:'Small group link',
 editorWarn:'Kaya ng editor link na baguhin ang lahat: songs, lahat ng lineups, team settings at links. Sa leaders na nag-aasikaso ng Awitan lang ito ibigay. Ibigay sa singers at musicians ang worship team link, at sa small group leaders ang link ng grupo nila.',
 teamLinkP:'Para sa singers at musicians: puwedeng magdagdag at magbago ng songs at worship team lineups, pero hindi ng team settings o links.',
 groupLinkP:'Para sa song leader ng small group: gumagawa ng lineups para sa grupong ito lang. Naka-lock ang songs, at lineups lang ng grupong ito ang makikita.',
@@ -206,7 +206,7 @@ function viewTrash(v){
   v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/songs">‹ ${T('songs')}</a></div><h2 class="vh">🗑 ${T('trashT')}</h2><p class="lead">${T('trashP')}</p>
   ${L.length>1?`<p><button class="btn ghost sm" data-all="1">↺ ${T('restoreAll',L.length)}</button></p>`:''}
   <ul class="list">${L.length?L.map(([k,x])=>{const left=Math.max(1,Math.ceil((x.deletedAt+TRASH_DAYS*864e5-now())/864e5));
-    return `<li class="trow"><span class="t">${k==='set'?'📋 ':''}${esc(k==='set'?(x.name||T('setName')):(x.title||T('untitled')))}<small>${esc(k==='set'?T('setlistW')+' · '+(x.items||[]).length:x.artist||'')} · ${T('daysLeft',left)}</small></span><button class="btn sm" data-k="${k}" data-id="${esc(x.id)}">${T('restore')}</button></li>`}).join(''):`<li class="empty">${T('trashNone')}</li>`}</ul>`;
+    return `<li class="trow"><span class="t">${k==='set'?'📋 ':''}${esc(k==='set'?(x.name||T('setName')):(x.title||T('untitled')))}<small>${esc(k==='set'?T('setlistW')+' · '+(x.items||[]).length:x.artist||'')} · ${T('daysLeft',left)}${wsMeta().team&&x.byr?' · '+esc(T('delBy',x.by||byRole(x))):''}</small></span><button class="btn sm" data-k="${k}" data-id="${esc(x.id)}">${T('restore')}</button></li>`}).join(''):`<li class="empty">${T('trashNone')}</li>`}</ul>`;
   v.onclick=e=>{if(e.target.closest('[data-all]')){let n=0;for(const [k,x] of L){if(k==='song'?!canSongs():!canSet(x))continue;restoreItem(k,x.id);n++}
       persist();toast(T('restoredN',n));render();return}
     const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,id=b.dataset.id;const x=(k==='song'?D.songs:D.sets)[id];
@@ -424,10 +424,22 @@ const canAdmin=()=>ROLE()==='admin';
 const canSet=S=>{const r=ROLE(),g=(S&&S.grp)||'';return r==='admin'||(r==='team'&&!g)||(r==='group'&&g===MYGRP())};
 const grpName=g=>g?((D.groups[g]&&!D.groups[g].deleted&&D.groups[g].name)||T('secGroup1')):T('secWorship');
 function lockedSongs(){if(canSongs())return false;toast(T('lockedSongs'),5000);return true}
-function touch(kind,id){const coll=collOf(kind);if(coll[id])coll[id].updated=now();D.dirty[kind+':'+id]=1;persist();scheduleSync()}
-function removeItem(kind,id){const coll=collOf(kind);if(coll[id]){const t=now();coll[id]=kind==='file'?{id,deleted:true,updated:t}:{...coll[id],deleted:true,deletedAt:t,updated:t};delete coll[id].up}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
+function touch(kind,id){const coll=collOf(kind);if(coll[id]){coll[id].updated=now();stampBy(kind,coll[id])}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
+function removeItem(kind,id){const coll=collOf(kind);if(coll[id]){const t=now();coll[id]=kind==='file'?{id,deleted:true,updated:t}:{...coll[id],deleted:true,deletedAt:t,updated:t};stampBy(kind,coll[id]);delete coll[id].up}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
 function restoreItem(kind,id){const coll=kind==='song'?D.songs:D.sets;const x=coll[id];if(!x)return;delete x.deleted;delete x.deletedAt;touch(kind,id)}
 const TRASH_DAYS=30;
+/* "last changed by": each phone signs its changes to team songs and lineups with a name and the kind of link it used */
+function stampBy(kind,x){if(kind!=='song'&&kind!=='set')return;const w=wsMeta();if(!w||!w.team)return;
+  x.by=(P.myName||'').slice(0,40);x.byr=ROLE();if(ROLE()==='group')x.byg=MYGRP();else delete x.byg;
+  if(!P.myName&&!P.nameAsked)setTimeout(()=>{if(!$('#dlg').open&&!P.myName&&!P.nameAsked)askName()},700)}
+function byRole(x){return x.byr==='group'?T('rsGroup',grpName(x.byg||'')):x.byr==='team'?T('rsTeam'):T('rsAdmin')}
+function byWhen(t){const d=new Date(t),td=new Date();const same=d.toDateString()===td.toDateString();
+  return same?d.toLocaleTimeString(LANG==='tl'?'fil-PH':undefined,{hour:'numeric',minute:'2-digit'}):d.toLocaleString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+function byLine(x){const w=wsMeta();if(!w||!w.team||!x||!x.byr)return'';return `<p class="byline">✎ ${esc(T(x.by?'lastBy':'lastByLink',x.by,byRole(x),byWhen(x.updated)))}</p>`}
+function askName(){P.nameAsked=1;saveP();
+  modal(`<h3>👋 ${T('nameT')}</h3><p class="soft">${T('nameP')}</p><form id="nmf"><input name="n" maxlength="40" required autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}"><div class="row end"><button type="button" class="btn ghost" data-a="skip">${T('later')}</button><button class="btn">${T('save')}</button></div></form>`,
+    {onOpen:d=>{const f=$('#nmf',d);setTimeout(()=>f.n.focus(),50);f.onsubmit=e=>{e.preventDefault();setMyName(f.n.value);closeModal()};$('[data-a=skip]',d).onclick=()=>closeModal()}})}
+function setMyName(n){P.myName=(n||'').trim().slice(0,40);P.nameAsked=1;saveP();if($('#myn'))$('#myn').value=P.myName;if(P.myName)toast(T('nameSaved',P.myName))}
 const trashed=()=>[...Object.values(D.songs).map(x=>['song',x]),...Object.values(D.sets).map(x=>['set',x])].filter(([k,x])=>x&&x.deleted&&x.deletedAt&&now()-x.deletedAt<TRASH_DAYS*864e5&&(x.title||x.name||(x.items&&x.items.length)));
 const live=o=>Object.values(o).filter(x=>x&&!x.deleted);
 
@@ -793,7 +805,7 @@ function viewSong(v,id){
         <button data-act="copyly">${T('copyLyrics')}</button>${simple()?'':`<button data-act="copych">${T('copyChart')}</button>`}
         ${simple()?'':`<button data-act="cho">${T('exportCho')}</button>`}<button data-act="print">${T('print')}</button>
         ${simple()||!canSongs()?'':`<button data-act="dup">${T('dup')}</button>`}${CURATOR[CUR]?`<button data-act="pub">📚 ${T('publish')}</button>${s.libPub?`<button data-act="unpub">${T('unpublish')}</button>`:''}`:''}${canSongs()?`<button data-act="del" class="danger">${T('del')}</button>`:''}</div></details></div>
-      ${tab==='chart'?toolsHTML(s,st,capo)+`<article class="song ${colsClass()}" id="song">${sheetHTML(s,st,capo)}</article>`:`<div id="pdfv" class="pdfv"><p class="soft">${T('pdfLoading')}</p></div>`}`;
+      ${tab==='chart'?toolsHTML(s,st,capo)+`<article class="song ${colsClass()}" id="song">${sheetHTML(s,st,capo)}</article>`+byLine(s):`<div id="pdfv" class="pdfv"><p class="soft">${T('pdfLoading')}</p></div>`}`;
     if(tab==='pdf')showPdf($('#pdfv'),s.file);
   };
   draw();
@@ -1030,7 +1042,7 @@ function viewSet(v,id){
       ${it.deck?`<a class="t" href="#/play/${id}/${i}">📖 ${esc((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem'))}<small>${esc(T('deckSub',it.n||0))}</small></a>`:`<a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
       ${ro?(it.deck?'':`<span class="k">${esc(setKey(it))}</span>`):`${it.deck?'':`<select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>`}
       <button class="ib" data-act="up" data-i="${i}" aria-label="${T('moveUp')}"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" data-i="${i}" aria-label="${T('moveDown')}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" data-i="${i}" aria-label="${T('remove')}">✕</button>`}</li>`}).join('')}</ol>
-    ${ro?'':`<button class="btn ghost" data-act="add">+ ${T('addSongs')}</button>`}`;
+    ${ro?'':`<button class="btn ghost" data-act="add">+ ${T('addSongs')}</button>`}${byLine(S)}`;
     if(!ro)S.items=items;
     if($('#sg'))$('#sg').onchange=e=>{S.grp=e.target.value;touch('set',id)};
     $('#sn').oninput=debounce(e=>{S.name=e.target.value;touch('set',id)},500);
@@ -1630,6 +1642,7 @@ async function viewTeam(v){
   }
   const link=teamLink(w);
   v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
+  <section class="card"><h3>👋 ${T('nameT')}</h3><p class="soft small">${T('nameP')}</p><div class="linkbox"><input id="myn" maxlength="40" autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}" aria-label="${esc(T('nameT'))}"></div></section>
   ${ROLE()!=='admin'?`<p class="impnote">${ROLE()==='group'?T('roleGroupNote',grpName(MYGRP())):T('roleTeamNote')}</p>`:''}
   <section class="card"><h3>${ROLE()==='admin'?T('roleAdmin'):ROLE()==='team'?T('roleTeam'):T('roleGroup')+' · '+esc(grpName(MYGRP()))}</h3><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" data-act="copy">${T('copy')}</button></div>
     <p class="warn">${ROLE()==='admin'?T('editorWarn'):ROLE()==='team'?T('teamLinkP'):T('groupLinkP')}</p>
@@ -1649,6 +1662,7 @@ async function viewTeam(v){
     <p><button class="btn ghost danger" data-act="empty">🗑 ${T('emptyLib')}</button></p><p class="soft small">${T('emptyLibP')}</p>
     <p><button class="btn danger" data-act="delteam">⚠ ${T('delTeam')}</button></p><p class="soft small">${T('delTeamP')}</p>`:''}</section>`;
   $('#syt').textContent=D.synced?T('synced',timeAgo(D.synced)):'';
+  $('#myn').onchange=e=>setMyName(e.target.value);
   if($('#tn'))$('#tn').onchange=e=>{w.name=e.target.value;saveWSL();renderHeader();teamRename(e.target.value)};
   /* editor: the worship team link and the small group links */
   let KEYS=[];
