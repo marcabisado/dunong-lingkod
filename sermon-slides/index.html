@@ -1424,6 +1424,7 @@ $('awJb').onclick=async()=>{const v=($('awJl').value||'').trim();const m=v.match
   if(!m){awMsg(t('awPasteBad'));return}
   const tm={id:m[1],key:m[2],name:''};
   try{await awApi(tm,'/api/t/'+tm.id+'/sets')}catch(e){awMsg(e.status===401?t('awBad'):t('awErr'));return}
+  try{const r=await awApi(tm,'/api/t/'+tm.id+'/sync',{method:'POST',body:{since:Date.now()+864e5,changes:[]}});if(r&&r.name)tm.name=r.name}catch(e){}
   try{const L=JSON.parse(localStorage.getItem('presenter-teams')||'[]').filter(x=>x&&x.id!==tm.id);L.push(tm);localStorage.setItem('presenter-teams',JSON.stringify(L))}catch(e){}
   awPrefs.team=tm.id;awSave();$('awJl').value='';awUI();awMsg(t('awPasteOk'))};
 $('awTeam').onchange=()=>{awPrefs.team=$('awTeam').value;awSave();awLoadSets()};
