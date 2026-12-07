@@ -336,7 +336,7 @@ export default {
         const sheet = url.searchParams.get('sheet') === '1';
         const rs = await db.prepare('SELECT data, rights, updated FROM lib ORDER BY updated DESC').all();
         const rows = rs.results.map(r => { const d = JSON.parse(r.data);
-          return [d.id, d.title, d.artist, d.key, d.capo || '', d.tempo, d.time, d.tags, d.lang, d.ccli, d.flow, RIGHT_NAMES[r.rights] || r.rights,
+          return [d.id, d.title, d.artist, d.key, d.capo || '', d.tempo, String(d.time || '').replace(/\//g, '\u2044') /* fraction slash: Sheets and Excel would read 4/4 as a date */, d.tags, d.lang, d.ccli, d.flow, RIGHT_NAMES[r.rights] || r.rights,
             r.rights === 'details' ? '' : chordsAbove(d.body), [r.rights === 'details' ? '' : d.notes, d.credit].filter(Boolean).join(' · '), new Date(r.updated).toISOString().slice(0, 10)]; })
           .sort((a, b) => String(a[1]).localeCompare(String(b[1])));
         const csv = [LIB_COLS, ...rows].map(r => r.map(c => csvCell(c, sheet)).join(',')).join('\r\n');

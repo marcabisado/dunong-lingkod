@@ -1458,6 +1458,8 @@ async function xlsxRows(buf){
     all.push(rows.filter(r=>r.some(v=>String(v).trim())))}
   return all;
 }
+/* a time signature back from a spreadsheet: 4⁄4 (fraction slash) → 4/4; a date that Sheets or Excel made of it (4/4/2026, 2026-04-04) → 4/4 */
+function fixTime(v){let t=String(v==null?'':v).trim().replace(/\u2044/g,'/');let m=t.match(/^(\d{1,2})\/(\d{1,2})\/\d{2,4}$/);if(m)return m[1]+'/'+m[2];m=t.match(/^\d{4}-(\d{2})-(\d{2})/);if(m)return String(+m[1])+'/'+String(+m[2]);return t}
 function rowsToSongs(rows){
   if(!rows.length)return [];
   if(rows[0]&&rows[0].some(c=>/^\s*(setlist|lineup)\s*$/i.test(c)))return [];
@@ -1470,7 +1472,7 @@ function rowsToSongs(rows){
   const g=(r,k)=>ix[k]>=0?String(r[ix[k]]==null?'':r[ix[k]]).replace(/⏎/g,'\n').trim():'';
   const rv=t=>{t=t.toLowerCase();return /public/.test(t)?'pd':/own|sarili/.test(t)?'own':/permission|pahintulot/.test(t)?'permission':/detail/.test(t)?'details':''};
   return rows.slice(hi+1).map(r=>{const title=g(r,'title');if(!title)return null;let body=g(r,'body');if(body&&!/\[[^\]]+\]/.test(body))body=C.toChordPro(body);else if(body)body=body.replace(/\r\n?/g,'\n')+'\n';
-    return {sid:g(r,'id'),title,artist:g(r,'artist'),key:g(r,'key').replace(/\s/g,''),capo:+g(r,'capo')||0,tempo:g(r,'tempo'),time:g(r,'time'),tags:g(r,'tags'),lang:g(r,'lang'),ccli:g(r,'ccli'),flow:g(r,'flow'),rights:rv(g(r,'rights')),body,notes:g(r,'notes')}}).filter(Boolean);
+    return {sid:g(r,'id'),title,artist:g(r,'artist'),key:g(r,'key').replace(/\s/g,''),capo:+g(r,'capo')||0,tempo:g(r,'tempo'),time:fixTime(g(r,'time')),tags:g(r,'tags'),lang:g(r,'lang'),ccli:g(r,'ccli'),flow:g(r,'flow'),rights:rv(g(r,'rights')),body,notes:g(r,'notes')}}).filter(Boolean);
 }
 function setlistRows(sheets){
   const out={};
