@@ -46,6 +46,16 @@ npx wrangler deploy
 - `items`: every song, setlist and PDF record per team, last change wins by the editor's clock. Deleted items stay as small markers so other devices learn about the delete.
 - `shares`: read-only links. `set` = one setlist (`/songs/live/#SID`), `book` = all songs.
 - `files`: PDFs in pieces of up to 1.5 MB (6 MB per PDF at most). Bigger PDFs stay on the device that added them.
+- `fileseen`: when each PDF was first uploaded (for the clean-up below).
+
+### PDF clean-up (Dec 2026)
+
+PDFs are what fill the 500 MB, so PDFs that no song uses anymore are removed from the server. Songs, their lyrics and chords, and lineups are never changed: only the PDF file goes.
+
+- **In the app, right away:** when someone removes or replaces a song's PDF, or taps **Empty Recently deleted**, Awitan asks the server to remove that PDF after the next sync. The server refuses (409) if a song that is not deleted still uses it.
+- **Every week on the server:** the Cron Trigger run on Sunday 19:00 UTC (Monday 3 AM Manila) removes every PDF that is not used by a song that is not deleted, a song in Recently deleted (under 30 days and not emptied), or a song in a lineup that is not deleted. PDFs uploaded less than 7 days ago are always kept, so a new song has time to sync. The phones are told the PDF record is gone; a phone that already has a copy keeps it.
+- **Needs the Cron Trigger** `0 19 * * *` from "Backups" step 4. The clean-up runs even if no R2 bucket is set up. Set the variable `CLEAN_DAILY` to `1` to run it every night instead.
+- **Run it now or preview it:** `POST /api/cleanup?dry=1` (only counts) or `POST /api/cleanup` with `Authorization: Bearer BACKUP_KEY`. The answer gives `removedPdfs` and `freedMB`.
 - `rate`: at most 20 new teams per internet address per day.
 - `live`: the song and section the leader is on, per setlist link. Followers wait for a change for up to about 25 seconds per request, checking every 2 seconds, and only while the leader is leading.
 - `lib`: the public Awitan Library. Each song has a rights value: `pd` (public domain), `own` (the church's own song), `permission` (the writer allows it) or `details`. For `details`, the worker throws away the lyrics and notes and keeps only title, artist, key, tempo, tags and CCLI number. Anyone can read the library at `/api/lib`; only `CURATOR_TEAMS` can publish.

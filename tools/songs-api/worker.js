@@ -20,6 +20,8 @@
      DELETE /api/t/:id/shares/:sid
      PUT    /api/t/:id/f/:fid/:part         raw bytes                           PDF pieces (up to 1.5 MB each)
      GET    /api/t/:id/f/:fid/:part
+     DELETE /api/t/:id/f/:fid/0                                                remove a PDF no song uses anymore (409 if a song still uses it)
+     POST   /api/cleanup[?dry=1]                              -> {removedPdfs, freedMB}  remove PDFs no song uses (BACKUP_KEY); also runs weekly
      POST   /api/t/:id/live                 {sid, state}      -> {v}            leader: which song/section is on now
      GET    /api/s/:sid                                       -> setlist or song book, read-only, no key (with live state)
      GET    /api/s/:sid/live?v=N                              -> {v, state}     waits up to 25 s for the leader to move
@@ -57,6 +59,8 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS shares (sid TEXT PRIMARY KEY, team TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT, created INTEGER)`,
   `CREATE INDEX IF NOT EXISTS shares_team ON shares (team)`,
   `CREATE TABLE IF NOT EXISTS files (team TEXT NOT NULL, fid TEXT NOT NULL, part INTEGER NOT NULL, data BLOB, PRIMARY KEY (team, fid, part))`,
+  /* when each PDF was first uploaded, so the weekly clean-up gives new uploads time to sync before checking them */
+  `CREATE TABLE IF NOT EXISTS fileseen (team TEXT NOT NULL, fid TEXT NOT NULL, added INTEGER, PRIMARY KEY (team, fid))`,
   `CREATE TABLE IF NOT EXISTS rate (ip TEXT NOT NULL, day TEXT NOT NULL, n INTEGER, PRIMARY KEY (ip, day))`,
   `CREATE TABLE IF NOT EXISTS live (sid TEXT PRIMARY KEY, state TEXT, v INTEGER NOT NULL, updated INTEGER)`,
   /* livestream overlay: the Presenter writes what is on, OBS (or vMix, Streamyard…) reads it with the code in its link */
@@ -153,6 +157,51 @@ function setAllowed(team, grp, existing) {
   return false;
 }
 const setGrp = d => (d && typeof d.grp === 'string') ? d.grp : '';
+
+/* ---------------- PDF clean-up: remove PDFs that no song uses anymore ----------------
+   Only rows in "files" (and their file records) are removed. Songs, their text and lineups are never changed.
+   A PDF is kept while any of these is true:
+   - a song that is not deleted uses it
+   - a song in Recently deleted uses it (less than 30 days, and not emptied by the user)
+   - a lineup that is not deleted has a song that uses it
+   - it was uploaded less than 7 days ago (time for the song itself to sync) */
+const FILE_TRASH_DAYS = 30, FILE_GRACE_DAYS = 7;
+const J = c => `CASE WHEN json_valid(${c}) THEN ${c} END`; /* bad JSON is skipped instead of stopping the query */
+const SONG_USES = (team, fid, cut) => `EXISTS (SELECT 1 FROM items i WHERE i.team = ${team} AND i.kind = 'song'
+      AND json_extract(${J('i.data')}, '$.file') = ${fid}
+      AND (i.deleted = 0 OR (${cut} IS NOT NULL AND COALESCE(json_extract(${J('i.data')}, '$.purged'), 0) = 0
+           AND COALESCE(json_extract(${J('i.data')}, '$.deletedAt'), i.updated) > ${cut})))
+    OR EXISTS (SELECT 1 FROM items st, json_each(COALESCE(${J('st.data')}, '{}'), '$.items') je, items sg
+      WHERE st.team = ${team} AND st.kind = 'set' AND st.deleted = 0
+        AND sg.team = st.team AND sg.kind = 'song' AND sg.id = json_extract(je.value, '$.song')
+        AND json_extract(${J('sg.data')}, '$.file') = ${fid})`;
+/* the delete button: is the PDF still used by a song that is not deleted, or by a lineup? */
+async function fileInUse(db, team, fid) {
+  return !!(await db.prepare(`SELECT 1 AS x WHERE ${SONG_USES('?1', '?2', 'NULL')}`).bind(team, fid).first());
+}
+async function cleanFiles(db, dry) {
+  await setup(db);
+  const now = Date.now(), cut = now - FILE_TRASH_DAYS * 864e5, grace = now - FILE_GRACE_DAYS * 864e5;
+  /* PDFs uploaded before this check existed get today as their start, so they also get the 7 days */
+  if (!dry) await db.prepare('INSERT OR IGNORE INTO fileseen (team, fid, added) SELECT DISTINCT team, fid, ? FROM files').bind(now).run();
+  const rs = (await db.prepare(`SELECT f.team, f.fid, COUNT(*) AS parts, SUM(LENGTH(f.data)) AS b
+      FROM files f LEFT JOIN fileseen s ON s.team = f.team AND s.fid = f.fid
+      WHERE COALESCE(s.added, ?2) < ?3 AND NOT (${SONG_USES('f.team', 'f.fid', '?1')})
+      GROUP BY f.team, f.fid LIMIT 300`).bind(cut, now, grace).all()).results || [];
+  const bytes = rs.reduce((a, r) => a + (r.b || 0), 0);
+  if (!dry && rs.length) {
+    const st = [], seq = now * 1000;
+    rs.forEach((r, i) => {
+      st.push(db.prepare('DELETE FROM files WHERE team = ? AND fid = ?').bind(r.team, r.fid));
+      st.push(db.prepare('DELETE FROM fileseen WHERE team = ? AND fid = ?').bind(r.team, r.fid));
+      /* tell the phones the PDF record is gone (they keep any copy they already have) */
+      st.push(db.prepare("UPDATE items SET deleted = 1, data = NULL, updated = MAX(updated + 1, ?), seq = ? WHERE team = ? AND kind = 'file' AND id = ?").bind(now, seq + i, r.team, r.fid));
+    });
+    for (let i = 0; i < st.length; i += 90) await db.batch(st.slice(i, i + 90));
+    globalThis.__stats = null;
+  }
+  return { checked: new Date(now).toISOString(), dryRun: !!dry, removedPdfs: rs.length, freedMB: +(bytes / 1048576).toFixed(2), more: rs.length === 300 };
+}
 
 /* ---------------- nightly backup to R2 (binding BACKUP), see README "Backups" ----------------
    One object per table per run: backups/YYYY-MM-DD/HHMM/<table>.ndjson (one JSON row per line).
@@ -275,6 +324,12 @@ export default {
         const buf = await r.arrayBuffer();
         if (buf.byteLength > 8e6) return fail(req, 'This document is too big.', 413);
         return new Response(buf, { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ...cors(req) } });
+      }
+
+      /* PDF clean-up now (the weekly run does the same). ?dry=1 only counts. Needs BACKUP_KEY like the backups */
+      if (p[1] === 'cleanup' && req.method === 'POST') {
+        if (!backupAuth(req, env)) return fail(req, 'not allowed', 401);
+        return json(req, await cleanFiles(db, url.searchParams.get('dry') === '1'));
       }
 
       /* backups: list, run now, restore. Needs the Worker secret BACKUP_KEY as "Authorization: Bearer …" */
@@ -449,7 +504,7 @@ export default {
           const sids = (await db.prepare('SELECT sid FROM shares WHERE team = ?').bind(id).all()).results.map(r => r.sid);
           const st = [];
           for (let i = 0; i < sids.length; i += 90) { const part = sids.slice(i, i + 90); st.push(db.prepare(`DELETE FROM live WHERE sid IN (${part.map(() => '?').join(',')})`).bind(...part)); }
-          for (const t of ['shares', 'items', 'files', 'keys', 'outs']) st.push(db.prepare(`DELETE FROM ${t} WHERE team = ?`).bind(id));
+          for (const t of ['shares', 'items', 'files', 'fileseen', 'keys', 'outs']) st.push(db.prepare(`DELETE FROM ${t} WHERE team = ?`).bind(id));
           st.push(db.prepare('DELETE FROM teams WHERE id = ?').bind(id));
           await db.batch(st);
           return json(req, { ok: true, deleted: id });
@@ -656,7 +711,10 @@ export default {
           if (req.method === 'PUT') {
             const buf = await req.arrayBuffer();
             if (buf.byteLength > MAX_PART) return fail(req, 'file piece too big', 413);
-            await db.prepare('INSERT INTO files (team, fid, part, data) VALUES (?, ?, ?, ?) ON CONFLICT(team, fid, part) DO UPDATE SET data = excluded.data').bind(id, fid, part, new Uint8Array(buf)).run();
+            await db.batch([
+              db.prepare('INSERT INTO files (team, fid, part, data) VALUES (?, ?, ?, ?) ON CONFLICT(team, fid, part) DO UPDATE SET data = excluded.data').bind(id, fid, part, new Uint8Array(buf)),
+              db.prepare('INSERT OR IGNORE INTO fileseen (team, fid, added) VALUES (?, ?, ?)').bind(id, fid, Date.now())
+            ]);
             return json(req, { ok: true });
           }
           if (req.method === 'GET') {
@@ -666,7 +724,12 @@ export default {
             return new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'private, max-age=31536000, immutable', ...cors(req) } });
           }
           if (req.method === 'DELETE') {
-            await db.prepare('DELETE FROM files WHERE team = ? AND fid = ?').bind(id, fid).run();
+            /* only a PDF that no song still uses: a song is never left without its PDF */
+            if (await fileInUse(db, id, fid)) return json(req, { ok: false, inUse: true }, 409);
+            await db.batch([
+              db.prepare('DELETE FROM files WHERE team = ? AND fid = ?').bind(id, fid),
+              db.prepare('DELETE FROM fileseen WHERE team = ? AND fid = ?').bind(id, fid)
+            ]);
             return json(req, { ok: true });
           }
         }
@@ -678,6 +741,11 @@ export default {
   },
   /* the nightly backup: Worker › Settings › Triggers › Cron Triggers, e.g. "0 19 * * *" (3 AM Manila) */
   async scheduled(event, env, ctx) {
+    /* once a week, Monday 3 AM Manila (the Sunday 19:00 UTC run), after the Sunday services: remove PDFs no song uses */
+    if (new Date(event.scheduledTime || Date.now()).getUTCDay() === 0 || String(env.CLEAN_DAILY || '') === '1') {
+      try { console.log('pdf clean-up ' + JSON.stringify(await cleanFiles(env.DB))); }
+      catch (e) { console.log('pdf clean-up failed: ' + (e && e.message || e)); }
+    }
     const r = await runBackup(env, 'cron ' + (event.cron || ''));
     console.log('backup ' + r.prefix + ' ' + JSON.stringify(r.tables) + ' in ' + r.ms + ' ms');
   }

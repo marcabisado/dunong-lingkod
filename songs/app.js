@@ -94,7 +94,7 @@ dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer 
  wz3T:'Keep your songs safe and shared',wz3P:'A team library keeps your church\'s songs online, so they are never lost with a phone, and everyone in your team sees the same songs. It works offline too, and updates when there is internet.',wzName:'Church or group name',wzNameP:'e.g. Zion Church Worship Team',wzMake:'Start our team library',wzHave:'I already have a team link',wzLater:'Not now (songs stay on this phone only)',wzLaterNote:'You can start a team library later in Team.',
  wz4T:'Save your editor link',wz4P:'Send this link only to your singers and musicians. When they open it, they get the same songs on their phones.',wzSend:'Send via Messenger or other apps',
  wz5T:'You are ready!',wzTipGroup:'Make a lineup for your next cell group, then tap “Send to group” and send the link in your group chat.',wzTipTeam:'Add your songs: tap “+ New song”, or bring in PDFs, Word files or screenshots from “From files”.',wzTipFree:'Free hymns are in “Free songs”. Add them to your songs with one tap.',wzTipIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”, so Awitan opens like an app and keeps your songs.',wzTipAndroid:'Tip: in Chrome, tap ⋮ then “Add to Home screen” so Awitan opens like an app.',
- trashT:'Recently deleted',trashP:'Songs and lineups you delete stay here for 30 days. Restore them with one tap. In a team, deleted songs come back for everyone.',trashNone:'Nothing was deleted in the last 30 days.',restore:'Restore',restoredOne:t=>'Restored: '+t,daysLeft:n=>n+' day'+(n===1?'':'s')+' left',setlistW:'Lineup',
+ trashT:'Recently deleted',trashP:'Songs and lineups you delete stay here for 30 days. Restore them with one tap. In a team, deleted songs come back for everyone.',trashNone:'Nothing was deleted in the last 30 days.',emptyTrash:'Empty Recently deleted',emptyTrashQ:n=>'Delete these '+n+' item'+(n===1?'':'s')+' for good? Their PDFs are removed from the team server too. This cannot be undone.',emptiedTrash:n=>n+' deleted for good.',restore:'Restore',restoredOne:t=>'Restored: '+t,daysLeft:n=>n+' day'+(n===1?'':'s')+' left',setlistW:'Lineup',
  bkXlsx:'Download as Excel / Google Sheets (.xlsx): songs and lineups',bkFiles:'Choose a backup file (.json, .xlsx or .csv)',restoreSets:n=>'Also restore '+n+' lineup'+(n===1?'':'s'),
  remindT:'Back up your songs',remindP:n=>'This library has '+n+' songs and has not been backed up in a while. Download a backup and keep it in Google Drive or Messenger.',remindLater:'Later',
  sheetGet:'Get the Google Sheet',sheetP:'Your own copy of the Awitan Library in Google Sheets, with a tab for your church\'s songs. It fills in new library songs by itself.',libCsv:'Download as spreadsheet',
@@ -185,7 +185,7 @@ dangerT:'Alisin o burahin',leaveP:'Aalisin ang team sa phone o computer na ito l
  wz3T:'Panatilihing ligtas at sama-sama ang songs',wz3P:'Sa team library, naka-save online ang songs ng church ninyo, kaya hindi mawawala kahit mawala ang phone, at pare-pareho ang songs ng buong team. Gumagana rin ito kahit walang internet, at nag-a-update kapag may internet.',wzName:'Pangalan ng church o grupo',wzNameP:'hal. Zion Church Worship Team',wzMake:'Simulan ang team library namin',wzHave:'May team link na ako',wzLater:'Mamaya na (sa phone na ito lang ang songs)',wzLaterNote:'Puwedeng simulan ang team library mamaya sa Team.',
  wz4T:'I-save ang editor link',wz4P:'Sa singers at musicians lang ipadala ang link na ito. Kapag binuksan nila ito, pareho na ang songs sa phones nila.',wzSend:'Ipadala sa Messenger o ibang app',
  wz5T:'Handa ka na!',wzTipGroup:'Gumawa ng lineup para sa susunod na cell group, tapos i-tap ang “Ipadala sa grupo” at ipadala ang link sa group chat.',wzTipTeam:'Idagdag ang songs: i-tap ang “+ Bagong song”, o mag-import ng PDF, Word o screenshot mula sa “Mula sa file”.',wzTipFree:'Nasa “Libreng songs” ang libreng hymns. Idagdag sila sa songs mo sa isang tap.',wzTipIos:'Sa iPhone o iPad: i-tap ang Share, tapos “Add to Home Screen”, para bumukas ang Awitan na parang app at hindi mawala ang songs.',wzTipAndroid:'Tip: sa Chrome, i-tap ang ⋮ tapos “Add to Home screen” para bumukas ang Awitan na parang app.',
- trashT:'Kamakailang binura',trashP:'Nandito ang songs at lineups na binura mo sa loob ng 30 araw. I-restore sila sa isang tap. Sa team, babalik ang song para sa lahat.',trashNone:'Walang binura sa nakaraang 30 araw.',restore:'I-restore',restoredOne:t=>'Na-restore: '+t,daysLeft:n=>n+' araw na lang',setlistW:'Lineup',
+ trashT:'Kamakailang binura',trashP:'Nandito ang songs at lineups na binura mo sa loob ng 30 araw. I-restore sila sa isang tap. Sa team, babalik ang song para sa lahat.',trashNone:'Walang binura sa nakaraang 30 araw.',emptyTrash:'Burahin lahat nang tuluyan',emptyTrashQ:n=>'Buburahin nang tuluyan ang '+n+' item dito? Mabubura rin sa team server ang PDFs nila. Hindi na ito maibabalik.',emptiedTrash:n=>'Nabura nang tuluyan ang '+n+'.',restore:'I-restore',restoredOne:t=>'Na-restore: '+t,daysLeft:n=>n+' araw na lang',setlistW:'Lineup',
  bkXlsx:'I-download bilang Excel / Google Sheets (.xlsx): songs at lineups',bkFiles:'Pumili ng backup file (.json, .xlsx o .csv)',restoreSets:n=>'I-restore din ang '+n+' lineup'+(n===1?'':'s'),
  remindT:'Mag-backup ng songs',remindP:n=>'May '+n+' songs ang library na ito at matagal nang hindi naba-backup. Mag-download ng backup at itago sa Google Drive o Messenger.',remindLater:'Mamaya na',
  sheetGet:'Kunin ang Google Sheet',sheetP:'Sariling kopya mo ng Awitan Library sa Google Sheets, may tab para sa songs ng church ninyo. Kusa itong nadadagdagan ng bagong library songs.',libCsv:'I-download bilang spreadsheet',
@@ -204,10 +204,17 @@ const T=(k,...a)=>{const v=(TX[LANG][k]!==undefined?TX[LANG][k]:TX.en[k]);return
 function viewTrash(v){
   const L=trashed().sort((a,b)=>b[1].deletedAt-a[1].deletedAt);
   v.innerHTML=`<div class="songtop"><a class="btn ghost sm" href="#/songs">‹ ${T('songs')}</a></div><h2 class="vh">🗑 ${T('trashT')}</h2><p class="lead">${T('trashP')}</p>
-  ${L.length>1?`<p><button class="btn ghost sm" data-all="1">↺ ${T('restoreAll',L.length)}</button></p>`:''}
+  ${L.length?`<p class="row">${L.length>1?`<button class="btn ghost sm" data-all="1">↺ ${T('restoreAll',L.length)}</button>`:''}<button class="btn ghost sm danger" data-empty="1">🗑 ${T('emptyTrash')}</button></p>`:''}
   <ul class="list">${L.length?L.map(([k,x])=>{const left=Math.max(1,Math.ceil((x.deletedAt+TRASH_DAYS*864e5-now())/864e5));
     return `<li class="trow"><span class="t">${k==='set'?'📋 ':''}${esc(k==='set'?(x.name||T('setName')):(x.title||T('untitled')))}<small>${esc(k==='set'?T('setlistW')+' · '+(x.items||[]).length:x.artist||'')} · ${T('daysLeft',left)}${wsMeta().team&&x.byr?' · '+esc(T('delBy',x.by||byRole(x))):''}</small></span><button class="btn sm" data-k="${k}" data-id="${esc(x.id)}">${T('restore')}</button></li>`}).join(''):`<li class="empty">${T('trashNone')}</li>`}</ul>`;
-  v.onclick=e=>{if(e.target.closest('[data-all]')){let n=0;for(const [k,x] of L){if(k==='song'?!canSongs():!canSet(x))continue;restoreItem(k,x.id);n++}
+  v.onclick=async e=>{
+    if(e.target.closest('[data-empty]')){const M=L.filter(([k,x])=>k==='song'?canSongs():canSet(x));
+      if(!M.length){toast(T('lockedSongs'),5000);return}
+      if(!await ask(T('emptyTrashQ',M.length)))return;
+      const fids=[];for(const [k,x] of M){x.purged=true;touch(k,x.id);if(k==='song'&&x.file)fids.push(x.file)}
+      for(const fid of new Set(fids))dropFile(fid);
+      await persistNow();toast(T('emptiedTrash',M.length),4000);render();scheduleSync();return}
+    if(e.target.closest('[data-all]')){let n=0;for(const [k,x] of L){if(k==='song'?!canSongs():!canSet(x))continue;restoreItem(k,x.id);n++}
       persist();toast(T('restoredN',n));render();return}
     const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,id=b.dataset.id;const x=(k==='song'?D.songs:D.sets)[id];
     if(k==='song'?lockedSongs():!canSet(x)&&(toast(T('lockedSet'),5000),1))return;
@@ -464,7 +471,21 @@ const grpName=g=>g?((D.groups[g]&&!D.groups[g].deleted&&D.groups[g].name)||T('se
 function lockedSongs(){if(canSongs())return false;toast(T('lockedSongs'),5000);return true}
 function touch(kind,id){const coll=collOf(kind);if(coll[id]){coll[id].updated=now();stampBy(kind,coll[id])}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
 function removeItem(kind,id){const coll=collOf(kind);if(coll[id]){const t=now();coll[id]=kind==='file'?{id,deleted:true,updated:t}:{...coll[id],deleted:true,deletedAt:t,updated:t};stampBy(kind,coll[id]);delete coll[id].up}D.dirty[kind+':'+id]=1;persist();scheduleSync()}
-function restoreItem(kind,id){const coll=kind==='song'?D.songs:D.sets;const x=coll[id];if(!x)return;delete x.deleted;delete x.deletedAt;touch(kind,id)}
+function restoreItem(kind,id){const coll=kind==='song'?D.songs:D.sets;const x=coll[id];if(!x)return;delete x.deleted;delete x.deletedAt;delete x.purged;touch(kind,id)}
+/* PDFs: is this PDF still used by a song (not deleted, or in Recently deleted), or by a song in a lineup? */
+function fileUsed(fid,exceptSong){if(!fid)return false;
+  for(const s of Object.values(D.songs)){if(!s||s.id===exceptSong||s.file!==fid)continue;if(!s.deleted||(!s.purged&&s.deletedAt&&now()-s.deletedAt<TRASH_DAYS*864e5))return true}
+  for(const st of live(D.sets))for(const it of st.items||[]){const s=D.songs[it.song];if(s&&s.id!==exceptSong&&s.file===fid)return true}
+  return false}
+/* remove a PDF no song uses: from this device, and from the team server after the next sync (so the song change gets there first) */
+function dropFile(fid,exceptSong){if(!fid||fileUsed(fid,exceptSong))return;removeItem('file',fid);idb.del('blobs',fid).catch(()=>{});
+  if(wsMeta().team){D.dropQ=[...new Set([...(D.dropQ||[]),fid])];persist()}}
+async function dropFiles(){const w=wsMeta();if(!w.team||!D.dropQ||!D.dropQ.length||ROLE()==='group')return;
+  for(const fid of D.dropQ.slice()){
+    /* a "still in use" answer or an error: leave it, the weekly clean-up on the server checks it again */
+    await api('/api/t/'+w.team.id+'/f/'+fid+'/0',{method:'DELETE'}).catch(()=>{});
+    D.dropQ=D.dropQ.filter(x=>x!==fid)}
+  persist()}
 const TRASH_DAYS=30;
 /* "last changed by": each phone signs its changes to team songs and lineups with a name and the kind of link it used */
 function stampBy(kind,x){if(kind!=='song'&&kind!=='set')return;const w=wsMeta();if(!w||!w.team)return;
@@ -478,7 +499,7 @@ function askName(){P.nameAsked=1;saveP();
   modal(`<h3>👋 ${T('nameT')}</h3><p class="soft">${T('nameP')}</p><form id="nmf"><input name="n" maxlength="40" required autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}"><div class="row end"><button type="button" class="btn ghost" data-a="skip">${T('later')}</button><button class="btn">${T('save')}</button></div></form>`,
     {onOpen:d=>{const f=$('#nmf',d);setTimeout(()=>f.n.focus(),50);f.onsubmit=e=>{e.preventDefault();setMyName(f.n.value);closeModal()};$('[data-a=skip]',d).onclick=()=>closeModal()}})}
 function setMyName(n){P.myName=(n||'').trim().slice(0,40);P.nameAsked=1;saveP();if($('#myn'))$('#myn').value=P.myName;if(P.myName)toast(T('nameSaved',P.myName))}
-const trashed=()=>[...Object.values(D.songs).map(x=>['song',x]),...Object.values(D.sets).map(x=>['set',x])].filter(([k,x])=>x&&x.deleted&&x.deletedAt&&now()-x.deletedAt<TRASH_DAYS*864e5&&(x.title||x.name||(x.items&&x.items.length)));
+const trashed=()=>[...Object.values(D.songs).map(x=>['song',x]),...Object.values(D.sets).map(x=>['set',x])].filter(([k,x])=>x&&x.deleted&&!x.purged&&x.deletedAt&&now()-x.deletedAt<TRASH_DAYS*864e5&&(x.title||x.name||(x.items&&x.items.length)));
 const live=o=>Object.values(o).filter(x=>x&&!x.deleted);
 
 /* ---------------- sample songs (public domain hymns) ---------------- */
@@ -604,6 +625,7 @@ async function sync(){
     }
     if(D!==D0)return;
     await uploadFiles();
+    await dropFiles();
     D.synced=now();persist();setSync('ok');lastErr='';syncFails=0;
   }catch(e){
     if(e.code===401){setSync('bad');}
@@ -1011,8 +1033,8 @@ function viewEdit(v,id){
   f.addEventListener('submit',async e=>{e.preventDefault();const next=e.submitter&&e.submitter.dataset.next;const all=e.submitter&&e.submitter.dataset.all;
     const c=cur();c.tags=f.tags.value;c.ccli=f.ccli.value;c.flow=f.flow.value.trim();if(!c.title.trim())c.title=T('untitled');
     delete c._file;delete c._i;delete c._n;delete c._name;delete c._ocr;delete c.page;delete c.num;
-    if(removePdf&&s.file){removeItem('file',s.file);idb.del('blobs',s.file);c.file=''}
-    if(pendingFile){if(s.file&&!removePdf)removeItem('file',s.file);c.file=await keepPdf(pendingFile)}
+    if(removePdf&&s.file){dropFile(s.file,c.id);c.file=''}
+    if(pendingFile){if(s.file&&!removePdf)dropFile(s.file,c.id);c.file=await keepPdf(pendingFile)}
     if(isNew)c.created=now();
     D.songs[c.id]=c;touch('song',c.id);
     if(draft&&all){const rest=IMPQ.slice(1);IMPQ=[];for(const d of rest)await saveDraftAsIs(d);await persistNow();toast(T('savedN',rest.length+1));go('#/songs');return}
