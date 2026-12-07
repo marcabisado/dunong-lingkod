@@ -95,8 +95,13 @@ with sync_playwright() as pw:
         check('Edit slides hidden for Bible verses', M.locator('#editCuts').is_hidden())
     step('cuts', cuts)
 
+    def server_song(sid):
+        x = next(x for x in api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': []})['items'] if x['kind'] == 'song' and x['id'] == sid)
+        return x['data']['body'], x['updated']
+
     def lines():
         M.click('.tabs [data-tab=lineup]'); M.locator('#lineup li[data-i="0"]').click(); M.wait_for_timeout(300)
+        body0 = server_song('c1')
         M.click('#editCuts'); M.wait_for_timeout(300)
         # Enter in the middle of a line = new line; Backspace at the start of a line = join (typed like in any text box)
         ta = box(0); ta.click(); M.keyboard.press('Control+Home'); M.keyboard.press('End')
@@ -118,8 +123,29 @@ with sync_playwright() as pw:
         check('TV shows the moved word', tv_lines[0] == 'Verse line 1 Verse', tv_lines)
         live_th = [x for x in M.locator('#lv .sl.cur .tvt').inner_text().split('\n') if x.strip()]
         check('Live slide is the exact TV copy and matches', live_th == tv_lines, live_th)
-        M.click('#editCuts'); M.click('#cutReset'); M.click('#cutDone'); M.wait_for_timeout(300)
+        # line breaks, moved words and slide breaks stay on this laptop: the song in Awitan is not touched
+        M.wait_for_timeout(3500)
+        check('Line breaks, a moved word and slide breaks do not change the song in Awitan', server_song('c1') == body0, (server_song('c1'), body0))
+        check('...and Presenter has no song change waiting to be sent', M.evaluate("Object.keys(JSON.parse(localStorage.getItem('presenter-psong')||'{}')).length") == 0)
+        M.click('#editCuts'); M.wait_for_timeout(300)
+        setbox(0, "Verse\nline 1\n\nVerse line 2 Verse\nline 3\n\n" + "\n".join(V[3:]), 300); box(0).blur(); M.wait_for_timeout(3500)
+        check('Empty lines (new slides) and Enter in the middle of a line: Awitan unchanged', server_song('c1') == body0)
+        M.click('#cutReset'); M.click('#cutDone'); M.wait_for_timeout(300)
     step('lines', lines)
+
+    def break_and_fix():
+        # a line break and a typo fix typed at the same time: only the typo goes to Awitan
+        now3 = int(time.time() * 1000)
+        api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [{'kind': 'song', 'id': 'bf', 'data': {'id': 'bf', 'title': 'Break Fix', 'key': 'G', 'body': 'Verse:\n[G]Great is thy [C]faithfulnes O God my [D]Father\nThere is no shadow of turning with thee'}, 'updated': now3}]})
+        M.click('.tabs [data-tab=songs]'); M.wait_for_timeout(4200)
+        M.fill('#q', 'Break Fix'); M.wait_for_timeout(300); M.locator('#songl li').first.click(); M.wait_for_timeout(300); M.click('#editCuts'); M.wait_for_timeout(300)
+        box(0).fill('Great is thy faithfulness\nO God my Father\n\nThere is no shadow\nof turning with thee'); box(0).blur(); M.wait_for_timeout(3000)
+        b, _ = server_song('bf')
+        check('Break + typo together: Awitan gets only the fixed word, same lines as before', b == 'Verse:\n[G]Great is thy [C]faithfulness O God my [D]Father\nThere is no shadow of turning with thee', b)
+        tvl = [x.strip() for x in M.locator('.cutpart').first.locator('.cutslide').first.inner_text().split('\n') if x.strip()]
+        check('...while the TV slides keep the new lines', 'O God my Father' in tvl and 'Great is thy faithfulness' in tvl, tvl)
+        M.click('#cutReset'); M.click('#cutDone'); M.click('.tabs [data-tab=lineup]'); M.wait_for_timeout(300)
+    step('break and fix', break_and_fix)
 
     def quick_fix():
         song_now = lambda sid: next(x for x in api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': []})['items'] if x['kind'] == 'song' and x['id'] == sid)['data']['body']
