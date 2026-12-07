@@ -56,6 +56,31 @@ npx wrangler deploy
 
 Free plan limits (checked December 2026): D1 allows 500 MB per database (5 GB per account), 5 million row reads and 100,000 row writes a day; since September 2026 queries simply fail for the rest of the day (until 8 AM Manila time) once a daily limit is reached. Workers allow 100,000 requests a day. Song text is small (a few thousand songs fit in a few MB); PDFs are what fill the 500 MB, so if many teams attach PDFs, watch the database size or move PDFs to R2 later. Each device checks for changes once a minute while the app is open and on screen, and the setlist link checks once a minute while open, so this covers many churches. Check the D1 and Workers usage pages in the dashboard now and then.
 
+## Backups (December 2026)
+
+Every church's songs and lineups live only in this D1 database, so the worker now copies it to R2 every night. Setup, in the dashboard, about 5 minutes:
+
+1. **Make the bucket.** Storage & Databases › R2 Object Storage › Create bucket. Name it `dunong-songs-backup`. (R2 needs a payment method on the account even though the free allowance of 10 GB covers this many times over.)
+2. **Connect it.** Worker `songs-api` › Bindings › Add binding › R2 bucket. Variable name `BACKUP` (capital letters), bucket `dunong-songs-backup`. Save.
+3. **Set a key** so only you can list, run or restore backups. Worker › Settings › Variables and Secrets › Add › Type: **Secret**, Name `BACKUP_KEY`, Value: a long random string (keep it in the church files). Deploy.
+4. **Schedule it.** Worker › Settings › Triggers › Cron Triggers › Add › `0 19 * * *` (that is 3:00 AM Manila time, every day). Save.
+5. **Paste the new `worker.js`** (Edit code › paste › Deploy) if you have not already.
+6. **Check it.** From a terminal: `curl -X POST -H "Authorization: Bearer YOUR_KEY" https://songs-api.marc-abisado.workers.dev/api/backup/run` — it answers with the tables and row counts. `curl -H "Authorization: Bearer YOUR_KEY" https://songs-api.marc-abisado.workers.dev/api/backup` lists the backups kept.
+
+What it keeps: one folder per run, `backups/YYYY-MM-DD/HHMM/` (UTC), with one file per table (`teams`, `keys`, `items`, `shares`, `lib`, `outs`, `reports`; one JSON row per line) and a `done.json` with the counts. PDF pieces (`files`) are skipped unless the variable `BACKUP_FILES` is `1`, because they are the bulk of the database and can be re-uploaded from the phones. The last 35 runs are kept (`BACKUP_KEEP` changes that). Nothing in a backup is sent anywhere else; the bucket is private.
+
+**Restoring.** This writes rows back with "insert or replace": rows made after the backup stay, nothing is deleted, so it is safe to restore one table or the whole set.
+
+```
+curl -X POST -H "Authorization: Bearer YOUR_KEY" -H "Content-Type: application/json" \
+  -d '{"prefix":"backups/2026-12-07/1900","tables":["items"],"confirm":"RESTORE"}' \
+  https://songs-api.marc-abisado.workers.dev/api/backup/restore
+```
+
+Leave out `tables` to restore every text table. For a single church, restore `items` and then ask the team to open Awitan once; the devices keep the newer of each song by its "updated" time.
+
+**Plan limits.** On the Workers free plan a run has 10 ms of CPU time. A few thousand songs fit; when the whole database passes roughly 20 MB, the run stops at the limit (the night's folder is then incomplete and `done.json` is missing, so it shows up as such in the list). The fix is the Workers Paid plan ($5 a month), which also removes the 100,000 requests a day cap; with several churches on Sunday mornings that is the plan to be on anyway. Backups count as D1 row reads (a full read of the database each night), which is small next to the 5 million a day allowance.
+
 ## Roles: editor, worship team and small group links (December 2026)
 
 The first team link is the **editor link** (hash in `teams.keyhash`). The editor can make two more kinds of link in Awitan › Team › Team links; they live in the `keys` table (made automatically):

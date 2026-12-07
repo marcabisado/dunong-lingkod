@@ -39,6 +39,10 @@
      GET    /api/gsheet?id=ID&gid=GID                         -> CSV of a Google Sheet shared as "anyone with the link"
      GET    /api/stats                                        -> totals and database size (no lyrics, no names), for usage checks
      GET    /api/gdoc?id=DOCID                                -> .docx bytes    a Google Doc shared as "anyone with the link"
+     GET    /api/backup                                       -> {runs}         backups kept in R2 (Authorization: Bearer BACKUP_KEY)
+     POST   /api/backup/run                                   -> {prefix, …}    make a backup now (BACKUP_KEY)
+     POST   /api/backup/restore   {prefix, tables?, confirm:"RESTORE"}          write a backup's rows back (BACKUP_KEY)
+   Backups: a Cron Trigger calls scheduled() every night; see README "Backups".
    Curators: set the Worker variable CURATOR_TEAMS to one or more team IDs (comma between them).
    Library rights: pd (public domain), own (the church's own song), permission (the writer allows it), details (no lyrics kept).
    Team calls send the team key as "Authorization: Bearer KEY". Only a SHA-256 of the key is stored. */
@@ -150,6 +154,90 @@ function setAllowed(team, grp, existing) {
 }
 const setGrp = d => (d && typeof d.grp === 'string') ? d.grp : '';
 
+/* ---------------- nightly backup to R2 (binding BACKUP), see README "Backups" ----------------
+   One object per table per run: backups/YYYY-MM-DD/HHMM/<table>.ndjson (one JSON row per line).
+   Text tables only, unless BACKUP_FILES=1 (PDF pieces are big and can be re-uploaded from the phones).
+   Keeps the last BACKUP_KEEP runs (default 35). On the Workers free plan a run has 10 ms of CPU; a library of
+   a few thousand songs fits, bigger ones need the Workers Paid plan (the run then just stops at the limit, nothing breaks). */
+const BACKUP_TABLES = ['teams', 'keys', 'items', 'shares', 'lib', 'outs', 'reports'];
+const BACKUP_PAGE = 400;
+function bkEsc(v) { /* a cell as JSON; data columns already hold JSON text, so they are embedded as they are */
+  return v == null ? 'null' : typeof v === 'number' ? String(v) : JSON.stringify(v);
+}
+function bkStamp(d = new Date()) {
+  const z = n => String(n).padStart(2, '0');
+  return { day: `${d.getUTCFullYear()}-${z(d.getUTCMonth() + 1)}-${z(d.getUTCDate())}`, hm: z(d.getUTCHours()) + z(d.getUTCMinutes()) };
+}
+async function backupTable(db, bucket, prefix, table, keyCols) {
+  const parts = []; let n = 0, last = null;
+  for (;;) {
+    const where = last ? 'WHERE ' + keyCols.map((c, i) => `(${keyCols.slice(0, i).map(k => `${k} = ?`).concat(`${c} > ?`).join(' AND ')})`).join(' OR ') : '';
+    const binds = last ? keyCols.flatMap((c, i) => keyCols.slice(0, i).map(k => last[k]).concat(last[c])) : [];
+    const rows = (await db.prepare(`SELECT * FROM ${table} ${where} ORDER BY ${keyCols.join(', ')} LIMIT ${BACKUP_PAGE}`).bind(...binds).all()).results || [];
+    for (const r of rows) {
+      const cells = [];
+      for (const k in r) {
+        let v = r[k];
+        if (v && typeof v === 'object') { const u = v instanceof ArrayBuffer ? new Uint8Array(v) : new Uint8Array(v); let b = ''; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); v = btoa(b); } /* BLOB → base64 (files only) */
+        cells.push(JSON.stringify(k) + ':' + ((k === 'data' || k === 'state') && typeof v === 'string' && /^[\[{]/.test(v) ? v : bkEsc(v)));
+      }
+      parts.push('{' + cells.join(',') + '}\n'); n++;
+    }
+    if (rows.length < BACKUP_PAGE) break;
+    last = rows[rows.length - 1];
+  }
+  await bucket.put(`${prefix}/${table}.ndjson`, new Blob(parts, { type: 'application/x-ndjson' }), { customMetadata: { rows: String(n) } });
+  return n;
+}
+const BACKUP_KEYS = { teams: ['id'], keys: ['team', 'role', 'grp'], items: ['team', 'kind', 'id'], shares: ['sid'], lib: ['id'], outs: ['code'], reports: ['id'], files: ['team', 'fid', 'part'] };
+async function runBackup(env, why) {
+  const db = env.DB, bucket = env.BACKUP;
+  if (!bucket) throw new Error('No R2 bucket is bound as BACKUP.');
+  await setup(db);
+  const { day, hm } = bkStamp(), prefix = `backups/${day}/${hm}`, counts = {}, t0 = Date.now();
+  const tables = BACKUP_TABLES.concat(String(env.BACKUP_FILES || '') === '1' ? ['files'] : []);
+  for (const t of tables) counts[t] = await backupTable(db, bucket, prefix, t, BACKUP_KEYS[t]);
+  await bucket.put(`${prefix}/done.json`, JSON.stringify({ when: new Date().toISOString(), why, tables: counts, ms: Date.now() - t0 }), { httpMetadata: { contentType: 'application/json' } });
+  /* keep the last N runs */
+  const keep = Math.max(3, parseInt(env.BACKUP_KEEP || '35', 10) || 35);
+  const runs = await listBackups(bucket);
+  for (const r of runs.slice(keep)) { const l = await bucket.list({ prefix: r.prefix + '/' }); if (l.objects.length) await bucket.delete(l.objects.map(o => o.key)); }
+  return { prefix, tables: counts, ms: Date.now() - t0, kept: Math.min(keep, runs.length) };
+}
+async function listBackups(bucket) {
+  const runs = [];
+  for (let cursor; ;) {
+    const l = await bucket.list({ prefix: 'backups/', delimiter: '/', cursor });
+    for (const day of l.delimitedPrefixes) { const d = await bucket.list({ prefix: day, delimiter: '/' }); for (const run of d.delimitedPrefixes) runs.push({ prefix: run.replace(/\/$/, '') }); }
+    if (!l.truncated) break; cursor = l.cursor;
+  }
+  runs.sort((a, b) => a.prefix < b.prefix ? 1 : -1);
+  for (const r of runs) { const o = await bucket.get(r.prefix + '/done.json'); if (o) Object.assign(r, await o.json()); }
+  return runs;
+}
+/* restore: INSERT OR REPLACE every row of the chosen tables from one run. Rows added after the backup stay (nothing is deleted). */
+async function restoreBackup(env, prefix, tables) {
+  const db = env.DB, bucket = env.BACKUP, out = {};
+  await setup(db);
+  for (const t of tables) {
+    if (!BACKUP_KEYS[t]) continue;
+    const o = await bucket.get(`${prefix}/${t}.ndjson`); if (!o) { out[t] = 'missing'; continue; }
+    const lines = (await o.text()).split('\n').filter(Boolean); let n = 0, batch = [];
+    for (const line of lines) {
+      const r = JSON.parse(line); const cols = Object.keys(r);
+      const vals = cols.map(k => { const v = r[k]; if (v && typeof v === 'object') return (k === 'data' && t === 'files') ? Uint8Array.from(atob(v), c => c.charCodeAt(0)) : JSON.stringify(v); return v; });
+      /* files.data was written as base64 text */
+      if (t === 'files') { const i = cols.indexOf('data'); if (i >= 0 && typeof vals[i] === 'string') vals[i] = Uint8Array.from(atob(vals[i]), c => c.charCodeAt(0)); }
+      batch.push(db.prepare(`INSERT OR REPLACE INTO ${t} (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`).bind(...vals));
+      if (batch.length >= 50) { await db.batch(batch); n += batch.length; batch = []; }
+    }
+    if (batch.length) { await db.batch(batch); n += batch.length; }
+    out[t] = n;
+  }
+  return out;
+}
+const backupAuth = (req, env) => { const h = req.headers.get('Authorization') || ''; const k = h.startsWith('Bearer ') ? h.slice(7).trim() : ''; return !!env.BACKUP_KEY && k === env.BACKUP_KEY; };
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
@@ -187,6 +275,22 @@ export default {
         const buf = await r.arrayBuffer();
         if (buf.byteLength > 8e6) return fail(req, 'This document is too big.', 413);
         return new Response(buf, { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ...cors(req) } });
+      }
+
+      /* backups: list, run now, restore. Needs the Worker secret BACKUP_KEY as "Authorization: Bearer …" */
+      if (p[1] === 'backup') {
+        if (!backupAuth(req, env)) return fail(req, 'not allowed', 401);
+        if (!env.BACKUP) return fail(req, 'No R2 bucket is bound as BACKUP. See the README, "Backups".', 500);
+        if (p.length === 2 && req.method === 'GET') return json(req, { runs: await listBackups(env.BACKUP) });
+        if (p[2] === 'run' && req.method === 'POST') return json(req, await runBackup(env, 'manual'));
+        if (p[2] === 'restore' && req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const prefix = String(b.prefix || ''); if (!/^backups\/\d{4}-\d{2}-\d{2}\/\d{4}$/.test(prefix)) return fail(req, 'prefix must look like backups/2026-12-07/1900');
+          const tables = Array.isArray(b.tables) && b.tables.length ? b.tables.filter(t => BACKUP_KEYS[t]) : BACKUP_TABLES;
+          if (b.confirm !== 'RESTORE') return fail(req, 'Send {"confirm":"RESTORE"} to really write the rows back.');
+          return json(req, { restored: await restoreBackup(env, prefix, tables) });
+        }
+        return fail(req, 'not found', 404);
       }
 
       /* usage numbers for the weekly check: totals only, kept for 10 minutes */
@@ -571,5 +675,10 @@ export default {
     } catch (e) {
       return fail(req, 'Server error: ' + (e && e.message || e), 500);
     }
+  },
+  /* the nightly backup: Worker › Settings › Triggers › Cron Triggers, e.g. "0 19 * * *" (3 AM Manila) */
+  async scheduled(event, env, ctx) {
+    const r = await runBackup(env, 'cron ' + (event.cron || ''));
+    console.log('backup ' + r.prefix + ' ' + JSON.stringify(r.tables) + ' in ' + r.ms + ' ms');
   }
 };
