@@ -20,7 +20,9 @@ t = api('/api/teams', body={'name': 'Ann test'}); now = int(time.time() * 1000);
 api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [
     {'kind': 'song', 'id': 's1', 'data': {'id': 's1', 'title': 'First Song', 'key': 'C', 'body': 'Verse:\nFirst song words'}, 'updated': now},
     {'kind': 'deck', 'id': 'dk1', 'data': {'id': 'dk1', 'title': 'Sermon Deck', 'spk': 'Ptr', 'slides': [{'type': 'h', 'text': 'Point one'}]}, 'updated': now},
-    {'kind': 'set', 'id': 'set1', 'data': {'id': 'set1', 'name': 'Sunday', 'date': today, 'items': [{'song': 's1'}, {'deck': 'dk1', 'title': 'Sermon Deck', 'n': 1}]}, 'updated': now}]})
+    {'kind': 'set', 'id': 'set1', 'data': {'id': 'set1', 'name': 'Sunday', 'date': today, 'items': [{'song': 's1'}, {'deck': 'dk1', 'title': 'Sermon Deck', 'n': 1}]}, 'updated': now},
+    {'kind': 'set', 'id': 'set2', 'data': {'id': 'set2', 'name': 'Wednesday Prayer', 'date': '2099-01-07', 'items': [{'song': 's1'}]}, 'updated': now}]
+    + [{'kind': 'deck', 'id': f'old{i}', 'data': {'id': f'old{i}', 'title': f'Old Sermon {i}', 'spk': 'Ptr', 'slides': [{'type': 'h', 'text': 'x'}]}, 'updated': now - 86400000 * (i + 1)} for i in range(10)]})
 def items(kind=None):
     return {(x['kind'], x['id']): x for x in api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': []})['items'] if kind is None or x['kind'] == kind}
 set_items = lambda: items()[('set', 'set1')]['data']['items']
@@ -64,23 +66,56 @@ with sync_playwright() as pw:
     step('second laptop', second_laptop)
 
     def to_lineup():
-        M.locator('#annL li').first.locator('[data-add]').click(); M.wait_for_timeout(1500)
+        M.locator('#annL li').first.locator('[data-add]').click(); M.wait_for_timeout(300)
+        check('＋ Lineup asks which lineup (today first)', M.locator('#dlgIn li[data-set]').count() == 2 and 'Sunday' in M.locator('#dlgIn li[data-set]').first.inner_text(), M.locator('#dlgIn').inner_text())
+        M.locator('#dlgIn li[data-set="set1"]').click(); M.wait_for_timeout(1500)
         it = set_items()
         check('＋ Lineup: the announcement is in the team lineup', any(x.get('deck') and x.get('t') == 'ann' for x in it), it)
         M.click('.tabs [data-tab=lineup]'); M.wait_for_timeout(300)
         check('Lineup row shows 📢 and the title', any(r.startswith('📢') and 'Fellowship Lunch' in r for r in rows()), rows())
         # countdown
-        M.click('.tabs [data-tab=more]'); M.wait_for_timeout(200); M.fill('#cdM', '3'); M.fill('#cdL', 'We start in'); M.click('#cdLn'); M.wait_for_timeout(1500)
+        M.click('.tabs [data-tab=more]'); M.wait_for_timeout(200); M.fill('#cdM', '3'); M.fill('#cdL', 'We start in'); M.click('#cdLn'); M.wait_for_timeout(300); M.locator('#dlgIn li[data-set="set1"]').click(); M.wait_for_timeout(1500)
         cd = [x for x in items('deck').values() if x['data'].get('type') == 'cd']
         check('＋ Put in the lineup: countdown saved with its minutes and words', len(cd) == 1 and cd[0]['data']['min'] == 3 and cd[0]['data']['label'] == 'We start in', cd)
         # picture
         M.click('.tabs [data-tab=media]'); M.wait_for_timeout(200); M.set_input_files('#mIn', POSTER); M.wait_for_timeout(2500)
-        M.locator('#mlist li').first.locator('[data-add]').click(); M.wait_for_timeout(2500)
+        M.locator('#mlist li').first.locator('[data-add]').click(); M.wait_for_timeout(300); M.locator('#dlgIn li[data-set="set1"]').click(); M.wait_for_timeout(2500)
         pic = [x for x in items('deck').values() if x['data'].get('type') == 'pic']
         check('＋ Lineup on a picture: shared with the team, made small', len(pic) == 1 and pic[0]['data']['img'].startswith('data:image/jpeg') and len(pic[0]['data']['img']) <= 170000, [len(x['data'].get('img', '')) for x in pic])
         M.click('.tabs [data-tab=lineup]'); M.wait_for_timeout(300)
         r = rows(); check('Lineup: song, sermon, announcement, countdown, picture', r[0] == 'First Song' and r[1].startswith('📖') and r[2].startswith('📢') and r[3].startswith('⏱') and r[4].startswith('🖼'), r)
     step('to lineup', to_lineup)
+
+    def sermons():
+        M.click('.tabs [data-tab=more]'); M.wait_for_timeout(300)
+        check('All the team\'s sermon slides are listed (not only 8)', M.locator('#dkl li[data-deck]').count() == 11, M.locator('#dkl li[data-deck]').count())
+        check('...newest first, with how many lineups use it', 'Sermon Deck' in M.locator('#dkl li').first.inner_text() and 'in 1 lineup' in M.locator('#dkl li').first.inner_text(), M.locator('#dkl li').first.inner_text())
+        M.fill('#dq', 'old sermon 7'); M.wait_for_timeout(200)
+        check('Search finds one sermon', M.locator('#dkl li[data-deck]').count() == 1 and 'Old Sermon 7' in M.locator('#dkl').inner_text())
+        M.locator('#dkl li[data-deck="old7"] [data-add]').click(); M.wait_for_timeout(300)
+        M.locator('#dlgIn li[data-set="set2"]').click(); M.wait_for_timeout(1500)
+        s2 = items()[('set', 'set2')]['data']['items']
+        check('＋ Lineup on a sermon: added to the chosen lineup (not the open one)', any(x.get('deck') == 'old7' for x in s2) and not any(x.get('deck') == 'old7' for x in set_items()), s2)
+        M.locator('#dkl li[data-deck="old7"] [data-add]').click(); M.wait_for_timeout(300); M.locator('#dlgIn li[data-set="set2"]').click(); M.wait_for_timeout(500)
+        check('Adding it again to the same lineup: says it is already there', sum(1 for x in items()[('set', 'set2')]['data']['items'] if x.get('deck') == 'old7') == 1)
+        M.fill('#dq', ''); M.wait_for_timeout(100)
+        # slides made in Pangaral on this computer only: go to the team when added
+        M.evaluate("localStorage.setItem('ss-decks', JSON.stringify({loc1: {id: 'loc1', title: 'Local Sermon', spk: 'Me', slides: [{type: 'h', text: 'Hi'}], updated: Date.now()}}))")
+        M.click('.tabs [data-tab=lineup]'); M.click('.tabs [data-tab=more]'); M.wait_for_timeout(300)
+        M.locator('#dkl li[data-deck="loc1"] [data-add]').click(); M.wait_for_timeout(300); M.locator('#dlgIn li[data-set="set1"]').click(); M.wait_for_timeout(1500)
+        check('Slides only on this computer go to the team and the lineup', ('deck', 'loc1') in items('deck') and any(x.get('deck') == 'loc1' for x in set_items()))
+        # move a sermon row to another lineup
+        M.click('.tabs [data-tab=lineup]'); M.wait_for_timeout(300)
+        k = [i for i, r in enumerate(rows()) if 'Sermon Deck' in r][0]
+        M.locator(f'#lineup li[data-i="{k}"]').click(); M.wait_for_timeout(200); M.locator(f'#lineup li[data-i="{k}"] [data-mv]').click(); M.wait_for_timeout(300)
+        check('⇄ asks which lineup, without the one it is in', M.locator('#dlgIn li[data-set]').count() == 1 and M.locator('#dlgIn li[data-set="set2"]').count() == 1)
+        M.locator('#dlgIn li[data-set="set2"]').click(); M.wait_for_timeout(1500)
+        s2 = items()[('set', 'set2')]['data']['items']
+        check('Moved: out of this lineup, into the other', not any(x.get('deck') == 'dk1' for x in set_items()) and any(x.get('deck') == 'dk1' for x in s2), (set_items(), s2))
+        M.locator('#toast button').last.click(); M.wait_for_timeout(1500)
+        check('Undo puts it back', any(x.get('deck') == 'dk1' for x in set_items()) and not any(x.get('deck') == 'dk1' for x in items()[('set', 'set2')]['data']['items']))
+        check('Songs have no ⇄ (only slides, announcements, countdown, pictures)', M.locator('#lineup li[data-i="0"] [data-mv]').count() == 0)
+    step('sermons', sermons)
 
     def present():
         M.locator('#lineup li[data-i="2"] [data-go]').click(); M.wait_for_timeout(800)

@@ -48,11 +48,14 @@ const TX={en:{
   recent:'Recent',
   ann:'Announcement',annTitle:'Title',annBody:'Text (an empty line starts a new slide)',annAdd:'Save announcement',
   annTeam:'Saved in the team library: every Presenter laptop of the team has them, and you can put them in the lineup.',annLocal:'Saved on this laptop. With a team library they are shared with the team and can go in the lineup.',
-  addLn:'＋ Lineup',addLnT:'Add to the lineup (then drag it to its place)',cdAdd:'＋ Put in the lineup',cdItem:'Countdown',picItem:'Picture',picT:'Pictures can go in the lineup: ＋ Lineup. PDF slides and videos stay on this laptop.',
+  addLn:'＋ Lineup',addLnT:'Add to the lineup (then drag it to its place)',cdAdd:'＋ Put in the lineup',cdItem:'Countdown',picItem:'Picture',picT:'Pictures can go in a lineup: click ＋ beside one. PDF slides and videos stay on this laptop.',
   picBig:'This picture is too big to share with the team even after making it smaller.',picWait:'Preparing the picture…',
   delAnn:n=>'Delete the announcement "'+n+'"?',delAnnTeam:'It is removed for the whole team, and from lineups that use it.',delDeck:n=>'Delete the sermon slides "'+n+'"?',
   delDeckTeam:'They are removed from the team and from lineups that use them. Pangaral keeps its own copy on the computer that made them.',delDeckLocal:'They are removed from this computer (also from Pangaral\'s list here).',
-  usedIn:n=>'Used in '+n+(n===1?' lineup.':' lineups.'),deleted:'Deleted',cdMinN:n=>n+' min',annSub:n=>n+(n===1?' slide':' slides')+' · announcement',
+  usedIn:n=>'Used in '+n+(n===1?' lineup.':' lineups.'),deleted:'Deleted',
+  pickTo:'Add to which lineup?',moveTo:'Move to which lineup?',mvRow:'Move to another lineup',nItems:n=>n+(n===1?' item':' items'),onScreen:'open now',
+  already:n=>'Already in the lineup “'+n+'”.',movedTo:n=>'Moved to the lineup “'+n+'”.',deckBig:'These slides are too big to share with the team. Send them from Pangaral instead.',
+  dq:'Search sermon slides',noDq:'No sermon slides match.',inSets:n=>'in '+n+(n===1?' lineup':' lineups'),cdMinN:n=>n+' min',annSub:n=>n+(n===1?' slide':' slides')+' · announcement',
   cd:'Countdown',cdMin:'Minutes',cdUntil:'Or until (time)',cdLabel:'Words above it',cdLabelDef:'The service starts in',cdShow:'Show countdown',
   pics:'Pictures',picsAdd:'Add pictures',picsT:'Posters and announcement pictures. They stay on this laptop.',
   notice:'Scrolling notice',noticePh:'e.g. Please silence your phones · Fellowship lunch after the service',noticeOn:'Show',noticeOff:'Stop',
@@ -103,11 +106,14 @@ const TX={en:{
   recent:'Kamakailan',
   ann:'Announcement',annTitle:'Title',annBody:'Text (ang bakanteng line ay bagong slide)',annAdd:'I-save ang announcement',
   annTeam:'Naka-save sa team library: nasa bawat Presenter laptop ng team, at puwedeng ilagay sa lineup.',annLocal:'Naka-save sa laptop na ito. Kapag may team library, kasama ito ng team at puwedeng ilagay sa lineup.',
-  addLn:'＋ Lineup',addLnT:'Idagdag sa lineup (tapos i-drag sa tamang puwesto)',cdAdd:'＋ Ilagay sa lineup',cdItem:'Countdown',picItem:'Picture',picT:'Puwedeng ilagay sa lineup ang pictures: ＋ Lineup. Nasa laptop na ito lang ang PDF slides at videos.',
+  addLn:'＋ Lineup',addLnT:'Idagdag sa lineup (tapos i-drag sa tamang puwesto)',cdAdd:'＋ Ilagay sa lineup',cdItem:'Countdown',picItem:'Picture',picT:'Puwedeng ilagay sa lineup ang pictures: i-click ang ＋ sa tabi nito. Nasa laptop na ito lang ang PDF slides at videos.',
   picBig:'Masyadong malaki ang picture na ito para i-share sa team kahit pinaliit na.',picWait:'Inihahanda ang picture…',
   delAnn:n=>'Burahin ang announcement na "'+n+'"?',delAnnTeam:'Mabubura ito para sa buong team, at sa lineups na gumagamit nito.',delDeck:n=>'Burahin ang sermon slides na "'+n+'"?',
   delDeckTeam:'Mabubura ito sa team at sa lineups na gumagamit nito. May sariling kopya ang Pangaral sa computer na gumawa nito.',delDeckLocal:'Mabubura ito sa computer na ito (pati sa listahan ng Pangaral dito).',
-  usedIn:n=>'Ginagamit sa '+n+' lineup.',deleted:'Nabura na',cdMinN:n=>n+' min',annSub:n=>n+' slide · announcement',
+  usedIn:n=>'Ginagamit sa '+n+' lineup.',deleted:'Nabura na',
+  pickTo:'Saang lineup idadagdag?',moveTo:'Saang lineup ililipat?',mvRow:'Ilipat sa ibang lineup',nItems:n=>n+' item',onScreen:'bukas ngayon',
+  already:n=>'Nasa lineup na “'+n+'” na ito.',movedTo:n=>'Nailipat sa lineup na “'+n+'”.',deckBig:'Masyadong malaki ang slides na ito para i-share sa team. Ipadala na lang mula sa Pangaral.',
+  dq:'Hanapin ang sermon slides',noDq:'Walang sermon slides na tugma.',inSets:n=>'nasa '+n+' lineup',cdMinN:n=>n+' min',annSub:n=>n+' slide · announcement',
   cd:'Countdown',cdMin:'Minutes',cdUntil:'O hanggang (oras)',cdLabel:'Salita sa itaas',cdLabelDef:'Magsisimula ang service sa',cdShow:'Ipakita ang countdown',
   pics:'Pictures',picsAdd:'Magdagdag ng pictures',picsT:'Posters at announcement pictures. Nasa laptop na ito lang.',
   notice:'Tumatakbong notice',noticePh:'hal. Paki-silent ang phones · May fellowship lunch pagkatapos ng service',noticeOn:'Ipakita',noticeOff:'Itigil',
@@ -203,7 +209,7 @@ async function pull(){
       const r=await api('/api/t/'+S0.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes:sent}});
       if(SRC!==S0)return;
       for(const c of sent){if(c.kind==='set'&&PENDING[c.id]===c.updated)delete PENDING[c.id];if(c.kind==='song'&&PSONG[c.id]===c.updated)delete PSONG[c.id];if(c.kind==='deck'&&PDECK[c.id]===c.updated)delete PDECK[c.id]}savePending();savePsong();savePdeck();
-      if(r.role&&SRC.role!==r.role){SRC.role=r.role;const tm=TEAMS.find(x=>x.id===SRC.id);if(tm){tm.role=r.role;saveTeams()}if(PV&&PV.edit)drawPreview()}
+      if(r.grp!==undefined)SRC.grp=r.grp;if(r.role&&SRC.role!==r.role){SRC.role=r.role;const tm=TEAMS.find(x=>x.id===SRC.id);if(tm){tm.role=r.role;saveTeams()}if(PV&&PV.edit)drawPreview()}
       for(const b of r.rejected||[]){if(b.kind==='song'){if(!b.gone&&b.data)D.songs[b.id]={...b.data,id:b.id,updated:b.updated};changed.songs.add(b.id);toast(T('cantFix'),7000);continue}
         if(b.kind!=='set')continue;if(b.gone)delete D.sets[b.id];else D.sets[b.id]={...(b.data||{}),id:b.id,updated:b.updated,deleted:!!b.deleted};changed.sets.add(b.id);toast(T('cantEdit'),6000)}
       for(const it of r.items){
@@ -284,6 +290,12 @@ function saveSet(st){st.updated=now();PENDING[st.id]=st.updated;savePending();pe
 function moveRow(st,from,to){const items=lineupItems(st);if(to<0||to>=items.length||from===to)return;
   const raw=st.items,a=raw.indexOf(items[from]),b=raw.indexOf(items[to]);if(a<0||b<0)return;
   const [m]=raw.splice(a,1);raw.splice(raw.indexOf(items[to])+(to>from?1:0),0,m);saveSet(st)}
+/* a row to another lineup in one step (with undo) */
+function moveRowTo(st,k){const items=lineupItems(st);const x=items[k];if(!x)return;
+  pickLineup(T('moveTo'),st.id,to=>{
+    if(x.deck&&(to.items||[]).some(i=>i&&i.deck===x.deck)){toast(T('already',to.name||T('lineup')));return}
+    const pos=st.items.indexOf(x);if(pos<0)return;st.items.splice(pos,1);to.items=to.items||[];to.items.push(x);saveSet(st);saveSet(to);
+    toastAct(T('movedTo',to.name||T('lineup')),T('undo'),()=>{const j=to.items.indexOf(x);if(j>=0){to.items.splice(j,1);st.items.splice(Math.min(pos,st.items.length),0,x);saveSet(to);saveSet(st)}})})}
 function removeRow(st,k){const items=lineupItems(st);const x=items[k];if(!x)return;const pos=st.items.indexOf(x);st.items.splice(pos,1);saveSet(st);
   const xd=x.deck&&D.decks[x.deck];const drop=xd&&!xd.deleted&&(xd.type==='cd'||xd.type==='pic')&&!setsUsing(x.deck).length;if(drop)saveDeck({...xd,deleted:true});
   const name=x.deck?((getDeck(x.deck)||{}).title||x.title||T('deck')):((D.songs[x.song]||{}).title||'');
@@ -304,9 +316,20 @@ const annParas=b=>String(b||'').replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.spli
 const annDeck=x=>({id:x.id,type:'ann',title:x.title||'',body:x.body||'',slides:(annParas(x.body).length?annParas(x.body):[[]]).map(lines=>({type:'c',lines}))});
 const teamAnns=()=>Object.values(D.decks||{}).filter(d=>d&&!d.deleted&&d.type==='ann').sort((a,b)=>(a.title||'').localeCompare(b.title||''));
 const setsUsing=id=>liveSets().filter(st=>(st.items||[]).some(i=>i&&i.deck===id));
-function addDeckToLineup(d){
+/* choose a lineup: today's first, then the coming ones, then the past ones; a small group link sees its own group's */
+function pickLineup(title,skip,cb){
+  const sets=sortedSets().filter(x=>x.id!==skip&&(SRC.role!=='group'||!SRC.grp||x.grp===SRC.grp));
+  if(!sets.length){toast(T('noLineup'),5000);return}
+  const cur=curSetId();
+  openDlg(`<h2>${esc(title)}</h2><ul class="list pickl" style="max-height:60vh;overflow:auto">${sets.slice(0,60).map(x=>`<li data-set="${esc(x.id)}" tabindex="0"><span class="t"><b>${esc(x.name||'—')}</b><small>${esc([x.date?fmtDate(x.date):'',x.grp?grpLabel(x.grp):'',T('nItems',lineupItems(x).length)].filter(Boolean).join(' · '))}</small></span>${x.id===cur?`<span class="k">${esc(T('onScreen'))}</span>`:''}</li>`).join('')}</ul>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="pkNo">${T('cancel')}</button></div>`);
+  const go=li=>{const st=D.sets[li.dataset.set];closeDlg();if(st)cb(st)};
+  $('#pkNo').onclick=closeDlg;$('#dlgIn').onclick=e=>{const li=e.target.closest('li[data-set]');if(li)go(li)};
+  $('#dlgIn').onkeydown=e=>{const li=e.target.closest('li[data-set]');if(li&&e.key==='Enter')go(li)}}
+function addDeckToLineup(d,st){
   if(!canEditSets()){toast(T('localEdit'),5000);return false}
-  const id=curSetId(),st=D.sets[id];if(!st){toast(T('noLineup'),5000);return false}
+  st=st||D.sets[curSetId()];if(!st){toast(T('noLineup'),5000);return false}
+  if((st.items||[]).some(i=>i&&i.deck===d.id)){toast(T('already',st.name||T('lineup')));return false}
   st.items=st.items||[];st.items.push({deck:d.id,title:d.title||'',n:(d.slides||[]).length,t:d.type||''});saveSet(st);
   toast(T('addedTo',d.title||T(d.type==='cd'?'cdItem':d.type==='pic'?'picItem':'ann'),st.name||T('lineup')));return true}
 /* a picture for the team: made small enough to travel with the lineup (a JPEG of at most about 170 KB) */
@@ -316,14 +339,14 @@ async function picData(blob){const bm=await createImageBitmap(blob);
     const u=c.toDataURL('image/jpeg',q);if(u.length<=170000)return u}
   return ''}
 const isPic=x=>x.kind==='image'||x.kind==='deck'&&x.src!=='pdf'&&(x.pages||[]).length===1;
-async function addPicToLineup(x){
+async function addPicToLineup(x,st){
   if(!canEditSets()){toast(T('localEdit'),5000);return}
   let d=Object.values(D.decks).find(z=>z&&!z.deleted&&z.type==='pic'&&z.src===x.id);
   if(!d){toast(T('picWait'));const b=await A.idbGet('media',x.media||(x.pages||[])[0]).catch(()=>null);const u=b?await picData(b).catch(()=>''):'';if(!u){toast(T('picBig'),6000);return}
     d={id:uid(),type:'pic',src:x.id,title:x.name||T('picItem'),img:u,slides:[{type:'h',text:x.name||T('picItem')}]};saveDeck(d)}
-  addDeckToLineup(d)}
-function addCdToLineup(){const d={id:uid(),type:'cd',title:T('cdItem'),min:+P.cdMin||5,until:P.cdUntil||'',label:P.cdLabel||T('cdLabelDef'),slides:[{type:'h',text:P.cdLabel||T('cdLabelDef')}]};
-  if(!canEditSets()){toast(T('localEdit'),5000);return}if(!D.sets[curSetId()]){toast(T('noLineup'),5000);return}saveDeck(d);addDeckToLineup(d)}
+  addDeckToLineup(d,st)}
+function addCdToLineup(st){const d={id:uid(),type:'cd',title:T('cdItem'),min:+P.cdMin||5,until:P.cdUntil||'',label:P.cdLabel||T('cdLabelDef'),slides:[{type:'h',text:P.cdLabel||T('cdLabelDef')}]};
+  if(!canEditSets()){toast(T('localEdit'),5000);return}st=st||D.sets[curSetId()];if(!st){toast(T('noLineup'),5000);return}saveDeck(d);addDeckToLineup(d,st)}
 /* one lineup row as a Presenter item: a song, or sermon slides from Pangaral */
 function rowItem(st,items,k){const x=items[k];if(!x)return null;if(x.deck)return {type:'deck',deck:x.deck,setId:st.id,idx:k,title:x.title||'',t:x.t||''};return {type:'song',song:x.song,setId:st.id,idx:k,setKey:x.key||'',note:x.note||''}}
 /* sermon decks: from the team (Pangaral › Send to the lineup) or this computer (› Open in Presenter) */
@@ -712,7 +735,7 @@ function drawLineup(box,ch,soft){
   if(!sets.length&&SRC&&!SRC.local&&!D.synced){box.innerHTML=`<div class="empty"><b>⏳</b>${T('loadingLib')}</div>`;return}
   if(!sets.length){box.innerHTML=`<div class="empty"><b>${T('noSets')}</b>${T('noSetsT')}<p><a class="btn sm" href="/songs/#/sets" target="_blank" rel="noopener">${T('openAwitan')} ↗</a></p></div>`;return}
   const st=D.sets[id];const items=lineupItems(st);const ed=canEditSets()&&!!st;
-  const tools=i=>ed?`<span class="rowt"><button class="ib" data-up="${i}" title="${esc(T('moveUp'))}" aria-label="${esc(T('moveUp'))}"${i?'':' disabled'}>↑</button><button class="ib" data-dn="${i}" title="${esc(T('moveDown'))}" aria-label="${esc(T('moveDown'))}"${i<items.length-1?'':' disabled'}>↓</button><button class="ib" data-rm="${i}" title="${esc(T('rmLine'))}" aria-label="${esc(T('rmLine'))}">✕</button></span>`:'';
+  const tools=i=>ed?`<span class="rowt"><button class="ib" data-up="${i}" title="${esc(T('moveUp'))}" aria-label="${esc(T('moveUp'))}"${i?'':' disabled'}>↑</button><button class="ib" data-dn="${i}" title="${esc(T('moveDown'))}" aria-label="${esc(T('moveDown'))}"${i<items.length-1?'':' disabled'}>↓</button>${items[i]&&items[i].deck?`<button class="ib" data-mv="${i}" title="${esc(T('mvRow'))}" aria-label="${esc(T('mvRow'))}">⇄</button>`:''}<button class="ib" data-rm="${i}" title="${esc(T('rmLine'))}" aria-label="${esc(T('rmLine'))}">✕</button></span>`:'';
   box.innerHTML=`<label>${T('pickSet')}<select id="setSel">${setOptions(sets,id)}</select></label>
     <ul class="list" id="lineup" style="margin-top:8px">${items.map((x,i)=>{if(x.deck){const d=getDeck(x.deck);
         return `<li data-i="${i}" tabindex="0" class="deck${ch&&ch.decks&&ch.decks.has(x.deck)?' flash':''}"${ed?' draggable="true"':''}>${ed?'<span class="hdl" aria-hidden="true">⋮⋮</span>':''}<span class="n">${i+1}</span><span class="t"><b>${deckIcon(d||{type:x.t})} ${esc((d&&d.title)||x.title||T('deck'))}</b><small>${esc(!d?T('deckGone'):d.type==='cd'?(d.until||T('cdMinN',d.min||5))+' · '+(d.label||''):d.type==='pic'?T('picItem'):d.type==='ann'?T('annSub',(d.slides||[]).length):T('deckSub',(d.slides||[]).length))}</small></span>${tools(i)}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}"${d?'':' disabled'}>▶</button></li>`}
@@ -723,7 +746,7 @@ function drawLineup(box,ch,soft){
   $('#setSel').onchange=e=>{pinSet(e.target.value);drawLeft()};
   const itemAt=i=>rowItem(st,items,i);
   $('#lineup').onclick=e=>{
-    const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]'),rm=e.target.closest('[data-rm]');
+    const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]'),rm=e.target.closest('[data-rm]'),mv=e.target.closest('[data-mv]');if(mv){moveRowTo(st,+mv.dataset.mv);return}
     if(up){moveRow(st,+up.dataset.up,+up.dataset.up-1);return}if(dn){moveRow(st,+dn.dataset.dn,+dn.dataset.dn+1);return}if(rm){removeRow(st,+rm.dataset.rm);return}
     const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){goLive(it,0);setPreview(it)}else setPreview(it)};
   /* drag to change the order (Alt + ↑/↓ on a row does the same) */
@@ -768,18 +791,20 @@ function drawBible(box){
 function textItem(x){const paras=String(x.body||'').replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.split('\n').map(s=>s.trim())).filter(p=>p.some(Boolean));
   const slides=(paras.length?paras:[[]]).map((p,i)=>({kind:'text',title:i===0||!paras.length?x.title||'':x.title||'',lines:p,label:x.title||T('ann')}));
   return {type:'text',id:x.id,title:x.title||T('ann'),slides}}
+let DQ='';
 function drawMore(box){
   const ex=P.extras||[],team=canEditSets();
   const dks=new Map();Object.values(D.decks||{}).forEach(d=>{if(d&&!d.deleted&&d.id&&d.slides&&!isX(d))dks.set(d.id,{...d,team:true})});Object.values(localDecks()).forEach(d=>{if(d&&d.id&&d.slides&&!dks.has(d.id))dks.set(d.id,d)});
-  const dl=[...dks.values()].sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,8);
+  /* every sermon of the team (and of this computer), newest first; a search box once there are several */
+  const dl=[...dks.values()].sort((a,b)=>(b.updated||0)-(a.updated||0));
   /* announcements: the team's (shared, can go in the lineup) and older ones kept on this laptop */
   const anns=[...(team?teamAnns().map(d=>({...d,team:true})):[]),...ex.filter(x=>x.kind==='text')];
   const delB=k=>`<button class="ib" data-del="${k}" title="${esc(T('del'))}" aria-label="${esc(T('del'))}">🗑</button>`;
   box.innerHTML=`
-  <div class="card"><h3>📖 ${T('decks')}</h3>${dl.length?`<ul class="list">${dl.map(d=>`<li data-deck="${esc(d.id)}"><span class="t"><b>${esc(d.title||T('deck'))}</b><small>${esc([d.spk,T('deckSub',d.slides.length)].filter(Boolean).join(' · '))}</small></span>${delB('deck')}<button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>`:''}
+  <div class="card"><h3>📖 ${T('decks')}</h3>${dl.length>4?`<input id="dq" type="search" placeholder="${esc(T('dq'))}" value="${esc(DQ)}" autocomplete="off" style="margin-bottom:6px">`:''}${dl.length?`<ul class="list" id="dkl" style="max-height:340px;overflow:auto"></ul>`:''}
     <p class="hint">${T('decksT')} <a href="/sermon-slides/" target="_blank" rel="noopener">${T('makeDeck')} ↗</a></p></div>
   <div class="card"><h3>📢 ${T('ann')}</h3>
-    ${anns.length?`<ul class="list" id="annL">${anns.map(x=>`<li data-x="${esc(x.id)}"${x.team?' data-team="1"':''}><span class="t"><b>${esc(x.title||T('ann'))}</b><small>${esc((x.body||'').split('\n').find(l=>l.trim())||'')}</small></span><button class="btn sm" data-edit="1">${T('edit')}</button>${team?`<button class="btn sm" data-add="1" title="${esc(T('addLnT'))}">${T('addLn')}</button>`:''}${delB('ann')}<button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>`:''}
+    ${anns.length?`<ul class="list" id="annL">${anns.map(x=>`<li data-x="${esc(x.id)}"${x.team?' data-team="1"':''}><span class="t"><b>${esc(x.title||T('ann'))}</b><small>${esc((x.body||'').split('\n').find(l=>l.trim())||'')}</small></span><button class="ib" data-edit="1" title="${esc(T('edit'))}" aria-label="${esc(T('edit'))}">✎</button>${team?`<button class="ib" data-add="1" title="${esc(T('addLnT'))}" aria-label="${esc(T('addLnT'))}">＋</button>`:''}${delB('ann')}<button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>`:''}
     <form id="annF"><input type="hidden" id="annId"><label>${T('annTitle')}<input id="annT" maxlength="80"></label><label style="margin-top:6px">${T('annBody')}<textarea id="annB" rows="3"></textarea></label>
     <div class="row" style="margin-top:8px"><button class="btn sm gold">${T('annAdd')}</button><button class="btn sm" type="button" id="annNew" hidden>${T('cancel')}</button></div></form>
     <p class="hint">${T(team?'annTeam':'annLocal')}</p></div>
@@ -787,6 +812,10 @@ function drawMore(box){
     <label style="margin-top:6px">${T('cdLabel')}<input id="cdL" value="${esc(P.cdLabel||T('cdLabelDef'))}"></label><div class="row" style="margin-top:8px"><button class="btn sm gold" id="cdGo">▶ ${T('cdShow')}</button>${team?`<button class="btn sm" id="cdLn" title="${esc(T('addLnT'))}">${T('cdAdd')}</button>`:''}</div></div>
   <div class="card"><h3>📜 ${T('notice')}</h3><input id="ntx" placeholder="${esc(T('noticePh'))}" value="${esc(NOTICE.text||'')}"><div class="row" style="margin-top:8px"><button class="btn sm ${NOTICE.on?'red':'gold'}" id="ntGo">${NOTICE.on?T('noticeOff'):T('noticeOn')}</button></div></div>
   <div class="card"><ul class="list"><li data-blank="1"><span class="t"><b>${T('blank')}</b></span><button class="btn sm go" data-go="1">▶</button></li><li data-logo="1"><span class="t"><b>${T('logoS')}</b><small>L</small></span><button class="btn sm go" data-go="1">▶</button></li></ul></div>`;
+  const drawDl=()=>{const ul=$('#dkl',box);if(!ul)return;const q=DQ.trim().toLowerCase();
+    const L=dl.filter(d=>!q||[d.title,d.spk,d.date].join(' ').toLowerCase().includes(q));
+    ul.innerHTML=L.length?L.map(d=>{const n=d.team?setsUsing(d.id).length:0;return `<li data-deck="${esc(d.id)}"><span class="t"><b>${esc(d.title||T('deck'))}</b><small>${esc([d.spk,d.date?fmtDate(d.date):'',T('deckSub',d.slides.length),n?T('inSets',n):''].filter(Boolean).join(' · '))}</small></span>${team?`<button class="ib" data-add="1" title="${esc(T('addLnT'))}" aria-label="${esc(T('addLnT'))}">＋</button>`:''}${delB('deck')}<button class="btn sm go" data-go="1">▶</button></li>`}).join(''):`<li class="empty" style="cursor:default">${esc(T('noDq'))}</li>`};
+  drawDl();if($('#dq',box))$('#dq',box).oninput=e=>{DQ=e.target.value;drawDl()};
   const cdRead=()=>{P.cdMin=+$('#cdM').value||5;P.cdUntil=$('#cdU').value;P.cdLabel=$('#cdL').value;saveP()};
   const annOf=li=>li.dataset.team?D.decks[li.dataset.x]:ex.find(y=>y.id===li.dataset.x);
   box.onclick=async e=>{
@@ -795,10 +824,14 @@ function drawMore(box){
       if(e.target.closest('[data-edit]')){$('#annId').value=x.id;$('#annT').value=x.title||'';$('#annB').value=x.body||'';$('#annNew').hidden=false;$('#annT').focus();return}
       if(e.target.closest('[data-del]')){askDel(T('delAnn',x.title||T('ann')),li.dataset.team?[T('delAnnTeam'),setsUsing(x.id).length?T('usedIn',setsUsing(x.id).length):''].filter(Boolean).join(' '):'',()=>{
         if(li.dataset.team)dropDeck(x);else{P.extras=(P.extras||[]).filter(y=>y.id!==x.id);saveP()}toast(T('deleted'));drawMore(box)});return}
-      if(e.target.closest('[data-add]')){let d=x;if(!li.dataset.team){d=annDeck(x);P.extras=(P.extras||[]).filter(y=>y.id!==x.id);saveP();saveDeck(d)}addDeckToLineup(d);drawMore(box);return}
+      if(e.target.closest('[data-add]')){pickLineup(T('pickTo'),'',st=>{let d=x;if(!li.dataset.team){d=annDeck(x);P.extras=(P.extras||[]).filter(y=>y.id!==x.id);saveP();saveDeck(d)}addDeckToLineup(d,st);drawMore(box)});return}
       const it=li.dataset.team?{type:'deck',deck:x.id,title:x.title,t:'ann'}:textItem(x);setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0);return}
     const dk=e.target.closest('li[data-deck]');
     if(dk){const d=dks.get(dk.dataset.deck);
+      if(e.target.closest('[data-add]')&&d){pickLineup(T('pickTo'),'',st=>{let t=D.decks[d.id];
+          /* slides only on this computer go to the team first (without the background picture when too big) */
+          if(!t||t.deleted){const c={...d};delete c.team;if(JSON.stringify(c).length>195000)c.bg='';if(JSON.stringify(c).length>195000){toast(T('deckBig'),7000);return}saveDeck(c);t=c}
+          addDeckToLineup(t,st);drawMore(box)});return}
       if(e.target.closest('[data-del]')&&d){askDel(T('delDeck',d.title||T('deck')),T(d.team?'delDeckTeam':'delDeckLocal'),()=>{
           if(d.team&&D.decks[d.id])dropDeck(D.decks[d.id]);
           const L=localDecks();if(L[d.id]){delete L[d.id];try{localStorage.setItem('ss-decks',JSON.stringify(L))}catch(er){}}
@@ -808,7 +841,7 @@ function drawMore(box){
     if(e.target.closest('[data-logo]')){setMode('logo');return}
     if(e.target.id==='cdGo'){cdRead();
       const it={type:'countdown',title:T('cd'),min:P.cdMin,until:P.cdUntil,slides:[{kind:'countdown',label:P.cdLabel,to:0}]};setPreview(it);goLive(it,0);return}
-    if(e.target.id==='cdLn'){cdRead();addCdToLineup();return}
+    if(e.target.id==='cdLn'){cdRead();pickLineup(T('pickTo'),'',st=>addCdToLineup(st));return}
     if(e.target.id==='ntGo'){NOTICE={on:!NOTICE.on,text:$('#ntx').value.trim()};if(!NOTICE.text)NOTICE.on=false;P.notice=NOTICE.text;saveP();sendState();drawMore(box);return}
     if(e.target.id==='annNew'){$('#annId').value='';$('#annT').value='';$('#annB').value='';e.target.hidden=true;return}
   };
@@ -902,7 +935,7 @@ function drawMedia(box){
   box.innerHTML=`<div class="card" id="mdrop"><p class="hint" style="margin-top:0">${T('mediaP')}</p>
     <label class="btn gold" style="width:100%">＋ ${T('mediaAdd')}<input type="file" id="mIn" multiple accept="application/pdf,.pdf,image/*,video/*,.mp4,.m4v,.webm,.mov,.ppt,.pptx,.key,.odp" hidden></label>
     <p class="hint" style="margin:6px 0 0;text-align:center">${T('mediaDrop')}</p><p class="soft" id="mprog" ${ADDING?'':'hidden'} style="margin:6px 0 0">${esc(ADDING)}</p></div>
-    <ul class="list" id="mlist">${items.map(x=>`<li data-m="${esc(x.id)}" tabindex="0"><span class="mthumb"><img data-src="${esc(x.kind==='deck'?x.pages[0]:x.kind==='video'?x.thumb:x.media)}" alt=""></span><span class="t"><b>${icon(x)} ${esc(x.name||'')}</b><small>${esc(meta(x))}</small></span>${isPic(x)&&canEditSets()?`<button class="btn sm" data-add="1" title="${esc(T('addLnT'))}">${T('addLn')}</button>`:''}<button class="btn sm" data-del="${esc(x.id)}" aria-label="${esc(T('delBtn'))}" title="${esc(T('delBtn'))}">🗑</button><button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>
+    <ul class="list" id="mlist">${items.map(x=>`<li data-m="${esc(x.id)}" tabindex="0"><span class="mthumb"><img data-src="${esc(x.kind==='deck'?x.pages[0]:x.kind==='video'?x.thumb:x.media)}" alt=""></span><span class="t"><b>${icon(x)} ${esc(x.name||'')}</b><small>${esc(meta(x))}</small></span>${isPic(x)&&canEditSets()?`<button class="ib" data-add="1" title="${esc(T('addLnT'))}" aria-label="${esc(T('addLnT'))}">＋</button>`:''}<button class="btn sm" data-del="${esc(x.id)}" aria-label="${esc(T('delBtn'))}" title="${esc(T('delBtn'))}">🗑</button><button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>
     ${canEditSets()?`<p class="hint">${T('picT')}</p>`:''}<p class="hint" id="mstore"></p>`;
   fillImgs(box);
   const total=items.reduce((a,x)=>a+(x.size||0),0);
@@ -912,7 +945,7 @@ function drawMedia(box){
   $('#mlist').onclick=e=>{const li=e.target.closest('li');if(!li)return;const x=mediaItems().find(y=>y.id===li.dataset.m);if(!x)return;
     const d=e.target.closest('[data-del]');if(d){openDlg(`<h2>${esc(T('delQ',x.name||''))}</h2><div class="row" style="justify-content:flex-end"><button class="btn" id="dNo">${T('cancel')}</button><button class="btn red" id="dYes">${T('delBtn')}</button></div>`);
       $('#dNo').onclick=closeDlg;$('#dYes').onclick=async()=>{closeDlg();await delMedia(x);drawMedia(box)};return}
-    if(e.target.closest('[data-add]')){addPicToLineup(x);return}
+    if(e.target.closest('[data-add]')){pickLineup(T('pickTo'),'',st=>addPicToLineup(x,st));return}
     const it=mediaItem(x);setPreview(it);if(e.target.closest('[data-go]'))goLive(it,0)};
   $('#mlist').ondblclick=e=>{const li=e.target.closest('li');if(!li)return;const x=mediaItems().find(y=>y.id===li.dataset.m);if(x){const it=mediaItem(x);setPreview(it);goLive(it,0)}};
 }
@@ -1139,7 +1172,7 @@ function drawPreview(){
   $('#app').classList.toggle('editing',!!(PV&&PV.edit&&PV.item&&PV.item.type==='song'&&D.songs[PV.item.song]));
   if(PV&&PV.edit&&PV.item&&PV.item.type==='song'){const it=PV.item,s=D.songs[it.song]||{};$('#pvTitle').innerHTML=esc(itemTitle(it))+`<small>✂ ${esc(T('editCuts'))}</small>`;$('#goLive').disabled=!PV.slides.length;drawCuts(box);return}
   if(!PV||!PV.item){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyPv')}</div>`;$('#pvTitle').textContent='';$('#goLive').disabled=true;return}
-  const it=PV.item;let sub='';if(it.type==='deck'){const d=getDeck(it.deck);sub=d?[d.spk,T('deckSub',(d.slides||[]).length)].filter(Boolean).join(' · '):''}if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[s.artist,k?T('key')+' '+k:'',it.setId?'':T('notOnSet')].filter(Boolean).join(' · ')}
+  const it=PV.item;let sub='';if(it.type==='deck'){const d=getDeck(it.deck);sub=!d?'':d.type==='ann'?T('annSub',(d.slides||[]).length):d.type==='cd'?T('cdItem'):d.type==='pic'?T('picItem'):[d.spk,T('deckSub',(d.slides||[]).length)].filter(Boolean).join(' · ')}if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[s.artist,k?T('key')+' '+k:'',it.setId?'':T('notOnSet')].filter(Boolean).join(' · ')}
   $('#pvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');$('#goLive').disabled=!PV.slides.length;
   box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">${it.type==='deck'?esc(T('deckGone')):'—'}</div>`;fillImgs(box,PV.slides);setAr();
 }
