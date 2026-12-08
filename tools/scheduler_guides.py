@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the Free Scheduler guides, in Taglish (guides/SLUG/) and English (guides/en/SLUG/).
+"""Writes the Takda (worship team schedule) guides, in Taglish (guides/SLUG/) and English (guides/en/SLUG/).
 Run from the repository root:  python3 tools/scheduler_guides.py && python3 tools/build.py"""
 import json, os, re
 
@@ -74,7 +74,7 @@ def page(lang, slug, title, desc, small, h1, lead, toc, body, faq, cta):
 
 def cta(tl):
     return (f'<div class="cta"><p>{"Libre, walang sign-up, at gumagana sa phone at laptop." if tl else "Free, no sign-up, and works on phones and laptops."}</p>'
-            f'<a class="btn" href="/scheduler/">{"Buksan ang Free Scheduler" if tl else "Open Free Scheduler"}</a></div>')
+            f'<a class="btn" href="/scheduler/">{"Buksan ang Takda" if tl else "Open Takda"}</a></div>')
 
 
 SAMPLE_EN = '''<div class="tw"><table class="tbl"><thead><tr><th>Date</th><th>Speaker</th><th>Worship leader</th><th>Emcee</th><th>Guitar</th></tr></thead><tbody>
@@ -105,7 +105,7 @@ GUIDES = [
 <li>Put a person on every list they can serve in. A worship leader who also plays guitar goes on both lists.</li>
 <li>Ask before you add someone, especially new believers and young people.</li>
 </ul>
-<p>In <a href="/scheduler/">Free Scheduler</a>, type the lists in <b>People</b>, one name per line. The <b>Everyone</b> table shows how many times each person is scheduled.</p>
+<p>In <a href="/scheduler/">Takda</a>, type the lists in <b>People</b>, one name per line. The <b>Everyone</b> table shows how many times each person is scheduled.</p>
 <h2 id="dates">3. Add the dates and special events</h2>
 <p>Each service gets its own schedule, for example Main Church and Outreach. In each schedule, choose the columns (Speaker, Worship leader, Emcee, Singers ×2, Keyboard) and the list each column takes names from.</p>
 <ol>
@@ -151,10 +151,10 @@ GUIDES = [
 </ul>
 ''',
    faq=[('How far ahead should the schedule be made?', 'One to three months is common. Make it at least two weeks ahead so workers can plan, and adjust the coming weeks as needed.'),
-        ('What if two services are on the same Sunday?', 'Make one schedule for each, such as Main Church and Outreach. Free Scheduler checks all schedules together, so a person is not put in both on the same day unless you allow it.'),
+        ('What if two services are on the same Sunday?', 'Make one schedule for each, such as Main Church and Outreach. Takda checks all schedules together, so a person is not put in both on the same day unless you allow it.'),
         ('Can one person be in two roles on the same Sunday?', 'It is best to avoid it so the work is shared, and Auto-fill never does it. If it is on purpose, for example a worship leader who also plays guitar, choose the person and tick Allow this conflict.'),
         ('What counts as a conflict, the same day or the same week?', 'The same day by default. You can change it to the same week (Monday to Sunday) in Print and share › Settings, for example if you also have a midweek service.'),
-        ('Do the workers need to install an app?', 'No. Send the picture or the text in the group chat. Free Scheduler has no sign-up and runs in the browser of any phone or computer.')]),
+        ('Do the workers need to install an app?', 'No. Send the picture or the text in the group chat. Takda has no sign-up and runs in the browser of any phone or computer.')]),
   tl=dict(
    title='Paano Gumawa ng Worship Team Schedule na Walang Doble · Gabay',
    desc='Step-by-step na gabay para sa pastors: listahan ng speakers, worship leaders, emcees at musicians, patas na schedule bawat Linggo, special events, fixed assignments, day off, at walang pangalang nadodoble.',
@@ -172,7 +172,7 @@ GUIDES = [
 <li>Ilagay ang tao sa bawat listahang kaya niyang paglingkuran. Ang worship leader na gitarista rin ay nasa dalawang listahan.</li>
 <li>Magtanong muna bago magdagdag ng tao, lalo na ang bagong mananampalataya at kabataan.</li>
 </ul>
-<p>Sa <a href="/scheduler/">Free Scheduler</a>, i-type ang listahan sa <b>Mga tao</b>, isang pangalan bawat linya. Makikita sa talaang <b>Lahat</b> kung ilang beses naka-schedule ang bawat tao.</p>
+<p>Sa <a href="/scheduler/">Takda</a>, i-type ang listahan sa <b>Mga tao</b>, isang pangalan bawat linya. Makikita sa talaang <b>Lahat</b> kung ilang beses naka-schedule ang bawat tao.</p>
 <h2 id="dates">3. Idagdag ang petsa at special events</h2>
 <p>May sariling schedule ang bawat service, halimbawa Main Church at Outreach. Sa bawat schedule, piliin ang columns (Speaker, Worship leader, Emcee, Singers ×2, Keyboard) at ang listahang pagkukunan ng bawat column.</p>
 <ol>
@@ -218,15 +218,15 @@ GUIDES = [
 </ul>
 ''',
    faq=[('Gaano kaaga dapat gawin ang schedule?', 'Karaniwang isa hanggang tatlong buwan. Gawin nang hindi bababa sa dalawang linggo bago para makapagplano ang workers, at ayusin ang darating na linggo kung kailangan.'),
-        ('Paano kung may dalawang service sa iisang Linggo?', 'Gumawa ng schedule para sa bawat isa, gaya ng Main Church at Outreach. Sabay na sinusuri ng Free Scheduler ang lahat ng schedule, kaya hindi mailalagay ang isang tao sa dalawa sa iisang araw maliban kung payagan mo.'),
+        ('Paano kung may dalawang service sa iisang Linggo?', 'Gumawa ng schedule para sa bawat isa, gaya ng Main Church at Outreach. Sabay na sinusuri ng Takda ang lahat ng schedule, kaya hindi mailalagay ang isang tao sa dalawa sa iisang araw maliban kung payagan mo.'),
         ('Puwede bang dalawang gawain ang iisang tao sa iisang Linggo?', 'Mas mabuting iwasan para nahahati ang gawain, at hindi ito ginagawa ng Auto-fill. Kung sinadya, halimbawa worship leader na gitarista rin, piliin ang tao at i-tsek ang Payagan ang conflict na ito.'),
         ('Ano ang itinuturing na conflict, iisang araw o iisang linggo?', 'Iisang araw sa simula. Puwedeng gawing iisang linggo (Lunes hanggang Linggo) sa Print at share › Settings, halimbawa kung may midweek service din kayo.'),
-        ('Kailangan bang mag-install ng app ang workers?', 'Hindi. Ipadala ang picture o text sa group chat. Walang sign-up ang Free Scheduler at tumatakbo ito sa browser ng kahit anong phone o computer.')])),
+        ('Kailangan bang mag-install ng app ang workers?', 'Hindi. Ipadala ang picture o text sa group chat. Walang sign-up ang Takda at tumatakbo ito sa browser ng kahit anong phone o computer.')])),
 
  dict(slug='volunteer-burnout',
   en=dict(
    title='How to Keep Church Volunteers from Burning Out: A Fair Schedule · Guide',
-   desc='Practical ways for pastors to share the work fairly: rest weeks, a deep bench, pairing new volunteers, days off, swaps and honest check-ins. With a checklist and a free scheduling tool.',
+   desc='Practical ways for pastors to share the work fairly: rest weeks, a deep bench, pairing new volunteers, days off, swaps and honest check-ins. With a checklist and Takda, a free scheduling tool.',
    small='Guide · Volunteers', h1='How to keep volunteers from burning out',
    lead='The same few people carry most of the work in many churches. A fair schedule, rest weeks and new people on every list keep the team serving with joy for years. For pastors and ministry leaders.',
    toc=[('signs', 'Signs'), ('fair', 'Share the work'), ('rest', 'Rest weeks'), ('bench', 'A deeper bench'), ('swaps', 'Days off and swaps'), ('care', 'Care for the team'), ('checklist', 'Checklist'), ('faq', 'FAQ')],
@@ -246,10 +246,10 @@ GUIDES = [
 <li>Give the next dates to the people who served the least.</li>
 <li>Avoid giving one person two roles on the same Sunday, like emcee and worship leader.</li>
 </ul>
-<p>In <a href="/scheduler/">Free Scheduler</a>, Auto-fill picks the people who have served the least, and the <b>Everyone</b> table in People shows each person’s count, past and coming.</p>
+<p>In <a href="/scheduler/">Takda</a>, Auto-fill picks the people who have served the least, and the <b>Everyone</b> table in People shows each person’s count, past and coming.</p>
 <h2 id="rest">3. Plan rest weeks</h2>
 <ul>
-<li>Try not to schedule the same person two Sundays in a row. Free Scheduler does this by itself when it can.</li>
+<li>Try not to schedule the same person two Sundays in a row. Takda does this by itself when it can.</li>
 <li>Give every worker at least one Sunday a month to simply worship with their family.</li>
 <li>After a big event like VBS or the Christmas program, give the busiest workers a lighter month.</li>
 </ul>
@@ -285,7 +285,7 @@ GUIDES = [
 ''',
    faq=[('How often should a volunteer serve?', 'It depends on the size of your list, but two Sundays a month is a healthy goal for most roles. Check the counts each month and adjust.'),
         ('What if we only have one keyboardist?', 'Then that person carries every Sunday. Start training a second one, plan Sundays with simpler music or recorded tracks, and give the keyboardist planned rest.'),
-        ('How do I ask the team for their days off?', 'Before making the next schedule, ask in the group chat for dates they are away, then enter them as days off. Free Scheduler keeps them out of every schedule on those dates.'),
+        ('How do I ask the team for their days off?', 'Before making the next schedule, ask in the group chat for dates they are away, then enter them as days off. Takda keeps them out of every schedule on those dates.'),
         ('Is it all right to say no to serving?', 'Yes. Serving is better when it is willing. A team where people can rest is a team that lasts.')]),
   tl=dict(
    title='Paano Iiwas sa Burnout ang Church Volunteers: Patas na Schedule · Gabay',
@@ -309,10 +309,10 @@ GUIDES = [
 <li>Ibigay ang susunod na petsa sa pinakakaunti pa ang paglilingkod.</li>
 <li>Iwasang bigyan ang iisang tao ng dalawang gawain sa iisang Linggo, gaya ng emcee at worship leader.</li>
 </ul>
-<p>Sa <a href="/scheduler/">Free Scheduler</a>, inuuna ng Auto-fill ang pinakakaunti pa ang paglilingkod, at makikita sa talaang <b>Lahat</b> sa Mga tao ang bilang ng bawat isa, nakaraan at darating.</p>
+<p>Sa <a href="/scheduler/">Takda</a>, inuuna ng Auto-fill ang pinakakaunti pa ang paglilingkod, at makikita sa talaang <b>Lahat</b> sa Mga tao ang bilang ng bawat isa, nakaraan at darating.</p>
 <h2 id="rest">3. Magplano ng pahingang linggo</h2>
 <ul>
-<li>Iwasang i-schedule ang iisang tao nang dalawang magkasunod na Linggo. Ginagawa ito ng Free Scheduler hangga’t kaya.</li>
+<li>Iwasang i-schedule ang iisang tao nang dalawang magkasunod na Linggo. Ginagawa ito ng Takda hangga’t kaya.</li>
 <li>Bigyan ang bawat worker ng kahit isang Linggo bawat buwan para sumamba lang kasama ang pamilya.</li>
 <li>Pagkatapos ng malaking event gaya ng VBS o Christmas program, bigyan ng mas magaan na buwan ang pinakaabala.</li>
 </ul>
@@ -348,7 +348,7 @@ GUIDES = [
 ''',
    faq=[('Gaano kadalas dapat maglingkod ang isang volunteer?', 'Depende sa haba ng listahan, pero malusog na layunin ang dalawang Linggo bawat buwan para sa karamihan ng gawain. Tingnan ang bilang bawat buwan at ayusin.'),
         ('Paano kung iisa lang ang keyboardist namin?', 'Siya ang may dala ng bawat Linggo. Magsimulang magsanay ng pangalawa, magplano ng Linggong may mas simpleng tugtog o recorded tracks, at bigyan siya ng planadong pahinga.'),
-        ('Paano itatanong sa team ang day off nila?', 'Bago gawin ang susunod na schedule, itanong sa group chat ang mga petsang wala sila, tapos ilagay bilang day off. Hindi sila ilalagay ng Free Scheduler sa kahit anong schedule sa mga petsang iyon.'),
+        ('Paano itatanong sa team ang day off nila?', 'Bago gawin ang susunod na schedule, itanong sa group chat ang mga petsang wala sila, tapos ilagay bilang day off. Hindi sila ilalagay ng Takda sa kahit anong schedule sa mga petsang iyon.'),
         ('Okay lang bang tumanggi sa paglilingkod?', 'Oo. Mas maganda ang paglilingkod kapag kusang-loob. Ang team na nakakapagpahinga ang team na tumatagal.')])),
 ]
 

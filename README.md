@@ -17,9 +17,9 @@ After changing either file, run `python3 tools/build.py` from this folder. It re
 
 TV screen: the "TV screen" button opens the same page with `#tv` in a second window. The two windows talk through a BroadcastChannel (`raffle-draw-sync`): the control window picks each winner and sends it, the TV window only shows it and plays the sounds.
 
-## Free Scheduler
+## Takda (worship team schedule)
 
-`scheduler/index.html` is one hand-written page (no build step for its content), a supplementary tool (not part of the Worship Service Suite). Pastors make lists (speakers, worship leaders, emcees, musicians), schedules (Main Church, Outreach…) with columns that take names from a list (`n` slots each), and rows: dates (added every week, every 2 weeks, nth weekday of the month, or one at a time) or text-only events (`text:true`, e.g. Christmas Party).
+`scheduler/index.html` (Takda, first called Free Scheduler; the URL stays /scheduler/ and backups from either name open) is one hand-written page (no build step for its content), a supplementary tool (not part of the Worship Service Suite). Pastors make lists (speakers, worship leaders, emcees, musicians), schedules (Main Church, Outreach…) with columns that take names from a list (`n` slots each), and rows: dates (added every week, every 2 weeks, nth weekday of the month, or one at a time) or text-only events (`text:true`, e.g. Christmas Party).
 
 - Data: localStorage `freesched-v1` (`{lists:[{id,name,names[]}], scheds:[{id,name,cols:[{id,name,list,n}],rows:[{id,date,time,label,text,cells:{colId:[{n,h,ok}]}}]}], rules:[…], set:{win:'day'|'week',rest,title}}`). `h` is who set the name: `a` auto-fill, `h` by hand (📌), `r` fixed assignment (🔒). `ok` marks a conflict the pastor allowed. UI state in `freesched-v1-ui`, the My schedules name in `freesched-me`.
 - Conflicts: the same name twice in the same day (or week, `set.win`) across all schedules, or on a day off. Shown red; the pastor can allow it in the box's dialog.
