@@ -291,7 +291,7 @@ const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
 const TX={en:{
 h1:'Takda: Worship Team Schedule',intro:'Make the worship team schedule for every Sunday and event in one click, with a warning when a name is scheduled twice.',
 ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
-vSched:'2. Schedule',vPeople:'1. Names',vMore:'More options',namesH:'Who serves?',namesP:'Type the names under each role, one per line. A person can be under many roles. Then press Make the schedule.',namesPh:'One name per line',roleName:'Role',perDate:n=>n+' each date',addRole:'＋ Add a role',roleQ:'Name of the role (e.g. Keyboard, Usher)',make:'Make the schedule ›',trySample:'Try it with sample names',madeN:'Done. Tap any name to change it.',fillB:'Fill',mMine:'My schedules',mMineP:'See only one person’s dates.',mRules:'Fixed assignments and days off',mRulesP:'Someone always serves on a date, or cannot serve on a date.',mTeam:'Partners and people',mTeamP:'People who serve together, how often each one serves, fix a spelling.',mSched:'Another church or activity',mSchedP:'A second schedule with its own name. Checked against the others.',whatL:'Church or activity',whatPh:'Write the church or activity, e.g. Sunday Service, Youth Camp',mSet:'Settings and backup',mSetP:'Same day or same week, move to another device, start over.',vRules:'Fixed and days off',vMine:'My schedules',vShare:'3. Print and share',
+vSched:'2. Schedule',vPeople:'1. Names',vMore:'More options',namesH:'Who serves?',namesP:'Type the names under each role, one per line. A person can be under many roles. Then press Make the schedule.',namesPh:'One name per line',roleName:'Role',perDate:n=>n+' each date',addRole:'＋ Add a role',roleQ:'Name of the role (e.g. Keyboard, Usher)',make:'Make the schedule ›',trySample:'Try it with sample names',madeN:'Done. Tap any name to change it.',fillB:'Fill',mMine:'My schedules',mMineP:'See only one person’s dates.',mRules:'Fixed assignments and days off',mRulesP:'Someone always serves on a date, or cannot serve on a date.',mTeam:'Partners and people',mTeamP:'People who serve together, how often each one serves, fix a spelling.',mSched:'Another church or activity',mSchedP:'A second schedule with its own name. Checked against the others.',whatL:'Church or activity',addSched:'＋ Add church or activity',noSched:'No schedule yet. Press ＋ Add church or activity.',whatPh:'Write the church or activity, e.g. Sunday Service, Youth Camp',mSet:'Settings and backup',mSetP:'Same day or same week, move to another device, start over.',vRules:'Fixed and days off',vMine:'My schedules',vShare:'3. Print and share',
 quickT:'Quick start',quickHide:'Hide',
 q1:'<b>People</b>: type your lists, one name per line.',q2:'<b>Columns</b>: choose which list fills each column.',q3:'<b>＋ Dates</b>: every Sunday, every 2 weeks, or one date or event.',q4:'<b>Auto-fill</b>, then tap any box to change, swap or shuffle.',
 sample:'These are sample names. Change them in People, or <button type="button" class="btn" data-act="fresh">start with empty lists</button>.',
@@ -332,7 +332,7 @@ oneT:'Add one date or event',
 /* columns */
 colsT:'Columns of this schedule',schedName:'Church or activity',colName:'Column',colList:'Taken from the list',colN:'How many',
 addCol:'＋ Column',newList:'＋ New list…',delSched:'Delete this schedule',delSchedQ:n=>'Delete the schedule “'+n+'” and all its dates?',
-newSchedT:'New schedule',newSchedPh:'Church or activity, e.g. Youth Camp',copyCols:'Same columns as',noCopy:'Start with no columns',
+newSchedT:'Add church or activity',newSchedPh:'Church or activity, e.g. Youth Camp',copyCols:'Roles: same as',noCopy:'All roles',
 listNameQ:'Name of the new list',
 /* people */
 listsH:'Lists',listsP:'One name per line. A person can be on many lists, for example a worship leader who also plays guitar.',
@@ -376,7 +376,7 @@ lastServed:'Last served',never:'not yet',
 },tl:{
 h1:'Takda: Schedule ng Worship Team',intro:'Gawin ang schedule ng worship team para sa bawat Linggo at event sa isang click, may babala kapag nadoble ang pangalan.',
 ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na tatandaan',
-vSched:'2. Schedule',vPeople:'1. Mga pangalan',vMore:'Iba pang options',namesH:'Sino ang maglilingkod?',namesP:'I-type ang mga pangalan sa ilalim ng bawat gawain, isa bawat linya. Puwedeng nasa maraming gawain ang iisang tao. Pagkatapos, pindutin ang Gawin ang schedule.',namesPh:'Isang pangalan bawat linya',roleName:'Gawain',perDate:n=>n+' bawat petsa',addRole:'＋ Magdagdag ng gawain',roleQ:'Pangalan ng gawain (hal. Keyboard, Usher)',make:'Gawin ang schedule ›',trySample:'Subukan gamit ang halimbawang pangalan',madeN:'Tapos na. I-tap ang pangalan para palitan.',fillB:'Punuin',mMine:'Mga schedule ko',mMineP:'Tingnan ang petsa ng iisang tao lang.',mRules:'Fixed assignments at day off',mRulesP:'May taong laging naglilingkod sa isang petsa, o hindi puwede sa isang petsa.',mTeam:'Partners at mga tao',mTeamP:'Mga magkasamang naglilingkod, gaano kadalas ang bawat isa, ayusin ang spelling.',mSched:'Isa pang church o activity',mSchedP:'Pangalawang schedule na may sariling pangalan. Sinusuri kasama ng iba.',whatL:'Church o activity',whatPh:'Isulat ang church o activity, hal. Sunday Service, Youth Camp',mSet:'Settings at backup',mSetP:'Iisang araw o iisang linggo, ilipat sa ibang device, magsimula ulit.',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'3. Print at share',
+vSched:'2. Schedule',vPeople:'1. Mga pangalan',vMore:'Iba pang options',namesH:'Sino ang maglilingkod?',namesP:'I-type ang mga pangalan sa ilalim ng bawat gawain, isa bawat linya. Puwedeng nasa maraming gawain ang iisang tao. Pagkatapos, pindutin ang Gawin ang schedule.',namesPh:'Isang pangalan bawat linya',roleName:'Gawain',perDate:n=>n+' bawat petsa',addRole:'＋ Magdagdag ng gawain',roleQ:'Pangalan ng gawain (hal. Keyboard, Usher)',make:'Gawin ang schedule ›',trySample:'Subukan gamit ang halimbawang pangalan',madeN:'Tapos na. I-tap ang pangalan para palitan.',fillB:'Punuin',mMine:'Mga schedule ko',mMineP:'Tingnan ang petsa ng iisang tao lang.',mRules:'Fixed assignments at day off',mRulesP:'May taong laging naglilingkod sa isang petsa, o hindi puwede sa isang petsa.',mTeam:'Partners at mga tao',mTeamP:'Mga magkasamang naglilingkod, gaano kadalas ang bawat isa, ayusin ang spelling.',mSched:'Isa pang church o activity',mSchedP:'Pangalawang schedule na may sariling pangalan. Sinusuri kasama ng iba.',whatL:'Church o activity',addSched:'＋ Magdagdag ng church o activity',noSched:'Wala pang schedule. Pindutin ang ＋ Magdagdag ng church o activity.',whatPh:'Isulat ang church o activity, hal. Sunday Service, Youth Camp',mSet:'Settings at backup',mSetP:'Iisang araw o iisang linggo, ilipat sa ibang device, magsimula ulit.',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'3. Print at share',
 quickT:'Paano magsimula',quickHide:'Itago',
 q1:'<b>Mga tao</b>: i-type ang listahan, isang pangalan bawat linya.',q2:'<b>Columns</b>: piliin kung aling listahan ang pupuno sa bawat column.',q3:'<b>＋ Petsa</b>: bawat Linggo, bawat 2 linggo, o isang petsa o event.',q4:'<b>Auto-fill</b>, tapos i-tap ang kahit anong kahon para palitan, pagpalitin o i-shuffle.',
 sample:'Halimbawang pangalan lang ito. Palitan sa Mga tao, o <button type="button" class="btn" data-act="fresh">magsimula sa walang laman</button>.',
@@ -413,7 +413,7 @@ mo:n=>n+' buwan',addedN:n=>n?'Nadagdag ang '+n+' petsa.':'Nandiyan na ang mga pe
 oneT:'Magdagdag ng isang petsa o event',
 colsT:'Columns ng schedule na ito',schedName:'Church o activity',colName:'Column',colList:'Kukunin sa listahan',colN:'Ilan',
 addCol:'＋ Column',newList:'＋ Bagong listahan…',delSched:'Burahin ang schedule na ito',delSchedQ:n=>'Burahin ang schedule na “'+n+'” at lahat ng petsa nito?',
-newSchedT:'Bagong schedule',newSchedPh:'Church o activity, hal. Youth Camp',copyCols:'Parehong columns ng',noCopy:'Walang column sa simula',
+newSchedT:'Magdagdag ng church o activity',newSchedPh:'Church o activity, hal. Youth Camp',copyCols:'Mga gawain: pareho ng',noCopy:'Lahat ng gawain',
 listNameQ:'Pangalan ng bagong listahan',
 listsH:'Mga listahan',listsP:'Isang pangalan bawat linya. Puwedeng nasa maraming listahan ang iisang tao, halimbawa worship leader na gitarista rin.',
 listName:'Pangalan ng listahan',names:n=>n+' pangalan',newListB:'＋ Bagong listahan',delList:'Burahin ang listahan',delListQ:n=>'Burahin ang listahang “'+n+'”? Mananatili ang pangalang nasa schedule na.',
@@ -622,10 +622,10 @@ document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{cur.v=b.dat
 
 function rSched(){
   const s=S(cur.sid);
-  let h='<div class="stabs" role="group" aria-label="'+esc(t('which'))+'">'+D.scheds.map(x=>'<button type="button" data-sid="'+x.id+'" aria-pressed="'+(x.id===cur.sid)+'">'+esc(x.name)+'</button>').join('')+'</div>';if(D.scheds.length<2)h='';
-  if(!s){app.innerHTML=h+'<p>'+esc(t('noRows'))+'</p>';bindSched();return}
+  let h='<div class="stabs" role="group" aria-label="'+esc(t('which'))+'">'+D.scheds.map(x=>'<button type="button" data-sid="'+x.id+'" aria-pressed="'+(x.id===cur.sid)+'">'+esc(x.name)+'</button>').join('')+'<button type="button" class="ghost" data-act="newSched">'+esc(t('addSched'))+'</button></div>';
+  if(!s){app.innerHTML=h+'<p>'+esc(t('noSched'))+'</p>';bindSched();return}
   sortRows(s);
-  h+='<label class="what"><span>'+esc(t('whatL'))+'</span><input id="sn" value="'+esc(s.name)+'" placeholder="'+esc(t('whatPh'))+'"></label>';
+  h+='<label class="what"><span>'+esc(t('whatL'))+'</span><input id="sn" value="'+esc(s.name)+'" placeholder="'+esc(t('whatPh'))+'"><button type="button" class="danger ghost" data-act="delSched">🗑 '+esc(t('del'))+'</button></label>';
   h+='<div class="bar"><button type="button" data-act="shuffle" title="'+esc(t('shuffleT'))+'">🔀 '+esc(t('shuffle'))+'</button><button type="button" data-act="dates">'+esc(t('addDates'))+'</button><button type="button" data-act="one">'+esc(t('addOne'))+'</button><button type="button" data-act="cols" aria-label="'+esc(t('cols'))+'" title="'+esc(t('cols'))+'">⚙</button><span class="sp"></span><button type="button" data-act="undo" '+(UNDO.length?'':'disabled')+'>↶ '+esc(t('undo'))+'</button><label class="chk" style="margin:0"><input type="checkbox" id="hp" '+(cur.hidePast?'checked':'')+'><span>'+esc(t('hidePast'))+'</span></label></div>';
   if(!D.lists.some(l=>l.names.length))h+='<div class="alert warn" role="status">'+esc(t('needNames'))+'<button type="button" data-go="people">'+esc(t('vPeople'))+'</button></div>';
   const ix=index();const cl=conflictList(ix);const uf=unfilledCount();
@@ -823,7 +823,7 @@ function newSchedDlg(){
   const b='<label class="f">'+esc(t('schedName'))+'<input id="nN" placeholder="'+esc(t('newSchedPh'))+'"></label><label class="f">'+esc(t('copyCols'))+'<select id="nC">'+schedOpts(cur.sid)+'<option value="">'+esc(t('noCopy'))+'</option></select></label>';
   const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="nGo">'+esc(t('add'))+'</button>';
   openDlg(t('newSchedT'),b,f,()=>{$('nN').focus();$('nGo').onclick=()=>{const n=clean($('nN').value)||t('newSchedT');const from=S($('nC').value);
-    change(()=>{const s={id:uid(),name:n,cols:from?from.cols.map(c=>({id:uid(),name:c.name,list:c.list,n:c.n})):[],rows:[]};D.scheds.push(s);cur.sid=s.id});dlg.close();cur.v='sched';if(!S(cur.sid).cols.length){render();colsDlg()}else{change(()=>{sundays(S(cur.sid),13);autofill({})})}}});
+    change(()=>{const s={id:uid(),name:n,cols:from?from.cols.map(c=>({id:uid(),name:c.name,list:c.list,n:c.n})):D.lists.map(l=>({id:uid(),name:l.name,list:l.id,n:1})),rows:[]};D.scheds.push(s);cur.sid=s.id});dlg.close();cur.v='sched';if(!S(cur.sid).cols.length){render();colsDlg()}else{change(()=>{sundays(S(cur.sid),13);autofill({})})}}});
 }
 
 /* ---------- people ---------- */
@@ -1026,6 +1026,7 @@ app.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){cur
   else if(a==='showBad'){const el=app.querySelector('.chip.bad');if(el){el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});el.closest('.cell').focus({preventScroll:true})}else{const c=conflictList()[0];if(c){cur.sid=c.p.s.id;if(c.p.r.date<TODAY)cur.hidePast=false;render();setTimeout(()=>{const el2=app.querySelector('.chip.bad');el2&&el2.scrollIntoView({block:'center',inline:'center'})},50)}}}
   else if(a==='dates')datesDlg();else if(a==='one')oneDlg();else if(a==='cols')colsDlg();else if(a==='newSched')newSchedDlg();
   else if(a==='undo')undo();else if(a==='redo')redo();
+  else if(a==='delSched'){e.preventDefault();const s=S(cur.sid);if(!s||!confirm(t('delSchedQ',s.name)))return;change(()=>{D.scheds.splice(D.scheds.indexOf(s),1);D.rules=D.rules.filter(u=>u.sid!==s.id);cur.sid=(D.scheds[0]||{}).id})}
   else if(a==='swapCancel'){swapSrc=null;render()}
   else if(a==='quickOff'){cur.quickOff=true;save();render()}
   else if(a==='fresh'){if(!confirm(t('freshQ')))return;change(()=>{D=freshData();cur.sid=D.scheds[0].id});cur.v='people';render()}
