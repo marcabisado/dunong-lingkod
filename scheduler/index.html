@@ -105,6 +105,7 @@ td.txt span{font-weight:500;color:var(--soft);font-size:14px;margin-left:8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px}
 .what{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 12px;font-weight:600;font-size:14px;color:var(--soft)}.what input{flex:1 1 240px;max-width:460px;font-weight:700;font-size:18px}
+.imp{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--card)}
 .mcard{display:block;text-align:left;min-height:0;font-weight:400;cursor:pointer}.card.big textarea{min-height:190px}.rolehd{display:flex;gap:6px;align-items:center}.rolehd input{font-weight:700}.rolehd select{width:auto;flex:none}.rolehd button{flex:none;min-height:44px;padding:0 12px}.go{font-size:18px;min-height:54px;padding:10px 26px}
 .card h3{margin:0 0 6px;font-size:18px;display:flex;gap:8px;align-items:center}
 .card .cnt{font-size:13px;color:var(--soft);font-weight:500}
@@ -176,6 +177,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 </style>
 <!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
 <script src="/assets/agapay-lang.js"></script>
+<script src="/scheduler/import.js"></script>
 </head>
 <body>
 <header class="top">
@@ -224,6 +226,8 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
       <p>Yes. Press ＋ Event, type the name of the event, and tick Text only. The row shows your text across the whole schedule.</p>
       <h3>Can a pastor always preach on the first Sunday?</h3>
       <p>Yes. Add a fixed assignment: every 1st Sunday of the month, every 2 weeks, every week or one date.</p>
+      <h3>Can it read my old schedule?</h3>
+      <p>Yes. In 1. Names, choose Get names from a file or screenshot. Takda reads the headings and names from a Word file (.docx), a PDF or a picture, and you check them before they are added. Nothing is uploaded.</p>
       <h3>Can two people always serve together?</h3>
       <p>Yes. In More options › Partners, tick the people who serve together, such as a couple or two backups. Takda puts them on the same date when they are both free.</p>
       <h3>Is it free?</h3>
@@ -258,6 +262,8 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
       <p>Oo. Pindutin ang ＋ Event, i-type ang pangalan ng event, at i-tsek ang Text lang. Lalabas ang text mo sa buong hilera ng schedule.</p>
       <h3>Puwede bang laging pastor ang magpreach tuwing unang Linggo?</h3>
       <p>Oo. Sa Iba pang options, magdagdag ng fixed assignment: bawat unang Linggo ng buwan, bawat 2 linggo, bawat linggo o isang petsa.</p>
+      <h3>Kaya ba nitong basahin ang luma kong schedule?</h3>
+      <p>Oo. Sa 1. Mga pangalan, piliin ang Kunin ang mga pangalan mula sa file o screenshot. Babasahin ng Takda ang headings at mga pangalan mula sa Word file (.docx), PDF o picture, at titingnan mo muna bago idagdag. Walang ina-upload.</p>
       <h3>Puwede bang laging magkasama ang dalawang tao?</h3>
       <p>Oo. Sa Iba pang options › Partners, i-tsek ang mga taong magkasamang maglilingkod, gaya ng mag-asawa o dalawang backup. Ilalagay sila ng Takda sa iisang petsa kapag pareho silang bakante.</p>
       <h3>Libre ba ito?</h3>
@@ -291,7 +297,7 @@ const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
 const TX={en:{
 h1:'Takda: Worship Team Schedule',intro:'Make the worship team schedule for every Sunday and event in one click, with a warning when a name is scheduled twice.',
 ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
-vSched:'2. Schedule',vPeople:'1. Names',vMore:'More options',namesH:'Who serves?',namesP:'Type the names under each role, one per line. A person can be under many roles. Then press Make the schedule.',namesPh:'One name per line',roleName:'Role',perDate:n=>n+' each date',addRole:'＋ Add a role',roleQ:'Name of the role (e.g. Keyboard, Usher)',make:'Make the schedule ›',trySample:'Try it with sample names',madeN:'Done. Tap any name to change it.',fillB:'Fill',mMine:'My schedules',mMineP:'See only one person’s dates.',mRules:'Fixed assignments and days off',mRulesP:'Someone always serves on a date, or cannot serve on a date.',mTeam:'Partners and people',mTeamP:'People who serve together, how often each one serves, fix a spelling.',mSched:'Another church or activity',mSchedP:'A second schedule with its own name. Checked against the others.',whatL:'Church or activity',addSched:'＋ Add church or activity',noSched:'No schedule yet. Press ＋ Add church or activity.',whatPh:'Write the church or activity, e.g. Sunday Service, Youth Camp',mSet:'Settings and backup',mSetP:'Same day or same week, move to another device, start over.',vRules:'Fixed and days off',vMine:'My schedules',vShare:'3. Print and share',
+vSched:'2. Schedule',vPeople:'1. Names',vMore:'More options',namesH:'Who serves?',namesP:'Type the names under each role, one per line. A person can be under many roles. Then press Make the schedule.',namesPh:'One name per line',roleName:'Role',perDate:n=>n+' each date',addRole:'＋ Add a role',imB:'Get names from a file or screenshot',imP:'Have an old schedule or list? Choose a Word file (.docx), a PDF or a screenshot, and Takda reads the headings and names. You can also paste a screenshot here. It is read on this device; nothing is uploaded.',imWork:'Reading the file…',imOcr:'Getting the picture reader ready (the first time needs internet)…',imRead:n=>'Reading the picture… '+n+'%',imT:'Names found',imChk:'Check the roles and names. Fix anything misread, untick what you do not want, then add.',imAdd:'Add to my lists',imDone:n=>n?'Added '+n+(n===1?' name.':' names.'):'Those names are already on your lists.',imNone:'No roles and names found. Try a clearer or closer picture, or type the names.',imErr:'That file could not be read.',imDoc:'Old .doc files cannot be read. Save it as .docx in Word or Google Docs first.',imType:'Choose a Word file (.docx), a PDF or a picture.',roleQ:'Name of the role (e.g. Keyboard, Usher)',make:'Make the schedule ›',trySample:'Try it with sample names',madeN:'Done. Tap any name to change it.',fillB:'Fill',mMine:'My schedules',mMineP:'See only one person’s dates.',mRules:'Fixed assignments and days off',mRulesP:'Someone always serves on a date, or cannot serve on a date.',mTeam:'Partners and people',mTeamP:'People who serve together, how often each one serves, fix a spelling.',mSched:'Another church or activity',mSchedP:'A second schedule with its own name. Checked against the others.',whatL:'Church or activity',addSched:'＋ Add church or activity',noSched:'No schedule yet. Press ＋ Add church or activity.',whatPh:'Write the church or activity, e.g. Sunday Service, Youth Camp',mSet:'Settings and backup',mSetP:'Same day or same week, move to another device, start over.',vRules:'Fixed and days off',vMine:'My schedules',vShare:'3. Print and share',
 quickT:'Quick start',quickHide:'Hide',
 q1:'<b>People</b>: type your lists, one name per line.',q2:'<b>Columns</b>: choose which list fills each column.',q3:'<b>＋ Dates</b>: every Sunday, every 2 weeks, or one date or event.',q4:'<b>Auto-fill</b>, then tap any box to change, swap or shuffle.',
 sample:'These are sample names. Change them in People, or <button type="button" class="btn" data-act="fresh">start with empty lists</button>.',
@@ -376,7 +382,7 @@ lastServed:'Last served',never:'not yet',
 },tl:{
 h1:'Takda: Schedule ng Worship Team',intro:'Gawin ang schedule ng worship team para sa bawat Linggo at event sa isang click, may babala kapag nadoble ang pangalan.',
 ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na tatandaan',
-vSched:'2. Schedule',vPeople:'1. Mga pangalan',vMore:'Iba pang options',namesH:'Sino ang maglilingkod?',namesP:'I-type ang mga pangalan sa ilalim ng bawat gawain, isa bawat linya. Puwedeng nasa maraming gawain ang iisang tao. Pagkatapos, pindutin ang Gawin ang schedule.',namesPh:'Isang pangalan bawat linya',roleName:'Gawain',perDate:n=>n+' bawat petsa',addRole:'＋ Magdagdag ng gawain',roleQ:'Pangalan ng gawain (hal. Keyboard, Usher)',make:'Gawin ang schedule ›',trySample:'Subukan gamit ang halimbawang pangalan',madeN:'Tapos na. I-tap ang pangalan para palitan.',fillB:'Punuin',mMine:'Mga schedule ko',mMineP:'Tingnan ang petsa ng iisang tao lang.',mRules:'Fixed assignments at day off',mRulesP:'May taong laging naglilingkod sa isang petsa, o hindi puwede sa isang petsa.',mTeam:'Partners at mga tao',mTeamP:'Mga magkasamang naglilingkod, gaano kadalas ang bawat isa, ayusin ang spelling.',mSched:'Isa pang church o activity',mSchedP:'Pangalawang schedule na may sariling pangalan. Sinusuri kasama ng iba.',whatL:'Church o activity',addSched:'＋ Magdagdag ng church o activity',noSched:'Wala pang schedule. Pindutin ang ＋ Magdagdag ng church o activity.',whatPh:'Isulat ang church o activity, hal. Sunday Service, Youth Camp',mSet:'Settings at backup',mSetP:'Iisang araw o iisang linggo, ilipat sa ibang device, magsimula ulit.',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'3. Print at share',
+vSched:'2. Schedule',vPeople:'1. Mga pangalan',vMore:'Iba pang options',namesH:'Sino ang maglilingkod?',namesP:'I-type ang mga pangalan sa ilalim ng bawat gawain, isa bawat linya. Puwedeng nasa maraming gawain ang iisang tao. Pagkatapos, pindutin ang Gawin ang schedule.',namesPh:'Isang pangalan bawat linya',roleName:'Gawain',perDate:n=>n+' bawat petsa',addRole:'＋ Magdagdag ng gawain',imB:'Kunin ang mga pangalan mula sa file o screenshot',imP:'May lumang schedule o listahan? Pumili ng Word file (.docx), PDF o screenshot, at babasahin ng Takda ang headings at mga pangalan. Puwede ring mag-paste ng screenshot dito. Sa device na ito lang binabasa; walang ina-upload.',imWork:'Binabasa ang file…',imOcr:'Inihahanda ang pambasa ng picture (kailangan ng internet sa unang beses)…',imRead:n=>'Binabasa ang picture… '+n+'%',imT:'Mga pangalang nakita',imChk:'Tingnan ang mga gawain at pangalan. Ayusin ang maling basa, alisin ang tsek ng ayaw mo, tapos idagdag.',imAdd:'Idagdag sa listahan ko',imDone:n=>n?'Nadagdag ang '+n+' pangalan.':'Nasa listahan mo na ang mga pangalang iyon.',imNone:'Walang nakitang gawain at pangalan. Subukan ang mas malinaw o mas malapit na picture, o i-type ang mga pangalan.',imErr:'Hindi mabasa ang file na iyan.',imDoc:'Hindi mabasa ang lumang .doc. I-save muna bilang .docx sa Word o Google Docs.',imType:'Pumili ng Word file (.docx), PDF o picture.',roleQ:'Pangalan ng gawain (hal. Keyboard, Usher)',make:'Gawin ang schedule ›',trySample:'Subukan gamit ang halimbawang pangalan',madeN:'Tapos na. I-tap ang pangalan para palitan.',fillB:'Punuin',mMine:'Mga schedule ko',mMineP:'Tingnan ang petsa ng iisang tao lang.',mRules:'Fixed assignments at day off',mRulesP:'May taong laging naglilingkod sa isang petsa, o hindi puwede sa isang petsa.',mTeam:'Partners at mga tao',mTeamP:'Mga magkasamang naglilingkod, gaano kadalas ang bawat isa, ayusin ang spelling.',mSched:'Isa pang church o activity',mSchedP:'Pangalawang schedule na may sariling pangalan. Sinusuri kasama ng iba.',whatL:'Church o activity',addSched:'＋ Magdagdag ng church o activity',noSched:'Wala pang schedule. Pindutin ang ＋ Magdagdag ng church o activity.',whatPh:'Isulat ang church o activity, hal. Sunday Service, Youth Camp',mSet:'Settings at backup',mSetP:'Iisang araw o iisang linggo, ilipat sa ibang device, magsimula ulit.',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'3. Print at share',
 quickT:'Paano magsimula',quickHide:'Itago',
 q1:'<b>Mga tao</b>: i-type ang listahan, isang pangalan bawat linya.',q2:'<b>Columns</b>: piliin kung aling listahan ang pupuno sa bawat column.',q3:'<b>＋ Petsa</b>: bawat Linggo, bawat 2 linggo, o isang petsa o event.',q4:'<b>Auto-fill</b>, tapos i-tap ang kahit anong kahon para palitan, pagpalitin o i-shuffle.',
 sample:'Halimbawang pangalan lang ito. Palitan sa Mga tao, o <button type="button" class="btn" data-act="fresh">magsimula sa walang laman</button>.',
@@ -831,7 +837,7 @@ function rPeople(){
   let h='<h2 class="sec">'+esc(t('namesH'))+'</h2><p class="hint" style="margin-top:-4px;max-width:70ch">'+esc(t('namesP'))+'</p><div class="cards" style="margin-top:12px">';
   D.lists.forEach(l=>{const n=Math.max(1,...D.scheds.flatMap(s=>s.cols.filter(c=>c.list===l.id).map(c=>c.n)));
     h+='<div class="card big" data-l="'+l.id+'"><div class="rolehd"><input data-k="name" value="'+esc(l.name)+'" aria-label="'+esc(t('roleName'))+'"><select data-k="n" aria-label="'+esc(t('colN'))+'">'+[1,2,3,4,5,6].map(i=>'<option value="'+i+'"'+(i===n?' selected':'')+'>'+esc(t('perDate',i))+'</option>').join('')+'</select><button type="button" class="danger ghost" data-dl aria-label="'+esc(t('delList'))+'">✕</button></div><textarea data-k="names" spellcheck="false" aria-label="'+esc(l.name)+'" placeholder="'+esc(t('namesPh'))+'">'+esc(l.names.join('\n'))+'</textarea></div>'});
-  h+='</div><div class="acts"><button type="button" id="nl">'+esc(t('addRole'))+'</button></div><div class="acts" style="margin-top:22px"><button type="button" class="pri go" id="mk">'+esc(t('make'))+'</button>'+(D.lists.some(l=>l.names.length)?'':'<button type="button" class="ghost" id="smp2">'+esc(t('trySample'))+'</button>')+'</div>';
+  h+='</div><div class="acts"><button type="button" id="nl">'+esc(t('addRole'))+'</button><button type="button" id="imB">📎 '+esc(t('imB'))+'</button><input type="file" id="imF" hidden multiple accept=".docx,.pdf,.txt,.csv,.png,.jpg,.jpeg,.webp,image/*,application/pdf"></div><p class="hint">'+esc(t('imP'))+'</p><div class="acts" style="margin-top:22px"><button type="button" class="pri go" id="mk">'+esc(t('make'))+'</button>'+(D.lists.some(l=>l.names.length)?'':'<button type="button" class="ghost" id="smp2">'+esc(t('trySample'))+'</button>')+'</div>';
   app.innerHTML=h;
   const keep=()=>{UNDO.push(JSON.stringify(D));if(UNDO.length>40)UNDO.shift();delete D.sample};
   app.querySelectorAll('.card[data-l]').forEach(card=>{const l=LST(card.dataset.l);
@@ -840,12 +846,74 @@ function rPeople(){
     card.querySelector('[data-k=n]').onchange=e=>{keep();const n=+e.target.value;D.scheds.forEach(s=>s.cols.forEach(c=>{if(c.list===l.id){c.n=n;s.rows.forEach(r=>cellArr(r,c))}}));autofill({});save()};
     card.querySelector('[data-dl]').onclick=()=>{if(!confirm(t('delListQ',l.name)))return;change(()=>{D.lists.splice(D.lists.indexOf(l),1);D.scheds.forEach(s=>{s.cols=s.cols.filter(c=>c.list!==l.id)})})}});
   $('nl').onclick=()=>{const n=clean(prompt(t('roleQ'))||'');if(!n)return;change(()=>{const l={id:uid(),name:n,names:[]};D.lists.push(l);D.scheds.forEach(s=>s.cols.push({id:uid(),name:n,list:l.id,n:1}))});const ta=app.querySelectorAll('.card textarea');ta[ta.length-1]&&ta[ta.length-1].focus()};
+  $('imB').onclick=()=>$('imF').click();$('imF').onchange=()=>{const f=[...$('imF').files];$('imF').value='';if(f.length)importFiles(f)};
   $('mk').onclick=()=>{document.activeElement&&document.activeElement.blur();if(!D.lists.some(l=>l.names.length))return toast(t('needNames'));
     keep();if(!D.scheds.length){const f=freshData().scheds[0];f.cols=D.lists.map(l=>({id:uid(),name:l.name,list:l.id,n:1}));D.scheds.push(f)}
     if(!S(cur.sid))cur.sid=D.scheds[0].id;const s=S(cur.sid);if(!s.rows.some(r=>!r.text&&r.date>=TODAY))sundays(s,13);
     autofill({});cur.v='sched';save();render();window.scrollTo({top:0});toast(t('madeN'))};
   if($('smp2'))$('smp2').onclick=()=>{change(()=>{D=sample();autofill({});cur.sid=D.scheds[0].id});D.sample=true;cur.v='sched';save();render()};
 }
+/* ---------- names from a Word file, PDF or picture ---------- */
+const loadScript=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function busy(msg){toast(msg);clearTimeout(toastT)}
+let ocrW=null;
+function prepCanvas(src,w,h){const sc=w<1400?Math.min(3,1800/w):1;const c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);
+  const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(src,0,0,c.width,c.height);
+  const d=g.getImageData(0,0,c.width,c.height),a=d.data;let sum=0;
+  for(let i=0;i<a.length;i+=4){const y=0.3*a[i]+0.59*a[i+1]+0.11*a[i+2];a[i]=a[i+1]=a[i+2]=y;sum+=y}
+  if(sum/(a.length/4)<110)for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=255-a[i]}
+  /* take out table lines: long straight dark runs confuse the reader */
+  {const W=c.width,H=c.height,dark=new Uint8Array(W*H),kill=new Uint8Array(W*H);for(let i=0;i<W*H;i++)dark[i]=a[i*4]<150?1:0;
+    const mh=Math.max(60,W*0.06),mv=Math.max(60,H*0.06);
+    for(let y=0;y<H;y++){let run=0;for(let x=0;x<=W;x++){if(x<W&&dark[y*W+x])run++;else{if(run>=mh)for(let k=x-run;k<x;k++)kill[y*W+k]=1;run=0}}}
+    for(let x=0;x<W;x++){let run=0;for(let y=0;y<=H;y++){if(y<H&&dark[y*W+x])run++;else{if(run>=mv)for(let k=y-run;k<y;k++)kill[k*W+x]=1;run=0}}}
+    for(let i=0;i<W*H;i++)if(kill[i])a[i*4]=a[i*4+1]=a[i*4+2]=255}
+  g.putImageData(d,0,0);return c}
+async function ocrItems(c){
+  if(!ocrW){busy(t('imOcr'));await loadScript('/songs/ocr/tesseract.min.js');
+    ocrW=await Tesseract.createWorker('eng',1,{workerPath:'/songs/ocr/worker.min.js',corePath:'/songs/ocr/',langPath:'/songs/ocr/lang',gzip:true,logger:m=>{if(m.status==='recognizing text')busy(t('imRead',Math.round((m.progress||0)*100)))}});await ocrW.setParameters({tessedit_pageseg_mode:'11'})}
+  const {data}=await ocrW.recognize(c);
+  return (data.words||[]).filter(x=>x.text&&x.text.trim()&&x.confidence>25).map(x=>({str:x.text,x:x.bbox.x0,y:x.bbox.y0,w:x.bbox.x1-x.bbox.x0,h:x.bbox.y1-x.bbox.y0}))}
+async function fileRows(f){
+  const I=window.TakdaImport,name=(f.name||'').toLowerCase();
+  if(/\.docx$/.test(name)){await loadScript('/sermon-slides/lib/jszip.min.js');const z=await JSZip.loadAsync(await f.arrayBuffer());const d=z.file('word/document.xml');if(!d)throw new Error('docx');return I.rowsFromDocx(new DOMParser().parseFromString(await d.async('string'),'application/xml'))}
+  if(/\.pdf$/.test(name)||f.type==='application/pdf'){
+    if(!window.pdfjsLib){await loadScript('/sermon-slides/lib/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='/sermon-slides/lib/pdf.worker.min.js'}
+    const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let rows=[];
+    for(let i=1;i<=Math.min(doc.numPages,12);i++){const pg=await doc.getPage(i);const vp=pg.getViewport({scale:1});const tc=await pg.getTextContent();
+      let items=tc.items.filter(x=>x.str&&x.str.trim()).map(x=>{const h=x.height||Math.abs(x.transform[3])||10;return{str:x.str,x:x.transform[4],y:vp.height-x.transform[5]-h,w:x.width,h}});
+      if(!items.length&&i<=5){const v2=pg.getViewport({scale:2.2});const cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;items=await ocrItems(prepCanvas(cv,cv.width,cv.height))}
+      rows=rows.concat(I.rowsFromItems(items))}
+    return rows}
+  if(/\.csv$/.test(name))return I.rowsFromCsv(await f.text());
+  if(/\.txt$/.test(name)||f.type==='text/plain')return I.rowsFromText(await f.text());
+  if(/\.doc$/.test(name))throw new Error('doc');
+  if((f.type||'').startsWith('image/')||/\.(png|jpe?g|webp|bmp|gif)$/.test(name)){const bmp=await createImageBitmap(f);return I.rowsFromItems(await ocrItems(prepCanvas(bmp,bmp.width,bmp.height)))}
+  throw new Error('type');
+}
+async function importFiles(files){
+  const found=[];busy(t('imWork'));
+  for(const f of files){
+    try{const got=window.TakdaImport.extract(await fileRows(f));
+      got.forEach(g=>{const k=norm(g.role).replace(/s$/,'');let o=found.find(x=>norm(x.role).replace(/s$/,'')===k);if(!o){o={role:g.role,names:[]};found.push(o)}g.names.forEach(n=>{if(!o.names.some(x=>norm(x)===norm(n)))o.names.push(n)})})}
+    catch(e){toast(t(e.message==='doc'?'imDoc':e.message==='type'?'imType':'imErr'));if(files.length===1)return}
+  }
+  const el=document.querySelector('.toast');el&&el.remove();
+  if(!found.length){toast(t('imNone'));return}
+  reviewImport(found);
+}
+function reviewImport(found){
+  const key=x=>norm(x).replace(/s$/,'');
+  const b='<p class="hint" style="margin-top:0">'+esc(t('imChk'))+'</p>'+found.map((g,i)=>{const ex=D.lists.find(l=>key(l.name)===key(g.role));
+    return '<div class="imp" data-im="'+i+'"><div class="rolehd"><input type="checkbox" checked aria-label="'+esc(t('add'))+'" style="width:22px;height:22px;min-height:0;flex:none;accent-color:var(--acd)"><input data-k="role" value="'+esc(ex?ex.name:g.role)+'" aria-label="'+esc(t('roleName'))+'"></div><textarea data-k="names" spellcheck="false" style="min-height:'+Math.min(200,34+g.names.length*24)+'px;margin-top:6px">'+esc(g.names.join('\n'))+'</textarea></div>'}).join('');
+  const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="imGo">'+esc(t('imAdd'))+'</button>';
+  openDlg(t('imT'),b,f,body=>{$('imGo').onclick=()=>{let n=0;
+    change(()=>{body.querySelectorAll('.imp').forEach(d=>{if(!d.querySelector('input[type=checkbox]').checked)return;const role=clean(d.querySelector('[data-k=role]').value);const names=d.querySelector('[data-k=names]').value.split(/\r?\n/).map(clean).filter(Boolean);if(!role||!names.length)return;
+      let l=D.lists.find(x=>key(x.name)===key(role));if(!l){l={id:uid(),name:role,names:[]};D.lists.push(l);D.scheds.forEach(s=>s.cols.push({id:uid(),name:role,list:l.id,n:1}))}
+      names.forEach(x=>{if(!l.names.some(y=>norm(y)===norm(x))){l.names.push(x);n++}})});autofill({})});
+    dlg.close();toast(t('imDone',n))}});
+}
+document.addEventListener('paste',e=>{if(cur.v!=='people'||dlg.open)return;const fs=[...((e.clipboardData||{}).files||[])].filter(f=>(f.type||'').startsWith('image/'));if(fs.length){e.preventDefault();importFiles(fs)}});
 function rTeam(){
   let h='';
   const pl=placements();const names=allNames();
