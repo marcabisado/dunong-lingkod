@@ -294,7 +294,7 @@ vSched:'Schedule',vPeople:'People',vRules:'Fixed and days off',vMine:'My schedul
 quickT:'Quick start',quickHide:'Hide',
 q1:'<b>People</b>: type your lists, one name per line.',q2:'<b>Columns</b>: choose which list fills each column.',q3:'<b>＋ Dates</b>: every Sunday, every 2 weeks, or one date or event.',q4:'<b>Auto-fill</b>, then tap any box to change, swap or shuffle.',
 sample:'These are sample names. Change them in People, or <button type="button" class="btn" data-act="fresh">start with empty lists</button>.',
-autofill:'Auto-fill',autofillT:'Fill the empty boxes from today on',shuffle:'Shuffle',shuffleT:'Pick again for every box Auto-fill made (names you set stay)',
+autofill:'Auto-fill',autofillT:'Fill the empty boxes from today on',needDates:'Add the dates first: choose the day and how often.',needNames:'Type the names in People first, one per line.',allFull:'Every box is already filled. Press Shuffle to pick again.',shuffle:'Shuffle',shuffleT:'Pick again for every box Auto-fill made (names you set stay)',
 addDates:'＋ Dates',addOne:'＋ One date or event',cols:'Columns',undo:'Undo',redo:'Redo',hidePast:'Hide past dates',
 newSched:'＋ Schedule',
 conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Fix with Auto-fill',showFirst:'Show',
@@ -379,7 +379,7 @@ vSched:'Schedule',vPeople:'Mga tao',vRules:'Fixed at day off',vMine:'Mga schedul
 quickT:'Paano magsimula',quickHide:'Itago',
 q1:'<b>Mga tao</b>: i-type ang listahan, isang pangalan bawat linya.',q2:'<b>Columns</b>: piliin kung aling listahan ang pupuno sa bawat column.',q3:'<b>＋ Petsa</b>: bawat Linggo, bawat 2 linggo, o isang petsa o event.',q4:'<b>Auto-fill</b>, tapos i-tap ang kahit anong kahon para palitan, pagpalitin o i-shuffle.',
 sample:'Halimbawang pangalan lang ito. Palitan sa Mga tao, o <button type="button" class="btn" data-act="fresh">magsimula sa walang laman</button>.',
-autofill:'Auto-fill',autofillT:'Punuin ang bakanteng kahon mula ngayon',shuffle:'Shuffle',shuffleT:'Pumili ulit para sa bawat kahong pinuno ng Auto-fill (hindi gagalawin ang inilagay mo)',
+autofill:'Auto-fill',autofillT:'Punuin ang bakanteng kahon mula ngayon',needDates:'Idagdag muna ang petsa: piliin ang araw at kung gaano kadalas.',needNames:'I-type muna ang mga pangalan sa Mga tao, isa bawat linya.',allFull:'Puno na ang lahat ng kahon. Pindutin ang Shuffle para pumili ulit.',shuffle:'Shuffle',shuffleT:'Pumili ulit para sa bawat kahong pinuno ng Auto-fill (hindi gagalawin ang inilagay mo)',
 addDates:'＋ Petsa',addOne:'＋ Isang petsa o event',cols:'Columns',undo:'Undo',redo:'Redo',hidePast:'Itago ang nakaraang petsa',
 newSched:'＋ Schedule',
 conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Ayusin gamit ang Auto-fill',showFirst:'Ipakita',
@@ -537,6 +537,8 @@ function autofill({sid=null,rowId=null,redo=false,avoid=null}={}){
   for(const u of D.rules){if(u.kind!=='must')continue;const s=S(u.sid);if(!s)continue;const c=s.cols.find(c=>c.id===u.cid);if(!c)continue;
     for(const {s:ts,r} of targets){if(ts!==s||!ruleHits(u,r.date)||offOn(u.p,r.date))continue;const a=cellArr(r,c);if(a.some(e=>e&&norm(e.n)===norm(u.p)))continue;
       let i=a.findIndex(e=>!e||!e.n);if(i<0)i=a.findIndex(e=>e&&e.h==='a');if(i<0)continue;a[i]={n:clean(u.p),h:'r'}}}
+  // 2b. take out auto-fill names that are no longer on the column's list (the pastor changed the list)
+  targets.forEach(({s,r})=>s.cols.forEach(c=>{const l=LST(c.list);if(!l)return;const on=new Set(l.names.map(norm));const a=cellArr(r,c);a.forEach((e,i)=>{if(e&&e.h==='a'&&!on.has(norm(e.n)))a[i]=null})}));
   // 3. take out auto-fill names that now clash: with a name set by hand, a fixed one, an earlier one, or a day off
   {const all=placements(),kept=new Set();const key=p=>win(p.r.date)+'|'+norm(p.e.n);const loose=p=>tset.has(p.r)&&p.e.h==='a'&&!p.e.ok;
     all.forEach(p=>{if(!loose(p))kept.add(key(p))});
@@ -957,7 +959,13 @@ function picture(){
 
 /* ---------- global actions ---------- */
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  if(a==='fill'){const n=change(()=>autofill({sid:null}));toast(t('filled',n),t('undo'),undo)}
+  if(a==='fill'){
+    const s=S(cur.sid);
+    if(!s||!s.rows.some(r=>!r.text&&r.date>=TODAY)){toast(t('needDates'));datesDlg();return}
+    if(!s.cols.length){toast(t('noCols'));colsDlg();return}
+    if(!s.cols.some(c=>(LST(c.list)||{names:[]}).names.some(n=>clean(n)))){toast(t('needNames'),t('vPeople'),()=>{cur.v='people';render()});return}
+    const n=change(()=>autofill({sid:null}));
+    if(n)toast(t('filled',n),t('undo'),undo);else toast(t('allFull'),t('shuffle'),()=>{change(()=>autofill({sid:cur.sid,redo:true}));toast(t('shuffled'),t('undo'),undo)})}
   else if(a==='shuffle'){change(()=>autofill({sid:cur.sid,redo:true}));toast(t('shuffled'),t('undo'),undo)}
   else if(a==='fix'){change(()=>autofill({}));const left=conflictList().length;toast(left?t('conflicts',left):t('noConf'))}
   else if(a==='showBad'){const el=app.querySelector('.chip.bad');if(el){el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});el.closest('.cell').focus({preventScroll:true})}else{const c=conflictList()[0];if(c){cur.sid=c.p.s.id;if(c.p.r.date<TODAY)cur.hidePast=false;render();setTimeout(()=>{const el2=app.querySelector('.chip.bad');el2&&el2.scrollIntoView({block:'center',inline:'center'})},50)}}}
@@ -965,7 +973,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)re
   else if(a==='undo')undo();else if(a==='redo')redo();
   else if(a==='swapCancel'){swapSrc=null;render()}
   else if(a==='quickOff'){cur.quickOff=true;save();render()}
-  else if(a==='fresh'){if(!confirm(t('freshQ')))return;change(()=>{D=blank();const s={id:uid(),name:t('mainName'),cols:D.lists.map(l=>({id:uid(),name:l.name.replace(/s$/,''),list:l.id,n:1})),rows:[]};D.scheds.push(s);cur.sid=s.id});cur.v='people';render()}
+  else if(a==='fresh'){if(!confirm(t('freshQ')))return;change(()=>{D=blank();const s={id:uid(),name:t('mainName'),cols:D.lists.map(l=>({id:uid(),name:l.name.replace(/s$/,''),list:l.id,n:1})),rows:[]};{let d=nextWd(TODAY,0);const end=addDays(d,7*13);while(d<end){s.rows.push(newRow(d,'9:00 AM'));d=addDays(d,7)}}D.scheds.push(s);cur.sid=s.id});cur.v='people';render()}
 });
 document.addEventListener('keydown',e=>{if(dlg.open)return;const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Escape'&&swapSrc){swapSrc=null;render()}});
