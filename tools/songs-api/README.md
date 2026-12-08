@@ -104,3 +104,8 @@ To turn this on, paste the new `worker.js` into the worker and Deploy; nothing e
 ## Deleting a team (December 2026)
 
 `DELETE /api/t/:id` with the editor link removes the team and everything it owns (items, files, shares and their live state, keys, presenter outputs). Awitan asks twice and makes the editor type DELETE. Paste the new `worker.js` and Deploy to turn it on. "Empty the library" needs no server change: it moves songs to Recently deleted like single deletes.
+
+## Which worker.js is deployed
+
+Opening https://songs-api.dunong.org/ shows `version`, the `WORKER_VERSION` at the top of the helpers in worker.js.
+Change it with every new worker.js, so a glance at that address tells whether the new code is live.

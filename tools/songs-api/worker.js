@@ -73,6 +73,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS keys_hash ON keys (team, keyhash)`
 ];
 let ready = false;
+/* shown at the server's address, so anyone can see which worker.js is deployed; change it with every new worker.js */
+const WORKER_VERSION = '2026-12-09';
 /* a phone that already has this version (?u=UPDATED): answer only the live state, not every song again */
 const same = (url, updated) => { const u = url.searchParams.get('u'); return u !== null && u !== '' && +u === +updated; };
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -295,7 +297,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
-    if (p[0] !== 'api') return json(req, { ok: true, app: 'Dunong Awitan' });
+    if (p[0] !== 'api') return json(req, { ok: true, app: 'Dunong Awitan', version: WORKER_VERSION });
     const db = env.DB;
     if (!db) return fail(req, 'The D1 database is not connected (binding name DB).', 500);
     try {
