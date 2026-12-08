@@ -17,6 +17,21 @@ After changing either file, run `python3 tools/build.py` from this folder. It re
 
 TV screen: the "TV screen" button opens the same page with `#tv` in a second window. The two windows talk through a BroadcastChannel (`raffle-draw-sync`): the control window picks each winner and sends it, the TV window only shows it and plays the sounds.
 
+## Free Scheduler
+
+`scheduler/index.html` is one hand-written page (no build step for its content), a supplementary tool (not part of the Worship Service Suite). Pastors make lists (speakers, worship leaders, emcees, musicians), schedules (Main Church, Outreach…) with columns that take names from a list (`n` slots each), and rows: dates (added every week, every 2 weeks, nth weekday of the month, or one at a time) or text-only events (`text:true`, e.g. Christmas Party).
+
+- Data: localStorage `freesched-v1` (`{lists:[{id,name,names[]}], scheds:[{id,name,cols:[{id,name,list,n}],rows:[{id,date,time,label,text,cells:{colId:[{n,h,ok}]}}]}], rules:[…], set:{win:'day'|'week',rest,title}}`). `h` is who set the name: `a` auto-fill, `h` by hand (📌), `r` fixed assignment (🔒). `ok` marks a conflict the pastor allowed. UI state in `freesched-v1-ui`, the My schedules name in `freesched-me`.
+- Conflicts: the same name twice in the same day (or week, `set.win`) across all schedules, or on a day off. Shown red; the pastor can allow it in the box's dialog.
+- Rules: `kind:'must'` (person, schedule, column) or `'cant'` (day off), `when` = `date`, `range` (days off only), `nth` (1–5 or -1 = last, weekday) or `every` (every `n` weeks from `from`), optional `until`. A day off wins over a fixed assignment.
+- `autofill()`: fixed assignments first, then removes auto names that clash, then fills empty boxes from today on, lowest count first (same list ×10, all lists ×3), +25 for serving the week before or after (when `set.rest`), +40 for the name a shuffle just took out. Never doubles a person in the same day/week or on a day off.
+- Rearranging: tap a box (choose, swap, pick for me, clear, allow), drag a name to another box on computers, Shuffle (re-picks auto names only), row ⋯ menu (edit, text only, shuffle the date, swap workers with the date above/below, clear, delete), Undo/Redo (Ctrl+Z).
+- Output: print (landscape tables), PNG picture drawn on a canvas (with Share on phones), text for Messenger, CSV for Excel, JSON backup and restore.
+- Guides: `tools/scheduler_guides.py` writes `guides/worship-team-schedule/` and `guides/volunteer-burnout/` in Taglish and English (`guides/en/`). Run it, then `python3 tools/build.py`.
+- Later: share a schedule with an Awitan team (Team link) so musicians show up beside the lineup.
+
+`tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
+
 ## ID Maker
 
 `id/index.html` is one hand-written page, like the Raffle Draw Maker. Names go one per line; `Name | Level` (or two pasted Excel columns) gives a person their own level. It fits as many IDs as it can on Letter, Long bond (8.5 × 13) or A4, turning the page sideways when more fit, and draws dashed cut lines or edge marks. The PDF puts each ID in at 300 dpi with vector cut lines. It reuses the Certificate Maker's saved logo if no ID logo is set. `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.

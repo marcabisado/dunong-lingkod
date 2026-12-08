@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<!-- Free Scheduler · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/scheduler/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Scheduler: Worship Team and Church Volunteer Schedule Maker · Dunong Agapay</title>
+<meta name="description" content="Free worship team schedule maker for churches. Make lists of speakers, worship leaders, emcees and musicians, fill every Sunday in one click, and get warned when a name is scheduled twice. No sign-up.">
+<link rel="canonical" href="https://agapay.dunong.org/scheduler/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Free Scheduler: worship team schedules with no double-booking">
+<meta property="og:description" content="Lists of speakers, worship leaders, emcees and musicians, every Sunday filled in one click, and a warning when someone is scheduled twice. Free, no sign-up.">
+<meta property="og:url" content="https://agapay.dunong.org/scheduler/">
+<meta property="og:image" content="https://agapay.dunong.org/scheduler/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Free Scheduler","url":"https://agapay.dunong.org/scheduler/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free worship team and church volunteer schedule maker, no sign-up: lists of speakers, worship leaders, emcees and musicians, every Sunday or custom dates filled automatically, special events, fixed assignments and days off, and a warning when a person is scheduled twice on the same day or week.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to sign up or make an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up, no account and no password to remember. Your lists and schedules are saved on the phone or computer you use. Save a backup file to move them to another device."}},{"@type":"Question","name":"How does it stop a person from being scheduled twice?","acceptedAnswer":{"@type":"Answer","text":"Every schedule is checked against every other schedule. If the same name is on the same day (or the same week, if you choose that), the name turns red with a warning. Auto-fill never makes a double booking, and the pastor can still allow one when it is on purpose."}},{"@type":"Question","name":"Can I put a special event like a Christmas Party on the schedule?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a date with your own text, such as Christmas Party or Church Anniversary, and tick Text only so no one is assigned on that row."}},{"@type":"Question","name":"Can a pastor always preach on the first Sunday?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a fixed assignment: the person, the schedule, the role, and when, such as every 1st Sunday of the month, every 2 weeks, or one date. Days off work the same way."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no ads, no watermark."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Agapay","item":"https://agapay.dunong.org/"},{"@type":"ListItem","position":2,"name":"Free Scheduler","item":"https://agapay.dunong.org/scheduler/"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
+<style>
+/* VOICE: a calm planning board for the church office; the table is the star.
+   IDEA: the duty roster pinned on the church bulletin board, with gold tabs for each schedule.
+   COLOUR and TYPE: Dunong Agapay gold #e3c786, deep warm-brown ink, white paper; red only for a real conflict. Outfit for everything. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17);--red:light-dark(#b3202c,#ff8a8f);--redbg:light-dark(#fdecec,#3a1717);--amb:light-dark(#8a5a00,#f5c66a);--ambbg:light-dark(#fff4dc,#33280f);--grn:light-dark(#2f7a3a,#8fd39a);--past:light-dark(#f6f3ec,#1b170f)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.top p{margin:0;color:var(--soft);flex:1 1 320px}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}.made:hover{color:var(--acd)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}.nosign li::before{content:'\2713';font-weight:800;color:var(--grn)}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button:hover{border-color:var(--acd)}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:#3a2e12;color:#fff;border-color:#3a2e12;font-weight:600}
+@media(prefers-color-scheme:dark){.pri{background:#e3c786;color:#2b2414;border-color:#e3c786}}
+.ghost{background:transparent}
+.danger{color:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.cell:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(--soft)}
+label.f>input,label.f>select,label.f>textarea{margin-top:5px;display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--acd)}
+.hint{font-size:13.5px;color:var(--soft);margin:6px 0 0}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+/* views */
+.views{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:0 max(4vw,16px);border-bottom:2px solid var(--mat)}
+.views button{flex:none;white-space:nowrap;border:0;border-radius:12px 12px 0 0;min-height:46px;padding:8px 16px;background:transparent;font-weight:600;color:var(--soft)}
+.views button[aria-selected=true]{background:var(--mat);color:#2b2414}
+@media(prefers-color-scheme:dark){.views button[aria-selected=true]{color:#f4eee0}}
+.app{padding:18px max(4vw,16px) 40px;min-height:60vh}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.bar .sp{flex:1}
+.stabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}
+.stabs button{border-radius:999px;min-height:40px;padding:6px 16px;font-weight:600}
+.stabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.quick{margin:0 0 14px;padding:12px 16px;border:2px solid var(--ac);border-radius:14px;background:var(--card);font-size:15px}
+.quick ol{margin:6px 0 0;padding-left:1.3em}.quick li{margin:2px 0}
+.quick .x{float:right;min-height:34px;padding:2px 10px;font-size:14px}
+.alert{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--redbg);color:var(--red);font-weight:600}
+.alert.warn{background:var(--ambbg);color:var(--amb)}.alert.ok{background:light-dark(#eef7ee,#15281a);color:var(--grn)}
+.alert button{min-height:38px;font-size:14px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:75vh;background:var(--bg)}
+table.sch{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:15px}
+.sch th,.sch td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0;vertical-align:top;text-align:left}
+.sch thead th{position:sticky;top:0;z-index:2;background:light-dark(#fbf3df,#231d12);padding:8px 10px;font-weight:700;white-space:nowrap}
+.sch thead th small{display:block;font-weight:500;color:var(--soft);font-size:12.5px}
+.sch th.d,.sch td.d{position:sticky;left:0;z-index:1;background:var(--bg);min-width:150px;max-width:190px}
+.sch thead th.d{z-index:3;background:light-dark(#fbf3df,#231d12)}
+.sch tr.past td{background:var(--past)}.sch tr.past td.d{background:var(--past)}
+.sch tr.past .chip{opacity:.75}
+.dwrap{display:flex;gap:4px;align-items:flex-start;padding:8px 6px 8px 10px}
+.dt{flex:1}.dt b{display:block;white-space:nowrap}.dt span{display:block;font-size:13px;color:var(--soft)}
+.dt .lb{color:var(--acd);font-weight:600}
+.more{min-height:36px;min-width:36px;padding:0 8px;border:0;background:transparent;font-size:20px;line-height:1;color:var(--soft)}
+.cell{min-width:150px;min-height:52px;padding:6px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.cell:hover{background:light-dark(#fffaf0,#211b11)}
+.cell.swapsrc{outline:3px dashed var(--acd);outline-offset:-3px;background:light-dark(#fff6dd,#2b2410)}
+.swapping .cell:not(.swapsrc){box-shadow:inset 0 0 0 2px light-dark(#efe2bf,#4a3b17)}
+.cell.over{background:light-dark(#fff1c9,#3a2f12)}
+.chip{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-weight:500;line-height:1.3}
+.chip i{font-style:normal;font-size:12px;opacity:.8}
+.chip.h{border-color:light-dark(#c9b27a,#6b5523)}
+.chip.r{background:light-dark(#f3ead4,#2e2614);border-color:light-dark(#c9b27a,#6b5523)}
+.chip.bad{background:var(--redbg);border-color:var(--red);color:var(--red);font-weight:600}
+.chip.okc{background:var(--ambbg);border-color:light-dark(#e0b960,#6b5523);color:var(--amb)}
+.chip[draggable=true]{cursor:grab}
+.empty{color:var(--soft);font-size:14px;padding:4px 9px;border:1px dashed var(--line);border-radius:9px}
+.empty.none{border-color:var(--red);color:var(--red)}
+td.txt{padding:10px 14px;font-weight:700;font-size:16px;color:var(--acd);background:light-dark(#fff8e6,#221c10)!important;letter-spacing:.01em}
+td.txt span{font-weight:500;color:var(--soft);font-size:14px;margin-left:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:13.5px;color:var(--soft);align-items:center}
+.legend .chip{display:inline-flex;font-size:13px;padding:2px 8px}
+.swapbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#3a2e12;color:#fff;font-weight:600}
+.swapbar button{min-height:38px;background:#fff;color:#3a2e12}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;max-width:min(92vw,560px);padding:12px 18px;border-radius:12px;background:#2b2414;color:#fff;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center}
+.toast button{min-height:34px;padding:2px 12px;background:#e3c786;color:#2b2414;border:0;font-weight:700}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px}
+.card h3{margin:0 0 6px;font-size:18px;display:flex;gap:8px;align-items:center}
+.card .cnt{font-size:13px;color:var(--soft);font-weight:500}
+.card textarea{min-height:170px}
+.sec{margin:26px 0 10px;font-size:22px}
+.sec:first-child{margin-top:0}
+table.lst{border-collapse:collapse;width:100%;font-size:15px}
+.lst th,.lst td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.lst th{font-size:13.5px;color:var(--soft);font-weight:600}
+.lst td.n{font-variant-numeric:tabular-nums;text-align:right}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rules li .k{font-size:20px}
+.rules li p{margin:0;flex:1}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card);max-width:760px}
+.mine{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;max-width:760px}
+.mine li{display:flex;gap:14px;align-items:baseline;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.mine li b{min-width:9.5em}
+.mine li.bad{border-color:var(--red);background:var(--redbg)}
+.mine .w{color:var(--soft)}
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,15,5,.5)}
+.dh{display:flex;align-items:center;gap:8px;padding:14px 16px 8px 20px;position:sticky;top:0;background:var(--bg);z-index:1}
+.dh h2{margin:0;font-size:20px;flex:1;line-height:1.2}
+.dh button{min-height:40px;border:0;font-size:22px;padding:0 10px}
+.db{padding:4px 20px 12px}
+.df{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 20px 18px;position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
+.df .sp{flex:1}
+.cands{display:grid;gap:6px;margin:8px 0 0}
+.cand{justify-content:space-between;text-align:left;width:100%;min-height:48px}
+.cand small{font-weight:500;color:var(--soft);font-size:13px;text-align:right}
+.cand.busy small,.cand.cant small{color:var(--red)}
+.cand.busy,.cand.cant{opacity:.85}
+.cand.cur{border:2px solid var(--ink);font-weight:700}
+.cur-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.cur-chips .chip{cursor:pointer}
+.cur-chips .chip.sel{outline:3px solid var(--acd)}
+.cur-chips .chip button{min-height:26px;padding:0 6px;border:0;background:transparent;font-size:16px;color:inherit}
+.why{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--redbg);color:var(--red);font-size:14.5px}
+.why.ok{background:var(--ambbg);color:var(--amb)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.colrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 70px auto;gap:6px;align-items:center;margin:8px 0}
+.colrow .mv{display:flex;gap:2px}.colrow .mv button{min-height:40px;padding:0 8px}
+@media(max-width:520px){.colrow{grid-template-columns:1fr 1fr}.colrow .mv{grid-column:1/-1;justify-content:flex-end}}
+.about{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line);max-width:1240px}
+.about h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
+.about h3{font-size:18px;margin:22px 0 4px}
+.about p,.about li{max-width:68ch;color:var(--soft)}
+.about ol{padding-left:1.3em}
+.about a{color:var(--acd);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+.lfoot a{color:var(--acd)}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#000;font:11pt/1.35 Outfit,system-ui,sans-serif}
+  #printArea h2{font-size:16pt;margin:0 0 2pt}#printArea h3{font-size:13pt;margin:12pt 0 4pt}
+  #printArea p{margin:0 0 6pt;color:#444}
+  #printArea table{border-collapse:collapse;width:100%;page-break-inside:auto}
+  #printArea th,#printArea td{border:1px solid #999;padding:4pt 6pt;text-align:left;vertical-align:top}
+  #printArea th{background:#f3ead4}
+  #printArea tr{page-break-inside:avoid}
+  #printArea td.t{font-weight:700;background:#fbf5e6}
+  #printArea .pb{page-break-before:always}
+  #printArea .credit{margin-top:8pt;font-size:8pt;color:#777}
+}
+@page{size:landscape;margin:12mm}
+</style>
+<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
+<script src="/assets/agapay-lang.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">‹ Dunong Agapay</a>
+  <h1 data-t="h1">Free Scheduler</h1>
+  <p data-t="intro">Make the worship team schedule for every Sunday and event in one click, with a warning when a name is scheduled twice.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
+  <ul class="nosign" aria-label="No sign-up needed"><li data-t="ns1">No sign-up</li><li data-t="ns2">No account</li><li data-t="ns3">No password to remember</li></ul>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+
+<nav class="views" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" data-v="sched" data-t="vSched">Schedule</button>
+  <button type="button" role="tab" data-v="people" data-t="vPeople">People</button>
+  <button type="button" role="tab" data-v="rules" data-t="vRules">Fixed and days off</button>
+  <button type="button" role="tab" data-v="mine" data-t="vMine">My schedules</button>
+  <button type="button" role="tab" data-v="share" data-t="vShare">Print and share</button>
+</nav>
+<main class="app" id="app" aria-live="off"></main>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm" onsubmit="return false"><div class="dh"><h2 id="dlgT"></h2><button type="button" id="dlgX" aria-label="Close">×</button></div><div class="db" id="dlgB"></div><div class="df" id="dlgF"></div></form></dialog>
+
+<section class="about" aria-labelledby="how">
+<div data-ab="en">
+  <div class="cols">
+    <div>
+      <h2 id="how">A worship team schedule with no double-booking</h2>
+      <p>Many small churches make the worship team schedule by hand every month. A name slips into two places on the same Sunday, the same person ends up leading three weeks in a row, and the copy in the group chat is already old. Free Scheduler keeps every list in one place, fills every Sunday fairly in one click, and checks all your schedules against each other, such as the Main Church and the Outreach, so one person is not booked twice.</p>
+      <h3>How to make the schedule</h3>
+      <ol>
+        <li>In <b>People</b>, make your lists: speakers, worship leaders, emcees, singers, keyboard, guitar, drums. One name per line. One person can be on many lists.</li>
+        <li>In <b>Schedule</b>, set the columns of each schedule and add the dates: every Sunday, every 2 weeks, every 1st Sunday, or one date at a time.</li>
+        <li>Add special events like a Christmas Party as a text-only row, with no one assigned.</li>
+        <li>In <b>Fixed and days off</b>, put a person on a certain date or every few weeks, and mark the days someone cannot serve.</li>
+        <li>Press <b>Auto-fill</b>. Then tap any box to change a person, swap two people, or shuffle a date.</li>
+        <li>In <b>Print and share</b>, print it for the bulletin board, download a picture for Messenger, or copy it as text.</li>
+      </ol>
+      <h3>Fair for everyone</h3>
+      <p>Auto-fill counts how many times each person has served and picks the ones who served the least, and it tries not to put the same person on two weeks in a row. A name set by hand or by a fixed assignment is never moved by Shuffle.</p>
+      <p>Read the guides: <a href="/guides/en/worship-team-schedule/">How to make a worship team schedule</a> and <a href="/guides/en/volunteer-burnout/">How to keep volunteers from burning out</a>.</p>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <h3>Do I need to sign up?</h3>
+      <p>No. There is no sign-up, no account and no password to remember. Your lists and schedules are saved on the phone or computer you use. Save a backup file to move them to another device or give a copy to a co-worker.</p>
+      <h3>What counts as a conflict?</h3>
+      <p>The same name twice on the same day, across all your schedules, or on a day the person marked as off. You can change it to the same week in Print and share › Settings. A conflict turns the name red. If it is on purpose, for example the worship leader also plays guitar, tap the name and choose Allow.</p>
+      <h3>Can I add a Christmas Party or other event?</h3>
+      <p>Yes. Choose Add one date, type the name of the event, and tick Text only. The row shows your text across the whole schedule.</p>
+      <h3>Can a pastor always preach on the first Sunday?</h3>
+      <p>Yes. Add a fixed assignment: every 1st Sunday of the month, every 2 weeks, every week or one date.</p>
+      <h3>Is it free?</h3>
+      <p>Yes. No sign-up, no ads, no watermark.</p>
+    </div>
+  </div>
+  <p><a href="/">More free tools from Dunong Agapay ›</a></p>
+</div>
+<div data-ab="tl" lang="fil" hidden>
+  <div class="cols">
+    <div>
+      <h2>Worship team schedule na walang doble</h2>
+      <p>Sa maraming maliit na church, mano-mano ginagawa ang schedule ng worship team bawat buwan. May pangalang napupunta sa dalawang lugar sa iisang Linggo, may nag-lead nang tatlong linggo nang sunod-sunod, at luma na agad ang kopya sa group chat. Nasa iisang lugar sa Free Scheduler ang lahat ng listahan, napupuno nito nang patas ang bawat Linggo sa isang click, at sinusuri nito ang lahat ng schedule ninyo, gaya ng Main Church at Outreach, para walang taong madoble.</p>
+      <h3>Paano gumawa ng schedule</h3>
+      <ol>
+        <li>Sa <b>Mga tao</b>, gawin ang listahan: speakers, worship leaders, emcees, singers, keyboard, guitar, drums. Isang pangalan bawat linya. Puwedeng nasa maraming listahan ang iisang tao.</li>
+        <li>Sa <b>Schedule</b>, ayusin ang columns ng bawat schedule at idagdag ang petsa: bawat Linggo, bawat 2 linggo, bawat unang Linggo, o isa-isang petsa.</li>
+        <li>Idagdag ang special events gaya ng Christmas Party bilang text lang, walang naka-assign.</li>
+        <li>Sa <b>Fixed at day off</b>, ilagay ang isang tao sa isang petsa o bawat ilang linggo, at markahan ang araw na hindi siya puwede.</li>
+        <li>Pindutin ang <b>Auto-fill</b>. Pagkatapos, i-tap ang kahit anong kahon para palitan ang tao, pagpalitin ang dalawa, o i-shuffle ang isang petsa.</li>
+        <li>Sa <b>Print at share</b>, i-print para sa bulletin board, mag-download ng picture para sa Messenger, o kopyahin bilang text.</li>
+      </ol>
+      <h3>Patas para sa lahat</h3>
+      <p>Binibilang ng Auto-fill kung ilang beses nang naglingkod ang bawat tao at inuuna ang pinakakaunti, at sinisikap nitong hindi ilagay ang iisang tao sa dalawang magkasunod na linggo. Hindi ginagalaw ng Shuffle ang pangalang inilagay mo mismo o galing sa fixed assignment.</p>
+      <p>Basahin ang mga gabay: <a href="/guides/worship-team-schedule/">Paano gumawa ng worship team schedule</a> at <a href="/guides/volunteer-burnout/">Paano iiwas sa burnout ang volunteers</a>.</p>
+    </div>
+    <div>
+      <h2>Mga tanong</h2>
+      <h3>Kailangan bang mag-sign up?</h3>
+      <p>Hindi. Walang sign-up, walang account at walang password na kailangang tandaan. Naka-save ang listahan at schedule sa phone o computer na gamit mo. Mag-save ng backup file para mailipat sa ibang device o mabigyan ng kopya ang kasama mo.</p>
+      <h3>Ano ang itinuturing na conflict?</h3>
+      <p>Iisang pangalan na dalawang beses sa iisang araw, sa lahat ng schedule ninyo, o sa araw na naka-day off siya. Puwede itong gawing iisang linggo sa Print at share › Settings. Nagiging pula ang pangalan kapag may conflict. Kung sinadya, halimbawa ang worship leader ay siya ring gitarista, i-tap ang pangalan at piliin ang Payagan.</p>
+      <h3>Puwede bang maglagay ng Christmas Party o ibang event?</h3>
+      <p>Oo. Piliin ang Magdagdag ng isang petsa, i-type ang pangalan ng event, at i-tsek ang Text lang. Lalabas ang text mo sa buong hilera ng schedule.</p>
+      <h3>Puwede bang laging pastor ang magpreach tuwing unang Linggo?</h3>
+      <p>Oo. Magdagdag ng fixed assignment: bawat unang Linggo ng buwan, bawat 2 linggo, bawat linggo o isang petsa.</p>
+      <h3>Libre ba ito?</h3>
+      <p>Oo. Walang sign-up, walang ads, walang watermark.</p>
+    </div>
+  </div>
+  <p><a href="/">Iba pang libreng tools mula sa Dunong Agapay ›</a></p>
+</div>
+</section>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<div id="printArea"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='freesched-v1',MEKEY='freesched-me';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const TODAY=ds(new Date());
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const weekKey=s=>{const d=pd(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return 'w'+ds(d)};
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+const clean=s=>String(s||'').trim().replace(/\s+/g,' ');
+const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+
+/* ---------- words ---------- */
+const TX={en:{
+h1:'Free Scheduler',intro:'Make the worship team schedule for every Sunday and event in one click, with a warning when a name is scheduled twice.',
+ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
+vSched:'Schedule',vPeople:'People',vRules:'Fixed and days off',vMine:'My schedules',vShare:'Print and share',
+quickT:'Quick start',quickHide:'Hide',
+q1:'<b>People</b>: type your lists, one name per line.',q2:'<b>Columns</b>: choose which list fills each column.',q3:'<b>＋ Dates</b>: every Sunday, every 2 weeks, or one date or event.',q4:'<b>Auto-fill</b>, then tap any box to change, swap or shuffle.',
+sample:'These are sample names. Change them in People, or <button type="button" class="btn" data-act="fresh">start with empty lists</button>.',
+autofill:'Auto-fill',autofillT:'Fill the empty boxes from today on',shuffle:'Shuffle',shuffleT:'Pick again for every box Auto-fill made (names you set stay)',
+addDates:'＋ Dates',addOne:'＋ One date or event',cols:'Columns',undo:'Undo',redo:'Redo',hidePast:'Hide past dates',
+newSched:'＋ Schedule',
+conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Fix with Auto-fill',showFirst:'Show',
+noConf:'No conflicts. Every person is in one place at a time.',
+unfilled:n=>n===1?'1 empty box.':n+' empty boxes.',unfilledH:'Press Auto-fill. If a box stays empty, no one on that list is free that day: add more names, or choose someone and allow the conflict.',
+date:'Date',noRows:'No dates yet. Press ＋ Dates to add every Sunday, or ＋ One date or event.',noCols:'This schedule has no columns yet. Press Columns.',
+lgAuto:'Auto-fill',lgHand:'set by you',lgRule:'fixed',lgBad:'conflict',lgOk:'conflict allowed',
+pinH:'Set by you: Shuffle will not change it',pinR:'Fixed assignment',
+noOne:'No one free',pick:'＋ Choose',
+textOnly:'Text only',
+swapNow:'Tap the box to swap with.',swapDrag:'You can also drag a name to another box.',cancel:'Cancel',
+swapped:'Swapped.',shuffled:'Shuffled.',filled:n=>n?'Filled '+n+(n===1?' box.':' boxes.'):'Nothing to fill.',undone:'Undone.',
+close:'Close',save:'Save',del:'Delete',done:'Done',add:'Add',
+/* cell dialog */
+cur:'Now',free:'Free',
+cntRole:n=>n===1?'1 time':n+' times',
+busyAt:w=>'Busy: '+w,cantS:'Day off',inRow:'Already on this date',lastW:'Serves the week before or after',
+other:'Someone not on the list',otherPh:'Type a name',
+swapWith:'⇄ Swap with another box',pickMe:'🔀 Pick for me',clearBox:'Clear',
+allow:'Allow this conflict',allowed:'Allowed by you',
+whyBusy:(n,w)=>n+' is also '+w+'.',whyCant:n=>n+' has a day off on this date.',whyOk:'You allowed this.',
+moveBox:'Choose who goes here. The first list is people who are free.',slot:i=>'Slot '+i,
+/* row */
+rowT:'Date',time:'Time (optional)',label:'Event or note (optional)',labelPh:'e.g. Youth Sunday, Christmas Party',
+textOnlyH:'Tick this for an event with no one assigned, like a Christmas Party.',
+rowShuffle:'🔀 Shuffle this date',rowUp:'↑ Swap workers with the date above',rowDown:'↓ Swap workers with the date below',rowClear:'Clear workers',rowDel:'Delete this date',
+delRowQ:'Delete this date from the schedule?',
+alsoIn:'Add to',
+/* dates */
+datesT:'Add dates',wd:'Day',freq:'How often',from:'Starting',months:'For how long',
+fWeek:'Every week',f2:'Every 2 weeks',fn1:'Every 1st of the month',fn2:'Every 2nd of the month',fn3:'Every 3rd of the month',fn4:'Every 4th of the month',fnl:'Every last of the month',f13:'1st and 3rd of the month',f24:'2nd and 4th of the month',
+mo:n=>n===1?'1 month':n+' months',addedN:n=>n?'Added '+n+(n===1?' date.':' dates.'):'Those dates are already there.',
+oneT:'Add one date or event',
+/* columns */
+colsT:'Columns of this schedule',schedName:'Schedule name',colName:'Column',colList:'Taken from the list',colN:'How many',
+addCol:'＋ Column',newList:'＋ New list…',delSched:'Delete this schedule',delSchedQ:n=>'Delete the schedule “'+n+'” and all its dates?',
+newSchedT:'New schedule',newSchedPh:'e.g. Outreach, Youth Service',copyCols:'Same columns as',noCopy:'Start with no columns',
+listNameQ:'Name of the new list',
+/* people */
+listsH:'Lists',listsP:'One name per line. A person can be on many lists, for example a worship leader who also plays guitar.',
+listName:'List name',names:n=>n===1?'1 name':n+' names',newListB:'＋ New list',delList:'Delete list',delListQ:n=>'Delete the list “'+n+'”? Names already on the schedule stay.',
+usedBy:'Used in',notUsed:'Not used in any schedule yet',
+everyone:'Everyone',evP:'How often each person is scheduled, from today on. Use it to share the work fairly.',
+thName:'Name',thLists:'Lists',thUp:'Coming',thNext:'Next',thPast:'Past 3 months',
+renameH:'Rename a person everywhere',renameP:'Fixes a misspelled name in every list, schedule and fixed assignment.',renFrom:'Name now',renTo:'New name',renBtn:'Rename',renamed:n=>'Renamed in '+n+' places.',
+/* rules */
+rulesH:'Fixed assignments and days off',rulesP:'A fixed assignment always puts a person in a column, for example the senior pastor preaches every 1st Sunday. A day off keeps a person out of every schedule on those dates.',
+addMust:'＋ Fixed assignment',addCant:'＋ Day off',noRules:'None yet.',
+mustT:'Fixed assignment',cantT:'Day off',person:'Person',sched:'Schedule',col:'Column',when:'When',
+wDate:'On one date',wNth:'Every month',wEvery:'Every few weeks',wRange:'From one date to another',
+nth:'Which',n1:'1st',n2:'2nd',n3:'3rd',n4:'4th',n5:'5th',nl:'Last',
+every:'Every',wk:n=>n===1?'week':n+' weeks',startOn:'Starting on',until:'Until (optional)',to:'To',
+applyNow:'Saved. Press Auto-fill to put fixed assignments on the schedule.',
+ruleMust:(p,c,s,w)=>'<b>'+p+'</b> is <b>'+c+'</b> in '+s+' '+w,
+ruleCant:(p,w)=>'<b>'+p+'</b> is off '+w,
+wsDate:d=>'on '+d,wsNth:(n,d)=>'every '+n+' '+d+' of the month',wsEvery:(n,d,f)=>(n===1?'every '+d:'every '+n+' weeks on '+d)+' from '+f,wsRange:(a,b)=>'from '+a+' to '+b,wsUntil:d=>', until '+d,
+needPerson:'Type or choose a person.',needDate:'Choose a date.',
+/* mine */
+mineH:'My schedules',mineP:'Choose a name to see every date that person serves, in all schedules.',
+whoAmI:'Name',choose:'Choose…',noneMine:'No dates from today on.',copyMine:'Copy for Messenger',printMine:'Print',showPast:'Show past dates too',
+/* share */
+shareH:'Print and share',which:'Schedules',range:'Dates',r4:'Next 4 weeks',r8:'Next 8 weeks',r13:'Next 3 months',rAll:'From today on',rEvery:'All dates, past too',
+title:'Title on top',titlePh:'e.g. Born in Zion Community Church',
+print:'Print',pic:'Download picture',copy:'Copy for Messenger',csv:'Download for Excel',shareB:'Share',
+picTip:'A picture is the easiest to send in a group chat. Text is easier to read on small phones.',
+copied:'Copied. Paste it in the group chat.',
+backupH:'Backup',backupP:'Everything is saved on this device only. Save a backup file to move it to another phone or computer, or to give a copy to a co-worker.',
+bSave:'Save backup file',bOpen:'Open backup file',bOk:'Backup opened.',bBad:'That file is not a Free Scheduler backup.',bReplaceQ:'Replace everything on this device with the backup?',
+setH:'Settings',winL:'A person is in conflict when scheduled twice on',winDay:'the same day',winWeek:'the same week (Monday to Sunday)',
+restL:'Try not to schedule the same person two weeks in a row',
+startH:'Start over',fresh:'Start with empty lists',sampleB:'Load the sample',freshQ:'Remove all lists, schedules and assignments on this device?',
+emptyList:'(no names yet)',
+mainName:'Main Church',
+fmtDay:'Sun',
+csvDate:'Date',csvTime:'Time',csvEvent:'Event',csvSched:'Schedule',
+credit:'Made with Free Scheduler · agapay.dunong.org/scheduler',
+lastServed:'Last served',never:'not yet',
+},tl:{
+h1:'Free Scheduler',intro:'Gawin ang schedule ng worship team para sa bawat Linggo at event sa isang click, may babala kapag nadoble ang pangalan.',
+ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na tatandaan',
+vSched:'Schedule',vPeople:'Mga tao',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'Print at share',
+quickT:'Paano magsimula',quickHide:'Itago',
+q1:'<b>Mga tao</b>: i-type ang listahan, isang pangalan bawat linya.',q2:'<b>Columns</b>: piliin kung aling listahan ang pupuno sa bawat column.',q3:'<b>＋ Petsa</b>: bawat Linggo, bawat 2 linggo, o isang petsa o event.',q4:'<b>Auto-fill</b>, tapos i-tap ang kahit anong kahon para palitan, pagpalitin o i-shuffle.',
+sample:'Halimbawang pangalan lang ito. Palitan sa Mga tao, o <button type="button" class="btn" data-act="fresh">magsimula sa walang laman</button>.',
+autofill:'Auto-fill',autofillT:'Punuin ang bakanteng kahon mula ngayon',shuffle:'Shuffle',shuffleT:'Pumili ulit para sa bawat kahong pinuno ng Auto-fill (hindi gagalawin ang inilagay mo)',
+addDates:'＋ Petsa',addOne:'＋ Isang petsa o event',cols:'Columns',undo:'Undo',redo:'Redo',hidePast:'Itago ang nakaraang petsa',
+newSched:'＋ Schedule',
+conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Ayusin gamit ang Auto-fill',showFirst:'Ipakita',
+noConf:'Walang conflict. Iisang lugar lang ang bawat tao sa bawat pagkakataon.',
+unfilled:n=>n+' bakanteng kahon.',unfilledH:'Pindutin ang Auto-fill. Kung bakante pa rin, wala nang libreng tao sa listahang iyon sa araw na iyon: magdagdag ng pangalan, o pumili ng tao at payagan ang conflict.',
+date:'Petsa',noRows:'Wala pang petsa. Pindutin ang ＋ Petsa para idagdag ang bawat Linggo, o ＋ Isang petsa o event.',noCols:'Wala pang column ang schedule na ito. Pindutin ang Columns.',
+lgAuto:'Auto-fill',lgHand:'inilagay mo',lgRule:'fixed',lgBad:'conflict',lgOk:'pinayagang conflict',
+pinH:'Inilagay mo: hindi ito papalitan ng Shuffle',pinR:'Fixed assignment',
+noOne:'Walang bakante',pick:'＋ Pumili',
+textOnly:'Text lang',
+swapNow:'I-tap ang kahong ipapalit.',swapDrag:'Puwede ring i-drag ang pangalan papunta sa ibang kahon.',cancel:'Kanselahin',
+swapped:'Napagpalit na.',shuffled:'Na-shuffle na.',filled:n=>n?'Napuno ang '+n+' kahon.':'Walang kailangang punuin.',undone:'Na-undo.',
+close:'Isara',save:'I-save',del:'Burahin',done:'Tapos',add:'Idagdag',
+cur:'Ngayon',free:'Bakante',
+cntRole:n=>n+'×',
+busyAt:w=>'May gawain: '+w,cantS:'Day off',inRow:'Nasa petsang ito na',lastW:'May gawain sa linggo bago o pagkatapos',
+other:'Taong wala sa listahan',otherPh:'I-type ang pangalan',
+swapWith:'⇄ Ipagpalit sa ibang kahon',pickMe:'🔀 Pumili para sa akin',clearBox:'Alisin',
+allow:'Payagan ang conflict na ito',allowed:'Pinayagan mo',
+whyBusy:(n,w)=>'Si '+n+' ay '+w+' din.',whyCant:n=>'Naka-day off si '+n+' sa petsang ito.',whyOk:'Pinayagan mo ito.',
+moveBox:'Piliin kung sino ang ilalagay dito. Nasa unahan ang bakante.',slot:i=>'Puwesto '+i,
+rowT:'Petsa',time:'Oras (puwedeng wala)',label:'Event o paalala (puwedeng wala)',labelPh:'hal. Youth Sunday, Christmas Party',
+textOnlyH:'I-tsek ito para sa event na walang naka-assign, gaya ng Christmas Party.',
+rowShuffle:'🔀 I-shuffle ang petsang ito',rowUp:'↑ Ipagpalit ang workers sa petsang nasa itaas',rowDown:'↓ Ipagpalit ang workers sa petsang nasa ibaba',rowClear:'Alisin ang workers',rowDel:'Burahin ang petsang ito',
+delRowQ:'Burahin ang petsang ito sa schedule?',
+alsoIn:'Idagdag sa',
+datesT:'Magdagdag ng petsa',wd:'Araw',freq:'Gaano kadalas',from:'Simula',months:'Gaano katagal',
+fWeek:'Bawat linggo',f2:'Bawat 2 linggo',fn1:'Bawat una ng buwan',fn2:'Bawat ikalawa ng buwan',fn3:'Bawat ikatlo ng buwan',fn4:'Bawat ikaapat ng buwan',fnl:'Bawat huli ng buwan',f13:'Una at ikatlo ng buwan',f24:'Ikalawa at ikaapat ng buwan',
+mo:n=>n+' buwan',addedN:n=>n?'Nadagdag ang '+n+' petsa.':'Nandiyan na ang mga petsang iyon.',
+oneT:'Magdagdag ng isang petsa o event',
+colsT:'Columns ng schedule na ito',schedName:'Pangalan ng schedule',colName:'Column',colList:'Kukunin sa listahan',colN:'Ilan',
+addCol:'＋ Column',newList:'＋ Bagong listahan…',delSched:'Burahin ang schedule na ito',delSchedQ:n=>'Burahin ang schedule na “'+n+'” at lahat ng petsa nito?',
+newSchedT:'Bagong schedule',newSchedPh:'hal. Outreach, Youth Service',copyCols:'Parehong columns ng',noCopy:'Walang column sa simula',
+listNameQ:'Pangalan ng bagong listahan',
+listsH:'Mga listahan',listsP:'Isang pangalan bawat linya. Puwedeng nasa maraming listahan ang iisang tao, halimbawa worship leader na gitarista rin.',
+listName:'Pangalan ng listahan',names:n=>n+' pangalan',newListB:'＋ Bagong listahan',delList:'Burahin ang listahan',delListQ:n=>'Burahin ang listahang “'+n+'”? Mananatili ang pangalang nasa schedule na.',
+usedBy:'Gamit sa',notUsed:'Hindi pa gamit sa kahit anong schedule',
+everyone:'Lahat',evP:'Kung ilang beses naka-schedule ang bawat tao mula ngayon. Gamitin ito para patas ang hatian ng gawain.',
+thName:'Pangalan',thLists:'Listahan',thUp:'Darating',thNext:'Susunod',thPast:'Nakaraang 3 buwan',
+renameH:'Palitan ang pangalan sa lahat ng lugar',renameP:'Inaayos ang maling spelling sa bawat listahan, schedule at fixed assignment.',renFrom:'Pangalan ngayon',renTo:'Bagong pangalan',renBtn:'Palitan',renamed:n=>'Napalitan sa '+n+' lugar.',
+rulesH:'Fixed assignments at day off',rulesP:'Laging inilalagay ng fixed assignment ang isang tao sa isang column, halimbawa ang senior pastor ang nagpi-preach tuwing unang Linggo. Inaalis naman ng day off ang tao sa lahat ng schedule sa mga petsang iyon.',
+addMust:'＋ Fixed assignment',addCant:'＋ Day off',noRules:'Wala pa.',
+mustT:'Fixed assignment',cantT:'Day off',person:'Tao',sched:'Schedule',col:'Column',when:'Kailan',
+wDate:'Isang petsa',wNth:'Bawat buwan',wEvery:'Bawat ilang linggo',wRange:'Mula isang petsa hanggang isa pa',
+nth:'Alin',n1:'Una',n2:'Ikalawa',n3:'Ikatlo',n4:'Ikaapat',n5:'Ikalima',nl:'Huli',
+every:'Bawat',wk:n=>n+' linggo',startOn:'Simula sa',until:'Hanggang (puwedeng wala)',to:'Hanggang',
+applyNow:'Na-save. Pindutin ang Auto-fill para mailagay sa schedule ang fixed assignments.',
+ruleMust:(p,c,s,w)=>'<b>'+p+'</b> ang <b>'+c+'</b> sa '+s+' '+w,
+ruleCant:(p,w)=>'Naka-day off si <b>'+p+'</b> '+w,
+wsDate:d=>'sa '+d,wsNth:(n,d)=>'tuwing '+n.toLowerCase()+'ng '+d+' ng buwan',wsEvery:(n,d,f)=>(n===1?'tuwing '+d:'bawat '+n+' linggo tuwing '+d)+' simula '+f,wsRange:(a,b)=>'mula '+a+' hanggang '+b,wsUntil:d=>', hanggang '+d,
+needPerson:'I-type o pumili ng tao.',needDate:'Pumili ng petsa.',
+mineH:'Mga schedule ko',mineP:'Pumili ng pangalan para makita ang bawat petsang maglilingkod siya, sa lahat ng schedule.',
+whoAmI:'Pangalan',choose:'Pumili…',noneMine:'Walang petsa mula ngayon.',copyMine:'Kopyahin para sa Messenger',printMine:'I-print',showPast:'Ipakita rin ang nakaraang petsa',
+shareH:'Print at share',which:'Mga schedule',range:'Mga petsa',r4:'Susunod na 4 na linggo',r8:'Susunod na 8 linggo',r13:'Susunod na 3 buwan',rAll:'Mula ngayon',rEvery:'Lahat ng petsa, pati nakaraan',
+title:'Pamagat sa itaas',titlePh:'hal. Born in Zion Community Church',
+print:'I-print',pic:'I-download ang picture',copy:'Kopyahin para sa Messenger',csv:'I-download para sa Excel',shareB:'I-share',
+picTip:'Picture ang pinakamadaling ipadala sa group chat. Mas madaling basahin ang text sa maliit na phone.',
+copied:'Nakopya na. I-paste sa group chat.',
+backupH:'Backup',backupP:'Sa device na ito lang naka-save ang lahat. Mag-save ng backup file para mailipat sa ibang phone o computer, o mabigyan ng kopya ang kasama mo.',
+bSave:'I-save ang backup file',bOpen:'Buksan ang backup file',bOk:'Nabuksan ang backup.',bBad:'Hindi backup ng Free Scheduler ang file na iyan.',bReplaceQ:'Palitan ang lahat sa device na ito ng laman ng backup?',
+setH:'Settings',winL:'May conflict kapag dalawang beses naka-schedule ang tao sa',winDay:'iisang araw',winWeek:'iisang linggo (Lunes hanggang Linggo)',
+restL:'Iwasang i-schedule ang iisang tao nang dalawang linggong magkasunod',
+startH:'Magsimula ulit',fresh:'Magsimula sa walang laman',sampleB:'Ibalik ang halimbawa',freshQ:'Alisin ang lahat ng listahan, schedule at assignment sa device na ito?',
+emptyList:'(wala pang pangalan)',
+mainName:'Main Church',
+csvDate:'Petsa',csvTime:'Oras',csvEvent:'Event',csvSched:'Schedule',
+credit:'Ginawa gamit ang Free Scheduler · agapay.dunong.org/scheduler',
+lastServed:'Huling naglingkod',never:'wala pa',
+}};
+let L=(window.AgapayLang&&AgapayLang.get())||'en';if(L!=='tl')L='en';
+const t=(k,...a)=>{const v=(TX[L][k]??TX.en[k]);return typeof v==='function'?v(...a):v};
+const loc=()=>L==='tl'?'fil-PH':'en-PH';
+const fmtD=(s,long)=>{if(!isDate(s))return s||'';const d=pd(s);const o={weekday:'short',month:'short',day:'numeric'};if(long)o.weekday='long';if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';try{return new Intl.DateTimeFormat(loc(),o).format(d)}catch(e){return s}};
+const wdName=(w,long)=>{const d=new Date(2026,0,4+w);try{return new Intl.DateTimeFormat(loc(),{weekday:long?'long':'short'}).format(d)}catch(e){return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][w]}};
+
+/* ---------- data ---------- */
+function sample(){
+  const li=(name,arr)=>({id:uid(),name,names:arr});
+  const SP=li('Speakers',['Ptr. Ramon Cruz','Ptr. Ana Lopez','Bro. Mark Santos','Bro. Paolo Reyes']);
+  const WL=li('Worship leaders',['Sis. Joy Reyes','Bro. Ben Garcia','Sis. Grace Tan','Bro. Mark Santos','Bro. Jon Aquino']);
+  const EM=li('Emcees',['Sis. Liza Mendoza','Bro. Carlo Villanueva','Sis. Bea Ramos','Sis. Grace Tan']);
+  const SG=li('Singers',['Sis. Joy Reyes','Sis. Grace Tan','Sis. Bea Ramos','Sis. Mae Flores','Bro. Jon Aquino','Sis. Liza Mendoza']);
+  const KB=li('Keyboard',['Bro. Ben Garcia','Sis. Mae Flores','Bro. Daniel Cruz']);
+  const GT=li('Guitar',['Bro. Jon Aquino','Bro. Paolo Reyes','Bro. Daniel Cruz','Bro. Nico Bautista']);
+  const DR=li('Drums',['Bro. Carlo Villanueva','Bro. Rico Santos']);
+  const col=(name,l,n=1)=>({id:uid(),name,list:l.id,n});
+  const main={id:uid(),name:'Main Church',cols:[col('Speaker',SP),col('Worship leader',WL),col('Emcee',EM),col('Singers',SG,2),col('Keyboard',KB),col('Guitar',GT),col('Drums',DR)],rows:[]};
+  const out={id:uid(),name:'Outreach',cols:[col('Speaker',SP),col('Worship leader',WL),col('Guitar',GT)],rows:[]};
+  let s=nextWd(TODAY,0);
+  for(let i=0;i<8;i++){const d=addDays(s,7*i);main.rows.push(newRow(d,'9:00 AM'));out.rows.push(newRow(d,'3:00 PM'))}
+  main.rows.push(Object.assign(newRow(addDays(s,13),'5:00 PM'),{label:'Christmas Party',text:true}));
+  const D={v:1,sample:true,lists:[SP,WL,EM,SG,KB,GT,DR],scheds:[main,out],rules:[],set:{win:'day',rest:true,title:''}};
+  D.rules.push({id:uid(),kind:'must',p:'Ptr. Ramon Cruz',sid:main.id,cid:main.cols[0].id,when:'nth',nth:1,wd:0});
+  D.rules.push({id:uid(),kind:'cant',p:'Sis. Mae Flores',when:'date',date:addDays(s,7)});
+  return D;
+}
+function blank(){return{v:1,lists:[{id:uid(),name:'Speakers',names:[]},{id:uid(),name:'Worship leaders',names:[]},{id:uid(),name:'Emcees',names:[]}],scheds:[],rules:[],set:{win:'day',rest:true,title:''}}}
+function newRow(date,time){return{id:uid(),date,time:time||'',label:'',text:false,cells:{}}}
+const nextWd=(from,wd)=>{const d=pd(from);d.setDate(d.getDate()+((wd-d.getDay()+7)%7));return ds(d)};
+
+let D;
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+let firstRun=false;
+if(!D||!Array.isArray(D.scheds)){D=sample();firstRun=true}
+D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});
+let cur={v:'sched',sid:(D.scheds[0]||{}).id,hidePast:true};
+try{Object.assign(cur,JSON.parse(localStorage.getItem(KEY+'-ui'))||{})}catch(e){}
+if(!D.scheds.some(s=>s.id===cur.sid))cur.sid=(D.scheds[0]||{}).id;
+const UNDO=[],REDO=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(KEY+'-ui',JSON.stringify({v:cur.v,sid:cur.sid,hidePast:cur.hidePast,quickOff:cur.quickOff}))}catch(e){}};
+function change(fn){UNDO.push(JSON.stringify(D));if(UNDO.length>40)UNDO.shift();REDO.length=0;const r=fn();delete D.sample;save();render();return r}
+function undo(){if(!UNDO.length)return;REDO.push(JSON.stringify(D));D=JSON.parse(UNDO.pop());save();render();toast(t('undone'))}
+function redo(){if(!REDO.length)return;UNDO.push(JSON.stringify(D));D=JSON.parse(REDO.pop());save();render()}
+
+const S=id=>D.scheds.find(s=>s.id===id);
+const LST=id=>D.lists.find(l=>l.id===id);
+const sortRows=s=>s.rows.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.time||'').localeCompare(b.time||''));
+function cellArr(r,c){let a=r.cells[c.id];if(!Array.isArray(a))a=r.cells[c.id]=[];while(a.length<c.n)a.push(null);if(a.length>c.n){const extra=a.splice(c.n);extra.forEach(e=>{if(e&&e.n&&e.h!=='a'){const i=a.findIndex(x=>!x||!x.n);if(i>=0)a[i]=e}})}return a}
+function allNames(){const m=new Map();const add=n=>{n=clean(n);if(n&&!m.has(norm(n)))m.set(norm(n),n)};D.lists.forEach(l=>l.names.forEach(add));D.scheds.forEach(s=>s.rows.forEach(r=>Object.values(r.cells||{}).forEach(a=>(a||[]).forEach(e=>e&&add(e.n)))));D.rules.forEach(r=>add(r.p));return[...m.values()].sort((a,b)=>a.localeCompare(b))}
+const win=d=>D.set.win==='week'?weekKey(d):d;
+
+/* placements and conflicts */
+function placements(){const out=[];for(const s of D.scheds)for(const r of s.rows){if(r.text)continue;for(const c of s.cols){const a=r.cells[c.id]||[];for(let i=0;i<Math.min(a.length,c.n);i++){const e=a[i];if(e&&e.n)out.push({s,r,c,i,e})}}}return out}
+function index(){const m=new Map();for(const p of placements()){const k=win(p.r.date)+'|'+norm(p.e.n);if(!m.has(k))m.set(k,[]);m.get(k).push(p)}return m}
+function ruleHits(u,d){
+  if(!isDate(d))return false;
+  if(u.until&&d>u.until)return false;
+  if(u.when==='date')return d===u.date;
+  if(u.when==='range')return d>=u.from&&d<=(u.to||u.from);
+  if(u.when==='nth'){const x=pd(d);if(x.getDay()!==+u.wd)return false;if(+u.nth===-1)return pd(addDays(d,7)).getMonth()!==x.getMonth();return Math.ceil(x.getDate()/7)===+u.nth}
+  if(u.when==='every'){if(!u.from||d<u.from)return false;const k=dayDiff(u.from,d);return k%(7*(+u.n||1))===0}
+  return false;
+}
+const offOn=(name,d)=>D.rules.some(u=>u.kind==='cant'&&norm(u.p)===norm(name)&&ruleHits(u,d));
+function where(p){return p.c.name+(D.scheds.length>1?' · '+p.s.name:'')+(D.set.win==='week'?' · '+fmtD(p.r.date):'')}
+function probs(p,ix){
+  const k=win(p.r.date)+'|'+norm(p.e.n);
+  const others=(ix.get(k)||[]).filter(q=>!(q.r===p.r&&q.c===p.c&&q.i===p.i));
+  const out=[];others.forEach(q=>out.push({kind:'busy',q}));
+  if(offOn(p.e.n,p.r.date))out.push({kind:'cant'});
+  return out;
+}
+function conflictList(ix){ix=ix||index();const out=[];for(const p of placements()){const pr=probs(p,ix);if(pr.length&&!p.e.ok)out.push({p,pr})}return out}
+
+/* ---------- auto-fill ---------- */
+function autofill({sid=null,rowId=null,redo=false,avoid=null}={}){
+  const targets=[];
+  for(const s of D.scheds){if(sid&&s.id!==sid)continue;for(const r of s.rows){if(r.text)continue;if(rowId?r.id===rowId:r.date>=TODAY)targets.push({s,r})}}
+  targets.sort((a,b)=>a.r.date<b.r.date?-1:a.r.date>b.r.date?1:D.scheds.indexOf(a.s)-D.scheds.indexOf(b.s));
+  const tset=new Set(targets.map(x=>x.r));
+  const prev=new Map();if(avoid)avoid.forEach((v,k)=>prev.set(k,v));
+  // 1. redo: clear the names auto-fill made (remember them, so a shuffle picks someone else when it can)
+  if(redo)targets.forEach(({s,r})=>s.cols.forEach(c=>{const a=cellArr(r,c);a.forEach((e,i)=>{if(e&&e.h==='a'){prev.set(r.id+'|'+c.id,(prev.get(r.id+'|'+c.id)||[]).concat(norm(e.n)));a[i]=null}})}));
+  // 2. fixed assignments (a day off wins over a fixed assignment)
+  for(const u of D.rules){if(u.kind!=='must')continue;const s=S(u.sid);if(!s)continue;const c=s.cols.find(c=>c.id===u.cid);if(!c)continue;
+    for(const {s:ts,r} of targets){if(ts!==s||!ruleHits(u,r.date)||offOn(u.p,r.date))continue;const a=cellArr(r,c);if(a.some(e=>e&&norm(e.n)===norm(u.p)))continue;
+      let i=a.findIndex(e=>!e||!e.n);if(i<0)i=a.findIndex(e=>e&&e.h==='a');if(i<0)continue;a[i]={n:clean(u.p),h:'r'}}}
+  // 3. take out auto-fill names that now clash: with a name set by hand, a fixed one, an earlier one, or a day off
+  {const all=placements(),kept=new Set();const key=p=>win(p.r.date)+'|'+norm(p.e.n);const loose=p=>tset.has(p.r)&&p.e.h==='a'&&!p.e.ok;
+    all.forEach(p=>{if(!loose(p))kept.add(key(p))});
+    all.forEach(p=>{if(!loose(p))return;if(kept.has(key(p))||offOn(p.e.n,p.r.date))p.r.cells[p.c.id][p.i]=null;else kept.add(key(p))})}
+  // 4. fill the empty boxes, fairest first
+  const ix=index();
+  const cntL=new Map(),cntA=new Map(),dates=new Map();
+  const bump=(list,n,d)=>{const k=list+'|'+norm(n);cntL.set(k,(cntL.get(k)||0)+1);cntA.set(norm(n),(cntA.get(norm(n))||0)+1);if(!dates.has(norm(n)))dates.set(norm(n),[]);dates.get(norm(n)).push(d)};
+  for(const p of placements())bump(p.c.list,p.e.n,p.r.date);
+  let filled=0;
+  for(const {s,r} of targets){
+    for(const c of s.cols){
+      const l=LST(c.list);if(!l)continue;const a=cellArr(r,c);const pv=prev.get(r.id+'|'+c.id)||[];
+      for(let i=0;i<a.length;i++){
+        if(a[i]&&a[i].n)continue;
+        const inRow=new Set();s.cols.forEach(cc=>(r.cells[cc.id]||[]).forEach(e=>e&&e.n&&inRow.add(norm(e.n))));
+        const cands=[];const seen=new Set();
+        for(const raw of l.names){const n=clean(raw);const k=norm(n);if(!n||seen.has(k))continue;seen.add(k);
+          if(inRow.has(k))continue;if((ix.get(win(r.date)+'|'+k)||[]).length)continue;if(offOn(n,r.date))continue;
+          let sc=(cntL.get(c.list+'|'+k)||0)*10+(cntA.get(k)||0)*3+Math.random()*4;
+          if(D.set.rest&&(dates.get(k)||[]).some(d=>win(d)!==win(r.date)&&Math.abs(dayDiff(d,r.date))<=7))sc+=25;
+          if(pv.includes(k))sc+=40;
+          cands.push({n,sc})}
+        if(!cands.length)continue;
+        cands.sort((x,y)=>x.sc-y.sc);const n=cands[0].n;
+        a[i]={n,h:'a'};filled++;
+        const p={s,r,c,i,e:a[i]};const k=win(r.date)+'|'+norm(n);if(!ix.has(k))ix.set(k,[]);ix.get(k).push(p);bump(c.list,n,r.date);
+      }
+    }
+  }
+  return filled;
+}
+function unfilledCount(){let n=0;for(const s of D.scheds)for(const r of s.rows){if(r.text||r.date<TODAY)continue;for(const c of s.cols){if(!LST(c.list))continue;const a=r.cells[c.id]||[];for(let i=0;i<c.n;i++)if(!a[i]||!a[i].n)n++}}return n}
+
+/* ---------- ui helpers ---------- */
+let toastT;
+function toast(msg,act,fn){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.innerHTML='<span>'+esc(msg)+'</span>'+(act?'<button type="button">'+esc(act)+'</button>':'');if(act)el.querySelector('button').onclick=()=>{el.remove();fn()};
+  clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),act?6000:2600)}
+const dlg=$('dlg');
+function openDlg(title,body,foot,onOpen){$('dlgT').textContent=title;$('dlgB').innerHTML=body;$('dlgF').innerHTML=foot||'<span class="sp"></span><button type="button" class="pri" data-close>'+esc(t('done'))+'</button>';
+  $('dlgF').querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dlg.close());
+  if(!dlg.open)dlg.showModal();onOpen&&onOpen($('dlgB'),$('dlgF'))}
+$('dlgX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+function copyText(s){const ok=()=>toast(t('copied'));if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(ok,()=>fall());else fall();
+  function fall(){const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const listOpts=(sel)=>D.lists.map(l=>'<option value="'+l.id+'"'+(l.id===sel?' selected':'')+'>'+esc(l.name)+'</option>').join('');
+const schedOpts=(sel)=>D.scheds.map(s=>'<option value="'+s.id+'"'+(s.id===sel?' selected':'')+'>'+esc(s.name)+'</option>').join('');
+
+/* ---------- render ---------- */
+const app=$('app');
+let swapSrc=null,drag=null;
+function render(){
+  document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===cur.v?'true':'false'));
+  ({sched:rSched,people:rPeople,rules:rRules,mine:rMine,share:rShare})[cur.v]();
+}
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{cur.v=b.dataset.v;swapSrc=null;save();render()});
+
+function rSched(){
+  const s=S(cur.sid);
+  let h='<div class="stabs" role="group" aria-label="'+esc(t('which'))+'">'+D.scheds.map(x=>'<button type="button" data-sid="'+x.id+'" aria-pressed="'+(x.id===cur.sid)+'">'+esc(x.name)+'</button>').join('')+'<button type="button" class="ghost" data-act="newSched">'+esc(t('newSched'))+'</button></div>';
+  if(!cur.quickOff)h+='<div class="quick"><button type="button" class="x ghost" data-act="quickOff">'+esc(t('quickHide'))+'</button><b>'+esc(t('quickT'))+'</b><ol><li>'+t('q1')+'</li><li>'+t('q2')+'</li><li>'+t('q3')+'</li><li>'+t('q4')+'</li></ol>'+(D.sample?'<p class="hint" style="margin-top:8px">'+t('sample')+'</p>':'')+'</div>';
+  if(!s){app.innerHTML=h+'<p>'+esc(t('noRows'))+'</p>';bindSched();return}
+  sortRows(s);
+  h+='<div class="bar"><button type="button" class="pri" data-act="fill" title="'+esc(t('autofillT'))+'">✨ '+esc(t('autofill'))+'</button><button type="button" data-act="shuffle" title="'+esc(t('shuffleT'))+'">🔀 '+esc(t('shuffle'))+'</button><button type="button" data-act="dates">'+esc(t('addDates'))+'</button><button type="button" data-act="one">'+esc(t('addOne'))+'</button><button type="button" data-act="cols">⚙ '+esc(t('cols'))+'</button><span class="sp"></span><button type="button" data-act="undo" '+(UNDO.length?'':'disabled')+'>↶ '+esc(t('undo'))+'</button><button type="button" data-act="redo" '+(REDO.length?'':'disabled')+'>↷</button><label class="chk" style="margin:0"><input type="checkbox" id="hp" '+(cur.hidePast?'checked':'')+'><span>'+esc(t('hidePast'))+'</span></label></div>';
+  const ix=index();const cl=conflictList(ix);const uf=unfilledCount();
+  if(swapSrc)h+='<div class="swapbar" role="status"><span>⇄ '+esc(t('swapNow'))+'</span><button type="button" data-act="swapCancel">'+esc(t('cancel'))+'</button></div>';
+  if(cl.length)h+='<div class="alert" role="status">⚠ '+esc(t('conflicts',cl.length))+'<button type="button" data-act="fix">'+esc(t('fixAll'))+'</button><button type="button" data-act="showBad">'+esc(t('showFirst'))+'</button></div>';
+  else if(uf)h+='<div class="alert warn" role="status">'+esc(t('unfilled',uf))+' <span style="font-weight:500">'+esc(t('unfilledH'))+'</span></div>';
+  const rows=s.rows.filter(r=>!cur.hidePast||r.date>=TODAY);
+  if(!s.cols.length)h+='<p>'+esc(t('noCols'))+'</p>';
+  if(!rows.length)h+='<p>'+esc(t('noRows'))+'</p>';
+  else{
+    h+='<div class="tw'+(swapSrc?' swapping':'')+'"><table class="sch"><thead><tr><th class="d">'+esc(t('date'))+'</th>'+s.cols.map(c=>'<th>'+esc(c.name)+(c.n>1?' ×'+c.n:'')+(()=>{const ln=(LST(c.list)||{}).name||'—';return norm(ln).startsWith(norm(c.name).slice(0,5))?'':'<small>'+esc(ln)+'</small>'})()+'</th>').join('')+'</tr></thead><tbody>';
+    for(const r of rows){
+      const past=r.date<TODAY;
+      h+='<tr class="'+(past?'past':'')+'" data-row="'+r.id+'"><td class="d"><div class="dwrap"><div class="dt"><b>'+esc(fmtD(r.date))+'</b>'+(r.time?'<span>'+esc(r.time)+'</span>':'')+(r.label&&!r.text?'<span class="lb">'+esc(r.label)+'</span>':'')+'</div><button type="button" class="more" data-rowmenu="'+r.id+'" aria-label="'+esc(fmtD(r.date,true))+'">⋯</button></div></td>';
+      if(r.text){h+='<td class="txt" colspan="'+Math.max(1,s.cols.length)+'">'+esc(r.label||t('textOnly'))+'</td></tr>';continue}
+      for(const c of s.cols){
+        const a=cellArr(r,c);const src=swapSrc&&swapSrc.rid===r.id&&swapSrc.cid===c.id;
+        h+='<td><div class="cell'+(src?' swapsrc':'')+'" tabindex="0" role="button" data-r="'+r.id+'" data-c="'+c.id+'" aria-label="'+esc(c.name+', '+fmtD(r.date,true))+'">';
+        let any=false;
+        a.forEach((e,i)=>{if(!e||!e.n){h+='<span class="empty" data-i="'+i+'">'+(past?'—':esc(t('pick')))+'</span>';return}
+          any=true;const pr=probs({s,r,c,i,e},ix);const bad=pr.length&&!e.ok,okc=pr.length&&e.ok;
+          const why=pr.map(x=>x.kind==='cant'?t('cantS'):t('busyAt',where(x.q))).join(' · ');
+          h+='<span class="chip'+(e.h==='h'?' h':e.h==='r'?' r':'')+(bad?' bad':okc?' okc':'')+'" draggable="true" data-i="'+i+'" title="'+esc(why||(e.h==='h'?t('pinH'):e.h==='r'?t('pinR'):''))+'">'+(bad?'⚠ ':okc?'✓ ':'')+esc(e.n)+(e.h==='h'?' <i aria-hidden="true">📌</i>':e.h==='r'?' <i aria-hidden="true">🔒</i>':'')+'</span>'});
+        h+='</div></td>';
+      }
+      h+='</tr>';
+    }
+    h+='</tbody></table></div>';
+    h+='<div class="legend"><span class="chip">'+esc(t('lgAuto'))+'</span><span class="chip h">📌 '+esc(t('lgHand'))+'</span><span class="chip r">🔒 '+esc(t('lgRule'))+'</span><span class="chip bad">⚠ '+esc(t('lgBad'))+'</span><span class="chip okc">✓ '+esc(t('lgOk'))+'</span><span>'+esc(t('swapDrag'))+'</span></div>';
+  }
+  app.innerHTML=h;bindSched();
+}
+function bindSched(){
+  app.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{cur.sid=b.dataset.sid;swapSrc=null;save();render()});
+  const hp=$('hp');if(hp)hp.onchange=()=>{cur.hidePast=hp.checked;save();render()};
+  app.querySelectorAll('[data-rowmenu]').forEach(b=>b.onclick=e=>{e.stopPropagation();rowDlg(cur.sid,b.dataset.rowmenu)});
+  app.querySelectorAll('.cell').forEach(el=>{
+    el.onclick=e=>cellClick(el,e);
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cellClick(el,e)}};
+    el.addEventListener('dragover',e=>{if(drag){e.preventDefault();el.classList.add('over')}});
+    el.addEventListener('dragleave',()=>el.classList.remove('over'));
+    el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');if(!drag)return;const ti=e.target.closest('[data-i]');doSwap(drag,{rid:el.dataset.r,cid:el.dataset.c,i:ti?+ti.dataset.i:-1});drag=null});
+  });
+  app.querySelectorAll('.chip[draggable]').forEach(ch=>{ch.addEventListener('dragstart',e=>{const el=ch.closest('.cell');drag={rid:el.dataset.r,cid:el.dataset.c,i:+ch.dataset.i};try{e.dataTransfer.setData('text/plain',ch.textContent);e.dataTransfer.effectAllowed='move'}catch(x){}});ch.addEventListener('dragend',()=>{drag=null})});
+}
+function cellClick(el,e){
+  const rid=el.dataset.r,cid=el.dataset.c;
+  if(swapSrc){if(swapSrc.rid===rid&&swapSrc.cid===cid){swapSrc=null;render();return}const ti=e.target.closest&&e.target.closest('[data-i]');doSwap(swapSrc,{rid,cid,i:ti?+ti.dataset.i:-1});return}
+  const ti=e.target.closest&&e.target.closest('[data-i]');
+  cellDlg(cur.sid,rid,cid,ti?+ti.dataset.i:-1);
+}
+function doSwap(a,b){
+  const s=S(cur.sid);swapSrc=null;
+  if(a.rid===b.rid&&a.cid===b.cid&&(b.i<0||a.i===b.i)){render();return}
+  change(()=>{
+    const ra=s.rows.find(r=>r.id===a.rid),rb=s.rows.find(r=>r.id===b.rid);const ca=s.cols.find(c=>c.id===a.cid),cb=s.cols.find(c=>c.id===b.cid);
+    const A=cellArr(ra,ca),B=cellArr(rb,cb);
+    let ia=a.i>=0?a.i:A.findIndex(e=>e&&e.n);if(ia<0)ia=0;
+    let ib=b.i;if(ib<0){ib=B.findIndex(e=>e&&e.n);if(ib<0)ib=0}
+    const ea=A[ia],eb=B[ib];
+    A[ia]=eb&&eb.n?{n:eb.n,h:'h'}:null;B[ib]=ea&&ea.n?{n:ea.n,h:'h'}:null;
+  });
+  toast(t('swapped'));
+}
+
+/* cell dialog */
+function cellDlg(sid,rid,cid,slot){
+  const s=S(sid),r=s.rows.find(x=>x.id===rid),c=s.cols.find(x=>x.id===cid);if(!s||!r||!c)return;
+  const a=cellArr(r,c);
+  if(slot<0||slot>=a.length){slot=a.findIndex(e=>!e||!e.n);if(slot<0)slot=0}
+  const ix=index();
+  const l=LST(c.list);
+  const inRow=new Set();s.cols.forEach(cc=>(r.cells[cc.id]||[]).forEach((e,i)=>{if(e&&e.n&&!(cc===c&&i===slot))inRow.add(norm(e.n))}));
+  const counts=new Map();placements().forEach(p=>{if(p.c.list===c.list&&p.r.date>=addDays(TODAY,-90))counts.set(norm(p.e.n),(counts.get(norm(p.e.n))||0)+1)});
+  const names=[];const seen=new Set();((l&&l.names)||[]).forEach(n=>{n=clean(n);if(n&&!seen.has(norm(n))){seen.add(norm(n));names.push(n)}});
+  const curE=a[slot];
+  const info=names.map(n=>{const k=norm(n);const busy=(ix.get(win(r.date)+'|'+k)||[]).filter(q=>!(q.r===r&&q.c===c&&q.i===slot));const cant=offOn(n,r.date);const row=inRow.has(k);
+    const near=placements().some(p=>norm(p.e.n)===k&&p.r.date!==r.date&&Math.abs(dayDiff(p.r.date,r.date))<=7&&win(p.r.date)!==win(r.date));
+    let st='',cls='';if(cant){st=t('cantS');cls='cant'}else if(row){st=t('inRow');cls='busy'}else if(busy.length){st=t('busyAt',where(busy[0]));cls='busy'}else if(near)st=t('lastW');
+    return{n,k,cls,st,cnt:counts.get(k)||0,rank:(cls?100:0)+(near?10:0)+(counts.get(k)||0)}}).sort((x,y)=>x.rank-y.rank||x.n.localeCompare(y.n));
+  let b='<p class="hint" style="margin-top:0">'+esc(fmtD(r.date,true))+(r.time?' · '+esc(r.time):'')+(D.scheds.length>1?' · '+esc(s.name):'')+'</p>';
+  if(c.n>1){b+='<div class="cur-chips" role="group">'+a.map((e,i)=>'<span class="chip'+(i===slot?' sel':'')+'" data-slot="'+i+'" tabindex="0">'+esc(t('slot',i+1))+': '+(e&&e.n?esc(e.n):'—')+'</span>').join('')+'</div>'}
+  if(curE&&curE.n){
+    const pr=probs({s,r,c,i:slot,e:curE},ix);
+    if(pr.length){b+='<div class="why'+(curE.ok?' ok':'')+'">'+pr.map(x=>x.kind==='cant'?esc(t('whyCant',curE.n)):esc(t('whyBusy',curE.n,where(x.q)))).join('<br>')+'<label class="chk" style="color:var(--ink)"><input type="checkbox" id="allowC" '+(curE.ok?'checked':'')+'><span>'+esc(t('allow'))+'</span></label></div>'}
+  }
+  b+='<p class="hint">'+esc(t('moveBox'))+'</p><div class="cands">';
+  if(!names.length)b+='<p class="hint">'+esc(t('emptyList'))+'</p>';
+  info.forEach(x=>{const isCur=curE&&norm(curE.n)===x.k;b+='<button type="button" class="cand '+x.cls+(isCur?' cur':'')+'" data-n="'+esc(x.n)+'"><span>'+(isCur?'✓ ':'')+esc(x.n)+'</span><small>'+esc(x.st||t('free'))+' · '+esc(t('cntRole',x.cnt))+'</small></button>'});
+  b+='</div><label class="f">'+esc(t('other'))+'<span style="display:flex;gap:6px;margin-top:5px"><input id="otherN" list="allNames" placeholder="'+esc(t('otherPh'))+'"><button type="button" id="otherB">'+esc(t('add'))+'</button></span></label><datalist id="allNames">'+allNames().map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
+  b+='<div class="acts"><button type="button" id="cSwap">'+esc(t('swapWith'))+'</button><button type="button" id="cPick">'+esc(t('pickMe'))+'</button><button type="button" id="cClear" class="danger">'+esc(t('clearBox'))+'</button></div>';
+  openDlg(c.name,b,null,body=>{
+    const set=n=>{change(()=>{const arr=cellArr(r,c);arr[slot]={n:clean(n),h:'h'}});dlg.close()};
+    body.querySelectorAll('.cand').forEach(btn=>btn.onclick=()=>set(btn.dataset.n));
+    body.querySelectorAll('[data-slot]').forEach(ch=>{const go=()=>cellDlg(sid,rid,cid,+ch.dataset.slot);ch.onclick=go;ch.onkeydown=e=>{if(e.key==='Enter')go()}});
+    $('otherB').onclick=()=>{const v=clean($('otherN').value);if(v)set(v)};
+    $('otherN').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('otherB').click()}};
+    const al=$('allowC');if(al)al.onchange=()=>{const k=win(r.date)+'|'+norm(curE.n);change(()=>{(index().get(k)||[]).forEach(p=>{if(al.checked)p.e.ok=true;else delete p.e.ok})});cellDlg(sid,rid,cid,slot)};
+    $('cSwap').onclick=()=>{swapSrc={rid,cid,i:slot};dlg.close();render()};
+    $('cPick').onclick=()=>{change(()=>{const arr=cellArr(r,c);const was=arr[slot]&&arr[slot].n?[norm(arr[slot].n)]:[];arr[slot]=null;autofill({sid,rowId:rid,avoid:new Map([[rid+'|'+cid,was]])})});dlg.close();toast(t('shuffled'))};
+    $('cClear').onclick=()=>{change(()=>{cellArr(r,c)[slot]=null});dlg.close()};
+  });
+}
+
+/* row dialog */
+function rowDlg(sid,rid){
+  const s=S(sid);sortRows(s);const ri=s.rows.findIndex(x=>x.id===rid);const r=s.rows[ri];if(!r)return;
+  const b='<div class="row2"><label class="f">'+esc(t('rowT'))+'<input type="date" id="rD" value="'+r.date+'"></label><label class="f">'+esc(t('time'))+'<input id="rTm" value="'+esc(r.time)+'" placeholder="9:00 AM"></label></div>'+
+   '<label class="f">'+esc(t('label'))+'<input id="rL" value="'+esc(r.label)+'" placeholder="'+esc(t('labelPh'))+'"></label>'+
+   '<label class="chk"><input type="checkbox" id="rTx" '+(r.text?'checked':'')+'><span>'+esc(t('textOnly'))+'<br><span class="hint">'+esc(t('textOnlyH'))+'</span></span></label>'+
+   (r.text?'':'<div class="acts"><button type="button" id="rSh">'+esc(t('rowShuffle'))+'</button><button type="button" id="rUp" '+(ri>0?'':'disabled')+'>'+esc(t('rowUp'))+'</button><button type="button" id="rDn" '+(ri<s.rows.length-1?'':'disabled')+'>'+esc(t('rowDown'))+'</button><button type="button" id="rCl">'+esc(t('rowClear'))+'</button></div>');
+  const f='<button type="button" class="danger ghost" id="rDel">'+esc(t('rowDel'))+'</button><span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="rSave">'+esc(t('save'))+'</button>';
+  openDlg(fmtD(r.date,true),b,f,()=>{
+    $('rSave').onclick=()=>{const d=$('rD').value;if(!isDate(d))return toast(t('needDate'));change(()=>{r.date=d;r.time=clean($('rTm').value);r.label=clean($('rL').value);r.text=$('rTx').checked;sortRows(s)});dlg.close()};
+    $('rDel').onclick=()=>{if(!confirm(t('delRowQ')))return;change(()=>{s.rows.splice(s.rows.indexOf(r),1)});dlg.close()};
+    const sw=(o)=>{const r2=s.rows[ri+o];if(!r2)return;change(()=>{const x=r.cells;r.cells=r2.cells;r2.cells=x;[r,r2].forEach(z=>Object.values(z.cells).forEach(a=>(a||[]).forEach(e=>{if(e&&e.h==='a')e.h='h'})))});dlg.close();toast(t('swapped'))};
+    if($('rSh'))$('rSh').onclick=()=>{change(()=>autofill({sid,rowId:rid,redo:true}));dlg.close();toast(t('shuffled'))};
+    if($('rUp'))$('rUp').onclick=()=>sw(-1);
+    if($('rDn'))$('rDn').onclick=()=>sw(1);
+    if($('rCl'))$('rCl').onclick=()=>{change(()=>{r.cells={}});dlg.close()};
+  });
+}
+
+/* add dates */
+function datesDlg(){
+  const s=S(cur.sid);
+  const wds=[0,1,2,3,4,5,6].map(w=>'<option value="'+w+'"'+(w===0?' selected':'')+'>'+esc(wdName(w,true))+'</option>').join('');
+  const fq=[['w1','fWeek'],['w2','f2'],['n1','fn1'],['n2','fn2'],['n3','fn3'],['n4','fn4'],['nl','fnl'],['n13','f13'],['n24','f24']].map(([v,k])=>'<option value="'+v+'">'+esc(t(k))+'</option>').join('');
+  const mos=[1,2,3,6,12].map(n=>'<option value="'+n+'"'+(n===3?' selected':'')+'>'+esc(t('mo',n))+'</option>').join('');
+  const b='<div class="row2"><label class="f">'+esc(t('wd'))+'<select id="aW">'+wds+'</select></label><label class="f">'+esc(t('freq'))+'<select id="aF">'+fq+'</select></label></div>'+
+    '<div class="row2"><label class="f">'+esc(t('from'))+'<input type="date" id="aS" value="'+nextWd(TODAY,0)+'"></label><label class="f">'+esc(t('months'))+'<select id="aM">'+mos+'</select></label></div>'+
+    '<label class="f">'+esc(t('time'))+'<input id="aT" placeholder="9:00 AM"></label>'+schedChecks(s.id);
+  const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="aGo">'+esc(t('add'))+'</button>';
+  openDlg(t('datesT'),b,f,()=>{
+    $('aW').onchange=()=>{$('aS').value=nextWd(TODAY,+$('aW').value)};
+    $('aGo').onclick=()=>{
+      const wd=+$('aW').value,fq=$('aF').value,st=$('aS').value||TODAY,end=(()=>{const d=pd(st);d.setMonth(d.getMonth()+(+$('aM').value));return ds(d)})(),tm=clean($('aT').value);
+      const list=[];let d=nextWd(st,wd);
+      while(d<end){const x=pd(d);const n=Math.ceil(x.getDate()/7);const last=pd(addDays(d,7)).getMonth()!==x.getMonth();
+        let ok=fq==='w1'||(fq==='w2'&&dayDiff(nextWd(st,wd),d)%14===0)||(fq==='nl'&&last)||(fq==='n13'&&(n===1||n===3))||(fq==='n24'&&(n===2||n===4))||(/^n\d$/.test(fq)&&+fq[1]===n);
+        if(ok)list.push(d);d=addDays(d,7)}
+      const ids=[...$('dlgB').querySelectorAll('[data-sch]:checked')].map(x=>x.value);
+      let added=0;change(()=>{ids.forEach(id=>{const sc=S(id);const tm2=tm||lastTime(sc);list.forEach(d=>{if(!sc.rows.some(r=>r.date===d&&!r.text)){sc.rows.push(newRow(d,tm2));added++}});sortRows(sc)});if(added)autofill({})});
+      dlg.close();toast(t('addedN',added));
+    };
+  });
+}
+const lastTime=s=>{for(let i=s.rows.length-1;i>=0;i--)if(!s.rows[i].text&&s.rows[i].time)return s.rows[i].time;return''};
+function schedChecks(sel){if(D.scheds.length<2)return '<input type="checkbox" data-sch value="'+sel+'" checked hidden>';return '<p class="f" style="margin-bottom:0">'+esc(t('alsoIn'))+'</p>'+D.scheds.map(x=>'<label class="chk" style="margin-top:6px"><input type="checkbox" data-sch value="'+x.id+'" '+(x.id===sel?'checked':'')+'><span>'+esc(x.name)+'</span></label>').join('')}
+function oneDlg(){
+  const s=S(cur.sid);
+  const b='<div class="row2"><label class="f">'+esc(t('rowT'))+'<input type="date" id="oD" value="'+nextWd(TODAY,0)+'"></label><label class="f">'+esc(t('time'))+'<input id="oT" placeholder="9:00 AM" value="'+esc(lastTime(s))+'"></label></div>'+
+    '<label class="f">'+esc(t('label'))+'<input id="oL" placeholder="'+esc(t('labelPh'))+'"></label>'+
+    '<label class="chk"><input type="checkbox" id="oX"><span>'+esc(t('textOnly'))+'<br><span class="hint">'+esc(t('textOnlyH'))+'</span></span></label>'+schedChecks(s.id);
+  const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="oGo">'+esc(t('add'))+'</button>';
+  openDlg(t('oneT'),b,f,()=>{
+    $('oL').oninput=()=>{if(/party|christmas|anniversary|outing|retreat|camp|walang|no service/i.test($('oL').value)&&!$('oX').dataset.touched)$('oX').checked=true};
+    $('oX').onchange=()=>{$('oX').dataset.touched=1};
+    $('oGo').onclick=()=>{const d=$('oD').value;if(!isDate(d))return toast(t('needDate'));const ids=[...$('dlgB').querySelectorAll('[data-sch]:checked')].map(x=>x.value);
+      change(()=>{ids.forEach(id=>{const sc=S(id);const r=newRow(d,clean($('oT').value));r.label=clean($('oL').value);r.text=$('oX').checked;sc.rows.push(r);sortRows(sc)});if(!$('oX').checked)autofill({})});
+      if(d<TODAY)cur.hidePast=false;dlg.close();render()};
+  });
+}
+
+/* columns */
+function colsDlg(){
+  const s=S(cur.sid);
+  const work={name:s.name,cols:s.cols.map(c=>Object.assign({},c))};
+  const draw=()=>{
+    let b='<label class="f">'+esc(t('schedName'))+'<input id="cN" value="'+esc(work.name)+'"></label>';
+    b+='<div class="colrow hint" style="margin-top:14px"><span>'+esc(t('colName'))+'</span><span>'+esc(t('colList'))+'</span><span>'+esc(t('colN'))+'</span><span></span></div>';
+    work.cols.forEach((c,i)=>{b+='<div class="colrow" data-ci="'+i+'"><input data-k="name" value="'+esc(c.name)+'" aria-label="'+esc(t('colName'))+'"><select data-k="list" aria-label="'+esc(t('colList'))+'">'+listOpts(c.list)+'<option value="__new">'+esc(t('newList'))+'</option></select><input data-k="n" type="number" min="1" max="8" value="'+c.n+'" aria-label="'+esc(t('colN'))+'"><span class="mv"><button type="button" data-mv="-1" aria-label="↑" '+(i?'':'disabled')+'>↑</button><button type="button" data-mv="1" aria-label="↓" '+(i<work.cols.length-1?'':'disabled')+'>↓</button><button type="button" data-rm class="danger" aria-label="'+esc(t('del'))+'">✕</button></span></div>'});
+    b+='<div class="acts"><button type="button" id="cAdd">'+esc(t('addCol'))+'</button></div>';
+    const f='<button type="button" class="danger ghost" id="cDel">'+esc(t('delSched'))+'</button><span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="cSave">'+esc(t('save'))+'</button>';
+    openDlg(t('colsT'),b,f,body=>{
+      const sync=()=>{work.name=$('cN').value;body.querySelectorAll('.colrow[data-ci]').forEach(row=>{const c=work.cols[+row.dataset.ci];row.querySelectorAll('[data-k]').forEach(inp=>{c[inp.dataset.k]=inp.dataset.k==='n'?Math.max(1,Math.min(8,+inp.value||1)):inp.value})})};
+      body.querySelectorAll('select[data-k=list]').forEach(sel=>sel.onchange=()=>{if(sel.value==='__new'){const n=clean(prompt(t('listNameQ'))||'');if(n){const l={id:uid(),name:n,names:[]};D.lists.push(l);save();sync();work.cols[+sel.closest('.colrow').dataset.ci].list=l.id;draw()}else sel.value=work.cols[+sel.closest('.colrow').dataset.ci].list}});
+      body.querySelectorAll('[data-mv]').forEach(btn=>btn.onclick=()=>{sync();const i=+btn.closest('.colrow').dataset.ci,j=i+ +btn.dataset.mv;[work.cols[i],work.cols[j]]=[work.cols[j],work.cols[i]];draw()});
+      body.querySelectorAll('[data-rm]').forEach(btn=>btn.onclick=()=>{sync();work.cols.splice(+btn.closest('.colrow').dataset.ci,1);draw()});
+      $('cAdd').onclick=()=>{sync();work.cols.push({id:uid(),name:'',list:(D.lists[0]||{}).id,n:1});draw();const ins=body.querySelectorAll('.colrow[data-ci] input[data-k=name]');ins[ins.length-1]&&ins[ins.length-1].focus()};
+      $('cSave').onclick=()=>{sync();change(()=>{s.name=clean(work.name)||s.name;s.cols=work.cols.filter(c=>c.list).map(c=>({id:c.id,name:clean(c.name)||(LST(c.list)||{}).name||'?',list:c.list,n:c.n}));s.rows.forEach(r=>s.cols.forEach(c=>cellArr(r,c)))});dlg.close()};
+      $('cDel').onclick=()=>{if(!confirm(t('delSchedQ',s.name)))return;change(()=>{D.scheds.splice(D.scheds.indexOf(s),1);D.rules=D.rules.filter(u=>u.sid!==s.id);cur.sid=(D.scheds[0]||{}).id});dlg.close()};
+    });
+  };
+  draw();
+}
+function newSchedDlg(){
+  const b='<label class="f">'+esc(t('schedName'))+'<input id="nN" placeholder="'+esc(t('newSchedPh'))+'"></label><label class="f">'+esc(t('copyCols'))+'<select id="nC">'+schedOpts(cur.sid)+'<option value="">'+esc(t('noCopy'))+'</option></select></label>';
+  const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="nGo">'+esc(t('add'))+'</button>';
+  openDlg(t('newSchedT'),b,f,()=>{$('nN').focus();$('nGo').onclick=()=>{const n=clean($('nN').value)||t('newSchedT');const from=S($('nC').value);
+    change(()=>{const s={id:uid(),name:n,cols:from?from.cols.map(c=>({id:uid(),name:c.name,list:c.list,n:c.n})):[],rows:[]};D.scheds.push(s);cur.sid=s.id});dlg.close();if(!S(cur.sid).cols.length)colsDlg();else datesDlg()}});
+}
+
+/* ---------- people ---------- */
+function rPeople(){
+  let h='<h2 class="sec">'+esc(t('listsH'))+'</h2><p class="hint" style="margin-top:-4px;max-width:70ch">'+esc(t('listsP'))+'</p><div class="cards" style="margin-top:12px">';
+  D.lists.forEach(l=>{const used=D.scheds.filter(s=>s.cols.some(c=>c.list===l.id)).map(s=>s.name);
+    h+='<div class="card" data-l="'+l.id+'"><label class="f" style="margin-top:0">'+esc(t('listName'))+'<input data-k="name" value="'+esc(l.name)+'"></label><label class="f">'+esc(t('names',l.names.filter(n=>clean(n)).length))+'<textarea data-k="names" spellcheck="false">'+esc(l.names.join('\n'))+'</textarea></label><p class="hint">'+esc(used.length?t('usedBy')+': '+used.join(', '):t('notUsed'))+'</p><div class="acts"><button type="button" class="danger ghost" data-dl>'+esc(t('delList'))+'</button></div></div>'});
+  h+='</div><div class="acts"><button type="button" id="nl">'+esc(t('newListB'))+'</button></div>';
+  // everyone
+  const pl=placements();const names=allNames();
+  h+='<h2 class="sec">'+esc(t('everyone'))+'</h2><p class="hint" style="margin-top:-4px">'+esc(t('evP'))+'</p><div class="tw" style="max-height:none;margin-top:10px"><table class="lst"><thead><tr><th>'+esc(t('thName'))+'</th><th>'+esc(t('thLists'))+'</th><th style="text-align:right">'+esc(t('thUp'))+'</th><th style="text-align:right">'+esc(t('thPast'))+'</th><th>'+esc(t('thNext'))+'</th></tr></thead><tbody>';
+  const p90=addDays(TODAY,-90);
+  names.forEach(n=>{const k=norm(n);const mine=pl.filter(p=>norm(p.e.n)===k);const up=mine.filter(p=>p.r.date>=TODAY).sort((a,b)=>a.r.date<b.r.date?-1:1);const past=mine.filter(p=>p.r.date<TODAY&&p.r.date>=p90).length;
+    const ls=D.lists.filter(l=>l.names.some(x=>norm(x)===k)).map(l=>l.name).join(', ');
+    h+='<tr><td>'+esc(n)+'</td><td class="hint" style="margin:0">'+esc(ls)+'</td><td class="n">'+up.length+'</td><td class="n">'+past+'</td><td>'+(up[0]?esc(fmtD(up[0].r.date))+' · '+esc(up[0].c.name):'—')+'</td></tr>'});
+  h+='</tbody></table></div>';
+  h+='<h2 class="sec">'+esc(t('renameH'))+'</h2><div class="box"><p class="hint" style="margin-top:0">'+esc(t('renameP'))+'</p><div class="row2"><label class="f">'+esc(t('renFrom'))+'<select id="rnF"><option value="">'+esc(t('choose'))+'</option>'+names.map(n=>'<option>'+esc(n)+'</option>').join('')+'</select></label><label class="f">'+esc(t('renTo'))+'<input id="rnT"></label></div><div class="acts"><button type="button" id="rnGo">'+esc(t('renBtn'))+'</button></div></div>';
+  app.innerHTML=h;
+  app.querySelectorAll('.card[data-l]').forEach(card=>{const l=LST(card.dataset.l);
+    card.querySelectorAll('[data-k]').forEach(inp=>{inp.onchange=()=>{UNDO.push(JSON.stringify(D));if(inp.dataset.k==='name')l.name=clean(inp.value)||l.name;else l.names=inp.value.split(/\r?\n/).map(clean).filter(Boolean);delete D.sample;save();render()};
+      if(inp.dataset.k==='names')inp.oninput=()=>{const lab=inp.closest('label');lab.firstChild.textContent=t('names',inp.value.split(/\r?\n/).filter(x=>clean(x)).length)}});
+    card.querySelector('[data-dl]').onclick=()=>{if(!confirm(t('delListQ',l.name)))return;change(()=>{D.lists.splice(D.lists.indexOf(l),1);D.scheds.forEach(s=>{s.cols=s.cols.filter(c=>c.list!==l.id)})})}});
+  $('nl').onclick=()=>{const n=clean(prompt(t('listNameQ'))||'');if(n)change(()=>D.lists.push({id:uid(),name:n,names:[]}))};
+  $('rnGo').onclick=()=>{const f=$('rnF').value,to=clean($('rnT').value);if(!f||!to)return;let n=0;change(()=>{const k=norm(f);D.lists.forEach(l=>l.names=l.names.map(x=>norm(x)===k?(n++,to):x));placements().forEach(p=>{if(norm(p.e.n)===k){p.e.n=to;n++}});D.rules.forEach(u=>{if(norm(u.p)===k){u.p=to;n++}})});toast(t('renamed',n))};
+}
+
+/* ---------- rules ---------- */
+function whenText(u){
+  const until=u.until?t('wsUntil',fmtD(u.until)):'';
+  if(u.when==='date')return t('wsDate',fmtD(u.date));
+  if(u.when==='range')return t('wsRange',fmtD(u.from),fmtD(u.to||u.from));
+  if(u.when==='nth')return t('wsNth',t(+u.nth===-1?'nl':'n'+u.nth),wdName(+u.wd,true))+until;
+  if(u.when==='every')return t('wsEvery',+u.n||1,wdName(pd(u.from).getDay(),true),fmtD(u.from))+until;
+  return'';
+}
+function ruleText(u){if(u.kind==='cant')return t('ruleCant',esc(u.p),esc(whenText(u)));const s=S(u.sid);const c=s&&s.cols.find(c=>c.id===u.cid);return t('ruleMust',esc(u.p),esc(c?c.name:'?'),esc(s?s.name:'?'),esc(whenText(u)))}
+function rRules(){
+  let h='<h2 class="sec">'+esc(t('rulesH'))+'</h2><p class="hint" style="margin-top:-4px;max-width:72ch">'+esc(t('rulesP'))+'</p><div class="acts" style="margin-bottom:14px"><button type="button" class="pri" id="adM">'+esc(t('addMust'))+'</button><button type="button" id="adC">'+esc(t('addCant'))+'</button></div>';
+  const ms=D.rules.filter(u=>u.kind==='must'),cs=D.rules.filter(u=>u.kind==='cant');
+  h+='<h3>🔒 '+esc(t('mustT'))+'</h3>'+(ms.length?'<ul class="rules">'+ms.map(u=>'<li data-u="'+u.id+'"><span class="k" aria-hidden="true">🔒</span><p>'+ruleText(u)+'</p><button type="button" data-ed>✎</button><button type="button" class="danger" data-rm aria-label="'+esc(t('del'))+'">✕</button></li>').join('')+'</ul>':'<p class="hint">'+esc(t('noRules'))+'</p>');
+  h+='<h3 style="margin-top:22px">🌴 '+esc(t('cantT'))+'</h3>'+(cs.length?'<ul class="rules">'+cs.map(u=>'<li data-u="'+u.id+'"><span class="k" aria-hidden="true">🌴</span><p>'+ruleText(u)+'</p><button type="button" data-ed>✎</button><button type="button" class="danger" data-rm aria-label="'+esc(t('del'))+'">✕</button></li>').join('')+'</ul>':'<p class="hint">'+esc(t('noRules'))+'</p>');
+  app.innerHTML=h;
+  $('adM').onclick=()=>ruleDlg({kind:'must'});$('adC').onclick=()=>ruleDlg({kind:'cant'});
+  app.querySelectorAll('[data-u]').forEach(li=>{const u=D.rules.find(x=>x.id===li.dataset.u);li.querySelector('[data-rm]').onclick=()=>change(()=>D.rules.splice(D.rules.indexOf(u),1));li.querySelector('[data-ed]').onclick=()=>ruleDlg(u)});
+}
+function ruleDlg(u0){
+  const u=Object.assign({id:'',p:'',sid:cur.sid,cid:'',when:u0.kind==='cant'?'date':'nth',nth:1,wd:0,n:2,date:nextWd(TODAY,0),from:nextWd(TODAY,0),to:'',until:''},u0);
+  if(!S(u.sid))u.sid=(D.scheds[0]||{}).id;
+  const draw=()=>{
+    const s=S(u.sid);if(s&&!s.cols.some(c=>c.id===u.cid))u.cid=(s.cols[0]||{}).id;
+    const whens=u.kind==='must'?['nth','every','date']:['date','range','nth','every'];
+    let b='<label class="f">'+esc(t('person'))+'<input id="uP" list="allN2" value="'+esc(u.p)+'" autocomplete="off"></label><datalist id="allN2">'+allNames().map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
+    if(u.kind==='must')b+='<div class="row2"><label class="f">'+esc(t('sched'))+'<select id="uS">'+schedOpts(u.sid)+'</select></label><label class="f">'+esc(t('col'))+'<select id="uC">'+(s?s.cols.map(c=>'<option value="'+c.id+'"'+(c.id===u.cid?' selected':'')+'>'+esc(c.name)+'</option>').join(''):'')+'</select></label></div>';
+    b+='<label class="f">'+esc(t('when'))+'<select id="uW">'+whens.map(w=>'<option value="'+w+'"'+(w===u.when?' selected':'')+'>'+esc(t({date:'wDate',nth:'wNth',every:'wEvery',range:'wRange'}[w]))+'</option>').join('')+'</select></label>';
+    if(u.when==='date')b+='<label class="f">'+esc(t('rowT'))+'<input type="date" id="uD" value="'+u.date+'"></label>';
+    if(u.when==='range')b+='<div class="row2"><label class="f">'+esc(t('from'))+'<input type="date" id="uF" value="'+u.from+'"></label><label class="f">'+esc(t('to'))+'<input type="date" id="uT" value="'+(u.to||u.from)+'"></label></div>';
+    if(u.when==='nth')b+='<div class="row2"><label class="f">'+esc(t('nth'))+'<select id="uN">'+[1,2,3,4,5,-1].map(n=>'<option value="'+n+'"'+(+u.nth===n?' selected':'')+'>'+esc(t(n===-1?'nl':'n'+n))+'</option>').join('')+'</select></label><label class="f">'+esc(t('wd'))+'<select id="uWd">'+[0,1,2,3,4,5,6].map(w=>'<option value="'+w+'"'+(+u.wd===w?' selected':'')+'>'+esc(wdName(w,true))+'</option>').join('')+'</select></label></div>';
+    if(u.when==='every')b+='<div class="row2"><label class="f">'+esc(t('every'))+'<select id="uE">'+[1,2,3,4,5,6,8].map(n=>'<option value="'+n+'"'+(+u.n===n?' selected':'')+'>'+esc(t('wk',n))+'</option>').join('')+'</select></label><label class="f">'+esc(t('startOn'))+'<input type="date" id="uF" value="'+u.from+'"></label></div>';
+    if(u.when==='nth'||u.when==='every')b+='<label class="f">'+esc(t('until'))+'<input type="date" id="uU" value="'+(u.until||'')+'"></label>';
+    const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="uGo">'+esc(t('save'))+'</button>';
+    openDlg(t(u.kind==='must'?'mustT':'cantT'),b,f,()=>{
+      const rd=()=>{u.p=$('uP').value;if($('uS'))u.sid=$('uS').value;if($('uC'))u.cid=$('uC').value;u.when=$('uW').value;if($('uD'))u.date=$('uD').value;if($('uF'))u.from=$('uF').value;if($('uT'))u.to=$('uT').value;if($('uN'))u.nth=+$('uN').value;if($('uWd'))u.wd=+$('uWd').value;if($('uE'))u.n=+$('uE').value;if($('uU'))u.until=$('uU').value};
+      if($('uS'))$('uS').onchange=()=>{rd();u.cid='';draw()};
+      $('uW').onchange=()=>{rd();draw()};
+      $('uGo').onclick=()=>{rd();u.p=clean(u.p);if(!u.p)return toast(t('needPerson'));
+        if((u.when==='date'&&!isDate(u.date))||((u.when==='range'||u.when==='every')&&!isDate(u.from)))return toast(t('needDate'));
+        const keep={id:u.id||uid(),kind:u.kind,p:u.p,when:u.when};
+        if(u.kind==='must'){keep.sid=u.sid;keep.cid=u.cid}
+        if(u.when==='date')keep.date=u.date;if(u.when==='range'){keep.from=u.from;keep.to=u.to&&u.to>=u.from?u.to:u.from}
+        if(u.when==='nth'){keep.nth=u.nth;keep.wd=u.wd}if(u.when==='every'){keep.n=u.n;keep.from=u.from}
+        if((u.when==='nth'||u.when==='every')&&u.until)keep.until=u.until;
+        change(()=>{const i=D.rules.findIndex(x=>x.id===keep.id);if(i>=0)D.rules[i]=keep;else D.rules.push(keep);autofill({})});
+        dlg.close();toast(t('applyNow'))};
+    });
+  };
+  draw();
+}
+
+/* ---------- my schedules ---------- */
+function myItems(name,withPast){const k=norm(name);return placements().filter(p=>norm(p.e.n)===k&&(withPast||p.r.date>=TODAY)).sort((a,b)=>a.r.date<b.r.date?-1:a.r.date>b.r.date?1:D.scheds.indexOf(a.s)-D.scheds.indexOf(b.s))}
+function rMine(){
+  let me='';try{me=localStorage.getItem(MEKEY)||''}catch(e){}
+  const names=allNames();
+  let h='<h2 class="sec">'+esc(t('mineH'))+'</h2><p class="hint" style="margin-top:-4px">'+esc(t('mineP'))+'</p><div class="box" style="margin-top:12px"><label class="f" style="margin-top:0">'+esc(t('whoAmI'))+'<select id="me"><option value="">'+esc(t('choose'))+'</option>'+names.map(n=>'<option'+(norm(n)===norm(me)?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><label class="chk"><input type="checkbox" id="mp" '+(cur.minePast?'checked':'')+'><span>'+esc(t('showPast'))+'</span></label></div>';
+  if(me){const it=myItems(me,cur.minePast);const ix=index();
+    h+=it.length?'<ul class="mine">'+it.map(p=>{const bad=probs(p,ix).length&&!p.e.ok;return'<li class="'+(bad?'bad':'')+'"><b>'+esc(fmtD(p.r.date))+'</b><span>'+(bad?'⚠ ':'')+esc(p.c.name)+' <span class="w">· '+esc(p.s.name)+(p.r.time?' · '+esc(p.r.time):'')+(p.r.label?' · '+esc(p.r.label):'')+'</span></span></li>'}).join('')+'</ul>':'<p class="hint">'+esc(t('noneMine'))+'</p>';
+    h+='<div class="acts"><button type="button" class="pri" id="mc">'+esc(t('copyMine'))+'</button><button type="button" id="mpr">'+esc(t('printMine'))+'</button></div>'}
+  app.innerHTML=h;
+  $('me').onchange=()=>{try{localStorage.setItem(MEKEY,$('me').value)}catch(e){}render()};
+  $('mp').onchange=()=>{cur.minePast=$('mp').checked;render()};
+  if($('mc'))$('mc').onclick=()=>copyText(mineText(me));
+  if($('mpr'))$('mpr').onclick=()=>{const it=myItems(me,cur.minePast);$('printArea').innerHTML='<h2>'+esc(me)+'</h2><p>'+esc(D.set.title||'')+'</p><table><thead><tr><th>'+esc(t('csvDate'))+'</th><th>'+esc(t('col'))+'</th><th>'+esc(t('csvSched'))+'</th><th>'+esc(t('csvTime'))+'</th></tr></thead><tbody>'+it.map(p=>'<tr><td>'+esc(fmtD(p.r.date,true))+'</td><td>'+esc(p.c.name)+'</td><td>'+esc(p.s.name)+'</td><td>'+esc(p.r.time||'')+'</td></tr>').join('')+'</tbody></table><p class="credit">'+esc(t('credit'))+'</p>';window.print()};
+}
+function mineText(me){const it=myItems(me,cur.minePast);return '📅 '+me+(D.set.title?' · '+D.set.title:'')+'\n'+(it.length?it.map(p=>'• '+fmtD(p.r.date)+(p.r.time?' '+p.r.time:'')+': '+p.c.name+(D.scheds.length>1?' ('+p.s.name+')':'')).join('\n'):t('noneMine'))}
+
+/* ---------- print and share ---------- */
+function pickRows(s){const r=cur.range||'r8';const lim={r4:28,r8:56,r13:92}[r];return s.rows.filter(x=>r==='rEvery'||(x.date>=TODAY&&(!lim||x.date<addDays(TODAY,lim))))}
+function chosen(){const ids=cur.share||D.scheds.map(s=>s.id);return D.scheds.filter(s=>ids.includes(s.id))}
+const cellText=(r,c)=>(r.cells[c.id]||[]).slice(0,c.n).filter(e=>e&&e.n).map(e=>e.n).join(', ');
+function rShare(){
+  const ids=chosen().map(s=>s.id);
+  let h='<h2 class="sec">'+esc(t('shareH'))+'</h2><div class="box"><p class="f" style="margin-top:0">'+esc(t('which'))+'</p>'+D.scheds.map(s=>'<label class="chk" style="margin-top:6px"><input type="checkbox" data-sh value="'+s.id+'" '+(ids.includes(s.id)?'checked':'')+'><span>'+esc(s.name)+'</span></label>').join('')+
+    '<div class="row2"><label class="f">'+esc(t('range'))+'<select id="rg">'+['r4','r8','r13','rAll','rEvery'].map(k=>'<option value="'+k+'"'+((cur.range||'r8')===k?' selected':'')+'>'+esc(t(k))+'</option>').join('')+'</select></label><label class="f">'+esc(t('title'))+'<input id="tt" value="'+esc(D.set.title)+'" placeholder="'+esc(t('titlePh'))+'"></label></div>'+
+    '<div class="acts"><button type="button" class="pri" id="pr">🖨 '+esc(t('print'))+'</button><button type="button" id="pi">🖼 '+esc(t('pic'))+'</button>'+(navigator.canShare?'<button type="button" id="ps">↗ '+esc(t('shareB'))+'</button>':'')+'<button type="button" id="cp">📋 '+esc(t('copy'))+'</button><button type="button" id="cs">⬇ '+esc(t('csv'))+'</button></div><p class="hint">'+esc(t('picTip'))+'</p></div>';
+  h+='<h2 class="sec">'+esc(t('setH'))+'</h2><div class="box"><p class="f" style="margin-top:0">'+esc(t('winL'))+'</p><label class="chk" style="margin-top:6px"><input type="radio" name="win" value="day" '+(D.set.win!=='week'?'checked':'')+'><span>'+esc(t('winDay'))+'</span></label><label class="chk" style="margin-top:6px"><input type="radio" name="win" value="week" '+(D.set.win==='week'?'checked':'')+'><span>'+esc(t('winWeek'))+'</span></label><label class="chk"><input type="checkbox" id="rest" '+(D.set.rest?'checked':'')+'><span>'+esc(t('restL'))+'</span></label></div>';
+  h+='<h2 class="sec">'+esc(t('backupH'))+'</h2><div class="box"><p class="hint" style="margin-top:0">'+esc(t('backupP'))+'</p><div class="acts"><button type="button" id="bs">⬇ '+esc(t('bSave'))+'</button><button type="button" id="bo">⬆ '+esc(t('bOpen'))+'</button><input type="file" id="bf" accept=".json,application/json" hidden></div></div>';
+  h+='<h2 class="sec">'+esc(t('startH'))+'</h2><div class="acts"><button type="button" class="danger" data-act="fresh">'+esc(t('fresh'))+'</button><button type="button" id="smp">'+esc(t('sampleB'))+'</button></div>';
+  app.innerHTML=h;
+  app.querySelectorAll('[data-sh]').forEach(c=>c.onchange=()=>{cur.share=[...app.querySelectorAll('[data-sh]:checked')].map(x=>x.value)});
+  $('rg').onchange=()=>{cur.range=$('rg').value};
+  $('tt').onchange=()=>{D.set.title=clean($('tt').value);save()};
+  app.querySelectorAll('[name=win]').forEach(r=>r.onchange=()=>change(()=>{D.set.win=r.value}));
+  $('rest').onchange=()=>{D.set.rest=$('rest').checked;save()};
+  $('pr').onclick=doPrint;$('cp').onclick=()=>copyText(schedText());$('cs').onclick=doCsv;
+  $('pi').onclick=()=>picture().toBlob(b=>download(fileBase()+'.png',b),'image/png');
+  if($('ps'))$('ps').onclick=()=>picture().toBlob(async b=>{const f=new File([b],fileBase()+'.png',{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:fileBase()});else download(f.name,b)}catch(e){}},'image/png');
+  $('bs').onclick=()=>download('Free Scheduler backup '+TODAY+'.json',new Blob([JSON.stringify({app:'free-scheduler',saved:new Date().toISOString(),data:D},null,1)],{type:'application/json'}));
+  $('bo').onclick=()=>$('bf').click();
+  $('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;try{const j=JSON.parse(await f.text());const d=j&&j.app==='free-scheduler'?j.data:j;if(!d||!Array.isArray(d.scheds)||!Array.isArray(d.lists))throw 0;if(!confirm(t('bReplaceQ')))return;change(()=>{D=d;D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});D.rules=D.rules||[];cur.sid=(D.scheds[0]||{}).id});toast(t('bOk'))}catch(e){toast(t('bBad'))}$('bf').value=''};
+  $('smp').onclick=()=>{if(!confirm(t('freshQ')))return;change(()=>{D=sample();autofill({});cur.sid=D.scheds[0].id})};
+}
+const fileBase=()=>(D.set.title?D.set.title+' ':'')+'schedule '+TODAY;
+function schedText(){let out=D.set.title?D.set.title+'\n':'';for(const s of chosen()){sortRows(s);out+='\n📅 '+s.name.toUpperCase()+'\n';for(const r of pickRows(s)){out+='\n'+fmtD(r.date)+(r.time?' · '+r.time:'')+(r.label?' · '+r.label:'')+'\n';if(!r.text)s.cols.forEach(c=>{const v=cellText(r,c);if(v)out+='• '+c.name+': '+v+'\n'})}}return out.trim()}
+function doPrint(){
+  let h='';chosen().forEach((s,i)=>{sortRows(s);h+='<div'+(i?' class="pb"':'')+'><h2>'+esc(D.set.title||s.name)+'</h2>'+(D.set.title?'<h3 style="margin-top:0">'+esc(s.name)+'</h3>':'')+'<table><thead><tr><th>'+esc(t('date'))+'</th>'+s.cols.map(c=>'<th>'+esc(c.name)+'</th>').join('')+'</tr></thead><tbody>'+
+    pickRows(s).map(r=>'<tr><td><b>'+esc(fmtD(r.date))+'</b>'+(r.time?'<br>'+esc(r.time):'')+(r.label&&!r.text?'<br><i>'+esc(r.label)+'</i>':'')+'</td>'+(r.text?'<td class="t" colspan="'+Math.max(1,s.cols.length)+'">'+esc(r.label||t('textOnly'))+'</td>':s.cols.map(c=>'<td>'+esc(cellText(r,c))+'</td>').join(''))+'</tr>').join('')+'</tbody></table><p class="credit">'+esc(t('credit'))+'</p></div>'});
+  $('printArea').innerHTML=h;window.print();
+}
+function doCsv(){
+  const q=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;let lines=[];
+  chosen().forEach(s=>{sortRows(s);lines.push([t('csvSched'),t('csvDate'),t('csvTime'),t('csvEvent'),...s.cols.map(c=>c.name)].map(q).join(','));pickRows(s).forEach(r=>lines.push([s.name,r.date,r.time||'',r.label||'',...(r.text?s.cols.map(()=>''):s.cols.map(c=>cellText(r,c)))].map(q).join(',')));lines.push('')});
+  download(fileBase()+'.csv',new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}));
+}
+function picture(){
+  const sc=2,F='Outfit, system-ui, sans-serif',pad=14;
+  const cv=document.createElement('canvas'),x=cv.getContext('2d');
+  const blocks=chosen().map(s=>{sortRows(s);return{s,rows:pickRows(s)}});
+  const font=(w,sz)=>x.font=w+' '+sz+'px '+F;
+  // measure
+  const W=[];blocks.forEach(b=>{font(700,15);const ws=[Math.max(x.measureText(t('date')).width,...b.rows.map(r=>{font(700,15);let m=x.measureText(fmtD(r.date)).width;font(400,13);if(r.time)m=Math.max(m,x.measureText(r.time).width);if(r.label&&!r.text)m=Math.max(m,x.measureText(r.label).width);return m}))+pad*2];
+    b.s.cols.forEach(c=>{font(700,15);let m=x.measureText(c.name).width;font(400,15);b.rows.forEach(r=>{if(!r.text)(r.cells[c.id]||[]).forEach(e=>{if(e&&e.n)m=Math.max(m,x.measureText(e.n).width)})});ws.push(Math.min(260,m)+pad*2)});b.ws=ws;b.w=ws.reduce((a,c)=>a+c,0)});
+  const width=Math.max(520,...blocks.map(b=>b.w))+40;
+  const rowH=r=>{if(r.text)return r.time?50:40;let n=1+(r.time?1:0)+(r.label?1:0);Object.values(r.cells||{}).forEach(arr=>{n=Math.max(n,(arr||[]).filter(e=>e&&e.n).length)});return Math.max(44,14+n*20)};
+  let height=20+(D.set.title?40:0);blocks.forEach(b=>{height+=40+38+b.rows.reduce((a,r)=>a+rowH(r),0)+20});height+=30;
+  cv.width=width*sc;cv.height=height*sc;x.scale(sc,sc);
+  x.fillStyle='#fff';x.fillRect(0,0,width,height);let y=20;
+  if(D.set.title){font(700,24);x.fillStyle='#2b2414';x.fillText(D.set.title,20,y+24);y+=40}
+  blocks.forEach(b=>{
+    font(700,20);x.fillStyle='#8a6516';x.fillText(b.s.name,20,y+24);y+=40;
+    let cx=20;x.fillStyle='#e3c786';x.fillRect(20,y,b.w,38);font(700,15);x.fillStyle='#2b2414';
+    [t('date'),...b.s.cols.map(c=>c.name+(c.n>1?' ×'+c.n:''))].forEach((h,i)=>{x.save();x.beginPath();x.rect(cx,y,b.ws[i],38);x.clip();x.fillText(h,cx+pad,y+25);x.restore();cx+=b.ws[i]});y+=38;
+    b.rows.forEach((r,ri)=>{const h=rowH(r);x.fillStyle=r.text?'#fff6df':ri%2?'#fbf8f1':'#ffffff';x.fillRect(20,y,b.w,h);x.strokeStyle='#e6dcc3';x.lineWidth=1;x.strokeRect(20.5,y+.5,b.w-1,h-1);
+      font(700,15);x.fillStyle='#2b2414';x.fillText(fmtD(r.date),20+pad,y+24);let ly=y+24;font(400,13);x.fillStyle='#6f6450';if(r.time){ly+=18;x.fillText(r.time,20+pad,ly)}if(r.label&&!r.text){ly+=18;x.fillStyle='#8a6516';x.fillText(r.label,20+pad,ly)}
+      let cx=20+b.ws[0];
+      if(r.text){font(700,16);x.fillStyle='#8a6516';x.fillText(r.label||t('textOnly'),cx+pad,y+26)}
+      else b.s.cols.forEach((c,i)=>{x.strokeStyle='#efe7d3';x.beginPath();x.moveTo(cx+.5,y);x.lineTo(cx+.5,y+h);x.stroke();font(400,15);x.fillStyle='#2b2414';let yy=y+24;x.save();x.beginPath();x.rect(cx,y,b.ws[i+1],h);x.clip();(r.cells[c.id]||[]).slice(0,c.n).forEach(e=>{if(e&&e.n){x.fillText(e.n,cx+pad,yy);yy+=20}});x.restore();cx+=b.ws[i+1]});
+      y+=h});
+    y+=20});
+  font(400,12);x.fillStyle='#9a8f78';x.fillText(t('credit'),20,height-12);
+  return cv;
+}
+
+/* ---------- global actions ---------- */
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='fill'){const n=change(()=>autofill({sid:null}));toast(t('filled',n),t('undo'),undo)}
+  else if(a==='shuffle'){change(()=>autofill({sid:cur.sid,redo:true}));toast(t('shuffled'),t('undo'),undo)}
+  else if(a==='fix'){change(()=>autofill({}));const left=conflictList().length;toast(left?t('conflicts',left):t('noConf'))}
+  else if(a==='showBad'){const el=app.querySelector('.chip.bad');if(el){el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});el.closest('.cell').focus({preventScroll:true})}else{const c=conflictList()[0];if(c){cur.sid=c.p.s.id;if(c.p.r.date<TODAY)cur.hidePast=false;render();setTimeout(()=>{const el2=app.querySelector('.chip.bad');el2&&el2.scrollIntoView({block:'center',inline:'center'})},50)}}}
+  else if(a==='dates')datesDlg();else if(a==='one')oneDlg();else if(a==='cols')colsDlg();else if(a==='newSched')newSchedDlg();
+  else if(a==='undo')undo();else if(a==='redo')redo();
+  else if(a==='swapCancel'){swapSrc=null;render()}
+  else if(a==='quickOff'){cur.quickOff=true;save();render()}
+  else if(a==='fresh'){if(!confirm(t('freshQ')))return;change(()=>{D=blank();const s={id:uid(),name:t('mainName'),cols:D.lists.map(l=>({id:uid(),name:l.name.replace(/s$/,''),list:l.id,n:1})),rows:[]};D.scheds.push(s);cur.sid=s.id});cur.v='people';render()}
+});
+document.addEventListener('keydown',e=>{if(dlg.open)return;const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Escape'&&swapSrc){swapSrc=null;render()}});
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=L==='tl'?'fil':'en';
+  document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=t(el.dataset.t)});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L?'true':'false'));
+  render();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.lang;try{localStorage.setItem('agapay-lang',L)}catch(e){}window.AgapayLang&&AgapayLang.show(L);applyLang()});
+document.addEventListener('agapaylang',e=>{if(e.detail&&e.detail!==L&&(e.detail==='en'||e.detail==='tl')){L=e.detail;applyLang()}});
+if(firstRun){autofill({});save()}
+applyLang();
+window.FreeScheduler={get data(){return D},autofill,conflictList,index,ruleHits,render};
+}
+</script>
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b>☀️ Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b>📖 Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><div aria-current="page"><b>⭐ Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka</em></div></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b>🎮 Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li></ul></div></nav><!-- /dunong-family -->
+</body>
+</html>
