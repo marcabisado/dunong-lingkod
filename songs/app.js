@@ -31,7 +31,7 @@ en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search
  makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'All',lineupFor:'Lineup for',
 lockedSongs:'Songs are locked on this link. Your worship leader can add or change songs.',lockedSet:'This lineup belongs to another group or team. You can look at it, but not change it.',notAllowed:'Some changes were not allowed on this link and were put back.',
-roleAdmin:'Editor link (for leaders)',nameT:'Your name on changes',nameP:'When you add or change a song or lineup, the team sees "Last changed by" with this name. It stays on this phone. Use the name your team knows you by.',nameEx:'e.g. Marc (keys)',later:'Later',nameSaved:n=>'Saved. Your changes will show "'+n+'".',lastBy:(n,r,w)=>'Last changed by '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Last changed with the '+r+' · '+w,delBy:n=>'deleted by '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>g+' small group link',roleTeam:'Worship team link',roleGroup:'Small group link',
+roleAdmin:'Editor link (for leaders)',nameT:'Your name on changes',nameP:'When you add or change a song or lineup, the team sees "Last changed by" with this name. It stays on this phone. Use the name your team knows you by.',nameEx:'e.g. Marc (keys)',later:'Later',nameSaved:n=>'Saved. Your changes will show "'+n+'".',madeBy:(n,r,w)=>'Made by '+n+' ('+r+')'+(w?' · '+w:''),madeByLink:(n,r,w)=>'Made with the '+r+(w?' · '+w:''),byShort:n=>'by '+n,lastBy:(n,r,w)=>'Last changed by '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Last changed with the '+r+' · '+w,delBy:n=>'deleted by '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>g+' small group link',roleTeam:'Worship team link',roleGroup:'Small group link',
 editorWarn:'The editor link can change everything: songs, all lineups, team settings and links. Keep it with the leaders who manage Awitan. Give singers and musicians the worship team link, and small group leaders their group link.',
 teamLinkP:'For singers and musicians: can add and change songs and worship team lineups, but not team settings or links.',
 groupLinkP:'For a small group’s song leader: makes lineups for this group only. Songs are locked, and only this group’s lineups are shown.',
@@ -122,7 +122,7 @@ tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Ha
  makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'Lahat',lineupFor:'Lineup para sa',
 lockedSongs:'Naka-lock ang songs sa link na ito. Ang worship leader ang makakapagdagdag o makakapagbago ng songs.',lockedSet:'Lineup ito ng ibang grupo o team. Puwede mo itong tingnan, pero hindi baguhin.',notAllowed:'May changes na hindi pinapayagan sa link na ito, kaya ibinalik ang dati.',
-roleAdmin:'Editor link (para sa leaders)',nameT:'Pangalan mo sa changes',nameP:'Kapag nagdagdag o nagbago ka ng song o lineup, makikita ng team ang "Huling binago ni" kasama ang pangalang ito. Nasa phone na ito lang ito naka-save. Gamitin ang pangalang kilala ng team mo.',nameEx:'hal. Marc (keys)',later:'Mamaya na',nameSaved:n=>'Na-save. Lalabas ang "'+n+'" sa changes mo.',lastBy:(n,r,w)=>'Huling binago ni '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Huling binago gamit ang '+r+' · '+w,delBy:n=>'binura ni '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>'small group link ng '+g,roleTeam:'Worship team link',roleGroup:'Small group link',
+roleAdmin:'Editor link (para sa leaders)',nameT:'Pangalan mo sa changes',nameP:'Kapag nagdagdag o nagbago ka ng song o lineup, makikita ng team ang "Huling binago ni" kasama ang pangalang ito. Nasa phone na ito lang ito naka-save. Gamitin ang pangalang kilala ng team mo.',nameEx:'hal. Marc (keys)',later:'Mamaya na',nameSaved:n=>'Na-save. Lalabas ang "'+n+'" sa changes mo.',madeBy:(n,r,w)=>'Ginawa ni '+n+' ('+r+')'+(w?' · '+w:''),madeByLink:(n,r,w)=>'Ginawa gamit ang '+r+(w?' · '+w:''),byShort:n=>'ni '+n,lastBy:(n,r,w)=>'Huling binago ni '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Huling binago gamit ang '+r+' · '+w,delBy:n=>'binura ni '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>'small group link ng '+g,roleTeam:'Worship team link',roleGroup:'Small group link',
 editorWarn:'Kaya ng editor link na baguhin ang lahat: songs, lahat ng lineups, team settings at links. Sa leaders na nag-aasikaso ng Awitan lang ito ibigay. Ibigay sa singers at musicians ang worship team link, at sa small group leaders ang link ng grupo nila.',
 teamLinkP:'Para sa singers at musicians: puwedeng magdagdag at magbago ng songs at worship team lineups, pero hindi ng team settings o links.',
 groupLinkP:'Para sa song leader ng small group: gumagawa ng lineups para sa grupong ito lang. Naka-lock ang songs, at lineups lang ng grupong ito ang makikita.',
@@ -491,8 +491,13 @@ async function dropFiles(){const w=wsMeta();if(!w.team||!D.dropQ||!D.dropQ.lengt
 const TRASH_DAYS=30;
 /* "last changed by": each phone signs its changes to team songs and lineups with a name and the kind of link it used */
 function stampBy(kind,x){if(kind!=='song'&&kind!=='set')return;const w=wsMeta();if(!w||!w.team)return;
-  x.by=(P.myName||'').slice(0,40);x.byr=ROLE();if(ROLE()==='group')x.byg=MYGRP();else delete x.byg;
+  x.by=(P.myName||'').slice(0,40);x.byr=ROLE();if(kind==='set'&&x.cbyd&&x.cbyd===P.dev&&!x.cby&&P.myName)x.cby=P.myName.slice(0,40);if(ROLE()==='group')x.byg=MYGRP();else delete x.byg;
   if(!P.myName&&!P.nameAsked)setTimeout(()=>{if(!$('#dlg').open&&!P.myName&&!P.nameAsked)askName()},700)}
+/* who made a lineup: stamped once when it is made (or copied), kept through later edits */
+function devId(){if(!P.dev){P.dev=Math.random().toString(36).slice(2,10);saveP()}return P.dev}
+function mkBy(){const w=wsMeta();if(!w||!w.team)return {};const o={cby:(P.myName||'').slice(0,40),cbyr:ROLE(),cbyd:devId(),cat:now()};if(ROLE()==='group')o.cbyg=MYGRP();return o}
+function madeBy(S){const w=wsMeta();if(!w||!w.team||!S||!S.cbyr)return'';const r=S.cbyr==='group'?T('rsGroup',grpName(S.cbyg||'')):S.cbyr==='team'?T('rsTeam'):T('rsAdmin');
+  return `<p class="byline madeby">👤 ${esc(T(S.cby?'madeBy':'madeByLink',S.cby,r,S.cat?byWhen(S.cat):''))}</p>`}
 function byRole(x){return x.byr==='group'?T('rsGroup',grpName(x.byg||'')):x.byr==='team'?T('rsTeam'):T('rsAdmin')}
 function byWhen(t){const d=new Date(t),td=new Date();const same=d.toDateString()===td.toDateString();
   return same?d.toLocaleTimeString(LANG==='tl'?'fil-PH':undefined,{hour:'numeric',minute:'2-digit'}):d.toLocaleString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
@@ -500,7 +505,7 @@ function byLine(x){const w=wsMeta();if(!w||!w.team||!x||!x.byr)return'';return `
 function askName(){P.nameAsked=1;saveP();
   modal(`<h3>👋 ${T('nameT')}</h3><p class="soft">${T('nameP')}</p><form id="nmf"><input name="n" maxlength="40" required autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}"><div class="row end"><button type="button" class="btn ghost" data-a="skip">${T('later')}</button><button class="btn">${T('save')}</button></div></form>`,
     {onOpen:d=>{const f=$('#nmf',d);setTimeout(()=>f.n.focus(),50);f.onsubmit=e=>{e.preventDefault();setMyName(f.n.value);closeModal()};$('[data-a=skip]',d).onclick=()=>closeModal()}})}
-function setMyName(n){P.myName=(n||'').trim().slice(0,40);P.nameAsked=1;saveP();if($('#myn'))$('#myn').value=P.myName;if(P.myName)toast(T('nameSaved',P.myName))}
+function setMyName(n){P.myName=(n||'').trim().slice(0,40);P.nameAsked=1;saveP();if(P.myName&&D&&P.dev)live(D.sets).forEach(x=>{if(x.cbyd===P.dev&&!x.cby){x.cby=P.myName;touch('set',x.id)}});if($('#myn'))$('#myn').value=P.myName;if(P.myName)toast(T('nameSaved',P.myName))}
 const trashed=()=>[...Object.values(D.songs).map(x=>['song',x]),...Object.values(D.sets).map(x=>['set',x])].filter(([k,x])=>x&&x.deleted&&!x.purged&&x.deletedAt&&now()-x.deletedAt<TRASH_DAYS*864e5&&(x.title||x.name||(x.items&&x.items.length)));
 const live=o=>Object.values(o).filter(x=>x&&!x.deleted);
 
@@ -1066,7 +1071,7 @@ function viewSets(v){
   const showSec=team&&role!=='group'&&(groups.length||all.some(s=>s.grp));
   if(SETF!=null&&SETF!==''&&!groups.some(g=>g.id===SETF))SETF=null;
   const sets=showSec&&SETF!=null?all.filter(s=>(s.grp||'')===SETF):all;
-  const row=s=>`<li><a href="#/set/${s.id}"><span class="t">${esc(s.name||T('setName'))}${showSec&&SETF==null?` <small class="secb">${esc(grpName(s.grp||''))}</small>`:''}${canSet(s)?'':' 🔒'}</span><span class="a">${s.date?esc(fmtDate(s.date)):''}</span><span class="k">${(s.items||[]).length}</span></a></li>`;
+  const row=s=>`<li><a href="#/set/${s.id}"><span class="t">${esc(s.name||T('setName'))}${showSec&&SETF==null?` <small class="secb">${esc(grpName(s.grp||''))}</small>`:''}${canSet(s)?'':' 🔒'}</span><span class="a">${s.date?esc(fmtDate(s.date)):''}${team&&s.cby?' · '+esc(T('byShort',s.cby)):''}</span><span class="k">${(s.items||[]).length}</span></a></li>`;
   const chip=(val,label)=>`<button class="tg" data-sec="${val==null?'*':esc(val)}" aria-pressed="${SETF===val}">${esc(label)}</button>`;
   v.innerHTML=`<div class="bar"><h2 class="vh">${T('sets')}${role==='group'?' · '+esc(grpName(MYGRP())):''}</h2><button class="btn" data-act="new">+ ${T('newSet')}</button></div>
   ${showSec?`<div class="row secrow">${chip(null,T('allSec'))}${chip('',T('secWorship'))}${groups.map(g=>chip(g.id,g.name||T('secGroup1'))).join('')}</div>`:''}
@@ -1079,7 +1084,7 @@ function viewSets(v){
     if(e.target.closest('[data-act=new]')){
       /* a new lineup goes to the section being looked at, the small group of a small group link, or the worship team */
       let grp=role==='group'?MYGRP():role==='admin'&&SETF?SETF:'';
-      const id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],grp,updated:now()};touch('set',id);go('#/set/'+id)}};
+      const id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],grp,updated:now(),...mkBy()};touch('set',id);go('#/set/'+id)}};
 }
 function fmtDate(d){try{return new Date(d+'T00:00').toLocaleDateString(LANG==='tl'?'fil-PH':'en-PH',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}catch(e){return d}}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -1096,7 +1101,7 @@ function viewSet(v,id){
       <button class="btn ghost sm" data-act="tv" title="${esc(T('tvTip'))}"${items.length?'':' disabled'}>📺 ${T('tvBtn')}</button>      <button class="btn sm" data-act="play"${items.length?'':' disabled'}>▶ ${T('play')}</button>
       <details class="menu"><summary class="btn ghost sm" aria-label="More">⋯</summary><div class="mnu">
         <button data-act="text">${T('copyText')}</button>${ro?'':`<button data-act="dup">${T('dup')}</button><button data-act="del" class="danger">${T('del')}</button>`}</div></details></div>
-    ${ro?`<p class="impnote">🔒 ${T('lockedSet')}</p>`:''}
+    ${ro?`<p class="impnote">🔒 ${T('lockedSet')}</p>`:''}${madeBy(S)}
     <div class="eg set-h"><label class="f2">${T('setName')}<input id="sn" value="${esc(S.name||'')}" placeholder="${LANG==='tl'?'hal. Sunday Service, Cell Group Biyernes':'e.g. Sunday Service, Friday Cell Group'}"${ro?' readonly':''}></label><label>${T('date')}<input id="sd" type="date" value="${esc(S.date||'')}"${ro?' readonly':''}></label>
       ${wsMeta().team&&canAdmin()&&groups.length?`<label>${T('lineupFor')}<select id="sg"><option value="">${esc(T('secWorship'))}</option>${groups.map(g=>`<option value="${esc(g.id)}"${S.grp===g.id?' selected':''}>${esc(g.name||T('secGroup1'))}</option>`).join('')}</select></label>`:wsMeta().team&&(S.grp||groups.length)?`<p class="soft small">${T('lineupFor')}: ${esc(grpName(S.grp||''))}</p>`:''}</div>
     <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button></div>
@@ -1129,7 +1134,7 @@ function viewSet(v,id){
     if(a==='tv'){const w=wsMeta();window.open('/presenter/?set='+encodeURIComponent(id)+(w.team?'#team='+w.team.id:'#local'),'awitan-presenter');return}
     if(a==='share')shareSet(id);
     if(a==='text'){closeMenus();copyText(setText(S))}
-    if(a==='dup'){closeMenus();const n=uid();D.sets[n]={...JSON.parse(JSON.stringify(S)),id:n,name:(S.name||'')+' (2)',grp:ROLE()==='group'?MYGRP():(S.grp||'')};touch('set',n);go('#/set/'+n)}
+    if(a==='dup'){closeMenus();const n=uid();D.sets[n]={...JSON.parse(JSON.stringify(S)),id:n,name:(S.name||'')+' (2)',grp:ROLE()==='group'?MYGRP():(S.grp||'')};['cby','cbyr','cbyg','cbyd','cat'].forEach(k=>delete D.sets[n][k]);Object.assign(D.sets[n],mkBy());touch('set',n);go('#/set/'+n)}
     if(a==='del'){closeMenus();if(await ask(T('delSetQ',S.name||T('setName')))){removeItem('set',id);go('#/sets')}}};
   v.onchange=e=>{if(ro)return;if(e.target.dataset.act==='ik'){const i=+e.target.dataset.i;const s=D.songs[S.items[i].song];const val=e.target.value;S.items[i].key=val&&val!==(s.key||'')?val:'';touch('set',id)}};
 }
@@ -1151,7 +1156,7 @@ function pickSet(songId){
   const sets=live(D.sets).filter(canSet).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   modal(`<h2>${T('addToSet')}</h2><ul class="pick">${sets.map(s=>`<li><button class="lnk" data-s="${s.id}">${esc(s.name||T('setName'))} <small>${esc(s.date?fmtDate(s.date):'')}</small></button></li>`).join('')}<li><button class="lnk" data-s="new">+ ${T('newSet')}</button></li></ul>`);
   $('#dlg-in').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;let id=b.dataset.s;
-    if(id==='new'){id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],grp:ROLE()==='group'?MYGRP():'',updated:now()}}
+    if(id==='new'){id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],grp:ROLE()==='group'?MYGRP():'',updated:now(),...mkBy()}}
     D.sets[id].items.push({song:songId,key:'',note:''});touch('set',id);closeModal();toast('✓ '+(D.sets[id].name||T('setName')))};
 }
 
@@ -1347,7 +1352,7 @@ function addSongsDialog(data){
     const pick=$$('#dlg .pick input:checked').map(x=>songs[+x.value]);const items=[];
     for(const x of pick){const id=uid();D.songs[id]={id,title:x.title||'',artist:x.artist||'',key:x.key||'',capo:+x.capo||0,tempo:x.tempo||'',time:x.time||'',tags:x.tags||'',ccli:x.ccli||'',lang:x.lang||'',flow:x.flow||'',body:x.body||'',
       notes:[x.notes||'',data.team?T('sharedBy',data.team):''].filter(Boolean).join('\n'),file:'',created:now()};touch('song',id);items.push({song:id,key:x.setKey&&x.setKey!==x.key?x.setKey:'',note:x.note||''})}
-    if($('#mkset')&&$('#mkset').checked&&items.length){const sid=uid();D.sets[sid]={id:sid,name:data.name||'',date:data.date||nextSunday(),items,updated:now()};touch('set',sid);closeModal();toast(T('addedN',items.length));go('#/set/'+sid);return}
+    if($('#mkset')&&$('#mkset').checked&&items.length){const sid=uid();D.sets[sid]={id:sid,name:data.name||'',date:data.date||nextSunday(),items,updated:now(),...mkBy()};touch('set',sid);closeModal();toast(T('addedN',items.length));go('#/set/'+sid);return}
     closeModal();toast(T('addedN',items.length));render()};
 }
 /* ---------- reports ---------- */
