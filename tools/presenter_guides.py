@@ -60,6 +60,7 @@ page('church-tv-lyrics',
 <li>Para hindi na hanapin tuwing Linggo, i-install ito bilang app: sa address bar ng Chrome o Edge, i-click ang install icon. Bubukas na ito na parang program, kahit offline.</li>
 </ol>
 
+<p class="tip">📲➡️📺 <b>Walang kailangang ipadala sa Presenter.</b> <b>Iisang team library</b> ang binubuksan ng Awitan at ng Awitan Presenter: parehong songs, parehong lineups. Ang lineup na ginawa o binago sa Awitan ay kusang lalabas sa Awitan Presenter sa loob ng ilang segundo. Walang export, walang file, walang “Send to TV” button; isang beses lang kailangan ng Presenter ang team link.</p>
 <h2 id="tv">4. Ilabas sa TV</h2>
 <ol class="steps">
 <li>I-click ang <span class="ui">📺 Open TV screen</span>. Sa Chrome at Edge, puwedeng magtanong ang browser kung papayagan ang <b>window management</b>. I-allow ito para kusang mapunta ang TV window sa TV.</li>
@@ -158,6 +159,7 @@ page('church-tv-lyrics',
 <li>To find it quickly every Sunday, install it as an app: click the install icon in the Chrome or Edge address bar. It then opens like a program, even offline.</li>
 </ol>
 
+<p class="tip">📲➡️📺 <b>Nothing to send to the Presenter.</b> Awitan and Awitan Presenter open the <b>same team library</b>: the same songs and the same lineups. A lineup made or changed in Awitan appears in Awitan Presenter by itself, within seconds. No export, no file, no “Send to TV” button; the Presenter only needs the team link once.</p>
 <h2 id="tv">4. Put it on the TV</h2>
 <ol class="steps">
 <li>Click <span class="ui">📺 Open TV screen</span>. Chrome and Edge may ask to allow <b>window management</b>. Allow it so the TV window goes to the TV by itself.</li>
@@ -237,6 +239,7 @@ page('awitan-presenter',
 <div><span class="i">📶</span><b>Kahit mawalan ng internet</b><p>Naka-save sa laptop ang songs. Tuloy ang service, at papasok ulit ang updates pagbalik ng internet.</p></div>
 </div>
 
+<p class="tip">📲➡️📺 <b>Walang kailangang ipadala sa Presenter.</b> <b>Iisang team library</b> ang binubuksan ng Awitan at ng Awitan Presenter: parehong songs, parehong lineups. Ang lineup na ginawa o binago sa Awitan ay kusang lalabas sa Awitan Presenter sa loob ng ilang segundo. Walang export, walang file, walang “Send to TV” button; isang beses lang kailangan ng Presenter ang team link.</p>
 <h2 id="tungkulin">Sino ang gagawa ng ano</h2>
 <table class="tbl"><tr><th></th><th>Song leader (Awitan)</th><th>Media volunteer (Presenter)</th></tr>
 <tr><td>Pumili at mag-ayos ng songs</td><td>✓</td><td></td></tr>
@@ -315,6 +318,7 @@ page('awitan-presenter',
 <div><span class="i">📶</span><b>Even if the internet goes out</b><p>The songs are saved on the laptop. The service goes on, and updates come in again when the internet is back.</p></div>
 </div>
 
+<p class="tip">📲➡️📺 <b>Nothing to send to the Presenter.</b> Awitan and Awitan Presenter open the <b>same team library</b>: the same songs and the same lineups. A lineup made or changed in Awitan appears in Awitan Presenter by itself, within seconds. No export, no file, no “Send to TV” button; the Presenter only needs the team link once.</p>
 <h2 id="roles">Who does what</h2>
 <table class="tbl"><tr><th></th><th>Song leader (Awitan)</th><th>Media volunteer (Presenter)</th></tr>
 <tr><td>Choose and edit songs</td><td>✓</td><td></td></tr>

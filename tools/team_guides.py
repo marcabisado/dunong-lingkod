@@ -258,6 +258,7 @@ page('awitan-lineup-sync',
 <li>Ayusin ang pagkakasunod gamit ang ↑ at ↓ (o i-drag sa laptop).</li>
 </ol>
 <p>Iyon lang. Walang “Send” na kailangang i-tap para sa team, dahil kusang naise-save at nasi-sync ang lineup.</p>
+<p class="tip">📲➡️📺 <b>Walang kailangang ipadala sa Presenter.</b> <b>Iisang team library</b> ang binubuksan ng Awitan at ng Awitan Presenter: parehong songs, parehong lineups. Ang lineup na ginawa o binago sa Awitan ay kusang lalabas sa Awitan Presenter sa loob ng ilang segundo. Walang export, walang file, walang “Send to TV” button; isang beses lang kailangan ng Presenter ang team link.</p>
 <div class="tip">Halos pareho ba ang lineup linggo-linggo? I-duplicate ang lineup noong nakaraang linggo, tapos palitan lang ang petsa at ang songs na iba.</div>
 
 <h2 id="team">2. Ano ang makikita ng team</h2>
@@ -546,6 +547,7 @@ page('awitan-lineup-sync',
 <li>Set the order with ↑ and ↓ (or drag on a laptop).</li>
 </ol>
 <p>That's it. There's no “Send” to tap for the team, because the lineup saves and syncs by itself.</p>
+<p class="tip">📲➡️📺 <b>Nothing to send to the Presenter.</b> Awitan and Awitan Presenter open the <b>same team library</b>: the same songs and the same lineups. A lineup made or changed in Awitan appears in Awitan Presenter by itself, within seconds. No export, no file, no “Send to TV” button; the Presenter only needs the team link once.</p>
 <div class="tip">Is the lineup almost the same every week? Duplicate last week's lineup, then change the date and the songs that differ.</div>
 
 <h2 id="team">2. What the team sees</h2>

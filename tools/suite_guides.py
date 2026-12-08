@@ -66,6 +66,7 @@ INTRO_EN=f'''
 </ul>
 <h2 id="together">…and they are more powerful together</h2>
 <p>Joined by one team, the three apps share the same lineup:</p>
+<p class="tip">📲➡️📺 <b>Nothing to send to the Presenter.</b> Awitan and Awitan Presenter open the <b>same team library</b>: the same songs and the same lineups. A lineup made or changed in Awitan appears in Awitan Presenter by itself, within seconds. No export, no file, no “Send to TV” button; the Presenter only needs the team link once.</p>
 <ul>
 <li>The song leader changes a word or the song order in Awitan, and the TV changes within seconds, even in the middle of a song.</li>
 <li>The pastor sends the sermon slides from Pangaral into the same lineup, between the songs, so the media volunteer runs the whole service from one screen.</li>
@@ -130,6 +131,7 @@ INTRO_FIL=f'''
 </ul>
 <h2 id="sama-sama">…pero mas malakas kapag magkakasama</h2>
 <p>Kapag pinagsama ng iisang team, iisang lineup ang gamit ng tatlong app:</p>
+<p class="tip">📲➡️📺 <b>Walang kailangang ipadala sa Presenter.</b> <b>Iisang team library</b> ang binubuksan ng Awitan at ng Awitan Presenter: parehong songs, parehong lineups. Ang lineup na ginawa o binago sa Awitan ay kusang lalabas sa Awitan Presenter sa loob ng ilang segundo. Walang export, walang file, walang “Send to TV” button; isang beses lang kailangan ng Presenter ang team link.</p>
 <ul>
 <li>Binago ng song leader ang isang salita o ang order ng songs sa Awitan, at magbabago ang TV sa loob ng ilang segundo, kahit nasa gitna ng kanta.</li>
 <li>Ipinapadala ng pastor ang sermon slides mula sa Pangaral papunta sa parehong lineup, sa pagitan ng songs, kaya iisang screen lang ang hawak ng media volunteer sa buong service.</li>
@@ -925,6 +927,7 @@ P_EN=[
   ('What if the song leader changes a word or the order during the service?','The change comes in within a few seconds, even on the slide that is on the TV. The TV stays on the same part of the song.'),
   ('How do I take everything off the TV quickly?','Click Stop (or press X). The words, video and picture leave the TV and only the background stays. Phones stop following, and the livestream clears too. Click any slide to go live again.'),
   ('How do members follow on their phones?','Click 📱 Phones for the lineup link and its QR code, and show the QR code on the TV if you like. Opening 📱 Phones also turns on “Phones follow the TV”: their phones highlight the part on the TV, for songs and for sermon slides. Bible verses, announcements and media show on the TV only.'),
+  ('How do I send the lineup from Awitan to the Presenter?','You don’t. Awitan and Awitan Presenter share one team library, so the songs and lineups are the same in both. A lineup made or changed in Awitan appears in the Presenter by itself within seconds. The Presenter only needs the team link once (library menu › Add a team library).'),
   ('How do I show the sermon slides?','The pastor sends them from Pangaral into the lineup. They appear as “📖” and the sermon title, between the songs. Click it like a song. If the pastor sends again after a fix, the new slides come in by themselves.'),
   ('Can the sermon slides look like the songs?','Yes. Open Look › Sermon slides and choose “Same look as the songs”. With the Bottom (livestream) position, sermon slides always use the songs’ look.'),
   ('Is there a screen for the singers and band?','Yes. Click “Stage screen” and put it on a second monitor or TV facing the stage. It shows the chords in the lineup’s key, the next part, a clock and messages you send, like “Repeat chorus”.'),
@@ -956,6 +959,7 @@ P_FIL=[
   ('Paano kung binago ng song leader ang isang salita o ang order habang nagse-service?','Papasok ang pagbabago sa loob ng ilang segundo, kahit sa slide na nasa TV. Mananatili ang TV sa parehong bahagi ng kanta.'),
   ('Paano aalisin agad ang lahat sa TV?','I-click ang Stop (o pindutin ang X). Mawawala sa TV ang words, video at picture at background na lang ang matitira. Titigil ang pagsunod ng phones, at mawawala rin sa livestream. Mag-click ng kahit anong slide para mag-live ulit.'),
   ('Paano sasabay ang members sa phones nila?','I-click ang 📱 Phones para sa lineup link at QR code nito, at ilabas ang QR code sa TV kung gusto mo. Kapag binuksan ang 📱 Phones, naka-on na rin ang “Sumunod ang phones sa TV”: iha-highlight ng phones ang bahaging nasa TV, sa songs at sa sermon slides. Sa TV lang lumalabas ang Bible verses, announcements at media.'),
+  ('Paano ipapadala ang lineup mula sa Awitan papunta sa Presenter?','Hindi na kailangan. Iisang team library ang gamit ng Awitan at ng Awitan Presenter, kaya pareho ang songs at lineups sa dalawa. Ang lineup na ginawa o binago sa Awitan ay kusang lalabas sa Presenter sa loob ng ilang segundo. Isang beses lang kailangan ng Presenter ang team link (library menu › Add a team library).'),
   ('Paano ilalabas ang sermon slides?','Ipinapadala ito ng pastor mula sa Pangaral papunta sa lineup. Lalabas ito bilang “📖” at ang pamagat ng sermon, sa pagitan ng songs. I-click ito gaya ng kanta. Kapag ipinadala ulit ng pastor pagkatapos mag-ayos, kusang papasok ang bagong slides.'),
   ('Puwede bang kapareho ng songs ang itsura ng sermon slides?','Oo. Buksan ang Itsura › Sermon slides at piliin ang “Kapareho ng itsura ng songs”. Kapag Ibaba (livestream) ang position, laging itsura ng songs ang gamit ng sermon slides.'),
   ('May screen ba para sa singers at band?','Oo. I-click ang “Stage screen” at ilagay ito sa pangalawang monitor o TV na nakaharap sa stage. Makikita roon ang chords sa key ng lineup, ang susunod na bahagi, orasan at messages na ipapadala mo, gaya ng “Ulitin ang chorus”.'),
