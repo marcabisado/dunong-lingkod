@@ -2,7 +2,7 @@
 import json,os,html
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS=(open(ROOT+'/tools/parts/guide-css.txt').read().rstrip('\n')+'\n</style>').replace('</style>','''.series{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 18px;margin:30px 0;font-size:16px}.series ol{margin:6px 0 0}.series li{margin:3px 0}.series .now{font-weight:700}
+CSS=(open(ROOT+'/tools/parts/guide-css.txt').read().rstrip('\n')+'\n</style>').replace('</style>','''.shot{margin:20px auto 22px;text-align:center}.shot img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 22px rgba(43,36,20,.10);background:#fff}.shot.phone img{max-width:330px}.shot figcaption{font-size:14px;color:var(--mut,#6b5f45);margin-top:8px}.howto-list{columns:2 260px;column-gap:28px;padding-left:20px}.howto-list li{margin:5px 0;break-inside:avoid}.series{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 18px;margin:30px 0;font-size:16px}.series ol{margin:6px 0 0}.series li{margin:3px 0}.series .now{font-weight:700}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0}.feat>div{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}.feat .i{font-size:26px;display:block;line-height:1.2}.feat b{display:block;font-size:17px;margin:4px 0 2px}.feat p{margin:0;font-size:15.5px;color:var(--soft)}
 .scn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0}.scn a,.scn>div{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}.scn h3{margin:0 0 4px;font-size:18px}.scn p{margin:0;font-size:15.5px;color:var(--soft)}.scn span{display:inline-block;margin-top:8px;font-weight:600;color:var(--acd)}
 ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment:s;position:relative;padding-left:44px;margin:14px 0}ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.1em;width:30px;height:30px;border-radius:50%;background:var(--mat);color:#2b2414;font-weight:700;display:grid;place-items:center;font-size:15px}
@@ -20,7 +20,7 @@ def series(cur,S=None,lab=('📚 Serye: Awitan Team','binabasa mo','Serye ng gab
     S=S or SERIES
     li=''.join(f'<li class="now">{t} <small>({lab[1]})</small></li>' if s==cur else f'<li><a href="{pre}{s}/">{t}</a></li>' for s,t in S)
     return f'<aside class="series" aria-label="{lab[2]}"><b>{lab[0]}</b><ol>{li}</ol></aside>'
-def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None):
+def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None,og=None):
     fil=f'{B}/guides/{slug}/';en=f'{B}/guides/en/{slug}/'
     url=fil if lang=='fil' else en
     # an FAQ page passes groups: [(heading, id, [(q, a), ...]), ...]
@@ -31,6 +31,7 @@ def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None):
     sw=f'<a href="{fil.replace(B,"")}" hreflang="fil" lang="fil">Tagalog</a> · <b>English</b>' if EN else f'<b>Tagalog</b> · <a href="{en.replace(B,"")}" hreflang="en" lang="en">English</a>'
     dfam=open(ROOT+('/tools/parts/dfam-en.html' if EN else '/tmp/gen/dfam_fil.html'.replace('/tmp/gen/dfam_fil.html','/tools/parts/dfam-fil.html'))).read()
     ld=[{"@context":"https://schema.org","@type":"Article","headline":h1,"description":desc,"url":url,"inLanguage":lang,"datePublished":"2026-12-06","author":{"@type":"Organization","name":"Dunong"},"publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}}]
+    if og: ld[0]["image"]=og
     if faq: ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":html.unescape(__import__('re').sub('<[^>]+>','',a))}} for q,a in faq]})
     ld.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Agapay","item":B+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":B+"/guides/"},{"@type":"ListItem","position":3,"name":h1,"item":url}]})
     tochtml=('<nav class="toc" aria-label="'+('Contents' if EN else 'Laman')+'"><b>'+('In this guide' if EN else 'Laman ng gabay')+'</b>'+''.join(f'<a href="#{a}">{t}</a>' for a,t in toc)+'</nav>') if toc else ''
@@ -49,7 +50,7 @@ def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None):
 <link rel="canonical" href="{url}">{alt}
 <meta property="og:type" content="article"><meta property="og:site_name" content="Dunong Agapay">
 <meta property="og:title" content="{e(h1)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{B}/certificate/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{og or B+'/certificate/og.png'}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap"></noscript>
