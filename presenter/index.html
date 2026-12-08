@@ -123,6 +123,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .sl.th{padding:20px 6px 6px}.sl.th .ft{display:none}
 .tvt{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#000;pointer-events:none;contain:strict}
 .sl.th{content-visibility:auto;contain-intrinsic-size:auto 150px}.tvv{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--ts,.3))}
+#lineup li.deck.sel{flex-wrap:wrap}#lineup li.deck.sel .rowt{order:9;flex-basis:100%;justify-content:flex-end}.lvsz[hidden]+.lpb{margin-left:auto}.lpb{display:inline-flex;gap:2px;margin-right:6px;flex:none}.lpb .btn{padding-left:8px;padding-right:8px}#loopBtn[aria-pressed=true]{background:var(--gold);color:#2b2414;font-weight:700}.ib[data-lp][aria-pressed=true]{background:var(--gold);color:#2b2414}
 .lvsz{display:inline-flex;align-items:center;gap:4px;margin-left:auto;margin-right:6px}.lvsz b{font-size:12px;min-width:38px;text-align:center}.lvsz[hidden]{display:none}
 .cutrow{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:start}
 .cuttx{width:100%;min-height:60px;resize:vertical;font:500 16px/1.55 Outfit,system-ui,sans-serif;color:var(--ink);background:var(--pane);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre;overflow-x:auto;overflow-y:hidden}
@@ -237,7 +238,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
       <button class="btn warn" id="bLogo" type="button" aria-pressed="false" title="L"><span data-t="logo">Logo</span></button>
     </div>
     <div class="vbar" id="vbar" hidden><button class="btn sm" id="vPlay" type="button">▶</button><button class="btn sm" id="vRestart" type="button" title="From the start">⏮</button><input type="range" id="vSeek" min="0" max="1" step="0.1" value="0" aria-label="Position"><span id="vTime" class="soft">0:00 / 0:00</span><button class="btn sm" id="vLoop" type="button" aria-pressed="false" title="Repeat">🔁</button><label class="vvol" title="Volume">🔊<input type="range" id="vVol" min="0" max="100" value="100" aria-label="Volume"></label></div>
-    <div class="ph"><span class="tag live" data-t="live">LIVE</span><h2 id="lvTitle"></h2><span class="lvsz" id="lvSize" hidden><button class="btn sm" id="szDn" type="button" title="Smaller (− key)">A−</button><b id="lvSzV">100%</b><button class="btn sm" id="szUp" type="button" title="Bigger (+ key)">A+</button></span><button class="btn sm" id="nextItem" type="button" hidden><span data-t="nextItem">Next song</span> ⏭</button></div>
+    <div class="ph"><span class="tag live" data-t="live">LIVE</span><h2 id="lvTitle"></h2><span class="lvsz" id="lvSize" hidden><button class="btn sm" id="szDn" type="button" title="Smaller (− key)">A−</button><b id="lvSzV">100%</b><button class="btn sm" id="szUp" type="button" title="Bigger (+ key)">A+</button></span><span class="lpb"><button class="btn sm" id="loopBtn" type="button" aria-pressed="false" title="Loop">⟳</button><button class="btn sm" id="loopSet" type="button" title="Loop settings">▾</button></span><button class="btn sm" id="nextItem" type="button" hidden><span data-t="nextItem">Next song</span> ⏭</button></div>
     <div class="scroll"><div class="slides" id="lv"></div></div>
     <form class="stagebar" id="stageForm"><input id="stageMsg" maxlength="80" data-tp="stageMsg" placeholder="Message to singers (stage screen)"><button class="btn sm" data-t="send">Send</button><button class="btn sm" type="button" id="stageClr" data-t="clearMsg">Clear</button></form>
   </section>
@@ -308,7 +309,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <script src="/songs/core.js?v=p3wd"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
 <script src="/presenter/screen.js?v=p14"></script>
-<script src="/presenter/app.js?v=p26"></script>
+<script src="/presenter/app.js?v=p27"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>

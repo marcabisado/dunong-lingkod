@@ -53,6 +53,10 @@ const TX={en:{
   delAnn:n=>'Delete the announcement "'+n+'"?',delAnnTeam:'It is removed for the whole team, and from lineups that use it.',delDeck:n=>'Delete the sermon slides "'+n+'"?',
   delDeckTeam:'They are removed from the team and from lineups that use them. Pangaral keeps its own copy on the computer that made them.',delDeckLocal:'They are removed from this computer (also from Pangaral\'s list here).',
   usedIn:n=>'Used in '+n+(n===1?' lineup.':' lineups.'),deleted:'Deleted',
+  loopT:'Loop: change slides by themselves and start over',loopSetT:'Loop settings',loopH:'Loop',loopSec:'Seconds per slide',loopUntil:'Stop at (optional)',loopThen:'When it stops',loopStay:'Stay on the last slide',loopNext:'Show the next lineup item',
+  loopStart:'⟳ Start',loopHow:'The slides on the TV change by themselves and start over. Rows marked ⟳ in the lineup loop together as one set. The loop stops when you press Next or Back, click a slide, or put something else on the TV.',
+  loopOn:(n,u)=>'Loop on: '+n+' s per slide'+(u?', until '+u:''),loopOff:'Loop stopped',loopNone:'Put something on the TV first, or mark lineup rows with ⟳.',loopRow:'Part of the loop (announcements before the service)',
+  loopGo:n=>'⟳ Start the loop ('+n+')',loopStopB:'■ Stop the loop',
   pickTo:'Add to which lineup?',moveTo:'Move to which lineup?',mvRow:'Move to another lineup',nItems:n=>n+(n===1?' item':' items'),onScreen:'open now',
   already:n=>'Already in the lineup “'+n+'”.',movedTo:n=>'Moved to the lineup “'+n+'”.',deckBig:'These slides are too big to share with the team. Send them from Pangaral instead.',
   dq:'Search sermon slides',noDq:'No sermon slides match.',inSets:n=>'in '+n+(n===1?' lineup':' lineups'),cdMinN:n=>n+' min',annSub:n=>n+(n===1?' slide':' slides')+' · announcement',
@@ -111,6 +115,10 @@ const TX={en:{
   delAnn:n=>'Burahin ang announcement na "'+n+'"?',delAnnTeam:'Mabubura ito para sa buong team, at sa lineups na gumagamit nito.',delDeck:n=>'Burahin ang sermon slides na "'+n+'"?',
   delDeckTeam:'Mabubura ito sa team at sa lineups na gumagamit nito. May sariling kopya ang Pangaral sa computer na gumawa nito.',delDeckLocal:'Mabubura ito sa computer na ito (pati sa listahan ng Pangaral dito).',
   usedIn:n=>'Ginagamit sa '+n+' lineup.',deleted:'Nabura na',
+  loopT:'Loop: kusang nagpapalit ng slides at umuulit',loopSetT:'Settings ng loop',loopH:'Loop',loopSec:'Segundo bawat slide',loopUntil:'Ihinto sa oras na (optional)',loopThen:'Pagkahinto',loopStay:'Manatili sa huling slide',loopNext:'Ilabas ang susunod sa lineup',
+  loopStart:'⟳ Simulan',loopHow:'Kusang nagpapalit ang slides sa TV at umuulit. Magkakasamang umiikot bilang isang set ang rows na may ⟳ sa lineup. Hihinto ang loop kapag pinindot ang Next o Back, nag-click ng slide, o may ibang inilabas sa TV.',
+  loopOn:(n,u)=>'Naka-on ang loop: '+n+' s bawat slide'+(u?', hanggang '+u:''),loopOff:'Inihinto ang loop',loopNone:'Maglabas muna ng kahit ano sa TV, o lagyan ng ⟳ ang rows sa lineup.',loopRow:'Kasama sa loop (announcements bago mag-service)',
+  loopGo:n=>'⟳ Simulan ang loop ('+n+')',loopStopB:'■ Ihinto ang loop',
   pickTo:'Saang lineup idadagdag?',moveTo:'Saang lineup ililipat?',mvRow:'Ilipat sa ibang lineup',nItems:n=>n+' item',onScreen:'bukas ngayon',
   already:n=>'Nasa lineup na “'+n+'” na ito.',movedTo:n=>'Nailipat sa lineup na “'+n+'”.',deckBig:'Masyadong malaki ang slides na ito para i-share sa team. Ipadala na lang mula sa Pangaral.',
   dq:'Hanapin ang sermon slides',noDq:'Walang sermon slides na tugma.',inSets:n=>'nasa '+n+' lineup',cdMinN:n=>n+' min',annSub:n=>n+' slide · announcement',
@@ -583,8 +591,9 @@ async function bibleItem(refText,ver){
 /* ---------------- preview and live ---------------- */
 let PV=null,LV=null;let MODE='show';let DIR=1;let NOTICE={on:false,text:P.notice||''};let STAGEMSG='';
 function setPreview(it){if(!it)return;PV={item:it,slides:slidesFor(it),edit:false};drawPreview();markLists()}
-function goLive(it,i){if(!it)return;const sl=slidesFor(it);LV={item:it,slides:sl,i:Math.max(0,Math.min(i||0,sl.length-1))};if(MODE==='logo'||MODE==='clear')setMode('show',true);
-  {const s=sl[0];if(s&&s.kind==='countdown'){const u=s.until!=null?s.until:it.until,m=s.min||it.min||5;s.to=u?nextTime(u):now()+m*60000}}
+function goLive(it,i){if(!it)return;if(!LOOPING)loopStop();const sl=slidesFor(it);LV={item:it,slides:sl,i:Math.max(0,Math.min(i||0,sl.length-1))};if(MODE==='logo'||MODE==='clear')setMode('show',true);
+  {const s=sl[0];if(s&&s.kind==='countdown'){const u=s.until!=null?s.until:it.until,m=s.min||it.min||5;s.to=u?nextTime(u):now()+m*60000;/* a countdown inside a loop keeps counting to the same moment each time round */
+    if(LOOP){const k=it.deck||'cd';if(LOOP.cd[k])s.to=LOOP.cd[k];else LOOP.cd[k]=s.to}}}
   sendState();drawLive();markLists();lead()}
 /* make the slide on the TV smaller or bigger (− and + keys, or A− A+ above the Live slides); saved like Edit slides' A− A+ */
 function liveSize(d){
@@ -597,7 +606,51 @@ function liveSize(d){
   if(!Object.keys(c.s).length)delete c.s;if(!Object.keys(c).length)delete P.cuts[id];
   cutsChanged(id);toast(T('sizeNow',v));drawLiveSize()}
 function drawLiveSize(){const b=$('#lvSize');if(!b)return;const sl=LV&&LV.slides[LV.i];const on=!!(sl&&sl.kind==='lyrics'&&LV.item.type==='song');b.hidden=!on;if(on)$('#lvSzV').textContent=(sl.size||100)+'%'}
-function liveTo(i){if(!LV)return;const n=LV.slides.length;if(i<0||i>=n)return;DIR=i<LV.i?-1:1;LV.i=i;if(MODE==='clear'||MODE==='logo')setMode('show',true);sendState();drawLive();lead()}
+/* ---- loop: the slides change by themselves and start over (announcements before the service) ----
+   One item loops on its own; lineup rows marked ⟳ (item.lp) loop together as one set. Stops on any manual change,
+   or at the time set in the loop settings, then stays or shows the next lineup item. */
+let LOOP=null,LOOPING=false;
+const loopP=()=>({sec:8,until:'',then:'stay',...(P.loop||{})});
+const loopRows=st=>st?lineupItems(st).map((x,k)=>({x,k})).filter(r=>r.x.deck&&r.x.lp):[];
+function loopStart(fromLineup){
+  const st=D.sets[curSetId()],rows=loopRows(st);let group=false;
+  if(fromLineup&&rows.length)group=true;
+  else if(LV&&LV.item.setId&&D.sets[LV.item.setId]){const r=lineupItems(D.sets[LV.item.setId])[LV.item.idx];group=!!(r&&r.lp)}
+  if(!group&&!LV){toast(T('loopNone'),5000);return}
+  loopStop(true);const o=loopP();let end=o.until?nextTime(o.until):0;if(end-now()>12*3600e3)end=0;
+  LOOP={sec:Math.max(1,+o.sec||8),group,setId:group?(fromLineup?st.id:LV.item.setId):'',end,then:o.then,cd:{},t:0,te:0};
+  if(group&&(fromLineup||!LV)){const r=loopRows(D.sets[LOOP.setId])[0];LOOPING=true;try{goLive(rowItem(D.sets[LOOP.setId],lineupItems(D.sets[LOOP.setId]),r.k),0)}finally{LOOPING=false}}
+  LOOP.t=setTimeout(loopTick,LOOP.sec*1000);if(end)LOOP.te=setTimeout(loopEnd,Math.max(0,end-now()));
+  toast(T('loopOn',LOOP.sec,end?o.until:''));drawLoop()}
+function loopStop(quiet){if(!LOOP)return;clearTimeout(LOOP.t);clearTimeout(LOOP.te);LOOP=null;if(!quiet)toast(T('loopOff'));drawLoop()}
+function loopTick(){if(!LOOP)return;if(!LV){loopStop(true);return}
+  if(LOOP.end&&now()>=LOOP.end){loopEnd();return}
+  LOOPING=true;try{
+    const j=LV.i+1;
+    if(j<LV.slides.length)liveTo(j);
+    else if(LOOP.group){const st=D.sets[LOOP.setId],rows=loopRows(st);
+      if(!rows.length){LOOPING=false;loopStop();return}
+      const nx=rows.find(r=>r.k>LV.item.idx)||rows[0];
+      if(rows.length===1&&LV.slides.length===1&&nx.k===LV.item.idx){}else goLive(rowItem(st,lineupItems(st),nx.k),0)}
+    else if(LV.slides.length>1){DIR=1;liveTo(0)}
+  }finally{LOOPING=false}
+  if(LOOP)LOOP.t=setTimeout(loopTick,LOOP.sec*1000)}
+function loopEnd(){if(!LOOP)return;const L=LOOP;loopStop(true);toast(T('loopOff'));
+  if(L.then!=='next')return;let nx=null;
+  if(L.group){const st=D.sets[L.setId],items=lineupItems(st),rows=loopRows(st);const last=rows.length?rows[rows.length-1].k:-1;if(last+1<items.length)nx=rowItem(st,items,last+1)}
+  else nx=nextLineupItem();
+  if(nx){goLive(nx,0);setPreview(nextLineupItem()||nx)}}
+function drawLoop(){const b=$('#loopBtn');if(!b)return;b.setAttribute('aria-pressed',!!LOOP);b.textContent=LOOP?'⟳ '+LOOP.sec+'s':'⟳';b.title=T('loopT');$('#loopSet').title=T('loopSetT');
+  const g=$('#loopGo');if(g){const n=loopRows(D.sets[curSetId()]).length;g.textContent=LOOP&&LOOP.group?T('loopStopB'):T('loopGo',n)}
+  markLists()}
+function loopDlg(){const o=loopP();
+  openDlg(`<h2>⟳ ${T('loopH')}</h2><p class="hint">${T('loopHow')}</p><div class="g2"><label>${T('loopSec')}<select id="lpS">${[...new Set([3,5,8,10,15,20,30,60,+o.sec])].sort((a,b)=>a-b).map(n=>`<option${n===+o.sec?' selected':''}>${n}</option>`).join('')}</select></label>
+    <label>${T('loopUntil')}<input id="lpU" type="time" value="${esc(o.until||'')}"></label></div>
+    <label style="margin-top:8px">${T('loopThen')}<select id="lpT"><option value="stay">${T('loopStay')}</option><option value="next"${o.then==='next'?' selected':''}>${T('loopNext')}</option></select></label>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="lpNo">${T('cancel')}</button><button class="btn gold" id="lpGo">${T('loopStart')}</button></div>`);
+  const rd=()=>{P.loop={sec:+$('#lpS').value||8,until:$('#lpU').value,then:$('#lpT').value};saveP()};
+  $('#dlgIn').onchange=rd;$('#lpNo').onclick=()=>{rd();closeDlg()};$('#lpGo').onclick=()=>{rd();closeDlg();loopStart(false)}}
+function liveTo(i){if(!LV)return;if(!LOOPING)loopStop();const n=LV.slides.length;if(i<0||i>=n)return;DIR=i<LV.i?-1:1;LV.i=i;if(MODE==='clear'||MODE==='logo')setMode('show',true);sendState();drawLive();lead()}
 function step(d){
   if(!LV){if(PV)goLive(PV.item,0);return}
   const j=LV.i+d;
@@ -610,7 +663,7 @@ function lineupNeighbor(d){if(!LV||!LV.item||!LV.item.setId)return null;const st
 const nextLineupItem=()=>lineupNeighbor(1),prevLineupItem=()=>lineupNeighbor(-1);
 function nextTime(hhmm){const [h,m]=hhmm.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d.getTime()<now()-60000)d.setDate(d.getDate()+1);return d.getTime()}
 /* Stop: nothing live any more; the TV keeps only its background, a video stops, phones stop following */
-function stopLive(){LV=null;MODE='show';$('#bBlack').setAttribute('aria-pressed',false);$('#bClear').setAttribute('aria-pressed',false);$('#bLogo').setAttribute('aria-pressed',false);
+function stopLive(){loopStop(true);LV=null;MODE='show';$('#bBlack').setAttribute('aria-pressed',false);$('#bClear').setAttribute('aria-pressed',false);$('#bLogo').setAttribute('aria-pressed',false);
   if(P.follow)leadStop();drawLive();sendState();markLists()}
 function setMode(m,quiet){MODE=MODE===m&&!quiet?'show':m;
   $('#bBlack').setAttribute('aria-pressed',MODE==='black');$('#bClear').setAttribute('aria-pressed',MODE==='clear');$('#bLogo').setAttribute('aria-pressed',MODE==='logo');
@@ -742,18 +795,20 @@ function drawLineup(box,ch,soft){
   if(!sets.length&&SRC&&!SRC.local&&!D.synced){box.innerHTML=`<div class="empty"><b>⏳</b>${T('loadingLib')}</div>`;return}
   if(!sets.length){box.innerHTML=`<div class="empty"><b>${T('noSets')}</b>${T('noSetsT')}<p><a class="btn sm" href="/songs/#/sets" target="_blank" rel="noopener">${T('openAwitan')} ↗</a></p></div>`;return}
   const st=D.sets[id];const items=lineupItems(st);const ed=canEditSets()&&!!st;
-  const tools=i=>ed?`<span class="rowt"><button class="ib" data-up="${i}" title="${esc(T('moveUp'))}" aria-label="${esc(T('moveUp'))}"${i?'':' disabled'}>↑</button><button class="ib" data-dn="${i}" title="${esc(T('moveDown'))}" aria-label="${esc(T('moveDown'))}"${i<items.length-1?'':' disabled'}>↓</button>${items[i]&&items[i].deck?`<button class="ib" data-mv="${i}" title="${esc(T('mvRow'))}" aria-label="${esc(T('mvRow'))}">⇄</button>`:''}<button class="ib" data-rm="${i}" title="${esc(T('rmLine'))}" aria-label="${esc(T('rmLine'))}">✕</button></span>`:'';
+  const tools=i=>ed?`<span class="rowt"><button class="ib" data-up="${i}" title="${esc(T('moveUp'))}" aria-label="${esc(T('moveUp'))}"${i?'':' disabled'}>↑</button><button class="ib" data-dn="${i}" title="${esc(T('moveDown'))}" aria-label="${esc(T('moveDown'))}"${i<items.length-1?'':' disabled'}>↓</button>${items[i]&&items[i].deck?`<button class="ib" data-lp="${i}" aria-pressed="${!!items[i].lp}" title="${esc(T('loopRow'))}" aria-label="${esc(T('loopRow'))}">⟳</button><button class="ib" data-mv="${i}" title="${esc(T('mvRow'))}" aria-label="${esc(T('mvRow'))}">⇄</button>`:''}<button class="ib" data-rm="${i}" title="${esc(T('rmLine'))}" aria-label="${esc(T('rmLine'))}">✕</button></span>`:'';
   box.innerHTML=`<label>${T('pickSet')}<select id="setSel">${setOptions(sets,id)}</select></label>
     <ul class="list" id="lineup" style="margin-top:8px">${items.map((x,i)=>{if(x.deck){const d=getDeck(x.deck);
-        return `<li data-i="${i}" tabindex="0" class="deck${ch&&ch.decks&&ch.decks.has(x.deck)?' flash':''}"${ed?' draggable="true"':''}>${ed?'<span class="hdl" aria-hidden="true">⋮⋮</span>':''}<span class="n">${i+1}</span><span class="t"><b>${deckIcon(d||{type:x.t})} ${esc((d&&d.title)||x.title||T('deck'))}</b><small>${esc(!d?T('deckGone'):d.type==='cd'?(d.until||T('cdMinN',d.min||5))+' · '+(d.label||''):d.type==='pic'?T('picItem'):d.type==='ann'?T('annSub',(d.slides||[]).length):T('deckSub',(d.slides||[]).length))}</small></span>${tools(i)}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}"${d?'':' disabled'}>▶</button></li>`}
+        return `<li data-i="${i}" tabindex="0" class="deck${ch&&ch.decks&&ch.decks.has(x.deck)?' flash':''}"${ed?' draggable="true"':''}>${ed?'<span class="hdl" aria-hidden="true">⋮⋮</span>':''}<span class="n">${i+1}</span><span class="t"><b>${deckIcon(d||{type:x.t})} ${esc((d&&d.title)||x.title||T('deck'))}</b><small>${esc(!d?T('deckGone'):d.type==='cd'?(d.until||T('cdMinN',d.min||5))+' · '+(d.label||''):d.type==='pic'?T('picItem'):d.type==='ann'?T('annSub',(d.slides||[]).length):T('deckSub',(d.slides||[]).length))}</small></span>${x.lp?`<span class="k" title="${esc(T('loopRow'))}">⟳</span>`:''}${tools(i)}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}"${d?'':' disabled'}>▶</button></li>`}
       const s=D.songs[x.song];const k=x.key||s.key||'';
       return `<li data-i="${i}" tabindex="0" class="${ch&&ch.songs.has(x.song)?'flash':''}"${ed?' draggable="true"':''}>${ed?'<span class="hdl" aria-hidden="true">⋮⋮</span>':''}<span class="n">${i+1}</span><span class="t"><b>${esc(s.title||'')}</b><small>${esc([s.artist,x.note].filter(Boolean).join(' · '))}</small></span>${k?`<span class="k">${esc(k)}</span>`:''}${tools(i)}<button class="btn sm go" data-go="${i}" title="${esc(T('goLive'))}">▶</button></li>`}).join('')}</ul>
     ${items.length?'':`<div class="empty">${T('noSongsT')}</div>`}`;
+  {const n=loopRows(st).length;if(n){$('#lineup').insertAdjacentHTML('beforebegin',`<button class="btn sm" id="loopGo" style="margin-top:8px;width:100%">${LOOP&&LOOP.group?T('loopStopB'):T('loopGo',n)}</button>`);$('#loopGo').onclick=()=>{if(LOOP&&LOOP.group)loopStop();else loopStart(true)}}}
   if(ch&&ch.sets.has(id)&&soft&&!ch.own)toast(T('lineupChanged'));
   $('#setSel').onchange=e=>{pinSet(e.target.value);drawLeft()};
   const itemAt=i=>rowItem(st,items,i);
   $('#lineup').onclick=e=>{
     const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]'),rm=e.target.closest('[data-rm]'),mv=e.target.closest('[data-mv]');if(mv){moveRowTo(st,+mv.dataset.mv);return}
+    const lp=e.target.closest('[data-lp]');if(lp){const x=items[+lp.dataset.lp];if(x){if(x.lp)delete x.lp;else x.lp=1;saveSet(st)}return}
     if(up){moveRow(st,+up.dataset.up,+up.dataset.up-1);return}if(dn){moveRow(st,+dn.dataset.dn,+dn.dataset.dn+1);return}if(rm){removeRow(st,+rm.dataset.rm);return}
     const g=e.target.closest('[data-go]');const li=e.target.closest('li');if(!li)return;const it=itemAt(+li.dataset.i);if(g){goLive(it,0);setPreview(it)}else setPreview(it)};
   /* drag to change the order (Alt + ↑/↓ on a row does the same) */
@@ -1358,6 +1413,7 @@ function helpDlg(first){
   <tr><td><kbd>Space</kbd></td><td>${en?'On a video: play or pause':'Sa video: i-play o i-pause'}</td></tr>
   <tr><td><kbd>1</kbd>…<kbd>9</kbd></td><td>${en?'Go to a part of the song (the small number on each slide)':'Pumunta sa bahagi ng kanta (ang maliit na number sa slide)'}</td></tr>
   <tr><td><kbd>−</kbd> <kbd>+</kbd> <kbd>0</kbd></td><td>${en?'Make the slide on the TV smaller, bigger, or normal size (songs). Saved for that slide.':'Paliitin, palakihin, o ibalik sa normal ang slide sa TV (kanta). Naka-save para sa slide na iyon.'}</td></tr>
+  <tr><td>⟳</td><td>${en?'Loop: above the Live slides. The slides change by themselves and start over; lineup rows marked ⟳ loop together.':'Loop: nasa itaas ng Live slides. Kusang nagpapalit ang slides at umuulit; magkakasamang umiikot ang lineup rows na may ⟳.'}</td></tr>
   <tr><td><kbd>B</kbd> <kbd>.</kbd></td><td>${en?'Black screen (press again to show)':'Black screen (pindutin ulit para ipakita)'}</td></tr>
   <tr><td><kbd>H</kbd></td><td>${en?'Hide the words, keep the background':'Itago ang lyrics, iwan ang background'}</td></tr>
   <tr><td><kbd>L</kbd></td><td>${en?'Logo screen':'Logo screen'}</td></tr>
@@ -1402,7 +1458,7 @@ $('#vLoop').onclick=()=>{const sl=liveVideo();if(!sl)return;const x=(P.extras||[
 $('#vVol').oninput=e=>{P.vol=+e.target.value/100;saveP();sendState()};
 $('#bStop').onclick=stopLive;
 $('#bBlack').onclick=()=>setMode('black');$('#bClear').onclick=()=>setMode('clear');$('#bLogo').onclick=()=>setMode('logo');
-$('#szDn').onclick=()=>liveSize(-10);$('#szUp').onclick=()=>liveSize(10);$('#outBtn').onclick=outDlg;$('#outBtn').setAttribute('aria-pressed',!!P.outOn);$('#openTV').onclick=()=>openScreen('tv');$('#phonesBtn').onclick=phonesDlg;$('#openStage').onclick=()=>openScreen('stage');
+$('#loopBtn').onclick=()=>{if(LOOP)loopStop();else loopStart(false)};$('#loopSet').onclick=loopDlg;drawLoop();$('#szDn').onclick=()=>liveSize(-10);$('#szUp').onclick=()=>liveSize(10);$('#outBtn').onclick=outDlg;$('#outBtn').setAttribute('aria-pressed',!!P.outOn);$('#openTV').onclick=()=>openScreen('tv');$('#phonesBtn').onclick=phonesDlg;$('#openStage').onclick=()=>openScreen('stage');
 $('#lookBtn').onclick=lookDlg;
 $('#themeBtn').onclick=()=>{const t=localStorage.getItem('presenter-theme')||'auto';const n=THEMES[(THEMES.indexOf(t)+1)%3];localStorage.setItem('presenter-theme',n);applyTheme();toast($('#themeBtn').title,1800)};$('#helpBtn').onclick=()=>helpDlg();
 $('#stageForm').onsubmit=e=>{e.preventDefault();STAGEMSG=$('#stageMsg').value.trim();sendState()};
