@@ -302,7 +302,7 @@ noConf:'No conflicts. Every person is in one place at a time.',
 unfilled:n=>n===1?'1 empty box.':n+' empty boxes.',unfilledH:'Press Auto-fill. If a box stays empty, no one on that list is free that day: add more names, or choose someone and allow the conflict.',
 date:'Date',noRows:'No dates yet. Press ＋ Dates to add every Sunday, or ＋ One date or event.',noCols:'This schedule has no columns yet. Press Columns.',
 lgAuto:'Auto-fill',lgHand:'set by you',lgRule:'fixed',lgBad:'conflict',lgOk:'conflict allowed',
-pinH:'Set by you: Shuffle will not change it',pinR:'Fixed assignment',
+pinH:'Set by you: Shuffle will not change it',pinR:'Fixed assignment',unlock:'Unlock (let Shuffle change it)',stopRule:'Stop this fixed assignment',stopQ:'Stop this fixed assignment? The names it put on coming dates stay, but are no longer locked.',lockHint:'Or choose another person below for this date only.',unlocked:'Unlocked. Shuffle can change it now.',
 noOne:'No one free',pick:'＋ Choose',
 textOnly:'Text only',
 swapNow:'Tap the box to swap with.',swapDrag:'You can also drag a name to another box.',cancel:'Cancel',
@@ -387,7 +387,7 @@ noConf:'Walang conflict. Iisang lugar lang ang bawat tao sa bawat pagkakataon.',
 unfilled:n=>n+' bakanteng kahon.',unfilledH:'Pindutin ang Auto-fill. Kung bakante pa rin, wala nang libreng tao sa listahang iyon sa araw na iyon: magdagdag ng pangalan, o pumili ng tao at payagan ang conflict.',
 date:'Petsa',noRows:'Wala pang petsa. Pindutin ang ＋ Petsa para idagdag ang bawat Linggo, o ＋ Isang petsa o event.',noCols:'Wala pang column ang schedule na ito. Pindutin ang Columns.',
 lgAuto:'Auto-fill',lgHand:'inilagay mo',lgRule:'fixed',lgBad:'conflict',lgOk:'pinayagang conflict',
-pinH:'Inilagay mo: hindi ito papalitan ng Shuffle',pinR:'Fixed assignment',
+pinH:'Inilagay mo: hindi ito papalitan ng Shuffle',pinR:'Fixed assignment',unlock:'I-unlock (puwede nang palitan ng Shuffle)',stopRule:'Itigil ang fixed assignment na ito',stopQ:'Itigil ang fixed assignment na ito? Mananatili ang pangalang nailagay nito sa darating na petsa, pero hindi na naka-lock.',lockHint:'O pumili ng ibang tao sa ibaba para sa petsang ito lang.',unlocked:'Na-unlock na. Puwede na itong palitan ng Shuffle.',
 noOne:'Walang bakante',pick:'＋ Pumili',
 textOnly:'Text lang',
 swapNow:'I-tap ang kahong ipapalit.',swapDrag:'Puwede ring i-drag ang pangalan papunta sa ibang kahon.',cancel:'Kanselahin',
@@ -513,6 +513,8 @@ function ruleHits(u,d){
   if(u.when==='every'){if(!u.from||d<u.from)return false;const k=dayDiff(u.from,d);return k%(7*(+u.n||1))===0}
   return false;
 }
+function release(u){const s=S(u&&u.sid);if(!s)return;const c=s.cols.find(c=>c.id===u.cid);if(!c)return;s.rows.forEach(r=>{if(r.date<TODAY||r.text)return;(r.cells[c.id]||[]).forEach(e=>{if(e&&e.h==='r'&&norm(e.n)===norm(u.p))e.h='a'})})}
+const ruleFor=(s,r,c,e)=>D.rules.find(u=>u.kind==='must'&&u.sid===s.id&&u.cid===c.id&&norm(u.p)===norm(e.n)&&ruleHits(u,r.date));
 const offOn=(name,d)=>D.rules.some(u=>u.kind==='cant'&&norm(u.p)===norm(name)&&ruleHits(u,d));
 function where(p){return p.c.name+(D.scheds.length>1?' · '+p.s.name:'')+(D.set.win==='week'?' · '+fmtD(p.r.date):'')}
 function probs(p,ix){
@@ -690,6 +692,9 @@ function cellDlg(sid,rid,cid,slot){
     const pr=probs({s,r,c,i:slot,e:curE},ix);
     if(pr.length){b+='<div class="why'+(curE.ok?' ok':'')+'">'+pr.map(x=>x.kind==='cant'?esc(t('whyCant',curE.n)):esc(t('whyBusy',curE.n,where(x.q)))).join('<br>')+'<label class="chk" style="color:var(--ink)"><input type="checkbox" id="allowC" '+(curE.ok?'checked':'')+'><span>'+esc(t('allow'))+'</span></label></div>'}
   }
+  let lockRule=null;
+  if(curE&&curE.n&&curE.h==='h')b+='<div class="why ok" style="color:var(--ink)">📌 '+esc(t('pinH'))+'<div class="acts" style="margin-top:8px"><button type="button" id="cUnlock">🔓 '+esc(t('unlock'))+'</button></div></div>';
+  if(curE&&curE.n&&curE.h==='r'){lockRule=ruleFor(s,r,c,curE);b+='<div class="why ok" style="color:var(--ink)">🔒 '+(lockRule?ruleText(lockRule):esc(t('pinR')))+'<div class="acts" style="margin-top:8px">'+(lockRule?'<button type="button" id="cStop">🔓 '+esc(t('stopRule'))+'</button>':'<button type="button" id="cUnlock">🔓 '+esc(t('unlock'))+'</button>')+'</div><p class="hint">'+esc(t('lockHint'))+'</p></div>'}
   b+='<p class="hint">'+esc(t('moveBox'))+'</p><div class="cands">';
   if(!names.length)b+='<p class="hint">'+esc(t('emptyList'))+'</p>';
   info.forEach(x=>{const isCur=curE&&norm(curE.n)===x.k;b+='<button type="button" class="cand '+x.cls+(isCur?' cur':'')+'" data-n="'+esc(x.n)+'"><span>'+(isCur?'✓ ':'')+esc(x.n)+'</span><small>'+esc(x.st||t('free'))+' · '+esc(t('cntRole',x.cnt))+'</small></button>'});
@@ -704,6 +709,8 @@ function cellDlg(sid,rid,cid,slot){
     const al=$('allowC');if(al)al.onchange=()=>{const k=win(r.date)+'|'+norm(curE.n);change(()=>{(index().get(k)||[]).forEach(p=>{if(al.checked)p.e.ok=true;else delete p.e.ok})});cellDlg(sid,rid,cid,slot)};
     $('cSwap').onclick=()=>{swapSrc={rid,cid,i:slot};dlg.close();render()};
     $('cPick').onclick=()=>{change(()=>{const arr=cellArr(r,c);const was=arr[slot]&&arr[slot].n?[norm(arr[slot].n)]:[];arr[slot]=null;autofill({sid,rowId:rid,avoid:new Map([[rid+'|'+cid,was]])})});dlg.close();toast(t('shuffled'))};
+    if($('cUnlock'))$('cUnlock').onclick=()=>{change(()=>{cellArr(r,c)[slot].h='a'});dlg.close();toast(t('unlocked'))};
+    if($('cStop'))$('cStop').onclick=()=>{if(!confirm(t('stopQ')))return;change(()=>{release(lockRule);D.rules.splice(D.rules.indexOf(lockRule),1)});dlg.close();toast(t('unlocked'))};
     $('cClear').onclick=()=>{change(()=>{cellArr(r,c)[slot]=null});dlg.close()};
   });
 }
@@ -838,7 +845,7 @@ function rRules(){
   h+='<h3 style="margin-top:22px">🌴 '+esc(t('cantT'))+'</h3>'+(cs.length?'<ul class="rules">'+cs.map(u=>'<li data-u="'+u.id+'"><span class="k" aria-hidden="true">🌴</span><p>'+ruleText(u)+'</p><button type="button" data-ed>✎</button><button type="button" class="danger" data-rm aria-label="'+esc(t('del'))+'">✕</button></li>').join('')+'</ul>':'<p class="hint">'+esc(t('noRules'))+'</p>');
   app.innerHTML=h;
   $('adM').onclick=()=>ruleDlg({kind:'must'});$('adC').onclick=()=>ruleDlg({kind:'cant'});
-  app.querySelectorAll('[data-u]').forEach(li=>{const u=D.rules.find(x=>x.id===li.dataset.u);li.querySelector('[data-rm]').onclick=()=>change(()=>D.rules.splice(D.rules.indexOf(u),1));li.querySelector('[data-ed]').onclick=()=>ruleDlg(u)});
+  app.querySelectorAll('[data-u]').forEach(li=>{const u=D.rules.find(x=>x.id===li.dataset.u);li.querySelector('[data-rm]').onclick=()=>change(()=>{release(u);D.rules.splice(D.rules.indexOf(u),1)});li.querySelector('[data-ed]').onclick=()=>ruleDlg(u)});
 }
 function ruleDlg(u0){
   const u=Object.assign({id:'',p:'',sid:cur.sid,cid:'',when:u0.kind==='cant'?'date':'nth',nth:1,wd:0,n:2,date:nextWd(TODAY,0),from:nextWd(TODAY,0),to:'',until:''},u0);
@@ -866,7 +873,7 @@ function ruleDlg(u0){
         if(u.when==='date')keep.date=u.date;if(u.when==='range'){keep.from=u.from;keep.to=u.to&&u.to>=u.from?u.to:u.from}
         if(u.when==='nth'){keep.nth=u.nth;keep.wd=u.wd}if(u.when==='every'){keep.n=u.n;keep.from=u.from}
         if((u.when==='nth'||u.when==='every')&&u.until)keep.until=u.until;
-        change(()=>{const i=D.rules.findIndex(x=>x.id===keep.id);if(i>=0)D.rules[i]=keep;else D.rules.push(keep);autofill({})});
+        change(()=>{const i=D.rules.findIndex(x=>x.id===keep.id);if(i>=0){release(D.rules[i]);D.rules[i]=keep}else D.rules.push(keep);autofill({})});
         dlg.close();toast(t('applyNow'))};
     });
   };
