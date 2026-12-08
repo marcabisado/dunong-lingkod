@@ -28,17 +28,19 @@
     return true;
   }
   function splitNames(text) {
-    return String(text || '').split(/\n|,|;|\/|&|\+|\s+and\s+|\s+at\s+|\s{3,}|\t/i).map(tidy).filter(isName);
+    return String(text || '').replace(/\n\s*([A-Z]\.?)\s*(?=\n|$)/g, ' $1').split(/\n|,|;|\/|&|\+|\s+and\s+|\s+at\s+|\s{3,}|\t/i).map(tidy).filter(isName);
   }
   function roleName(s) {
-    s = tidy(String(s || '').replace(/\(.*?\)/g, ' ').replace(/[:：]\s*$/, ''));
+    s = tidy(String(s || '').replace(/[™®©"”“°*]/g, '').replace(/\(.*?\)/g, ' ').replace(/[:：]\s*$/, ''));
     if (!s) return '';
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
   const headish = s => { s = clean(s).replace(/[:：]$/, ''); return s && words(s) <= 4 && s.length <= 32 && !PERSON.test(s) && (ROLE.test(s) || SKIPH.test(s)); };
   const skipCol = h => { h = clean(h).replace(/[:：]$/, ''); return !h || SKIPH.test(h) || DATEY.test(h) || /^(date|petsa|time|oras)\b/i.test(h); };
 
+  let FREQ = new Map();
   function add(out, role, names) {
+    names.forEach(n => { const k = norm(n); const f = FREQ.get(k) || { n: 0, name: n }; f.n++; FREQ.set(k, f); });
     role = roleName(role); if (!role || !names.length) return;
     const k = norm(role).replace(/s$/, '');
     let g = out.find(o => norm(o.role).replace(/s$/, '') === k);
@@ -91,12 +93,32 @@
     }
   }
 
-  function extract(rows) {
-    const out = [];
+  function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; let p = Array.from({ length: n + 1 }, (_, i) => i);
+    for (let i = 1; i <= m; i++) { const q = [i]; for (let j = 1; j <= n; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[n]; }
+  /* a read picture: drop junk, and fold a rare misreading into the common spelling */
+  function polish(out, freq) {
+    const ok = n => /^[A-ZÑ]/.test(n) && /^[A-Za-zÑñ.'\- ]+$/.test(n) && (n.match(/[A-Za-zÑñ]/g) || []).length >= 3 && !/(.)\1\1/.test(n);
+    const known = new Set(); out.forEach(o => o.names.forEach(n => { if (/^[A-ZÑ]/.test(n)) known.add(norm(n)); }));
+    const unsure = n => { if (!n.startsWith('~?')) return n; n = n.slice(2).trim(); const k = norm(n); return known.has(k) ? n.charAt(0).toUpperCase() + n.slice(1) : known.has('i' + k) ? 'I' + n : known.has(k.replace(/^[l|1]/, 'i')) ? 'I' + n.slice(1) : ''; };
+    const fix = n => { n = n.replace(/^[l|1](?=[a-z]{2})/, 'I').replace(/\.(?=[A-Z][a-z])/g, '. ');
+      if (/^[a-zñ]/.test(n)) { if (known.has('i' + norm(n))) n = 'I' + n; else if (known.has(norm(n))) n = n.charAt(0).toUpperCase() + n.slice(1); } return n; };
+    const f2 = new Map(); out.forEach(o => { o.names = o.names.map(unsure).filter(Boolean).map(n => { const m = fix(n); const a = freq.get(norm(n)), b = f2.get(norm(m)) || { n: 0, name: m }; b.n += a ? a.n : 1; f2.set(norm(m), b); return m; }).filter(ok); }); freq = f2;
+    const rn = k => k.replace(/rn/g, 'm');
+    const all = [...freq.entries()].filter(([k]) => out.some(o => o.names.some(n => norm(n) === k))).sort((a, b) => b[1].n - a[1].n);
+    const map = new Map();
+    for (let i = 0; i < all.length; i++) { const [k, v] = all[i]; if (map.has(k)) continue;
+      for (let j = i + 1; j < all.length; j++) { const [k2, v2] = all[j]; if (map.has(k2) || k2.length < 4) continue;
+        if (v.n >= 3 && v.n >= 2 * v2.n && k2.length >= 4 && k.slice(0, 2) === k2.slice(0, 2) && (lev(k, k2) <= 1 && k2.length >= 5 || lev(k, k2) <= 2 && k.slice(0, 3) === k2.slice(0, 3) && k.length >= 6)) map.set(k2, v.name);
+        else if (k !== k2 && rn(k) === rn(k2)) { if (k.includes('rn')) map.set(k2, v.name); else { map.set(k, v2.name); break; } } } }
+    out.forEach(o => { const seen = new Set(); o.names = o.names.map(n => map.get(norm(n)) || n).filter(n => !seen.has(norm(n)) && seen.add(norm(n))); });
+  }
+  function extract(rows, opt) {
+    const out = []; FREQ = new Map();
     const n = grid(rows, out);
     const doc = rows.some(r => r.table || r.head);
     if (!n) lists(rows, out); else if (doc) lists(rows.filter(r => !r.table), out);
     if (!out.some(o => o.names.length)) grid(rows, out, true);
+    if (opt && opt.ocr) polish(out, FREQ);
     return out.filter(o => o.names.length);
   }
 

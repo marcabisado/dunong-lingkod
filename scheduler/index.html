@@ -860,8 +860,10 @@ let ocrW=null;
 function prepCanvas(src,w,h){const sc=w<1400?Math.min(3,1800/w):1;const c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);
   const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(src,0,0,c.width,c.height);
   const d=g.getImageData(0,0,c.width,c.height),a=d.data;let sum=0;
-  for(let i=0;i<a.length;i+=4){const y=0.3*a[i]+0.59*a[i+1]+0.11*a[i+2];a[i]=a[i+1]=a[i+2]=y;sum+=y}
+  const mx=new Uint8Array(a.length/4);
+  for(let i=0;i<a.length;i+=4){const y=0.3*a[i]+0.59*a[i+1]+0.11*a[i+2];mx[i/4]=Math.max(a[i],a[i+1],a[i+2]);a[i]=a[i+1]=a[i+2]=y;sum+=y}
   if(sum/(a.length/4)<110)for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=255-a[i]}
+  else for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=mx[i/4]<175?a[i]*0.6:255} /* coloured rows become white */
   /* take out table lines: long straight dark runs confuse the reader */
   {const W=c.width,H=c.height,dark=new Uint8Array(W*H),kill=new Uint8Array(W*H);for(let i=0;i<W*H;i++)dark[i]=a[i*4]<150?1:0;
     const mh=Math.max(60,W*0.06),mv=Math.max(60,H*0.06);
@@ -871,9 +873,50 @@ function prepCanvas(src,w,h){const sc=w<1400?Math.min(3,1800/w):1;const c=docume
   g.putImageData(d,0,0);return c}
 async function ocrItems(c){
   if(!ocrW){busy(t('imOcr'));await loadScript('/songs/ocr/tesseract.min.js');
-    ocrW=await Tesseract.createWorker('eng',1,{workerPath:'/songs/ocr/worker.min.js',corePath:'/songs/ocr/',langPath:'/songs/ocr/lang',gzip:true,logger:m=>{if(m.status==='recognizing text')busy(t('imRead',Math.round((m.progress||0)*100)))}});await ocrW.setParameters({tessedit_pageseg_mode:'11'})}
+    ocrW=await Tesseract.createWorker('eng',1,{workerPath:'/songs/ocr/worker.min.js',corePath:'/songs/ocr/',langPath:'/songs/ocr/lang',gzip:true,logger:m=>{if(m.status==='recognizing text')busy(t('imRead',Math.round((m.progress||0)*100)))}});}
+  await ocrW.setParameters({tessedit_pageseg_mode:'11'});
   const {data}=await ocrW.recognize(c);
   return (data.words||[]).filter(x=>x.text&&x.text.trim()&&x.confidence>25).map(x=>({str:x.text,x:x.bbox.x0,y:x.bbox.y0,w:x.bbox.x1-x.bbox.x0,h:x.bbox.y1-x.bbox.y0}))}
+/* a table with drawn lines: find the lines, then read each box by itself (much more accurate than the whole page) */
+function findGrid(src,w,h){
+  const sc=w>2400?2400/w:1,W=Math.round(w*sc),H=Math.round(h*sc);const c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0,W,H);const a=g.getImageData(0,0,W,H).data;const v=new Uint8Array(W*H);
+  const vo=new Uint8Array(W*H);for(let i=0;i<W*H;i++){const r=a[i*4],gg=a[i*4+1],b=a[i*4+2];v[i]=0.3*r+0.59*gg+0.11*b;vo[i]=(r>150&&r-gg>70&&r-b>70)?255:v[i]} /* vo: red spell-check squiggles taken out */
+  const d=2,T=10,rs=new Uint32Array(H),cs=new Uint32Array(W),vr=new Uint8Array(W*H);
+  for(let y=d;y<H-d;y++)for(let x=d;x<W-d;x++){const p=v[y*W+x];if(p<v[(y-d)*W+x]-T&&p<v[(y+d)*W+x]-T)rs[y]++;if(p<v[y*W+x-d]-T&&p<v[y*W+x+d]-T){cs[x]++;vr[y*W+x]=1}}
+  const peaks=(arr,thr)=>{const o=[];for(let i=0;i<arr.length;i++)if(arr[i]>=thr){let j=i;while(j+1<arr.length&&arr[j+1]>=thr)j++;o.push((i+j)>>1);i=j}return o};
+  const hy=peaks(rs,W*0.45),vx=peaks(cs,H*0.25);
+  if(hy.length<3||vx.length<3)return null;
+  return{c,g,v,vo,vr,W,H,hy,vx};
+}
+async function ocrGrid(G){
+  const {v,vo,vr,W,hy,vx}=G;const rows=[];let first=true;
+  const hasV=(x,y0,y1)=>{let n=0;for(let y=y0+2;y<y1-2;y++)if(vr[y*W+x]||vr[y*W+x-1]||vr[y*W+x+1])n++;return n>=(y1-y0-4)*0.8};
+  const jobs=[];
+  for(let r=0;r<hy.length-1;r++){const y0=hy[r],y1=hy[r+1];if(y1-y0<9)continue;const cells=[];
+    for(let k=0;k<vx.length-1;){let span=1;while(k+span<vx.length-1&&!hasV(vx[k+span],y0,y1))span++;
+      const cell={x0:k*100+1,x1:(k+span)*100-1,text:''};cells.push(cell);if(span===1&&vx[k+1]-vx[k]>9)jobs.push({cell,x:vx[k]+3,y:y0+3,w:vx[k+1]-vx[k]-5,h:y1-y0-5});k+=span}
+    rows.push({cells,table:true})}
+  if(!ocrW)await ocrItems(document.createElement('canvas')).catch(()=>{});
+  await ocrW.setParameters({tessedit_pageseg_mode:'6'});
+  const up=W<1700?4:W<2300?3:2;let done=0;
+  for(const j of jobs){done++;if(done%12===0)busy(t('imRead',Math.round(done/jobs.length*100)));
+    if(j.w<6||j.h<6)continue;const px=[];for(let y=j.y;y<j.y+j.h;y++)for(let x=j.x;x<j.x+j.w;x++)px.push(vo[y*W+x]);
+    const s2=px.slice().sort((a,b)=>a-b),bg=s2[Math.floor(s2.length*0.75)],fg=s2[Math.floor(s2.length*0.01)];if(bg-fg<45)continue; /* nothing written */
+    const cc=document.createElement('canvas');cc.width=j.w;cc.height=j.h;const cg=cc.getContext('2d');const id=cg.createImageData(j.w,j.h);
+    for(let i=0;i<px.length;i++){const q=Math.max(0,Math.min(255,(px[i]-fg)/Math.max(1,bg-12-fg)*255));id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=q;id.data[i*4+3]=255}
+    cg.putImageData(id,0,0);const big=document.createElement('canvas');big.width=j.w*up+40;big.height=j.h*up+40;const bgx=big.getContext('2d');bgx.fillStyle='#fff';bgx.fillRect(0,0,big.width,big.height);bgx.imageSmoothingQuality='high';bgx.drawImage(cc,20,20,j.w*up,j.h*up);
+    let {data}=await ocrW.recognize(big);
+    if(!String(data.text||'').trim()){await ocrW.setParameters({tessedit_pageseg_mode:'13'});data=(await ocrW.recognize(big)).data;data={confidence:13,text:String(data.text||'').trim().split('\n').map(x=>x.trim()?'~?'+x.trim():'').join('\n')};await ocrW.setParameters({tessedit_pageseg_mode:'6'})}
+    j.cell.raw=[String(data.text||'').trim(),Math.round(data.confidence)];if(data.confidence>12)j.cell.text=String(data.text||'').trim()}
+  rows.forEach(r=>{if(first&&r.cells.filter(c=>c.text.trim()).length>=2){r.first=true;first=false}});
+  return rows;
+}
+async function pictureRows(src,w,h){
+  const G=findGrid(src,w,h);
+  if(G){busy(t('imOcr'));const rows=await ocrGrid(G);if(rows.some(r=>r.first))return rows}
+  return window.TakdaImport.rowsFromItems(await ocrItems(prepCanvas(src,w,h)));
+}
 async function fileRows(f){
   const I=window.TakdaImport,name=(f.name||'').toLowerCase();
   if(/\.docx$/.test(name)){await loadScript('/sermon-slides/lib/jszip.min.js');const z=await JSZip.loadAsync(await f.arrayBuffer());const d=z.file('word/document.xml');if(!d)throw new Error('docx');return I.rowsFromDocx(new DOMParser().parseFromString(await d.async('string'),'application/xml'))}
@@ -882,19 +925,19 @@ async function fileRows(f){
     const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let rows=[];
     for(let i=1;i<=Math.min(doc.numPages,12);i++){const pg=await doc.getPage(i);const vp=pg.getViewport({scale:1});const tc=await pg.getTextContent();
       let items=tc.items.filter(x=>x.str&&x.str.trim()).map(x=>{const h=x.height||Math.abs(x.transform[3])||10;return{str:x.str,x:x.transform[4],y:vp.height-x.transform[5]-h,w:x.width,h}});
-      if(!items.length&&i<=5){const v2=pg.getViewport({scale:2.2});const cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;items=await ocrItems(prepCanvas(cv,cv.width,cv.height))}
+      if(!items.length&&i<=5){const v2=pg.getViewport({scale:2.2});const cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;rows=rows.concat(await pictureRows(cv,cv.width,cv.height));fileRows.ocr=true;continue}
       rows=rows.concat(I.rowsFromItems(items))}
     return rows}
   if(/\.csv$/.test(name))return I.rowsFromCsv(await f.text());
   if(/\.txt$/.test(name)||f.type==='text/plain')return I.rowsFromText(await f.text());
   if(/\.doc$/.test(name))throw new Error('doc');
-  if((f.type||'').startsWith('image/')||/\.(png|jpe?g|webp|bmp|gif)$/.test(name)){const bmp=await createImageBitmap(f);return I.rowsFromItems(await ocrItems(prepCanvas(bmp,bmp.width,bmp.height)))}
+  if((f.type||'').startsWith('image/')||/\.(png|jpe?g|webp|bmp|gif)$/.test(name)){const bmp=await createImageBitmap(f);fileRows.ocr=true;return pictureRows(bmp,bmp.width,bmp.height)}
   throw new Error('type');
 }
 async function importFiles(files){
   const found=[];busy(t('imWork'));
   for(const f of files){
-    try{const got=window.TakdaImport.extract(await fileRows(f));
+    try{fileRows.ocr=false;const rws=await fileRows(f);window.TakdaLast=rws;const got=window.TakdaImport.extract(rws,{ocr:fileRows.ocr});
       got.forEach(g=>{const k=norm(g.role).replace(/s$/,'');let o=found.find(x=>norm(x.role).replace(/s$/,'')===k);if(!o){o={role:g.role,names:[]};found.push(o)}g.names.forEach(n=>{if(!o.names.some(x=>norm(x)===norm(n)))o.names.push(n)})})}
     catch(e){toast(t(e.message==='doc'?'imDoc':e.message==='type'?'imType':'imErr'));if(files.length===1)return}
   }
