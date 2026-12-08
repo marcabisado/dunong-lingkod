@@ -14,7 +14,7 @@
 <meta property="og:description" content="Lists of speakers, worship leaders, emcees and musicians, every Sunday filled in one click, and a warning when someone is scheduled twice. Free, no sign-up.">
 <meta property="og:url" content="https://agapay.dunong.org/scheduler/">
 <meta property="og:image" content="https://agapay.dunong.org/scheduler/og.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Takda: Worship Team Schedule","alternateName":"Takda","url":"https://agapay.dunong.org/scheduler/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free worship team and church volunteer schedule maker, no sign-up: lists of speakers, worship leaders, emcees and musicians, every Sunday or custom dates filled automatically, special events, fixed assignments and days off, and a warning when a person is scheduled twice on the same day or week.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to sign up or make an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up, no account and no password to remember. Your lists and schedules are saved on the phone or computer you use. Save a backup file to move them to another device."}},{"@type":"Question","name":"How does it stop a person from being scheduled twice?","acceptedAnswer":{"@type":"Answer","text":"Every schedule is checked against every other schedule. If the same name is on the same day (or the same week, if you choose that), the name turns red with a warning. Auto-fill never makes a double booking, and the pastor can still allow one when it is on purpose."}},{"@type":"Question","name":"Can I put a special event like a Christmas Party on the schedule?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a date with your own text, such as Christmas Party or Church Anniversary, and tick Text only so no one is assigned on that row."}},{"@type":"Question","name":"Can a pastor always preach on the first Sunday?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a fixed assignment: the person, the schedule, the role, and when, such as every 1st Sunday of the month, every 2 weeks, or one date. Days off work the same way."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no ads, no watermark."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Agapay","item":"https://agapay.dunong.org/"},{"@type":"ListItem","position":2,"name":"Takda","item":"https://agapay.dunong.org/scheduler/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Takda: Worship Team Schedule","alternateName":"Takda","url":"https://agapay.dunong.org/scheduler/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free worship team and church volunteer schedule maker, no sign-up: lists of speakers, worship leaders, emcees and musicians, every Sunday or custom dates filled automatically, special events, fixed assignments and days off, and a warning when a person is scheduled twice on the same day or week.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to sign up or make an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up, no account and no password to remember. Your lists and schedules are saved on the phone or computer you use. Save a backup file to move them to another device."}},{"@type":"Question","name":"How does it stop a person from being scheduled twice?","acceptedAnswer":{"@type":"Answer","text":"Every schedule is checked against every other schedule. If the same name is on the same day (or the same week, if you choose that), the name turns red with a warning. Takda never makes a double booking by itself, and the pastor can still allow one when it is on purpose."}},{"@type":"Question","name":"Can I put a special event like a Christmas Party on the schedule?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a date with your own text, such as Christmas Party or Church Anniversary, and tick Text only so no one is assigned on that row."}},{"@type":"Question","name":"Can a pastor always preach on the first Sunday?","acceptedAnswer":{"@type":"Answer","text":"Yes. In More options, add a fixed assignment: the person, the schedule, the role, and when, such as every 1st Sunday of the month, every 2 weeks, or one date. Days off work the same way."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no ads, no watermark."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dunong Agapay","item":"https://agapay.dunong.org/"},{"@type":"ListItem","position":2,"name":"Takda","item":"https://agapay.dunong.org/scheduler/"}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
 <style>
@@ -104,6 +104,7 @@ td.txt span{font-weight:500;color:var(--soft);font-size:14px;margin-left:8px}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px}
+.mcard{display:block;text-align:left;min-height:0;font-weight:400;cursor:pointer}.card.big textarea{min-height:190px}.rolehd{display:flex;gap:6px;align-items:center}.rolehd input{font-weight:700}.rolehd select{width:auto;flex:none}.rolehd button{flex:none;min-height:44px;padding:0 12px}.go{font-size:18px;min-height:54px;padding:10px 26px}
 .card h3{margin:0 0 6px;font-size:18px;display:flex;gap:8px;align-items:center}
 .card .cnt{font-size:13px;color:var(--soft);font-weight:500}
 .card textarea{min-height:170px}
@@ -186,11 +187,10 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 </header>
 
 <nav class="views" role="tablist" aria-label="Sections">
-  <button type="button" role="tab" data-v="sched" data-t="vSched">Schedule</button>
-  <button type="button" role="tab" data-v="people" data-t="vPeople">People</button>
-  <button type="button" role="tab" data-v="rules" data-t="vRules">Fixed and days off</button>
-  <button type="button" role="tab" data-v="mine" data-t="vMine">My schedules</button>
-  <button type="button" role="tab" data-v="share" data-t="vShare">Print and share</button>
+  <button type="button" role="tab" data-v="people" data-t="vPeople">1. Names</button>
+  <button type="button" role="tab" data-v="sched" data-t="vSched">2. Schedule</button>
+  <button type="button" role="tab" data-v="share" data-t="vShare">3. Print and share</button>
+  <button type="button" role="tab" data-v="more" data-t="vMore">More options</button>
 </nav>
 <main class="app" id="app" aria-live="off"></main>
 
@@ -204,15 +204,13 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
       <p>Many small churches make the worship team schedule by hand every month. A name slips into two places on the same Sunday, the same person ends up leading three weeks in a row, and the copy in the group chat is already old. Takda keeps every list in one place, fills every Sunday fairly in one click, and checks all your schedules against each other, such as the Main Church and the Outreach, so one person is not booked twice.</p>
       <h3>How to make the schedule</h3>
       <ol>
-        <li>In <b>People</b>, make your lists: speakers, worship leaders, emcees, singers, keyboard, guitar, drums. One name per line. One person can be on many lists.</li>
-        <li>In <b>Schedule</b>, set the columns of each schedule and add the dates: every Sunday, every 2 weeks, every 1st Sunday, or one date at a time.</li>
-        <li>Add special events like a Christmas Party as a text-only row, with no one assigned.</li>
-        <li>In <b>Fixed and days off</b>, put a person on a certain date or every few weeks, and mark the days someone cannot serve.</li>
-        <li>Press <b>Auto-fill</b>. Then tap any box to change a person, swap two people, or shuffle a date.</li>
-        <li>In <b>Print and share</b>, print it for the bulletin board, download a picture for Messenger, or copy it as text.</li>
+        <li><b>Names</b>: type the names under each role, such as Speaker, Worship leader and Emcee. One name per line.</li>
+        <li>Press <b>Make the schedule</b>. The next 3 months of Sundays are filled for you. Tap any name to change it, or press Shuffle.</li>
+        <li><b>Print and share</b>: print it, or send a picture or text to the group chat.</li>
       </ol>
+      <p>Need more? Add an event like a Christmas Party with ＋ Event. Fixed assignments, days off, partners and a second schedule such as Outreach are under More options.</p>
       <h3>Fair for everyone</h3>
-      <p>Auto-fill counts how many times each person has served and picks the ones who served the least, and it tries not to put the same person on two weeks in a row. A name set by hand or by a fixed assignment is never moved by Shuffle.</p>
+      <p>Takda counts how many times each person has served and picks the ones who served the least, and it tries not to put the same person on two weeks in a row. A name set by hand or by a fixed assignment is never moved by Shuffle.</p>
       <p>Read the guides: <a href="/guides/en/worship-team-schedule/">How to make a worship team schedule</a> and <a href="/guides/en/volunteer-burnout/">How to keep volunteers from burning out</a>.</p>
     </div>
     <div>
@@ -220,13 +218,13 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
       <h3>Do I need to sign up?</h3>
       <p>No. There is no sign-up, no account and no password to remember. Your lists and schedules are saved on the phone or computer you use. Save a backup file to move them to another device or give a copy to a co-worker.</p>
       <h3>What counts as a conflict?</h3>
-      <p>The same name twice on the same day, across all your schedules, or on a day the person marked as off. You can change it to the same week in Print and share › Settings. A conflict turns the name red. If it is on purpose, for example the worship leader also plays guitar, tap the name and choose Allow.</p>
+      <p>The same name twice on the same day, across all your schedules, or on a day the person marked as off. You can change it to the same week in More options › Settings. A conflict turns the name red. If it is on purpose, for example the worship leader also plays guitar, tap the name and choose Allow.</p>
       <h3>Can I add a Christmas Party or other event?</h3>
-      <p>Yes. Choose Add one date, type the name of the event, and tick Text only. The row shows your text across the whole schedule.</p>
+      <p>Yes. Press ＋ Event, type the name of the event, and tick Text only. The row shows your text across the whole schedule.</p>
       <h3>Can a pastor always preach on the first Sunday?</h3>
       <p>Yes. Add a fixed assignment: every 1st Sunday of the month, every 2 weeks, every week or one date.</p>
       <h3>Can two people always serve together?</h3>
-      <p>Yes. In People › Partners, tick the people who serve together, such as a couple or two backups. Auto-fill puts them on the same date when they are both free.</p>
+      <p>Yes. In More options › Partners, tick the people who serve together, such as a couple or two backups. Takda puts them on the same date when they are both free.</p>
       <h3>Is it free?</h3>
       <p>Yes. No sign-up, no ads, no watermark.</p>
     </div>
@@ -240,15 +238,13 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
       <p>Sa maraming maliit na church, mano-mano ginagawa ang schedule ng worship team bawat buwan. May pangalang napupunta sa dalawang lugar sa iisang Linggo, may nag-lead nang tatlong linggo nang sunod-sunod, at luma na agad ang kopya sa group chat. Nasa iisang lugar sa Takda ang lahat ng listahan, napupuno nito nang patas ang bawat Linggo sa isang click, at sinusuri nito ang lahat ng schedule ninyo, gaya ng Main Church at Outreach, para walang taong madoble.</p>
       <h3>Paano gumawa ng schedule</h3>
       <ol>
-        <li>Sa <b>Mga tao</b>, gawin ang listahan: speakers, worship leaders, emcees, singers, keyboard, guitar, drums. Isang pangalan bawat linya. Puwedeng nasa maraming listahan ang iisang tao.</li>
-        <li>Sa <b>Schedule</b>, ayusin ang columns ng bawat schedule at idagdag ang petsa: bawat Linggo, bawat 2 linggo, bawat unang Linggo, o isa-isang petsa.</li>
-        <li>Idagdag ang special events gaya ng Christmas Party bilang text lang, walang naka-assign.</li>
-        <li>Sa <b>Fixed at day off</b>, ilagay ang isang tao sa isang petsa o bawat ilang linggo, at markahan ang araw na hindi siya puwede.</li>
-        <li>Pindutin ang <b>Auto-fill</b>. Pagkatapos, i-tap ang kahit anong kahon para palitan ang tao, pagpalitin ang dalawa, o i-shuffle ang isang petsa.</li>
-        <li>Sa <b>Print at share</b>, i-print para sa bulletin board, mag-download ng picture para sa Messenger, o kopyahin bilang text.</li>
+        <li><b>Mga pangalan</b>: i-type ang mga pangalan sa ilalim ng bawat gawain, gaya ng Speaker, Worship leader at Emcee. Isang pangalan bawat linya.</li>
+        <li>Pindutin ang <b>Gawin ang schedule</b>. Mapupuno na ang susunod na 3 buwan ng Linggo. I-tap ang kahit anong pangalan para palitan, o pindutin ang Shuffle.</li>
+        <li><b>Print at share</b>: i-print, o magpadala ng picture o text sa group chat.</li>
       </ol>
+      <p>May kailangan pa? Magdagdag ng event gaya ng Christmas Party gamit ang ＋ Event. Nasa Iba pang options ang fixed assignments, day off, partners at pangalawang schedule gaya ng Outreach.</p>
       <h3>Patas para sa lahat</h3>
-      <p>Binibilang ng Auto-fill kung ilang beses nang naglingkod ang bawat tao at inuuna ang pinakakaunti, at sinisikap nitong hindi ilagay ang iisang tao sa dalawang magkasunod na linggo. Hindi ginagalaw ng Shuffle ang pangalang inilagay mo mismo o galing sa fixed assignment.</p>
+      <p>Binibilang ng Takda kung ilang beses nang naglingkod ang bawat tao at inuuna ang pinakakaunti, at sinisikap nitong hindi ilagay ang iisang tao sa dalawang magkasunod na linggo. Hindi ginagalaw ng Shuffle ang pangalang inilagay mo mismo o galing sa fixed assignment.</p>
       <p>Basahin ang mga gabay: <a href="/guides/worship-team-schedule/">Paano gumawa ng worship team schedule</a> at <a href="/guides/volunteer-burnout/">Paano iiwas sa burnout ang volunteers</a>.</p>
     </div>
     <div>
@@ -256,13 +252,13 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
       <h3>Kailangan bang mag-sign up?</h3>
       <p>Hindi. Walang sign-up, walang account at walang password na kailangang tandaan. Naka-save ang listahan at schedule sa phone o computer na gamit mo. Mag-save ng backup file para mailipat sa ibang device o mabigyan ng kopya ang kasama mo.</p>
       <h3>Ano ang itinuturing na conflict?</h3>
-      <p>Iisang pangalan na dalawang beses sa iisang araw, sa lahat ng schedule ninyo, o sa araw na naka-day off siya. Puwede itong gawing iisang linggo sa Print at share › Settings. Nagiging pula ang pangalan kapag may conflict. Kung sinadya, halimbawa ang worship leader ay siya ring gitarista, i-tap ang pangalan at piliin ang Payagan.</p>
+      <p>Iisang pangalan na dalawang beses sa iisang araw, sa lahat ng schedule ninyo, o sa araw na naka-day off siya. Puwede itong gawing iisang linggo sa Iba pang options › Settings. Nagiging pula ang pangalan kapag may conflict. Kung sinadya, halimbawa ang worship leader ay siya ring gitarista, i-tap ang pangalan at piliin ang Payagan.</p>
       <h3>Puwede bang maglagay ng Christmas Party o ibang event?</h3>
-      <p>Oo. Piliin ang Magdagdag ng isang petsa, i-type ang pangalan ng event, at i-tsek ang Text lang. Lalabas ang text mo sa buong hilera ng schedule.</p>
+      <p>Oo. Pindutin ang ＋ Event, i-type ang pangalan ng event, at i-tsek ang Text lang. Lalabas ang text mo sa buong hilera ng schedule.</p>
       <h3>Puwede bang laging pastor ang magpreach tuwing unang Linggo?</h3>
-      <p>Oo. Magdagdag ng fixed assignment: bawat unang Linggo ng buwan, bawat 2 linggo, bawat linggo o isang petsa.</p>
+      <p>Oo. Sa Iba pang options, magdagdag ng fixed assignment: bawat unang Linggo ng buwan, bawat 2 linggo, bawat linggo o isang petsa.</p>
       <h3>Puwede bang laging magkasama ang dalawang tao?</h3>
-      <p>Oo. Sa Mga tao › Partners, i-tsek ang mga taong magkasamang maglilingkod, gaya ng mag-asawa o dalawang backup. Ilalagay sila ng Auto-fill sa iisang petsa kapag pareho silang bakante.</p>
+      <p>Oo. Sa Iba pang options › Partners, i-tsek ang mga taong magkasamang maglilingkod, gaya ng mag-asawa o dalawang backup. Ilalagay sila ng Takda sa iisang petsa kapag pareho silang bakante.</p>
       <h3>Libre ba ito?</h3>
       <p>Oo. Walang sign-up, walang ads, walang watermark.</p>
     </div>
@@ -294,18 +290,18 @@ const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
 const TX={en:{
 h1:'Takda: Worship Team Schedule',intro:'Make the worship team schedule for every Sunday and event in one click, with a warning when a name is scheduled twice.',
 ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
-vSched:'Schedule',vPeople:'People',vRules:'Fixed and days off',vMine:'My schedules',vShare:'Print and share',
+vSched:'2. Schedule',vPeople:'1. Names',vMore:'More options',namesH:'Who serves?',namesP:'Type the names under each role, one per line. A person can be under many roles. Then press Make the schedule.',namesPh:'One name per line',roleName:'Role',perDate:n=>n+' each date',addRole:'＋ Add a role',roleQ:'Name of the role (e.g. Keyboard, Usher)',make:'Make the schedule ›',trySample:'Try it with sample names',madeN:'Done. Tap any name to change it.',fillB:'Fill',mMine:'My schedules',mMineP:'See only one person’s dates.',mRules:'Fixed assignments and days off',mRulesP:'Someone always serves on a date, or cannot serve on a date.',mTeam:'Partners and people',mTeamP:'People who serve together, how often each one serves, fix a spelling.',mSched:'Another schedule',mSchedP:'For example Outreach or Youth Service. Checked against the others.',mSet:'Settings and backup',mSetP:'Same day or same week, move to another device, start over.',vRules:'Fixed and days off',vMine:'My schedules',vShare:'3. Print and share',
 quickT:'Quick start',quickHide:'Hide',
 q1:'<b>People</b>: type your lists, one name per line.',q2:'<b>Columns</b>: choose which list fills each column.',q3:'<b>＋ Dates</b>: every Sunday, every 2 weeks, or one date or event.',q4:'<b>Auto-fill</b>, then tap any box to change, swap or shuffle.',
 sample:'These are sample names. Change them in People, or <button type="button" class="btn" data-act="fresh">start with empty lists</button>.',
-autofill:'Auto-fill',autofillT:'Fill the empty boxes from today on',needDates:'Add the dates first: choose the day and how often.',needNames:'Type the names in People first, one per line.',allFull:'Every box is already filled. Press Shuffle to pick again.',shuffle:'Shuffle',shuffleT:'Pick again for every box Auto-fill made (names you set stay)',
-addDates:'＋ Dates',addOne:'＋ One date or event',cols:'Columns',undo:'Undo',redo:'Redo',hidePast:'Hide past dates',
+autofill:'Auto-fill',autofillT:'Fill the empty boxes from today on',needDates:'Add the dates first: choose the day and how often.',needNames:'Type the names first, in 1. Names.',allFull:'Every box is already filled.',shuffle:'Shuffle',shuffleT:'Pick again (names you set stay)',
+addDates:'＋ Dates',addOne:'＋ Event',cols:'Edit this schedule',undo:'Undo',redo:'Redo',hidePast:'Hide past dates',
 newSched:'＋ Schedule',
-conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Fix with Auto-fill',showFirst:'Show',
+conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Fix it for me',showFirst:'Show',
 noConf:'No conflicts. Every person is in one place at a time.',
-unfilled:n=>n===1?'1 empty box.':n+' empty boxes.',unfilledH:'Press Auto-fill. If a box stays empty, no one on that list is free that day: add more names, or choose someone and allow the conflict.',
-date:'Date',noRows:'No dates yet. Press ＋ Dates to add every Sunday, or ＋ One date or event.',noCols:'This schedule has no columns yet. Press Columns.',
-lgAuto:'Auto-fill',lgHand:'set by you',lgRule:'fixed',lgBad:'conflict',lgOk:'conflict allowed',
+unfilled:n=>n===1?'1 empty box.':n+' empty boxes.',unfilledH:'Still empty after Fill? No one in that role is free that day. Add names or tap the box.',
+date:'Date',noRows:'No dates yet. Press ＋ Dates.',noCols:'This schedule has no columns yet. Press Columns.',
+lgAuto:'picked for you',lgHand:'set by you',lgRule:'fixed',lgBad:'conflict',lgOk:'conflict allowed',
 pinH:'Set by you: Shuffle will not change it',pinR:'Fixed assignment',unlock:'Unlock (let Shuffle change it)',stopRule:'Stop this fixed assignment',stopQ:'Stop this fixed assignment? The names it put on coming dates stay, but are no longer locked.',lockHint:'Or choose another person below for this date only.',unlocked:'Unlocked. Shuffle can change it now.',
 noOne:'No one free',pick:'＋ Choose',
 textOnly:'Text only',
@@ -351,7 +347,7 @@ mustT:'Fixed assignment',cantT:'Day off',person:'Person',sched:'Schedule',col:'C
 wDate:'On one date',wNth:'Every month',wEvery:'Every few weeks',wRange:'From one date to another',
 nth:'Which',n1:'1st',n2:'2nd',n3:'3rd',n4:'4th',n5:'5th',nl:'Last',
 every:'Every',wk:n=>n===1?'week':n+' weeks',startOn:'Starting on',until:'Until (optional)',to:'To',
-applyNow:'Saved. Press Auto-fill to put fixed assignments on the schedule.',
+applyNow:'Saved and put on the schedule.',
 ruleMust:(p,c,s,w)=>'<b>'+p+'</b> is <b>'+c+'</b> in '+s+' '+w,
 ruleCant:(p,w)=>'<b>'+p+'</b> is off '+w,
 wsDate:d=>'on '+d,wsNth:(n,d)=>'every '+n+' '+d+' of the month',wsEvery:(n,d,f)=>(n===1?'every '+d:'every '+n+' weeks on '+d)+' from '+f,wsRange:(a,b)=>'from '+a+' to '+b,wsUntil:d=>', until '+d,
@@ -379,18 +375,18 @@ lastServed:'Last served',never:'not yet',
 },tl:{
 h1:'Takda: Schedule ng Worship Team',intro:'Gawin ang schedule ng worship team para sa bawat Linggo at event sa isang click, may babala kapag nadoble ang pangalan.',
 ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na tatandaan',
-vSched:'Schedule',vPeople:'Mga tao',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'Print at share',
+vSched:'2. Schedule',vPeople:'1. Mga pangalan',vMore:'Iba pang options',namesH:'Sino ang maglilingkod?',namesP:'I-type ang mga pangalan sa ilalim ng bawat gawain, isa bawat linya. Puwedeng nasa maraming gawain ang iisang tao. Pagkatapos, pindutin ang Gawin ang schedule.',namesPh:'Isang pangalan bawat linya',roleName:'Gawain',perDate:n=>n+' bawat petsa',addRole:'＋ Magdagdag ng gawain',roleQ:'Pangalan ng gawain (hal. Keyboard, Usher)',make:'Gawin ang schedule ›',trySample:'Subukan gamit ang halimbawang pangalan',madeN:'Tapos na. I-tap ang pangalan para palitan.',fillB:'Punuin',mMine:'Mga schedule ko',mMineP:'Tingnan ang petsa ng iisang tao lang.',mRules:'Fixed assignments at day off',mRulesP:'May taong laging naglilingkod sa isang petsa, o hindi puwede sa isang petsa.',mTeam:'Partners at mga tao',mTeamP:'Mga magkasamang naglilingkod, gaano kadalas ang bawat isa, ayusin ang spelling.',mSched:'Isa pang schedule',mSchedP:'Halimbawa Outreach o Youth Service. Sinusuri kasama ng iba.',mSet:'Settings at backup',mSetP:'Iisang araw o iisang linggo, ilipat sa ibang device, magsimula ulit.',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'3. Print at share',
 quickT:'Paano magsimula',quickHide:'Itago',
 q1:'<b>Mga tao</b>: i-type ang listahan, isang pangalan bawat linya.',q2:'<b>Columns</b>: piliin kung aling listahan ang pupuno sa bawat column.',q3:'<b>＋ Petsa</b>: bawat Linggo, bawat 2 linggo, o isang petsa o event.',q4:'<b>Auto-fill</b>, tapos i-tap ang kahit anong kahon para palitan, pagpalitin o i-shuffle.',
 sample:'Halimbawang pangalan lang ito. Palitan sa Mga tao, o <button type="button" class="btn" data-act="fresh">magsimula sa walang laman</button>.',
-autofill:'Auto-fill',autofillT:'Punuin ang bakanteng kahon mula ngayon',needDates:'Idagdag muna ang petsa: piliin ang araw at kung gaano kadalas.',needNames:'I-type muna ang mga pangalan sa Mga tao, isa bawat linya.',allFull:'Puno na ang lahat ng kahon. Pindutin ang Shuffle para pumili ulit.',shuffle:'Shuffle',shuffleT:'Pumili ulit para sa bawat kahong pinuno ng Auto-fill (hindi gagalawin ang inilagay mo)',
-addDates:'＋ Petsa',addOne:'＋ Isang petsa o event',cols:'Columns',undo:'Undo',redo:'Redo',hidePast:'Itago ang nakaraang petsa',
+autofill:'Auto-fill',autofillT:'Punuin ang bakanteng kahon mula ngayon',needDates:'Idagdag muna ang petsa: piliin ang araw at kung gaano kadalas.',needNames:'I-type muna ang mga pangalan, sa 1. Mga pangalan.',allFull:'Puno na ang lahat ng kahon. Pindutin ang Shuffle para pumili ulit.',shuffle:'Shuffle',shuffleT:'Pumili ulit para sa bawat kahong pinuno ng Auto-fill (hindi gagalawin ang inilagay mo)',
+addDates:'＋ Petsa',addOne:'＋ Event',cols:'I-edit ang schedule na ito',undo:'Undo',redo:'Redo',hidePast:'Itago ang nakaraang petsa',
 newSched:'＋ Schedule',
-conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Ayusin gamit ang Auto-fill',showFirst:'Ipakita',
+conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Ayusin para sa akin',showFirst:'Ipakita',
 noConf:'Walang conflict. Iisang lugar lang ang bawat tao sa bawat pagkakataon.',
-unfilled:n=>n+' bakanteng kahon.',unfilledH:'Pindutin ang Auto-fill. Kung bakante pa rin, wala nang libreng tao sa listahang iyon sa araw na iyon: magdagdag ng pangalan, o pumili ng tao at payagan ang conflict.',
-date:'Petsa',noRows:'Wala pang petsa. Pindutin ang ＋ Petsa para idagdag ang bawat Linggo, o ＋ Isang petsa o event.',noCols:'Wala pang column ang schedule na ito. Pindutin ang Columns.',
-lgAuto:'Auto-fill',lgHand:'inilagay mo',lgRule:'fixed',lgBad:'conflict',lgOk:'pinayagang conflict',
+unfilled:n=>n+' bakanteng kahon.',unfilledH:'Bakante pa rin pagkatapos punuin? Walang libre sa gawaing iyon sa araw na iyon. Magdagdag ng pangalan o i-tap ang kahon.',
+date:'Petsa',noRows:'Wala pang petsa. Pindutin ang ＋ Petsa.',noCols:'Wala pang column ang schedule na ito. Pindutin ang Columns.',
+lgAuto:'pinili para sa iyo',lgHand:'inilagay mo',lgRule:'fixed',lgBad:'conflict',lgOk:'pinayagang conflict',
 pinH:'Inilagay mo: hindi ito papalitan ng Shuffle',pinR:'Fixed assignment',unlock:'I-unlock (puwede nang palitan ng Shuffle)',stopRule:'Itigil ang fixed assignment na ito',stopQ:'Itigil ang fixed assignment na ito? Mananatili ang pangalang nailagay nito sa darating na petsa, pero hindi na naka-lock.',lockHint:'O pumili ng ibang tao sa ibaba para sa petsang ito lang.',unlocked:'Na-unlock na. Puwede na itong palitan ng Shuffle.',
 noOne:'Walang bakante',pick:'＋ Pumili',
 textOnly:'Text lang',
@@ -430,7 +426,7 @@ mustT:'Fixed assignment',cantT:'Day off',person:'Tao',sched:'Schedule',col:'Colu
 wDate:'Isang petsa',wNth:'Bawat buwan',wEvery:'Bawat ilang linggo',wRange:'Mula isang petsa hanggang isa pa',
 nth:'Alin',n1:'Una',n2:'Ikalawa',n3:'Ikatlo',n4:'Ikaapat',n5:'Ikalima',nl:'Huli',
 every:'Bawat',wk:n=>n+' linggo',startOn:'Simula sa',until:'Hanggang (puwedeng wala)',to:'Hanggang',
-applyNow:'Na-save. Pindutin ang Auto-fill para mailagay sa schedule ang fixed assignments.',
+applyNow:'Na-save at nailagay na sa schedule.',
 ruleMust:(p,c,s,w)=>'<b>'+p+'</b> ang <b>'+c+'</b> sa '+s+' '+w,
 ruleCant:(p,w)=>'Naka-day off si <b>'+p+'</b> '+w,
 wsDate:d=>'sa '+d,wsNth:(n,d)=>'tuwing '+n.toLowerCase()+'ng '+d+' ng buwan',wsEvery:(n,d,f)=>(n===1?'tuwing '+d:'bawat '+n+' linggo tuwing '+d)+' simula '+f,wsRange:(a,b)=>'mula '+a+' hanggang '+b,wsUntil:d=>', hanggang '+d,
@@ -462,9 +458,9 @@ const wdName=(w,long)=>{const d=new Date(2026,0,4+w);try{return new Intl.DateTim
 /* ---------- data ---------- */
 function sample(){
   const li=(name,arr)=>({id:uid(),name,names:arr});
-  const SP=li('Speakers',['Ptr. Ramon Cruz','Ptr. Ana Lopez','Bro. Mark Santos','Bro. Paolo Reyes']);
-  const WL=li('Worship leaders',['Sis. Joy Reyes','Bro. Ben Garcia','Sis. Grace Tan','Bro. Mark Santos','Bro. Jon Aquino']);
-  const EM=li('Emcees',['Sis. Liza Mendoza','Bro. Carlo Villanueva','Sis. Bea Ramos','Sis. Grace Tan']);
+  const SP=li('Speaker',['Ptr. Ramon Cruz','Ptr. Ana Lopez','Bro. Mark Santos','Bro. Paolo Reyes']);
+  const WL=li('Worship leader',['Sis. Joy Reyes','Bro. Ben Garcia','Sis. Grace Tan','Bro. Mark Santos','Bro. Jon Aquino']);
+  const EM=li('Emcee',['Sis. Liza Mendoza','Bro. Carlo Villanueva','Sis. Bea Ramos','Sis. Grace Tan']);
   const SG=li('Singers',['Sis. Joy Reyes','Sis. Grace Tan','Sis. Bea Ramos','Sis. Mae Flores','Bro. Jon Aquino','Sis. Liza Mendoza']);
   const KB=li('Keyboard',['Bro. Ben Garcia','Sis. Mae Flores','Bro. Daniel Cruz']);
   const GT=li('Guitar',['Bro. Jon Aquino','Bro. Paolo Reyes','Bro. Daniel Cruz','Bro. Nico Bautista']);
@@ -480,16 +476,18 @@ function sample(){
   D.rules.push({id:uid(),kind:'cant',p:'Sis. Mae Flores',when:'date',date:addDays(s,7)});
   return D;
 }
-function blank(){return{v:1,groups:[],lists:[{id:uid(),name:'Speakers',names:[]},{id:uid(),name:'Worship leaders',names:[]},{id:uid(),name:'Emcees',names:[]}],scheds:[],rules:[],set:{win:'day',rest:true,title:''}}}
+function blank(){return{v:1,groups:[],lists:[{id:uid(),name:'Speaker',names:[]},{id:uid(),name:'Worship leader',names:[]},{id:uid(),name:'Emcee',names:[]}],scheds:[],rules:[],set:{win:'day',rest:true,title:''}}}
+function sundays(s,n){let d=nextWd(TODAY,0);for(let i=0;i<n;i++){if(!s.rows.some(r=>r.date===d&&!r.text))s.rows.push(newRow(d,lastTime(s)||'9:00 AM'));d=addDays(d,7)}}
+function freshData(){const d=blank();const m={id:uid(),name:'Main Church',cols:d.lists.map(l=>({id:uid(),name:l.name,list:l.id,n:1})),rows:[]};d.scheds.push(m);sundays(m,13);return d}
 function newRow(date,time){return{id:uid(),date,time:time||'',label:'',text:false,cells:{}}}
 const nextWd=(from,wd)=>{const d=pd(from);d.setDate(d.getDate()+((wd-d.getDay()+7)%7));return ds(d)};
 
 let D;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 let firstRun=false;
-if(!D||!Array.isArray(D.scheds)){D=sample();firstRun=true}
+if(!D||!Array.isArray(D.scheds)){D=freshData();firstRun=true}
 D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});D.groups=D.groups||[];
-let cur={v:'sched',sid:(D.scheds[0]||{}).id,hidePast:true};
+let cur={v:firstRun?'people':'sched',sid:(D.scheds[0]||{}).id,hidePast:true};
 try{Object.assign(cur,JSON.parse(localStorage.getItem(KEY+'-ui'))||{})}catch(e){}
 if(!D.scheds.some(s=>s.id===cur.sid))cur.sid=(D.scheds[0]||{}).id;
 const UNDO=[],REDO=[];
@@ -608,23 +606,30 @@ const schedOpts=(sel)=>D.scheds.map(s=>'<option value="'+s.id+'"'+(s.id===sel?' 
 /* ---------- render ---------- */
 const app=$('app');
 let swapSrc=null,drag=null;
+const SUB=['rules','mine','team','set'];
 function render(){
-  document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===cur.v?'true':'false'));
-  ({sched:rSched,people:rPeople,rules:rRules,mine:rMine,share:rShare})[cur.v]();
+  const tab=SUB.includes(cur.v)?'more':cur.v;
+  document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===tab?'true':'false'));
+  (({sched:rSched,people:rPeople,rules:rRules,mine:rMine,share:rShare,more:rMore,team:rTeam,set:rSet})[cur.v]||rSched)();
+  if(SUB.includes(cur.v))app.insertAdjacentHTML('afterbegin','<div class="acts" style="margin:0 0 14px"><button type="button" class="ghost" data-go="more">‹ '+esc(t('vMore'))+'</button></div>');
+}
+function rMore(){
+  const it=[['mine','🙋','mMine','mMineP'],['rules','🔒','mRules','mRulesP'],['team','🤝','mTeam','mTeamP'],['newSched','➕','mSched','mSchedP'],['set','⚙','mSet','mSetP']];
+  app.innerHTML='<div class="cards">'+it.map(([v,ic,a,b])=>'<button type="button" class="card mcard" '+(v==='newSched'?'data-act="newSched"':'data-go="'+v+'"')+'><h3><span aria-hidden="true">'+ic+'</span> '+esc(t(a))+'</h3><p class="hint" style="margin:0">'+esc(t(b))+'</p></button>').join('')+'</div>';
 }
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{cur.v=b.dataset.v;swapSrc=null;save();render()});
 
 function rSched(){
   const s=S(cur.sid);
-  let h='<div class="stabs" role="group" aria-label="'+esc(t('which'))+'">'+D.scheds.map(x=>'<button type="button" data-sid="'+x.id+'" aria-pressed="'+(x.id===cur.sid)+'">'+esc(x.name)+'</button>').join('')+'<button type="button" class="ghost" data-act="newSched">'+esc(t('newSched'))+'</button></div>';
-  if(!cur.quickOff)h+='<div class="quick"><button type="button" class="x ghost" data-act="quickOff">'+esc(t('quickHide'))+'</button><b>'+esc(t('quickT'))+'</b><ol><li>'+t('q1')+'</li><li>'+t('q2')+'</li><li>'+t('q3')+'</li><li>'+t('q4')+'</li></ol>'+(D.sample?'<p class="hint" style="margin-top:8px">'+t('sample')+'</p>':'')+'</div>';
+  let h='<div class="stabs" role="group" aria-label="'+esc(t('which'))+'">'+D.scheds.map(x=>'<button type="button" data-sid="'+x.id+'" aria-pressed="'+(x.id===cur.sid)+'">'+esc(x.name)+'</button>').join('')+'</div>';if(D.scheds.length<2)h='';
   if(!s){app.innerHTML=h+'<p>'+esc(t('noRows'))+'</p>';bindSched();return}
   sortRows(s);
-  h+='<div class="bar"><button type="button" class="pri" data-act="fill" title="'+esc(t('autofillT'))+'">✨ '+esc(t('autofill'))+'</button><button type="button" data-act="shuffle" title="'+esc(t('shuffleT'))+'">🔀 '+esc(t('shuffle'))+'</button><button type="button" data-act="dates">'+esc(t('addDates'))+'</button><button type="button" data-act="one">'+esc(t('addOne'))+'</button><button type="button" data-act="cols">⚙ '+esc(t('cols'))+'</button><span class="sp"></span><button type="button" data-act="undo" '+(UNDO.length?'':'disabled')+'>↶ '+esc(t('undo'))+'</button><button type="button" data-act="redo" '+(REDO.length?'':'disabled')+'>↷</button><label class="chk" style="margin:0"><input type="checkbox" id="hp" '+(cur.hidePast?'checked':'')+'><span>'+esc(t('hidePast'))+'</span></label></div>';
+  h+='<div class="bar"><button type="button" data-act="shuffle" title="'+esc(t('shuffleT'))+'">🔀 '+esc(t('shuffle'))+'</button><button type="button" data-act="dates">'+esc(t('addDates'))+'</button><button type="button" data-act="one">'+esc(t('addOne'))+'</button><button type="button" data-act="cols" aria-label="'+esc(t('cols'))+'" title="'+esc(t('cols'))+'">⚙</button><span class="sp"></span><button type="button" data-act="undo" '+(UNDO.length?'':'disabled')+'>↶ '+esc(t('undo'))+'</button><label class="chk" style="margin:0"><input type="checkbox" id="hp" '+(cur.hidePast?'checked':'')+'><span>'+esc(t('hidePast'))+'</span></label></div>';
+  if(!D.lists.some(l=>l.names.length))h+='<div class="alert warn" role="status">'+esc(t('needNames'))+'<button type="button" data-go="people">'+esc(t('vPeople'))+'</button></div>';
   const ix=index();const cl=conflictList(ix);const uf=unfilledCount();
   if(swapSrc)h+='<div class="swapbar" role="status"><span>⇄ '+esc(t('swapNow'))+'</span><button type="button" data-act="swapCancel">'+esc(t('cancel'))+'</button></div>';
   if(cl.length)h+='<div class="alert" role="status">⚠ '+esc(t('conflicts',cl.length))+'<button type="button" data-act="fix">'+esc(t('fixAll'))+'</button><button type="button" data-act="showBad">'+esc(t('showFirst'))+'</button></div>';
-  else if(uf)h+='<div class="alert warn" role="status">'+esc(t('unfilled',uf))+' <span style="font-weight:500">'+esc(t('unfilledH'))+'</span></div>';
+  else if(uf&&D.lists.some(l=>l.names.length))h+='<div class="alert warn" role="status">'+esc(t('unfilled',uf))+'<button type="button" data-act="fill">'+esc(t('fillB'))+'</button><span style="font-weight:500">'+esc(t('unfilledH'))+'</span></div>';
   const rows=s.rows.filter(r=>!cur.hidePast||r.date>=TODAY);
   if(!s.cols.length)h+='<p>'+esc(t('noCols'))+'</p>';
   if(!rows.length)h+='<p>'+esc(t('noRows'))+'</p>';
@@ -772,7 +777,7 @@ function datesDlg(){
     };
   });
 }
-const lastTime=s=>{for(let i=s.rows.length-1;i>=0;i--)if(!s.rows[i].text&&s.rows[i].time)return s.rows[i].time;return''};
+function lastTime(s){for(let i=s.rows.length-1;i>=0;i--)if(!s.rows[i].text&&s.rows[i].time)return s.rows[i].time;return''}
 function schedChecks(sel){if(D.scheds.length<2)return '<input type="checkbox" data-sch value="'+sel+'" checked hidden>';return '<p class="f" style="margin-bottom:0">'+esc(t('alsoIn'))+'</p>'+D.scheds.map(x=>'<label class="chk" style="margin-top:6px"><input type="checkbox" data-sch value="'+x.id+'" '+(x.id===sel?'checked':'')+'><span>'+esc(x.name)+'</span></label>').join('')}
 function oneDlg(){
   const s=S(cur.sid);
@@ -815,31 +820,41 @@ function newSchedDlg(){
   const b='<label class="f">'+esc(t('schedName'))+'<input id="nN" placeholder="'+esc(t('newSchedPh'))+'"></label><label class="f">'+esc(t('copyCols'))+'<select id="nC">'+schedOpts(cur.sid)+'<option value="">'+esc(t('noCopy'))+'</option></select></label>';
   const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="nGo">'+esc(t('add'))+'</button>';
   openDlg(t('newSchedT'),b,f,()=>{$('nN').focus();$('nGo').onclick=()=>{const n=clean($('nN').value)||t('newSchedT');const from=S($('nC').value);
-    change(()=>{const s={id:uid(),name:n,cols:from?from.cols.map(c=>({id:uid(),name:c.name,list:c.list,n:c.n})):[],rows:[]};D.scheds.push(s);cur.sid=s.id});dlg.close();if(!S(cur.sid).cols.length)colsDlg();else datesDlg()}});
+    change(()=>{const s={id:uid(),name:n,cols:from?from.cols.map(c=>({id:uid(),name:c.name,list:c.list,n:c.n})):[],rows:[]};D.scheds.push(s);cur.sid=s.id});dlg.close();cur.v='sched';if(!S(cur.sid).cols.length){render();colsDlg()}else{change(()=>{sundays(S(cur.sid),13);autofill({})})}}});
 }
 
 /* ---------- people ---------- */
 function rPeople(){
-  let h='<h2 class="sec">'+esc(t('listsH'))+'</h2><p class="hint" style="margin-top:-4px;max-width:70ch">'+esc(t('listsP'))+'</p><div class="cards" style="margin-top:12px">';
-  D.lists.forEach(l=>{const used=D.scheds.filter(s=>s.cols.some(c=>c.list===l.id)).map(s=>s.name);
-    h+='<div class="card" data-l="'+l.id+'"><label class="f" style="margin-top:0">'+esc(t('listName'))+'<input data-k="name" value="'+esc(l.name)+'"></label><label class="f">'+esc(t('names',l.names.filter(n=>clean(n)).length))+'<textarea data-k="names" spellcheck="false">'+esc(l.names.join('\n'))+'</textarea></label><p class="hint">'+esc(used.length?t('usedBy')+': '+used.join(', '):t('notUsed'))+'</p><div class="acts"><button type="button" class="danger ghost" data-dl>'+esc(t('delList'))+'</button></div></div>'});
-  h+='</div><div class="acts"><button type="button" id="nl">'+esc(t('newListB'))+'</button></div>';
-  // everyone
+  let h='<h2 class="sec">'+esc(t('namesH'))+'</h2><p class="hint" style="margin-top:-4px;max-width:70ch">'+esc(t('namesP'))+'</p><div class="cards" style="margin-top:12px">';
+  D.lists.forEach(l=>{const n=Math.max(1,...D.scheds.flatMap(s=>s.cols.filter(c=>c.list===l.id).map(c=>c.n)));
+    h+='<div class="card big" data-l="'+l.id+'"><div class="rolehd"><input data-k="name" value="'+esc(l.name)+'" aria-label="'+esc(t('roleName'))+'"><select data-k="n" aria-label="'+esc(t('colN'))+'">'+[1,2,3,4,5,6].map(i=>'<option value="'+i+'"'+(i===n?' selected':'')+'>'+esc(t('perDate',i))+'</option>').join('')+'</select><button type="button" class="danger ghost" data-dl aria-label="'+esc(t('delList'))+'">✕</button></div><textarea data-k="names" spellcheck="false" aria-label="'+esc(l.name)+'" placeholder="'+esc(t('namesPh'))+'">'+esc(l.names.join('\n'))+'</textarea></div>'});
+  h+='</div><div class="acts"><button type="button" id="nl">'+esc(t('addRole'))+'</button></div><div class="acts" style="margin-top:22px"><button type="button" class="pri go" id="mk">'+esc(t('make'))+'</button>'+(D.lists.some(l=>l.names.length)?'':'<button type="button" class="ghost" id="smp2">'+esc(t('trySample'))+'</button>')+'</div>';
+  app.innerHTML=h;
+  const keep=()=>{UNDO.push(JSON.stringify(D));if(UNDO.length>40)UNDO.shift();delete D.sample};
+  app.querySelectorAll('.card[data-l]').forEach(card=>{const l=LST(card.dataset.l);
+    card.querySelector('[data-k=name]').onchange=e=>{const v=clean(e.target.value);if(!v){e.target.value=l.name;return}keep();D.scheds.forEach(s=>s.cols.forEach(c=>{if(c.list===l.id&&(c.name===l.name||c.name+'s'===l.name))c.name=v}));l.name=v;save()};
+    card.querySelector('[data-k=names]').onchange=e=>{keep();l.names=e.target.value.split(/\r?\n/).map(clean).filter(Boolean);autofill({});save()};
+    card.querySelector('[data-k=n]').onchange=e=>{keep();const n=+e.target.value;D.scheds.forEach(s=>s.cols.forEach(c=>{if(c.list===l.id){c.n=n;s.rows.forEach(r=>cellArr(r,c))}}));autofill({});save()};
+    card.querySelector('[data-dl]').onclick=()=>{if(!confirm(t('delListQ',l.name)))return;change(()=>{D.lists.splice(D.lists.indexOf(l),1);D.scheds.forEach(s=>{s.cols=s.cols.filter(c=>c.list!==l.id)})})}});
+  $('nl').onclick=()=>{const n=clean(prompt(t('roleQ'))||'');if(!n)return;change(()=>{const l={id:uid(),name:n,names:[]};D.lists.push(l);D.scheds.forEach(s=>s.cols.push({id:uid(),name:n,list:l.id,n:1}))});const ta=app.querySelectorAll('.card textarea');ta[ta.length-1]&&ta[ta.length-1].focus()};
+  $('mk').onclick=()=>{document.activeElement&&document.activeElement.blur();if(!D.lists.some(l=>l.names.length))return toast(t('needNames'));
+    keep();if(!D.scheds.length){const f=freshData().scheds[0];f.cols=D.lists.map(l=>({id:uid(),name:l.name,list:l.id,n:1}));D.scheds.push(f)}
+    if(!S(cur.sid))cur.sid=D.scheds[0].id;const s=S(cur.sid);if(!s.rows.some(r=>!r.text&&r.date>=TODAY))sundays(s,13);
+    autofill({});cur.v='sched';save();render();window.scrollTo({top:0});toast(t('madeN'))};
+  if($('smp2'))$('smp2').onclick=()=>{change(()=>{D=sample();autofill({});cur.sid=D.scheds[0].id});D.sample=true;cur.v='sched';save();render()};
+}
+function rTeam(){
+  let h='';
   const pl=placements();const names=allNames();
+  h+='<h2 class="sec">🤝 '+esc(t('ptH'))+'</h2><p class="hint" style="margin-top:-4px;max-width:72ch">'+esc(t('ptP'))+'</p>'+(D.groups.length?'<ul class="rules" style="margin-top:10px">'+D.groups.map(g=>'<li data-g="'+g.id+'"><span class="k" aria-hidden="true">🤝</span><p>'+g.names.map(esc).join(' + ')+'</p><button type="button" data-ge>✎</button><button type="button" class="danger" data-gr aria-label="'+esc(t('del'))+'">✕</button></li>').join('')+'</ul>':'<p class="hint">'+esc(t('noRules'))+'</p>')+'<div class="acts"><button type="button" id="gAdd">'+esc(t('ptAdd'))+'</button></div>';
   h+='<h2 class="sec">'+esc(t('everyone'))+'</h2><p class="hint" style="margin-top:-4px">'+esc(t('evP'))+'</p><div class="tw" style="max-height:none;margin-top:10px"><table class="lst"><thead><tr><th>'+esc(t('thName'))+'</th><th>'+esc(t('thLists'))+'</th><th style="text-align:right">'+esc(t('thUp'))+'</th><th style="text-align:right">'+esc(t('thPast'))+'</th><th>'+esc(t('thNext'))+'</th></tr></thead><tbody>';
   const p90=addDays(TODAY,-90);
   names.forEach(n=>{const k=norm(n);const mine=pl.filter(p=>norm(p.e.n)===k);const up=mine.filter(p=>p.r.date>=TODAY).sort((a,b)=>a.r.date<b.r.date?-1:1);const past=mine.filter(p=>p.r.date<TODAY&&p.r.date>=p90).length;
     const ls=D.lists.filter(l=>l.names.some(x=>norm(x)===k)).map(l=>l.name).join(', ');
     h+='<tr><td>'+esc(n)+'</td><td class="hint" style="margin:0">'+esc(ls)+'</td><td class="n">'+up.length+'</td><td class="n">'+past+'</td><td>'+(up[0]?esc(fmtD(up[0].r.date))+' · '+esc(up[0].c.name):'—')+'</td></tr>'});
   h+='</tbody></table></div>';
-  h+='<h2 class="sec">🤝 '+esc(t('ptH'))+'</h2><p class="hint" style="margin-top:-4px;max-width:72ch">'+esc(t('ptP'))+'</p>'+(D.groups.length?'<ul class="rules" style="margin-top:10px">'+D.groups.map(g=>'<li data-g="'+g.id+'"><span class="k" aria-hidden="true">🤝</span><p>'+g.names.map(esc).join(' + ')+'</p><button type="button" data-ge>✎</button><button type="button" class="danger" data-gr aria-label="'+esc(t('del'))+'">✕</button></li>').join('')+'</ul>':'<p class="hint">'+esc(t('noRules'))+'</p>')+'<div class="acts"><button type="button" id="gAdd">'+esc(t('ptAdd'))+'</button></div>';
   h+='<h2 class="sec">'+esc(t('renameH'))+'</h2><div class="box"><p class="hint" style="margin-top:0">'+esc(t('renameP'))+'</p><div class="row2"><label class="f">'+esc(t('renFrom'))+'<select id="rnF"><option value="">'+esc(t('choose'))+'</option>'+names.map(n=>'<option>'+esc(n)+'</option>').join('')+'</select></label><label class="f">'+esc(t('renTo'))+'<input id="rnT"></label></div><div class="acts"><button type="button" id="rnGo">'+esc(t('renBtn'))+'</button></div></div>';
   app.innerHTML=h;
-  app.querySelectorAll('.card[data-l]').forEach(card=>{const l=LST(card.dataset.l);
-    card.querySelectorAll('[data-k]').forEach(inp=>{inp.onchange=()=>{UNDO.push(JSON.stringify(D));if(inp.dataset.k==='name')l.name=clean(inp.value)||l.name;else l.names=inp.value.split(/\r?\n/).map(clean).filter(Boolean);delete D.sample;save();render()};
-      if(inp.dataset.k==='names')inp.oninput=()=>{const lab=inp.closest('label');lab.firstChild.textContent=t('names',inp.value.split(/\r?\n/).filter(x=>clean(x)).length)}});
-    card.querySelector('[data-dl]').onclick=()=>{if(!confirm(t('delListQ',l.name)))return;change(()=>{D.lists.splice(D.lists.indexOf(l),1);D.scheds.forEach(s=>{s.cols=s.cols.filter(c=>c.list!==l.id)})})}});
-  $('nl').onclick=()=>{const n=clean(prompt(t('listNameQ'))||'');if(n)change(()=>D.lists.push({id:uid(),name:n,names:[]}))};
   $('gAdd').onclick=()=>groupDlg({names:[]});
   app.querySelectorAll('[data-g]').forEach(li=>{const g=D.groups.find(x=>x.id===li.dataset.g);li.querySelector('[data-gr]').onclick=()=>change(()=>D.groups.splice(D.groups.indexOf(g),1));li.querySelector('[data-ge]').onclick=()=>groupDlg(g)});
   $('rnGo').onclick=()=>{const f=$('rnF').value,to=clean($('rnT').value);if(!f||!to)return;let n=0;change(()=>{const k=norm(f);D.lists.forEach(l=>l.names=l.names.map(x=>norm(x)===k?(n++,to):x));placements().forEach(p=>{if(norm(p.e.n)===k){p.e.n=to;n++}});D.rules.forEach(u=>{if(norm(u.p)===k){u.p=to;n++}});D.groups.forEach(g=>g.names=g.names.map(x=>norm(x)===k?(n++,to):x))});toast(t('renamed',n))};
@@ -931,18 +946,22 @@ function rShare(){
   let h='<h2 class="sec">'+esc(t('shareH'))+'</h2><div class="box"><p class="f" style="margin-top:0">'+esc(t('which'))+'</p>'+D.scheds.map(s=>'<label class="chk" style="margin-top:6px"><input type="checkbox" data-sh value="'+s.id+'" '+(ids.includes(s.id)?'checked':'')+'><span>'+esc(s.name)+'</span></label>').join('')+
     '<div class="row2"><label class="f">'+esc(t('range'))+'<select id="rg">'+['r4','r8','r13','rAll','rEvery'].map(k=>'<option value="'+k+'"'+((cur.range||'r8')===k?' selected':'')+'>'+esc(t(k))+'</option>').join('')+'</select></label><label class="f">'+esc(t('title'))+'<input id="tt" value="'+esc(D.set.title)+'" placeholder="'+esc(t('titlePh'))+'"></label></div>'+
     '<div class="acts"><button type="button" class="pri" id="pr">🖨 '+esc(t('print'))+'</button><button type="button" id="pi">🖼 '+esc(t('pic'))+'</button>'+(navigator.canShare?'<button type="button" id="ps">↗ '+esc(t('shareB'))+'</button>':'')+'<button type="button" id="cp">📋 '+esc(t('copy'))+'</button><button type="button" id="cs">⬇ '+esc(t('csv'))+'</button></div><p class="hint">'+esc(t('picTip'))+'</p></div>';
-  h+='<h2 class="sec">'+esc(t('setH'))+'</h2><div class="box"><p class="f" style="margin-top:0">'+esc(t('winL'))+'</p><label class="chk" style="margin-top:6px"><input type="radio" name="win" value="day" '+(D.set.win!=='week'?'checked':'')+'><span>'+esc(t('winDay'))+'</span></label><label class="chk" style="margin-top:6px"><input type="radio" name="win" value="week" '+(D.set.win==='week'?'checked':'')+'><span>'+esc(t('winWeek'))+'</span></label><label class="chk"><input type="checkbox" id="rest" '+(D.set.rest?'checked':'')+'><span>'+esc(t('restL'))+'</span></label></div>';
-  h+='<h2 class="sec">'+esc(t('backupH'))+'</h2><div class="box"><p class="hint" style="margin-top:0">'+esc(t('backupP'))+'</p><div class="acts"><button type="button" id="bs">⬇ '+esc(t('bSave'))+'</button><button type="button" id="bo">⬆ '+esc(t('bOpen'))+'</button><input type="file" id="bf" accept=".json,application/json" hidden></div></div>';
-  h+='<h2 class="sec">'+esc(t('startH'))+'</h2><div class="acts"><button type="button" class="danger" data-act="fresh">'+esc(t('fresh'))+'</button><button type="button" id="smp">'+esc(t('sampleB'))+'</button></div>';
   app.innerHTML=h;
   app.querySelectorAll('[data-sh]').forEach(c=>c.onchange=()=>{cur.share=[...app.querySelectorAll('[data-sh]:checked')].map(x=>x.value)});
   $('rg').onchange=()=>{cur.range=$('rg').value};
   $('tt').onchange=()=>{D.set.title=clean($('tt').value);save()};
-  app.querySelectorAll('[name=win]').forEach(r=>r.onchange=()=>change(()=>{D.set.win=r.value}));
-  $('rest').onchange=()=>{D.set.rest=$('rest').checked;save()};
   $('pr').onclick=doPrint;$('cp').onclick=()=>copyText(schedText());$('cs').onclick=doCsv;
   $('pi').onclick=()=>picture().toBlob(b=>download(fileBase()+'.png',b),'image/png');
   if($('ps'))$('ps').onclick=()=>picture().toBlob(async b=>{const f=new File([b],fileBase()+'.png',{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:fileBase()});else download(f.name,b)}catch(e){}},'image/png');
+}
+function rSet(){
+  let h='';
+  h+='<h2 class="sec">'+esc(t('setH'))+'</h2><div class="box"><p class="f" style="margin-top:0">'+esc(t('winL'))+'</p><label class="chk" style="margin-top:6px"><input type="radio" name="win" value="day" '+(D.set.win!=='week'?'checked':'')+'><span>'+esc(t('winDay'))+'</span></label><label class="chk" style="margin-top:6px"><input type="radio" name="win" value="week" '+(D.set.win==='week'?'checked':'')+'><span>'+esc(t('winWeek'))+'</span></label><label class="chk"><input type="checkbox" id="rest" '+(D.set.rest?'checked':'')+'><span>'+esc(t('restL'))+'</span></label></div>';
+  h+='<h2 class="sec">'+esc(t('backupH'))+'</h2><div class="box"><p class="hint" style="margin-top:0">'+esc(t('backupP'))+'</p><div class="acts"><button type="button" id="bs">⬇ '+esc(t('bSave'))+'</button><button type="button" id="bo">⬆ '+esc(t('bOpen'))+'</button><input type="file" id="bf" accept=".json,application/json" hidden></div></div>';
+  h+='<h2 class="sec">'+esc(t('startH'))+'</h2><div class="acts"><button type="button" class="danger" data-act="fresh">'+esc(t('fresh'))+'</button><button type="button" id="smp">'+esc(t('sampleB'))+'</button></div>';
+  app.innerHTML=h;
+  app.querySelectorAll('[name=win]').forEach(r=>r.onchange=()=>change(()=>{D.set.win=r.value}));
+  $('rest').onchange=()=>{D.set.rest=$('rest').checked;save()};
   $('bs').onclick=()=>download('Takda backup '+TODAY+'.json',new Blob([JSON.stringify({app:'takda',saved:new Date().toISOString(),data:D},null,1)],{type:'application/json'}));
   $('bo').onclick=()=>$('bf').click();
   $('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;try{const j=JSON.parse(await f.text());const d=j&&(j.app==='takda'||j.app==='free-scheduler')?j.data:j;if(!d||!Array.isArray(d.scheds)||!Array.isArray(d.lists))throw 0;if(!confirm(t('bReplaceQ')))return;change(()=>{D=d;D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});D.rules=D.rules||[];D.groups=D.groups||[];cur.sid=(D.scheds[0]||{}).id});toast(t('bOk'))}catch(e){toast(t('bBad'))}$('bf').value=''};
@@ -990,12 +1009,13 @@ function picture(){
 }
 
 /* ---------- global actions ---------- */
-app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+app.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){cur.v=g.dataset.go;swapSrc=null;save();render();window.scrollTo({top:0});return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='fill'){
     const s=S(cur.sid);
     if(!s||!s.rows.some(r=>!r.text&&r.date>=TODAY)){toast(t('needDates'));datesDlg();return}
     if(!s.cols.length){toast(t('noCols'));colsDlg();return}
-    if(!s.cols.some(c=>(LST(c.list)||{names:[]}).names.some(n=>clean(n)))){toast(t('needNames'),t('vPeople'),()=>{cur.v='people';render()});return}
+    if(!s.cols.some(c=>(LST(c.list)||{names:[]}).names.some(n=>clean(n)))){toast(t('needNames'));cur.v='people';render();return}
     const n=change(()=>autofill({sid:null}));
     if(n)toast(t('filled',n),t('undo'),undo);else toast(t('allFull'),t('shuffle'),()=>{change(()=>autofill({sid:cur.sid,redo:true}));toast(t('shuffled'),t('undo'),undo)})}
   else if(a==='shuffle'){change(()=>autofill({sid:cur.sid,redo:true}));toast(t('shuffled'),t('undo'),undo)}
@@ -1005,7 +1025,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)re
   else if(a==='undo')undo();else if(a==='redo')redo();
   else if(a==='swapCancel'){swapSrc=null;render()}
   else if(a==='quickOff'){cur.quickOff=true;save();render()}
-  else if(a==='fresh'){if(!confirm(t('freshQ')))return;change(()=>{D=blank();const s={id:uid(),name:t('mainName'),cols:D.lists.map(l=>({id:uid(),name:l.name.replace(/s$/,''),list:l.id,n:1})),rows:[]};{let d=nextWd(TODAY,0);const end=addDays(d,7*13);while(d<end){s.rows.push(newRow(d,'9:00 AM'));d=addDays(d,7)}}D.scheds.push(s);cur.sid=s.id});cur.v='people';render()}
+  else if(a==='fresh'){if(!confirm(t('freshQ')))return;change(()=>{D=freshData();cur.sid=D.scheds[0].id});cur.v='people';render()}
 });
 document.addEventListener('keydown',e=>{if(dlg.open)return;const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(e.key==='Escape'&&swapSrc){swapSrc=null;render()}});
@@ -1019,7 +1039,6 @@ function applyLang(){
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.lang;try{localStorage.setItem('agapay-lang',L)}catch(e){}window.AgapayLang&&AgapayLang.show(L);applyLang()});
 document.addEventListener('agapaylang',e=>{if(e.detail&&e.detail!==L&&(e.detail==='en'||e.detail==='tl')){L=e.detail;applyLang()}});
-if(firstRun){autofill({});save()}
 applyLang();
 window.Takda=window.FreeScheduler={get data(){return D},autofill,conflictList,index,ruleHits,render};
 }

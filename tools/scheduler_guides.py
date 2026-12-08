@@ -105,28 +105,27 @@ GUIDES = [
 <li>Put a person on every list they can serve in. A worship leader who also plays guitar goes on both lists.</li>
 <li>Ask before you add someone, especially new believers and young people.</li>
 </ul>
-<p>In <a href="/scheduler/">Takda</a>, type the lists in <b>People</b>, one name per line. The <b>Everyone</b> table shows how many times each person is scheduled.</p>
+<p>In <a href="/scheduler/">Takda</a>, type the names under each role in <b>1. Names</b>, one name per line, then press <b>Make the schedule</b>. The next 3 months of Sundays are filled for you.</p>
 <h2 id="dates">3. Add the dates and special events</h2>
-<p>Each service gets its own schedule, for example Main Church and Outreach. In each schedule, choose the columns (Speaker, Worship leader, Emcee, Singers ×2, Keyboard) and the list each column takes names from.</p>
+<p>The next 3 months of Sundays are already there. Each service can have its own schedule, for example Main Church and Outreach: add one in More options › Another schedule.</p>
 <ol>
-<li>Press <b>＋ Dates</b> and choose the day and how often: every week, every 2 weeks, every 1st Sunday of the month, or the 1st and 3rd.</li>
-<li>For a one-time date, press <b>＋ One date or event</b>.</li>
-<li>For an event where no one is assigned, such as a Christmas Party, a church anniversary or an outing, type the name and tick <b>Text only</b>. The row shows your text across the schedule.</li>
+<li>For more dates, press <b>＋ Dates</b> and choose the day and how often: every week, every 2 weeks, every 1st Sunday of the month, or the 1st and 3rd.</li>
+<li>For an event where no one is assigned, such as a Christmas Party, a church anniversary or an outing, press <b>＋ Event</b>, type the name and tick <b>Text only</b>. The row shows your text across the schedule.</li>
 </ol>
 ''' + SAMPLE_EN + '''
 <h2 id="fixed">4. Fixed assignments and days off</h2>
-<p>Some things are always the same. The senior pastor preaches every 1st Sunday. The youth leader leads worship on Youth Sunday. Others cannot serve on certain dates because of work, travel or a family event.</p>
+<p>Both are under <b>More options</b>. Some things are always the same. The senior pastor preaches every 1st Sunday. The youth leader leads worship on Youth Sunday. Others cannot serve on certain dates because of work, travel or a family event.</p>
 <ul>
 <li><b>Fixed assignment</b>: a person, a schedule, a column and when: one date, every month (for example every last Sunday), or every few weeks.</li>
 <li><b>Day off</b>: one date, or from one date to another. A day off keeps that person out of every schedule on those dates, and it wins over a fixed assignment.</li>
 </ul>
 <h2 id="fill">5. Fill the schedule, then adjust</h2>
-<p>Press <b>Auto-fill</b>. It puts the fixed assignments first, then fills the empty boxes with the people who have served the least, and avoids putting the same person on two weeks in a row when it can. It never puts one person in two places on the same day.</p>
+<p>When you press <b>Make the schedule</b>, Takda puts the fixed assignments first, then fills the boxes with the people who have served the least, and avoids putting the same person on two weeks in a row when it can. It never puts one person in two places on the same day.</p>
 <p>Then look it over like a pastor, not like a computer:</p>
 <ul>
 <li><b>Tap a box</b> to choose another person. Free people are listed first, with how many times each has served.</li>
 <li><b>Swap</b> two people: tap a box, choose ⇄ Swap, then tap the other box. On a computer you can drag a name.</li>
-<li><b>Shuffle</b> picks again for the boxes Auto-fill made. Names you set yourself (📌) and fixed ones (🔒) stay.</li>
+<li><b>Shuffle</b> picks again for the boxes Takda filled. Names you set yourself (📌) and fixed ones (🔒) stay.</li>
 <li>A <b>red name</b> means a conflict: the same person twice on that day, or on a day off. If it is on purpose, open it and tick <b>Allow this conflict</b>.</li>
 </ul>
 {CTA}
@@ -135,25 +134,25 @@ GUIDES = [
 <li><b>Download picture</b> for the Messenger group chat. It is easy to read and nobody needs to open a file.</li>
 <li><b>Copy for Messenger</b> sends the schedule as text, which reads well on small phones.</li>
 <li><b>Print</b> it for the bulletin board.</li>
-<li>Each worker can look at <b>My schedules</b> to see only their own dates in every schedule.</li>
+<li>In More options, <b>My schedules</b> lets each worker see only their own dates in every schedule.</li>
 <li>Send it at least two weeks ahead, and send a reminder a few days before each Sunday.</li>
 </ul>
-<p class="note">Everything is saved on the device you use. Save a backup file in Print and share to move it to another phone or computer.</p>
+<p class="note">Everything is saved on the device you use. Save a backup file in More options › Settings and backup to move it to another phone or computer.</p>
 <h2 id="checklist">Checklist before you send the schedule</h2>
 <ul class="chk">
 <li>Every list is up to date, with names written the same way</li>
 <li>Special events are on the schedule as text-only rows</li>
 <li>Fixed assignments and days off are entered</li>
 <li>No red names, or each one was allowed on purpose</li>
-<li>No one serves too often: check the Everyone table</li>
+<li>No one serves too often: check More options › Partners and people</li>
 <li>New members are paired with someone experienced</li>
 <li>The picture or text is sent to the group chat, two weeks ahead</li>
 </ul>
 ''',
    faq=[('How far ahead should the schedule be made?', 'One to three months is common. Make it at least two weeks ahead so workers can plan, and adjust the coming weeks as needed.'),
         ('What if two services are on the same Sunday?', 'Make one schedule for each, such as Main Church and Outreach. Takda checks all schedules together, so a person is not put in both on the same day unless you allow it.'),
-        ('Can one person be in two roles on the same Sunday?', 'It is best to avoid it so the work is shared, and Auto-fill never does it. If it is on purpose, for example a worship leader who also plays guitar, choose the person and tick Allow this conflict.'),
-        ('What counts as a conflict, the same day or the same week?', 'The same day by default. You can change it to the same week (Monday to Sunday) in Print and share › Settings, for example if you also have a midweek service.'),
+        ('Can one person be in two roles on the same Sunday?', 'It is best to avoid it so the work is shared, and Takda never does it by itself. If it is on purpose, for example a worship leader who also plays guitar, choose the person and tick Allow this conflict.'),
+        ('What counts as a conflict, the same day or the same week?', 'The same day by default. You can change it to the same week (Monday to Sunday) in More options › Settings and backup, for example if you also have a midweek service.'),
         ('Do the workers need to install an app?', 'No. Send the picture or the text in the group chat. Takda has no sign-up and runs in the browser of any phone or computer.')]),
   tl=dict(
    title='Paano Gumawa ng Worship Team Schedule na Walang Doble · Gabay',
@@ -172,28 +171,27 @@ GUIDES = [
 <li>Ilagay ang tao sa bawat listahang kaya niyang paglingkuran. Ang worship leader na gitarista rin ay nasa dalawang listahan.</li>
 <li>Magtanong muna bago magdagdag ng tao, lalo na ang bagong mananampalataya at kabataan.</li>
 </ul>
-<p>Sa <a href="/scheduler/">Takda</a>, i-type ang listahan sa <b>Mga tao</b>, isang pangalan bawat linya. Makikita sa talaang <b>Lahat</b> kung ilang beses naka-schedule ang bawat tao.</p>
+<p>Sa <a href="/scheduler/">Takda</a>, i-type ang mga pangalan sa ilalim ng bawat gawain sa <b>1. Mga pangalan</b>, isang pangalan bawat linya, tapos pindutin ang <b>Gawin ang schedule</b>. Mapupuno na ang susunod na 3 buwan ng Linggo.</p>
 <h2 id="dates">3. Idagdag ang petsa at special events</h2>
-<p>May sariling schedule ang bawat service, halimbawa Main Church at Outreach. Sa bawat schedule, piliin ang columns (Speaker, Worship leader, Emcee, Singers ×2, Keyboard) at ang listahang pagkukunan ng bawat column.</p>
+<p>Nandiyan na ang susunod na 3 buwan ng Linggo. Puwedeng may sariling schedule ang bawat service, halimbawa Main Church at Outreach: magdagdag sa Iba pang options › Isa pang schedule.</p>
 <ol>
-<li>Pindutin ang <b>＋ Petsa</b> at piliin ang araw at kung gaano kadalas: bawat linggo, bawat 2 linggo, bawat unang Linggo ng buwan, o una at ikatlo.</li>
-<li>Para sa isang petsa lang, pindutin ang <b>＋ Isang petsa o event</b>.</li>
-<li>Para sa event na walang naka-assign, gaya ng Christmas Party, church anniversary o outing, i-type ang pangalan at i-tsek ang <b>Text lang</b>. Lalabas ang text mo sa buong hilera.</li>
+<li>Para sa dagdag na petsa, pindutin ang <b>＋ Petsa</b> at piliin ang araw at kung gaano kadalas: bawat linggo, bawat 2 linggo, bawat unang Linggo ng buwan, o una at ikatlo.</li>
+<li>Para sa event na walang naka-assign, gaya ng Christmas Party, church anniversary o outing, pindutin ang <b>＋ Event</b>, i-type ang pangalan at i-tsek ang <b>Text lang</b>. Lalabas ang text mo sa buong hilera.</li>
 </ol>
 ''' + SAMPLE_TL + '''
 <h2 id="fixed">4. Fixed assignments at day off</h2>
-<p>May mga bagay na laging pareho. Ang senior pastor ang nagpi-preach tuwing unang Linggo. Ang youth leader ang nagli-lead ng worship tuwing Youth Sunday. May iba namang hindi puwede sa ilang petsa dahil sa trabaho, biyahe o family event.</p>
+<p>Parehong nasa <b>Iba pang options</b> ang mga ito. May mga bagay na laging pareho. Ang senior pastor ang nagpi-preach tuwing unang Linggo. Ang youth leader ang nagli-lead ng worship tuwing Youth Sunday. May iba namang hindi puwede sa ilang petsa dahil sa trabaho, biyahe o family event.</p>
 <ul>
 <li><b>Fixed assignment</b>: tao, schedule, column at kailan: isang petsa, bawat buwan (halimbawa tuwing huling Linggo), o bawat ilang linggo.</li>
 <li><b>Day off</b>: isang petsa, o mula isang petsa hanggang isa pa. Inaalis ng day off ang tao sa lahat ng schedule sa mga petsang iyon, at nananaig ito sa fixed assignment.</li>
 </ul>
 <h2 id="fill">5. Punuin ang schedule, tapos ayusin</h2>
-<p>Pindutin ang <b>Auto-fill</b>. Inuuna nito ang fixed assignments, tapos pinupuno ang bakanteng kahon ng mga taong pinakakaunti pa ang paglilingkod, at iniiwasan hangga’t maaari na ilagay ang iisang tao sa dalawang magkasunod na linggo. Hindi nito kailanman inilalagay ang iisang tao sa dalawang lugar sa iisang araw.</p>
+<p>Kapag pinindot mo ang <b>Gawin ang schedule</b>, inuuna ng Takda ang fixed assignments, tapos pinupuno ang mga kahon ng mga taong pinakakaunti pa ang paglilingkod, at iniiwasan hangga’t maaari na ilagay ang iisang tao sa dalawang magkasunod na linggo. Hindi nito kailanman inilalagay ang iisang tao sa dalawang lugar sa iisang araw.</p>
 <p>Pagkatapos, tingnan ito bilang pastor, hindi bilang computer:</p>
 <ul>
 <li><b>I-tap ang kahon</b> para pumili ng ibang tao. Nasa unahan ang bakante, kasama kung ilang beses na siyang naglingkod.</li>
 <li><b>Pagpalitin</b> ang dalawang tao: i-tap ang kahon, piliin ang ⇄ Ipagpalit, tapos i-tap ang kabilang kahon. Sa computer, puwedeng i-drag ang pangalan.</li>
-<li>Pumipili ulit ang <b>Shuffle</b> para sa mga kahong pinuno ng Auto-fill. Hindi gagalawin ang inilagay mo (📌) at ang fixed (🔒).</li>
+<li>Pumipili ulit ang <b>Shuffle</b> para sa mga kahong pinuno ng Takda. Hindi gagalawin ang inilagay mo (📌) at ang fixed (🔒).</li>
 <li>Ang <b>pulang pangalan</b> ay conflict: iisang tao na dalawang beses sa araw na iyon, o naka-day off. Kung sinadya, buksan ito at i-tsek ang <b>Payagan ang conflict na ito</b>.</li>
 </ul>
 {CTA}
@@ -202,25 +200,25 @@ GUIDES = [
 <li><b>I-download ang picture</b> para sa Messenger group chat. Madaling basahin at hindi na kailangang magbukas ng file.</li>
 <li><b>Kopyahin para sa Messenger</b> para maipadala bilang text, na madaling basahin sa maliit na phone.</li>
 <li><b>I-print</b> para sa bulletin board.</li>
-<li>Puwedeng tingnan ng bawat worker ang <b>Mga schedule ko</b> para makita lang ang sarili niyang petsa sa lahat ng schedule.</li>
+<li>Sa Iba pang options, puwedeng tingnan ng bawat worker ang <b>Mga schedule ko</b> para makita lang ang sarili niyang petsa sa lahat ng schedule.</li>
 <li>Ipadala nang hindi bababa sa dalawang linggo bago, at magpaalala ilang araw bago ang bawat Linggo.</li>
 </ul>
-<p class="note">Naka-save ang lahat sa device na gamit mo. Mag-save ng backup file sa Print at share para mailipat sa ibang phone o computer.</p>
+<p class="note">Naka-save ang lahat sa device na gamit mo. Mag-save ng backup file sa Iba pang options › Settings at backup para mailipat sa ibang phone o computer.</p>
 <h2 id="checklist">Checklist bago ipadala ang schedule</h2>
 <ul class="chk">
 <li>Updated ang bawat listahan, at pare-pareho ang pagsulat ng pangalan</li>
 <li>Nasa schedule ang special events bilang text lang</li>
 <li>Nailagay na ang fixed assignments at day off</li>
 <li>Walang pulang pangalan, o sinadya at pinayagan ang bawat isa</li>
-<li>Walang sobrang dalas maglingkod: tingnan ang talaang Lahat</li>
+<li>Walang sobrang dalas maglingkod: tingnan ang Iba pang options › Partners at mga tao</li>
 <li>May kasamang may karanasan ang bagong members</li>
 <li>Naipadala na ang picture o text sa group chat, dalawang linggo bago</li>
 </ul>
 ''',
    faq=[('Gaano kaaga dapat gawin ang schedule?', 'Karaniwang isa hanggang tatlong buwan. Gawin nang hindi bababa sa dalawang linggo bago para makapagplano ang workers, at ayusin ang darating na linggo kung kailangan.'),
         ('Paano kung may dalawang service sa iisang Linggo?', 'Gumawa ng schedule para sa bawat isa, gaya ng Main Church at Outreach. Sabay na sinusuri ng Takda ang lahat ng schedule, kaya hindi mailalagay ang isang tao sa dalawa sa iisang araw maliban kung payagan mo.'),
-        ('Puwede bang dalawang gawain ang iisang tao sa iisang Linggo?', 'Mas mabuting iwasan para nahahati ang gawain, at hindi ito ginagawa ng Auto-fill. Kung sinadya, halimbawa worship leader na gitarista rin, piliin ang tao at i-tsek ang Payagan ang conflict na ito.'),
-        ('Ano ang itinuturing na conflict, iisang araw o iisang linggo?', 'Iisang araw sa simula. Puwedeng gawing iisang linggo (Lunes hanggang Linggo) sa Print at share › Settings, halimbawa kung may midweek service din kayo.'),
+        ('Puwede bang dalawang gawain ang iisang tao sa iisang Linggo?', 'Mas mabuting iwasan para nahahati ang gawain, at hindi ito kusang ginagawa ng Takda. Kung sinadya, halimbawa worship leader na gitarista rin, piliin ang tao at i-tsek ang Payagan ang conflict na ito.'),
+        ('Ano ang itinuturing na conflict, iisang araw o iisang linggo?', 'Iisang araw sa simula. Puwedeng gawing iisang linggo (Lunes hanggang Linggo) sa Iba pang options › Settings at backup, halimbawa kung may midweek service din kayo.'),
         ('Kailangan bang mag-install ng app ang workers?', 'Hindi. Ipadala ang picture o text sa group chat. Walang sign-up ang Takda at tumatakbo ito sa browser ng kahit anong phone o computer.')])),
 
  dict(slug='volunteer-burnout',
@@ -246,7 +244,7 @@ GUIDES = [
 <li>Give the next dates to the people who served the least.</li>
 <li>Avoid giving one person two roles on the same Sunday, like emcee and worship leader.</li>
 </ul>
-<p>In <a href="/scheduler/">Takda</a>, Auto-fill picks the people who have served the least, and the <b>Everyone</b> table in People shows each person’s count, past and coming.</p>
+<p>In <a href="/scheduler/">Takda</a>, Takda picks the people who have served the least, and More options › Partners and people shows each person’s count, past and coming.</p>
 <h2 id="rest">3. Plan rest weeks</h2>
 <ul>
 <li>Try not to schedule the same person two Sundays in a row. Takda does this by itself when it can.</li>
@@ -309,7 +307,7 @@ GUIDES = [
 <li>Ibigay ang susunod na petsa sa pinakakaunti pa ang paglilingkod.</li>
 <li>Iwasang bigyan ang iisang tao ng dalawang gawain sa iisang Linggo, gaya ng emcee at worship leader.</li>
 </ul>
-<p>Sa <a href="/scheduler/">Takda</a>, inuuna ng Auto-fill ang pinakakaunti pa ang paglilingkod, at makikita sa talaang <b>Lahat</b> sa Mga tao ang bilang ng bawat isa, nakaraan at darating.</p>
+<p>Sa <a href="/scheduler/">Takda</a>, inuuna ng Takda ang pinakakaunti pa ang paglilingkod, at makikita sa Iba pang options › Partners at mga tao ang bilang ng bawat isa, nakaraan at darating.</p>
 <h2 id="rest">3. Magplano ng pahingang linggo</h2>
 <ul>
 <li>Iwasang i-schedule ang iisang tao nang dalawang magkasunod na Linggo. Ginagawa ito ng Takda hangga’t kaya.</li>
