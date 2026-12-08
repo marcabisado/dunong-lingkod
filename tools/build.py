@@ -7,8 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cert_tl import TL as CERT_TL, COMMON_FAQ_TL, HOW_TL
 
 B = 'https://agapay.dunong.org'
-TODAY = '2026-12-07'
-TODAY_LONG = 'December 7, 2026'
+TODAY = '2026-12-08'
+TODAY_LONG = 'December 8, 2026'
 
 # Site settings. Fill these in, then run this script again.
 FEEDBACK_URL = ''          # e.g. the Facebook page link. Empty hides the "Send feedback" link.
@@ -432,13 +432,15 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     + f'  <url><loc>{B}/id/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/sermon-slides/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/songs/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + f'  <url><loc>{B}/songs/terms/</loc><lastmod>{TODAY}</lastmod></url>\n'
+    + f'  <url><loc>{B}/sermon-slides/copyright/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/presenter/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/sunday-test/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/register/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/templates/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/genesis/</loc><lastmod>{TODAY}</lastmod></url>\n'
-    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['outage-notice/', 'en/outage-notice/', 'obs-lyrics-overlay/', 'en/obs-lyrics-overlay/', 'install-apps/', 'en/install-apps/', 'which-app/', 'en/which-app/', 'worship-service-suite/', 'en/worship-service-suite/', 'whats-new/', 'en/whats-new/', 'awitan-presenter-faq/', 'en/awitan-presenter-faq/', 'pangaral-faq/', 'en/pangaral-faq/', 'worship-workflows/', 'en/worship-workflows/'] + ['', 'church-christmas-raffle/', 'certificate-wording/', 'online-registration/', 'sermon-verse-slides/', 'lyrics-and-chords-app/', 'how-to-transpose-chords/', 'worship-without-tv/', 'awitan-team/', 'awitan-team-setup/', 'awitan-team-links/', 'awitan-faq/', 'en/awitan-faq/', 'en/awitan-team-links/', 'awitan-lineup-sync/', 'awitan-livestream-worship/', 'en/awitan-team/', 'en/awitan-team-setup/', 'en/awitan-lineup-sync/', 'en/awitan-livestream-worship/', 'en/worship-without-tv/', 'church-tv-lyrics/', 'awitan-presenter/', 'quelea-openlp-alternative/', 'en/church-tv-lyrics/', 'en/awitan-presenter/', 'en/quelea-openlp-alternative/'])
+    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['en/lyrics-and-chords-app/', 'en/church-christmas-raffle/', 'en/how-to-transpose-chords/', 'en/certificate-wording/', 'en/online-registration/', 'en/sermon-verse-slides/', 'outage-notice/', 'en/outage-notice/', 'obs-lyrics-overlay/', 'en/obs-lyrics-overlay/', 'install-apps/', 'en/install-apps/', 'which-app/', 'en/which-app/', 'worship-service-suite/', 'en/worship-service-suite/', 'whats-new/', 'en/whats-new/', 'awitan-presenter-faq/', 'en/awitan-presenter-faq/', 'pangaral-faq/', 'en/pangaral-faq/', 'worship-workflows/', 'en/worship-workflows/'] + ['', 'church-christmas-raffle/', 'certificate-wording/', 'online-registration/', 'sermon-verse-slides/', 'lyrics-and-chords-app/', 'how-to-transpose-chords/', 'worship-without-tv/', 'awitan-team/', 'awitan-team-setup/', 'awitan-team-links/', 'awitan-faq/', 'en/awitan-faq/', 'en/awitan-team-links/', 'awitan-lineup-sync/', 'awitan-livestream-worship/', 'en/awitan-team/', 'en/awitan-team-setup/', 'en/awitan-lineup-sync/', 'en/awitan-livestream-worship/', 'en/worship-without-tv/', 'church-tv-lyrics/', 'awitan-presenter/', 'quelea-openlp-alternative/', 'en/church-tv-lyrics/', 'en/awitan-presenter/', 'en/quelea-openlp-alternative/'])
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)
