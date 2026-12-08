@@ -31,6 +31,7 @@ FIL=[
   ('Kailangan ba ng account o password?','Hindi. Walang sign-up, email o password. Ang team link mismo ang susi para makapasok sa team.'),
   ('Kaya ba itong i-setup ng pastor na hindi techy?',f'Oo. Sa unang bukas, may {U("Setup guide")} na isa-isang nagtatanong ng kailangan. May {U("Simple mode")} din na ang buttons lang na kailangan ng karamihan ang lumalabas. Puwedeng ibalik ang setup guide sa menu (⋯).'),
   ('Gumagana ba kahit walang internet?','Oo. Pagkatapos ng unang bukas, nasa phone na ang songs at lineups. Ang binago habang offline ay magsi-sync pagbalik ng internet. Ang Lead group lang ang laging kailangan ng internet.'),
+  ('Gaano kalaking data ang nagagamit ng Awitan?','Mga 1 MB sa unang beses sa bawat phone, at mga 0.5 KB bawat song kapag sumali sa team. Pagkatapos noon, walang data ang pagbasa ng songs, chords at pag-transpose. Kapag nakabukas sa screen, tumitingin ito ng changes, mga 0.25 MB bawat oras. Detalye: <a href="/guides/mobile-data/">Gaano kalaking data ang nagagamit ng apps</a>.'),
   ('Saan nakatago ang songs ng church namin?','Sa bawat phone o computer na nagbukas ng team link, at may kopya sa team server para magkapareho ang lahat. Kaya kahit mawala ang isang phone, nasa team pa rin ang songs. Bawat church ay may sariling team at sariling song library.'),
  ]),
  ('Team at team links','team',[
@@ -91,6 +92,7 @@ EN=[
   ('Do we need an account or password?','No. There is no sign-up, email or password. The team link itself is the key to the team.'),
   ('Can a pastor who isn\'t techy set it up?',f'Yes. The first time Awitan opens, a {U("Setup guide")} asks one thing at a time. {U("Simple mode")} shows only the buttons most people need. You can open the setup guide again from the ⋯ menu.'),
   ('Does it work without internet?','Yes. After the first visit, the songs and lineups are on the phone. Changes made offline sync when the internet comes back. Only Lead group always needs internet.'),
+  ('How much mobile data does Awitan use?','About 1 MB the first time on each phone, and about 0.5 KB per song when you join a team. After that, reading songs, chords and transposing use none. Left open on the screen it checks for changes, about 0.25 MB per hour. Details: <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.'),
   ('Where are our church\'s songs kept?','On every phone or computer that opened the team link, with a copy on the team server so everyone has the same songs. Even if one phone is lost, the songs are still with the team. Each church has its own team and its own song library.'),
  ]),
  ('Team and team links','team',[

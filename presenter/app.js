@@ -250,10 +250,12 @@ function applyAll(nd){
 }
 /* With a team: ask the server to answer the moment anything changes (one waiting request instead of asking every 3 s),
    then pull at once. An older team server without /wait, or any error: fall back to asking every few seconds. */
-let waitOK=true,waitTok=0;
+let waitOK=true,waitTok=0,quiet=0;
 function loop(){clearTimeout(syncT);const tok=++waitTok;const vis=document.visibilityState==='visible'||TVW&&!TVW.closed;
   if(waitOK&&!fails&&vis&&SRC&&!SRC.local&&navigator.onLine&&D.synced){const S0=SRC,t0=Date.now();
-    api('/api/t/'+S0.id+'/wait?since='+(D.cursor||0)).then(async()=>{if(tok!==waitTok||SRC!==S0)return;
+    api('/api/t/'+S0.id+'/wait?since='+(D.cursor||0)).then(async w=>{if(tok!==waitTok||SRC!==S0)return;
+        /* nothing changed: ask again without pulling (pull anyway every 10th time, about every 4 minutes, to be safe) */
+        if(w&&w.changed===false&&++quiet<10){loop();return}quiet=0;
         if(Date.now()-t0<400)await new Promise(r=>setTimeout(r,600));if(tok!==waitTok)return;await pull();if(tok===waitTok)loop()},
       e=>{if(tok!==waitTok||SRC!==S0)return;if(e.status===404||e.status===405)waitOK=false;syncT=setTimeout(async()=>{await pull();loop()},3000)});
     return}

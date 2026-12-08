@@ -166,11 +166,13 @@ async function liveLoop(){
 $('#leadb').onclick=()=>{FOL=!FOL;leadBar();if(FOL)applyLive()};
 async function fetchLive(first){
   try{
-    const r=await fetch(API+'/api/s/'+encodeURIComponent(SID),{cache:'no-store'});
+    /* ?u=: when nothing changed, the team server answers only the live state (a few hundred bytes instead of every song) */
+    const r=await fetch(API+'/api/s/'+encodeURIComponent(SID)+(DATA&&lastUp?'?u='+encodeURIComponent(lastUp):''),{cache:'no-store'});
     if(r.status===404){if(first||!DATA){msg(T('none'));$('#h1').textContent=T('app')}return}
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
     if(d.live){const was=LIVE.on;LIVE=Object.assign({},d.live,{v:Math.max(d.live.v||0,LIVE.v||0)});if(LIVE.on&&!was)setTimeout(applyLive,200);leadBar()}
+    if(d.same&&DATA)return;
     const changed=!DATA||d.updated!==lastUp;
     if(changed){const notice=DATA&&!first;DATA=d;lastUp=d.updated;try{localStorage.setItem('songs-live-'+SID,JSON.stringify(d))}catch(e){}
       const top=nearest();const id=top&&top.id;draw();if(id&&document.getElementById(id)&&!first)document.getElementById(id).scrollIntoView();

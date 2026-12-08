@@ -706,14 +706,15 @@ const t=k=>TX[LANG][k];
 const BIB={};
 function bible(id){
   if(!id||!VERS[id])return Promise.resolve(null);
-  if(!BIB[id])BIB[id]=fetch(bibleUrl(id)).then(r=>{if(!r.ok)throw new Error('http');keepBible(id);return r.json()}).catch(e=>{delete BIB[id];throw e});
+  if(!BIB[id])BIB[id]=fetch(bibleUrl(id)).then(r=>{if(!r.ok)throw new Error('http');keepBible(id,r.clone());return r.json()}).catch(e=>{delete BIB[id];throw e});
   return BIB[id];
 }
 const LOADED={};
 /* ---------- offline ---------- */
 const BIBC='ss-bibles-v1',bibleUrl=id=>'/sermon-slides/bibles/'+VERS[id].f+'.json';
 const hasCache='caches' in window;
-function keepBible(id){if(!hasCache)return;caches.open(BIBC).then(c=>c.match(bibleUrl(id)).then(m=>m||c.add(bibleUrl(id)))).then(offUI).catch(()=>{})}
+/* keep the Bible that was just downloaded (res), instead of downloading it a second time */
+function keepBible(id,res){if(!hasCache)return;caches.open(BIBC).then(c=>c.match(bibleUrl(id)).then(m=>m||(res?c.put(bibleUrl(id),res):c.add(bibleUrl(id))))).then(offUI).catch(()=>{})}
 async function offUI(){
   const st=$('offState');if(!st)return;
   if(!('serviceWorker' in navigator)||!hasCache){st.textContent=t('offNo');$('offSave').hidden=true;return}

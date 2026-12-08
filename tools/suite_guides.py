@@ -14,11 +14,11 @@ U=lambda t:f'<span class="ui">{t}</span>'
 
 def links(EN):
     if EN:
-        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/install-apps/','How to install the apps'),('/guides/en/obs-lyrics-overlay/','Lyrics over the camera in OBS'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/sunday-test/','Sunday test: 30 seconds before the service'),('/guides/en/outage-notice/','When sync is down: what to tell the church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
+        L=[('/guides/en/worship-service-suite/','Start here: the Worship Service Suite'),('/guides/en/which-app/','Which app does what?'),('/guides/en/install-apps/','How to install the apps'),('/guides/en/mobile-data/','How much mobile data the apps use'),('/guides/en/obs-lyrics-overlay/','Lyrics over the camera in OBS'),('/guides/en/worship-workflows/','4 workflows, from cell group to whole church'),('/sunday-test/','Sunday test: 30 seconds before the service'),('/guides/en/outage-notice/','When sync is down: what to tell the church'),('/guides/en/whats-new/','What\'s new (version '+VERSION+')'),
            ('/guides/en/awitan-faq/','Awitan FAQ'),('/guides/en/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/en/pangaral-faq/','Pangaral FAQ'),
            ('/guides/en/awitan-team-setup/','Start a Team in Awitan'),('/guides/en/awitan-presenter/','Lyrics on the TV, live from the lineup'),('/guides/en/sermon-verse-slides/','Bible verse slides for the Sunday service')]
         return '<aside class="series" aria-label="Guides"><b>📦 Worship Service Suite guides</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
-    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/install-apps/','Paano i-install ang apps'),('/guides/obs-lyrics-overlay/','Lyrics sa camera sa OBS'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/sunday-test/','Sunday test: 30 segundo bago ang service'),('/guides/outage-notice/','Kapag down ang sync: ano ang sasabihin sa church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
+    L=[('/guides/worship-service-suite/','Simulan dito: ang Worship Service Suite'),('/guides/which-app/','Aling app ang gagamitin?'),('/guides/install-apps/','Paano i-install ang apps'),('/guides/mobile-data/','Gaano kalaking data ang nagagamit'),('/guides/obs-lyrics-overlay/','Lyrics sa camera sa OBS'),('/guides/worship-workflows/','4 na workflow, mula cell group hanggang buong church'),('/sunday-test/','Sunday test: 30 segundo bago ang service'),('/guides/outage-notice/','Kapag down ang sync: ano ang sasabihin sa church'),('/guides/whats-new/','Ano ang bago (version '+VERSION+')'),
        ('/guides/awitan-faq/','Awitan FAQ'),('/guides/awitan-presenter-faq/','Awitan Presenter FAQ'),('/guides/pangaral-faq/','Pangaral FAQ'),
        ('/guides/awitan-team-setup/','Paano gumawa ng Team sa Awitan'),('/guides/awitan-presenter/','Lyrics sa TV, live mula sa lineup'),('/guides/sermon-verse-slides/','Bible verse slides para sa Sunday service')]
     return '<aside class="series" aria-label="Mga gabay"><b>📦 Gabay sa Worship Service Suite</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
@@ -104,6 +104,7 @@ INTRO_EN=f'''
 <tr><td>Fixes typed in the Presenter or in Awitan (they are saved on the device and sent later)</td><td>Adding a team on a new device, and the Awitan Library</td></tr>
 </table>
 <p>The rule for the media volunteer: <b>when the signal drops, run the service from the laptop like before.</b> The Presenter shows a plain line under the top bar when it cannot reach the team server, and says how many fixes are waiting to be sent. Nothing is lost. To be sure the laptop is ready, run the <a href="/sunday-test/">Sunday test</a> before the service; it checks the offline copies, the server, the TV window, the sound and the phone link in about 30 seconds.</p>
+<p>📶 Worried about prepaid data? Once loaded, reading and showing songs and slides use no data. See <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.</p>
 <h2 id="version">Versions</h2>
 <p>The three apps are released together as one suite. This is <b>version {VERSION}</b> (December 2026). Bug fixes and small improvements come as 1.1, 1.2 and so on; big changes as 2.0. See <a href="/guides/en/whats-new/">What’s new</a> for what changed in each version. The apps update by themselves: just reload the page.</p>
 '''
@@ -169,6 +170,7 @@ INTRO_FIL=f'''
 <tr><td>Ang fixes na tina-type sa Presenter o sa Awitan (naka-save sa device at ipapadala mamaya)</td><td>Pagdagdag ng team sa bagong device, at ang Awitan Library</td></tr>
 </table>
 <p>Ang patakaran para sa media volunteer: <b>kapag nawala ang signal, patakbuhin ang service mula sa laptop gaya ng dati.</b> Nagpapakita ang Presenter ng simpleng linya sa ilalim ng top bar kapag hindi nito maabot ang team server, at sinasabi kung ilang fix ang naghihintay na maipadala. Walang mawawala. Para masiguro na handa ang laptop, patakbuhin ang <a href="/sunday-test/">Sunday test</a> bago ang service; tinitingnan nito ang offline copies, ang server, ang TV window, ang tunog at ang phone link sa loob ng mga 30 segundo.</p>
+<p>📶 Nag-aalala sa prepaid data? Kapag nabuksan na, walang data ang pagbasa at pagpapakita ng songs at slides. Tingnan ang <a href="/guides/mobile-data/">Gaano kalaking data ang nagagamit ng apps</a>.</p>
 <h2 id="version">Versions</h2>
 <p>Sabay na inilalabas ang tatlong app bilang iisang suite. Ito ang <b>version {VERSION}</b> (December 2026). Ang bug fixes at maliliit na improvements ay 1.1, 1.2 at iba pa; ang malalaking pagbabago ay 2.0. Tingnan ang <a href="/guides/whats-new/">Ano ang bago</a> para sa nagbago sa bawat version. Kusang nag-a-update ang apps: i-reload lang ang page.</p>
 '''
@@ -178,6 +180,7 @@ INTRO_FAQ_EN=[
  ('Do the apps cost anything or need an account?','No. They are free, with no sign-up, no email and no password. Please keep the “Made by Dunong” credit and do not sell them.'),
  ('Can we install the apps on our phones and the church laptop?','Yes, straight from the browser, with no app store. Open the app in Chrome or Safari (not inside Messenger) and choose Install or Add to Home Screen. See <a href="/guides/en/install-apps/">How to install the apps</a>.'),
  ('What if we don’t have internet at church?','Each app keeps working offline on a device where it was opened once with internet. Changes made offline sync when the internet comes back. Live updates between devices and phones following the TV need internet.'),
+ ('How much mobile data do the apps use?','Little, and mostly once. The first open of each app downloads about 1 to 2 MB; after that the songs, lineups, slides and Bibles stay on the device and showing them uses no data. A member following the TV uses about 0.5 MB in a whole service. See <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.'),
 ]
 INTRO_FAQ_EN+=[
  ('The church laptop died, was replaced, or someone cleared the browser data. Is our library gone?','Not if your songs are in a team. Open Awitan on the new laptop, choose Add a team library and paste the editor link from the card you printed (or ask the editor to share the worship team link). Everything comes back from the team server. Only a library that was never made into a team (“My songs (this device)”) lives on that one device, so for that one, use Awitan › Team › Backup to a file now and then.'),
@@ -190,6 +193,7 @@ INTRO_FAQ_FIL=[
  ('May bayad ba o kailangan ng account?','Wala. Libre sila, walang sign-up, walang email at walang password. Huwag lang alisin ang “Made by Dunong” at huwag silang ibenta.'),
  ('Puwede bang i-install ang apps sa phones at sa laptop ng church?','Oo, diretso sa browser, walang app store. Buksan ang app sa Chrome o Safari (hindi sa loob ng Messenger) at piliin ang Install o Add to Home Screen. Tingnan ang <a href="/guides/install-apps/">Paano i-install ang apps</a>.'),
  ('Paano kung walang internet sa church?','Gumagana offline ang bawat app sa device na nabuksan na ito nang may internet. Magsi-sync ang changes na ginawa offline pagbalik ng internet. Kailangan ng internet ang live updates sa pagitan ng devices at ang pagsunod ng phones sa TV.'),
+ ('Gaano kalaking data ang nagagamit ng apps?','Kaunti, at halos isang beses lang. Mga 1 hanggang 2 MB ang unang bukas ng bawat app; pagkatapos noon nasa device na ang songs, lineups, slides at Bibles at walang data ang pagpapakita nito. Mga 0.5 MB ang nagagamit ng member na sumusunod sa TV sa buong service. Tingnan ang <a href="/guides/mobile-data/">Gaano kalaking data ang nagagamit ng apps</a>.'),
 ]
 INTRO_FAQ_FIL+=[
  ('Nasira o napalitan ang laptop ng church, o may bumura ng browser data. Nawala ba ang library namin?','Hindi, kung nasa team ang songs ninyo. Buksan ang Awitan sa bagong laptop, piliin ang Magdagdag ng team library at i-paste ang editor link mula sa card na in-print ninyo (o hingin sa editor ang worship team link). Babalik ang lahat mula sa team server. Ang library lang na hindi ginawang team (“My songs (this device)”) ang nasa isang device lang, kaya para doon, gamitin paminsan-minsan ang Awitan › Team › Backup to a file.'),
@@ -223,6 +227,7 @@ NEW_EN=f'''
 <li>📴 <b>A plain offline line in Awitan Presenter.</b> When the team server cannot be reached, a line under the top bar says that the TV still works from the saved copy, that changes from Awitan will come in when the signal returns, and how many fixes are waiting to be sent. The red dot alone was too easy to miss or to misread.</li>
 <li>🔄 <b>Reload the app</b> at the bottom of Awitan, Awitan Presenter and Pangaral (and in the Presenter’s help): fetches fresh files when an old version seems stuck. Songs, lineups and settings stay.</li>
 <li>📘 <b>Guides:</b> <a href="/guides/en/worship-service-suite/#nosignal">No signal on Sunday?</a> (what keeps working, what pauses), a pilot note with the report channel, and answers for a dead laptop, cleared browser data or a lost editor card. New: <a href="/guides/en/outage-notice/">When sync is down: what to tell the church</a>, with a message ready to paste.</li>
+<li>📶 <b>Less mobile data</b> (December 8): Awitan and the Presenter no longer download the last big batch of songs again while they sit open; phones following the TV no longer download the whole lineup at every slide; Pangaral downloads each Bible once instead of twice. New guide: <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.</li>
 <li>🧹 Fixes: the Presenter’s help said version 1.0; Pangaral showed ** marks in a title pasted from plain-text notes.</li>
 </ul>
 <h2 id="v1-1">Version 1.1 · December 7, 2026</h2>
@@ -315,6 +320,7 @@ NEW_FIL=f'''
 <li>📴 <b>Simpleng offline na linya sa Awitan Presenter.</b> Kapag hindi maabot ang team server, may linya sa ilalim ng top bar na nagsasabing gumagana pa rin ang TV mula sa naka-save na kopya, na papasok ang changes mula sa Awitan pagbalik ng signal, at kung ilang fix ang naghihintay na maipadala. Madaling makaligtaan o maintindihang mali ang pulang tuldok lang.</li>
 <li>🔄 <b>I-reload ang app</b> sa ibaba ng Awitan, Awitan Presenter at Pangaral (at sa help ng Presenter): kumukuha ng bagong files kapag parang stuck ang lumang version. Nananatili ang songs, lineups at settings.</li>
 <li>📘 <b>Gabay:</b> <a href="/guides/worship-service-suite/#walang-signal">Walang signal sa Linggo?</a> (ano ang gumagana pa rin, ano ang naghihintay), paalala na pilot ito kasama ang report channel, at sagot para sa sirang laptop, naburang browser data o nawalang editor card. Bago: <a href="/guides/outage-notice/">Kapag down ang sync: ano ang sasabihin sa church</a>, may mensaheng handa nang i-paste.</li>
+<li>📶 <b>Mas tipid sa data</b> (December 8): hindi na dina-download ulit ng Awitan at ng Presenter ang huling malaking batch ng songs habang nakabukas lang; hindi na dina-download ng phones na sumusunod sa TV ang buong lineup sa bawat slide; isang beses na lang dina-download ng Pangaral ang bawat Bible sa halip na dalawa. Bagong gabay: <a href="/guides/mobile-data/">Gaano kalaking data ang nagagamit ng apps</a>.</li>
 <li>🧹 Mga ayos: version 1.0 ang nakasulat sa help ng Presenter; nagpapakita ang Pangaral ng ** sa title na pinaste mula sa plain-text notes.</li>
 </ul>
 <h2 id="v1-1">Version 1.1 · December 7, 2026</h2>
@@ -911,9 +917,184 @@ page('obs-lyrics-overlay',
  [('need','What you need'),('way-a','Way A: browser source'),('way-b','Way B: green window'),('look','The look of the words'),('service','During the service'),('two','Two computers and internet'),('video','Videos'),('faq','FAQ')],
  OBS_EN,OBS_FAQ_EN,lang='en',ser=cta(True,'presenter'))
 
+# ======================= Mobile data: how much the apps use =======================
+# Numbers measured on version 1.1.1 (December 8, 2026) in Chrome, counting every download and upload with
+# the extra bytes each request carries, then rounded up. The measuring setup is described in the guide.
+DATA_EN=f"""
+<p><b>The short answer:</b> each app downloads itself once. After that, the songs, lineups, sermon slides and Bibles stay on the phone or laptop, and reading, scrolling, transposing and showing them on the TV use <b>no data at all</b>. Data is used only for three things: the first open, the changes your team makes, and phones following the TV live.</p>
+<h2 id="sunday">A typical Sunday, in numbers</h2>
+<table class="tbl"><tr><th>Who</th><th>The first time</th><th>A usual Sunday after that</th></tr>
+<tr><td>📱 A member following the lineup on a phone</td><td>about 1.3 MB</td><td>about 0.5 MB</td></tr>
+<tr><td>🎵 Song leader or musician with Awitan (team of 100 songs)</td><td>about 1 MB</td><td>under 0.3 MB</td></tr>
+<tr><td>📺 Church laptop with Awitan Presenter, 2 hours, phones following</td><td>about 1 MB, plus about 1.2 MB for each Bible version used in the Bible tab</td><td>under 1 MB</td></tr>
+<tr><td>📖 Pastor making slides in Pangaral</td><td>about 2 MB, plus about 1.2 MB for each Bible version used</td><td>a few KB</td></tr>
+</table>
+<p class="tip">1 MB is 1,000 KB. For a sense of size: the whole 100-song library of a church downloads as about 50 KB, the size of one small photo.</p>
+<h2 id="stays">Once it is loaded, it stays on the device</h2>
+<p>The apps work like a songbook you carry: the first time, the pages are printed onto your phone or laptop. These use <b>no data</b>, with or without signal:</p>
+<ul>
+<li><b>Awitan:</b> opening songs, chords, Key and Capo, Lyrics only, Auto-scroll, font size, search, Print or save as PDF, and Copy as text for Messenger.</li>
+<li><b>Awitan Presenter:</b> showing on the TV, next slide, the clicker, black screen and logo, the look of the slides, the stage screen, videos and PDF slides from the laptop, and Bible verses once that version is saved.</li>
+<li><b>Pangaral:</b> reading the sermon file, finding the verses, making the slides, downloading PowerPoint and PDF, and showing them.</li>
+<li><b>Members’ phones:</b> scrolling and zooming the lineup, and opening it again later.</li>
+</ul>
+<p>With no signal at all, everything already on the device keeps working, and changes wait on the device until the signal returns. See <a href="/guides/en/worship-service-suite/#nosignal">No signal on Sunday?</a></p>
+<h2 id="awitan">Awitan</h2>
+<table class="tbl"><tr><th>What you do</th><th>Data used</th></tr>
+<tr><td>First open on this phone or computer</td><td>about 1 MB, once. It includes the 65 built-in hymns and what Awitan needs to open without signal.</td></tr>
+<tr><td>Each open after that</td><td>about 5 KB, to check for a newer version. None without signal.</td></tr>
+<tr><td>Joining a team (the team’s songs come in)</td><td>about 0.5 KB per song, once: 100 songs ≈ 50 KB, 500 songs ≈ 250 KB</td></tr>
+<tr><td>A song or lineup someone changed</td><td>1 to 2 KB each</td></tr>
+<tr><td>Awitan left open on the screen with a team</td><td>about 0.25 MB per hour (a tiny “anything new?” every 22 seconds). None when the screen is off or another app is in front.</td></tr>
+<tr><td>A song PDF</td><td>the size of the PDF file, once on each device</td></tr>
+<tr><td>Free songs (Awitan Library)</td><td>a few KB for the list; about 0.5 KB for each song you add</td></tr>
+<tr><td>Reading a screenshot or photo of lyrics</td><td>about 4.5 MB the first time only, for the text reader. Best done on Wi-Fi.</td></tr>
+<tr><td>Follow the leader or Lead group</td><td>about 2 KB for each slide change</td></tr>
+</table>
+<h2 id="presenter">Awitan Presenter</h2>
+<table class="tbl"><tr><th>What you do</th><th>Data used</th></tr>
+<tr><td>First open on the church laptop</td><td>about 0.8 MB, once, plus the team’s songs (about 0.5 KB each)</td></tr>
+<tr><td>Each open after that</td><td>about 10 KB</td></tr>
+<tr><td>Open during the service with nothing changing</td><td>about 0.3 MB per hour</td></tr>
+<tr><td>A lyric fix or lineup change from Awitan</td><td>1 to 2 KB each. Lineups appear by themselves: there is nothing to send.</td></tr>
+<tr><td>Sermon slides sent from Pangaral</td><td>about 5 KB for a 25-slide sermon</td></tr>
+<tr><td>Phones and the livestream following the TV</td><td>about 1 KB sent by the laptop for each slide change</td></tr>
+<tr><td>Bible tab</td><td>about 1.2 MB the first time each version is used, once. Pangaral on the same laptop and browser uses the same saved copy.</td></tr>
+<tr><td>Pictures put in the lineup</td><td>up to about 170 KB each. They are made small so the team’s other Presenter laptops get them too.</td></tr>
+<tr><td>Videos and PDF slides in the Media tab, the TV window, the stage screen</td><td>none: they stay on the laptop and go to the TV through the cable</td></tr>
+</table>
+<h2 id="pangaral">Pangaral</h2>
+<table class="tbl"><tr><th>What you do</th><th>Data used</th></tr>
+<tr><td>First open</td><td>about 2 MB, once: the letters for the slide styles and the PowerPoint and PDF makers</td></tr>
+<tr><td>Each open after that</td><td>about 1 KB</td></tr>
+<tr><td>A Bible version, the first time it is used</td><td>KJV or Berean Standard Bible about 1.2 MB, Ang Biblia 1905 about 1.3 MB, once each. “Save all 3 Bibles for offline” is about 4 MB in all.</td></tr>
+<tr><td>Uploading the sermon, finding verses, making slides, PowerPoint and PDF downloads</td><td>none: it all happens on the device</td></tr>
+<tr><td>NKJV or other verses typed or pasted in italics</td><td>none</td></tr>
+<tr><td>Send to Awitan Presenter</td><td>about 5 KB for a 25-slide sermon</td></tr>
+</table>
+<h2 id="phones">Members’ phones (the lineup link)</h2>
+<table class="tbl"><tr><th>What the member does</th><th>Data used</th></tr>
+<tr><td>Opens the lineup link the first time</td><td>about 0.8 MB, once. This also saves what the link needs to open later without signal.</td></tr>
+<tr><td>Opens it again</td><td>about 5 KB</td></tr>
+<tr><td>Keeps it on the screen before the service starts</td><td>about 0.2 MB per hour</td></tr>
+<tr><td>Follows the TV during the service</td><td>about 2 KB for each slide change, about 0.3 to 0.5 MB for a whole service</td></tr>
+<tr><td>Turns the screen off or switches to another app</td><td>none</td></tr>
+</table>
+<h2 id="save">Ways to use even less</h2>
+<ul>
+<li><b>Open each app once on Wi-Fi</b> (at home or at church) before Sunday. That first open is the biggest download, and after it the app opens even without signal.</li>
+<li>In Pangaral, tap <b>Save all 3 Bibles for offline</b> on Wi-Fi.</li>
+<li><b>Send the lineup link on Saturday</b>, so members open it on home Wi-Fi. On Sunday it opens from the saved copy and uses only a little data to follow the TV.</li>
+<li>Read the first screenshot of lyrics in Awitan on Wi-Fi, because the text reader downloads that first time.</li>
+<li>Members with very little data can read the words right in the group chat: the song leader pastes them with <b>Copy as text for Messenger</b> (lineup › ⋯).</li>
+<li><b>Do not clear the browser’s data</b> for the apps. It removes the saved copy, so everything downloads again, and the team link has to be opened again on that device.</li>
+</ul>
+<h2 id="how">How we measured</h2>
+<p>We measured version {VERSION} in December 2026 in Chrome, on a test copy of the apps and the team server that behaves like the real ones, counting every download and upload along with the extra bytes that travel with each request. The team had 100 songs, 4 lineups and a 25-slide sermon. The numbers above are rounded up, so your phone will usually show the same or a little less. Phones and browsers count data a little differently, and a new version of the apps downloads its changed files once (usually under 0.3 MB).</p>
+"""
+DATA_FIL=f"""
+<p><b>Maikling sagot:</b> isang beses lang nagda-download ang bawat app. Pagkatapos noon, nasa phone o laptop na ang songs, lineups, sermon slides at Bibles, at <b>walang data na nagagamit</b> sa pagbasa, pag-scroll, pag-transpose at pagpapakita nito sa TV. Sa tatlong bagay lang gumagamit ng data: ang unang bukas, ang changes na ginagawa ng team ninyo, at ang phones na sumusunod sa TV habang live.</p>
+<h2 id="linggo">Isang karaniwang Linggo, sa numero</h2>
+<table class="tbl"><tr><th>Sino</th><th>Sa unang beses</th><th>Sa karaniwang Linggo pagkatapos</th></tr>
+<tr><td>📱 Member na sumusunod sa lineup sa phone</td><td>mga 1.3 MB</td><td>mga 0.5 MB</td></tr>
+<tr><td>🎵 Song leader o musician na gumagamit ng Awitan (team na may 100 songs)</td><td>mga 1 MB</td><td>kulang sa 0.3 MB</td></tr>
+<tr><td>📺 Laptop ng church na may Awitan Presenter, 2 oras, may phones na sumusunod</td><td>mga 1 MB, dagdag ang mga 1.2 MB sa bawat Bible version na ginamit sa Bible tab</td><td>kulang sa 1 MB</td></tr>
+<tr><td>📖 Pastor na gumagawa ng slides sa Pangaral</td><td>mga 2 MB, dagdag ang mga 1.2 MB sa bawat Bible version na ginamit</td><td>ilang KB lang</td></tr>
+</table>
+<p class="tip">Ang 1 MB ay 1,000 KB. Para may ideya: ang buong library ng church na may 100 songs ay mga 50 KB lang i-download, kasinlaki ng isang maliit na picture.</p>
+<h2 id="naka-save">Kapag nabuksan na, nasa device na ito</h2>
+<p>Parang songbook na dala-dala ang apps: sa unang beses, naiimprenta ang pages sa phone o laptop ninyo. <b>Walang data</b> ang mga ito, may signal man o wala:</p>
+<ul>
+<li><b>Awitan:</b> pagbukas ng songs, chords, Key at Capo, Lyrics only, Auto-scroll, laki ng font, search, Print o i-save bilang PDF, at Kopyahin bilang text para sa Messenger.</li>
+<li><b>Awitan Presenter:</b> pagpapakita sa TV, next slide, ang clicker, black screen at logo, ang itsura ng slides, ang stage screen, videos at PDF slides mula sa laptop, at Bible verses kapag naka-save na ang version na iyon.</li>
+<li><b>Pangaral:</b> pagbasa ng sermon file, paghanap ng verses, paggawa ng slides, pag-download ng PowerPoint at PDF, at pagpapakita nito.</li>
+<li><b>Phones ng members:</b> pag-scroll at pag-zoom ng lineup, at pagbukas ulit nito mamaya.</li>
+</ul>
+<p>Kahit walang signal, gumagana pa rin ang lahat ng nasa device na, at naghihintay sa device ang changes hanggang bumalik ang signal. Tingnan ang <a href="/guides/worship-service-suite/#walang-signal">Walang signal sa Linggo?</a></p>
+<h2 id="awitan">Awitan</h2>
+<table class="tbl"><tr><th>Ginagawa mo</th><th>Data na nagagamit</th></tr>
+<tr><td>Unang bukas sa phone o computer na ito</td><td>mga 1 MB, isang beses. Kasama na rito ang 65 hymns na built-in at ang kailangan ng Awitan para bumukas kahit walang signal.</td></tr>
+<tr><td>Bawat bukas pagkatapos noon</td><td>mga 5 KB, para tingnan kung may bagong version. Wala kapag walang signal.</td></tr>
+<tr><td>Pagsali sa team (papasok ang songs ng team)</td><td>mga 0.5 KB bawat song, isang beses: 100 songs ≈ 50 KB, 500 songs ≈ 250 KB</td></tr>
+<tr><td>Song o lineup na binago ng iba</td><td>1 hanggang 2 KB bawat isa</td></tr>
+<tr><td>Nakabukas ang Awitan sa screen habang may team</td><td>mga 0.25 MB bawat oras (maliit na “may bago ba?” bawat 22 segundo). Wala kapag patay ang screen o ibang app ang nasa harap.</td></tr>
+<tr><td>PDF ng song</td><td>kung gaano kalaki ang PDF file, isang beses sa bawat device</td></tr>
+<tr><td>Libreng songs (Awitan Library)</td><td>ilang KB para sa listahan; mga 0.5 KB sa bawat song na idinagdag</td></tr>
+<tr><td>Pagbasa ng screenshot o picture ng lyrics</td><td>mga 4.5 MB sa unang beses lang, para sa pambasa ng text. Mas mabuting gawin sa Wi-Fi.</td></tr>
+<tr><td>Follow the leader o Lead group</td><td>mga 2 KB sa bawat palit ng slide</td></tr>
+</table>
+<h2 id="presenter">Awitan Presenter</h2>
+<table class="tbl"><tr><th>Ginagawa mo</th><th>Data na nagagamit</th></tr>
+<tr><td>Unang bukas sa laptop ng church</td><td>mga 0.8 MB, isang beses, dagdag ang songs ng team (mga 0.5 KB bawat isa)</td></tr>
+<tr><td>Bawat bukas pagkatapos noon</td><td>mga 10 KB</td></tr>
+<tr><td>Nakabukas habang service at walang nagbabago</td><td>mga 0.3 MB bawat oras</td></tr>
+<tr><td>Lyric fix o pagbabago sa lineup mula sa Awitan</td><td>1 hanggang 2 KB bawat isa. Kusang lumalabas ang lineups: walang kailangang ipadala.</td></tr>
+<tr><td>Sermon slides na ipinadala mula sa Pangaral</td><td>mga 5 KB para sa sermon na may 25 slides</td></tr>
+<tr><td>Phones at livestream na sumusunod sa TV</td><td>mga 1 KB na ipinapadala ng laptop sa bawat palit ng slide</td></tr>
+<tr><td>Bible tab</td><td>mga 1.2 MB sa unang gamit ng bawat version, isang beses. Iisang naka-save na kopya ang gamit ng Pangaral sa parehong laptop at browser.</td></tr>
+<tr><td>Pictures na inilagay sa lineup</td><td>hanggang mga 170 KB bawat isa. Pinaliliit ito para makuha rin ng ibang Presenter laptops ng team.</td></tr>
+<tr><td>Videos at PDF slides sa Media tab, ang TV window, ang stage screen</td><td>wala: nananatili sa laptop at dumadaan sa cable papunta sa TV</td></tr>
+</table>
+<h2 id="pangaral">Pangaral</h2>
+<table class="tbl"><tr><th>Ginagawa mo</th><th>Data na nagagamit</th></tr>
+<tr><td>Unang bukas</td><td>mga 2 MB, isang beses: ang letters para sa itsura ng slides at ang gumagawa ng PowerPoint at PDF</td></tr>
+<tr><td>Bawat bukas pagkatapos noon</td><td>mga 1 KB</td></tr>
+<tr><td>Bible version, sa unang gamit nito</td><td>KJV o Berean Standard Bible mga 1.2 MB, Ang Biblia 1905 mga 1.3 MB, isang beses bawat isa. Mga 4 MB lahat ang “I-save ang 3 Bible para sa offline”.</td></tr>
+<tr><td>Pag-upload ng sermon, paghanap ng verses, paggawa ng slides, pag-download ng PowerPoint at PDF</td><td>wala: sa device mismo ginagawa ang lahat</td></tr>
+<tr><td>NKJV o ibang verses na tinype o pinaste nang naka-italic</td><td>wala</td></tr>
+<tr><td>Ipadala sa Awitan Presenter</td><td>mga 5 KB para sa sermon na may 25 slides</td></tr>
+</table>
+<h2 id="phones">Phones ng members (ang lineup link)</h2>
+<table class="tbl"><tr><th>Ginagawa ng member</th><th>Data na nagagamit</th></tr>
+<tr><td>Unang bukas ng lineup link</td><td>mga 0.8 MB, isang beses. Sine-save din nito ang kailangan ng link para bumukas mamaya kahit walang signal.</td></tr>
+<tr><td>Binuksan ulit</td><td>mga 5 KB</td></tr>
+<tr><td>Nakabukas sa screen bago magsimula ang service</td><td>mga 0.2 MB bawat oras</td></tr>
+<tr><td>Sumusunod sa TV habang service</td><td>mga 2 KB sa bawat palit ng slide, mga 0.3 hanggang 0.5 MB sa buong service</td></tr>
+<tr><td>Pinatay ang screen o lumipat sa ibang app</td><td>wala</td></tr>
+</table>
+<h2 id="tipid">Paano pa makakatipid</h2>
+<ul>
+<li><b>Buksan nang isang beses ang bawat app sa Wi-Fi</b> (sa bahay o sa church) bago mag-Linggo. Ang unang bukas ang pinakamalaking download, at pagkatapos noon bumubukas na ang app kahit walang signal.</li>
+<li>Sa Pangaral, i-tap ang <b>I-save ang 3 Bible para sa offline</b> habang naka-Wi-Fi.</li>
+<li><b>Ipadala ang lineup link sa Sabado</b>, para mabuksan ito ng members sa Wi-Fi sa bahay. Sa Linggo, bubukas ito mula sa naka-save na kopya at kaunting data na lang ang gagamitin sa pagsunod sa TV.</li>
+<li>Basahin sa Wi-Fi ang unang screenshot ng lyrics sa Awitan, dahil sa unang beses nagda-download ang pambasa ng text.</li>
+<li>Puwedeng basahin ng members na kaunti lang ang data ang lyrics mismo sa group chat: ipe-paste ito ng song leader gamit ang <b>Kopyahin bilang text para sa Messenger</b> (lineup › ⋯).</li>
+<li><b>Huwag i-clear ang browser data</b> ng apps. Nabubura nito ang naka-save na kopya, kaya magda-download ulit ang lahat, at kailangang buksan ulit ang team link sa device na iyon.</li>
+</ul>
+<h2 id="paano">Paano namin sinukat</h2>
+<p>Sinukat namin ang version {VERSION} noong Disyembre 2026 sa Chrome, sa test copy ng apps at ng team server na kumikilos gaya ng totoo, at binilang ang bawat download at upload kasama ang dagdag na bytes na sumasabay sa bawat request. May 100 songs, 4 na lineups at sermon na may 25 slides ang team. Inakyat namin ang numbers sa itaas, kaya karaniwang pareho o mas kaunti ang makikita sa phone ninyo. Medyo magkakaiba ang pagbilang ng data ng bawat phone at browser, at isang beses lang nagda-download ang bagong version ng apps ng files na nagbago (karaniwang kulang sa 0.3 MB).</p>
+"""
+DATA_FAQ_EN=[
+ ('Does the TV use data?','No. The TV window is drawn by the church laptop and goes to the TV through the HDMI cable. Only the laptop talks to the team server, and only for changes.'),
+ ('Does keeping an app open use data?','A little, only while it is on the screen and joined to a team: it asks the team server “anything new?” about every 22 seconds, about 0.2 to 0.3 MB per hour. With the screen off or another app in front, it stops asking.'),
+ ('Do updates of the apps use data?','When we release a new version, each app downloads only the files that changed, once, usually under 0.3 MB. The songs, lineups and Bibles already saved are kept.'),
+]
+DATA_FAQ_FIL=[
+ ('Gumagamit ba ng data ang TV?','Hindi. Ang laptop ng church ang gumuguhit ng TV window at dumadaan ito sa HDMI cable papunta sa TV. Ang laptop lang ang kumakausap sa team server, at para lang sa changes.'),
+ ('Gumagamit ba ng data kapag nakabukas lang ang app?','Kaunti, habang nasa screen lang ito at kasali sa team: nagtatanong ito sa team server ng “may bago ba?” mga bawat 22 segundo, mga 0.2 hanggang 0.3 MB bawat oras. Kapag patay ang screen o ibang app ang nasa harap, tumitigil ito.'),
+ ('Gumagamit ba ng data ang updates ng apps?','Kapag may bagong version, ang files lang na nagbago ang dina-download ng bawat app, isang beses, karaniwang kulang sa 0.3 MB. Naiiwan ang songs, lineups at Bibles na naka-save na.'),
+]
+page('mobile-data',
+ 'Gaano Kalaking Data ang Nagagamit ng Awitan, Awitan Presenter at Pangaral',
+ 'Ilang MB ang unang bukas ng bawat app, ang isang karaniwang Linggo, at bakit walang data ang pagbasa at pagpapakita kapag nabuksan na ang songs at slides. May tips para makatipid.',
+ 'Gaano kalaking data ang nagagamit ng apps?',
+ 'Isang beses lang nagda-download ang bawat app. Pagkatapos noon, walang data ang pagbasa at pagpapakita ng songs at slides.',
+ 'Gabay · Worship Service Suite · Version '+VERSION,
+ [('linggo','Isang karaniwang Linggo'),('naka-save','Nasa device na'),('awitan','Awitan'),('presenter','Awitan Presenter'),('pangaral','Pangaral'),('phones','Phones ng members'),('tipid','Paano makakatipid'),('faq','Mga tanong')],
+ DATA_FIL,DATA_FAQ_FIL,lang='fil',ser=cta(False))
+page('mobile-data',
+ 'How Much Mobile Data Awitan, Awitan Presenter and Pangaral Use',
+ 'How many MB each app uses on the first open and on a usual Sunday, and why reading and showing songs and slides use no data once they are loaded. With tips to use even less.',
+ 'How much mobile data do the apps use?',
+ 'Each app downloads itself once. After that, reading and showing the songs and slides use no data.',
+ 'Guide · Worship Service Suite · Version '+VERSION,
+ [('sunday','A typical Sunday'),('stays','It stays on the device'),('awitan','Awitan'),('presenter','Awitan Presenter'),('pangaral','Pangaral'),('phones','Members’ phones'),('save','Use even less'),('faq','Questions')],
+ DATA_EN,DATA_FAQ_EN,lang='en',ser=cta(True))
+
 # ======================= 3. Awitan Presenter FAQ =======================
 P_EN=[
  ('Getting started','start',[
+ ('Does the Presenter use a lot of data?','No. The first open downloads about 0.8 MB, and during the service it uses about 0.3 MB per hour, plus about 1 KB for each slide change when phones follow. The TV, videos and PDF slides use none. Details: <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.'),
   ('What do we need to use Awitan Presenter?','A laptop connected to the TV or projector with an HDMI cable, and Chrome, Edge or Safari. Nothing to install and no sign-up. On Windows press Win + P and choose Extend; on a Mac, don’t mirror the displays.'),
   ('Do we need Awitan to use the Presenter?','For songs, yes: the songs and lineups come from Awitan. Without songs, the Presenter still shows Bible verses, announcements, a countdown, a scrolling notice, pictures, videos and PDF slides.'),
   ('How do we connect the Presenter to our team?','In Awitan, open the Team tab and copy the link under “Lyrics on the church TV”, then open it on the church laptop. Or, in the Presenter, choose “+ Add a team library…” at the top left and paste the team link.'),
@@ -948,6 +1129,7 @@ P_EN=[
 ]
 P_FIL=[
  ('Pagsisimula','simula',[
+ ('Malakas ba sa data ang Presenter?','Hindi. Mga 0.8 MB ang unang bukas, at mga 0.3 MB bawat oras habang service, dagdag ang mga 1 KB sa bawat palit ng slide kapag may phones na sumusunod. Walang data ang TV, videos at PDF slides. Detalye: <a href="/guides/mobile-data/">Gaano kalaking data ang nagagamit ng apps</a>.'),
   ('Ano ang kailangan para gamitin ang Awitan Presenter?','Laptop na nakakabit sa TV o projector gamit ang HDMI cable, at Chrome, Edge o Safari. Walang ii-install at walang sign-up. Sa Windows, pindutin ang Win + P at piliin ang Extend; sa Mac, huwag i-mirror ang displays.'),
   ('Kailangan ba ng Awitan para magamit ang Presenter?','Para sa songs, oo: galing sa Awitan ang songs at lineups. Kahit walang songs, kaya pa ring ilabas ng Presenter ang Bible verses, announcements, countdown, scrolling notice, pictures, videos at PDF slides.'),
   ('Paano ikakabit ang Presenter sa team namin?','Sa Awitan, buksan ang Team tab at kopyahin ang link sa ilalim ng “Lyrics sa TV ng church”, tapos buksan ito sa laptop ng church. O kaya, sa Presenter, piliin ang “+ Magdagdag ng team library…” sa kaliwang itaas at i-paste ang team link.'),
@@ -1000,6 +1182,7 @@ page('awitan-presenter-faq',
 # ======================= 4. Pangaral FAQ =======================
 G_EN=[
  ('Making the slides','make',[
+ ('Does Pangaral use a lot of data?','Only the first time: about 2 MB for the app and about 1.2 MB for each Bible version you use. Reading the sermon, making the slides and downloading PowerPoint or PDF happen on the device and use none. Details: <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.'),
   ('How does Pangaral find the verses?','Upload the sermon (Word .docx, PDF, OpenDocument or text) or paste it. Pangaral reads references like “John 3:16”, “Juan 3:16-18” or “Rom. 8:28” and makes one slide per verse, in the order of the sermon. Check the list in step 2: untick a verse you won’t show, or fix a reference by typing over it.'),
   ('Can main points have their own slides?','Yes. Words in bold in your sermon each get a slide, in sermon order. In “Lecture or Bible class” mode, big bold headers stay at the top while the points and verses under them change below.'),
   ('Which Bible versions are built in?','The King James Version, the Berean Standard Bible and Ang Biblia 1905 (Tagalog). You can show two at once, for example English with Tagalog below it.'),
@@ -1022,6 +1205,7 @@ G_EN=[
 ]
 G_FIL=[
  ('Paggawa ng slides','make',[
+ ('Malakas ba sa data ang Pangaral?','Sa unang beses lang: mga 2 MB para sa app at mga 1.2 MB sa bawat Bible version na gagamitin. Sa device mismo ginagawa ang pagbasa ng sermon, paggawa ng slides at pag-download ng PowerPoint o PDF, kaya walang data. Detalye: <a href="/guides/mobile-data/">Gaano kalaking data ang nagagamit ng apps</a>.'),
   ('Paano hinahanap ng Pangaral ang verses?','I-upload ang sermon (Word .docx, PDF, OpenDocument o text) o i-paste ito. Binabasa ng Pangaral ang references gaya ng “John 3:16”, “Juan 3:16-18” o “Rom. 8:28” at gumagawa ng isang slide bawat verse, ayon sa pagkakasunod sa sermon. I-check ang listahan sa step 2: alisin ang check sa verse na hindi ipapakita, o ayusin ang reference sa pag-type sa ibabaw nito.'),
   ('Puwede bang may sariling slide ang main points?','Oo. May sariling slide ang bawat salitang naka-bold sa sermon, ayon sa pagkakasunod. Sa “Lecture o Bible class” mode, nananatili sa itaas ang malalaking bold na headers habang nagpapalit sa ibaba ang points at verses.'),
   ('Anong Bible versions ang kasama na?','Ang King James Version, ang Berean Standard Bible at ang Ang Biblia 1905 (Tagalog). Puwedeng sabay ang dalawa, halimbawa English na may Tagalog sa ibaba.'),

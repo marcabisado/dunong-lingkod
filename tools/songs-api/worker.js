@@ -23,7 +23,8 @@
      DELETE /api/t/:id/f/:fid/0                                                remove a PDF no song uses anymore (409 if a song still uses it)
      POST   /api/cleanup[?dry=1]                              -> {removedPdfs, freedMB}  remove PDFs no song uses (BACKUP_KEY); also runs weekly
      POST   /api/t/:id/live                 {sid, state}      -> {v}            leader: which song/section is on now
-     GET    /api/s/:sid                                       -> setlist or song book, read-only, no key (with live state)
+     GET    /api/s/:sid[?u=UPDATED]                           -> setlist or song book, read-only, no key (with live state);
+                                                                 with ?u= and nothing changed: {same: true, updated, live}
      GET    /api/s/:sid/live?v=N                              -> {v, state}     waits up to 25 s for the leader to move
      POST   /api/t/:id/out                  {code, state}     -> {v}            Presenter: what the livestream overlay shows now
      GET    /api/o/:code?v=N                                  -> {v, state}     the livestream overlay (OBS browser source); waits up to 20 s
@@ -72,6 +73,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS keys_hash ON keys (team, keyhash)`
 ];
 let ready = false;
+/* a phone that already has this version (?u=UPDATED): answer only the live state, not every song again */
+const same = (url, updated) => { const u = url.searchParams.get('u'); return u !== null && u !== '' && +u === +updated; };
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
 
 function cors(req) {
@@ -478,17 +481,20 @@ export default {
           /* the whole lineup in order: {s: index in songs} or {d: sermon slides}; older pages only read "songs" */
           let si = 0; const order = [];
           for (const i of sd.items || []) { if (i && songs[i.song]) order.push({ s: si++ }); else if (i && i.deck && decks[i.deck]) order.push({ d: decks[i.deck] }); }
+          if (same(url, set.updated)) return json(req, { kind: 'set', same: true, updated: set.updated, live: await liveState(db, p[2]) }, 200, { 'Cache-Control': 'no-store' });
           return json(req, { kind: 'set', team: team ? team.name : '', name: sd.name || '', date: sd.date || '', songs: list, order, updated: set.updated, live: await liveState(db, p[2]) }, 200, cache);
         }
         if (sh.kind === 'song') {
           const r = await db.prepare("SELECT data, updated FROM items WHERE team = ? AND kind = 'song' AND id = ? AND deleted = 0").bind(sh.team, sh.ref).first();
           if (!r) return fail(req, 'not found', 404);
           const sg = pick(JSON.parse(r.data));
+          if (same(url, r.updated)) return json(req, { kind: 'song', same: true, updated: r.updated }, 200, { 'Cache-Control': 'no-store' });
           return json(req, { kind: 'song', team: team ? team.name : '', name: sg.title, songs: [sg], updated: r.updated }, 200, cache);
         }
         const rs = await db.prepare("SELECT data, updated FROM items WHERE team = ? AND kind = 'song' AND deleted = 0").bind(sh.team).all();
         let up = 0; const list = rs.results.map(r => { up = Math.max(up, r.updated); return pick(JSON.parse(r.data)); })
           .sort((a, b) => a.title.localeCompare(b.title));
+        if (same(url, up)) return json(req, { kind: 'book', same: true, updated: up }, 200, { 'Cache-Control': 'no-store' });
         return json(req, { kind: 'book', team: team ? team.name : '', name: team ? team.name : '', songs: list, updated: up }, 200, cache);
       }
 
@@ -553,7 +559,11 @@ export default {
           /* a small group sees all songs, but only its own group's lineups */
           const visible = it => role !== 'group' || (it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
           const items = all.filter(visible);
-          const cursor = all.length ? all[all.length - 1].seq : Math.max(+body.since || 0, 0);
+          /* The next pull looks back 15 s before the cursor (see above). Once this pull has covered that window, move the
+             cursor up to 15 s before now, so an idle device does not download the last big import again every minute. */
+          const more = all.length === 2000;
+          const last = all.length ? all[all.length - 1].seq : Math.max(+body.since || 0, 0);
+          const cursor = more ? last : Math.max(last, now - 15e6);
           /* what this link was not allowed to change, as the server has it now, so the device can put it back */
           const back = [];
           for (const r of rejected) {
@@ -561,7 +571,7 @@ export default {
             back.push(row && visible({ kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null })
               ? { kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null, updated: row.updated, deleted: !!row.deleted } : { kind: r.kind, id: r.id, gone: true });
           }
-          return json(req, { items, cursor, more: all.length === 2000, name: team.name, role, grp: team.grp, rejected: back });
+          return json(req, { items, cursor, more, name: team.name, role, grp: team.grp, rejected: back });
         }
 
         /* lineups only, so Pangaral can add a sermon to one without pulling every song */
