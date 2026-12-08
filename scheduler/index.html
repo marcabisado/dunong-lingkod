@@ -225,6 +225,8 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
       <p>Yes. Choose Add one date, type the name of the event, and tick Text only. The row shows your text across the whole schedule.</p>
       <h3>Can a pastor always preach on the first Sunday?</h3>
       <p>Yes. Add a fixed assignment: every 1st Sunday of the month, every 2 weeks, every week or one date.</p>
+      <h3>Can two people always serve together?</h3>
+      <p>Yes. In People › Partners, tick the people who serve together, such as a couple or two backups. Auto-fill puts them on the same date when they are both free.</p>
       <h3>Is it free?</h3>
       <p>Yes. No sign-up, no ads, no watermark.</p>
     </div>
@@ -259,6 +261,8 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
       <p>Oo. Piliin ang Magdagdag ng isang petsa, i-type ang pangalan ng event, at i-tsek ang Text lang. Lalabas ang text mo sa buong hilera ng schedule.</p>
       <h3>Puwede bang laging pastor ang magpreach tuwing unang Linggo?</h3>
       <p>Oo. Magdagdag ng fixed assignment: bawat unang Linggo ng buwan, bawat 2 linggo, bawat linggo o isang petsa.</p>
+      <h3>Puwede bang laging magkasama ang dalawang tao?</h3>
+      <p>Oo. Sa Mga tao › Partners, i-tsek ang mga taong magkasamang maglilingkod, gaya ng mag-asawa o dalawang backup. Ilalagay sila ng Auto-fill sa iisang petsa kapag pareho silang bakante.</p>
       <h3>Libre ba ito?</h3>
       <p>Oo. Walang sign-up, walang ads, walang watermark.</p>
     </div>
@@ -339,7 +343,7 @@ listName:'List name',names:n=>n===1?'1 name':n+' names',newListB:'＋ New list',
 usedBy:'Used in',notUsed:'Not used in any schedule yet',
 everyone:'Everyone',evP:'How often each person is scheduled, from today on. Use it to share the work fairly.',
 thName:'Name',thLists:'Lists',thUp:'Coming',thNext:'Next',thPast:'Past 3 months',
-renameH:'Rename a person everywhere',renameP:'Fixes a misspelled name in every list, schedule and fixed assignment.',renFrom:'Name now',renTo:'New name',renBtn:'Rename',renamed:n=>'Renamed in '+n+' places.',
+ptH:'Partners: serve together',ptP:'People in a group are put on the same date when they are free, for example a couple, a new singer with a mentor, or two backups who always come together. Each one still goes only in a column whose list has their name.',ptAdd:'＋ Partners',ptPick:'Tick 2 or more people who serve together.',ptNeed2:'Tick at least 2 people.',ptSaved:'Saved. Press Shuffle to put them together on the coming dates.',ptHere:n=>'Partner '+n+' is on this date',renameH:'Rename a person everywhere',renameP:'Fixes a misspelled name in every list, schedule and fixed assignment.',renFrom:'Name now',renTo:'New name',renBtn:'Rename',renamed:n=>'Renamed in '+n+' places.',
 /* rules */
 rulesH:'Fixed assignments and days off',rulesP:'A fixed assignment always puts a person in a column, for example the senior pastor preaches every 1st Sunday. A day off keeps a person out of every schedule on those dates.',
 addMust:'＋ Fixed assignment',addCant:'＋ Day off',noRules:'None yet.',
@@ -419,7 +423,7 @@ listName:'Pangalan ng listahan',names:n=>n+' pangalan',newListB:'＋ Bagong list
 usedBy:'Gamit sa',notUsed:'Hindi pa gamit sa kahit anong schedule',
 everyone:'Lahat',evP:'Kung ilang beses naka-schedule ang bawat tao mula ngayon. Gamitin ito para patas ang hatian ng gawain.',
 thName:'Pangalan',thLists:'Listahan',thUp:'Darating',thNext:'Susunod',thPast:'Nakaraang 3 buwan',
-renameH:'Palitan ang pangalan sa lahat ng lugar',renameP:'Inaayos ang maling spelling sa bawat listahan, schedule at fixed assignment.',renFrom:'Pangalan ngayon',renTo:'Bagong pangalan',renBtn:'Palitan',renamed:n=>'Napalitan sa '+n+' lugar.',
+ptH:'Partners: magkasamang maglilingkod',ptP:'Inilalagay sa iisang petsa ang mga taong nasa iisang grupo kapag pareho silang bakante, halimbawa mag-asawa, bagong singer at ang mentor niya, o dalawang backup na laging magkasama. Sa column lang na may pangalan nila sa listahan sila mailalagay.',ptAdd:'＋ Partners',ptPick:'I-tsek ang 2 o higit pang taong magkasamang maglilingkod.',ptNeed2:'Mag-tsek ng hindi bababa sa 2 tao.',ptSaved:'Na-save. Pindutin ang Shuffle para magkasama sila sa darating na petsa.',ptHere:n=>'Nasa petsang ito ang partner na si '+n,renameH:'Palitan ang pangalan sa lahat ng lugar',renameP:'Inaayos ang maling spelling sa bawat listahan, schedule at fixed assignment.',renFrom:'Pangalan ngayon',renTo:'Bagong pangalan',renBtn:'Palitan',renamed:n=>'Napalitan sa '+n+' lugar.',
 rulesH:'Fixed assignments at day off',rulesP:'Laging inilalagay ng fixed assignment ang isang tao sa isang column, halimbawa ang senior pastor ang nagpi-preach tuwing unang Linggo. Inaalis naman ng day off ang tao sa lahat ng schedule sa mga petsang iyon.',
 addMust:'＋ Fixed assignment',addCant:'＋ Day off',noRules:'Wala pa.',
 mustT:'Fixed assignment',cantT:'Day off',person:'Tao',sched:'Schedule',col:'Column',when:'Kailan',
@@ -471,12 +475,12 @@ function sample(){
   let s=nextWd(TODAY,0);
   for(let i=0;i<8;i++){const d=addDays(s,7*i);main.rows.push(newRow(d,'9:00 AM'));out.rows.push(newRow(d,'3:00 PM'))}
   main.rows.push(Object.assign(newRow(addDays(s,13),'5:00 PM'),{label:'Christmas Party',text:true}));
-  const D={v:1,sample:true,lists:[SP,WL,EM,SG,KB,GT,DR],scheds:[main,out],rules:[],set:{win:'day',rest:true,title:''}};
+  const D={v:1,sample:true,lists:[SP,WL,EM,SG,KB,GT,DR],scheds:[main,out],rules:[],groups:[{id:uid(),names:['Sis. Bea Ramos','Bro. Carlo Villanueva']}],set:{win:'day',rest:true,title:''}};
   D.rules.push({id:uid(),kind:'must',p:'Ptr. Ramon Cruz',sid:main.id,cid:main.cols[0].id,when:'nth',nth:1,wd:0});
   D.rules.push({id:uid(),kind:'cant',p:'Sis. Mae Flores',when:'date',date:addDays(s,7)});
   return D;
 }
-function blank(){return{v:1,lists:[{id:uid(),name:'Speakers',names:[]},{id:uid(),name:'Worship leaders',names:[]},{id:uid(),name:'Emcees',names:[]}],scheds:[],rules:[],set:{win:'day',rest:true,title:''}}}
+function blank(){return{v:1,groups:[],lists:[{id:uid(),name:'Speakers',names:[]},{id:uid(),name:'Worship leaders',names:[]},{id:uid(),name:'Emcees',names:[]}],scheds:[],rules:[],set:{win:'day',rest:true,title:''}}}
 function newRow(date,time){return{id:uid(),date,time:time||'',label:'',text:false,cells:{}}}
 const nextWd=(from,wd)=>{const d=pd(from);d.setDate(d.getDate()+((wd-d.getDay()+7)%7));return ds(d)};
 
@@ -484,7 +488,7 @@ let D;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 let firstRun=false;
 if(!D||!Array.isArray(D.scheds)){D=sample();firstRun=true}
-D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});
+D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});D.groups=D.groups||[];
 let cur={v:'sched',sid:(D.scheds[0]||{}).id,hidePast:true};
 try{Object.assign(cur,JSON.parse(localStorage.getItem(KEY+'-ui'))||{})}catch(e){}
 if(!D.scheds.some(s=>s.id===cur.sid))cur.sid=(D.scheds[0]||{}).id;
@@ -515,6 +519,7 @@ function ruleHits(u,d){
 }
 function release(u){const s=S(u&&u.sid);if(!s)return;const c=s.cols.find(c=>c.id===u.cid);if(!c)return;s.rows.forEach(r=>{if(r.date<TODAY||r.text)return;(r.cells[c.id]||[]).forEach(e=>{if(e&&e.h==='r'&&norm(e.n)===norm(u.p))e.h='a'})})}
 const ruleFor=(s,r,c,e)=>D.rules.find(u=>u.kind==='must'&&u.sid===s.id&&u.cid===c.id&&norm(u.p)===norm(e.n)&&ruleHits(u,r.date));
+const partnersOf=n=>{const k=norm(n),o=new Set();(D.groups||[]).forEach(g=>{if(g.names.some(x=>norm(x)===k))g.names.forEach(x=>{if(norm(x)!==k)o.add(clean(x))})});return[...o]};
 const offOn=(name,d)=>D.rules.some(u=>u.kind==='cant'&&norm(u.p)===norm(name)&&ruleHits(u,d));
 function where(p){return p.c.name+(D.scheds.length>1?' · '+p.s.name:'')+(D.set.win==='week'?' · '+fmtD(p.r.date):'')}
 function probs(p,ix){
@@ -563,11 +568,19 @@ function autofill({sid=null,rowId=null,redo=false,avoid=null}={}){
           let sc=(cntL.get(c.list+'|'+k)||0)*10+(cntA.get(k)||0)*3+Math.random()*4;
           if(D.set.rest&&(dates.get(k)||[]).some(d=>win(d)!==win(r.date)&&Math.abs(dayDiff(d,r.date))<=7))sc+=25;
           if(pv.includes(k))sc+=40;
+          const pts=partnersOf(n);if(pts.length){if(pts.some(x=>inRow.has(norm(x))))sc-=60;else if(pts.some(x=>(ix.get(win(r.date)+'|'+norm(x))||[]).length||offOn(x,r.date)))sc+=15}
           cands.push({n,sc})}
         if(!cands.length)continue;
         cands.sort((x,y)=>x.sc-y.sc);const n=cands[0].n;
         a[i]={n,h:'a'};filled++;
         const p={s,r,c,i,e:a[i]};const k=win(r.date)+'|'+norm(n);if(!ix.has(k))ix.set(k,[]);ix.get(k).push(p);bump(c.list,n,r.date);
+        // partners serve together: put each free partner in an empty box of this same date (same column first)
+        for(const pn of partnersOf(n)){const pk=norm(pn);
+          const inR=s.cols.some(cc=>(r.cells[cc.id]||[]).some(e=>e&&norm(e.n)===pk));if(inR)continue;
+          if((ix.get(win(r.date)+'|'+pk)||[]).length||offOn(pn,r.date))continue;
+          const order=[c,...s.cols.filter(cc=>cc!==c)];
+          for(const cc of order){const ll=LST(cc.list);if(!ll||!ll.names.some(x=>norm(x)===pk))continue;const aa=cellArr(r,cc);const j=aa.findIndex(e=>!e||!e.n);if(j<0)continue;
+            aa[j]={n:clean(pn),h:'a'};filled++;const pp={s,r,c:cc,i:j,e:aa[j]};const kk=win(r.date)+'|'+pk;if(!ix.has(kk))ix.set(kk,[]);ix.get(kk).push(pp);bump(cc.list,pn,r.date);break}}
       }
     }
   }
@@ -684,8 +697,9 @@ function cellDlg(sid,rid,cid,slot){
   const curE=a[slot];
   const info=names.map(n=>{const k=norm(n);const busy=(ix.get(win(r.date)+'|'+k)||[]).filter(q=>!(q.r===r&&q.c===c&&q.i===slot));const cant=offOn(n,r.date);const row=inRow.has(k);
     const near=placements().some(p=>norm(p.e.n)===k&&p.r.date!==r.date&&Math.abs(dayDiff(p.r.date,r.date))<=7&&win(p.r.date)!==win(r.date));
-    let st='',cls='';if(cant){st=t('cantS');cls='cant'}else if(row){st=t('inRow');cls='busy'}else if(busy.length){st=t('busyAt',where(busy[0]));cls='busy'}else if(near)st=t('lastW');
-    return{n,k,cls,st,cnt:counts.get(k)||0,rank:(cls?100:0)+(near?10:0)+(counts.get(k)||0)}}).sort((x,y)=>x.rank-y.rank||x.n.localeCompare(y.n));
+    const ptHere=partnersOf(n).find(x=>inRow.has(norm(x)));
+    let st='',cls='';if(cant){st=t('cantS');cls='cant'}else if(row){st=t('inRow');cls='busy'}else if(busy.length){st=t('busyAt',where(busy[0]));cls='busy'}else if(ptHere)st=t('ptHere',ptHere);else if(near)st=t('lastW');
+    return{n,k,cls,st,cnt:counts.get(k)||0,rank:(cls?100:0)+(ptHere&&!cls?-50:0)+(near?10:0)+(counts.get(k)||0)}}).sort((x,y)=>x.rank-y.rank||x.n.localeCompare(y.n));
   let b='<p class="hint" style="margin-top:0">'+esc(fmtD(r.date,true))+(r.time?' · '+esc(r.time):'')+(D.scheds.length>1?' · '+esc(s.name):'')+'</p>';
   if(c.n>1){b+='<div class="cur-chips" role="group">'+a.map((e,i)=>'<span class="chip'+(i===slot?' sel':'')+'" data-slot="'+i+'" tabindex="0">'+esc(t('slot',i+1))+': '+(e&&e.n?esc(e.n):'—')+'</span>').join('')+'</div>'}
   if(curE&&curE.n){
@@ -818,6 +832,7 @@ function rPeople(){
     const ls=D.lists.filter(l=>l.names.some(x=>norm(x)===k)).map(l=>l.name).join(', ');
     h+='<tr><td>'+esc(n)+'</td><td class="hint" style="margin:0">'+esc(ls)+'</td><td class="n">'+up.length+'</td><td class="n">'+past+'</td><td>'+(up[0]?esc(fmtD(up[0].r.date))+' · '+esc(up[0].c.name):'—')+'</td></tr>'});
   h+='</tbody></table></div>';
+  h+='<h2 class="sec">🤝 '+esc(t('ptH'))+'</h2><p class="hint" style="margin-top:-4px;max-width:72ch">'+esc(t('ptP'))+'</p>'+(D.groups.length?'<ul class="rules" style="margin-top:10px">'+D.groups.map(g=>'<li data-g="'+g.id+'"><span class="k" aria-hidden="true">🤝</span><p>'+g.names.map(esc).join(' + ')+'</p><button type="button" data-ge>✎</button><button type="button" class="danger" data-gr aria-label="'+esc(t('del'))+'">✕</button></li>').join('')+'</ul>':'<p class="hint">'+esc(t('noRules'))+'</p>')+'<div class="acts"><button type="button" id="gAdd">'+esc(t('ptAdd'))+'</button></div>';
   h+='<h2 class="sec">'+esc(t('renameH'))+'</h2><div class="box"><p class="hint" style="margin-top:0">'+esc(t('renameP'))+'</p><div class="row2"><label class="f">'+esc(t('renFrom'))+'<select id="rnF"><option value="">'+esc(t('choose'))+'</option>'+names.map(n=>'<option>'+esc(n)+'</option>').join('')+'</select></label><label class="f">'+esc(t('renTo'))+'<input id="rnT"></label></div><div class="acts"><button type="button" id="rnGo">'+esc(t('renBtn'))+'</button></div></div>';
   app.innerHTML=h;
   app.querySelectorAll('.card[data-l]').forEach(card=>{const l=LST(card.dataset.l);
@@ -825,7 +840,17 @@ function rPeople(){
       if(inp.dataset.k==='names')inp.oninput=()=>{const lab=inp.closest('label');lab.firstChild.textContent=t('names',inp.value.split(/\r?\n/).filter(x=>clean(x)).length)}});
     card.querySelector('[data-dl]').onclick=()=>{if(!confirm(t('delListQ',l.name)))return;change(()=>{D.lists.splice(D.lists.indexOf(l),1);D.scheds.forEach(s=>{s.cols=s.cols.filter(c=>c.list!==l.id)})})}});
   $('nl').onclick=()=>{const n=clean(prompt(t('listNameQ'))||'');if(n)change(()=>D.lists.push({id:uid(),name:n,names:[]}))};
-  $('rnGo').onclick=()=>{const f=$('rnF').value,to=clean($('rnT').value);if(!f||!to)return;let n=0;change(()=>{const k=norm(f);D.lists.forEach(l=>l.names=l.names.map(x=>norm(x)===k?(n++,to):x));placements().forEach(p=>{if(norm(p.e.n)===k){p.e.n=to;n++}});D.rules.forEach(u=>{if(norm(u.p)===k){u.p=to;n++}})});toast(t('renamed',n))};
+  $('gAdd').onclick=()=>groupDlg({names:[]});
+  app.querySelectorAll('[data-g]').forEach(li=>{const g=D.groups.find(x=>x.id===li.dataset.g);li.querySelector('[data-gr]').onclick=()=>change(()=>D.groups.splice(D.groups.indexOf(g),1));li.querySelector('[data-ge]').onclick=()=>groupDlg(g)});
+  $('rnGo').onclick=()=>{const f=$('rnF').value,to=clean($('rnT').value);if(!f||!to)return;let n=0;change(()=>{const k=norm(f);D.lists.forEach(l=>l.names=l.names.map(x=>norm(x)===k?(n++,to):x));placements().forEach(p=>{if(norm(p.e.n)===k){p.e.n=to;n++}});D.rules.forEach(u=>{if(norm(u.p)===k){u.p=to;n++}});D.groups.forEach(g=>g.names=g.names.map(x=>norm(x)===k?(n++,to):x))});toast(t('renamed',n))};
+}
+function groupDlg(g0){
+  const sel=new Set(g0.names.map(norm));const names=allNames();
+  const b='<p class="hint" style="margin-top:0">'+esc(t('ptPick'))+'</p>'+names.map(n=>'<label class="chk" style="margin-top:6px"><input type="checkbox" data-pn value="'+esc(n)+'" '+(sel.has(norm(n))?'checked':'')+'><span>'+esc(n)+'</span></label>').join('');
+  const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="gGo">'+esc(t('save'))+'</button>';
+  openDlg(t('ptH'),b,f,()=>{$('gGo').onclick=()=>{const picked=[...$('dlgB').querySelectorAll('[data-pn]:checked')].map(x=>x.value);if(picked.length<2)return toast(t('ptNeed2'));
+    change(()=>{const i=D.groups.findIndex(x=>x.id===g0.id);const g={id:g0.id||uid(),names:picked};if(i>=0)D.groups[i]=g;else D.groups.push(g);autofill({})});dlg.close();toast(t('ptSaved'),t('shuffle'),()=>{change(()=>autofill({redo:true}));toast(t('shuffled'),t('undo'),undo)})}});
+
 }
 
 /* ---------- rules ---------- */
@@ -920,7 +945,7 @@ function rShare(){
   if($('ps'))$('ps').onclick=()=>picture().toBlob(async b=>{const f=new File([b],fileBase()+'.png',{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:fileBase()});else download(f.name,b)}catch(e){}},'image/png');
   $('bs').onclick=()=>download('Takda backup '+TODAY+'.json',new Blob([JSON.stringify({app:'takda',saved:new Date().toISOString(),data:D},null,1)],{type:'application/json'}));
   $('bo').onclick=()=>$('bf').click();
-  $('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;try{const j=JSON.parse(await f.text());const d=j&&(j.app==='takda'||j.app==='free-scheduler')?j.data:j;if(!d||!Array.isArray(d.scheds)||!Array.isArray(d.lists))throw 0;if(!confirm(t('bReplaceQ')))return;change(()=>{D=d;D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});D.rules=D.rules||[];cur.sid=(D.scheds[0]||{}).id});toast(t('bOk'))}catch(e){toast(t('bBad'))}$('bf').value=''};
+  $('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;try{const j=JSON.parse(await f.text());const d=j&&(j.app==='takda'||j.app==='free-scheduler')?j.data:j;if(!d||!Array.isArray(d.scheds)||!Array.isArray(d.lists))throw 0;if(!confirm(t('bReplaceQ')))return;change(()=>{D=d;D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});D.rules=D.rules||[];D.groups=D.groups||[];cur.sid=(D.scheds[0]||{}).id});toast(t('bOk'))}catch(e){toast(t('bBad'))}$('bf').value=''};
   $('smp').onclick=()=>{if(!confirm(t('freshQ')))return;change(()=>{D=sample();autofill({});cur.sid=D.scheds[0].id})};
 }
 const fileBase=()=>(D.set.title?D.set.title+' ':'')+'schedule '+TODAY;
