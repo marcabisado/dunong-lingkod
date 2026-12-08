@@ -2,7 +2,7 @@
 Run node tools/tests/server.mjs first, then: python3 tools/tests/presenter_ann.py  (CHROME=/path/to/chrome optional)"""
 import os, json, time, urllib.request, zlib, struct, tempfile
 from playwright.sync_api import sync_playwright
-B = 'http://localhost:8800'; RES = []; ERRS = []
+B = 'http://localhost:8800'; RES = []; ERRS = []; ANN_ID = ''; CD_IDS = []
 CHROME = os.environ.get('CHROME')
 def check(n, ok, d=''): RES.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + n + ('' if ok else '  -> ' + str(d)[-700:]), flush=True)
 def step(n, f):
@@ -22,6 +22,7 @@ api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': [
     {'kind': 'deck', 'id': 'dk1', 'data': {'id': 'dk1', 'title': 'Sermon Deck', 'spk': 'Ptr', 'slides': [{'type': 'h', 'text': 'Point one'}]}, 'updated': now},
     {'kind': 'set', 'id': 'set1', 'data': {'id': 'set1', 'name': 'Sunday', 'date': today, 'items': [{'song': 's1'}, {'deck': 'dk1', 'title': 'Sermon Deck', 'n': 1}]}, 'updated': now},
     {'kind': 'set', 'id': 'set2', 'data': {'id': 'set2', 'name': 'Wednesday Prayer', 'date': '2099-01-07', 'items': [{'song': 's1'}]}, 'updated': now}]
+    + [{'kind': 'deck', 'id': 'gone1', 'data': {'id': 'gone1', 'title': 'Deleted Long Ago', 'slides': [{'type': 'h', 'text': 'x' * 5000}]}, 'updated': now - 5000, 'deleted': True}]
     + [{'kind': 'deck', 'id': f'old{i}', 'data': {'id': f'old{i}', 'title': f'Old Sermon {i}', 'spk': 'Ptr', 'slides': [{'type': 'h', 'text': 'x'}]}, 'updated': now - 86400000 * (i + 1)} for i in range(10)]})
 def items(kind=None):
     return {(x['kind'], x['id']): x for x in api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': []})['items'] if kind is None or x['kind'] == kind}
@@ -46,10 +47,12 @@ with sync_playwright() as pw:
     rows = lambda P=M: [x.strip() for x in P.locator('#lineup li .t b').all_inner_texts()]
 
     def ann():
+        check('Sermon slides deleted before this update: their slides are cleared from the server', items('deck')[('deck', 'gone1')]['data'] is None, str(items('deck')[('deck', 'gone1')]['data'])[:80])
         M.click('.tabs [data-tab=more]'); M.wait_for_timeout(300)
         check('More: says announcements are kept for the team', 'team library' in M.locator('#left').inner_text() or 'team library' in M.inner_text('body'))
         M.fill('#annT', 'Fellowship Lunch'); M.fill('#annB', 'After the service\nat the hall\n\nBring a friend'); M.click('#annF button.gold'); M.wait_for_timeout(1500)
-        d = [x for x in items('deck').values() if x['data'].get('type') == 'ann']
+        d = [x for x in items('deck').values() if (x['data'] or {}).get('type') == 'ann']
+        global ANN_ID; ANN_ID = d[0]['id'] if d else ''
         check('Saved to the team library as an announcement', len(d) == 1 and d[0]['data']['title'] == 'Fellowship Lunch', d)
         check('...with one slide per paragraph (phones follow by number)', len(d[0]['data']['slides']) == 2 and d[0]['data']['slides'][0]['lines'] == ['After the service', 'at the hall'], d[0]['data']['slides'])
         check('Preview shows its 2 slides', M.locator('#pv .sl').count() == 2, M.locator('#pv .sl').count())
@@ -75,13 +78,14 @@ with sync_playwright() as pw:
         check('Lineup row shows 📢 and the title', any(r.startswith('📢') and 'Fellowship Lunch' in r for r in rows()), rows())
         # countdown
         M.click('.tabs [data-tab=more]'); M.wait_for_timeout(200); M.fill('#cdM', '3'); M.fill('#cdL', 'We start in'); M.click('#cdLn'); M.wait_for_timeout(300); M.locator('#dlgIn li[data-set="set1"]').click(); M.wait_for_timeout(1500)
-        cd = [x for x in items('deck').values() if x['data'].get('type') == 'cd']
+        cd = [x for x in items('deck').values() if (x['data'] or {}).get('type') == 'cd']
+        global CD_IDS; CD_IDS = [x['id'] for x in cd]
         check('＋ Put in the lineup: countdown saved with its minutes and words', len(cd) == 1 and cd[0]['data']['min'] == 3 and cd[0]['data']['label'] == 'We start in', cd)
         # picture
         M.click('.tabs [data-tab=media]'); M.wait_for_timeout(200); M.set_input_files('#mIn', POSTER); M.wait_for_timeout(2500)
         M.locator('#mlist li').first.locator('[data-add]').click(); M.wait_for_timeout(300); M.locator('#dlgIn li[data-set="set1"]').click(); M.wait_for_timeout(2500)
-        pic = [x for x in items('deck').values() if x['data'].get('type') == 'pic']
-        check('＋ Lineup on a picture: shared with the team, made small', len(pic) == 1 and pic[0]['data']['img'].startswith('data:image/jpeg') and len(pic[0]['data']['img']) <= 170000, [len(x['data'].get('img', '')) for x in pic])
+        pic = [x for x in items('deck').values() if (x['data'] or {}).get('type') == 'pic']
+        check('＋ Lineup on a picture: shared with the team, made small', len(pic) == 1 and pic[0]['data']['img'].startswith('data:image/jpeg') and len(pic[0]['data']['img']) <= 170000, [len((x['data'] or {}).get('img', '')) for x in pic])
         M.click('.tabs [data-tab=lineup]'); M.wait_for_timeout(300)
         r = rows(); check('Lineup: song, sermon, announcement, countdown, picture', r[0] == 'First Song' and r[1].startswith('📖') and r[2].startswith('📢') and r[3].startswith('⏱') and r[4].startswith('🖼'), r)
     step('to lineup', to_lineup)
@@ -151,14 +155,15 @@ with sync_playwright() as pw:
         M.click('.tabs [data-tab=lineup]'); M.wait_for_timeout(200)
         n0 = len(rows()); M.locator('#lineup li[data-i="3"]').click(); M.wait_for_timeout(200)
         M.locator('#lineup li[data-i="3"] [data-rm]').click(); M.wait_for_timeout(4000)
-        cd = [x for x in items('deck').values() if x['data'].get('type') == 'cd' or x['data'].get('label') == 'We start in']
+        cd = [x for x in items('deck').values() if x['id'] in CD_IDS]
         check('Removing the countdown row: gone from the lineup and the team', len(rows()) == n0 - 1 and all(x['deleted'] for x in cd), (rows(), [x['deleted'] for x in cd]))
         M.click('.tabs [data-tab=more]'); M.wait_for_timeout(300)
         M.locator('#annL li').first.locator('[data-del]').click(); M.wait_for_timeout(300)
         check('Delete asks first, and says it leaves the lineups too', 'lineup' in M.locator('#dlgIn').inner_text(), M.locator('#dlgIn').inner_text())
         M.click('#dYes'); M.wait_for_timeout(1500)
-        a = [x for x in items('deck').values() if x['data'].get('type') == 'ann' or x['id'] and x.get('deleted') and 'Fellowship' in json.dumps(x.get('data') or {})]
+        a = [items('deck')[('deck', ANN_ID)]]
         check('Announcement deleted for the team', all(x['deleted'] for x in a) and len(a) >= 1, a)
+        check('Deleted announcement: nothing of it is kept on the server', all(x['data'] is None for x in a))
         check('...and its row left the lineup', not any(x.get('t') == 'ann' for x in set_items()), set_items())
         check('...and it is gone from the list', M.locator('#annL').count() == 0)
         # sermon slides
@@ -169,6 +174,9 @@ with sync_playwright() as pw:
         check('Media: the picture file can be deleted', M.locator('#mlist li').count() == 0)
         M.click('.tabs [data-tab=lineup]'); M.wait_for_timeout(300)
         check('...the lineup keeps its own copy of the picture', any(r.startswith('🖼') for r in rows()), rows())
+        check('Deleted sermon slides: their slides are gone from the server too', items('deck')[('deck', 'dk1')]['data'] is None)
+        n = M.evaluate("(async()=>{const db=await new Promise(ok=>{const r=indexedDB.open('awitan-presenter');r.onsuccess=()=>ok(r.result)});const all=await new Promise(ok=>{const q=db.transaction('data').objectStore('data').getAll();q.onsuccess=()=>ok(q.result)});let big=0;for(const x of all)for(const d of Object.values(x.decks||{}))if(d&&d.deleted&&(d.slides||d.img))big++;return big})()")
+        check('...and from this laptop', n == 0, n)
     step('delete', deleting)
     print('ERRS', ERRS)
     print('==== %d passed, %d failed ====' % (sum(RES), len(RES) - sum(RES)))

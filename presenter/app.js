@@ -158,6 +158,7 @@ async function loadData(){
   if(SRC.local)D=await readAwitanLocal()||{songs:{},sets:{},cursor:0,synced:0};
   else D=await A.idbGet('data',dkey(SRC)).catch(()=>null)||await seedFromAwitan(SRC)||{songs:{},sets:{},cursor:0,synced:0};
   D.songs=D.songs||{};D.sets=D.sets||{};D.decks=D.decks||{};D.groups=D.groups||{};
+  for(const [k,d] of Object.entries(D.decks))if(d&&d.deleted&&(d.slides||d.img)){D.decks[k]=slimGone(d);OLDGONE.add(k)}
 }
 const persist=debounce(()=>{if(SRC&&!SRC.local)A.idbPut('data',dkey(SRC),D).catch(()=>{})},400);
 
@@ -196,6 +197,9 @@ function ago(t){if(!t)return '';const s=Math.round((now()-t)/1000);if(s<10)retur
 setInterval(()=>{if(syncState==='ok')setSync('ok')},10000);
 /* a change made while a sync is on its way is sent right after it, not on the next round */
 let pullAgain=false;
+/* sermon slides deleted before deletes freed the space: the server still holds their slides, so send the delete again without them */
+const OLDGONE=new Set();
+function freeOldGone(){if(!OLDGONE.size||!canEditSets())return;for(const id of OLDGONE){const d=D.decks[id];if(d&&d.deleted){PDECK[id]=d.updated=Math.max(now(),(d.updated||0)+1)}}OLDGONE.clear();savePdeck();persist();setTimeout(()=>pull(),50)}
 async function pull(){
   if(syncing){pullAgain=true;return}if(!SRC)return;syncing=true;const S0=SRC;
   try{
@@ -205,7 +209,7 @@ async function pull(){
     while(more&&g++<30){
       const sent=Object.keys(PENDING).filter(id=>D.sets[id]).map(id=>({kind:'set',id,data:{...D.sets[id]},updated:D.sets[id].updated}))
         .concat(Object.keys(PSONG).filter(id=>D.songs[id]).map(id=>({kind:'song',id,data:{...D.songs[id]},updated:D.songs[id].updated})))
-        .concat(Object.keys(PDECK).filter(id=>D.decks[id]).map(id=>({kind:'deck',id,data:{...D.decks[id]},updated:D.decks[id].updated,deleted:!!D.decks[id].deleted})));
+        .concat(Object.keys(PDECK).filter(id=>D.decks[id]).map(id=>({kind:'deck',id,data:D.decks[id].deleted?null:{...D.decks[id]},updated:D.decks[id].updated,deleted:!!D.decks[id].deleted})));
       const r=await api('/api/t/'+S0.id+'/sync',{method:'POST',body:{since:D.cursor||0,changes:sent}});
       if(SRC!==S0)return;
       for(const c of sent){if(c.kind==='set'&&PENDING[c.id]===c.updated)delete PENDING[c.id];if(c.kind==='song'&&PSONG[c.id]===c.updated)delete PSONG[c.id];if(c.kind==='deck'&&PDECK[c.id]===c.updated)delete PDECK[c.id]}savePending();savePsong();savePdeck();
@@ -217,7 +221,8 @@ async function pull(){
         const coll=it.kind==='song'?D.songs:it.kind==='set'?D.sets:it.kind==='deck'?D.decks:null;if(!coll)continue;
         const loc=coll[it.id];if(loc&&loc.updated>=it.updated&&!!loc.deleted===!!it.deleted)continue;
         if(loc&&loc.updated>it.updated&&(PDECK[it.id]||PSONG[it.id]||PENDING[it.id]))continue;/* our newer change is still on its way */
-        coll[it.id]=it.deleted?{...(it.data||{}),id:it.id,deleted:true,updated:it.updated}:{...it.data,id:it.id,updated:it.updated};
+        coll[it.id]=it.deleted?(it.kind==='deck'?slimGone({...(it.data||{}),id:it.id,updated:it.updated}):{...(it.data||{}),id:it.id,deleted:true,updated:it.updated}):{...it.data,id:it.id,updated:it.updated};
+        if(it.kind==='deck'&&it.deleted&&it.data&&(it.data.slides||it.data.img))OLDGONE.add(it.id);
         (it.kind==='song'?changed.songs:it.kind==='deck'?changed.decks:changed.sets).add(it.id);
       }
       D.cursor=r.cursor;more=r.more;
@@ -226,7 +231,7 @@ async function pull(){
     D.synced=now();persist();setSync('ok');fails=0;
     const any=changed.songs.size||changed.sets.size||changed.decks.size;if(any&&had)onChanged(changed);else if(any)drawLeft(true);
   }catch(e){fails++;setSync(e.code===401?'bad':navigator.onLine?'err':'off')}
-  finally{syncing=false;if(pullAgain){pullAgain=false;setTimeout(()=>pull(),0)}}
+  finally{syncing=false;if(pullAgain){pullAgain=false;setTimeout(()=>pull(),0)}else if(OLDGONE.size)freeOldGone()}
 }
 function applyAll(nd){
   const changed={songs:new Set(),sets:new Set(),decks:new Set()};
@@ -297,9 +302,9 @@ function moveRowTo(st,k){const items=lineupItems(st);const x=items[k];if(!x)retu
     const pos=st.items.indexOf(x);if(pos<0)return;st.items.splice(pos,1);to.items=to.items||[];to.items.push(x);saveSet(st);saveSet(to);
     toastAct(T('movedTo',to.name||T('lineup')),T('undo'),()=>{const j=to.items.indexOf(x);if(j>=0){to.items.splice(j,1);st.items.splice(Math.min(pos,st.items.length),0,x);saveSet(to);saveSet(st)}})})}
 function removeRow(st,k){const items=lineupItems(st);const x=items[k];if(!x)return;const pos=st.items.indexOf(x);st.items.splice(pos,1);saveSet(st);
-  const xd=x.deck&&D.decks[x.deck];const drop=xd&&!xd.deleted&&(xd.type==='cd'||xd.type==='pic')&&!setsUsing(x.deck).length;if(drop)saveDeck({...xd,deleted:true});
+  const xd=x.deck&&D.decks[x.deck];const keep=xd&&{...xd};const drop=xd&&!xd.deleted&&(xd.type==='cd'||xd.type==='pic')&&!setsUsing(x.deck).length;if(drop)saveDeck({...xd,deleted:true});
   const name=x.deck?((getDeck(x.deck)||{}).title||x.title||T('deck')):((D.songs[x.song]||{}).title||'');
-  toastAct(T('removedFrom',name),T('undo'),()=>{if(st.items.indexOf(x)<0){if(drop)saveDeck({...D.decks[x.deck],deleted:false});st.items.splice(Math.min(pos,st.items.length),0,x);saveSet(st)}})}
+  toastAct(T('removedFrom',name),T('undo'),()=>{if(st.items.indexOf(x)<0){if(drop)saveDeck({...keep,deleted:false});st.items.splice(Math.min(pos,st.items.length),0,x);saveSet(st)}})}
 function addSongToLineup(songId){
   if(!canEditSets()){toast(T('localEdit'),5000);return}
   const id=curSetId(),st=D.sets[id];if(!st){toast(T('noLineup'),5000);return}
@@ -309,7 +314,9 @@ function addSongToLineup(songId){
    (ann, cd, pic), next to Pangaral's sermon slides, so Awitan, phones and every Presenter laptop of the team see them */
 const XT=['ann','cd','pic'];const isX=d=>!!(d&&XT.includes(d.type));
 const deckIcon=d=>!d?'📖':d.type==='ann'?'📢':d.type==='cd'?'⏱':d.type==='pic'?'🖼':'📖';
-function saveDeck(d){d.updated=now();D.decks[d.id]=d;PDECK[d.id]=d.updated;savePdeck();persist();
+/* a deleted one keeps only its name: the slides, pictures and words are gone from this laptop and from the team server */
+const slimGone=d=>({id:d.id,type:d.type||'',title:d.title||'',deleted:true,updated:d.updated});
+function saveDeck(d){d.updated=now();if(d.deleted)d=slimGone(d);D.decks[d.id]=d;PDECK[d.id]=d.updated;savePdeck();persist();
   onChanged({songs:new Set(),sets:new Set(),decks:new Set([d.id]),own:true});clearTimeout(syncT);fails=0;pull().then(loop)}
 const annParas=b=>String(b||'').replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.split('\n').map(x=>x.trim()).filter(Boolean)).filter(p=>p.length);
 /* what phones and Awitan read: one slide here for each slide on the TV */
