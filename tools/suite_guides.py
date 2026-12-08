@@ -69,7 +69,7 @@ INTRO_EN=f'''
 <p class="tip">📲➡️📺 <b>Nothing to send to the Presenter.</b> Awitan and Awitan Presenter open the <b>same team library</b>: the same songs and the same lineups. A lineup made or changed in Awitan appears in Awitan Presenter by itself, within seconds. No export, no file, no “Send to TV” button; the Presenter only needs the team link once.</p>
 <ul>
 <li>The song leader changes a word or the song order in Awitan, and the TV changes within seconds, even in the middle of a song.</li>
-<li>The pastor sends the sermon slides from Pangaral into the same lineup, between the songs, so the media volunteer runs the whole service from one screen.</li>
+<li>The pastor sends the sermon slides from Pangaral into the same lineup, between the songs, so the media volunteer runs the whole service from one screen. No lineup yet? The pastor can save them to the team’s sermon slides and add them to the lineup later.</li>
 <li>Members’ phones follow what is on the TV, songs and sermon slides alike, and the lineup link in the group chat always shows the latest version.</li>
 <li>Nobody sends files back and forth, and nobody has to retype the lyrics or the verses.</li>
 </ul>
@@ -134,7 +134,7 @@ INTRO_FIL=f'''
 <p class="tip">📲➡️📺 <b>Walang kailangang ipadala sa Presenter.</b> <b>Iisang team library</b> ang binubuksan ng Awitan at ng Awitan Presenter: parehong songs, parehong lineups. Ang lineup na ginawa o binago sa Awitan ay kusang lalabas sa Awitan Presenter sa loob ng ilang segundo. Walang export, walang file, walang “Send to TV” button; isang beses lang kailangan ng Presenter ang team link.</p>
 <ul>
 <li>Binago ng song leader ang isang salita o ang order ng songs sa Awitan, at magbabago ang TV sa loob ng ilang segundo, kahit nasa gitna ng kanta.</li>
-<li>Ipinapadala ng pastor ang sermon slides mula sa Pangaral papunta sa parehong lineup, sa pagitan ng songs, kaya iisang screen lang ang hawak ng media volunteer sa buong service.</li>
+<li>Ipinapadala ng pastor ang sermon slides mula sa Pangaral papunta sa parehong lineup, sa pagitan ng songs, kaya iisang screen lang ang hawak ng media volunteer sa buong service. Wala pang lineup? Puwedeng i-save muna ng pastor sa sermon slides ng team at idagdag sa lineup pagkatapos.</li>
 <li>Sumusunod sa TV ang phones ng members, songs man o sermon slides, at laging pinakabago ang lineup link sa group chat.</li>
 <li>Walang nagpapadala ng files pabalik-balik, at walang kailangang mag-type ulit ng lyrics o verses.</li>
 </ul>

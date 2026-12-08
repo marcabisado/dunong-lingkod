@@ -606,7 +606,7 @@ let uid=Date.now();const nid=()=>'i'+(uid++).toString(36);
 const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker for sermons and Bible classes',intro:'Upload your sermon and get a slide for every Bible verse in it, in order. The verses are found for you. Show them on the church TV or projector, or download PowerPoint or PDF.',
  ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
  awBtn:'Send to Awitan Presenter',awH:'Send these slides to your worship team’s lineup in Awitan. Whoever runs Awitan Presenter on the church laptop shows them with the songs. If you fix something later, send them again and they update there.',
- awTeam:'Team',awSet:'Lineup',awSend:'Send to the lineup',awLocal:'Open in Presenter on this computer',awJoin:'Open Awitan › Team',awPasteL:'Or paste the team link here',awPasteB:'Join',awPasteBad:'That is not a team link. Copy it from Awitan › Team › Team links.',awPasteOk:'Joined. Choose the lineup below.',
+ awTeam:'Team',awSet:'Lineup',awSend:'Send to the lineup',awLib:'Save to the team’s sermon slides (no lineup)',awSendLib:'Save to the team',awLibDone:'Saved to the team’s sermon slides. In Awitan Presenter, find them in More › Sermon slides, then add them to a lineup or play them.',awLocal:'Open in Presenter on this computer',awJoin:'Open Awitan › Team',awPasteL:'Or paste the team link here',awPasteB:'Join',awPasteBad:'That is not a team link. Copy it from Awitan › Team › Team links.',awPasteOk:'Joined. Choose the lineup below.',
  awNoTeam:'This device has not joined a worship team yet. Make or join one in Awitan, or just open the slides in Presenter on this computer.',
  awNoSets:'This team has no lineup yet. Make one in Awitan first, then come back.',awLoading:'Getting the lineups…',awSending:'Sending…',
  awDone:n=>'Sent to the lineup “'+n+'”. On the church laptop, open Awitan Presenter and pick this lineup.',awUpd:n=>'Updated in the lineup “'+n+'”. Awitan Presenter shows the new slides in a few seconds.',
@@ -652,7 +652,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  nothing:'No Bible verses were found. Check that the references look like “John 3:16”, or add them in step 2.',scrip:'Scripture',cont:'(continued)',
  iab:['You’re viewing this inside an app like Facebook or Messenger, where downloads often don’t work. Tap ⋯ or ⋮ at the top, then “Open in browser” (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.']},
  tl:{awBtn:'Ipadala sa Awitan Presenter',awH:'Ipadala ang slides na ito sa lineup ng worship team sa Awitan. Ang may hawak ng Awitan Presenter sa laptop ng church ang maglalabas nito kasama ng songs. Kapag may inayos ka pa, ipadala ulit at mag-a-update ito roon.',
- awTeam:'Team',awSet:'Lineup',awSend:'Ipadala sa lineup',awLocal:'Buksan sa Presenter sa computer na ito',awJoin:'Buksan ang Awitan › Team',awPasteL:'O i-paste dito ang team link',awPasteB:'Sumali',awPasteBad:'Hindi ito team link. Kopyahin ito mula sa Awitan › Team › Team links.',awPasteOk:'Nakasali na. Piliin ang lineup sa ibaba.',
+ awTeam:'Team',awSet:'Lineup',awSend:'Ipadala sa lineup',awLib:'I-save sa sermon slides ng team (walang lineup)',awSendLib:'I-save sa team',awLibDone:'Na-save na sa sermon slides ng team. Sa Awitan Presenter, makikita ito sa Iba pa › Sermon slides. Puwede itong idagdag sa lineup o i-play.',awLocal:'Buksan sa Presenter sa computer na ito',awJoin:'Buksan ang Awitan › Team',awPasteL:'O i-paste dito ang team link',awPasteB:'Sumali',awPasteBad:'Hindi ito team link. Kopyahin ito mula sa Awitan › Team › Team links.',awPasteOk:'Nakasali na. Piliin ang lineup sa ibaba.',
  awNoTeam:'Hindi pa sumasali sa worship team ang device na ito. Gumawa o sumali sa team sa Awitan, o buksan na lang ang slides sa Presenter sa computer na ito.',
  awNoSets:'Wala pang lineup ang team na ito. Gumawa muna sa Awitan, saka bumalik dito.',awLoading:'Kinukuha ang lineups…',awSending:'Ipinapadala…',
  awDone:n=>'Naipadala na sa lineup na “'+n+'”. Sa laptop ng church, buksan ang Awitan Presenter at piliin ang lineup na ito.',awUpd:n=>'Na-update na sa lineup na “'+n+'”. Lalabas ang bagong slides sa Awitan Presenter sa loob ng ilang segundo.',
@@ -1398,16 +1398,19 @@ function putLocalDeck(d){const all=localDecks();all[d.id]={...d,updated:Date.now
 let awLT;function awFollow(){if(!S.deckId||!slides.length)return;if(!localDecks()[S.deckId])return;clearTimeout(awLT);awLT=setTimeout(()=>putLocalDeck(deckData(1500000).d),400)}
 function fmtSet(x){const d=x.data||{};let dt='';if(d.date){try{dt=new Date(d.date+'T00:00').toLocaleDateString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric'})}catch(e){dt=d.date}}return (d.name||'Lineup')+(dt?' · '+dt:'')}
 let awSets=[];
+/* "no lineup": the slides are kept with the team's sermon slides (Awitan Presenter › More › Sermon slides) to add to a lineup later */
+const AW_LIB='-lib-';
+function awSendLabel(){const b=$('awSend');if(b)b.textContent=t($('awSet').value===AW_LIB?'awSendLib':'awSend')}
 async function awLoadSets(){
   const teams=awTeams();const tm=teams.find(x=>x.id===$('awTeam').value);const sel=$('awSet');sel.innerHTML='';awSets=[];if(!tm)return;
   awMsg(t('awLoading'));$('awSend').disabled=true;
   try{const r=await awApi(tm,'/api/t/'+tm.id+'/sets');const today=new Date().toISOString().slice(0,10);
     awSets=(r.sets||[]).filter(x=>x&&x.data&&!x.data.deleted).sort((a,b)=>{const da=a.data.date||'',db=b.data.date||'';const ra=da===today?0:da>today?1:2,rb=db===today?0:db>today?1:2;if(ra!==rb)return ra-rb;if(ra===1)return da.localeCompare(db);return db.localeCompare(da)||(b.updated||0)-(a.updated||0)});
-    sel.innerHTML=awSets.map(x=>'<option value="'+x.id.replace(/"/g,'')+'">'+fmtSet(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</option>').join('');
+    sel.innerHTML='<option value="'+AW_LIB+'">'+t('awLib').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</option>'+awSets.map(x=>'<option value="'+x.id.replace(/"/g,'')+'">'+fmtSet(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</option>').join('');
     const had=awSets.find(x=>(x.data.items||[]).some(i=>i.deck===S.deckId));
-    if(had)sel.value=had.id;else if(awPrefs.set&&awSets.some(x=>x.id===awPrefs.set))sel.value=awPrefs.set;
-    awRepUI();
-    awMsg(awSets.length?'':t('awNoSets'));$('awSend').disabled=!awSets.length}
+    if(had)sel.value=had.id;else if(awPrefs.set&&(awPrefs.set===AW_LIB||awSets.some(x=>x.id===awPrefs.set)))sel.value=awPrefs.set;else sel.value=awSets.length?awSets[0].id:AW_LIB;
+    awRepUI();awSendLabel();
+    awMsg('');$('awSend').disabled=false}
   catch(e){awMsg(e.status===404?t('awOld'):e.status===401?t('awBad'):t('awErr'))}
 }
 function awUI(){
@@ -1428,7 +1431,7 @@ $('awJb').onclick=async()=>{const v=($('awJl').value||'').trim();const m=v.match
   try{const L=JSON.parse(localStorage.getItem('presenter-teams')||'[]').filter(x=>x&&x.id!==tm.id);L.push(tm);localStorage.setItem('presenter-teams',JSON.stringify(L))}catch(e){}
   awPrefs.team=tm.id;awSave();$('awJl').value='';awUI();awMsg(t('awPasteOk'))};
 $('awTeam').onchange=()=>{awPrefs.team=$('awTeam').value;awSave();awLoadSets()};
-$('awSet').onchange=()=>{awPrefs.set=$('awSet').value;awSave();awRepUI()};
+$('awSet').onchange=()=>{awPrefs.set=$('awSet').value;awSave();awRepUI();awSendLabel()};
 /* the lineup already has sermon slides that this device did not send (made on another phone or computer):
    replace them, so the lineup keeps one sermon in its place, or add these as another */
 function awRepUI(){
@@ -1448,6 +1451,15 @@ $('awSend').onclick=async()=>{
   if(rp&&rp.value){S.deckId=rp.value;save()}
   const {d,dropped,size}=deckData(185000);if(size>195000){awMsg(t('awBig'));return}
   $('awSend').disabled=true;awMsg(t('awSending'));
+  if($('awSet').value===AW_LIB){
+    try{const now=Date.now();
+      const sr=await awApi(tm,'/api/t/'+tm.id+'/sync',{method:'POST',body:{since:9e15,changes:[{kind:'deck',id:d.id,data:{...d,updated:now},updated:now}]}});
+      if((sr.rejected||[]).length){awMsg(t('awNoRight'));return}
+      awPrefs.team=tm.id;awPrefs.set=AW_LIB;awSave();
+      awMsg(t('awLibDone')+(dropped?' '+t('awBgDrop'):''),true);
+    }catch(e){awMsg(e.status===404?t('awOld'):e.status===401?t('awBad'):t('awErr'))}
+    finally{$('awSend').disabled=false}
+    return}
   try{
     /* the newest copy of the lineup, so nothing the worship team just changed is lost */
     const r=await awApi(tm,'/api/t/'+tm.id+'/sets');const st=(r.sets||[]).find(x=>x.id===$('awSet').value);if(!st)throw new Error('gone');
