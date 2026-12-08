@@ -194,6 +194,6 @@
     return rows.map(r => ({ cells: r.map((t, i) => ({ x0: i * 100 + 1, x1: i * 100 + 99, text: t })), table: true }));
   }
 
-  const api = { extract, rowsFromItems, rowsFromDocx, rowsFromText, rowsFromCsv, splitNames, isName };
+  const api = { v: 4, extract, rowsFromItems, rowsFromDocx, rowsFromText, rowsFromCsv, splitNames, isName };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TakdaImport = api;
 })(typeof window !== 'undefined' ? window : globalThis);
