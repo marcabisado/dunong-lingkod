@@ -107,6 +107,11 @@ td.txt span{font-weight:500;color:var(--soft);font-size:14px;margin-left:8px}
 .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px}
 .what{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 12px;font-weight:600;font-size:14px;color:var(--soft)}.what input{flex:1 1 240px;max-width:460px;font-weight:700;font-size:18px}
 .sortb{border:0;background:transparent;min-height:34px;padding:0;font-weight:600;color:inherit;font-size:13.5px}.sortb.on{color:var(--ink)}.cnt td.z{color:var(--line)}.cnt .bar{display:inline-block;height:8px;border-radius:4px;background:var(--ac);margin-left:8px;vertical-align:-1px}.nm{border:0;background:transparent;min-height:34px;padding:0;color:var(--acd);font-weight:600;text-align:left}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0 12px}.tpl{flex-direction:column;align-items:flex-start;gap:6px;padding:10px;min-height:0;font-weight:400}.tpl.on{border:2px solid var(--ink);padding:9px}.tpl b{font-size:14px}.sw{display:flex;gap:4px}.sw i{display:block;width:30px;height:18px;border-radius:4px;border:1px solid}
+.cust summary{cursor:pointer;font-weight:700;min-height:32px}.dzg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin-top:10px}.dzg>b{min-width:110px}.cl{display:inline-flex;gap:6px;align-items:center;font-size:14px}.cl input{width:44px;height:36px;min-height:0;padding:2px;border-radius:8px}.bi{display:inline-flex;gap:12px}.bi .chk,.dzg .chk{margin-top:0}select.sm{width:auto;min-width:0}
+.prev>div{width:max-content;min-width:100%}
+.prev{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;max-height:70vh}
+.swl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.swl button{width:36px;height:36px;min-height:0;padding:0;border-radius:8px;border:1px solid var(--line)}.swl button.on{outline:3px solid var(--ink);outline-offset:1px}
 .imp{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--card)}
 .mcard{display:block;text-align:left;min-height:0;font-weight:400;cursor:pointer}.card.big textarea{min-height:190px}.rolehd{display:flex;gap:6px;align-items:center}.rolehd input{font-weight:700}.rolehd select{width:auto;flex:none}.rolehd button{flex:none;min-height:44px;padding:0 12px}.go{font-size:18px;min-height:54px;padding:10px 26px}
 .card h3{margin:0 0 6px;font-size:18px;display:flex;gap:8px;align-items:center}
@@ -173,6 +178,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
   #printArea tr{page-break-inside:avoid}
   #printArea td.t{font-weight:700;background:#fbf5e6}
   #printArea .pb{page-break-before:always}
+  #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #printArea .credit{margin-top:8pt;font-size:8pt;color:#777}
 }
 @page{size:landscape;margin:12mm}
@@ -286,7 +292,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER='1.5';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
+const VER='1.6';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
 const keyOf=id=>id==='main'?'freesched-v1':'takda-b-'+id;
 let BOOKS=[{id:'main',name:''}];try{const b=JSON.parse(localStorage.getItem(BKEY));if(Array.isArray(b)&&b.length)BOOKS=b}catch(e){}
 let BOOK='main';try{const b=localStorage.getItem(BKEY+'-cur');if(b&&BOOKS.some(x=>x.id===b))BOOK=b}catch(e){}
@@ -309,7 +315,7 @@ const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
 const TX={en:{
 h1:'Takda: Worship Team Schedule',intro:'Make the worship team schedule for every Sunday and event in one click, with a warning when a name is scheduled twice.',
 ns1:'No sign-up',ns2:'No account',ns3:'No password to remember',
-vSched:'2. Schedule',vPeople:'1. Names',vMore:'More options',namesH:'Who serves?',namesP:'Type the names under each role, one per line. A person can be under many roles. Then press Make the schedule.',namesPh:'One name per line',roleName:'Role',perDate:n=>n+' each date',addRole:'＋ Add a role',imB:'Get names from a file or screenshot',imP:'Have an old schedule or list? Choose a Word file (.docx), a PDF or a screenshot, and Takda reads the headings and names. You can also paste a screenshot here. It is read on this device; nothing is uploaded.',imWork:'Reading the file…',imOcr:'Getting the picture reader ready (the first time needs internet)…',imRead:n=>'Reading the picture… '+n+'%',imT:'Names found',imChk:'Check the roles and names. Fix anything misread, untick what you do not want, then add.',imAdd:'Add to my lists',imDone:n=>n?'Added '+n+(n===1?' name.':' names.'):'Those names are already on your lists.',imNone:'No roles and names found. Try a clearer or closer picture, or type the names.',imErr:'That file could not be read.',imOld:'This page is an old saved copy. Close the tab and open it again, then try once more.',imDoc:'Old .doc files cannot be read. Save it as .docx in Word or Google Docs first.',imType:'Choose a Word file (.docx), a PDF or a picture.',roleQ:'Name of the role (e.g. Keyboard, Usher)',make:'Make the schedule ›',trySample:'Try it with sample names',madeN:'Done. Tap any name to change it.',fillB:'Fill',mMine:'My schedules',mMineP:'See only one person’s dates.',mRules:'Fixed assignments and days off',mRulesP:'Someone always serves on a date, or cannot serve on a date.',mTeam:'Partners and people',mTeamP:'People who serve together, fix a spelling.',mCount:'How many times each person serves',mCountP:'A count per person and per role, to share the work fairly.',cntP:'How many times each person is on the schedule, and as what. Tap a column to sort, or a name to see that person’s dates.',cUp:'From today on',cPast:'Past 3 months',cAll:'All dates',cTot:'Total',mSched:'Another church or activity',mSchedP:'A second schedule with its own name. Checked against the others.',whatL:'Church or activity',book1:'Worship team',bkL:'Schedule',bkNew:'＋ New separate schedule',bkNewT:'New separate schedule',bkP:'A separate schedule has its own roles and names, and is never checked against your other schedules. Use it for an unrelated group, such as Sunday School teachers, ushers or a youth camp.',bkName:'Name of this schedule',bkPh:'e.g. Sunday School teachers',bkTip:'Same people serving in another service, such as an Outreach? Use ＋ Add church or activity inside the Schedule tab instead, so no one is booked twice.',bkNeed:'Type a name first.',bkRoles:'Roles, one per line',bkRolesPh:'e.g.\nTeacher\nAssistant',role1:'Assigned',bkMade:n=>'Made “'+n+'”. Type its names now.',bkThis:'This separate schedule',bkDel:'Delete this separate schedule',bkDelQ:n=>'Delete “'+n+'” with all its names and dates? Your other schedules stay.',bkGone:'Deleted.',addSched:'＋ Add church or activity',noSched:'No schedule yet. Press ＋ Add church or activity.',whatPh:'Write the church or activity, e.g. Sunday Service, Youth Camp',mSet:'Settings and backup',mSetP:'Rename or delete this schedule, same day or same week, move to another device, start over.',vRules:'Fixed and days off',vMine:'My schedules',vShare:'3. Print and share',
+vSched:'2. Schedule',vPeople:'1. Names',vMore:'More options',namesH:'Who serves?',namesP:'Type the names under each role, one per line. A person can be under many roles. Then press Make the schedule.',namesPh:'One name per line',roleName:'Role',perDate:n=>n+' each date',addRole:'＋ Add a role',imB:'Get names from a file or screenshot',imP:'Have an old schedule or list? Choose a Word file (.docx), a PDF or a screenshot, and Takda reads the headings and names. You can also paste a screenshot here. It is read on this device; nothing is uploaded.',imWork:'Reading the file…',imOcr:'Getting the picture reader ready (the first time needs internet)…',imRead:n=>'Reading the picture… '+n+'%',imT:'Names found',imChk:'Check the roles and names. Fix anything misread, untick what you do not want, then add.',imAdd:'Add to my lists',imDone:n=>n?'Added '+n+(n===1?' name.':' names.'):'Those names are already on your lists.',imNone:'No roles and names found. Try a clearer or closer picture, or type the names.',imErr:'That file could not be read.',imOld:'This page is an old saved copy. Close the tab and open it again, then try once more.',imDoc:'Old .doc files cannot be read. Save it as .docx in Word or Google Docs first.',imType:'Choose a Word file (.docx), a PDF or a picture.',roleQ:'Name of the role (e.g. Keyboard, Usher)',make:'Make the schedule ›',trySample:'Try it with sample names',madeN:'Done. Tap any name to change it.',fillB:'Fill',mMine:'My schedules',mMineP:'See only one person’s dates.',mRules:'Fixed assignments and days off',mRulesP:'Someone always serves on a date, or cannot serve on a date.',mTeam:'Partners and people',mTeamP:'People who serve together, fix a spelling.',mCount:'How many times each person serves',mCountP:'A count per person and per role, to share the work fairly.',cntP:'How many times each person is on the schedule, and as what. Tap a column to sort, or a name to see that person’s dates.',cUp:'From today on',cPast:'Past 3 months',cAll:'All dates',cTot:'Total',mSched:'Another church or activity',mSchedP:'A second schedule with its own name. Checked against the others.',whatL:'Church or activity',picMaking:'Making the picture…',dzH:'Design',dzP:'Choose a look for the printout and picture. Change anything under Customize.',tpl_gold:'Dunong gold',tpl_pastel:'Pastel',tpl_classic:'Classic',tpl_blue:'Royal blue',tpl_christmas:'Christmas',tpl_minimal:'Minimal',tpl_dark:'Bold',dzCust:'Customize: font, colours, lines',dzFont:'Font',dzSize:'Text size',sz_s:'Small',sz_m:'Medium',sz_l:'Large',dzAlign:'Text alignment',al_left:'Left',al_center:'Center',al_right:'Right',dzHead:'Heading row',dzFill:'Fill',dzInk:'Text',dzColor:'Colour',dzNames:'Names',dzDates:'Dates',dzEvents:'Event rows',dzAuto:'A different pastel for each event',dzRows:'Rows',dzZebra:'Shade every other row',dzLines:'Lines',lw_0:'No lines',lw_1:'Thin',lw_2:'Medium',lw_3:'Thick',ls_solid:'Solid',ls_dashed:'Dashed',ls_dotted:'Dotted',ls_double:'Double',dzV:'Lines between columns',dzTitle:'Titles',dzTitleC:'Title',dzSchedC:'Schedule name',dzCell:'To colour one row or one box, tap it in 2. Schedule.',dzPrev:'Preview',boxColor:'Box colour',rowColor:'Row colour',noColor:'No colour',moreColor:'Other colour',book1:'Worship team',bkL:'Schedule',bkNew:'＋ New separate schedule',bkNewT:'New separate schedule',bkP:'A separate schedule has its own roles and names, and is never checked against your other schedules. Use it for an unrelated group, such as Sunday School teachers, ushers or a youth camp.',bkName:'Name of this schedule',bkPh:'e.g. Sunday School teachers',bkTip:'Same people serving in another service, such as an Outreach? Use ＋ Add church or activity inside the Schedule tab instead, so no one is booked twice.',bkNeed:'Type a name first.',bkRoles:'Roles, one per line',bkRolesPh:'e.g.\nTeacher\nAssistant',role1:'Assigned',bkMade:n=>'Made “'+n+'”. Type its names now.',bkThis:'This separate schedule',bkDel:'Delete this separate schedule',bkDelQ:n=>'Delete “'+n+'” with all its names and dates? Your other schedules stay.',bkGone:'Deleted.',addSched:'＋ Add church or activity',noSched:'No schedule yet. Press ＋ Add church or activity.',whatPh:'Write the church or activity, e.g. Sunday Service, Youth Camp',mSet:'Settings and backup',mSetP:'Rename or delete this schedule, same day or same week, move to another device, start over.',vRules:'Fixed and days off',vMine:'My schedules',vShare:'3. Print and share',
 quickT:'Quick start',quickHide:'Hide',
 q1:'<b>People</b>: type your lists, one name per line.',q2:'<b>Columns</b>: choose which list fills each column.',q3:'<b>＋ Dates</b>: every Sunday, every 2 weeks, or one date or event.',q4:'<b>Auto-fill</b>, then tap any box to change, swap or shuffle.',
 sample:'These are sample names. Change them in People, or <button type="button" class="btn" data-act="fresh">start with empty lists</button>.',
@@ -394,7 +400,7 @@ lastServed:'Last served',never:'not yet',
 },tl:{
 h1:'Takda: Schedule ng Worship Team',intro:'Gawin ang schedule ng worship team para sa bawat Linggo at event sa isang click, may babala kapag nadoble ang pangalan.',
 ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na tatandaan',
-vSched:'2. Schedule',vPeople:'1. Mga pangalan',vMore:'Iba pang options',namesH:'Sino ang maglilingkod?',namesP:'I-type ang mga pangalan sa ilalim ng bawat gawain, isa bawat linya. Puwedeng nasa maraming gawain ang iisang tao. Pagkatapos, pindutin ang Gawin ang schedule.',namesPh:'Isang pangalan bawat linya',roleName:'Gawain',perDate:n=>n+' bawat petsa',addRole:'＋ Magdagdag ng gawain',imB:'Kunin ang mga pangalan mula sa file o screenshot',imP:'May lumang schedule o listahan? Pumili ng Word file (.docx), PDF o screenshot, at babasahin ng Takda ang headings at mga pangalan. Puwede ring mag-paste ng screenshot dito. Sa device na ito lang binabasa; walang ina-upload.',imWork:'Binabasa ang file…',imOcr:'Inihahanda ang pambasa ng picture (kailangan ng internet sa unang beses)…',imRead:n=>'Binabasa ang picture… '+n+'%',imT:'Mga pangalang nakita',imChk:'Tingnan ang mga gawain at pangalan. Ayusin ang maling basa, alisin ang tsek ng ayaw mo, tapos idagdag.',imAdd:'Idagdag sa listahan ko',imDone:n=>n?'Nadagdag ang '+n+' pangalan.':'Nasa listahan mo na ang mga pangalang iyon.',imNone:'Walang nakitang gawain at pangalan. Subukan ang mas malinaw o mas malapit na picture, o i-type ang mga pangalan.',imErr:'Hindi mabasa ang file na iyan.',imOld:'Lumang kopya ito ng page. Isara ang tab at buksan ulit, tapos subukan muli.',imDoc:'Hindi mabasa ang lumang .doc. I-save muna bilang .docx sa Word o Google Docs.',imType:'Pumili ng Word file (.docx), PDF o picture.',roleQ:'Pangalan ng gawain (hal. Keyboard, Usher)',make:'Gawin ang schedule ›',trySample:'Subukan gamit ang halimbawang pangalan',madeN:'Tapos na. I-tap ang pangalan para palitan.',fillB:'Punuin',mMine:'Mga schedule ko',mMineP:'Tingnan ang petsa ng iisang tao lang.',mRules:'Fixed assignments at day off',mRulesP:'May taong laging naglilingkod sa isang petsa, o hindi puwede sa isang petsa.',mTeam:'Partners at mga tao',mTeamP:'Mga magkasamang naglilingkod, ayusin ang spelling.',mCount:'Ilang beses naglilingkod ang bawat isa',mCountP:'Bilang bawat tao at bawat gawain, para patas ang hatian.',cntP:'Kung ilang beses nasa schedule ang bawat tao, at bilang ano. I-tap ang column para ayusin, o ang pangalan para makita ang mga petsa niya.',cUp:'Mula ngayon',cPast:'Nakaraang 3 buwan',cAll:'Lahat ng petsa',cTot:'Kabuuan',mSched:'Isa pang church o activity',mSchedP:'Pangalawang schedule na may sariling pangalan. Sinusuri kasama ng iba.',whatL:'Church o activity',book1:'Worship team',bkL:'Schedule',bkNew:'＋ Bagong hiwalay na schedule',bkNewT:'Bagong hiwalay na schedule',bkP:'May sariling gawain at pangalan ang hiwalay na schedule, at hindi ito sinusuri kasama ng iba mong schedule. Gamitin ito para sa grupong walang kinalaman sa iba, gaya ng Sunday School teachers, ushers o youth camp.',bkName:'Pangalan ng schedule na ito',bkPh:'hal. Sunday School teachers',bkTip:'Parehong mga tao ang maglilingkod sa ibang service, gaya ng Outreach? Gamitin na lang ang ＋ Magdagdag ng church o activity sa loob ng Schedule tab, para walang madoble.',bkNeed:'Mag-type muna ng pangalan.',bkRoles:'Mga gawain, isa bawat linya',bkRolesPh:'hal.\nTeacher\nAssistant',role1:'Naka-assign',bkMade:n=>'Nagawa ang “'+n+'”. I-type na ang mga pangalan.',bkThis:'Ang hiwalay na schedule na ito',bkDel:'Burahin ang hiwalay na schedule na ito',bkDelQ:n=>'Burahin ang “'+n+'” kasama ang lahat ng pangalan at petsa nito? Mananatili ang iba mong schedule.',bkGone:'Nabura na.',addSched:'＋ Magdagdag ng church o activity',noSched:'Wala pang schedule. Pindutin ang ＋ Magdagdag ng church o activity.',whatPh:'Isulat ang church o activity, hal. Sunday Service, Youth Camp',mSet:'Settings at backup',mSetP:'Palitan ang pangalan o burahin ang schedule na ito, iisang araw o iisang linggo, ilipat sa ibang device, magsimula ulit.',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'3. Print at share',
+vSched:'2. Schedule',vPeople:'1. Mga pangalan',vMore:'Iba pang options',namesH:'Sino ang maglilingkod?',namesP:'I-type ang mga pangalan sa ilalim ng bawat gawain, isa bawat linya. Puwedeng nasa maraming gawain ang iisang tao. Pagkatapos, pindutin ang Gawin ang schedule.',namesPh:'Isang pangalan bawat linya',roleName:'Gawain',perDate:n=>n+' bawat petsa',addRole:'＋ Magdagdag ng gawain',imB:'Kunin ang mga pangalan mula sa file o screenshot',imP:'May lumang schedule o listahan? Pumili ng Word file (.docx), PDF o screenshot, at babasahin ng Takda ang headings at mga pangalan. Puwede ring mag-paste ng screenshot dito. Sa device na ito lang binabasa; walang ina-upload.',imWork:'Binabasa ang file…',imOcr:'Inihahanda ang pambasa ng picture (kailangan ng internet sa unang beses)…',imRead:n=>'Binabasa ang picture… '+n+'%',imT:'Mga pangalang nakita',imChk:'Tingnan ang mga gawain at pangalan. Ayusin ang maling basa, alisin ang tsek ng ayaw mo, tapos idagdag.',imAdd:'Idagdag sa listahan ko',imDone:n=>n?'Nadagdag ang '+n+' pangalan.':'Nasa listahan mo na ang mga pangalang iyon.',imNone:'Walang nakitang gawain at pangalan. Subukan ang mas malinaw o mas malapit na picture, o i-type ang mga pangalan.',imErr:'Hindi mabasa ang file na iyan.',imOld:'Lumang kopya ito ng page. Isara ang tab at buksan ulit, tapos subukan muli.',imDoc:'Hindi mabasa ang lumang .doc. I-save muna bilang .docx sa Word o Google Docs.',imType:'Pumili ng Word file (.docx), PDF o picture.',roleQ:'Pangalan ng gawain (hal. Keyboard, Usher)',make:'Gawin ang schedule ›',trySample:'Subukan gamit ang halimbawang pangalan',madeN:'Tapos na. I-tap ang pangalan para palitan.',fillB:'Punuin',mMine:'Mga schedule ko',mMineP:'Tingnan ang petsa ng iisang tao lang.',mRules:'Fixed assignments at day off',mRulesP:'May taong laging naglilingkod sa isang petsa, o hindi puwede sa isang petsa.',mTeam:'Partners at mga tao',mTeamP:'Mga magkasamang naglilingkod, ayusin ang spelling.',mCount:'Ilang beses naglilingkod ang bawat isa',mCountP:'Bilang bawat tao at bawat gawain, para patas ang hatian.',cntP:'Kung ilang beses nasa schedule ang bawat tao, at bilang ano. I-tap ang column para ayusin, o ang pangalan para makita ang mga petsa niya.',cUp:'Mula ngayon',cPast:'Nakaraang 3 buwan',cAll:'Lahat ng petsa',cTot:'Kabuuan',mSched:'Isa pang church o activity',mSchedP:'Pangalawang schedule na may sariling pangalan. Sinusuri kasama ng iba.',whatL:'Church o activity',picMaking:'Ginagawa ang picture…',dzH:'Disenyo',dzP:'Pumili ng itsura para sa printout at picture. Baguhin ang kahit ano sa Customize.',tpl_gold:'Dunong gold',tpl_pastel:'Pastel',tpl_classic:'Classic',tpl_blue:'Royal blue',tpl_christmas:'Pasko',tpl_minimal:'Simple',tpl_dark:'Bold',dzCust:'Customize: font, kulay, linya',dzFont:'Font',dzSize:'Laki ng letra',sz_s:'Maliit',sz_m:'Katamtaman',sz_l:'Malaki',dzAlign:'Pagkakahanay ng text',al_left:'Kaliwa',al_center:'Gitna',al_right:'Kanan',dzHead:'Heading row',dzFill:'Kulay',dzInk:'Text',dzColor:'Kulay',dzNames:'Mga pangalan',dzDates:'Petsa',dzEvents:'Event rows',dzAuto:'Ibang pastel sa bawat event',dzRows:'Rows',dzZebra:'Kulayan ang bawat ikalawang row',dzLines:'Linya',lw_0:'Walang linya',lw_1:'Manipis',lw_2:'Katamtaman',lw_3:'Makapal',ls_solid:'Buo',ls_dashed:'Putol-putol',ls_dotted:'Tuldok',ls_double:'Doble',dzV:'Linya sa pagitan ng columns',dzTitle:'Mga pamagat',dzTitleC:'Pamagat',dzSchedC:'Pangalan ng schedule',dzCell:'Para kulayan ang isang row o kahon, i-tap ito sa 2. Schedule.',dzPrev:'Preview',boxColor:'Kulay ng kahon',rowColor:'Kulay ng row',noColor:'Walang kulay',moreColor:'Ibang kulay',book1:'Worship team',bkL:'Schedule',bkNew:'＋ Bagong hiwalay na schedule',bkNewT:'Bagong hiwalay na schedule',bkP:'May sariling gawain at pangalan ang hiwalay na schedule, at hindi ito sinusuri kasama ng iba mong schedule. Gamitin ito para sa grupong walang kinalaman sa iba, gaya ng Sunday School teachers, ushers o youth camp.',bkName:'Pangalan ng schedule na ito',bkPh:'hal. Sunday School teachers',bkTip:'Parehong mga tao ang maglilingkod sa ibang service, gaya ng Outreach? Gamitin na lang ang ＋ Magdagdag ng church o activity sa loob ng Schedule tab, para walang madoble.',bkNeed:'Mag-type muna ng pangalan.',bkRoles:'Mga gawain, isa bawat linya',bkRolesPh:'hal.\nTeacher\nAssistant',role1:'Naka-assign',bkMade:n=>'Nagawa ang “'+n+'”. I-type na ang mga pangalan.',bkThis:'Ang hiwalay na schedule na ito',bkDel:'Burahin ang hiwalay na schedule na ito',bkDelQ:n=>'Burahin ang “'+n+'” kasama ang lahat ng pangalan at petsa nito? Mananatili ang iba mong schedule.',bkGone:'Nabura na.',addSched:'＋ Magdagdag ng church o activity',noSched:'Wala pang schedule. Pindutin ang ＋ Magdagdag ng church o activity.',whatPh:'Isulat ang church o activity, hal. Sunday Service, Youth Camp',mSet:'Settings at backup',mSetP:'Palitan ang pangalan o burahin ang schedule na ito, iisang araw o iisang linggo, ilipat sa ibang device, magsimula ulit.',vRules:'Fixed at day off',vMine:'Mga schedule ko',vShare:'3. Print at share',
 quickT:'Paano magsimula',quickHide:'Itago',
 q1:'<b>Mga tao</b>: i-type ang listahan, isang pangalan bawat linya.',q2:'<b>Columns</b>: piliin kung aling listahan ang pupuno sa bawat column.',q3:'<b>＋ Petsa</b>: bawat Linggo, bawat 2 linggo, o isang petsa o event.',q4:'<b>Auto-fill</b>, tapos i-tap ang kahit anong kahon para palitan, pagpalitin o i-shuffle.',
 sample:'Halimbawang pangalan lang ito. Palitan sa Mga tao, o <button type="button" class="btn" data-act="fresh">magsimula sa walang laman</button>.',
@@ -677,11 +683,12 @@ function rSched(){
     h+='<div class="tw'+(swapSrc?' swapping':'')+'"><table class="sch"><thead><tr><th class="d">'+esc(t('date'))+'</th>'+s.cols.map(c=>'<th>'+esc(c.name)+(c.n>1?' ×'+c.n:'')+(()=>{const ln=(LST(c.list)||{}).name||'—';return norm(ln).startsWith(norm(c.name).slice(0,5))?'':'<small>'+esc(ln)+'</small>'})()+'</th>').join('')+'</tr></thead><tbody>';
     for(const r of rows){
       const past=r.date<TODAY;
-      h+='<tr class="'+(past?'past':'')+'" data-row="'+r.id+'"><td class="d"><div class="dwrap"><div class="dt"><b>'+esc(fmtD(r.date))+'</b>'+(r.time?'<span>'+esc(r.time)+'</span>':'')+(r.label&&!r.text?'<span class="lb">'+esc(r.label)+'</span>':'')+'</div><button type="button" class="more" data-rowmenu="'+r.id+'" aria-label="'+esc(fmtD(r.date,true))+'">⋯</button></div></td>';
-      if(r.text){h+='<td class="txt" colspan="'+Math.max(1,s.cols.length)+'">'+esc(r.label||t('textOnly'))+'</td></tr>';continue}
+      const rf=r.fill?' style="background:'+esc(r.fill)+'!important"':'';
+      h+='<tr class="'+(past?'past':'')+'" data-row="'+r.id+'"><td class="d"'+rf+'><div class="dwrap"><div class="dt"><b>'+esc(fmtD(r.date))+'</b>'+(r.time?'<span>'+esc(r.time)+'</span>':'')+(r.label&&!r.text?'<span class="lb">'+esc(r.label)+'</span>':'')+'</div><button type="button" class="more" data-rowmenu="'+r.id+'" aria-label="'+esc(fmtD(r.date,true))+'">⋯</button></div></td>';
+      if(r.text){h+='<td class="txt" colspan="'+Math.max(1,s.cols.length)+'"'+rf+'>'+esc(r.label||t('textOnly'))+'</td></tr>';continue}
       for(const c of s.cols){
         const a=cellArr(r,c);const src=swapSrc&&swapSrc.rid===r.id&&swapSrc.cid===c.id;
-        h+='<td><div class="cell'+(src?' swapsrc':'')+'" tabindex="0" role="button" data-r="'+r.id+'" data-c="'+c.id+'" aria-label="'+esc(c.name+', '+fmtD(r.date,true))+'">';
+        const cf=(r.fills||{})[c.id]||r.fill;h+='<td'+(cf?' style="background:'+esc(cf)+'"':'')+'><div class="cell'+(src?' swapsrc':'')+'" tabindex="0" role="button" data-r="'+r.id+'" data-c="'+c.id+'" aria-label="'+esc(c.name+', '+fmtD(r.date,true))+'">';
         let any=false;
         a.forEach((e,i)=>{if(!e||!e.n){h+='<span class="empty" data-i="'+i+'">'+(past?'—':esc(t('pick')))+'</span>';return}
           any=true;const pr=probs({s,r,c,i,e},ix);const bad=pr.length&&!e.ok,okc=pr.length&&e.ok;
@@ -731,6 +738,7 @@ function doSwap(a,b){
 }
 
 /* cell dialog */
+const swatches=(sel)=>'<div class="swl" role="group"><button type="button" data-sw="" class="'+(sel?'':'on')+'" aria-label="'+esc(t('noColor'))+'" title="'+esc(t('noColor'))+'" style="background:linear-gradient(135deg,#fff 45%,#b3202c 46%,#b3202c 54%,#fff 55%)"></button>'+SWATCH.map(c=>'<button type="button" data-sw="'+c+'" class="'+(sel===c?'on':'')+'" style="background:'+c+'" aria-label="'+c+'"></button>').join('')+'<label class="cl" title="'+esc(t('moreColor'))+'"><input type="color" data-swc value="'+(sel||'#ffffff')+'"></label></div>';
 function cellDlg(sid,rid,cid,slot){
   const s=S(sid),r=s.rows.find(x=>x.id===rid),c=s.cols.find(x=>x.id===cid);if(!s||!r||!c)return;
   const a=cellArr(r,c);
@@ -759,6 +767,7 @@ function cellDlg(sid,rid,cid,slot){
   if(!names.length)b+='<p class="hint">'+esc(t('emptyList'))+'</p>';
   info.forEach(x=>{const isCur=curE&&norm(curE.n)===x.k;b+='<button type="button" class="cand '+x.cls+(isCur?' cur':'')+'" data-n="'+esc(x.n)+'"><span>'+(isCur?'✓ ':'')+esc(x.n)+'</span><small>'+esc(x.st||t('free'))+' · '+esc(t('cntRole',x.cnt))+'</small></button>'});
   b+='</div><label class="f">'+esc(t('other'))+'<span style="display:flex;gap:6px;margin-top:5px"><input id="otherN" list="allNames" placeholder="'+esc(t('otherPh'))+'"><button type="button" id="otherB">'+esc(t('add'))+'</button></span></label><datalist id="allNames">'+allNames().map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
+  b+='<p class="f" style="margin-bottom:0">🎨 '+esc(t('boxColor'))+'</p>'+swatches((r.fills||{})[c.id]||'');
   b+='<div class="acts"><button type="button" id="cSwap">'+esc(t('swapWith'))+'</button><button type="button" id="cPick">'+esc(t('pickMe'))+'</button><button type="button" id="cClear" class="danger">'+esc(t('clearBox'))+'</button></div>';
   openDlg(c.name,b,null,body=>{
     const set=n=>{change(()=>{const arr=cellArr(r,c);arr[slot]={n:clean(n),h:'h'}});dlg.close()};
@@ -771,6 +780,8 @@ function cellDlg(sid,rid,cid,slot){
     $('cPick').onclick=()=>{change(()=>{const arr=cellArr(r,c);const was=arr[slot]&&arr[slot].n?[norm(arr[slot].n)]:[];arr[slot]=null;autofill({sid,rowId:rid,avoid:new Map([[rid+'|'+cid,was]])})});dlg.close();toast(t('shuffled'))};
     if($('cUnlock'))$('cUnlock').onclick=()=>{change(()=>{cellArr(r,c)[slot].h='a'});dlg.close();toast(t('unlocked'))};
     if($('cStop'))$('cStop').onclick=()=>{if(!confirm(t('stopQ')))return;change(()=>{release(lockRule);D.rules.splice(D.rules.indexOf(lockRule),1)});dlg.close();toast(t('unlocked'))};
+    const setFill=v=>{change(()=>{r.fills=r.fills||{};if(v)r.fills[c.id]=v;else delete r.fills[c.id]});cellDlg(sid,rid,cid,slot)};
+    body.querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>setFill(x.dataset.sw));body.querySelector('[data-swc]').onchange=e=>setFill(e.target.value);
     $('cClear').onclick=()=>{change(()=>{cellArr(r,c)[slot]=null});dlg.close()};
   });
 }
@@ -781,9 +792,12 @@ function rowDlg(sid,rid){
   const b='<div class="row2"><label class="f">'+esc(t('rowT'))+'<input type="date" id="rD" value="'+r.date+'"></label><label class="f">'+esc(t('time'))+'<input id="rTm" value="'+esc(r.time)+'" placeholder="9:00 AM"></label></div>'+
    '<label class="f">'+esc(t('label'))+'<input id="rL" value="'+esc(r.label)+'" placeholder="'+esc(t('labelPh'))+'"></label>'+
    '<label class="chk"><input type="checkbox" id="rTx" '+(r.text?'checked':'')+'><span>'+esc(t('textOnly'))+'<br><span class="hint">'+esc(t('textOnlyH'))+'</span></span></label>'+
+   '<p class="f" style="margin-bottom:0">🎨 '+esc(t('rowColor'))+'</p>'+swatches(r.fill||'')+
    (r.text?'':'<div class="acts"><button type="button" id="rSh">'+esc(t('rowShuffle'))+'</button><button type="button" id="rUp" '+(ri>0?'':'disabled')+'>'+esc(t('rowUp'))+'</button><button type="button" id="rDn" '+(ri<s.rows.length-1?'':'disabled')+'>'+esc(t('rowDown'))+'</button><button type="button" id="rCl">'+esc(t('rowClear'))+'</button></div>');
   const f='<button type="button" class="danger ghost" id="rDel">'+esc(t('rowDel'))+'</button><span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="rSave">'+esc(t('save'))+'</button>';
   openDlg(fmtD(r.date,true),b,f,()=>{
+    const setRF=v=>{change(()=>{if(v)r.fill=v;else delete r.fill});rowDlg(sid,rid)};
+    $('dlgB').querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>setRF(x.dataset.sw));$('dlgB').querySelector('[data-swc]').onchange=e=>setRF(e.target.value);
     $('rSave').onclick=()=>{const d=$('rD').value;if(!isDate(d))return toast(t('needDate'));change(()=>{r.date=d;r.time=clean($('rTm').value);r.label=clean($('rL').value);r.text=$('rTx').checked;sortRows(s)});dlg.close()};
     $('rDel').onclick=()=>{if(!confirm(t('delRowQ')))return;change(()=>{s.rows.splice(s.rows.indexOf(r),1)});dlg.close()};
     const sw=(o)=>{const r2=s.rows[ri+o];if(!r2)return;change(()=>{const x=r.cells;r.cells=r2.cells;r2.cells=x;[r,r2].forEach(z=>Object.values(z.cells).forEach(a=>(a||[]).forEach(e=>{if(e&&e.h==='a')e.h='h'})))});dlg.close();toast(t('swapped'))};
@@ -1119,13 +1133,39 @@ function rShare(){
   let h='<h2 class="sec">'+esc(t('shareH'))+'</h2><div class="box"><p class="f" style="margin-top:0">'+esc(t('which'))+'</p>'+D.scheds.map(s=>'<label class="chk" style="margin-top:6px"><input type="checkbox" data-sh value="'+s.id+'" '+(ids.includes(s.id)?'checked':'')+'><span>'+esc(s.name)+'</span></label>').join('')+
     '<div class="row2"><label class="f">'+esc(t('range'))+'<select id="rg">'+['r4','r8','r13','rAll','rEvery'].map(k=>'<option value="'+k+'"'+((cur.range||'r8')===k?' selected':'')+'>'+esc(t(k))+'</option>').join('')+'</select></label><label class="f">'+esc(t('title'))+'<input id="tt" value="'+esc(D.set.title)+'" placeholder="'+esc(t('titlePh'))+'"></label></div>'+
     '<div class="acts"><button type="button" class="pri" id="pr">🖨 '+esc(t('print'))+'</button><button type="button" id="pi">🖼 '+esc(t('pic'))+'</button>'+(navigator.canShare?'<button type="button" id="ps">↗ '+esc(t('shareB'))+'</button>':'')+'<button type="button" id="cp">📋 '+esc(t('copy'))+'</button><button type="button" id="cs">⬇ '+esc(t('csv'))+'</button></div><p class="hint">'+esc(t('picTip'))+'</p></div>';
+  const S=ST(),tpl=(D.set.style||{}).tpl||'gold';
+  h+='<h2 class="sec">🎨 '+esc(t('dzH'))+'</h2><p class="hint" style="margin-top:-4px">'+esc(t('dzP'))+'</p><div class="tpls">'+TPLN.map(k=>{const T=TPL[k];return '<button type="button" class="tpl'+(k===tpl?' on':'')+'" data-tpl="'+k+'" style="font-family:'+fontStack(T.font).replace(/"/g,"'")+'"><span class="sw"><i style="background:'+T.hFill+';border-color:'+T.line+'"></i><i style="background:'+(T.eFill==='auto'?PASTEL[0]:T.eFill)+';border-color:'+T.line+'"></i><i style="background:'+(T.zebra?T.zFill:'#fff')+';border-color:'+T.line+'"></i></span><b>'+esc(t('tpl_'+k))+'</b></button>'}).join('')+'</div>';
+  const col=(k,l)=>'<label class="cl"><input type="color" data-st="'+k+'" value="'+(/^#/.test(S[k])?S[k]:'#ffffff')+'"><span>'+esc(t(l))+'</span></label>';
+  const chk=(k,l)=>'<label class="chk" style="margin-top:6px"><input type="checkbox" data-st="'+k+'" '+(S[k]?'checked':'')+'><span>'+l+'</span></label>';
+  const BI=(b,i)=>'<span class="bi">'+chk(b,'<b>B</b>')+chk(i,'<i>I</i>')+'</span>';
+  h+='<details class="box cust"'+(cur.custOpen?' open':'')+'><summary>'+esc(t('dzCust'))+'</summary>'+
+   '<div class="row2"><label class="f">'+esc(t('dzFont'))+'<select data-st="font">'+FONTS.map(([f])=>'<option'+(f===S.font?' selected':'')+' style="font-family:'+fontStack(f).replace(/"/g,"'")+'">'+esc(f)+'</option>').join('')+'</select></label>'+
+   '<label class="f">'+esc(t('dzSize'))+'<select data-st="size">'+['s','m','l'].map(k=>'<option value="'+k+'"'+(S.size===k?' selected':'')+'>'+esc(t('sz_'+k))+'</option>').join('')+'</select></label>'+
+   '<label class="f">'+esc(t('dzAlign'))+'<select data-st="align">'+['left','center','right'].map(k=>'<option value="'+k+'"'+(S.align===k?' selected':'')+'>'+esc(t('al_'+k))+'</option>').join('')+'</select></label></div>'+
+   '<div class="dzg"><b>'+esc(t('dzHead'))+'</b>'+col('hFill','dzFill')+col('hInk','dzInk')+BI('hBold','hItalic')+'</div>'+
+   '<div class="dzg"><b>'+esc(t('dzNames'))+'</b>'+BI('nBold','nItalic')+'<span class="hint" style="margin:0">'+esc(t('dzDates'))+'</span>'+chk('dBold','<b>B</b>')+'</div>'+
+   '<div class="dzg"><b>'+esc(t('dzEvents'))+'</b>'+col('eFill','dzFill')+'<label class="chk" style="margin-top:6px"><input type="checkbox" data-st="eAuto" '+(S.eFill==='auto'?'checked':'')+'><span>'+esc(t('dzAuto'))+'</span></label>'+col('eInk','dzInk')+BI('eBold','eItalic')+'</div>'+
+   '<div class="dzg"><b>'+esc(t('dzRows'))+'</b>'+chk('zebra',esc(t('dzZebra')))+col('zFill','dzFill')+'</div>'+
+   '<div class="dzg"><b>'+esc(t('dzLines'))+'</b>'+col('line','dzColor')+'<select data-st="lineW" class="sm">'+[0,1,2,3].map(n=>'<option value="'+n+'"'+(+S.lineW===n?' selected':'')+'>'+esc(t('lw_'+n))+'</option>').join('')+'</select><select data-st="lineS" class="sm">'+['solid','dashed','dotted','double'].map(k=>'<option value="'+k+'"'+(S.lineS===k?' selected':'')+'>'+esc(t('ls_'+k))+'</option>').join('')+'</select>'+chk('vLines',esc(t('dzV')))+'</div>'+
+   '<div class="dzg"><b>'+esc(t('dzTitle'))+'</b>'+col('tInk','dzTitleC')+col('sInk','dzSchedC')+'</div>'+
+   '<p class="hint">'+esc(t('dzCell'))+'</p></details>';
+  h+='<h3 style="margin:18px 0 8px">'+esc(t('dzPrev'))+'</h3><div class="prev" id="prev"></div>';
   app.innerHTML=h;
-  app.querySelectorAll('[data-sh]').forEach(c=>c.onchange=()=>{cur.share=[...app.querySelectorAll('[data-sh]:checked')].map(x=>x.value)});
-  $('rg').onchange=()=>{cur.range=$('rg').value};
-  $('tt').onchange=()=>{D.set.title=clean($('tt').value);save()};
+  const fillPrev=()=>{const pv=$('prev');if(pv)pv.innerHTML=designHTML(shareBlocks(),8)};fillPrev();ensureFont(S.font).then(fillPrev);
+  const setSt=(o)=>{D.set.style=Object.assign({},D.set.style||{},o);delete D.sample;save();render()};
+  app.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{D.set.style={tpl:b.dataset.tpl};save();render()});
+  const cd=app.querySelector('details.cust');cd.ontoggle=()=>{cur.custOpen=cd.open};
+  app.querySelectorAll('[data-st]').forEach(el=>{const k=el.dataset.st;el.addEventListener(el.type==='color'?'input':'change',()=>{
+    if(el.type==='color'&&k){D.set.style=Object.assign({},D.set.style||{},{[k]:el.value});save();fillPrev();return}
+    if(k==='eAuto')return setSt({eFill:el.checked?'auto':(TPL[(D.set.style||{}).tpl]||TPL.gold).eFill==='auto'?'#fff2c6':(TPL[(D.set.style||{}).tpl]||TPL.gold).eFill});
+    setSt({[k]:el.type==='checkbox'?el.checked:(k==='lineW'?+el.value:el.value)})});
+    if(el.type==='color')el.addEventListener('change',()=>render())});
+  app.querySelectorAll('[data-sh]').forEach(c=>c.onchange=()=>{cur.share=[...app.querySelectorAll('[data-sh]:checked')].map(x=>x.value);fillPrev()});
+  $('rg').onchange=()=>{cur.range=$('rg').value;fillPrev()};
+  $('tt').onchange=()=>{D.set.title=clean($('tt').value);save();fillPrev()};
   $('pr').onclick=doPrint;$('cp').onclick=()=>copyText(schedText());$('cs').onclick=doCsv;
-  $('pi').onclick=()=>picture().toBlob(b=>download(fileBase()+'.png',b),'image/png');
-  if($('ps'))$('ps').onclick=()=>picture().toBlob(async b=>{const f=new File([b],fileBase()+'.png',{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:fileBase()});else download(f.name,b)}catch(e){}},'image/png');
+  $('pi').onclick=async()=>(await picture()).toBlob(b=>download(fileBase()+'.png',b),'image/png');
+  if($('ps'))$('ps').onclick=async()=>(await picture()).toBlob(async b=>{const f=new File([b],fileBase()+'.png',{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:fileBase()});else download(f.name,b)}catch(e){}},'image/png');
 }
 function rSet(){
   let h='';
@@ -1145,43 +1185,61 @@ function rSet(){
 }
 const fileBase=()=>(D.set.title?D.set.title+' ':'')+'schedule '+TODAY;
 function schedText(){let out=D.set.title?D.set.title+'\n':'';for(const s of chosen()){sortRows(s);out+='\n📅 '+s.name.toUpperCase()+'\n';for(const r of pickRows(s)){out+='\n'+fmtD(r.date)+(r.time?' · '+r.time:'')+(r.label?' · '+r.label:'')+'\n';if(!r.text)s.cols.forEach(c=>{const v=cellText(r,c);if(v)out+='• '+c.name+': '+v+'\n'})}}return out.trim()}
-function doPrint(){
-  let h='';chosen().forEach((s,i)=>{sortRows(s);h+='<div'+(i?' class="pb"':'')+'><h2>'+esc(D.set.title||s.name)+'</h2>'+(D.set.title?'<h3 style="margin-top:0">'+esc(s.name)+'</h3>':'')+'<table><thead><tr><th>'+esc(t('date'))+'</th>'+s.cols.map(c=>'<th>'+esc(c.name)+'</th>').join('')+'</tr></thead><tbody>'+
-    pickRows(s).map(r=>'<tr><td><b>'+esc(fmtD(r.date))+'</b>'+(r.time?'<br>'+esc(r.time):'')+(r.label&&!r.text?'<br><i>'+esc(r.label)+'</i>':'')+'</td>'+(r.text?'<td class="t" colspan="'+Math.max(1,s.cols.length)+'">'+esc(r.label||t('textOnly'))+'</td>':s.cols.map(c=>'<td>'+esc(cellText(r,c))+'</td>').join(''))+'</tr>').join('')+'</tbody></table><p class="credit">'+esc(t('credit'))+'</p></div>'});
-  $('printArea').innerHTML=h;window.print();
-}
 function doCsv(){
   const q=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;let lines=[];
   chosen().forEach(s=>{sortRows(s);lines.push([t('csvSched'),t('csvDate'),t('csvTime'),t('csvEvent'),...s.cols.map(c=>c.name)].map(q).join(','));pickRows(s).forEach(r=>lines.push([s.name,r.date,r.time||'',r.label||'',...(r.text?s.cols.map(()=>''):s.cols.map(c=>cellText(r,c)))].map(q).join(',')));lines.push('')});
   download(fileBase()+'.csv',new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}));
 }
-function picture(){
-  const sc=2,F='Outfit, system-ui, sans-serif',pad=14;
-  const cv=document.createElement('canvas'),x=cv.getContext('2d');
-  const blocks=chosen().map(s=>{sortRows(s);return{s,rows:pickRows(s)}});
-  const font=(w,sz)=>x.font=w+' '+sz+'px '+F;
-  // measure
-  const W=[];blocks.forEach(b=>{font(700,15);const ws=[Math.max(x.measureText(t('date')).width,...b.rows.map(r=>{font(700,15);let m=x.measureText(fmtD(r.date)).width;font(400,13);if(r.time)m=Math.max(m,x.measureText(r.time).width);if(r.label&&!r.text)m=Math.max(m,x.measureText(r.label).width);return m}))+pad*2];
-    b.s.cols.forEach(c=>{font(700,15);let m=x.measureText(c.name).width;font(400,15);b.rows.forEach(r=>{if(!r.text)(r.cells[c.id]||[]).forEach(e=>{if(e&&e.n)m=Math.max(m,x.measureText(e.n).width)})});ws.push(Math.min(260,m)+pad*2)});b.ws=ws;b.w=ws.reduce((a,c)=>a+c,0)});
-  const width=Math.max(520,...blocks.map(b=>b.w))+40;
-  const rowH=r=>{if(r.text)return r.time?50:40;let n=1+(r.time?1:0)+(r.label?1:0);Object.values(r.cells||{}).forEach(arr=>{n=Math.max(n,(arr||[]).filter(e=>e&&e.n).length)});return Math.max(44,14+n*20)};
-  let height=20+(D.set.title?40:0);blocks.forEach(b=>{height+=40+38+b.rows.reduce((a,r)=>a+rowH(r),0)+20});height+=30;
-  cv.width=width*sc;cv.height=height*sc;x.scale(sc,sc);
-  x.fillStyle='#fff';x.fillRect(0,0,width,height);let y=20;
-  if(D.set.title){font(700,24);x.fillStyle='#2b2414';x.fillText(D.set.title,20,y+24);y+=40}
-  blocks.forEach(b=>{
-    font(700,20);x.fillStyle='#8a6516';x.fillText(b.s.name,20,y+24);y+=40;
-    let cx=20;x.fillStyle='#e3c786';x.fillRect(20,y,b.w,38);font(700,15);x.fillStyle='#2b2414';
-    [t('date'),...b.s.cols.map(c=>c.name+(c.n>1?' ×'+c.n:''))].forEach((h,i)=>{x.save();x.beginPath();x.rect(cx,y,b.ws[i],38);x.clip();x.fillText(h,cx+pad,y+25);x.restore();cx+=b.ws[i]});y+=38;
-    b.rows.forEach((r,ri)=>{const h=rowH(r);x.fillStyle=r.text?'#fff6df':ri%2?'#fbf8f1':'#ffffff';x.fillRect(20,y,b.w,h);x.strokeStyle='#e6dcc3';x.lineWidth=1;x.strokeRect(20.5,y+.5,b.w-1,h-1);
-      font(700,15);x.fillStyle='#2b2414';x.fillText(fmtD(r.date),20+pad,y+24);let ly=y+24;font(400,13);x.fillStyle='#6f6450';if(r.time){ly+=18;x.fillText(r.time,20+pad,ly)}if(r.label&&!r.text){ly+=18;x.fillStyle='#8a6516';x.fillText(r.label,20+pad,ly)}
-      let cx=20+b.ws[0];
-      if(r.text){font(700,16);x.fillStyle='#8a6516';x.fillText(r.label||t('textOnly'),cx+pad,y+26)}
-      else b.s.cols.forEach((c,i)=>{x.strokeStyle='#efe7d3';x.beginPath();x.moveTo(cx+.5,y);x.lineTo(cx+.5,y+h);x.stroke();font(400,15);x.fillStyle='#2b2414';let yy=y+24;x.save();x.beginPath();x.rect(cx,y,b.ws[i+1],h);x.clip();(r.cells[c.id]||[]).slice(0,c.n).forEach(e=>{if(e&&e.n){x.fillText(e.n,cx+pad,yy);yy+=20}});x.restore();cx+=b.ws[i+1]});
-      y+=h});
-    y+=20});
-  font(400,12);x.fillStyle='#9a8f78';x.fillText(t('credit'),20,height-12);
-  return cv;
+/* ---------- design: templates, fonts, colours, lines ---------- */
+const FONTS=[['Outfit',1],['Poppins',1],['Montserrat',1],['Nunito',1],['Lora',1],['Merriweather',1],['Playfair Display',1],['Arial',0],['Georgia',0],['Times New Roman',0]];
+const PASTEL=['#e9d7f2','#d6e9f8','#d4edd6','#fde0d0','#fff2c6','#f8d7e0'];
+const SWATCH=['#fde2e4','#ffd6a5','#fff1b8','#d8f3dc','#cdeffd','#dbe4ff','#e9d7f2','#efefef','#e3c786','#b3202c','#1f3a93','#1d6b35'];
+const TPL={
+ gold:{font:'Outfit',size:'m',align:'left',hFill:'#e3c786',hInk:'#2b2414',hBold:true,hItalic:false,dBold:true,nBold:false,nItalic:false,eFill:'#fff6df',eInk:'#8a6516',eBold:true,eItalic:false,zebra:true,zFill:'#fbf8f1',line:'#e6dcc3',lineW:1,lineS:'solid',vLines:true,tInk:'#2b2414',sInk:'#8a6516'},
+ pastel:{font:'Poppins',size:'m',align:'center',hFill:'#ffffff',hInk:'#111111',hBold:false,hItalic:false,dBold:false,nBold:false,nItalic:false,eFill:'auto',eInk:'#111111',eBold:true,eItalic:false,zebra:false,zFill:'#f7f7f7',line:'#8a8a8a',lineW:1,lineS:'solid',vLines:true,tInk:'#111111',sInk:'#444444'},
+ classic:{font:'Times New Roman',size:'m',align:'center',hFill:'#ffffff',hInk:'#000000',hBold:true,hItalic:false,dBold:true,nBold:false,nItalic:false,eFill:'#eeeeee',eInk:'#000000',eBold:true,eItalic:true,zebra:false,zFill:'#f5f5f5',line:'#000000',lineW:1,lineS:'solid',vLines:true,tInk:'#000000',sInk:'#000000'},
+ blue:{font:'Montserrat',size:'m',align:'left',hFill:'#1f3a93',hInk:'#ffffff',hBold:true,hItalic:false,dBold:true,nBold:false,nItalic:false,eFill:'#dbe4fb',eInk:'#1f3a93',eBold:true,eItalic:false,zebra:true,zFill:'#f1f4fc',line:'#c9d3ee',lineW:1,lineS:'solid',vLines:true,tInk:'#1f3a93',sInk:'#1f3a93'},
+ christmas:{font:'Lora',size:'m',align:'center',hFill:'#a51d2d',hInk:'#ffffff',hBold:true,hItalic:false,dBold:true,nBold:false,nItalic:false,eFill:'#e3f2e6',eInk:'#1d6b35',eBold:true,eItalic:true,zebra:true,zFill:'#fdf4f4',line:'#e5bcbc',lineW:1,lineS:'solid',vLines:true,tInk:'#a51d2d',sInk:'#1d6b35'},
+ minimal:{font:'Nunito',size:'m',align:'left',hFill:'#ffffff',hInk:'#666666',hBold:true,hItalic:false,dBold:true,nBold:false,nItalic:false,eFill:'#f3f3f3',eInk:'#333333',eBold:false,eItalic:true,zebra:false,zFill:'#fafafa',line:'#dddddd',lineW:1,lineS:'solid',vLines:false,tInk:'#222222',sInk:'#666666'},
+ dark:{font:'Poppins',size:'m',align:'center',hFill:'#222222',hInk:'#ffffff',hBold:true,hItalic:false,dBold:true,nBold:true,nItalic:false,eFill:'#ffcf3f',eInk:'#222222',eBold:true,eItalic:false,zebra:true,zFill:'#f2f2f2',line:'#9a9a9a',lineW:2,lineS:'solid',vLines:true,tInk:'#222222',sInk:'#222222'},
+};
+const TPLN=['gold','pastel','classic','blue','christmas','minimal','dark'];
+const ST=()=>Object.assign({},TPL.gold,TPL[(D.set.style||{}).tpl]||{},D.set.style||{});
+const fontCss=f=>/\s/.test(f)?'"'+f+'"':f;
+const fontStack=f=>fontCss(f)+(['Lora','Merriweather','Playfair Display','Georgia','Times New Roman'].includes(f)?',Georgia,serif':',system-ui,Arial,sans-serif');
+async function ensureFont(f){const g=FONTS.find(x=>x[0]===f);if(!g||!g[1])return;const id='gf-'+f.replace(/\W/g,'');
+  if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f)+':ital,wght@0,400;0,700;1,400;1,700&display=swap';document.head.appendChild(l)}
+  try{await Promise.race([Promise.all(['400 16px ','700 16px ','italic 400 16px '].map(w=>document.fonts.load(w+fontCss(f)))),new Promise(r=>setTimeout(r,4000))])}catch(e){}}
+function designHTML(blocks,limit){
+  const S=ST(),fs={s:13,m:15,l:18}[S.size]||15;
+  const bd=S.lineW>0?S.lineW+'px '+S.lineS+' '+S.line:'0';
+  const cellB=(first,last)=>'border-top:'+bd+';border-bottom:'+bd+';'+(S.vLines||first?'border-left:'+bd+';':'border-left:0;')+(S.vLines||last?'border-right:'+bd+';':'border-right:0;');
+  const txt=(b,i)=>(b?'font-weight:700;':'font-weight:400;')+(i?'font-style:italic;':'');
+  let h='<div style="font-family:'+fontStack(S.font).replace(/"/g,"'")+';font-size:'+fs+'px;line-height:1.35;color:#222;background:#fff;padding:20px 22px 14px;text-align:left">';
+  if(D.set.title)h+='<div style="font-size:'+Math.round(fs*1.6)+'px;font-weight:700;color:'+S.tInk+';margin:0 0 8px">'+esc(D.set.title)+'</div>';
+  blocks.forEach((b,bi)=>{const cols=b.s.cols,n=cols.length;let ev=0;
+    h+='<div style="font-size:'+Math.round(fs*1.25)+'px;font-weight:700;color:'+S.sInk+';margin:'+(bi?'18px':'0')+' 0 8px">'+esc(b.s.name)+'</div>';
+    h+='<table style="border-collapse:collapse;width:100%;font-size:'+fs+'px"><thead><tr>';
+    [t('date'),...cols.map(c=>c.name)].forEach((x,i)=>{h+='<th style="'+cellB(i===0,i===n)+'background:'+S.hFill+';color:'+S.hInk+';'+txt(S.hBold,S.hItalic)+'text-align:'+S.align+';padding:8px 10px;vertical-align:middle">'+esc(x)+'</th>'});
+    h+='</tr></thead><tbody>';
+    (limit?b.rows.slice(0,limit):b.rows).forEach((r,ri)=>{
+      const base=r.fill||(r.text?(S.eFill==='auto'?PASTEL[ev++%PASTEL.length]:S.eFill):(S.zebra&&ri%2?S.zFill:'#ffffff'));
+      h+='<tr style="page-break-inside:avoid">';
+      h+='<td style="'+cellB(true,!n)+'background:'+((r.fills||{}).date||base)+';'+txt(S.dBold,false)+'text-align:'+S.align+';padding:7px 10px;vertical-align:middle;white-space:nowrap">'+esc(fmtD(r.date))+(r.time?'<div style="font-weight:400;font-size:.85em;opacity:.75">'+esc(r.time)+'</div>':'')+(r.label&&!r.text?'<div style="font-weight:400;font-style:italic;font-size:.85em;opacity:.8">'+esc(r.label)+'</div>':'')+'</td>';
+      if(r.text)h+='<td colspan="'+Math.max(1,n)+'" style="'+cellB(false,true)+'background:'+base+';color:'+(r.ink||S.eInk)+';'+txt(S.eBold,S.eItalic)+'text-align:'+(S.align==='left'?'left':'center')+';padding:8px 10px;vertical-align:middle;letter-spacing:.02em">'+esc(r.label||t('textOnly'))+'</td>';
+      else cols.forEach((c,i)=>{h+='<td style="'+cellB(false,i===n-1)+'background:'+((r.fills||{})[c.id]||base)+';'+txt(S.nBold,S.nItalic)+'text-align:'+S.align+';padding:7px 10px;vertical-align:middle">'+(r.cells[c.id]||[]).slice(0,c.n).filter(e=>e&&e.n).map(e=>esc(e.n)).join('<br>')+'</td>'});
+      h+='</tr>'});
+    h+='</tbody></table>'});
+  h+='<div style="margin-top:10px;font-size:11px;color:#999;font-family:Outfit,system-ui,sans-serif">'+esc(t('credit'))+'</div></div>';
+  return h;
+}
+const shareBlocks=()=>chosen().map(s=>{sortRows(s);return{s,rows:pickRows(s)}});
+async function doPrint(){await ensureFont(ST().font);$('printArea').innerHTML=designHTML(shareBlocks());window.print()}
+async function picture(){
+  busy(t('picMaking'));await ensureFont(ST().font);
+  if(!window.html2canvas)await loadScript('/scheduler/lib/html2canvas.min.js');
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:max-content;min-width:560px;max-width:1600px;background:#fff';box.innerHTML=designHTML(shareBlocks());document.body.appendChild(box);
+  try{return await html2canvas(box.firstChild,{scale:2,backgroundColor:'#ffffff',logging:false})}finally{box.remove();const el=document.querySelector('.toast');el&&el.remove()}
 }
 
 /* ---------- global actions ---------- */
