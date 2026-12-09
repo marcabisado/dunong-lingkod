@@ -295,7 +295,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER='1.15';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
+const VER='1.16';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
 const keyOf=id=>id==='main'?'freesched-v1':'takda-b-'+id;
 let BOOKS=[{id:'main',name:''}];try{const b=JSON.parse(localStorage.getItem(BKEY));if(Array.isArray(b)&&b.length)BOOKS=b}catch(e){}
 let BOOK='main';try{const b=localStorage.getItem(BKEY+'-cur');if(b&&BOOKS.some(x=>x.id===b))BOOK=b}catch(e){}
@@ -384,12 +384,12 @@ needPerson:'Type or choose a person.',needDate:'Choose a date.',
 mineH:'My schedules',mineP:'Choose a name to see every date that person serves, in all schedules.',
 whoAmI:'Name',choose:'Choose…',noneMine:'No dates from today on.',copyMine:'Copy for Messenger',printMine:'Print',showPast:'Show past dates too',
 /* share */
-shareH:'Print and share',which:'Schedules',range:'Dates',r4:'Next 4 weeks',r8:'Next 8 weeks',r13:'Next 3 months',rAll:'From today on',rEvery:'All dates, past too',
+shareH:'Print and share',which:'Schedules',range:'Dates',rgN:n=>n===1?'1 date will be printed or shared.':n+' dates will be printed or shared.',rgLess:n=>'('+n+' more coming dates are left out by the Dates choice above.)',bReplaceQ1:'Replace this schedule with the backup?',r4:'Next 4 weeks',r8:'Next 8 weeks',r13:'Next 3 months',rAll:'All coming dates',rEvery:'All dates, past too',
 title:'Title on top',titlePh:'e.g. Born in Zion Community Church',
 print:'Print',pic:'Download picture',copy:'Copy for Messenger',csv:'Download for Excel',shareB:'Share',
 picTip:'A picture is the easiest to send in a group chat. Text is easier to read on small phones.',
 copied:'Copied. Paste it in the group chat.',
-backupH:'Backup',backupP:'Everything is saved on this device only. Save a backup file to move it to another phone or computer, or to give a copy to a co-worker.',
+backupH:'Backup',backupP:'Everything is saved on this device only. The backup file holds all your separate schedules. Save a backup file to move it to another phone or computer, or to give a copy to a co-worker.',
 bSave:'Save backup file',bOpen:'Open backup file',bOk:'Backup opened.',bBad:'That file is not a Takda backup.',bReplaceQ:'Replace everything on this device with the backup?',
 setH:'Settings',winL:'A person is in conflict when scheduled twice on',winDay:'the same day',winWeek:'the same week (Monday to Sunday)',
 restL:'Try not to schedule the same person two weeks in a row',
@@ -461,12 +461,12 @@ wsDate:d=>'sa '+d,wsNth:(n,d)=>'tuwing '+n.toLowerCase()+'ng '+d+' ng buwan',wsE
 needPerson:'I-type o pumili ng tao.',needDate:'Pumili ng petsa.',
 mineH:'Mga schedule ko',mineP:'Pumili ng pangalan para makita ang bawat petsang maglilingkod siya, sa lahat ng schedule.',
 whoAmI:'Pangalan',choose:'Pumili…',noneMine:'Walang petsa mula ngayon.',copyMine:'Kopyahin para sa Messenger',printMine:'I-print',showPast:'Ipakita rin ang nakaraang petsa',
-shareH:'Print at share',which:'Mga schedule',range:'Mga petsa',r4:'Susunod na 4 na linggo',r8:'Susunod na 8 linggo',r13:'Susunod na 3 buwan',rAll:'Mula ngayon',rEvery:'Lahat ng petsa, pati nakaraan',
+shareH:'Print at share',which:'Mga schedule',range:'Mga petsa',rgN:n=>n+' petsa ang ipi-print o ishe-share.',rgLess:n=>'('+n+' pang darating na petsa ang hindi kasama dahil sa piniling Mga petsa sa itaas.)',bReplaceQ1:'Palitan ang schedule na ito ng laman ng backup?',r4:'Susunod na 4 na linggo',r8:'Susunod na 8 linggo',r13:'Susunod na 3 buwan',rAll:'Lahat ng darating na petsa',rEvery:'Lahat ng petsa, pati nakaraan',
 title:'Pamagat sa itaas',titlePh:'hal. Born in Zion Community Church',
 print:'I-print',pic:'I-download ang picture',copy:'Kopyahin para sa Messenger',csv:'I-download para sa Excel',shareB:'I-share',
 picTip:'Picture ang pinakamadaling ipadala sa group chat. Mas madaling basahin ang text sa maliit na phone.',
 copied:'Nakopya na. I-paste sa group chat.',
-backupH:'Backup',backupP:'Sa device na ito lang naka-save ang lahat. Mag-save ng backup file para mailipat sa ibang phone o computer, o mabigyan ng kopya ang kasama mo.',
+backupH:'Backup',backupP:'Sa device na ito lang naka-save ang lahat. Kasama sa backup file ang lahat ng hiwalay mong schedule. Mag-save ng backup file para mailipat sa ibang phone o computer, o mabigyan ng kopya ang kasama mo.',
 bSave:'I-save ang backup file',bOpen:'Buksan ang backup file',bOk:'Nabuksan ang backup.',bBad:'Hindi backup ng Takda ang file na iyan.',bReplaceQ:'Palitan ang lahat sa device na ito ng laman ng backup?',
 setH:'Settings',winL:'May conflict kapag dalawang beses naka-schedule ang tao sa',winDay:'iisang araw',winWeek:'iisang linggo (Lunes hanggang Linggo)',
 restL:'Iwasang i-schedule ang iisang tao nang dalawang linggong magkasunod',
@@ -539,7 +539,7 @@ function newBookDlg(){
     save();try{const d=blank();d.lists=(roles.length?roles:[t('role1')]).map(r=>({id:uid(),name:r,names:[]}));const m={id:uid(),name:n,cols:d.lists.map(l=>({id:uid(),name:l.name,list:l.id,n:1})),rows:[]};d.scheds.push(m);sundays(m,13);localStorage.setItem(keyOf(id),JSON.stringify(d));localStorage.removeItem(keyOf(id)+'-ui')}catch(e){}
     dlg.close();switchBook(id);cur.v='people';render();toast(t('bkMade',n))}});
 }
-const save=()=>{try{saveBooks();localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(KEY+'-ui',JSON.stringify({v:cur.v,sid:cur.sid,hidePast:cur.hidePast,quickOff:cur.quickOff}))}catch(e){}};
+const save=()=>{try{saveBooks();localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(KEY+'-ui',JSON.stringify({v:cur.v,sid:cur.sid,hidePast:cur.hidePast,quickOff:cur.quickOff,range:cur.range,shareOff:cur.shareOff}))}catch(e){}};
 function change(fn){UNDO.push(JSON.stringify(D));if(UNDO.length>40)UNDO.shift();REDO.length=0;const r=fn();delete D.sample;save();render();return r}
 function undo(){if(!UNDO.length)return;REDO.push(JSON.stringify(D));D=JSON.parse(UNDO.pop());save();render();toast(t('undone'))}
 function redo(){if(!REDO.length)return;UNDO.push(JSON.stringify(D));D=JSON.parse(REDO.pop());save();render()}
@@ -618,7 +618,7 @@ function autofill({sid=null,rowId=null,redo=false,avoid=null}={}){
           let sc=(cntL.get(c.list+'|'+k)||0)*10+(cntA.get(k)||0)*3+Math.random()*4;
           if(D.set.rest&&(dates.get(k)||[]).some(d=>win(d)!==win(r.date)&&Math.abs(dayDiff(d,r.date))<=7))sc+=25;
           if(pv.includes(k))sc+=40;
-          const pts=partnersOf(n);if(pts.length){if(pts.some(x=>inRow.has(norm(x))))sc-=60;else if(pts.some(x=>(ix.get(win(r.date)+'|'+norm(x))||[]).length||offOn(x,r.date)))sc+=15}
+          const pts=partnersOf(n);if(pts.length){if(pts.some(x=>inRow.has(norm(x))))sc-=60;else if(pts.some(x=>(ix.get(win(r.date)+'|'+norm(x))||[]).length||offOn(x,r.date)))sc+=15;else if(pts.every(x=>s.cols.some(cc=>{const ll=LST(cc.list);if(!ll||!ll.names.some(y=>norm(y)===norm(x)))return false;const aa=cellArr(r,cc);return aa.some((e,j)=>(!e||!e.n)&&!(cc===c&&j===i))})))sc-=8;else if(!pts.every(x=>s.cols.some(cc=>{const ll=LST(cc.list);if(!ll||!ll.names.some(y=>norm(y)===norm(x)))return false;const aa=cellArr(r,cc);return aa.some((e,j)=>(!e||!e.n)&&!(cc===c&&j===i))})))sc+=30 /* no room left on this date for the partner */}
           cands.push({n,sc})}
         if(!cands.length)continue;
         cands.sort((x,y)=>x.sc-y.sc);const n=cands[0].n;
@@ -634,6 +634,19 @@ function autofill({sid=null,rowId=null,redo=false,avoid=null}={}){
       }
     }
   }
+  // 5. a box still empty although people are on this date in other boxes: move one of them here and refill their box with someone free
+  for(const {s,r} of targets){
+    for(const c of s.cols){const l=LST(c.list);if(!l||!l.names.length)continue;const a=cellArr(r,c);
+      for(let i=0;i<a.length;i++){if(a[i]&&a[i].n)continue;let done=false;
+        for(const raw of l.names){const n=clean(raw),k=norm(n);if(!n||offOn(n,r.date))continue;
+          const here=(ix.get(win(r.date)+'|'+k)||[]).filter(q=>q.e===q.r.cells[q.c.id][q.i]);if(here.length!==1)continue;const q=here[0];
+          if(q.r!==r||q.e.h!=='a'||q.e.ok||(q.c===c))continue;
+          const l2=LST(q.c.list);if(!l2)continue;const inRow=new Set();s.cols.forEach(cc=>(r.cells[cc.id]||[]).forEach(e=>e&&e.n&&inRow.add(norm(e.n))));
+          const subs=l2.names.map(clean).filter(m=>m&&!inRow.has(norm(m))&&!(ix.get(win(r.date)+'|'+norm(m))||[]).filter(z=>z.e===z.r.cells[z.c.id][z.i]).length&&!offOn(m,r.date));
+          if(!subs.length)continue;subs.sort((x,y)=>(cntL.get(q.c.list+'|'+norm(x))||0)-(cntL.get(q.c.list+'|'+norm(y))||0));const m=subs[0];
+          const e2={n:m,h:'a'};r.cells[q.c.id][q.i]=e2;const km=win(r.date)+'|'+norm(m);if(!ix.has(km))ix.set(km,[]);ix.get(km).push({s,r,c:q.c,i:q.i,e:e2});bump(q.c.list,m,r.date);
+          a[i]={n,h:'a'};ix.set(win(r.date)+'|'+k,[{s,r,c,i,e:a[i]}]);bump(c.list,n,r.date);filled++;done=true;break}
+        if(!done)continue}}}
   return filled;
 }
 function unfilledCount(){let n=0;for(const s of D.scheds)for(const r of s.rows){if(r.text||r.date<TODAY)continue;for(const c of s.cols){const l=LST(c.list);if(!l||!l.names.length)continue;const a=r.cells[c.id]||[];for(let i=0;i<c.n;i++)if(!a[i]||!a[i].n)n++}}return n}
@@ -1168,14 +1181,14 @@ function rMine(){
 function mineText(me){const it=myItems(me,cur.minePast);return '📅 '+me+(D.set.title?' · '+D.set.title:'')+'\n'+(it.length?it.map(p=>'• '+fmtD(p.r.date)+(p.r.time?' '+p.r.time:'')+': '+p.c.name+(D.scheds.length>1?' ('+p.s.name+')':'')).join('\n'):t('noneMine'))}
 
 /* ---------- print and share ---------- */
-function pickRows(s){const r=cur.range||'r8';const lim={r4:28,r8:56,r13:92}[r];return s.rows.filter(x=>r==='rEvery'||(x.date>=TODAY&&(!lim||x.date<addDays(TODAY,lim))))}
-function chosen(){const ids=cur.share||D.scheds.map(s=>s.id);return D.scheds.filter(s=>ids.includes(s.id))}
+function pickRows(s){const r=cur.range||'rAll';const lim={r4:28,r8:56,r13:92}[r];return s.rows.filter(x=>r==='rEvery'||(x.date>=TODAY&&(!lim||x.date<addDays(TODAY,lim))))}
+function chosen(){const off=cur.shareOff||[];const c=D.scheds.filter(s=>!off.includes(s.id));return c.length?c:D.scheds.slice()}
 const cellText=(r,c)=>(r.cells[c.id]||[]).slice(0,c.n).filter(e=>e&&e.n).map(e=>e.n).join(', ');
 function rShare(){
   const ids=chosen().map(s=>s.id);
   let h='<h2 class="sec">'+esc(t('shareH'))+'</h2><div class="box"><p class="f" style="margin-top:0">'+esc(t('which'))+'</p>'+D.scheds.map(s=>'<label class="chk" style="margin-top:6px"><input type="checkbox" data-sh value="'+s.id+'" '+(ids.includes(s.id)?'checked':'')+'><span>'+esc(s.name)+'</span></label>').join('')+
-    '<div class="row2"><label class="f">'+esc(t('range'))+'<select id="rg">'+['r4','r8','r13','rAll','rEvery'].map(k=>'<option value="'+k+'"'+((cur.range||'r8')===k?' selected':'')+'>'+esc(t(k))+'</option>').join('')+'</select></label><label class="f">'+esc(t('title'))+'<input id="tt" value="'+esc(D.set.title)+'" placeholder="'+esc(t('titlePh'))+'"></label></div>'+
-    '<div class="acts"><button type="button" class="pri" id="pr">🖨 '+esc(t('print'))+'</button><button type="button" id="pi">🖼 '+esc(t('pic'))+'</button>'+(navigator.canShare?'<button type="button" id="ps">↗ '+esc(t('shareB'))+'</button>':'')+'<button type="button" id="cp">📋 '+esc(t('copy'))+'</button><button type="button" id="cs">⬇ '+esc(t('csv'))+'</button></div><p class="hint">'+esc(t('picTip'))+'</p></div>';
+    '<div class="row2"><label class="f">'+esc(t('range'))+'<select id="rg">'+['r4','r8','r13','rAll','rEvery'].map(k=>'<option value="'+k+'"'+((cur.range||'rAll')===k?' selected':'')+'>'+esc(t(k))+'</option>').join('')+'</select></label><label class="f">'+esc(t('title'))+'<input id="tt" value="'+esc(D.set.title)+'" placeholder="'+esc(t('titlePh'))+'"></label></div>'+
+    '<div class="acts"><button type="button" class="pri" id="pr">🖨 '+esc(t('print'))+'</button><button type="button" id="pi">🖼 '+esc(t('pic'))+'</button>'+(navigator.canShare?'<button type="button" id="ps">↗ '+esc(t('shareB'))+'</button>':'')+'<button type="button" id="cp">📋 '+esc(t('copy'))+'</button><button type="button" id="cs">⬇ '+esc(t('csv'))+'</button></div><p class="hint"><b id="rgN"></b> '+esc(t('picTip'))+'</p></div>';
   const S=ST(),tpl=(D.set.style||{}).tpl||'takda';
   h+='<h2 class="sec">🎨 '+esc(t('dzH'))+'</h2><p class="hint" style="margin-top:-4px">'+esc(t('dzP'))+'</p><div class="tpls">'+TPLN.map(k=>{const T=TPL[k];return '<button type="button" class="tpl'+(k===tpl?' on':'')+'" data-tpl="'+k+'" style="font-family:'+fontStack(T.font).replace(/"/g,"'")+'"><span class="sw"><i style="background:'+T.hFill+';border-color:'+T.line+'"></i><i style="background:'+(T.eFill==='auto'?PASTEL[0]:T.eFill)+';border-color:'+T.line+'"></i><i style="background:'+(T.zebra?T.zFill:'#fff')+';border-color:'+T.line+'"></i></span><b>'+esc(t('tpl_'+k))+'</b></button>'}).join('')+'</div>';
   const col=(k,l)=>'<label class="cl"><input type="color" data-st="'+k+'" value="'+(/^#/.test(S[k])?S[k]:'#ffffff')+'"><span>'+esc(t(l))+'</span></label>';
@@ -1194,7 +1207,7 @@ function rShare(){
    '<p class="hint">'+esc(t('dzCell'))+'</p></details>';
   h+='<h3 style="margin:18px 0 8px">'+esc(t('dzPrev'))+'</h3><div class="prev" id="prev"></div>';
   app.innerHTML=h;
-  const fillPrev=()=>{const pv=$('prev');if(pv)pv.innerHTML=designHTML(shareBlocks(),8)};fillPrev();ensureFont(S.font).then(fillPrev);
+  const fillPrev=()=>{const pv=$('prev');const bl=shareBlocks();if(pv)pv.innerHTML=designHTML(bl);const rc=$('rgN');if(rc){const n=bl.reduce((a,b)=>a+b.rows.length,0);const all=bl.reduce((a,b)=>a+b.s.rows.filter(r=>r.date>=TODAY).length,0);rc.textContent=t('rgN',n)+(n<all?' '+t('rgLess',all-n):'')}};fillPrev();ensureFont(S.font).then(fillPrev);
   const setSt=(o)=>{D.set.style=Object.assign({},D.set.style||{},o);delete D.sample;save();render()};
   app.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{D.set.style={tpl:b.dataset.tpl};save();render()});
   const cd=app.querySelector('details.cust');cd.ontoggle=()=>{cur.custOpen=cd.open};
@@ -1203,8 +1216,8 @@ function rShare(){
     if(k==='eAuto')return setSt({eFill:el.checked?'auto':(TPL[(D.set.style||{}).tpl]||TPL.takda).eFill==='auto'?'#fff2c6':(TPL[(D.set.style||{}).tpl]||TPL.takda).eFill});
     setSt({[k]:el.type==='checkbox'?el.checked:(k==='lineW'?+el.value:el.value)})});
     if(el.type==='color')el.addEventListener('change',()=>render())});
-  app.querySelectorAll('[data-sh]').forEach(c=>c.onchange=()=>{cur.share=[...app.querySelectorAll('[data-sh]:checked')].map(x=>x.value);fillPrev()});
-  $('rg').onchange=()=>{cur.range=$('rg').value;fillPrev()};
+  app.querySelectorAll('[data-sh]').forEach(c=>c.onchange=()=>{cur.shareOff=[...app.querySelectorAll('[data-sh]:not(:checked)')].map(x=>x.value);save();fillPrev()});
+  $('rg').onchange=()=>{cur.range=$('rg').value;save();fillPrev()};
   $('tt').onchange=()=>{D.set.title=clean($('tt').value);save();fillPrev()};
   $('pr').onclick=doPrint;$('cp').onclick=()=>copyText(schedText());$('cs').onclick=doCsv;
   $('pi').onclick=async()=>(await picture()).toBlob(b=>download(fileBase()+'.png',b),'image/png');
@@ -1221,9 +1234,17 @@ function rSet(){
   $('rest').onchange=()=>{D.set.rest=$('rest').checked;save()};
   $('bkRn').onchange=()=>{const v=clean($('bkRn').value);const b=BOOKS.find(x=>x.id===BOOK);if(!v||!b){$('bkRn').value=bookName(b||{});return}b.name=v;saveBooks();rBooks()};
   if($('bkDel'))$('bkDel').onclick=()=>{const b=BOOKS.find(x=>x.id===BOOK);if(!confirm(t('bkDelQ',bookName(b))))return;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-ui')}catch(e){}BOOKS=BOOKS.filter(x=>x!==b);BOOK=BOOKS[0].id;KEY=keyOf(BOOK);saveBooks();openBook();UNDO.length=0;REDO.length=0;render();toast(t('bkGone'))};
-  $('bs').onclick=()=>download('Takda backup '+bookName(BOOKS.find(b=>b.id===BOOK)||{}).replace(/[^\p{L}\p{N} ._-]/gu,'')+' '+TODAY+'.json',new Blob([JSON.stringify({app:'takda',saved:new Date().toISOString(),data:D},null,1)],{type:'application/json'}));
+  $('bs').onclick=()=>{save();const books=BOOKS.map(b=>{let d=null;try{d=b.id===BOOK?D:JSON.parse(localStorage.getItem(keyOf(b.id)))}catch(e){}return{id:b.id,name:bookName(b),data:d}}).filter(b=>b.data);
+    download('Takda backup '+TODAY+'.json',new Blob([JSON.stringify({app:'takda',v:2,saved:new Date().toISOString(),cur:BOOK,books},null,1)],{type:'application/json'}))};
   $('bo').onclick=()=>$('bf').click();
-  $('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;try{const j=JSON.parse(await f.text());const d=j&&(j.app==='takda'||j.app==='free-scheduler')?j.data:j;if(!d||!Array.isArray(d.scheds)||!Array.isArray(d.lists))throw 0;if(!confirm(t('bReplaceQ')))return;change(()=>{D=d;D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});D.rules=D.rules||[];D.groups=D.groups||[];cur.sid=(D.scheds[0]||{}).id});toast(t('bOk'))}catch(e){toast(t('bBad'))}$('bf').value=''};
+  $('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;const okD=d=>d&&Array.isArray(d.scheds)&&Array.isArray(d.lists);
+    try{const j=JSON.parse(await f.text());
+      if(j&&Array.isArray(j.books)){const bs=j.books.filter(b=>b&&okD(b.data));if(!bs.length)throw 0;if(!confirm(t('bReplaceQ')))return;
+        BOOKS.forEach(b=>{try{localStorage.removeItem(keyOf(b.id));localStorage.removeItem(keyOf(b.id)+'-ui')}catch(e){}});
+        BOOKS=bs.map((b,i)=>({id:i?String(b.id==='main'?uid():b.id):'main',name:b.name||''}));bs.forEach((b,i)=>localStorage.setItem(keyOf(BOOKS[i].id),JSON.stringify(b.data)));
+        const ci=Math.max(0,bs.findIndex(b=>b.id===j.cur));BOOK=BOOKS[ci].id;KEY=keyOf(BOOK);saveBooks();openBook();UNDO.length=0;REDO.length=0;cur.v='sched';save();render();toast(t('bOk'))}
+      else{const d=j&&(j.app==='takda'||j.app==='free-scheduler')?j.data:j;if(!okD(d))throw 0;if(!confirm(t('bReplaceQ1')))return;change(()=>{D=d;D.set=Object.assign({win:'day',rest:true,title:''},D.set||{});D.rules=D.rules||[];D.groups=D.groups||[];cur.sid=(D.scheds[0]||{}).id});toast(t('bOk'))}
+    }catch(e){toast(t('bBad'))}if($('bf'))$('bf').value=''};
   $('smp').onclick=()=>{if(!confirm(t('freshQ')))return;change(()=>{D=sample();autofill({});cur.sid=D.scheds[0].id})};
 }
 const fileBase=()=>(D.set.title?D.set.title+' ':'')+'schedule '+TODAY;
@@ -1285,8 +1306,8 @@ async function doPrint(){await ensureFont(ST().font);$('printArea').innerHTML=de
 async function picture(){
   busy(t('picMaking'));await ensureFont(ST().font);
   if(!window.html2canvas)await loadScript('/scheduler/lib/html2canvas.min.js');
-  const box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:max-content;min-width:560px;max-width:1600px;background:#fff';box.innerHTML=designHTML(shareBlocks());document.body.appendChild(box);
-  try{return await html2canvas(box.firstChild,{scale:2,backgroundColor:'#ffffff',logging:false})}finally{box.remove();const el=document.querySelector('.toast');el&&el.remove()}
+  const box=document.createElement('div');box.style.cssText='position:absolute;left:-20000px;top:0;width:max-content;min-width:560px;max-width:1600px;background:#fff';box.innerHTML=designHTML(shareBlocks());document.body.appendChild(box);
+  try{const el=box.firstChild,w=el.scrollWidth,h=el.scrollHeight;const sc=Math.min(2,Math.sqrt(14e6/(w*h)),16000/h);return await html2canvas(el,{scale:Math.max(.5,sc),backgroundColor:'#ffffff',logging:false,width:w,height:h,windowWidth:Math.max(w+40,document.documentElement.clientWidth),windowHeight:Math.max(h+40,window.innerHeight)})}finally{box.remove();const el=document.querySelector('.toast');el&&el.remove()}
 }
 
 /* ---------- global actions ---------- */
