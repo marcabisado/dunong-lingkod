@@ -695,7 +695,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDe
 /* a tab (Songs, Lineups, Free songs, From files, Team) always opens at the top, even if the last one was scrolled down */
 document.addEventListener('click',e=>{const t=e.target.closest('.tabs a');if(!t)return;
   const go=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
-  if(t.getAttribute('href')===location.hash){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}else setTimeout(go,0)});
+  if(t.getAttribute('href')===location.hash){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}else setTimeout(()=>{if(Date.now()-SCRBACK>400)go()},0)});
 function parseHash(){
   const h=location.hash.slice(1);
   if(h.startsWith('join=')){joinFromHash(h.slice(5));return null}
@@ -724,8 +724,19 @@ async function joinFromHash(code){
   if(!w){w={id:'t-'+id,name:'',team:{id,key}};WSL.push(w)}
   JUSTJOINED=w.id;CUR=w.id;saveWSL();await loadWS();renderHeader();render();sync();
 }
+/* lists remember where you were: open a song (or lineup, or free song) and come back, and the list is at the same spot */
+const LISTOF={song:'songs',edit:'songs',set:'sets',play:'sets',lib:'library'},SCR={};let SCRBACK=0;
+try{history.scrollRestoration='manual'}catch(e){}
 function render(){
-  const r=parseHash();if(!r)return;route=r;
+  const r=parseHash();if(!r)return;
+  const pa=(route&&route[0])||'songs',na=r[0]||'songs',moved=!route||pa!==na||route[1]!==r[1]||route[2]!==r[2];
+  if(moved&&route&&['songs','sets','library'].includes(pa))SCR[pa]=window.scrollY;
+  route=r;renderView(r);
+  if(moved){const back=LISTOF[pa]===na&&SCR[na]>0;SCRBACK=back?Date.now():0;
+    if(back){const y=SCR[na];window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y))}
+    else if(na!=='play'&&pa!=='play'||na!==pa)window.scrollTo(0,0)}
+}
+function renderView(r){
   const v=$('#v');const [a,b,c]=r;
   document.body.dataset.view=a||'songs';
   $$('.tabs a').forEach(t=>t.setAttribute('aria-current',t.dataset.tab===(['song','edit'].includes(a)?'songs':a==='set'||a==='play'?'sets':a==='lib'?'library':a||'songs')?'page':'false'));
