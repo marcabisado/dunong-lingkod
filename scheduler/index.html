@@ -293,7 +293,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER='1.11';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
+const VER='1.12';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
 const keyOf=id=>id==='main'?'freesched-v1':'takda-b-'+id;
 let BOOKS=[{id:'main',name:''}];try{const b=JSON.parse(localStorage.getItem(BKEY));if(Array.isArray(b)&&b.length)BOOKS=b}catch(e){}
 let BOOK='main';try{const b=localStorage.getItem(BKEY+'-cur');if(b&&BOOKS.some(x=>x.id===b))BOOK=b}catch(e){}
@@ -321,7 +321,7 @@ quickT:'Quick start',quickHide:'Hide',
 q1:'<b>People</b>: type your lists, one name per line.',q2:'<b>Columns</b>: choose which list fills each column.',q3:'<b>＋ Dates</b>: every Sunday, every 2 weeks, or one date or event.',q4:'<b>Auto-fill</b>, then tap any box to change, swap or shuffle.',
 sample:'These are sample names. Change them in People, or <button type="button" class="btn" data-act="fresh">start with empty lists</button>.',
 autofill:'Auto-fill',autofillT:'Fill the empty boxes from today on',needDates:'Add the dates first: choose the day and how often.',needNames:'Type the names first, in 1. Names.',allFull:'Every box is already filled.',shuffle:'Shuffle',shuffleT:'Pick again (names you set stay)',
-addDates:'📅 Dates',dMode:'What to do',dRep:'Use these dates from the starting date on (dates that do not fit are removed; events stay)',dAdd:'Only add these dates to what is there',dN:n=>n===1?'1 date':n+' dates',dGone:n=>n===1?'1 date now on the schedule will be removed, with its names.':n+' dates now on the schedule will be removed, with their names.',dNone:'No dates fit. Check the day, how often and the starting date.',dDone:n=>'The schedule now has these '+n+' dates.',dDup:d=>'There is already a date on '+d+'.',addOne:'＋ Event',cols:'Edit this schedule',undo:'Undo',redo:'Redo',hidePast:'Hide past dates',
+addDates:'📅 Dates',dMode:'What to do',dRep:'Use only these dates (all other coming dates are removed; past dates and events stay)',dAdd:'Only add these dates to what is there',dN:n=>n===1?'1 date':n+' dates',dGone:n=>n===1?'1 date now on the schedule will be removed, with its names.':n+' dates now on the schedule will be removed, with their names.',dNone:'No dates fit. Check the day, how often and the starting date.',dDone:n=>'The schedule now has these '+n+' dates.',dDup:d=>'There is already a date on '+d+'.',addOne:'＋ Event',cols:'Edit this schedule',undo:'Undo',redo:'Redo',hidePast:'Hide past dates',
 newSched:'＋ Schedule',
 conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Fix it for me',showFirst:'Show',
 noConf:'No conflicts. Every person is in one place at a time.',
@@ -406,7 +406,7 @@ quickT:'Paano magsimula',quickHide:'Itago',
 q1:'<b>Mga tao</b>: i-type ang listahan, isang pangalan bawat linya.',q2:'<b>Columns</b>: piliin kung aling listahan ang pupuno sa bawat column.',q3:'<b>＋ Petsa</b>: bawat Linggo, bawat 2 linggo, o isang petsa o event.',q4:'<b>Auto-fill</b>, tapos i-tap ang kahit anong kahon para palitan, pagpalitin o i-shuffle.',
 sample:'Halimbawang pangalan lang ito. Palitan sa Mga tao, o <button type="button" class="btn" data-act="fresh">magsimula sa walang laman</button>.',
 autofill:'Auto-fill',autofillT:'Punuin ang bakanteng kahon mula ngayon',needDates:'Idagdag muna ang petsa: piliin ang araw at kung gaano kadalas.',needNames:'I-type muna ang mga pangalan, sa 1. Mga pangalan.',allFull:'Puno na ang lahat ng kahon. Pindutin ang Shuffle para pumili ulit.',shuffle:'Shuffle',shuffleT:'Pumili ulit para sa bawat kahong pinuno ng Auto-fill (hindi gagalawin ang inilagay mo)',
-addDates:'📅 Petsa',dMode:'Ano ang gagawin',dRep:'Ito na ang gamiting petsa mula sa simula (aalisin ang petsang hindi tugma; mananatili ang events)',dAdd:'Idagdag lang ang mga petsang ito sa nandiyan na',dN:n=>n+' petsa',dGone:n=>n+' petsang nasa schedule ngayon ang aalisin, kasama ang mga pangalan.',dNone:'Walang tugmang petsa. Tingnan ang araw, dalas at simula.',dDone:n=>'Ito na ang '+n+' petsa ng schedule.',dDup:d=>'May petsa na sa '+d+'.',addOne:'＋ Event',cols:'I-edit ang schedule na ito',undo:'Undo',redo:'Redo',hidePast:'Itago ang nakaraang petsa',
+addDates:'📅 Petsa',dMode:'Ano ang gagawin',dRep:'Ito lang ang gamiting petsa (aalisin ang ibang darating na petsa; mananatili ang nakaraang petsa at events)',dAdd:'Idagdag lang ang mga petsang ito sa nandiyan na',dN:n=>n+' petsa',dGone:n=>n+' petsang nasa schedule ngayon ang aalisin, kasama ang mga pangalan.',dNone:'Walang tugmang petsa. Tingnan ang araw, dalas at simula.',dDone:n=>'Ito na ang '+n+' petsa ng schedule.',dDup:d=>'May petsa na sa '+d+'.',addOne:'＋ Event',cols:'I-edit ang schedule na ito',undo:'Undo',redo:'Redo',hidePast:'Itago ang nakaraang petsa',
 newSched:'＋ Schedule',
 conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Ayusin para sa akin',showFirst:'Ipakita',
 noConf:'Walang conflict. Iisang lugar lang ang bawat tao sa bawat pagkakataon.',
@@ -840,7 +840,7 @@ function datesDlg(){
       for(let d=first;d<end;d=addDays(d,7)){const x=pd(d),n=Math.ceil(x.getDate()/7),last=pd(addDays(d,7)).getMonth()!==x.getMonth();
         if(fq==='w1'||(fq==='w2'&&dayDiff(first,d)%14===0)||(fq==='nl'&&last)||(fq==='n13'&&(n===1||n===3))||(fq==='n24'&&(n===2||n===4))||(/^n\d$/.test(fq)&&+fq[1]===n))list.push(d)}
       const ids=[...body.querySelectorAll('[data-sch]:checked')].map(x=>x.value);
-      const gone=sc=>rep?sc.rows.filter(r=>!r.text&&r.date>=st&&!list.includes(r.date)):[];
+      const lo=st<TODAY?st:TODAY;const gone=sc=>rep?sc.rows.filter(r=>!r.text&&r.date>=lo&&!list.includes(r.date)):[];
       return{st,tm,rep,list,ids,gone}};
     const show=()=>{const o=read();const g=o.ids.reduce((a,id)=>a+o.gone(S(id)).length,0);
       $('aPrev').innerHTML='<b>'+esc(t('dN',o.list.length))+'</b>'+(o.list.length?'<br>'+o.list.slice(0,6).map(d=>esc(fmtD(d))).join(' · ')+(o.list.length>6?' … '+esc(fmtD(o.list[o.list.length-1])):''):'')+(g?'<br><span style="color:var(--red)">'+esc(t('dGone',g))+'</span>':'')};
