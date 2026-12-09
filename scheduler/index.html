@@ -114,7 +114,7 @@ td.txt span{font-weight:500;color:var(--soft);font-size:14px;margin-left:8px}
 .swl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.swl button{width:36px;height:36px;min-height:0;padding:0;border-radius:8px;border:1px solid var(--line)}.swl button.on{outline:3px solid var(--ink);outline-offset:1px}
 .thw{display:flex;align-items:flex-start;gap:6px;justify-content:space-between}.mvc{display:inline-flex;gap:2px;flex:none}.mvc button,.mvr button{min-height:30px;min-width:30px;padding:0 6px;font-size:16px;line-height:1;border-radius:8px;background:transparent}.mvr{display:inline-flex;gap:2px;flex:none}.mvr button{min-height:44px;min-width:36px}@media print{.mvc{display:none}}
 .imp{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--card)}
-.mcard{display:block;text-align:left;min-height:0;font-weight:400;cursor:pointer}.card.big textarea{min-height:190px}.rolehd{display:flex;gap:6px;align-items:center}.rolehd input{font-weight:700}.rolehd select{width:auto;flex:none}.rolehd button{flex:none;min-height:44px;padding:0 12px}.go{font-size:18px;min-height:54px;padding:10px 26px}
+.mcard{display:block;text-align:left;min-height:0;font-weight:400;cursor:pointer}.card.big textarea{min-height:190px}.rolehd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rolehd input[data-k=name]{font-weight:700;font-size:18px;flex:1 1 100%}.rolehd select{margin-right:auto}.rolehd select{width:auto;flex:none}.rolehd button{flex:none;min-height:44px;padding:0 12px}.go{font-size:18px;min-height:54px;padding:10px 26px}
 .card h3{margin:0 0 6px;font-size:18px;display:flex;gap:8px;align-items:center}
 .card .cnt{font-size:13px;color:var(--soft);font-weight:500}
 .card textarea{min-height:170px}
@@ -293,7 +293,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER='1.9';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
+const VER='1.10';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
 const keyOf=id=>id==='main'?'freesched-v1':'takda-b-'+id;
 let BOOKS=[{id:'main',name:''}];try{const b=JSON.parse(localStorage.getItem(BKEY));if(Array.isArray(b)&&b.length)BOOKS=b}catch(e){}
 let BOOK='main';try{const b=localStorage.getItem(BKEY+'-cur');if(b&&BOOKS.some(x=>x.id===b))BOOK=b}catch(e){}
