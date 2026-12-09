@@ -14,7 +14,7 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 /* ---------------- language ---------------- */
 const TX={
 en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
- sortTitle:'Title A–Z',sortArtist:'Artist',sortKey:'Key',sortNew:'Recently edited',noSongs:'No songs yet. Add one, or import PDFs or ChordPro files.',noMatch:'No songs match.',
+ sortTitle:'Title A–Z',azL:'Jump to a letter',sortArtist:'Artist',sortKey:'Key',sortNew:'Recently edited',noSongs:'No songs yet. Add one, or import PDFs or ChordPro files.',noMatch:'No songs match.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Back',edit:'Edit',transpose:'Key',capo:'Capo',size:'Text size',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics only',nums:'Numbers (1 4 5)',
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Add to lineup',copyLyrics:'Copy lyrics',copyChart:'Copy chord chart',exportCho:'Download ChordPro',print:'Print or save as PDF',dup:'Duplicate',del:'Delete',
  chart:'Chart',pdf:'PDF',sounds:'sounds in',shapes:'chord shapes in',saveKey:'Make this the song key',
@@ -105,7 +105,7 @@ dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer 
  publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
  shotT:'Screenshot or photo',shotP:'Choose a screenshot or a clear photo of a song with chords. You can also paste a screenshot into the box below.',many:'One file has many songs (one per page, or each song starts with a heading)'},
 tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
- sortTitle:'Title A–Z',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
+ sortTitle:'Title A–Z',azL:'Pumunta sa letra',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Bumalik',edit:'I-edit',transpose:'Key',capo:'Capo',size:'Laki ng letra',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics lang',nums:'Numbers (1 4 5)',
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa lineup',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
  chart:'Chart',pdf:'PDF',sounds:'tunog sa',shapes:'chord shapes sa',saveKey:'Gawin itong key ng song',
@@ -679,7 +679,10 @@ function download(name,data,type){const b=data instanceof Blob?data:new Blob([da
 const fileSafe=s=>(s||'song').replace(/[^\p{L}\p{N} ._-]+/gu,'').trim().slice(0,60)||'song';
 function loadScript(src){return new Promise((ok,no)=>{if($(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const keyOpts=(sel,blank)=>(blank?`<option value="">${esc(blank)}</option>`:'')+[...C.KEYS,...C.MKEYS].map(k=>`<option${k===sel?' selected':''}>${k}</option>`).join('');
-const songSort=(a,b)=>(a.title||'').localeCompare(b.title||'',undefined,{sensitivity:'base'});
+const songSort=(a,b)=>(a.title||'').localeCompare(b.title||'',undefined,{sensitivity:'base',ignorePunctuation:true});
+/* first letter of a title for the A-Z strip: skips quotes and other marks ('Tis -> T), accents off; numbers and the rest go under # */
+const AZ='#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function azOf(t){const m=String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[A-Za-z0-9]/);const c=m?m[0].toUpperCase():'#';return c>='A'&&c<='Z'?c:'#'}
 
 /* ---------------- routing ---------------- */
 let route=[];
@@ -797,7 +800,7 @@ function viewSongs(v){
     <select id="fs" aria-label="Sort">${[['title','sortTitle'],['artist','sortArtist'],['key','sortKey'],['new','sortNew']].map(([k,l])=>`<option value="${k}"${P.sort===k?' selected':''}>${T(l)}</option>`).join('')}</select>
     ${perSelect('fper','per')}<span class="soft" id="cnt"></span>
   </div>
-  <ul class="list" id="sl"></ul><div id="pgs"></div>
+  <div class="azwrap"><ul class="list" id="sl"></ul><nav class="az" id="az" aria-label="${esc(T('azL'))}" hidden></nav></div><div id="pgs"></div>
   <p class="trashlink">${(n=>n?`<a href="#/trash">🗑 ${T('trashT')} (${n})</a>`:'')(trashed().length)}</p>`;
   const nS=songs.length;const lastB=D.lastBackup||0,snooze=D.backupSnooze||0;
   if(nS>=5&&now()-lastB>30*864e5&&now()>snooze&&now()-Math.min(...songs.map(x=>x.created||now()))>3*864e5){
@@ -816,7 +819,25 @@ function viewSongs(v){
     const r=pageSlice(L,'per',SPAGE);SPAGE=r.page;$('#pgs').innerHTML=pagerHTML(r);
     $('#sl').innerHTML=L.length?r.items.map(s=>`<li><a href="#/song/${s.id}"><span class="t">${esc(s.title||T('untitled'))}</span><span class="a">${esc(s.artist||'')}</span>${s.file?`<span class="pdfb" title="PDF">PDF</span>`:''}<span class="k">${esc(s.key||'')}</span></a></li>`).join('')
       :`<li class="empty">${songs.length?T('noMatch'):T('noSongs')}</li>`;
+    /* A-Z strip at the right: only when the list is in title order, not searching, and long enough to need it */
+    const az=$('#az'),on=!q&&(!P.sort||P.sort==='title')&&L.length>=15;az.hidden=!on;AZL=on?L:null;
+    if(on){const has=new Set(L.map(x=>azOf(x.title)));az.innerHTML=[...AZ].map(c=>`<button type="button" data-az="${c}"${has.has(c)?'':' class="no"'} aria-label="${c}">${c}</button>`).join('');stickyTop()}
   };
+  let AZL=null,azLast='';
+  const azGo=c=>{if(!AZL||!c||c===azLast)return;azLast=c;
+    /* a letter with no songs goes to the next letter that has some */
+    let i=-1;for(let k=AZ.indexOf(c);k<AZ.length&&i<0;k++)i=AZL.findIndex(x=>azOf(x.title)===AZ[k]);if(i<0)return;
+    const per=perOf('per'),pg=per?Math.floor(i/per):0;if(pg!==SPAGE){SPAGE=pg;draw()}
+    const li=$('#sl').children[per?i-pg*per:i];if(!li)return;
+    const top=parseInt(getComputedStyle($('#az')).top)||10;
+    window.scrollTo(0,Math.max(0,li.getBoundingClientRect().top+window.scrollY-top));
+    $$('#sl li.azhit').forEach(x=>x.classList.remove('azhit'));li.classList.add('azhit');
+    $$('#az button').forEach(b=>b.classList.toggle('cur',b.dataset.az===c))};
+  /* tap a letter, or slide a finger down the strip like a phone's contacts list */
+  const azAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('[data-az]');if(b)azGo(b.dataset.az)};
+  $('#az').addEventListener('pointerdown',e=>{azLast='';azAt(e);try{$('#az').setPointerCapture(e.pointerId)}catch(err){}});
+  $('#az').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')azAt(e)});
+  $('#az').addEventListener('click',e=>{const b=e.target.closest('[data-az]');if(b){azLast='';azGo(b.dataset.az)}});
   draw();
   $('#q').addEventListener('input',e=>{F.q=e.target.value;SPAGE=0;draw()});
   $('#fk').onchange=e=>{F.key=e.target.value;SPAGE=0;draw()};$('#fa').onchange=e=>{F.artist=e.target.value;SPAGE=0;draw()};
