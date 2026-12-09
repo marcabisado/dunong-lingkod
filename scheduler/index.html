@@ -293,7 +293,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER='1.7';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
+const VER='1.8';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
 const keyOf=id=>id==='main'?'freesched-v1':'takda-b-'+id;
 let BOOKS=[{id:'main',name:''}];try{const b=JSON.parse(localStorage.getItem(BKEY));if(Array.isArray(b)&&b.length)BOOKS=b}catch(e){}
 let BOOK='main';try{const b=localStorage.getItem(BKEY+'-cur');if(b&&BOOKS.some(x=>x.id===b))BOOK=b}catch(e){}
@@ -321,12 +321,12 @@ quickT:'Quick start',quickHide:'Hide',
 q1:'<b>People</b>: type your lists, one name per line.',q2:'<b>Columns</b>: choose which list fills each column.',q3:'<b>＋ Dates</b>: every Sunday, every 2 weeks, or one date or event.',q4:'<b>Auto-fill</b>, then tap any box to change, swap or shuffle.',
 sample:'These are sample names. Change them in People, or <button type="button" class="btn" data-act="fresh">start with empty lists</button>.',
 autofill:'Auto-fill',autofillT:'Fill the empty boxes from today on',needDates:'Add the dates first: choose the day and how often.',needNames:'Type the names first, in 1. Names.',allFull:'Every box is already filled.',shuffle:'Shuffle',shuffleT:'Pick again (names you set stay)',
-addDates:'＋ Dates',addOne:'＋ Event',cols:'Edit this schedule',undo:'Undo',redo:'Redo',hidePast:'Hide past dates',
+addDates:'📅 Dates',dMode:'What to do',dRep:'Use these dates from the starting date on (dates that do not fit are removed; events stay)',dAdd:'Only add these dates to what is there',dN:n=>n===1?'1 date':n+' dates',dGone:n=>n===1?'1 date now on the schedule will be removed, with its names.':n+' dates now on the schedule will be removed, with their names.',dNone:'No dates fit. Check the day, how often and the starting date.',dDone:n=>'The schedule now has these '+n+' dates.',dDup:d=>'There is already a date on '+d+'.',addOne:'＋ Event',cols:'Edit this schedule',undo:'Undo',redo:'Redo',hidePast:'Hide past dates',
 newSched:'＋ Schedule',
 conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Fix it for me',showFirst:'Show',
 noConf:'No conflicts. Every person is in one place at a time.',
 unfilled:n=>n===1?'1 empty box.':n+' empty boxes.',unfilledH:'Still empty after Fill? No one in that role is free that day. Add names or tap the box.',
-date:'Date',noRows:'No dates yet. Press ＋ Dates.',noCols:'This schedule has no columns yet. Press Columns.',
+date:'Date',noRows:'No dates yet. Press 📅 Dates.',noCols:'This schedule has no columns yet. Press Columns.',
 lgAuto:'picked for you',lgHand:'set by you',lgRule:'fixed',lgBad:'conflict',lgOk:'conflict allowed',
 pinH:'Set by you: Shuffle will not change it',pinR:'Fixed assignment',unlock:'Unlock (let Shuffle change it)',stopRule:'Stop this fixed assignment',stopQ:'Stop this fixed assignment? The names it put on coming dates stay, but are no longer locked.',lockHint:'Or choose another person below for this date only.',unlocked:'Unlocked. Shuffle can change it now.',
 noOne:'No one free',pick:'＋ Choose',
@@ -350,7 +350,7 @@ rowShuffle:'🔀 Shuffle this date',rowUp:'↑ Swap workers with the date above'
 delRowQ:'Delete this date from the schedule?',
 alsoIn:'Add to',
 /* dates */
-datesT:'Add dates',wd:'Day',freq:'How often',from:'Starting',months:'For how long',
+datesT:'Dates of this schedule',wd:'Day',freq:'How often',from:'Starting',months:'For how long',
 fWeek:'Every week',f2:'Every 2 weeks',fn1:'Every 1st of the month',fn2:'Every 2nd of the month',fn3:'Every 3rd of the month',fn4:'Every 4th of the month',fnl:'Every last of the month',f13:'1st and 3rd of the month',f24:'2nd and 4th of the month',
 mo:n=>n===1?'1 month':n+' months',addedN:n=>n?'Added '+n+(n===1?' date.':' dates.'):'Those dates are already there.',
 oneT:'Add one date or event',
@@ -406,12 +406,12 @@ quickT:'Paano magsimula',quickHide:'Itago',
 q1:'<b>Mga tao</b>: i-type ang listahan, isang pangalan bawat linya.',q2:'<b>Columns</b>: piliin kung aling listahan ang pupuno sa bawat column.',q3:'<b>＋ Petsa</b>: bawat Linggo, bawat 2 linggo, o isang petsa o event.',q4:'<b>Auto-fill</b>, tapos i-tap ang kahit anong kahon para palitan, pagpalitin o i-shuffle.',
 sample:'Halimbawang pangalan lang ito. Palitan sa Mga tao, o <button type="button" class="btn" data-act="fresh">magsimula sa walang laman</button>.',
 autofill:'Auto-fill',autofillT:'Punuin ang bakanteng kahon mula ngayon',needDates:'Idagdag muna ang petsa: piliin ang araw at kung gaano kadalas.',needNames:'I-type muna ang mga pangalan, sa 1. Mga pangalan.',allFull:'Puno na ang lahat ng kahon. Pindutin ang Shuffle para pumili ulit.',shuffle:'Shuffle',shuffleT:'Pumili ulit para sa bawat kahong pinuno ng Auto-fill (hindi gagalawin ang inilagay mo)',
-addDates:'＋ Petsa',addOne:'＋ Event',cols:'I-edit ang schedule na ito',undo:'Undo',redo:'Redo',hidePast:'Itago ang nakaraang petsa',
+addDates:'📅 Petsa',dMode:'Ano ang gagawin',dRep:'Ito na ang gamiting petsa mula sa simula (aalisin ang petsang hindi tugma; mananatili ang events)',dAdd:'Idagdag lang ang mga petsang ito sa nandiyan na',dN:n=>n+' petsa',dGone:n=>n+' petsang nasa schedule ngayon ang aalisin, kasama ang mga pangalan.',dNone:'Walang tugmang petsa. Tingnan ang araw, dalas at simula.',dDone:n=>'Ito na ang '+n+' petsa ng schedule.',dDup:d=>'May petsa na sa '+d+'.',addOne:'＋ Event',cols:'I-edit ang schedule na ito',undo:'Undo',redo:'Redo',hidePast:'Itago ang nakaraang petsa',
 newSched:'＋ Schedule',
 conflicts:n=>n===1?'1 conflict':n+' conflicts',fixAll:'Ayusin para sa akin',showFirst:'Ipakita',
 noConf:'Walang conflict. Iisang lugar lang ang bawat tao sa bawat pagkakataon.',
 unfilled:n=>n+' bakanteng kahon.',unfilledH:'Bakante pa rin pagkatapos punuin? Walang libre sa gawaing iyon sa araw na iyon. Magdagdag ng pangalan o i-tap ang kahon.',
-date:'Petsa',noRows:'Wala pang petsa. Pindutin ang ＋ Petsa.',noCols:'Wala pang column ang schedule na ito. Pindutin ang Columns.',
+date:'Petsa',noRows:'Wala pang petsa. Pindutin ang 📅 Petsa.',noCols:'Wala pang column ang schedule na ito. Pindutin ang Columns.',
 lgAuto:'pinili para sa iyo',lgHand:'inilagay mo',lgRule:'fixed',lgBad:'conflict',lgOk:'pinayagang conflict',
 pinH:'Inilagay mo: hindi ito papalitan ng Shuffle',pinR:'Fixed assignment',unlock:'I-unlock (puwede nang palitan ng Shuffle)',stopRule:'Itigil ang fixed assignment na ito',stopQ:'Itigil ang fixed assignment na ito? Mananatili ang pangalang nailagay nito sa darating na petsa, pero hindi na naka-lock.',lockHint:'O pumili ng ibang tao sa ibaba para sa petsang ito lang.',unlocked:'Na-unlock na. Puwede na itong palitan ng Shuffle.',
 noOne:'Walang bakante',pick:'＋ Pumili',
@@ -432,7 +432,7 @@ textOnlyH:'I-tsek ito para sa event na walang naka-assign, gaya ng Christmas Par
 rowShuffle:'🔀 I-shuffle ang petsang ito',rowUp:'↑ Ipagpalit ang workers sa petsang nasa itaas',rowDown:'↓ Ipagpalit ang workers sa petsang nasa ibaba',rowClear:'Alisin ang workers',rowDel:'Burahin ang petsang ito',
 delRowQ:'Burahin ang petsang ito sa schedule?',
 alsoIn:'Idagdag sa',
-datesT:'Magdagdag ng petsa',wd:'Araw',freq:'Gaano kadalas',from:'Simula',months:'Gaano katagal',
+datesT:'Mga petsa ng schedule na ito',wd:'Araw',freq:'Gaano kadalas',from:'Simula',months:'Gaano katagal',
 fWeek:'Bawat linggo',f2:'Bawat 2 linggo',fn1:'Bawat una ng buwan',fn2:'Bawat ikalawa ng buwan',fn3:'Bawat ikatlo ng buwan',fn4:'Bawat ikaapat ng buwan',fnl:'Bawat huli ng buwan',f13:'Una at ikatlo ng buwan',f24:'Ikalawa at ikaapat ng buwan',
 mo:n=>n+' buwan',addedN:n=>n?'Nadagdag ang '+n+' petsa.':'Nandiyan na ang mga petsang iyon.',
 oneT:'Magdagdag ng isang petsa o event',
@@ -800,7 +800,7 @@ function rowDlg(sid,rid){
   openDlg(fmtD(r.date,true),b,f,()=>{
     const setRF=v=>{change(()=>{if(v)r.fill=v;else delete r.fill});rowDlg(sid,rid)};
     $('dlgB').querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>setRF(x.dataset.sw));$('dlgB').querySelector('[data-swc]').onchange=e=>setRF(e.target.value);
-    $('rSave').onclick=()=>{const d=$('rD').value;if(!isDate(d))return toast(t('needDate'));change(()=>{r.date=d;r.time=clean($('rTm').value);r.label=clean($('rL').value);r.text=$('rTx').checked;sortRows(s)});dlg.close()};
+    $('rSave').onclick=()=>{const d=$('rD').value;if(!isDate(d))return toast(t('needDate'));if(!$('rTx').checked&&s.rows.some(x=>x!==r&&!x.text&&x.date===d))return toast(t('dDup',fmtD(d)));if(d<TODAY&&cur.hidePast){cur.hidePast=false}change(()=>{r.date=d;r.time=clean($('rTm').value);r.label=clean($('rL').value);r.text=$('rTx').checked;sortRows(s)});dlg.close()};
     $('rDel').onclick=()=>{if(!confirm(t('delRowQ')))return;change(()=>{s.rows.splice(s.rows.indexOf(r),1)});dlg.close()};
     const sw=(o)=>{const r2=s.rows[ri+o];if(!r2)return;change(()=>{const x=r.cells;r.cells=r2.cells;r2.cells=x;[r,r2].forEach(z=>Object.values(z.cells).forEach(a=>(a||[]).forEach(e=>{if(e&&e.h==='a')e.h='h'})))});dlg.close();toast(t('swapped'))};
     if($('rSh'))$('rSh').onclick=()=>{change(()=>autofill({sid,rowId:rid,redo:true}));dlg.close();toast(t('shuffled'))};
@@ -812,26 +812,39 @@ function rowDlg(sid,rid){
 
 /* add dates */
 function datesDlg(){
-  const s=S(cur.sid);
-  const wds=[0,1,2,3,4,5,6].map(w=>'<option value="'+w+'"'+(w===0?' selected':'')+'>'+esc(wdName(w,true))+'</option>').join('');
+  const s=S(cur.sid);sortRows(s);
+  const up=s.rows.filter(r=>!r.text&&r.date>=TODAY);
+  /* start from what the schedule has now: its usual day, first coming date and time */
+  const cnt=[0,0,0,0,0,0,0];up.forEach(r=>cnt[pd(r.date).getDay()]++);const wd0=up.length?cnt.indexOf(Math.max(...cnt)):0;
+  const st0=(up.find(r=>pd(r.date).getDay()===wd0)||{}).date||nextWd(TODAY,wd0);
+  const wds=[0,1,2,3,4,5,6].map(w=>'<option value="'+w+'"'+(w===wd0?' selected':'')+'>'+esc(wdName(w,true))+'</option>').join('');
   const fq=[['w1','fWeek'],['w2','f2'],['n1','fn1'],['n2','fn2'],['n3','fn3'],['n4','fn4'],['nl','fnl'],['n13','f13'],['n24','f24']].map(([v,k])=>'<option value="'+v+'">'+esc(t(k))+'</option>').join('');
   const mos=[1,2,3,6,12].map(n=>'<option value="'+n+'"'+(n===3?' selected':'')+'>'+esc(t('mo',n))+'</option>').join('');
   const b='<div class="row2"><label class="f">'+esc(t('wd'))+'<select id="aW">'+wds+'</select></label><label class="f">'+esc(t('freq'))+'<select id="aF">'+fq+'</select></label></div>'+
-    '<div class="row2"><label class="f">'+esc(t('from'))+'<input type="date" id="aS" value="'+nextWd(TODAY,0)+'"></label><label class="f">'+esc(t('months'))+'<select id="aM">'+mos+'</select></label></div>'+
-    '<label class="f">'+esc(t('time'))+'<input id="aT" placeholder="9:00 AM"></label>'+schedChecks(s.id);
-  const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="aGo">'+esc(t('add'))+'</button>';
-  openDlg(t('datesT'),b,f,()=>{
-    $('aW').onchange=()=>{$('aS').value=nextWd(TODAY,+$('aW').value)};
-    $('aGo').onclick=()=>{
-      const wd=+$('aW').value,fq=$('aF').value,st=$('aS').value||TODAY,end=(()=>{const d=pd(st);d.setMonth(d.getMonth()+(+$('aM').value));return ds(d)})(),tm=clean($('aT').value);
-      const list=[];let d=nextWd(st,wd);
-      while(d<end){const x=pd(d);const n=Math.ceil(x.getDate()/7);const last=pd(addDays(d,7)).getMonth()!==x.getMonth();
-        let ok=fq==='w1'||(fq==='w2'&&dayDiff(nextWd(st,wd),d)%14===0)||(fq==='nl'&&last)||(fq==='n13'&&(n===1||n===3))||(fq==='n24'&&(n===2||n===4))||(/^n\d$/.test(fq)&&+fq[1]===n);
-        if(ok)list.push(d);d=addDays(d,7)}
-      const ids=[...$('dlgB').querySelectorAll('[data-sch]:checked')].map(x=>x.value);
-      let added=0;change(()=>{ids.forEach(id=>{const sc=S(id);const tm2=tm||lastTime(sc);list.forEach(d=>{if(!sc.rows.some(r=>r.date===d&&!r.text)){sc.rows.push(newRow(d,tm2));added++}});sortRows(sc)});if(added)autofill({})});
-      dlg.close();toast(t('addedN',added));
-    };
+    '<div class="row2"><label class="f">'+esc(t('from'))+'<input type="date" id="aS" value="'+st0+'"></label><label class="f">'+esc(t('months'))+'<select id="aM">'+mos+'</select></label></div>'+
+    '<label class="f">'+esc(t('time'))+'<input id="aT" placeholder="9:00 AM" value="'+esc(lastTime(s))+'"></label>'+
+    '<p class="f" style="margin-bottom:0">'+esc(t('dMode'))+'</p><label class="chk" style="margin-top:6px"><input type="radio" name="aMode" value="rep" checked><span>'+esc(t('dRep'))+'</span></label><label class="chk" style="margin-top:6px"><input type="radio" name="aMode" value="add"><span>'+esc(t('dAdd'))+'</span></label>'+
+    schedChecks(s.id)+'<div class="why ok" id="aPrev" style="color:var(--ink)"></div>';
+  const f='<span class="sp"></span><button type="button" data-close>'+esc(t('cancel'))+'</button><button type="button" class="pri" id="aGo">'+esc(t('save'))+'</button>';
+  openDlg(t('datesT'),b,f,body=>{
+    const read=()=>{const wd=+$('aW').value,fq=$('aF').value,st=isDate($('aS').value)?$('aS').value:TODAY,tm=clean($('aT').value),rep=body.querySelector('[name=aMode]:checked').value==='rep';
+      const e=pd(st);e.setMonth(e.getMonth()+(+$('aM').value));const end=ds(e);const first=nextWd(st,wd);const list=[];
+      for(let d=first;d<end;d=addDays(d,7)){const x=pd(d),n=Math.ceil(x.getDate()/7),last=pd(addDays(d,7)).getMonth()!==x.getMonth();
+        if(fq==='w1'||(fq==='w2'&&dayDiff(first,d)%14===0)||(fq==='nl'&&last)||(fq==='n13'&&(n===1||n===3))||(fq==='n24'&&(n===2||n===4))||(/^n\d$/.test(fq)&&+fq[1]===n))list.push(d)}
+      const ids=[...body.querySelectorAll('[data-sch]:checked')].map(x=>x.value);
+      const gone=sc=>rep?sc.rows.filter(r=>!r.text&&r.date>=st&&!list.includes(r.date)):[];
+      return{st,tm,rep,list,ids,gone}};
+    const show=()=>{const o=read();const g=o.ids.reduce((a,id)=>a+o.gone(S(id)).length,0);
+      $('aPrev').innerHTML='<b>'+esc(t('dN',o.list.length))+'</b>'+(o.list.length?'<br>'+o.list.slice(0,6).map(d=>esc(fmtD(d))).join(' · ')+(o.list.length>6?' … '+esc(fmtD(o.list[o.list.length-1])):''):'')+(g?'<br><span style="color:var(--red)">'+esc(t('dGone',g))+'</span>':'')};
+    $('aW').onchange=()=>{let from=isDate($('aS').value)?addDays($('aS').value,-6):TODAY;if(from<TODAY)from=TODAY;$('aS').value=nextWd(from,+$('aW').value);show()};
+    $('aS').onchange=()=>{if(isDate($('aS').value))$('aW').value=pd($('aS').value).getDay();show()};
+    body.querySelectorAll('select,input').forEach(el=>{if(el.id!=='aW'&&el.id!=='aS')el.addEventListener('change',show)});
+    show();
+    $('aGo').onclick=()=>{const o=read();if(!o.list.length)return toast(t('dNone'));if(!o.ids.length)return;
+      let added=0,removed=0;change(()=>{o.ids.forEach(id=>{const sc=S(id);const kill=new Set(o.gone(sc));removed+=kill.size;sc.rows=sc.rows.filter(r=>!kill.has(r));const tm2=o.tm||lastTime(sc)||'';
+        o.list.forEach(d=>{const ex=sc.rows.find(r=>r.date===d&&!r.text);if(ex){if(o.tm)ex.time=o.tm}else{sc.rows.push(newRow(d,tm2));added++}});sortRows(sc)});autofill({})});
+      if(o.list[0]<TODAY){cur.hidePast=false;save();render()}
+      dlg.close();toast(t('dDone',o.list.length),t('undo'),undo)};
   });
 }
 function lastTime(s){for(let i=s.rows.length-1;i>=0;i--)if(!s.rows[i].text&&s.rows[i].time)return s.rows[i].time;return''}
@@ -845,8 +858,8 @@ function oneDlg(){
   openDlg(t('oneT'),b,f,()=>{
     $('oL').oninput=()=>{if(/party|christmas|anniversary|outing|retreat|camp|walang|no service/i.test($('oL').value)&&!$('oX').dataset.touched)$('oX').checked=true};
     $('oX').onchange=()=>{$('oX').dataset.touched=1};
-    $('oGo').onclick=()=>{const d=$('oD').value;if(!isDate(d))return toast(t('needDate'));const ids=[...$('dlgB').querySelectorAll('[data-sch]:checked')].map(x=>x.value);
-      change(()=>{ids.forEach(id=>{const sc=S(id);const r=newRow(d,clean($('oT').value));r.label=clean($('oL').value);r.text=$('oX').checked;sc.rows.push(r);sortRows(sc)});if(!$('oX').checked)autofill({})});
+    $('oGo').onclick=()=>{const d=$('oD').value;if(!isDate(d))return toast(t('needDate'));if(!$('oX').checked&&s.rows.some(x=>!x.text&&x.date===d))return toast(t('dDup',fmtD(d)));const ids=[...$('dlgB').querySelectorAll('[data-sch]:checked')].map(x=>x.value);
+      change(()=>{ids.forEach(id=>{const sc=S(id);if(!$('oX').checked&&sc.rows.some(x=>!x.text&&x.date===d))return;const r=newRow(d,clean($('oT').value));r.label=clean($('oL').value);r.text=$('oX').checked;sc.rows.push(r);sortRows(sc)});if(!$('oX').checked)autofill({})});
       if(d<TODAY)cur.hidePast=false;dlg.close();render()};
   });
 }

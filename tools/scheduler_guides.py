@@ -109,7 +109,7 @@ GUIDES = [
 <h2 id="dates">3. Add the dates and special events</h2>
 <p>The next 3 months of Sundays are already there. Each service can have its own schedule, for example Main Church and Outreach: add one in More options › Another schedule.</p>
 <ol>
-<li>For more dates, press <b>＋ Dates</b> and choose the day and how often: every week, every 2 weeks, every 1st Sunday of the month, or the 1st and 3rd.</li>
+<li>For more dates, press <b>📅 Dates</b> and choose the day and how often: every week, every 2 weeks, every 1st Sunday of the month, or the 1st and 3rd.</li>
 <li>For an event where no one is assigned, such as a Christmas Party, a church anniversary or an outing, press <b>＋ Event</b>, type the name and tick <b>Text only</b>. The row shows your text across the schedule.</li>
 </ol>
 ''' + SAMPLE_EN + '''
@@ -175,7 +175,7 @@ GUIDES = [
 <h2 id="dates">3. Idagdag ang petsa at special events</h2>
 <p>Nandiyan na ang susunod na 3 buwan ng Linggo. Puwedeng may sariling schedule ang bawat service, halimbawa Main Church at Outreach: magdagdag sa Iba pang options › Isa pang schedule.</p>
 <ol>
-<li>Para sa dagdag na petsa, pindutin ang <b>＋ Petsa</b> at piliin ang araw at kung gaano kadalas: bawat linggo, bawat 2 linggo, bawat unang Linggo ng buwan, o una at ikatlo.</li>
+<li>Para sa dagdag na petsa, pindutin ang <b>📅 Petsa</b> at piliin ang araw at kung gaano kadalas: bawat linggo, bawat 2 linggo, bawat unang Linggo ng buwan, o una at ikatlo.</li>
 <li>Para sa event na walang naka-assign, gaya ng Christmas Party, church anniversary o outing, pindutin ang <b>＋ Event</b>, i-type ang pangalan at i-tsek ang <b>Text lang</b>. Lalabas ang text mo sa buong hilera.</li>
 </ol>
 ''' + SAMPLE_TL + '''
