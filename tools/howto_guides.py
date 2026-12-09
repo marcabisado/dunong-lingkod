@@ -687,6 +687,299 @@ dict(
       ('Gumagana ba sa Tagalog na sermon?','Oo. Nahahanap nito ang Tagalog references gaya ng Juan 3:16 at Awit 23, at kayang ipakita ang Ang Biblia 1905.')],
  rel=[('/guides/sermon-verse-slides/','Paano gumawa ng Bible verse slides para sa Sunday service'),('/guides/send-sermon-slides-to-presenter/','Paano ipadala ang sermon slides sa Presenter')]))
 
+# ============================== SUNDAY BATCH ==============================
+guide('awitan', 'start-worship-singers-musicians', 'start-worship-singers-musicians', dict(
+ title='Singers and Musicians View in Awitan: Big Lyrics, Chords, Capo and Diagrams',
+ desc='Start worship opens the lineup for singers (big, simple lyrics) or musicians (key, capo, columns, 1 4 5, chord diagrams, auto-scroll), right on the phone.',
+ h1='How to use Start worship for singers and musicians',
+ lead='Open Sunday’s lineup the way you need it: big lyrics for singers, every tool for the band.',
+ cap='The Musicians view with its tools open: key, capo, columns, chords, 1 4 5, diagrams, auto-scroll.',
+ cap2='Start worship as… Singers or Musicians.',
+ steps=[f'Open Awitan, tap {U("Lineups")} and open the lineup.',
+        f'Tap {U("▶ Start worship")}.',
+        f'Choose {U("🎤 Singers")} for big, simple lyrics (chords can be turned on), or {U("🎸 Musicians")} for every tool.',
+        f'Musicians: tap {U("🎚 Tools")} for ♭ ♯ (key), {U("Capo")}, {U("A−")} {U("A+")}, {U("Columns")}, {U("Chords")}, {U("1 4 5")}, {U("Diagrams")} (guitar, ukulele, piano) and {U("▶ Auto-scroll")}. ⛶ fills the screen.',
+        f'Tap V1, V2, C and the other part buttons to jump to a part. {U("✕")} closes the view.'],
+ after=f'''<ul><li><b>Switch any time:</b> the {U("🎤 Singers")} / {U("🎸 Musicians")} button at the top changes the view.</li>
+<li><b>Following the TV or the leader:</b> {U("Follow the leader")} makes your screen follow the worship leader or the church TV. The leader taps {U("📡 Lead group")}.</li>
+<li><b>Capo:</b> with a capo, the chord shapes change to match, so you play easy shapes while the song sounds in its key.</li>
+<li><b>Keep the screen on:</b> phones dim and lock after a while. Before worship, set the phone’s screen timeout longer (Settings › Display), or tap the screen now and then.</li></ul>''',
+ faq=[('Does changing the key here change it for everyone?','To set the key for the whole team, set it in the lineup. See <a href="/guides/en/make-worship-lineup/">How to make a worship lineup</a>.'),
+      ('What is 1 4 5?','The number system: chords shown as numbers of the key (1 = the key’s chord, 4, 5 and so on), so the band can play in any key. See <a href="/guides/en/how-to-transpose-chords/">How to transpose chords</a>.')],
+ rel=[('/guides/en/make-worship-lineup/','How to make a worship lineup'),('/guides/en/how-to-transpose-chords/','How to transpose chords and when to use a capo')]),
+dict(
+ title='Singers at Musicians View sa Awitan: Malaking Lyrics, Chords, Capo at Diagrams',
+ desc='Binubuksan ng Simulan ang worship ang lineup para sa singers (malaki at simpleng lyrics) o musicians (key, capo, columns, 1 4 5, chord diagrams, auto-scroll), sa phone mismo.',
+ h1='Paano gamitin ang Simulan ang worship para sa singers at musicians',
+ lead='Buksan ang lineup ng Linggo ayon sa kailangan mo: malaking lyrics para sa singers, lahat ng tools para sa banda.',
+ cap='Ang Musicians view na bukas ang tools: key, capo, columns, chords, 1 4 5, diagrams, auto-scroll.',
+ cap2='Simulan ang worship bilang… Singers o Musicians.',
+ steps=[f'Buksan ang Awitan, i-tap ang {U("Lineups")} at buksan ang lineup.',
+        f'I-tap ang {U("▶ Simulan ang worship")}.',
+        f'Piliin ang {U("🎤 Singers")} para sa malaki at simpleng lyrics (puwedeng ipakita ang chords), o {U("🎸 Musicians")} para sa lahat ng tools.',
+        f'Musicians: i-tap ang {U("🎚 Tools")} para sa ♭ ♯ (key), {U("Capo")}, {U("A−")} {U("A+")}, {U("Columns")}, {U("Chords")}, {U("1 4 5")}, {U("Diagrams")} (guitar, ukulele, piano) at {U("▶ Auto-scroll")}. Pinupuno ng ⛶ ang screen.',
+        f'I-tap ang V1, V2, C at ibang part buttons para lumipat sa bahagi. Isinasara ng {U("✕")} ang view.'],
+ after=f'''<ul><li><b>Lumipat kahit kailan:</b> pinapalitan ng {U("🎤 Singers")} / {U("🎸 Musicians")} button sa itaas ang view.</li>
+<li><b>Pagsunod sa TV o sa leader:</b> sinusundan ng screen mo ang worship leader o ang TV ng church kapag {U("Sundan ang leader")}. Ang leader ay nagta-tap ng {U("📡 I-lead ang grupo")}.</li>
+<li><b>Capo:</b> kapag may capo, nagbabago ang chord shapes para tumugma, kaya madaling shapes ang tinutugtog mo habang nasa key pa rin ang tunog ng song.</li>
+<li><b>Panatilihing bukas ang screen:</b> dumidilim at naglo-lock ang phones pagkalipas ng ilang sandali. Bago mag-worship, habaan ang screen timeout ng phone (Settings › Display), o i-tap paminsan-minsan ang screen.</li></ul>''',
+ faq=[('Nagbabago ba ang key para sa lahat kapag pinalitan ko rito?','Para itakda ang key para sa buong team, itakda ito sa lineup. Tingnan ang <a href="/guides/make-worship-lineup/">Paano gumawa ng worship lineup</a>.'),
+      ('Ano ang 1 4 5?','Ang number system: numero ng key ang chords (1 = chord ng key, 4, 5 at iba pa), para matugtog ng banda sa kahit anong key. Tingnan ang <a href="/guides/how-to-transpose-chords/">Paano mag-transpose ng chords</a>.')],
+ rel=[('/guides/make-worship-lineup/','Paano gumawa ng worship lineup'),('/guides/how-to-transpose-chords/','Paano mag-transpose ng chords at kailan gagamit ng capo')]),
+ img2='start-worship-singers-musicians-choose')
+
+guide('presenter', 'fix-lyric-live-church-tv', 'fix-lyric-live-church-tv', dict(
+ title='How to Fix a Wrong Word in the Lyrics During the Service · Awitan Presenter',
+ desc='See a typo on the church TV? Type over it in Edit slides. The TV changes right away, and the song is fixed for the whole team: Awitan, phones and the livestream.',
+ h1='How to fix a wrong lyric live, during the service',
+ lead='Spot a typo on the TV? Type over it. The TV changes right away, and the song is fixed for the whole team.',
+ cap='Edit slides: each box is one part of the song, and each line is one line on the TV.',
+ steps=['Click the song in the lineup (it can already be on the TV).',
+        f'Click {U("✂ Edit slides")} above the preview.',
+        'In the box of that part, type over the wrong word. When you stop typing, the TV changes and Awitan Presenter says “Fixed in the song for the whole team”.',
+        f'Click {U("Done")} (or {U("✂ Edit slides")} again) to finish.'],
+ after='''<ul><li><b>The fix goes everywhere:</b> Awitan on every phone, the TV, the phones following the TV and the livestream.</li>
+<li><b>Lines and slides:</b> in the same boxes, Enter starts a new line, Backspace at the start of a line joins it to the one above, and an empty line starts a new slide. Those changes are for the TV on this laptop only; the song in Awitan stays as written.</li>
+<li>Fixing words needs the editor link or the worship team link. With a small group link, you can change lines and slides only.</li></ul>''',
+ faq=[('Will fixing a word move the chords?','No. Each chord stays on its word, and every line written the same way gets the same fix.'),
+      ('Can the song leader fix it from a phone instead?','Yes. A fix saved in Awitan on any phone of the team reaches the TV within a few seconds.')],
+ rel=[('/guides/en/awitan-presenter/','Awitan Presenter: lyrics on the church TV'),('/guides/en/church-tv-look-and-logo/','How to change the look of the TV and add the church logo')]),
+dict(
+ title='Paano Ayusin ang Maling Salita sa Lyrics Habang Service · Awitan Presenter',
+ desc='May typo sa TV ng church? I-type sa ibabaw nito sa Ayusin ang slides. Magbabago agad ang TV, at maaayos ang song para sa buong team: Awitan, phones at livestream.',
+ h1='Paano ayusin ang maling lyrics nang live, habang service',
+ lead='May napansing typo sa TV? I-type sa ibabaw nito. Magbabago agad ang TV, at maaayos ang song para sa buong team.',
+ cap='Ayusin ang slides: isang bahagi ng song ang bawat box, at isang line sa TV ang bawat line.',
+ steps=['I-click ang song sa lineup (puwedeng nasa TV na ito).',
+        f'I-click ang {U("✂ Ayusin ang slides")} sa itaas ng preview.',
+        'Sa box ng bahaging iyon, i-type sa ibabaw ng maling salita. Pagtigil mo sa pag-type, magbabago ang TV at sasabihin ng Awitan Presenter na naayos na ito sa song para sa buong team.',
+        f'I-click ang {U("Tapos")} (o ang {U("✂ Ayusin ang slides")} ulit) para matapos.'],
+ after='''<ul><li><b>Kahit saan napupunta ang ayos:</b> Awitan sa bawat phone, ang TV, ang phones na sumusunod sa TV at ang livestream.</li>
+<li><b>Lines at slides:</b> sa parehong boxes, bagong line ang Enter, isinasama ng Backspace sa simula ng line ito sa line sa itaas, at bagong slide ang bakanteng line. Para sa TV ng laptop na ito lang ang mga ito; hindi nagbabago ang song sa Awitan.</li>
+<li>Kailangan ng editor link o worship team link para ayusin ang salita. Sa small group link, lines at slides lang ang mababago.</li></ul>''',
+ faq=[('Lilipat ba ang chords kapag inayos ang salita?','Hindi. Nananatili ang bawat chord sa salita nito, at pareho ang ayos sa bawat line na pareho ang pagkakasulat.'),
+      ('Puwede bang ayusin ito ng song leader sa phone na lang?','Oo. Ang ayos na na-save sa Awitan sa kahit anong phone ng team ay aabot sa TV sa loob ng ilang segundo.')],
+ rel=[('/guides/awitan-presenter/','Awitan Presenter: lyrics sa TV ng church'),('/guides/church-tv-look-and-logo/','Paano baguhin ang itsura ng TV at idagdag ang logo ng church')]))
+
+guide('presenter', 'church-tv-look-and-logo', 'church-tv-look-and-logo', dict(
+ title='How to Change the Look of the Church TV and Show the Church Logo · Awitan Presenter',
+ desc='Choose the font, text size, colors, background picture or video and lines per slide, and set a logo screen with the church name for before and after the service.',
+ h1='How to change the look of the TV and add the church logo',
+ lead='Pick the letters, colors and background once, and set a logo screen for before and after the service.',
+ cap='Look of the TV: font, size, colors, where the words sit, background and lines per slide. The TV changes as you adjust.',
+ cap2='The logo screen on the TV, with the church name.',
+ steps=[f'In Awitan Presenter, click {U("🎨")} (Look) at the top.',
+        f'Choose the {U("Font")}, {U("Text size")}, {U("Text color")}, and {U("Bold")}, {U("Shadow")} or {U("Outline")}. {U("Where")} puts the words in the middle, at the top, or at the bottom for the livestream.',
+        f'Under Background, pick a color or click {U("+ Picture or video")}. {U("Darken the background")} keeps the words easy to read.',
+        f'Under Slides, set {U("Lines per slide")} and how slides change (Fade, Cut or Slide).',
+        f'Scroll to {U("Logo and church name")}: click {U("Upload logo")} and type the church name. Click {U("Done")}.',
+        f'To show the logo screen, click {U("Logo")} (or press L). Click it again to go back.'],
+ after='''<ul><li>The look is saved on this laptop, so it is ready every Sunday.</li>
+<li>Bible verses and announcements use the same look. Their size is set here too, not with A− and A+.</li>
+<li>Pangaral sermon slides keep their own look, or you can set Sermon slides › Same look as the songs.</li></ul>''',
+ faq=[('Can the background be a moving video?','Yes. Click + Picture or video and choose an MP4. It loops behind the words.'),
+      ('Can I show the logo before anything else is on the TV?','Yes. Open the TV screen and click Logo; it shows even before the first song.')],
+ rel=[('/guides/en/fix-lyric-live-church-tv/','How to fix a wrong lyric live'),('/guides/en/scrolling-notice-church-tv/','How to show a scrolling notice on the TV')]),
+dict(
+ title='Paano Baguhin ang Itsura ng TV ng Church at Ipakita ang Logo · Awitan Presenter',
+ desc='Piliin ang font, laki ng text, kulay, background na picture o video at lines bawat slide, at maglagay ng logo screen na may pangalan ng church para bago at pagkatapos ng service.',
+ h1='Paano baguhin ang itsura ng TV at idagdag ang logo ng church',
+ lead='Piliin nang minsan ang letters, kulay at background, at maglagay ng logo screen para bago at pagkatapos ng service.',
+ cap='Itsura ng TV: font, laki, kulay, kung saan ang salita, background at lines bawat slide. Nagbabago ang TV habang inaayos mo.',
+ cap2='Ang logo screen sa TV, may pangalan ng church.',
+ steps=[f'Sa Awitan Presenter, i-click ang {U("🎨")} (Itsura) sa itaas.',
+        f'Piliin ang {U("Font")}, {U("Laki ng text")}, {U("Kulay ng text")}, at {U("Bold")}, {U("Shadow")} o {U("Outline")}. Inilalagay ng {U("Saan")} ang salita sa gitna, sa itaas, o sa ibaba para sa livestream.',
+        f'Sa Background, pumili ng kulay o i-click ang {U("+ Picture o video")}. Pinapanatiling madaling basahin ng {U("Padilimin ang background")} ang salita.',
+        f'Sa Slides, itakda ang {U("Lines bawat slide")} at kung paano nagpapalit ang slides (Fade, Cut o Slide).',
+        f'Mag-scroll sa {U("Logo at pangalan ng church")}: i-click ang {U("I-upload ang logo")} at i-type ang pangalan ng church. I-click ang {U("Tapos")}.',
+        f'Para ipakita ang logo screen, i-click ang {U("Logo")} (o pindutin ang L). I-click ulit para bumalik.'],
+ after='''<ul><li>Naka-save sa laptop na ito ang itsura, kaya handa ito tuwing Linggo.</li>
+<li>Pareho ang itsura ng Bible verses at announcements. Dito rin itinatakda ang laki nila, hindi sa A− at A+.</li>
+<li>May sariling itsura ang sermon slides mula sa Pangaral, o puwedeng itakda ang Sermon slides › Kapareho ng itsura ng songs.</li></ul>''',
+ faq=[('Puwede bang gumagalaw na video ang background?','Oo. I-click ang + Picture o video at pumili ng MP4. Umuulit ito sa likod ng salita.'),
+      ('Puwede bang ipakita ang logo bago pa may ibang nasa TV?','Oo. Buksan ang TV screen at i-click ang Logo; lalabas ito kahit bago pa ang unang song.')],
+ rel=[('/guides/fix-lyric-live-church-tv/','Paano ayusin ang maling lyrics nang live'),('/guides/scrolling-notice-church-tv/','Paano magpakita ng tumatakbong notice sa TV')]),
+ img2='church-tv-look-and-logo-tv')
+
+guide('presenter', 'phones-follow-tv-qr-code', 'phones-follow-tv-qr-code', dict(
+ title='How to Put the Lyrics on Everyone’s Phone with a QR Code on the TV · Awitan Presenter',
+ desc='Show a QR code on the church TV. Members scan it and the lyrics of the whole lineup open on their phones, following the part on the TV. No app, no sign-up.',
+ h1='How to put the lyrics on members’ phones with a QR code',
+ lead='Members scan the TV, and the lyrics open on their phones and follow the part on the TV.',
+ cap='📱 Lyrics on phones: copy the link, or show its QR code on the TV.',
+ cap2='The QR code on the church TV.',
+ steps=['Choose your team library at the top left (phones follow only with a team library from Awitan).',
+        f'Click {U("📱")} at the top. The link of the lineup is ready.',
+        f'Click {U("📺 Show QR code on TV")}, or {U("Copy link")} to send it in the group chat.',
+        'Members scan it with the phone camera. The lyrics of the whole lineup open in big letters, with a Chords button for musicians.',
+        f'Keep {U("Phones follow the TV")} ticked. As you show each song and slide, the phones jump to that part.'],
+ after='''<ul><li>Phones follow songs and sermon slides. Bible verses, announcements and media show on the TV only.</li>
+<li>Members far from the screen, older members and the band see the words up close.</li>
+<li>About 0.8 MB the first time a phone opens the link, then about 2 KB per slide change. See <a href="/guides/en/mobile-data/">mobile data</a>.</li></ul>''',
+ faq=[('Do members need an app or an account?','No. The link opens in the phone’s browser, on Android and iPhone, also inside Messenger.'),
+      ('Does it work without a team library?','The link and the QR code need a team library from Awitan. Without one, send a one-time link from Awitan instead. See <a href="/guides/en/send-lineup-to-group-chat/">How to send the lineup to your group chat</a>.')],
+ rel=[('/guides/en/send-lineup-to-group-chat/','How to send the lineup to your group chat'),('/guides/en/start-worship-singers-musicians/','Start worship for singers and musicians')]),
+dict(
+ title='Paano Ilagay ang Lyrics sa Phone ng Lahat gamit ang QR Code sa TV · Awitan Presenter',
+ desc='Magpakita ng QR code sa TV ng church. I-scan ito ng members at bubukas sa phone nila ang lyrics ng buong lineup, sumusunod sa bahaging nasa TV. Walang app, walang sign-up.',
+ h1='Paano ilagay ang lyrics sa phone ng members gamit ang QR code',
+ lead='I-scan ng members ang TV, at bubukas sa phone nila ang lyrics at susunod ito sa bahaging nasa TV.',
+ cap='📱 Lyrics sa phones: i-copy ang link, o ipakita ang QR code nito sa TV.',
+ cap2='Ang QR code sa TV ng church.',
+ steps=['Piliin ang team library sa kaliwang itaas (sumusunod lang ang phones kapag may team library mula sa Awitan).',
+        f'I-click ang {U("📱")} sa itaas. Handa na ang link ng lineup.',
+        f'I-click ang {U("📺 Ipakita ang QR code sa TV")}, o {U("I-copy ang link")} para ipadala sa group chat.',
+        'I-scan ito ng members gamit ang camera ng phone. Bubukas ang lyrics ng buong lineup sa malalaking letters, may Chords button para sa musicians.',
+        f'Panatilihing naka-tsek ang {U("Sumunod ang phones sa TV")}. Habang inilalabas mo ang bawat song at slide, lilipat ang phones sa bahaging iyon.'],
+ after='''<ul><li>Sinusundan ng phones ang songs at sermon slides. Sa TV lang lumalabas ang Bible verses, announcements at media.</li>
+<li>Malapitang nakikita ang lyrics ng members na malayo sa screen, ng mga nakatatanda at ng banda.</li>
+<li>Mga 0.8 MB sa unang bukas ng link sa phone, tapos mga 2 KB bawat palit ng slide. Tingnan ang <a href="/guides/mobile-data/">mobile data</a>.</li></ul>''',
+ faq=[('Kailangan ba ng app o account ang members?','Hindi. Bumubukas ang link sa browser ng phone, sa Android at iPhone, pati sa loob ng Messenger.'),
+      ('Gumagana ba kahit walang team library?','Kailangan ng team library mula sa Awitan ang link at ang QR code. Kapag wala, magpadala na lang ng one-time link mula sa Awitan. Tingnan ang <a href="/guides/send-lineup-to-group-chat/">Paano ipadala ang lineup sa group chat</a>.')],
+ rel=[('/guides/send-lineup-to-group-chat/','Paano ipadala ang lineup sa group chat'),('/guides/start-worship-singers-musicians/','Simulan ang worship para sa singers at musicians')]),
+ img2='phones-follow-tv-qr-code-tv')
+
+guide('presenter', 'scrolling-notice-church-tv', 'scrolling-notice-church-tv', dict(
+ title='How to Show a Scrolling Notice (Ticker) on the Church TV · Awitan Presenter',
+ desc='Run a line of text along the bottom of the church TV while the lyrics stay up: “Please silence your phones”, a lost child, a car to move. Free in Awitan Presenter.',
+ h1='How to show a scrolling notice on the church TV',
+ lead='A line of text runs along the bottom of the TV while the lyrics stay up.',
+ cap='The scrolling notice along the bottom, over the lyrics.',
+ cap2='The Scrolling notice box in the More tab.',
+ steps=[f'In Awitan Presenter, open the {U("More")} tab.',
+        f'In {U("Scrolling notice")}, type the message, for example “Please silence your phones · Fellowship lunch after the service”.',
+        f'Click {U("Show")}. It runs along the bottom of the TV, over whatever is showing.',
+        f'Click {U("Stop")} to take it off.'],
+ after='''<ul><li>Good for short, urgent lines: a car blocking the gate, a parent being called, the Wi-Fi password.</li>
+<li>The notice hides when you black out the screen, and comes back when you show something again.</li>
+<li>For longer announcements with several slides, use <a href="/guides/en/add-announcements-church-tv/">announcements</a>.</li></ul>''',
+ faq=[('Does the scrolling notice need internet?','No. It runs on the church laptop, like the rest of the TV.'),
+      ('How fast does it scroll?','Its speed follows the length of the message, so longer messages take longer to pass.')],
+ rel=[('/guides/en/add-announcements-church-tv/','How to show announcements on the church TV'),('/guides/en/countdown-timer-church-tv/','How to show a countdown timer')]),
+dict(
+ title='Paano Magpakita ng Tumatakbong Notice (Ticker) sa TV ng Church · Awitan Presenter',
+ desc='Patakbuhin ang isang linya ng text sa ibaba ng TV ng church habang nasa screen ang lyrics: “Paki-silent ang phones”, nawawalang bata, sasakyang dapat iusog. Libre sa Awitan Presenter.',
+ h1='Paano magpakita ng tumatakbong notice sa TV ng church',
+ lead='Tumatakbo ang isang linya ng text sa ibaba ng TV habang nananatili ang lyrics.',
+ cap='Ang tumatakbong notice sa ibaba, sa ibabaw ng lyrics.',
+ cap2='Ang Tumatakbong notice box sa Iba pa tab.',
+ steps=[f'Sa Awitan Presenter, buksan ang {U("Iba pa")} tab.',
+        f'Sa {U("Tumatakbong notice")}, i-type ang message, halimbawa “Paki-silent ang phones · May fellowship lunch pagkatapos ng service”.',
+        f'I-click ang {U("Ipakita")}. Tatakbo ito sa ibaba ng TV, sa ibabaw ng kahit anong nakalabas.',
+        f'I-click ang {U("Itigil")} para alisin.'],
+ after='''<ul><li>Bagay sa maiikli at mabilisang linya: sasakyang nakaharang sa gate, magulang na tinatawag, Wi-Fi password.</li>
+<li>Nawawala ang notice kapag pinaitim ang screen, at bumabalik kapag may inilabas ulit.</li>
+<li>Para sa mas mahabang announcements na maraming slide, gamitin ang <a href="/guides/add-announcements-church-tv/">announcements</a>.</li></ul>''',
+ faq=[('Kailangan ba ng internet ang tumatakbong notice?','Hindi. Sa laptop ng church ito tumatakbo, gaya ng iba pang nasa TV.'),
+      ('Gaano kabilis itong tumakbo?','Ayon sa haba ng message ang bilis nito, kaya mas matagal dumaan ang mas mahabang message.')],
+ rel=[('/guides/add-announcements-church-tv/','Paano ipakita ang announcements sa TV ng church'),('/guides/countdown-timer-church-tv/','Paano magpakita ng countdown timer')]),
+ img2='scrolling-notice-church-tv-controls')
+
+guide('pangaral', 'lecture-bible-class-slides', 'lecture-bible-class-slides', dict(
+ title='How to Make Bible Class or Lecture Slides with Headers That Stay on Top · Pangaral',
+ desc='For Bible class and lectures: each lesson header gets its own slide, then stays at the top while the points and verses under it show one by one.',
+ h1='How to make Bible class slides with headers on top',
+ lead='Each lesson header stays at the top of the screen while its points and verses show below, so the class never loses its place.',
+ cap='Lecture or Bible class: “1. God is faithful” stays on top while Lamentations 3:22-23 shows below.',
+ steps=['In your lesson (Word or Google Docs), write each header in bold with a bigger font size, or use Word’s Heading styles.',
+        f'Open Pangaral and choose {U("Lecture or Bible class")} at the top.',
+        f'Upload the lesson (or paste it) and click {U("Find the verses")}.',
+        'Each header gets its own slide, then stays at the top, smaller, while the points and verses under it show one by one. The next header replaces it.',
+        f'Click {U("Present")}, or download PowerPoint or PDF.'],
+ after='''<ul><li>For a sermon with main points, choose “Sermon” instead: bold main points get their own big slides between the verses.</li>
+<li>Verses can be in English or Tagalog references: John 3:16, Juan 3:16, Awit 23.</li></ul>''',
+ faq=[('My headers are not found. Why?','Headers must be bold and bigger than the rest of the text, or use Word’s Heading styles. Plain bold text of the same size counts as a main point.'),
+      ('Can I send these slides to Awitan Presenter?','Yes, the same way as sermon slides. See <a href="/guides/en/send-sermon-slides-to-presenter/">How to send sermon slides to the Presenter</a>.')],
+ rel=[('/guides/en/sermon-slides-powerpoint/','How to make sermon slides in PowerPoint for free'),('/guides/en/present-sermon-slides-clicker/','How to present the slides with a clicker')]),
+dict(
+ title='Paano Gumawa ng Slides para sa Bible Class o Lecture na Nasa Itaas ang Header · Pangaral',
+ desc='Para sa Bible class at lectures: may sariling slide ang bawat header ng aralin, tapos nananatili ito sa itaas habang isa-isang lumalabas ang points at verses sa ilalim.',
+ h1='Paano gumawa ng Bible class slides na nasa itaas ang header',
+ lead='Nananatili sa itaas ng screen ang bawat header ng aralin habang lumalabas sa ilalim ang points at verses nito, kaya hindi naliligaw ang klase.',
+ cap='Lecture o Bible class: nasa itaas ang “1. God is faithful” habang nasa ilalim ang Lamentations 3:22-23.',
+ steps=['Sa aralin mo (Word o Google Docs), isulat ang bawat header nang bold at mas malaking font size, o gamitin ang Heading styles ng Word.',
+        f'Buksan ang Pangaral at piliin ang {U("Lecture o Bible class")} sa itaas.',
+        f'I-upload ang aralin (o i-paste) at i-click ang {U("Hanapin ang verses")}.',
+        'May sariling slide ang bawat header, tapos mananatili ito sa itaas, mas maliit, habang isa-isang lumalabas ang points at verses sa ilalim nito. Papalitan ito ng susunod na header.',
+        f'I-click ang {U("Ipakita")}, o i-download ang PowerPoint o PDF.'],
+ after='''<ul><li>Para sa sermon na may main points, piliin ang “Sermon”: may sariling malaking slide ang naka-bold na main points sa pagitan ng verses.</li>
+<li>Puwedeng English o Tagalog ang references: John 3:16, Juan 3:16, Awit 23.</li></ul>''',
+ faq=[('Hindi nahahanap ang headers ko. Bakit?','Kailangang bold at mas malaki kaysa sa ibang text ang headers, o gumamit ng Heading styles ng Word. Ang bold na text na pareho ang laki ay itinuturing na main point.'),
+      ('Puwede bang ipadala ang slides na ito sa Awitan Presenter?','Oo, gaya ng sermon slides. Tingnan ang <a href="/guides/send-sermon-slides-to-presenter/">Paano ipadala ang sermon slides sa Presenter</a>.')],
+ rel=[('/guides/sermon-slides-powerpoint/','Paano gumawa ng sermon slides sa PowerPoint nang libre'),('/guides/present-sermon-slides-clicker/','Paano ipakita ang slides gamit ang clicker')]))
+
+guide('pangaral', 'two-bible-versions-slides', 'two-bible-versions-slides', dict(
+ title='How to Show Two Bible Versions on One Slide (English and Tagalog) · Pangaral',
+ desc='Show each verse in English with the Tagalog below it (or two English versions) on the same slide, for bilingual churches. Free, from your sermon file.',
+ h1='How to show two Bible versions on one slide',
+ lead='English on top, Tagalog below, on the same slide, for a church that reads both.',
+ cap='John 3:16 in the Berean Standard Bible, with Ang Biblia 1905 below.',
+ cap2='Step 3, Slides: choose the Bible version and the second version below.',
+ steps=[f'In Pangaral, upload or paste the sermon and click {U("Find the verses")}.',
+        f'In step 3, Slides, choose the {U("Bible version")}, for example the Berean Standard Bible.',
+        f'In {U("Second version below (optional)")}, choose the other one, for example Ang Biblia 1905.',
+        'Every verse slide now shows both, the second version smaller below. Present it or download it.'],
+ after='''<ul><li>Built in: KJV, the Berean Standard Bible (modern English) and Ang Biblia 1905 (Tagalog). Any two can go together.</li>
+<li>Long verses with two versions get smaller letters. Check the preview.</li>
+<li>To show one version again, set the second version to None.</li></ul>''',
+ faq=[('Can the Tagalog be on top?','Yes. Choose Ang Biblia 1905 as the Bible version and the English version as the second one.'),
+      ('Does each version download separately?','Yes, the first time each one is used (about 1.2 MB each). After that it works without internet.')],
+ rel=[('/guides/en/sermon-verse-slides/','How to make Bible verse slides for the Sunday service'),('/guides/en/nkjv-verse-slides/','How to make NKJV verse slides')]),
+dict(
+ title='Paano Magpakita ng Dalawang Bible Version sa Isang Slide (English at Tagalog) · Pangaral',
+ desc='Ipakita ang bawat verse sa English na may Tagalog sa ilalim (o dalawang English version) sa iisang slide, para sa bilingual na church. Libre, mula sa sermon file.',
+ h1='Paano magpakita ng dalawang Bible version sa isang slide',
+ lead='English sa itaas, Tagalog sa ibaba, sa iisang slide, para sa church na nagbabasa ng dalawa.',
+ cap='John 3:16 sa Berean Standard Bible, may Ang Biblia 1905 sa ilalim.',
+ cap2='Step 3, Slides: piliin ang Bible version at ang pangalawang version sa ibaba.',
+ steps=[f'Sa Pangaral, i-upload o i-paste ang sermon at i-click ang {U("Hanapin ang verses")}.',
+        f'Sa step 3, Slides, piliin ang {U("Bible version na gagamitin")}, halimbawa ang Berean Standard Bible.',
+        f'Sa {U("Pangalawang version sa ibaba (kung gusto)")}, piliin ang isa pa, halimbawa ang Ang Biblia 1905.',
+        'Nasa bawat verse slide na ang dalawa, mas maliit ang pangalawang version sa ilalim. Ipakita o i-download ito.'],
+ after='''<ul><li>Kasama na: KJV, Berean Standard Bible (modernong English) at Ang Biblia 1905 (Tagalog). Puwedeng pagsamahin ang kahit anong dalawa.</li>
+<li>Lumiliit ang letters ng mahahabang verse kapag dalawa ang version. Tingnan ang preview.</li>
+<li>Para bumalik sa isang version, itakda sa None ang pangalawang version.</li></ul>''',
+ faq=[('Puwede bang nasa itaas ang Tagalog?','Oo. Piliin ang Ang Biblia 1905 bilang Bible version at ang English version bilang pangalawa.'),
+      ('Hiwalay bang nagda-download ang bawat version?','Oo, sa unang gamit ng bawat isa (mga 1.2 MB bawat isa). Pagkatapos noon, gumagana na ito kahit walang internet.')],
+ rel=[('/guides/sermon-verse-slides/','Paano gumawa ng Bible verse slides para sa Sunday service'),('/guides/nkjv-verse-slides/','Paano gumawa ng NKJV verse slides')]),
+ img2='two-bible-versions-slides-settings')
+
+guide('pangaral', 'present-sermon-slides-clicker', 'present-sermon-slides-clicker', dict(
+ title='How to Present Sermon Slides on the TV with a Clicker · Pangaral',
+ desc='Show the sermon slides full screen from the same laptop, or in a window on the TV, and move them with a presentation clicker or the arrow keys. No PowerPoint needed.',
+ h1='How to present the sermon slides with a clicker',
+ lead='Show the slides straight from Pangaral, and move them with a clicker or the arrow keys.',
+ cap='Present shows the slides full screen on this screen. TV screen opens them in a window for the TV.',
+ cap2='Presenting: the slide fills the screen, with ‹ B › ✕ for mouse or touch.',
+ steps=[f'In Pangaral, make the slides (upload the sermon and click {U("Find the verses")}).',
+        f'On a laptop connected to the TV with the screen mirrored, click {U("Present")}. The slides fill the screen.',
+        f'With the TV as a second screen (Windows: Win + P › Extend), click {U("TV screen")}, drag the new window to the TV and make it full screen. You control it from the laptop.',
+        'Move with the clicker, or the keys: → or Space for next, ← for back, B for a black screen, Esc to stop.'],
+ after='''<ul><li><b>Clickers work as they are.</b> Most presentation clickers send Page Down and Page Up, which Pangaral uses for next and back.</li>
+<li>Presenting works without internet once the page and the Bibles have been loaded.</li>
+<li>Running the songs on the same TV? Send the slides to the lineup and show everything from Awitan Presenter. See <a href="/guides/en/send-sermon-slides-to-presenter/">How to send sermon slides to the Presenter</a>.</li></ul>''',
+ faq=[('Do I need PowerPoint?','No. Pangaral shows the slides itself. Download PowerPoint only if you want to edit them or show them from another computer.'),
+      ('My clicker does nothing. What do I do?','Click the slides once so the window has focus, then try again. If it still does nothing, check that the clicker’s USB receiver is plugged in.')],
+ rel=[('/guides/en/sermon-slides-powerpoint/','How to make sermon slides in PowerPoint for free'),('/guides/en/church-tv-lyrics/','How to put lyrics on the church TV (HDMI, Extend, full screen)')]),
+dict(
+ title='Paano Ipakita ang Sermon Slides sa TV gamit ang Clicker · Pangaral',
+ desc='Ipakita ang sermon slides nang full screen mula sa parehong laptop, o sa window sa TV, at ilipat gamit ang presentation clicker o arrow keys. Hindi kailangan ng PowerPoint.',
+ h1='Paano ipakita ang sermon slides gamit ang clicker',
+ lead='Ipakita ang slides mula mismo sa Pangaral, at ilipat gamit ang clicker o arrow keys.',
+ cap='Ipinapakita ng Ipakita ang slides nang full screen sa screen na ito. Binubuksan ng TV screen ang slides sa window para sa TV.',
+ cap2='Habang nagpapakita: puno ng slide ang screen, may ‹ B › ✕ para sa mouse o touch.',
+ steps=[f'Sa Pangaral, gawin ang slides (i-upload ang sermon at i-click ang {U("Hanapin ang verses")}).',
+        f'Sa laptop na nakakabit sa TV na naka-mirror ang screen, i-click ang {U("Ipakita")}. Pupunuin ng slides ang screen.',
+        f'Kapag pangalawang screen ang TV (Windows: Win + P › Extend), i-click ang {U("TV screen")}, i-drag ang bagong window sa TV at gawing full screen. Sa laptop mo ito kokontrolin.',
+        'Ilipat gamit ang clicker, o ang keys: → o Space para sa susunod, ← para bumalik, B para sa itim na screen, Esc para huminto.'],
+ after='''<ul><li><b>Gumagana agad ang clickers.</b> Page Down at Page Up ang ipinapadala ng karamihan ng presentation clickers, at iyon ang ginagamit ng Pangaral para sa susunod at pabalik.</li>
+<li>Gumagana ang pagpapakita kahit walang internet kapag na-load na ang page at ang Bibles.</li>
+<li>Sa parehong TV din ba ang songs? Ipadala ang slides sa lineup at ipakita ang lahat mula sa Awitan Presenter. Tingnan ang <a href="/guides/send-sermon-slides-to-presenter/">Paano ipadala ang sermon slides sa Presenter</a>.</li></ul>''',
+ faq=[('Kailangan ko ba ng PowerPoint?','Hindi. Ang Pangaral mismo ang nagpapakita ng slides. I-download lang ang PowerPoint kung gusto mong i-edit o ipakita mula sa ibang computer.'),
+      ('Walang nangyayari sa clicker ko. Ano ang gagawin?','I-click nang isang beses ang slides para mapunta roon ang focus ng window, tapos subukan ulit. Kung wala pa rin, tingnan kung nakasaksak ang USB receiver ng clicker.')],
+ rel=[('/guides/sermon-slides-powerpoint/','Paano gumawa ng sermon slides sa PowerPoint nang libre'),('/guides/church-tv-lyrics/','Paano maglagay ng lyrics sa TV ng church (HDMI, Extend, full screen)')]),
+ img2='present-sermon-slides-clicker-stage')
+
 # ============================== HUB ==============================
 NAMES = {'awitan': ('🎵 Awitan', '🎵 Awitan'), 'presenter': ('📺 Awitan Presenter', '📺 Awitan Presenter'), 'pangaral': ('📖 Pangaral', '📖 Pangaral')}
 for lang in ('en', 'fil'):

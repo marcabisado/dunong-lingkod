@@ -153,8 +153,9 @@ function drawScreen(root,S,opt){
   const style=textStyle(t);
   const base=Math.min(W*0.075,H*0.12)*(t.size||100)/100*(t.pos==='bottom'||opt.stream?0.55:1);
   let h='',fitIt=true,foot='';
-  if(mode==='clear'||slide.kind==='blank'){h='';fitIt=false}
-  else if(mode==='logo'){fitIt=false;h=`<div class="aw-box" style="${style}">${S.logo?'<img class="aw-logo" alt="">':''}${S.name?`<div class="aw-name">${esc(S.name)}</div>`:''}</div>`}
+  /* the logo screen shows even when nothing else is on the TV yet (before the service) */
+  if(mode==='logo'){fitIt=false;h=`<div class="aw-box" style="${style}">${S.logo?'<img class="aw-logo" alt="">':''}${S.name?`<div class="aw-name">${esc(S.name)}</div>`:''}</div>`}
+  else if(mode==='clear'||slide.kind==='blank'){h='';fitIt=false}
   else if(slide.kind==='lyrics'){
     h=`<div class="aw-box"><div class="aw-txt" style="${style}">${t.label&&slide.label?`<div class="aw-lbl">${esc(slide.label)}</div>`:''}${(slide.lines||[]).map(l=>`<span class="l">${esc(l)}</span>`).join('')}</div></div>`;
     foot=slide.foot||'';
@@ -195,7 +196,7 @@ function drawScreen(root,S,opt){
       if(wrap){fs=f2;tx.style.whiteSpace='normal';tx.style.textWrap='balance'}else{fs=f1;tx.style.whiteSpace='nowrap'}}
     else fs=fit(probe,holder,max,12);
     holder.remove();tx.style.fontSize=fs+'px';if(foot)lay.style.paddingBottom=(H*0.075+W*0.02)+'px'}}
-  if(mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}
+  if(mode==='logo'&&S.logo){const im=lay.querySelector('.aw-logo');if(im)mediaURL(S.logo).then(u=>{if(u)im.src=u;else im.remove()})}
   if(mode==='show'&&slide.kind==='image'){const im=lay.querySelector('.aw-img');mediaURL(slide.media).then(u=>{if(u)im.src=u})}
   if(mode==='show'&&slide.kind==='video'){const v=lay.querySelector('video');v.loop=!!slide.loop;v.muted=!!opt.mute;if(!opt.mute&&S.vol!=null)v.volume=Math.max(0,Math.min(1,S.vol));
     mediaURL(slide.media).then(u=>{if(!u||!v.isConnected)return;v.src=u;
