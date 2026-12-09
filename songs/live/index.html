@@ -201,6 +201,12 @@ async function start(){
 window.addEventListener('hashchange',()=>{DATA=null;view=null;start()});
 start();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/songs/sw.js',{scope:'/songs/'}).catch(()=>{});
+
+/* keep the phone screen on while the lineup is open (Screen Wake Lock): asked again when the page is back on screen,
+   and on a tap for browsers that only allow it after one */
+{let wl=null,busy=false;const wake=async()=>{if(wl||busy||!('wakeLock' in navigator)||document.visibilityState!=='visible')return;
+  busy=true;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){}busy=false};
+ document.addEventListener('visibilitychange',wake);document.addEventListener('pointerdown',wake,true);wake()}
 </script>
 </body>
 </html>

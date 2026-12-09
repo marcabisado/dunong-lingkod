@@ -703,7 +703,7 @@ guide('awitan', 'start-worship-singers-musicians', 'start-worship-singers-musici
  after=f'''<ul><li><b>Switch any time:</b> the {U("🎤 Singers")} / {U("🎸 Musicians")} button at the top changes the view.</li>
 <li><b>Following the TV or the leader:</b> {U("Follow the leader")} makes your screen follow the worship leader or the church TV. The leader taps {U("📡 Lead group")}.</li>
 <li><b>Capo:</b> with a capo, the chord shapes change to match, so you play easy shapes while the song sounds in its key.</li>
-<li><b>Keep the screen on:</b> phones dim and lock after a while. Before worship, set the phone’s screen timeout longer (Settings › Display), or tap the screen now and then.</li></ul>''',
+<li><b>The screen stays on</b> while Start worship is open, on most current phones (Chrome on Android, and iPhone with iOS 16.4 or newer). On an older phone, set a longer screen timeout before worship (Settings › Display).</li></ul>''',
  faq=[('Does changing the key here change it for everyone?','To set the key for the whole team, set it in the lineup. See <a href="/guides/en/make-worship-lineup/">How to make a worship lineup</a>.'),
       ('What is 1 4 5?','The number system: chords shown as numbers of the key (1 = the key’s chord, 4, 5 and so on), so the band can play in any key. See <a href="/guides/en/how-to-transpose-chords/">How to transpose chords</a>.')],
  rel=[('/guides/en/make-worship-lineup/','How to make a worship lineup'),('/guides/en/how-to-transpose-chords/','How to transpose chords and when to use a capo')]),
@@ -722,7 +722,7 @@ dict(
  after=f'''<ul><li><b>Lumipat kahit kailan:</b> pinapalitan ng {U("🎤 Singers")} / {U("🎸 Musicians")} button sa itaas ang view.</li>
 <li><b>Pagsunod sa TV o sa leader:</b> sinusundan ng screen mo ang worship leader o ang TV ng church kapag {U("Sundan ang leader")}. Ang leader ay nagta-tap ng {U("📡 I-lead ang grupo")}.</li>
 <li><b>Capo:</b> kapag may capo, nagbabago ang chord shapes para tumugma, kaya madaling shapes ang tinutugtog mo habang nasa key pa rin ang tunog ng song.</li>
-<li><b>Panatilihing bukas ang screen:</b> dumidilim at naglo-lock ang phones pagkalipas ng ilang sandali. Bago mag-worship, habaan ang screen timeout ng phone (Settings › Display), o i-tap paminsan-minsan ang screen.</li></ul>''',
+<li><b>Nananatiling bukas ang screen</b> habang nakabukas ang Simulan ang worship, sa karamihan ng phones ngayon (Chrome sa Android, at iPhone na iOS 16.4 pataas). Sa lumang phone, habaan muna ang screen timeout bago mag-worship (Settings › Display).</li></ul>''',
  faq=[('Nagbabago ba ang key para sa lahat kapag pinalitan ko rito?','Para itakda ang key para sa buong team, itakda ito sa lineup. Tingnan ang <a href="/guides/make-worship-lineup/">Paano gumawa ng worship lineup</a>.'),
       ('Ano ang 1 4 5?','Ang number system: numero ng key ang chords (1 = chord ng key, 4, 5 at iba pa), para matugtog ng banda sa kahit anong key. Tingnan ang <a href="/guides/how-to-transpose-chords/">Paano mag-transpose ng chords</a>.')],
  rel=[('/guides/make-worship-lineup/','Paano gumawa ng worship lineup'),('/guides/how-to-transpose-chords/','Paano mag-transpose ng chords at kailan gagamit ng capo')]),

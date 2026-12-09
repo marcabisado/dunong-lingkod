@@ -730,11 +730,23 @@ async function joinFromHash(code){
 /* lists remember where you were: open a song (or lineup, or free song) and come back, and the list is at the same spot */
 const LISTOF={song:'songs',edit:'songs',set:'sets',play:'sets',lib:'library'},SCR={};let SCRBACK=0;
 try{history.scrollRestoration='manual'}catch(e){}
+/* Start worship keeps the phone screen on (Screen Wake Lock), so it does not dim or lock in the middle of a song.
+   The browser lets go of the lock when Awitan is hidden, so it is asked for again when Awitan is back on screen,
+   and on the next tap for browsers that only allow it after a tap. Older browsers without it simply skip this. */
+let WL=null,wantWL=false,wlBusy=false;
+async function keepAwake(on){wantWL=on;
+  try{if(on){if(WL||wlBusy||!('wakeLock' in navigator)||document.visibilityState!=='visible')return;wlBusy=true;
+      const w=await navigator.wakeLock.request('screen');wlBusy=false;if(!wantWL){w.release().catch(()=>{});return}
+      WL=w;w.addEventListener('release',()=>{if(WL===w)WL=null})}
+    else if(WL){const w=WL;WL=null;await w.release()}}
+  catch(e){wlBusy=false}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wantWL)keepAwake(true)});
+document.addEventListener('pointerdown',()=>{if(wantWL&&!WL)keepAwake(true)},true);
 function render(){
   const r=parseHash();if(!r)return;
   const pa=(route&&route[0])||'songs',na=r[0]||'songs',moved=!route||pa!==na||route[1]!==r[1]||route[2]!==r[2];
   if(moved&&route&&['songs','sets','library'].includes(pa))SCR[pa]=window.scrollY;
-  route=r;renderView(r);
+  route=r;renderView(r);keepAwake(r[0]==='play');
   if(moved){const back=LISTOF[pa]===na&&SCR[na]>0;SCRBACK=back?Date.now():0;
     if(back){const y=SCR[na];window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y))}
     else if(na!=='play'&&pa!=='play'||na!==pa)window.scrollTo(0,0)}

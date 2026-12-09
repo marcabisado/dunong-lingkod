@@ -228,6 +228,7 @@ NEW_EN=f'''
 <li>🔄 <b>Reload the app</b> at the bottom of Awitan, Awitan Presenter and Pangaral (and in the Presenter’s help): fetches fresh files when an old version seems stuck. Songs, lineups and settings stay.</li>
 <li>📘 <b>Guides:</b> <a href="/guides/en/worship-service-suite/#nosignal">No signal on Sunday?</a> (what keeps working, what pauses), a pilot note with the report channel, and answers for a dead laptop, cleared browser data or a lost editor card. New: <a href="/guides/en/outage-notice/">When sync is down: what to tell the church</a>, with a message ready to paste.</li>
 <li>📶 <b>Less mobile data</b> (December 8): Awitan and the Presenter no longer download the last big batch of songs again while they sit open; phones following the TV no longer download the whole lineup at every slide; Pangaral downloads each Bible once instead of twice. New guide: <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.</li>
+<li>📱 <b>The screen stays on</b> (December 9): Start worship in Awitan and the lineup link on members’ phones keep the phone screen from dimming or locking mid-song.</li>
 <li>🖼 <b>Logo screen fix</b> (December 9): the Logo button now shows the church logo and name even when nothing else is on the TV yet, before the service.</li>
 <li>🧹 Fixes: the Presenter’s help said version 1.0; Pangaral showed ** marks in a title pasted from plain-text notes.</li>
 </ul>
@@ -322,6 +323,7 @@ NEW_FIL=f'''
 <li>🔄 <b>I-reload ang app</b> sa ibaba ng Awitan, Awitan Presenter at Pangaral (at sa help ng Presenter): kumukuha ng bagong files kapag parang stuck ang lumang version. Nananatili ang songs, lineups at settings.</li>
 <li>📘 <b>Gabay:</b> <a href="/guides/worship-service-suite/#walang-signal">Walang signal sa Linggo?</a> (ano ang gumagana pa rin, ano ang naghihintay), paalala na pilot ito kasama ang report channel, at sagot para sa sirang laptop, naburang browser data o nawalang editor card. Bago: <a href="/guides/outage-notice/">Kapag down ang sync: ano ang sasabihin sa church</a>, may mensaheng handa nang i-paste.</li>
 <li>📶 <b>Mas tipid sa data</b> (December 8): hindi na dina-download ulit ng Awitan at ng Presenter ang huling malaking batch ng songs habang nakabukas lang; hindi na dina-download ng phones na sumusunod sa TV ang buong lineup sa bawat slide; isang beses na lang dina-download ng Pangaral ang bawat Bible sa halip na dalawa. Bagong gabay: <a href="/guides/mobile-data/">Gaano kalaking data ang nagagamit ng apps</a>.</li>
+<li>📱 <b>Hindi na namamatay ang screen</b> (December 9): pinipigilan ng Simulan ang worship sa Awitan at ng lineup link sa phones ng members na dumilim o mag-lock ang screen sa gitna ng song.</li>
 <li>🖼 <b>Ayos sa logo screen</b> (December 9): ipinapakita na ng Logo button ang logo at pangalan ng church kahit wala pang ibang nasa TV, bago ang service.</li>
 <li>🧹 Mga ayos: version 1.0 ang nakasulat sa help ng Presenter; nagpapakita ang Pangaral ng ** sa title na pinaste mula sa plain-text notes.</li>
 </ul>

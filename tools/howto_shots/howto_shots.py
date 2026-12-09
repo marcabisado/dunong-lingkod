@@ -366,10 +366,12 @@ with sync_playwright() as pw:
             box = G.evaluate("(()=>{const b=[...document.querySelectorAll('[data-t=awSend]')].find(x=>x.offsetParent);let p=b;for(let i=0;i<6&&p&&p.parentElement;i++){p=p.parentElement;if(p.querySelector('select'))break}p.scrollIntoView({block:'center'});return p.innerText})()")
             lab(lang, 'g.awDlg', box[:500]); lab(lang, 'g.awSend', sendb.inner_text())
             G.wait_for_timeout(400); hl(G, '[data-t=awSend]'); save(G, 'send-sermon-slides-to-presenter', lang); unhl(G)
+            lab(lang,'g.awSetSel',G.evaluate("(()=>{const s=document.querySelector('#awSet');return s?s.value+' / '+[...s.options].map(o=>o.value+'='+o.text).join(' | '):''})()"))
             sendb.click(); G.wait_for_timeout(2500)
             if G.locator('dialog[open] button').count(): lab(lang, 'g.awAsk', G.inner_text('dialog[open]')[:200]); G.locator('dialog[open] button').first.click(); G.wait_for_timeout(2000)
             its = api(f"/api/t/{t['id']}/sync", t['key'], {'since': 0, 'changes': []})['items']
-            decks = [x for x in its if x['kind'] == 'deck' and x['data'] and 'Walking' in (x['data'].get('title') or '') and x['id'] != 'dk1']
+            # the lineup already has a sermon with this title, so Pangaral updates it in place (no second sermon)
+            decks = [x for x in its if x['kind'] == 'deck' and x['data'] and 'whoever believes in Him' in json.dumps(x['data'])]
             ok(f'[{lang}] Pangaral: sermon sent to the team lineup', len(decks) >= 1, [x['id'] for x in its if x['kind'] == 'deck'])
         run('send-sermon', pangaral_send)
         ok(f'[{lang}] Pangaral: no page errors', not gerr, gerr[:3])
