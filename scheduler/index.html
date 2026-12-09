@@ -293,7 +293,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER='1.12';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
+const VER='1.13';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
 const keyOf=id=>id==='main'?'freesched-v1':'takda-b-'+id;
 let BOOKS=[{id:'main',name:''}];try{const b=JSON.parse(localStorage.getItem(BKEY));if(Array.isArray(b)&&b.length)BOOKS=b}catch(e){}
 let BOOK='main';try{const b=localStorage.getItem(BKEY+'-cur');if(b&&BOOKS.some(x=>x.id===b))BOOK=b}catch(e){}
@@ -338,7 +338,7 @@ close:'Close',save:'Save',del:'Delete',done:'Done',add:'Add',
 cur:'Now',free:'Free',
 cntRole:n=>n===1?'1 time':n+' times',
 busyAt:w=>'Busy: '+w,cantS:'Day off',inRow:'Already on this date',lastW:'Serves the week before or after',
-other:'Someone not on the list',otherPh:'Type a name',
+other:'Someone not on the list (they will be added to this role)',joined:(n,r)=>n+' was added to '+r+' in Names.',otherPh:'Type a name',
 swapWith:'⇄ Swap with another box',pickMe:'🔀 Pick for me',clearBox:'Clear',
 allow:'Allow this conflict',allowed:'Allowed by you',
 whyBusy:(n,w)=>n+' is also '+w+'.',whyCant:n=>n+' has a day off on this date.',whyOk:'You allowed this.',
@@ -422,7 +422,7 @@ close:'Isara',save:'I-save',del:'Burahin',done:'Tapos',add:'Idagdag',
 cur:'Ngayon',free:'Bakante',
 cntRole:n=>n+'×',
 busyAt:w=>'May gawain: '+w,cantS:'Day off',inRow:'Nasa petsang ito na',lastW:'May gawain sa linggo bago o pagkatapos',
-other:'Taong wala sa listahan',otherPh:'I-type ang pangalan',
+other:'Taong wala sa listahan (madadagdag siya sa gawaing ito)',joined:(n,r)=>'Nadagdag si '+n+' sa '+r+' sa Mga pangalan.',otherPh:'I-type ang pangalan',
 swapWith:'⇄ Ipagpalit sa ibang kahon',pickMe:'🔀 Pumili para sa akin',clearBox:'Alisin',
 allow:'Payagan ang conflict na ito',allowed:'Pinayagan mo',
 whyBusy:(n,w)=>'Si '+n+' ay '+w+' din.',whyCant:n=>'Naka-day off si '+n+' sa petsang ito.',whyOk:'Pinayagan mo ito.',
@@ -564,6 +564,8 @@ function ruleHits(u,d){
 function release(u){const s=S(u&&u.sid);if(!s)return;const c=s.cols.find(c=>c.id===u.cid);if(!c)return;s.rows.forEach(r=>{if(r.date<TODAY||r.text)return;(r.cells[c.id]||[]).forEach(e=>{if(e&&e.h==='r'&&norm(e.n)===norm(u.p))e.h='a'})})}
 const ruleFor=(s,r,c,e)=>D.rules.find(u=>u.kind==='must'&&u.sid===s.id&&u.cid===c.id&&norm(u.p)===norm(e.n)&&ruleHits(u,r.date));
 const partnersOf=n=>{const k=norm(n),o=new Set();(D.groups||[]).forEach(g=>{if(g.names.some(x=>norm(x)===k))g.names.forEach(x=>{if(norm(x)!==k)o.add(clean(x))})});return[...o]};
+/* a name placed in a column joins that column's role list in Names */
+function joinRole(c,n){const l=LST(c&&c.list);n=clean(n);if(!l||!n||l.names.some(x=>norm(x)===norm(n)))return '';l.names.push(n);return l.name}
 const offOn=(name,d)=>D.rules.some(u=>u.kind==='cant'&&norm(u.p)===norm(name)&&ruleHits(u,d));
 function where(p){return p.c.name+(D.scheds.length>1?' · '+p.s.name:'')+(D.set.win==='week'?' · '+fmtD(p.r.date):'')}
 function probs(p,ix){
@@ -734,7 +736,7 @@ function cellClick(el,e){
   cellDlg(cur.sid,rid,cid,ti?+ti.dataset.i:-1);
 }
 function doSwap(a,b){
-  const s=S(cur.sid);swapSrc=null;
+  const s=S(cur.sid);swapSrc=null;const joined=[];
   if(a.rid===b.rid&&a.cid===b.cid&&(b.i<0||a.i===b.i)){render();return}
   change(()=>{
     const ra=s.rows.find(r=>r.id===a.rid),rb=s.rows.find(r=>r.id===b.rid);const ca=s.cols.find(c=>c.id===a.cid),cb=s.cols.find(c=>c.id===b.cid);
@@ -743,8 +745,9 @@ function doSwap(a,b){
     let ib=b.i;if(ib<0){ib=B.findIndex(e=>e&&e.n);if(ib<0)ib=0}
     const ea=A[ia],eb=B[ib];
     A[ia]=eb&&eb.n?{n:eb.n,h:'h'}:null;B[ib]=ea&&ea.n?{n:ea.n,h:'h'}:null;
+    if(ca!==cb){if(eb&&eb.n)joined.push([eb.n,joinRole(ca,eb.n)]);if(ea&&ea.n)joined.push([ea.n,joinRole(cb,ea.n)])}
   });
-  toast(t('swapped'));
+  {const jn=joined.filter(x=>x[1]);toast(jn.length?jn.map(x=>t('joined',x[0],x[1])).join(' '):t('swapped'),t('undo'),undo)}
 }
 
 /* cell dialog */
@@ -780,7 +783,7 @@ function cellDlg(sid,rid,cid,slot){
   b+='<p class="f" style="margin-bottom:0">🎨 '+esc(t('boxColor'))+'</p>'+swatches((r.fills||{})[c.id]||'');
   b+='<div class="acts"><button type="button" id="cSwap">'+esc(t('swapWith'))+'</button><button type="button" id="cPick">'+esc(t('pickMe'))+'</button><button type="button" id="cClear" class="danger">'+esc(t('clearBox'))+'</button></div>';
   openDlg(c.name,b,null,body=>{
-    const set=n=>{change(()=>{const arr=cellArr(r,c);arr[slot]={n:clean(n),h:'h'}});dlg.close()};
+    const set=n=>{let joined='';change(()=>{const arr=cellArr(r,c);arr[slot]={n:clean(n),h:'h'};joined=joinRole(c,n)});dlg.close();if(joined)toast(t('joined',clean(n),joined),t('undo'),undo)};
     body.querySelectorAll('.cand').forEach(btn=>btn.onclick=()=>set(btn.dataset.n));
     body.querySelectorAll('[data-slot]').forEach(ch=>{const go=()=>cellDlg(sid,rid,cid,+ch.dataset.slot);ch.onclick=go;ch.onkeydown=e=>{if(e.key==='Enter')go()}});
     $('otherB').onclick=()=>{const v=clean($('otherN').value);if(v)set(v)};
