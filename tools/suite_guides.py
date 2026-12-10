@@ -24,7 +24,7 @@ def links(EN):
     return '<aside class="series" aria-label="Mga gabay"><b>📦 Gabay sa Worship Service Suite</b><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul></aside>'
 
 def cta(EN,app='suite'):
-    A={'suite':('/songs/','Open Awitan ›','Buksan ang Awitan ›'),'presenter':('/presenter/','Open Awitan Presenter ›','Buksan ang Awitan Presenter ›'),'pangaral':('/sermon-slides/','Open Pangaral ›','Buksan ang Pangaral ›')}[app]
+    A={'suite':('/songs/','Open Awitan ›','Buksan ang Awitan ›'),'presenter':('/presenter/','Open Awitan Presenter ›','Buksan ang Awitan Presenter ›'),'pangaral':('/sermon-slides/','Open Pangaral ›','Buksan ang Pangaral ›'),'takda':('/scheduler/','Open Takda ›','Buksan ang Takda ›')}[app]
     t='Free, with no sign-up and no password to remember.' if EN else 'Libre, walang sign-up at walang password na kailangang tandaan.'
     fb=('Found a problem, or have an idea? <a href="'+FB+'" target="_blank" rel="noopener">Message us on Facebook</a> or email '+MA+'. Please include the version number (now '+VERSION+'), the app, and your phone or computer.') if EN else ('May napansing problema, o may mungkahi? <a href="'+FB+'" target="_blank" rel="noopener">Mag-message sa amin sa Facebook</a> o mag-email sa '+MA+'. Pakisama ang version number (ngayon ay '+VERSION+'), ang app, at ang phone o computer mo.')
     return lambda s,E:f'<div class="cta"><p>{t}</p><a class="btn" href="{A[0]}">{A[1] if EN else A[2]}</a></div>'+f'<p class="note">💬 {fb}</p>'+links(EN)
@@ -1130,6 +1130,15 @@ P_EN=[
   ('Can announcements loop by themselves before the service?','Yes. Put something on the TV and click ⟳ above the Live slides: the slides change by themselves and start over. To loop several things as one set (announcements, posters, the countdown), click a row in the Lineup tab and mark it with ⟳, then click ⟳ Start the loop above the lineup. Click ▾ beside ⟳ to set the seconds per slide, a time to stop (for example 9:00), and whether the next lineup item should then go on the TV. The loop stops when you press Next or Back, click a slide, or put a song on the TV, so it never runs over the worship.'),
   ('How do I delete an announcement, sermon slides or media?','Click 🗑 beside it: announcements and sermon slides in the More tab, pictures, PDF slides and videos in the Media tab. The Presenter asks first. Deleting an announcement or sermon slides removes them for the whole team and from the lineups that use them. To take a countdown or picture out of one lineup, click ✕ on its row in the Lineup tab.'),
  ]),
+ ('More questions and comparisons','more',[
+  ('Can the song title and writer show on the first slide?','Yes, and they do by default, small at the bottom of the first slide (with the CCLI number if the song has one). To hide them, untick “Song title and writer on the first slide” in 🎨 Look. “Show the part name (Verse, Chorus)” is there too.'),
+  ('Can I choose where a slide breaks?','Yes. Open the song and click ✂ Edit slides. Use ✂ New slide here, Join with the slide above, or Back to automatic. These cuts are for the TV on this laptop; the song in Awitan stays as written.'),
+  ('Can the words be in capital letters or bold?','Yes. In 🎨 Look, tick ALL CAPITAL LETTERS or Bold.'),
+  ('Can I control a video’s sound and start it over?','Yes. While a video is on the TV, use Play or Pause, From the start, Repeat and Volume. If the TV plays it with no sound, click the TV window once.'),
+  ('How do I change how slides change (fade, cut)?','In 🎨 Look › Slides, choose Fade, Cut (instant) or Slide, and the speed. See <a href="/guides/en/slide-transitions-church-tv/">slide transitions</a>.'),
+  ('Why use Awitan Presenter instead of PowerPoint for lyrics?','No slides to type each week: the lineup from Awitan becomes the slides, a fix on a phone reaches the TV in seconds, phones and the livestream follow, and the song leader can change the order live. PowerPoint and Canva files can still be shown as PDF slides.'),
+  ('How does it compare with ProPresenter, EasyWorship, OpenLP or Quelea?','Those are installed programs, some paid. Awitan Presenter is free and runs in the browser on any laptop, shares the songs with the team’s phones, and is simpler for volunteers. See <a href="/guides/en/quelea-openlp-alternative/">Awitan Presenter, Quelea, OpenLP or ProPresenter?</a>.'),
+ ]),
 ]
 P_FIL=[
  ('Pagsisimula','simula',[
@@ -1164,6 +1173,15 @@ P_FIL=[
   ('Puwede bang itabi ang sermon slides para sa susunod, o ilipat sa ibang lineup?','Oo. Nananatili sa listahan ng team sa More › Sermon slides ang bawat sermon na ipinadala mula sa Pangaral, kahit naalis na sa lineup, pinakabago sa itaas, may search box. I-click ang ＋ sa tabi nito para ilagay sa kahit anong lineup sa susunod. Para ilipat ang slides, announcement, countdown o picture mula sa isang lineup papunta sa iba, i-click ang ⇄ sa row nito sa Lineup tab at piliin ang ibang lineup; ibinabalik ito ng Undo.'),
   ('Puwede bang kusang umikot ang announcements bago mag-service?','Oo. Maglabas ng kahit ano sa TV at i-click ang ⟳ sa itaas ng Live slides: kusang magpapalit ang slides at uulit. Para paikutin ang ilang bagay bilang isang set (announcements, posters, countdown), i-click ang row sa Lineup tab at lagyan ng ⟳, tapos i-click ang ⟳ Simulan ang loop sa itaas ng lineup. I-click ang ▾ sa tabi ng ⟳ para itakda ang segundo bawat slide, oras ng paghinto (halimbawa 9:00), at kung ilalabas sa TV ang susunod sa lineup pagkatapos. Hihinto ang loop kapag pinindot ang Next o Back, nag-click ng slide, o naglabas ng song sa TV, kaya hindi ito sasabay sa worship.'),
   ('Paano burahin ang announcement, sermon slides o media?','I-click ang 🗑 sa tabi nito: sa More tab ang announcements at sermon slides, sa Media tab ang pictures, PDF slides at videos. Magtatanong muna ang Presenter. Kapag binura ang announcement o sermon slides, mawawala ito sa buong team at sa lineups na gumagamit nito. Para alisin ang countdown o picture sa isang lineup, i-click ang ✕ sa row nito sa Lineup tab.'),
+ ]),
+ ('Iba pang tanong at paghahambing','more',[
+  ('Puwede bang ipakita ang title at sumulat ng song sa unang slide?','Oo, at naka-on na ito: maliit sa ibaba ng unang slide (kasama ang CCLI number kung mayroon ang song). Para itago, i-untick ang “Title at writer ng kanta sa unang slide” sa 🎨 Itsura. Nandoon din ang “Ipakita ang pangalan ng bahagi (Verse, Chorus)”.'),
+  ('Puwede bang ako ang pumili kung saan hahatiin ang slide?','Oo. Buksan ang song at i-click ang ✂ Ayusin ang slides. Gamitin ang ✂ Bagong slide dito, Isama sa slide sa itaas, o Ibalik sa automatic. Para sa TV ng laptop na ito ang mga hati; hindi nagbabago ang song sa Awitan.'),
+  ('Puwede bang naka-capital letters o bold ang salita?','Oo. Sa 🎨 Itsura, i-tsek ang LAHAT CAPITAL LETTERS o Bold.'),
+  ('Makokontrol ba ang tunog ng video at maulit ito mula sa simula?','Oo. Habang nasa TV ang video, gamitin ang I-play o I-pause, Mula sa simula, Ulitin at Lakas ng tunog. Kung walang tunog sa TV, i-click nang minsan ang TV window.'),
+  ('Paano palitan kung paano lumilipat ang slides (fade, cut)?','Sa 🎨 Itsura › Slides, piliin ang Fade, Cut (biglaan) o Slide, at ang bilis. Tingnan ang <a href="/guides/slide-transitions-church-tv/">paglipat ng slides</a>.'),
+  ('Bakit Awitan Presenter sa halip na PowerPoint para sa lyrics?','Walang slides na ita-type bawat linggo: nagiging slides ang lineup mula sa Awitan, aabot sa TV sa loob ng ilang segundo ang ayos mula sa phone, sumusunod ang phones at ang livestream, at mababago ng song leader ang ayos nang live. Maipapakita pa rin ang PowerPoint at Canva files bilang PDF slides.'),
+  ('Paano ito ikukumpara sa ProPresenter, EasyWorship, OpenLP o Quelea?','Mga program iyon na ini-install, ang ilan ay may bayad. Libre ang Awitan Presenter at tumatakbo sa browser sa kahit anong laptop, kahati ang songs sa phones ng team, at mas simple para sa volunteers. Tingnan ang <a href="/guides/quelea-openlp-alternative/">Awitan Presenter, Quelea, OpenLP o ProPresenter?</a>.'),
  ]),
 ]
 page('awitan-presenter-faq',
@@ -1206,6 +1224,15 @@ G_EN=[
   ('Can members read the verses on their phones?','Yes. In Awitan’s Start worship and in the lineup link, the sermon shows between the songs as easy-to-read text with the verse references. When “Phones follow the TV” is on in the Presenter’s 📱 Phones, the phones highlight the slide on the TV.'),
   ('Our church has only one laptop. Do we need a team?','No. Tap “Open in Presenter on this computer” and the slides show up in Awitan Presenter under More › Sermon slides on the same laptop.'),
  ]),
+ ('More questions and comparisons','more',[
+  ('Can I hide the verse numbers?','Yes. In Slide look, untick “Show verse numbers”.'),
+  ('Can the text be lined up on the left?','Yes. In Slide look › Line up text, choose Left or Center.'),
+  ('We use a projector, not a wide TV. Will the slides fit?','Yes. In Slide look › Screen shape, choose Projector (4:3) instead of Wide TV (16:9).'),
+  ('My sermon says “verse 5” without the book. Is it found?','Yes, when it follows a full reference. Pangaral reads it as the same chapter as the verse before and marks it “Same chapter as the verse before” so you can check it.'),
+  ('I quote the same verse twice. Will it show twice?','Pangaral marks it “Repeated in your sermon”. Untick it in the list if you want it only once.'),
+  ('Why make sermon slides in Pangaral instead of typing them in PowerPoint?','Pangaral finds every verse in your sermon and types it for you, in your order and in up to two versions, in a minute. You can still download PowerPoint or PDF. See <a href="/guides/en/sermon-slides-powerpoint/">sermon slides in PowerPoint</a>.'),
+  ('How is it different from showing verses from a Bible app?','A Bible app shows one verse at a time, and you search during the sermon. Pangaral prepares all of them beforehand, big and readable, with your main points, and sends them to the lineup.'),
+ ]),
 ]
 G_FIL=[
  ('Paggawa ng slides','make',[
@@ -1228,6 +1255,15 @@ G_FIL=[
   ('Sinimulan ko sa laptop at inayos sa phone. Magiging dalawa ba ang sermon?','Hindi, kung pipiliin mong palitan. Kapag may sermon slides na ang lineup na ginawa sa ibang device, itatanong ng Pangaral kung papalitan ito o idadagdag bilang isa pang sermon. Ang bagong sermon file, o ang pag-tap sa Clear, ay nagsisimula ng bagong slides, kaya hindi mababago nang di-sinasadya ang slides noong nakaraang linggo.'),
   ('Mababasa ba ng members ang verses sa phones nila?','Oo. Sa Simulan ang worship ng Awitan at sa lineup link, lumalabas ang sermon sa pagitan ng songs bilang madaling basahing text kasama ang verse references. Kapag naka-on ang “Sumunod ang phones sa TV” sa 📱 Phones ng Presenter, iha-highlight ng phones ang slide na nasa TV.'),
   ('Isang laptop lang ang church namin. Kailangan ba ng team?','Hindi. I-tap ang “Buksan sa Presenter sa computer na ito” at lalabas ang slides sa Awitan Presenter sa ilalim ng Iba pa › Sermon slides sa parehong laptop.'),
+ ]),
+ ('Iba pang tanong at paghahambing','more',[
+  ('Puwede bang itago ang verse numbers?','Oo. Sa Itsura ng slides, i-untick ang “Ipakita ang verse numbers”.'),
+  ('Puwede bang nakahanay sa kaliwa ang text?','Oo. Sa Itsura ng slides › Ayos ng text, piliin ang Kaliwa o Gitna.'),
+  ('Projector ang gamit namin, hindi malapad na TV. Kakasya ba ang slides?','Oo. Sa Itsura ng slides › Hugis ng screen, piliin ang Projector (4:3) sa halip na Malapad na TV (16:9).'),
+  ('“Verse 5” lang ang nasa sermon ko, walang aklat. Mahahanap ba?','Oo, kapag sumunod ito sa buong reference. Babasahin ito ng Pangaral bilang parehong chapter ng naunang verse at mamarkahan ng “Kaparehong kabanata ng naunang verse” para masuri mo.'),
+  ('Dalawang beses kong binanggit ang parehong verse. Dalawang beses ba itong lalabas?','Mamarkahan ito ng Pangaral ng “Naulit sa sermon mo”. I-untick ito sa listahan kung isang beses lang ang gusto mo.'),
+  ('Bakit gumawa ng sermon slides sa Pangaral sa halip na i-type sa PowerPoint?','Hinahanap ng Pangaral ang bawat verse sa sermon mo at tina-type ito para sa iyo, sa ayos mo at hanggang dalawang version, sa loob ng isang minuto. Puwede pa ring i-download bilang PowerPoint o PDF. Tingnan ang <a href="/guides/sermon-slides-powerpoint/">sermon slides sa PowerPoint</a>.'),
+  ('Ano ang pinagkaiba nito sa pagpapakita ng verses mula sa Bible app?','Isang verse lang bawat pagkakataon sa Bible app, at naghahanap ka habang nangangaral. Inihahanda ng Pangaral ang lahat bago pa, malaki at madaling basahin, kasama ang main points mo, at ipinapadala sa lineup.'),
  ]),
 ]
 page('pangaral-faq',

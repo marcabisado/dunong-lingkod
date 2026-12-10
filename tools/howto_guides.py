@@ -33,10 +33,10 @@ def guide(app, slug, img, en, tl, img2=None):
         hub = ('/guides/en/how-to/', 'All how-to guides') if EN else ('/guides/how-to/', 'Lahat ng how-to guides')
         body += f'<h2 id="related">{"Related guides" if EN else "Kaugnay na gabay"}</h2><ul>' + ''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in rel + [hub]) + '</ul>'
         if d.get('faq'): tocs.append(('faq', 'Questions' if EN else 'Mga tanong'))
-        appname = {'awitan': 'Awitan', 'presenter': 'Awitan Presenter', 'pangaral': 'Pangaral'}[app]
+        appname = {'awitan': 'Awitan', 'presenter': 'Awitan Presenter', 'pangaral': 'Pangaral', 'takda': 'Takda + Awitan'}[app]
         small = ('How-to · ' if EN else 'Paano · ') + appname + ' · ' + ('Version ' if EN else 'Version ') + VERSION
         page(slug, d['title'], d['desc'], d['h1'], d['lead'], small, tocs, body, d.get('faq', []), lang=lang,
-             ser=cta(EN, {'awitan': 'suite', 'presenter': 'presenter', 'pangaral': 'pangaral'}[app]),
+             ser=cta(EN, {'awitan': 'suite', 'presenter': 'presenter', 'pangaral': 'pangaral', 'takda': 'takda'}[app]),
              og=B + IMG + f'{img}-{"en" if EN else "tl"}.webp')
     ALL.append((app, slug, en['h1'], tl['h1'], en['desc'], tl['desc']))
 
@@ -1689,17 +1689,280 @@ dict(
       ('Kailangan ko bang i-save ulit pagkatapos ng update?','Hindi. Nananatili silang naka-save. Kusang nag-a-update ang Pangaral sa susunod na buksan ito nang online.')],
  rel=[('/guides/mobile-data/','Gaano karaming mobile data ang nagagamit ng apps?'),('/guides/sermon-verse-slides/','Pangaral: verse slides mula sa sermon mo')]))
 
+# ============================== SCHEDULE (Takda + Awitan) AND CHORD TOOLS ==============================
+guide('awitan', 'who-is-serving-lineup', 'who-is-serving-lineup', dict(
+ title='How to See Who Is Serving in Each Worship Lineup · Awitan + Takda',
+ desc='Each Awitan lineup shows who is serving that day: speaker, worship leader, singers and musicians, straight from the Takda schedule. Copy it to the group chat in one tap.',
+ h1='How to see who is serving in each lineup',
+ lead='The lineup shows the songs and the people. No more checking a separate schedule picture in the group chat.',
+ cap='Who is serving, inside the lineup: every role and name for that date.',
+ steps=['Make the worship team schedule in Takda and save it in your Team (see <a href="/guides/en/takda-save-schedule-team/">how to save a Takda schedule in the Team</a>). This is done once, by a leader with the editor link.',
+        f'In Awitan, open a lineup whose date is on the schedule. {U("🎤 Who is serving")} shows every role and name for that date.',
+        f'If that date has two services (for example a morning service and an afternoon activity), tap the one this lineup is for under {U("Service:")}. The choice is kept with the lineup. A lineup named after a service shows that service by itself.',
+        f'Tap {U("🎤 Copy who is serving")} (beside {U("Copy as text for Messenger")}) to paste the list in Messenger or Viber.',
+        f'Leaders with the editor link also see {U("✎ Edit in Takda")}, which opens the same schedule in Takda to change a name.'],
+ after='''<ul><li><b>Everyone in the team sees it:</b> the editor link, the worship team link and, if the leader allows it, small group links. Only the editor can change it, in Takda.</li>
+<li><b>Changes come in by themselves.</b> When a name is changed in Takda, the lineup shows it within seconds on every phone.</li>
+<li>Days off and “serve together” partners set in Takda are never shown in Awitan, only the dates, roles and names.</li>
+<li>No date match? The card says no one is scheduled yet. Change the lineup date, or add the date in Takda.</li></ul>''',
+ faq=[('Do I have to type the names in Awitan?','No. The names come from Takda. Awitan only shows them.'),
+      ('Does it work without a Team?','Yes, on the same phone or computer: when Takda and Awitan are on one device, Awitan reads the schedule there. To show it on everyone’s phone, save the schedule in the Team.')],
+ rel=[('/guides/en/my-schedule-this-is-me/','How to see only your own serving dates'),('/guides/en/full-schedule-awitan/','How to see the full worship schedule in Awitan'),('/guides/en/worship-team-schedule/','How to make a worship team schedule')]),
+dict(
+ title='Paano Makita Kung Sino ang Maglilingkod sa Bawat Worship Lineup · Awitan + Takda',
+ desc='Ipinapakita ng bawat lineup sa Awitan kung sino ang maglilingkod sa araw na iyon: speaker, worship leader, singers at musicians, galing mismo sa Takda schedule. Kopyahin ito para sa group chat sa isang tap.',
+ h1='Paano makita kung sino ang maglilingkod sa bawat lineup',
+ lead='Nasa lineup na ang songs at ang mga tao. Hindi na kailangang hanapin ang picture ng schedule sa group chat.',
+ cap='Sino ang maglilingkod, nasa loob ng lineup: bawat gawain at pangalan sa petsang iyon.',
+ steps=['Gawin ang worship team schedule sa Takda at i-save ito sa Team ninyo (tingnan ang <a href="/guides/takda-save-schedule-team/">paano i-save ang Takda schedule sa Team</a>). Isang beses lang ito, ng leader na may editor link.',
+        f'Sa Awitan, buksan ang lineup na ang petsa ay nasa schedule. Ipapakita ng {U("🎤 Sino ang maglilingkod")} ang bawat gawain at pangalan sa petsang iyon.',
+        f'Kung dalawa ang service sa petsang iyon (halimbawa, service sa umaga at activity sa hapon), i-tap sa {U("Service:")} kung para saan ang lineup na ito. Naiiwan ang pili kasama ng lineup. Kapag ipinangalan ang lineup sa isang service, iyon lang ang ipapakita nito.',
+        f'I-tap ang {U("🎤 Kopyahin kung sino ang maglilingkod")} (katabi ng {U("Kopyahin bilang text para sa Messenger")}) para i-paste ang listahan sa Messenger o Viber.',
+        f'Makikita rin ng leaders na may editor link ang {U("✎ Baguhin sa Takda")}, na nagbubukas ng parehong schedule sa Takda para palitan ang pangalan.'],
+ after='''<ul><li><b>Nakikita ito ng buong team:</b> ng editor link, ng worship team link at, kung papayagan ng leader, ng small group links. Ang editor lang ang makakapagbago nito, sa Takda.</li>
+<li><b>Kusang dumarating ang mga pagbabago.</b> Kapag pinalitan ang pangalan sa Takda, lalabas ito sa lineup sa loob ng ilang segundo sa bawat phone.</li>
+<li>Hindi kailanman ipinapakita sa Awitan ang days off at partners na itinakda sa Takda, petsa, gawain at pangalan lang.</li>
+<li>Walang tugmang petsa? Sasabihin ng card na wala pang naka-schedule. Palitan ang petsa ng lineup, o idagdag ang petsa sa Takda.</li></ul>''',
+ faq=[('Kailangan ko bang i-type ang mga pangalan sa Awitan?','Hindi. Galing sa Takda ang mga pangalan. Ipinapakita lang ito ng Awitan.'),
+      ('Gumagana ba ito kahit walang Team?','Oo, sa parehong phone o computer: kapag nasa iisang device ang Takda at Awitan, doon babasahin ng Awitan ang schedule. Para makita ito sa phone ng lahat, i-save ang schedule sa Team.')],
+ rel=[('/guides/my-schedule-this-is-me/','Paano makita ang sarili mong mga petsa ng paglilingkod'),('/guides/full-schedule-awitan/','Paano makita ang buong worship schedule sa Awitan'),('/guides/worship-team-schedule/','Paano gumawa ng worship team schedule')]))
+
+guide('awitan', 'my-schedule-this-is-me', 'my-schedule-this-is-me', dict(
+ title='How to See Only Your Own Serving Dates in Awitan (My Schedule) · How-To',
+ desc='Pick your name once and Awitan lists the dates you serve and your role on each, highlights your name in every lineup, and links to the lineup of that day.',
+ h1='How to see only your own serving dates',
+ lead='Pick your name once. Awitan remembers it and shows your next dates at the top of the Lineups page.',
+ cap='Pick your name: Awitan asks once, on the Lineups page.',
+ cap2='My schedule: your next dates, your role on each, and Add to my calendar.',
+ steps=[f'Tap {U("Lineups")}. Near the top, Awitan asks: “Are you on the worship schedule? Pick your name to see your dates.”',
+        f'Choose your name from the list. If you do not serve, choose {U("I am not on the schedule")} and the question goes away.',
+        f'{U("⭐ My schedule")} now lists your next dates, the service and your role, with “This week” on the nearest one. Tap a date to open the lineup of that day.',
+        f'In that lineup, your name is highlighted and the card says what you do, for example “⭐ You: Speaker”.',
+        f'Picked the wrong name? Use {U("Not you? Change")} under the list.'],
+ after='''<ul><li>Your choice stays on this phone only. Each member picks their own name on their own phone.</li>
+<li>Takda’s own “My schedule” uses the same name, so you only pick it once on that device.</li>
+<li>To get your dates in Google Calendar or your phone’s calendar, tap <a href="/guides/en/add-serving-dates-calendar/">Add to my calendar</a>.</li></ul>''',
+ faq=[('My name is not in the list.','The list has the names on the schedule saved in the Team. Ask your leader to add you in Takda; the list updates by itself.'),
+      ('Why does it say “and 1 more in Takda”?','My schedule shows your next 6 dates. The full list is in Lineups › 📅 Full schedule.')],
+ rel=[('/guides/en/who-is-serving-lineup/','How to see who is serving in each lineup'),('/guides/en/add-serving-dates-calendar/','How to add your serving dates to your calendar')]),
+dict(
+ title='Paano Makita ang Sarili Mong mga Petsa ng Paglilingkod sa Awitan (Schedule Ko) · How-To',
+ desc='Piliin nang minsan ang pangalan mo at ililista ng Awitan ang mga petsa ng paglilingkod mo at ang gawain mo sa bawat isa, ima-highlight ang pangalan mo sa bawat lineup, at may link papunta sa lineup ng araw na iyon.',
+ h1='Paano makita ang sarili mong mga petsa ng paglilingkod',
+ lead='Piliin nang minsan ang pangalan mo. Tatandaan ito ng Awitan at ipapakita ang mga susunod mong petsa sa itaas ng Lineups page.',
+ cap='Piliin ang pangalan mo: isang beses lang magtatanong ang Awitan, sa Lineups page.',
+ cap2='Schedule ko: ang mga susunod mong petsa, ang gawain mo sa bawat isa, at Idagdag sa calendar ko.',
+ steps=[f'I-tap ang {U("Lineups")}. Sa bandang itaas, magtatanong ang Awitan: “Kasama ka ba sa worship schedule? Piliin ang pangalan mo para makita ang mga petsa mo.”',
+        f'Piliin ang pangalan mo sa listahan. Kung hindi ka naglilingkod, piliin ang {U("Wala ako sa schedule")} at mawawala na ang tanong.',
+        f'Ililista na ng {U("⭐ Schedule ko")} ang mga susunod mong petsa, ang service at ang gawain mo, may “Ngayong linggo” sa pinakamalapit. I-tap ang petsa para buksan ang lineup ng araw na iyon.',
+        f'Sa lineup na iyon, naka-highlight ang pangalan mo at sinasabi ng card ang gawain mo, halimbawa “⭐ Ikaw: Speaker”.',
+        f'Maling pangalan ang napili? Gamitin ang {U("Hindi ikaw? Palitan")} sa ilalim ng listahan.'],
+ after='''<ul><li>Nasa phone na ito lang ang pili mo. Kanya-kanyang pili ng pangalan ang bawat member sa sarili nilang phone.</li>
+<li>Pareho ang pangalang ginagamit ng “Schedule ko” sa Takda, kaya isang beses mo lang ito pipiliin sa device na iyon.</li>
+<li>Para makita ang mga petsa mo sa Google Calendar o sa calendar ng phone, i-tap ang <a href="/guides/add-serving-dates-calendar/">Idagdag sa calendar ko</a>.</li></ul>''',
+ faq=[('Wala ang pangalan ko sa listahan.','Nasa listahan ang mga pangalan sa schedule na naka-save sa Team. Pakiusapan ang leader na idagdag ka sa Takda; kusang mag-a-update ang listahan.'),
+      ('Bakit may “at 1 pa sa Takda”?','Ipinapakita ng Schedule ko ang susunod mong 6 na petsa. Nasa Lineups › 📅 Buong schedule ang buong listahan.')],
+ rel=[('/guides/who-is-serving-lineup/','Paano makita kung sino ang maglilingkod sa bawat lineup'),('/guides/add-serving-dates-calendar/','Paano idagdag sa calendar ang mga petsa ng paglilingkod')]),
+ img2='my-schedule-this-is-me-list')
+
+guide('awitan', 'full-schedule-awitan', 'full-schedule-awitan', dict(
+ title='How to See the Full Worship Team Schedule in Awitan · How-To',
+ desc='See every coming date of the worship schedule from Takda in Awitan: all services, roles and names, past dates, only your own dates, and a copy for Messenger.',
+ h1='How to see the full worship schedule in Awitan',
+ lead='The whole schedule, on every member’s phone, always the latest one.',
+ cap='Full schedule: each date as a card, with every role and name.',
+ steps=[f'Tap {U("Lineups")}, then {U("📅 Full schedule")}.',
+        f'{U("Coming dates")} shows each date from today on: every service, role and name. Events like a Christmas party show as their own card.',
+        f'Tap {U("Past dates")} to look back, or {U("⭐ Only mine")} to see only the dates where your name is.',
+        f'Tap {U("Open the lineup ›")} on a date to see its songs.',
+        f'To send the schedule to the group chat, tap {U("📋 Copy for Messenger")} and paste it.'],
+ after='''<ul><li>It is view only. To change it, a leader with the editor link opens it in Takda.</li>
+<li>If the leader uses Draft and Publish in Takda, members see the schedule as it was last published.</li>
+<li>Your own name is highlighted once you have picked it in <a href="/guides/en/my-schedule-this-is-me/">My schedule</a>.</li></ul>''',
+ faq=[('Is this the same as the picture the leader posts?','It has the same names and dates, but it is always the latest one, and it fits a phone screen.'),
+      ('It says there is no schedule from Takda yet.','The schedule has not been saved in your Team yet. Ask the leader to turn on More options › Save in Team & show in Awitan in Takda.')],
+ rel=[('/guides/en/who-is-serving-lineup/','How to see who is serving in each lineup'),('/guides/en/takda-draft-publish/','Draft and Publish in Takda')]),
+dict(
+ title='Paano Makita ang Buong Worship Team Schedule sa Awitan · How-To',
+ desc='Makita sa Awitan ang bawat darating na petsa ng worship schedule mula sa Takda: lahat ng service, gawain at pangalan, nakaraang petsa, sarili mong petsa lang, at kopya para sa Messenger.',
+ h1='Paano makita ang buong worship schedule sa Awitan',
+ lead='Ang buong schedule, nasa phone ng bawat member, laging ang pinakabago.',
+ cap='Buong schedule: isang card bawat petsa, may bawat gawain at pangalan.',
+ steps=[f'I-tap ang {U("Lineups")}, tapos {U("📅 Buong schedule")}.',
+        f'Ipinapakita ng {U("Darating na petsa")} ang bawat petsa mula ngayon: bawat service, gawain at pangalan. May sariling card ang events gaya ng Christmas party.',
+        f'I-tap ang {U("Nakaraang petsa")} para tingnan ang lumipas, o {U("⭐ Akin lang")} para makita lang ang mga petsang may pangalan mo.',
+        f'I-tap ang {U("Buksan ang lineup ›")} sa isang petsa para makita ang songs nito.',
+        f'Para ipadala ang schedule sa group chat, i-tap ang {U("📋 Kopyahin para sa Messenger")} at i-paste.'],
+ after='''<ul><li>Pagtingin lang ito. Para baguhin, bubuksan ito ng leader na may editor link sa Takda.</li>
+<li>Kung Draft at I-publish ang gamit ng leader sa Takda, makikita ng members ang schedule kung paano ito huling na-publish.</li>
+<li>Naka-highlight ang sarili mong pangalan kapag napili mo na ito sa <a href="/guides/my-schedule-this-is-me/">Schedule ko</a>.</li></ul>''',
+ faq=[('Pareho ba ito ng picture na pino-post ng leader?','Pareho ang mga pangalan at petsa, pero laging pinakabago ito, at kasya sa screen ng phone.'),
+      ('Sinasabi nitong wala pang schedule mula sa Takda.','Hindi pa naka-save sa Team ninyo ang schedule. Pakiusapan ang leader na i-on ang Iba pang options › I-save sa Team at ipakita sa Awitan sa Takda.')],
+ rel=[('/guides/who-is-serving-lineup/','Paano makita kung sino ang maglilingkod sa bawat lineup'),('/guides/takda-draft-publish/','Draft at I-publish sa Takda')]))
+
+guide('awitan', 'add-serving-dates-calendar', 'add-serving-dates-calendar', dict(
+ title='How to Add Your Worship Serving Dates to Google Calendar or iPhone · Awitan',
+ desc='Put the dates you serve in Google Calendar, Apple Calendar or Outlook. They update by themselves when the schedule changes, with a reminder 3 days before.',
+ h1='How to add your serving dates to your calendar',
+ lead='Your serving dates in the calendar you already check every day, kept up to date by themselves.',
+ cap='Add to my calendar: Google Calendar, Apple Calendar, a link for Outlook, or a one-time file.',
+ steps=[f'Pick your name first (see <a href="/guides/en/my-schedule-this-is-me/">My schedule</a>).',
+        f'Under {U("⭐ My schedule")}, tap {U("📅 Add to my calendar")}.',
+        f'Choose your calendar: {U("Google Calendar")}, {U("iPhone, iPad or Mac (Apple Calendar)")}, or {U("🔗 Copy the calendar link (Outlook and others)")} and paste it in your calendar app.',
+        'Confirm in your calendar app. Your serving dates appear with the service and your role.'],
+ after=f'''<ul><li><b>It updates by itself.</b> When the schedule changes in Takda, your calendar changes too. Calendar apps check every few hours, so a change made just now may take a while.</li>
+<li><b>Reminders:</b> each date has a reminder 3 days before in Apple Calendar and Outlook. Google Calendar uses its own reminder settings.</li>
+<li>{U("⬇ Download once (.ics file, does not update)")} adds the dates as they are today, with no updates.</li>
+<li>Awitan does not send notifications. The calendar is how a member gets reminded, and only if they add it.</li></ul>''',
+ faq=[('Does it need the internet?','Only for your calendar app to check for changes. The link has no team key in it; it only gives your dates.'),
+      ('Can a leader add it for everyone?','No. Each member adds their own name to their own calendar.')],
+ rel=[('/guides/en/my-schedule-this-is-me/','How to see only your own serving dates'),('/guides/en/full-schedule-awitan/','How to see the full worship schedule')]),
+dict(
+ title='Paano Idagdag sa Google Calendar o iPhone ang mga Petsa ng Paglilingkod · Awitan',
+ desc='Ilagay ang mga petsa ng paglilingkod mo sa Google Calendar, Apple Calendar o Outlook. Kusang nag-a-update kapag nagbago ang schedule, may paalala 3 araw bago.',
+ h1='Paano idagdag sa calendar ang mga petsa ng paglilingkod mo',
+ lead='Ang mga petsa ng paglilingkod mo sa calendar na tinitingnan mo araw-araw, kusang napapanahon.',
+ cap='Idagdag sa calendar ko: Google Calendar, Apple Calendar, link para sa Outlook, o file na isang beses lang.',
+ steps=[f'Piliin muna ang pangalan mo (tingnan ang <a href="/guides/my-schedule-this-is-me/">Schedule ko</a>).',
+        f'Sa ilalim ng {U("⭐ Schedule ko")}, i-tap ang {U("📅 Idagdag sa calendar ko")}.',
+        f'Piliin ang calendar mo: {U("Google Calendar")}, {U("iPhone, iPad o Mac (Apple Calendar)")}, o {U("🔗 Kopyahin ang calendar link (Outlook at iba pa)")} at i-paste ito sa calendar app mo.',
+        'Kumpirmahin sa calendar app mo. Lalabas ang mga petsa ng paglilingkod mo kasama ang service at gawain mo.'],
+ after=f'''<ul><li><b>Kusang nag-a-update.</b> Kapag nagbago ang schedule sa Takda, magbabago rin ang calendar mo. Ilang oras bago tingnan ng calendar apps ang mga pagbabago, kaya puwedeng matagalan ang bagong pagbabago.</li>
+<li><b>Paalala:</b> may paalala 3 araw bago ang bawat petsa sa Apple Calendar at Outlook. Sariling reminder settings ang gamit ng Google Calendar.</li>
+<li>Idinadagdag ng {U("⬇ I-download nang isang beses (.ics file, hindi mag-a-update)")} ang mga petsa kung ano sila ngayon, walang update.</li>
+<li>Hindi nagpapadala ng notifications ang Awitan. Ang calendar ang paraan para mapaalalahanan ang member, kung idadagdag lang niya ito.</li></ul>''',
+ faq=[('Kailangan ba ng internet?','Para lang matingnan ng calendar app mo ang mga pagbabago. Walang team key sa link; mga petsa mo lang ang ibinibigay nito.'),
+      ('Puwede bang idagdag ito ng leader para sa lahat?','Hindi. Ang bawat member ang magdadagdag ng sarili niyang pangalan sa sarili niyang calendar.')],
+ rel=[('/guides/my-schedule-this-is-me/','Paano makita ang sarili mong mga petsa ng paglilingkod'),('/guides/full-schedule-awitan/','Paano makita ang buong worship schedule')]))
+
+guide('awitan', 'chord-diagrams-numbers-capo', 'chord-diagrams-numbers-capo', dict(
+ title='Chord Diagrams, Capo, Number Chords (1 4 5) and Key in Awitan · How-To',
+ desc='Show guitar, ukulele or piano chord diagrams, use a capo and see the chord shapes to play, switch to number chords (1 4 5), and keep a new key for the whole team.',
+ h1='How to use chord diagrams, capo, number chords and the song key',
+ lead='The tools musicians ask for, right above the song.',
+ cap='Capo 2: Awitan shows the chord shapes to play (F), with diagrams for guitar.',
+ steps=[f'Open a song. In Simple mode, tap {U("More tools")}; in Full mode they are always there.',
+        f'<b>Key:</b> tap {U("♭")} or {U("♯")} to change the key for you. After changing it, you can keep the new key for the whole team: open {U("⋯")} › {U("Make this the song key")}. The chords in the song are rewritten in the new key.',
+        f'<b>Capo:</b> choose a fret in {U("Capo")}. The song shows the shapes to play, and the top says so, for example “Key G · Capo 2 (chord shapes in F)”.',
+        f'<b>Diagrams:</b> tap {U("Diagrams")} and choose {U("Guitar")}, {U("Ukulele")} or {U("Piano")}. A diagram of every chord in the song shows above the lyrics.',
+        f'<b>Number chords:</b> tap {U("1 4 5")} to show the chords as numbers of the key (the Nashville numbers), handy when the key changes at the last minute.',
+        f'More: {U("A−")} {U("A+")} for text size, {U("Columns")}, {U("Chords")} to hide the chords for singers, {U("↺ Repeats as names")} to show a repeated chorus by name only, {U("▶ Auto-scroll")}, and {U("⛶")} for full screen.'],
+ after='''<ul><li>These views are for your phone only, except Make this the song key, which changes the song for the team.</li>
+<li>Chord color is in ⋯ › Settings.</li>
+<li>In a lineup, each song can have its own key without changing the song. See <a href="/guides/en/make-worship-lineup/">how to make a lineup</a>.</li></ul>''',
+ faq=[('Does the capo change the key the singers hear?','No. The song stays in its key; only the shapes you play change.'),
+      ('Do the diagrams follow the capo?','Yes. With a capo, the diagrams show the shapes you play, the same as the chords in the song.')],
+ rel=[('/guides/en/how-to-transpose-chords/','How to transpose chords'),('/guides/en/start-worship-singers-musicians/','How to start worship for singers and musicians')]),
+dict(
+ title='Chord Diagrams, Capo, Number Chords (1 4 5) at Key sa Awitan · How-To',
+ desc='Ipakita ang chord diagrams para sa gitara, ukulele o piano, gumamit ng capo at makita ang chord shapes na tutugtugin, lumipat sa number chords (1 4 5), at itakda ang bagong key para sa buong team.',
+ h1='Paano gamitin ang chord diagrams, capo, number chords at key ng song',
+ lead='Ang tools na hinahanap ng musicians, nasa itaas mismo ng song.',
+ cap='Capo 2: ipinapakita ng Awitan ang chord shapes na tutugtugin (F), may diagrams para sa gitara.',
+ steps=[f'Buksan ang song. Sa Simple mode, i-tap ang {U("Iba pang tools")}; sa Full mode, laging nandoon ang mga ito.',
+        f'<b>Key:</b> i-tap ang {U("♭")} o {U("♯")} para palitan ang key para sa iyo. Pagkapalit, puwede mong itakda ang bagong key para sa buong team: buksan ang {U("⋯")} › {U("Gawin itong key ng song")}. Isusulat ulit ang chords ng song sa bagong key.',
+        f'<b>Capo:</b> pumili ng fret sa {U("Capo")}. Ipapakita ng song ang shapes na tutugtugin, at sinasabi ito sa itaas, halimbawa “Key G · Capo 2 (chord shapes sa F)”.',
+        f'<b>Diagrams:</b> i-tap ang {U("Diagrams")} at piliin ang {U("Gitara")}, {U("Ukulele")} o {U("Piano")}. Lalabas sa itaas ng lyrics ang diagram ng bawat chord sa song.',
+        f'<b>Number chords:</b> i-tap ang {U("1 4 5")} para ipakita ang chords bilang numero ng key (Nashville numbers), magagamit kapag biglang nagbago ang key.',
+        f'Iba pa: {U("A−")} {U("A+")} para sa laki ng text, {U("Columns")}, {U("Chords")} para itago ang chords para sa singers, {U("↺ Pangalan lang ng inuulit")} para pangalan lang ang ipakita sa inuulit na chorus, {U("▶ Auto-scroll")}, at {U("⛶")} para sa full screen.'],
+ after='''<ul><li>Para sa phone mo lang ang mga ito, maliban sa Gawin itong key ng song, na nagbabago ng song para sa team.</li>
+<li>Nasa ⋯ › Settings ang kulay ng chords.</li>
+<li>Sa lineup, puwedeng may sariling key ang bawat song nang hindi binabago ang song. Tingnan ang <a href="/guides/make-worship-lineup/">paano gumawa ng lineup</a>.</li></ul>''',
+ faq=[('Nababago ba ng capo ang key na naririnig ng singers?','Hindi. Nananatili sa key nito ang song; ang shapes lang na tinutugtog mo ang nagbabago.'),
+      ('Sinusunod ba ng diagrams ang capo?','Oo. Kapag may capo, ipinapakita ng diagrams ang shapes na tinutugtog mo, gaya ng chords sa song.')],
+ rel=[('/guides/how-to-transpose-chords/','Paano mag-transpose ng chords'),('/guides/start-worship-singers-musicians/','Paano simulan ang worship para sa singers at musicians')]))
+
+guide('takda', 'takda-save-schedule-team', 'takda-save-schedule-team', dict(
+ title='How to Save a Takda Schedule in the Team and Open It on Any Device · Takda + Awitan',
+ desc='Save the worship team schedule in your Awitan Team: it is kept online, opens on any phone or laptop with the editor link, and every Awitan lineup shows who is serving.',
+ h1='How to save a Takda schedule in the Team and open it on any device',
+ lead='Make the schedule once, keep it safe online, and let every lineup in Awitan show who is serving.',
+ cap='More options › Save in Team & show in Awitan: choose your Team.',
+ cap2='The badge under the schedule name says where it is saved.',
+ steps=['On this phone or laptop, open your Team in Awitan with the <b>editor link</b> first. Takda uses the Team links already on the device.',
+        f'In Takda, open {U("More options")} › {U("☁ Save in Team & show in Awitan")}.',
+        f'Under {U("Save this schedule in")}, choose your Team. It says {U("✅ Saved in the Team")} with the time.',
+        f'From now on, changes are saved by themselves. The badge under the schedule name shows {U("☁ Saved in the Team")}, {U("Saving to the Team")}, or {U("📱 Saved on this device only")} with a {U("☁ Save in Team")} button.',
+        f'On another phone or laptop: open the Team in Awitan with the editor link, then in Takda tap {U("☁ Open from Team")} and choose the schedule. Changes made on either device show on the other within seconds.'],
+ after=f'''<ul><li><b>Only the editor link</b> can save, open or change a schedule. Worship team and small group links only see who is serving in their lineups: dates, roles and names, never days off or partners.</li>
+<li><b>Changed on two devices at once?</b> Takda asks which to keep: {U("Use the Team copy (keep mine as a separate copy)")} or {U("Use mine (replace the Team copy)")}. Nothing is lost.</li>
+<li>{U("🕘 Earlier versions")} brings back an older copy. See <a href="/guides/en/takda-draft-publish/">Draft, Publish and earlier versions</a>.</li>
+<li>To stop, choose {U("Off: keep it on this device only")}. It is removed from the Team and from Awitan lineups, and stays on this device.</li></ul>''',
+ faq=[('Do I still need backup files?','Saving in the Team keeps a copy online, with earlier versions. A backup file (Save backup file) is still a good extra copy to keep.'),
+      ('Can a worship team member open the whole schedule in Takda?','No. They see who is serving in Awitan. Opening and changing the schedule needs the editor link.')],
+ rel=[('/guides/en/who-is-serving-lineup/','How to see who is serving in each lineup'),('/guides/en/takda-draft-publish/','Draft and Publish, and earlier versions'),('/guides/en/worship-team-schedule/','How to make a worship team schedule')]),
+dict(
+ title='Paano I-save sa Team ang Takda Schedule at Buksan Ito sa Kahit Anong Device · Takda + Awitan',
+ desc='I-save ang worship team schedule sa Awitan Team ninyo: naka-save ito online, nabubuksan sa kahit anong phone o laptop na may editor link, at ipinapakita ng bawat lineup sa Awitan kung sino ang maglilingkod.',
+ h1='Paano i-save sa Team ang Takda schedule at buksan ito sa kahit anong device',
+ lead='Gawin nang minsan ang schedule, itago ito nang ligtas online, at ipakita sa bawat lineup sa Awitan kung sino ang maglilingkod.',
+ cap='Iba pang options › I-save sa Team at ipakita sa Awitan: piliin ang Team ninyo.',
+ cap2='Sinasabi ng badge sa ilalim ng pangalan ng schedule kung saan ito naka-save.',
+ steps=['Sa phone o laptop na ito, buksan muna ang Team ninyo sa Awitan gamit ang <b>editor link</b>. Ginagamit ng Takda ang Team links na nasa device na.',
+        f'Sa Takda, buksan ang {U("Iba pang options")} › {U("☁ I-save sa Team at ipakita sa Awitan")}.',
+        f'Sa {U("I-save ang schedule na ito sa")}, piliin ang Team ninyo. Sasabihin nito ang {U("✅ Naka-save sa Team")} kasama ang oras.',
+        f'Mula ngayon, kusang nase-save ang mga pagbabago. Ipinapakita ng badge sa ilalim ng pangalan ng schedule ang {U("☁ Naka-save sa Team")}, nagse-save, o {U("📱 Sa device na ito lang naka-save")} na may button na {U("☁ I-save sa Team")}.',
+        f'Sa ibang phone o laptop: buksan ang Team sa Awitan gamit ang editor link, tapos sa Takda i-tap ang {U("☁ Buksan mula sa Team")} at piliin ang schedule. Lalabas sa kabilang device sa loob ng ilang segundo ang pagbabagong ginawa sa alinman.'],
+ after=f'''<ul><li><b>Editor link lang</b> ang puwedeng mag-save, magbukas o magbago ng schedule. Makikita lang ng worship team at small group links kung sino ang maglilingkod sa lineups nila: petsa, gawain at pangalan, hindi kailanman ang days off o partners.</li>
+<li><b>Nabago sa dalawang device nang sabay?</b> Magtatanong ang Takda kung alin ang itatabi: ang kopya sa Team (itatabi ang sa iyo bilang hiwalay na kopya) o ang sa iyo (papalitan ang kopya sa Team). Walang mawawala.</li>
+<li>Ibinabalik ng {U("🕘 Mga naunang bersyon")} ang mas lumang kopya. Tingnan ang <a href="/guides/takda-draft-publish/">Draft, I-publish at naunang bersyon</a>.</li>
+<li>Para itigil, piliin ang {U("Off: sa device na ito lang")}. Aalisin ito sa Team at sa Awitan lineups, at mananatili sa device na ito.</li></ul>''',
+ faq=[('Kailangan ko pa ba ng backup file?','May kopya online kapag naka-save sa Team, kasama ang naunang bersyon. Magandang dagdag na kopya pa rin ang backup file (I-save ang backup file).'),
+      ('Mabubuksan ba ng worship team member ang buong schedule sa Takda?','Hindi. Makikita nila sa Awitan kung sino ang maglilingkod. Kailangan ng editor link para buksan at baguhin ang schedule.')],
+ rel=[('/guides/who-is-serving-lineup/','Paano makita kung sino ang maglilingkod sa bawat lineup'),('/guides/takda-draft-publish/','Draft at I-publish, at naunang bersyon'),('/guides/worship-team-schedule/','Paano gumawa ng worship team schedule')]),
+ img2='takda-save-schedule-team-badge')
+
+guide('takda', 'takda-draft-publish', 'takda-draft-publish', dict(
+ title='Draft and Publish, Earlier Versions and Small Groups in Takda · Takda + Awitan',
+ desc='Work on the worship schedule as a draft and publish when it is ready, bring back an earlier version, and choose whether small group links see who is serving.',
+ h1='How to use Draft and Publish, earlier versions, and small group view',
+ lead='Plan next month in peace: the team sees the new schedule only when you press Publish.',
+ cap='Draft: a bar says the team does not see your changes yet. Press Publish when ready.',
+ cap2='Earlier versions: restore an older copy of the schedule, and undo if needed.',
+ steps=[f'In Takda, open {U("More options")} › {U("☁ Save in Team & show in Awitan")} (the schedule must be saved in the Team).',
+        f'Under {U("When does the team see changes?")}, choose {U("Only when I press Publish (work on a draft first)")}. ({U("Right away")} is the default.)',
+        f'Change the schedule as you like. Your changes are still saved in the Team, but a bar says {U("You have changes the team does not see yet.")} and the badge says {U("📝 Draft: not published yet")}.',
+        f'When it is ready, press {U("Publish")}. Every lineup in Awitan, the Full schedule and members’ calendars get the new schedule.',
+        f'To go back to an older copy, tap {U("🕘 Earlier versions")} and {U("Restore")} the one you want. You can undo a restore.',
+        f'To keep the schedule from small group leaders, untick {U("Small group links can see who is serving")}.'],
+ after='''<ul><li>The Team keeps a copy every 10 minutes of work and each time you publish, the last 30 of them. Published copies are marked 📣.</li>
+<li>Members see the schedule as it was last published, even while you work on the draft.</li>
+<li>With small group view off, small group lineups no longer show who is serving, and their calendar links are empty.</li></ul>''',
+ faq=[('Is the draft lost if I close Takda?','No. The draft is saved in the Team. Open it again, on this device or with Open from Team on another.'),
+      ('Can another editor publish my draft?','Yes. Anyone with the editor link who opens the schedule can press Publish.')],
+ rel=[('/guides/en/takda-save-schedule-team/','How to save a Takda schedule in the Team'),('/guides/en/full-schedule-awitan/','How to see the full schedule in Awitan')]),
+dict(
+ title='Draft at I-publish, Naunang Bersyon at Small Groups sa Takda · Takda + Awitan',
+ desc='Gawin muna bilang draft ang worship schedule at i-publish kapag handa na, ibalik ang naunang bersyon, at piliin kung makikita ng small group links kung sino ang maglilingkod.',
+ h1='Paano gamitin ang Draft at I-publish, naunang bersyon, at small group view',
+ lead='Planuhin nang payapa ang susunod na buwan: makikita lang ng team ang bagong schedule kapag pinindot mo ang I-publish.',
+ cap='Draft: sinasabi ng bar na hindi pa nakikita ng team ang mga pagbabago mo. Pindutin ang I-publish kapag handa na.',
+ cap2='Mga naunang bersyon: ibalik ang mas lumang kopya ng schedule, at i-undo kung kailangan.',
+ steps=[f'Sa Takda, buksan ang {U("Iba pang options")} › {U("☁ I-save sa Team at ipakita sa Awitan")} (dapat naka-save sa Team ang schedule).',
+        f'Sa {U("Kailan makikita ng team ang mga pagbabago?")}, piliin ang {U("Kapag pinindot ko lang ang I-publish (draft muna)")}. ({U("Agad-agad")} ang default.)',
+        f'Baguhin ang schedule ayon sa gusto mo. Naka-save pa rin sa Team ang mga pagbabago, pero sasabihin ng bar na {U("May pagbabago ka na hindi pa nakikita ng team.")} at ng badge na {U("📝 Draft: hindi pa na-publish")}.',
+        f'Kapag handa na, pindutin ang {U("I-publish")}. Makukuha ng bawat lineup sa Awitan, ng Buong schedule at ng calendar ng members ang bagong schedule.',
+        f'Para bumalik sa mas lumang kopya, i-tap ang {U("🕘 Mga naunang bersyon")} at {U("Ibalik")} ang gusto mo. Puwedeng i-undo ang pagbabalik.',
+        f'Para hindi makita ng small group leaders ang schedule, i-untick ang {U("Makikita ng small group links kung sino ang maglilingkod")}.'],
+ after='''<ul><li>Nagtatabi ang Team ng kopya bawat 10 minuto ng paggawa at bawat publish, ang huling 30. May markang 📣 ang na-publish na kopya.</li>
+<li>Makikita ng members ang schedule kung paano ito huling na-publish, kahit habang ginagawa mo ang draft.</li>
+<li>Kapag naka-off ang small group view, hindi na ipapakita ng small group lineups kung sino ang maglilingkod, at walang laman ang calendar links nila.</li></ul>''',
+ faq=[('Mawawala ba ang draft kapag isinara ko ang Takda?','Hindi. Naka-save sa Team ang draft. Buksan ulit, sa device na ito o gamit ang Buksan mula sa Team sa iba.'),
+      ('Puwede bang i-publish ng ibang editor ang draft ko?','Oo. Kahit sinong may editor link na magbubukas ng schedule ay puwedeng pumindot ng I-publish.')],
+ rel=[('/guides/takda-save-schedule-team/','Paano i-save sa Team ang Takda schedule'),('/guides/full-schedule-awitan/','Paano makita ang buong schedule sa Awitan')]),
+ img2='takda-draft-publish-history')
+
 # ============================== HUB ==============================
-NAMES = {'awitan': ('🎵 Awitan', '🎵 Awitan'), 'presenter': ('📺 Awitan Presenter', '📺 Awitan Presenter'), 'pangaral': ('📖 Pangaral', '📖 Pangaral')}
+NAMES = {'awitan': ('🎵 Awitan', '🎵 Awitan'), 'presenter': ('📺 Awitan Presenter', '📺 Awitan Presenter'), 'pangaral': ('📖 Pangaral', '📖 Pangaral'), 'takda': ('📅 Takda + Awitan: worship schedule', '📅 Takda + Awitan: worship schedule')}
 for lang in ('en', 'fil'):
     EN = lang == 'en'; pre = '/guides/en/' if EN else '/guides/'
     body = ('<p>Short, step-by-step answers for one task each, with a picture of the screen. Every step was checked in the apps (version ' + VERSION + ').</p>') if EN else ('<p>Maiikling sagot na hakbang-hakbang, isang gawain bawat isa, may picture ng screen. Sinubukan sa apps ang bawat hakbang (version ' + VERSION + ').</p>')
     tocs = []
-    for app in ('awitan', 'presenter', 'pangaral'):
+    for app in ('awitan', 'presenter', 'pangaral', 'takda'):
         items = [x for x in ALL if x[0] == app]
         aid = 'app-' + app
         body += f'<h2 id="{aid}">{NAMES[app][0 if EN else 1]}</h2><ul class="howto-list">' + ''.join(f'<li><a href="{pre}{s}/">{(h if EN else th)}</a></li>' for _, s, h, th, d, td in items) + '</ul>'
-        tocs.append((aid, NAMES[app][0 if EN else 1][2:]))
+        tocs.append((aid, NAMES[app][0 if EN else 1][2:].split(':')[0]))
     body += ('<p>Looking for the bigger picture? Start with <a href="/guides/en/worship-service-suite/">the Worship Service Suite guide</a> or the <a href="/guides/en/awitan-faq/">FAQ</a>.</p>' if EN else
              '<p>Hanap ang buong larawan? Magsimula sa <a href="/guides/worship-service-suite/">gabay sa Worship Service Suite</a> o sa <a href="/guides/awitan-faq/">FAQ</a>.</p>')
     page('how-to',

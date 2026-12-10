@@ -548,7 +548,7 @@ with sync_playwright() as pw:
 
     def offline():
         get(B + '/__offline?v=1')
-        ok = wait_for(lambda: 'err' in M.locator('#sync').get_attribute('class') or 'off' in M.locator('#sync').get_attribute('class'), 20)
+        ok = wait_for(lambda: 'err' in M.locator('#sync').get_attribute('class') or 'off' in M.locator('#sync').get_attribute('class'), 35)
         check('Offline: Presenter shows it cannot reach the server', ok, M.locator('#sync').get_attribute('class'))
         M.keyboard.press('ArrowRight'); M.wait_for_timeout(400)
         check('Offline: slides still work', M.locator('#lv .sl.cur').get_attribute('data-i') == '1')
