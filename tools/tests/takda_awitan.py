@@ -70,18 +70,20 @@ with sync_playwright() as p:
     # ---- small group link sees nothing
     cG = ctx(br, {'id': 'wG', 'name': 'BZ Church', 'team': {'id': team['id'], 'key': gkey, 'role': 'group', 'grp': 'youth1'}})
     G = page(cG, 'AwitanG'); lineup(G, r0['date']); G.wait_for_timeout(2500)
-    ok('Small group link does not see the schedule', crew(G) == '' and G.evaluate("Object.keys(D.scheds||{}).length") == 0, crew(G))
+    ok('Small group link sees who is serving (view only)', 'Ptr. Edwin Test' in crew(G), crew(G))
     TG = page(cG, 'TakdaG'); TG.goto(B + '/scheduler/'); TG.wait_for_timeout(400); TG.click('[data-v=more]'); TG.click('[data-go=awitan]')
     ok('Small group link is not offered in Takda', TG.locator('#awT').count() == 0)
     # ---- worship team link may send too
     TB = page(cB, 'TakdaB'); TB.goto(B + '/scheduler/'); TB.wait_for_timeout(400)
-    TB.fill('#ev', 'U1\nU2'); TB.locator('#ev').blur(); TB.locator('.card[data-l] [data-k=pick]').first.select_option('U1'); TB.wait_for_timeout(100); TB.click('#mk'); TB.wait_for_timeout(200)
-    TB.click('[data-v=more]'); TB.click('[data-go=awitan]'); TB.select_option('#awT', team['id'])
-    TB.wait_for_function("/Sent to Awitan/.test(document.getElementById('awSt').textContent)", timeout=15000); ok('Worship team link can send a schedule', True)
-    A.evaluate("sync()"); A.wait_for_function("Object.keys(D.scheds).length===2", timeout=20000); A.goto(B + '/songs/#/sets'); A.goto(B + '/songs/#/set/' + sid); A.wait_for_timeout(600)
-    ok('Two schedules on one date are both shown with their names', 'BZ Worship Team' in crew(A) and 'U1' in crew(A), crew(A))
+    TB.click('[data-v=more]'); TB.click('[data-go=awitan]'); ok('Worship team link is not offered in Takda (view only)', TB.locator('#awT').count() == 0 and 'only see' in TB.locator('#app').inner_text())
+    for k, nm in ((tkey, 'worship team'), (gkey, 'small group')):
+        r = api('/api/t/%s/sync' % team['id'], {'since': 0, 'changes': [{'kind': 'sched', 'id': 'hack1', 'data': {'name': 'x', 'scheds': []}, 'updated': 9999999999999}]}, k)
+        ok('Server refuses a schedule from the %s link' % nm, any(x['kind'] == 'sched' for x in r.get('rejected', [])) and not any(i['kind'] == 'sched' and i['id'] == 'hack1' for i in r['items']), r.get('rejected'))
+    sid_s = T.evaluate('Takda.data.set.awitan.id')
+    r = api('/api/t/%s/sync' % team['id'], {'since': 0, 'changes': [{'kind': 'sched', 'id': sid_s, 'deleted': True, 'data': None, 'updated': 9999999999999}]}, tkey)
+    ok('Server refuses a delete from the worship team link', any(x['kind'] == 'sched' for x in r.get('rejected', [])) and any(i['kind'] == 'sched' and i['id'] == sid_s and not i['deleted'] for i in r['items']))
     # ---- turn off
-    TB.select_option('#awT', ''); TB.wait_for_timeout(1500); A.evaluate("sync()"); A.wait_for_function("Object.values(D.scheds).filter(x=>!x.deleted).length===1", timeout=20000); ok('Turning it off removes it from Awitan', True)
+    T.click('[data-v=more]'); T.click('[data-go=awitan]'); T.select_option('#awT', ''); T.wait_for_timeout(1500); A.evaluate("sync()"); A.wait_for_function("Object.values(D.scheds).filter(x=>!x.deleted).length===0", timeout=20000); ok('Editor turning it off removes it from Awitan', True)
     # ---- delete the separate schedule removes it
     # ---- no team: Awitan "On this device" reads Takda directly
     cL = ctx(br); TL = page(cL, 'TakdaL'); TL.goto(B + '/scheduler/'); TL.wait_for_timeout(400); TL.click('#smp2'); TL.wait_for_timeout(300)

@@ -1151,7 +1151,7 @@ function viewSet(v,id){
     ${ro?`<p class="impnote">🔒 ${T('lockedSet')}</p>`:''}${madeBy(S)}
     <div class="eg set-h"><label class="f2">${T('setName')}<input id="sn" value="${esc(S.name||'')}" placeholder="${LANG==='tl'?'hal. Sunday Service, Cell Group Biyernes':'e.g. Sunday Service, Friday Cell Group'}"${ro?' readonly':''}></label><label>${T('date')}<input id="sd" type="date" value="${esc(S.date||'')}"${ro?' readonly':''}></label>
       ${wsMeta().team&&canAdmin()&&groups.length?`<label>${T('lineupFor')}<select id="sg"><option value="">${esc(T('secWorship'))}</option>${groups.map(g=>`<option value="${esc(g.id)}"${S.grp===g.id?' selected':''}>${esc(g.name||T('secGroup1'))}</option>`).join('')}</select></label>`:wsMeta().team&&(S.grp||groups.length)?`<p class="soft small">${T('lineupFor')}: ${esc(grpName(S.grp||''))}</p>`:''}</div>
-    <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button>${crewFor(S.date).list.length&&ROLE()!=='group'?`<button class="btn ghost" data-act="crewtext">🎤 ${T('crewCopy')}</button>`:''}</div>
+    <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button>${crewFor(S.date).list.length?`<button class="btn ghost" data-act="crewtext">🎤 ${T('crewCopy')}</button>`:''}</div>
     ${crewHTML(S.date)}
     <ol class="setl" id="setl">${items.map((it,i)=>{const s=it.deck?null:D.songs[it.song];return `<li data-i="${i}" draggable="true"${it.deck?' class="deck"':''}><span class="h" aria-hidden="true">⋮⋮</span><span class="n">${i+1}</span>
       ${it.deck?`<a class="t" href="#/play/${id}/${i}">${dIcon(D.decks[it.deck],it)} ${esc((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem'))}<small>${esc((t=>t==='ann'?(it.n||0)+' slide'+((it.n||0)===1?'':'s')+' · announcement':t==='cd'?'Countdown':t==='pic'?'Picture':T('deckSub',it.n||0))((D.decks[it.deck]&&D.decks[it.deck].type)||it.t))}</small></a>`:`<a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
@@ -1197,11 +1197,11 @@ function takdaLocal(){const out=[];try{
 function crewFor(date){if(!date)return{any:false,list:[]};const src=wsMeta().team?live(D.scheds||{}):takdaLocal();const list=[];
   for(const b of src)for(const s of b.scheds||[])for(const r of s.rows||[])if(r.d===date)list.push({book:b.name||'',svc:s.name||'',time:r.t||'',label:r.l||'',text:!!r.x,roles:(s.cols||[]).map((c,i)=>({role:c,names:(r.c&&r.c[i])||[]})).filter(x=>x.names.length)});
   return{any:src.length>0,list}}
-function crewHTML(date){const c=crewFor(date);if(!c.any||ROLE()==='group')return '';
+function crewHTML(date){const c=crewFor(date);if(!c.any)return '';
   const many=new Set(c.list.map(x=>x.book)).size>1;
   const body=c.list.length?c.list.map(x=>`<div class="crew1"><b>${esc([many?x.book:'',x.svc,x.time,x.text?'':x.label].filter(Boolean).join(' · '))}</b>${x.text?`<p class="soft">${esc(x.label)}</p>`:x.roles.length?`<dl>${x.roles.map(r=>`<dt>${esc(r.role)}</dt><dd>${r.names.map(esc).join(', ')}</dd>`).join('')}</dl>`:`<p class="soft">${T('crewEmpty')}</p>`}</div>`).join(''):`<p class="soft">${T('crewNone')}</p>`;
   return `<details class="crew" id="crew"${P.crewOpen===false?'':' open'}><summary>🎤 ${T('crewT')}${c.list.length?'':' · '+T('crewNoneS')}</summary>${body}<p class="soft small">${T('crewFrom')} <a href="/scheduler/">Takda</a></p></details>`}
-function crewText(date){const c=crewFor(date);if(!c.list.length||ROLE()==='group')return '';
+function crewText(date){const c=crewFor(date);if(!c.list.length)return '';
   return '🎤 '+T('crewT')+'\n'+c.list.map(x=>[x.svc,x.time].filter(Boolean).join(' · ')+'\n'+(x.text?x.label:x.roles.map(r=>'• '+r.role+': '+r.names.join(', ')).join('\n'))).join('\n\n')}
 function setText(S){
   /* a countdown or a picture from the Presenter has no words to send */

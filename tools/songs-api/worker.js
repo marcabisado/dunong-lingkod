@@ -5,7 +5,7 @@
    Routes (all under /api):
      POST   /api/teams                      {name}            -> {id, key}      make a team
      POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info, sermon decks,
-                                                                 and worker schedules from Takda (kind "sched": editor and worship team links; small group links do not see them)
+                                                                 and worker schedules from Takda (kind "sched": only the editor link can add, change or delete them; worship team and small group links can only see them)
      GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 22 s until anything in the team changes
      GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Pangaral)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
@@ -75,7 +75,7 @@ const SCHEMA = [
 ];
 let ready = false;
 /* shown at the server's address, so anyone can see which worker.js is deployed; change it with every new worker.js */
-const WORKER_VERSION = '2026-12-10';
+const WORKER_VERSION = '2026-12-10b';
 /* a phone that already has this version (?u=UPDATED): answer only the live state, not every song again */
 const same = (url, updated) => { const u = url.searchParams.get('u'); return u !== null && u !== '' && +u === +updated; };
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -538,7 +538,6 @@ export default {
             if (role === 'admin') return true;
             if (c.kind === 'song' || c.kind === 'file') return role === 'team';
             if (c.kind === 'set') return setAllowed(team, setGrp(c.data), c.id in cur ? cur[c.id] : null);
-            if (c.kind === 'sched') return role === 'team'; /* who serves on each date, sent from Takda */
             if (c.kind === 'deck') return true; /* sermon slides from Pangaral; the lineup change itself is checked above */
             return false; /* team name and groups: editor only */
           };
@@ -561,7 +560,7 @@ export default {
           const rs = await db.prepare('SELECT kind, id, data, updated, deleted, seq FROM items WHERE team = ? AND seq > ? ORDER BY seq LIMIT 2000').bind(id, since).all();
           const all = rs.results.map(r => ({ kind: r.kind, id: r.id, data: r.data ? JSON.parse(r.data) : null, updated: r.updated, deleted: !!r.deleted, seq: r.seq }));
           /* a small group sees all songs, but only its own group's lineups */
-          const visible = it => role !== 'group' || (it.kind === 'sched' ? false : it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
+          const visible = it => role !== 'group' || (it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
           const items = all.filter(visible);
           /* The next pull looks back 15 s before the cursor (see above). Once this pull has covered that window, move the
              cursor up to 15 s before now, so an idle device does not download the last big import again every minute. */
