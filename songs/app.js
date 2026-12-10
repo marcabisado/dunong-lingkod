@@ -13,7 +13,8 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 
 /* ---------------- language ---------------- */
 const TX={
-en:{songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
+en:{crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',
+songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
  sortTitle:'Title A–Z',azL:'Jump to a letter',sortArtist:'Artist',sortKey:'Key',sortNew:'Recently edited',noSongs:'No songs yet. Add one, or import PDFs or ChordPro files.',noMatch:'No songs match.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Back',edit:'Edit',transpose:'Key',capo:'Capo',size:'Text size',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics only',nums:'Numbers (1 4 5)',
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Add to lineup',copyLyrics:'Copy lyrics',copyChart:'Copy chord chart',exportCho:'Download ChordPro',print:'Print or save as PDF',dup:'Duplicate',del:'Delete',
@@ -104,7 +105,7 @@ dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer 
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
  publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
  shotT:'Screenshot or photo',shotP:'Choose a screenshot or a clear photo of a song with chords. You can also paste a screenshot into the box below.',many:'One file has many songs (one per page, or each song starts with a heading)'},
-tl:{songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
+tl:{crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
  sortTitle:'Title A–Z',azL:'Pumunta sa letra',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Bumalik',edit:'I-edit',transpose:'Key',capo:'Capo',size:'Laki ng letra',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics lang',nums:'Numbers (1 4 5)',
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa lineup',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
@@ -449,16 +450,18 @@ const wsName=w=>{if(w.id==='local')return T('local');const n=w.name||'Team';
 async function loadWS(){
   if(D&&D._ws)await idb.put('data',D._ws,D).catch(()=>{});
   const id=CUR;
-  const nd=await idb.get('data',id).catch(()=>null)||{songs:{},sets:{},files:{},groups:{},decks:{},cursor:0,dirty:{},synced:0,deckPull:1};
+  const nd=await idb.get('data',id).catch(()=>null)||{songs:{},sets:{},files:{},groups:{},decks:{},scheds:{},cursor:0,dirty:{},synced:0,deckPull:1,schedPull:1};
   nd._ws=id;D=nd;
-  for(const k of ['songs','sets','files','groups','decks','dirty'])D[k]=D[k]||{};
+  for(const k of ['songs','sets','files','groups','decks','scheds','dirty'])D[k]=D[k]||{};
+  /* worker schedules from Takda are new: get the team's items once more so ones already sent show up */
+  if(!D.schedPull){D.schedPull=1;if(id!=='local')D.cursor=0}
   /* sermon slides used to be skipped here: get the team's items once more so the ones already sent show up */
   if(!D.deckPull){D.deckPull=1;if(id!=='local')D.cursor=0}
   if(CUR==='local'&&!localStorage.getItem('songs-seeded')){seed();localStorage.setItem('songs-seeded','1');persist();setTimeout(seedHymns,0)}
 }
 const persist=debounce(()=>{if(D)idb.put('data',D._ws,D).catch(e=>console.warn(e))},300);
 function persistNow(){return D?idb.put('data',D._ws,D):Promise.resolve()}
-const collOf=kind=>kind==='song'?D.songs:kind==='set'?D.sets:kind==='grp'?D.groups:kind==='file'?D.files:kind==='deck'?D.decks:null;
+const collOf=kind=>kind==='song'?D.songs:kind==='set'?D.sets:kind==='grp'?D.groups:kind==='file'?D.files:kind==='deck'?D.decks:kind==='sched'?D.scheds:null;
 /* sermon slides kept for reading on the phone: no background picture, and only what the reading view needs */
 const slimDeck=d=>d?{id:d.id,type:d.type||'',title:d.title||'',spk:d.spk||'',date:d.date||'',slides:d.slides||[],deleted:d.deleted}:d;
 /* lineup rows that are not songs: sermon slides from Pangaral, or an announcement, countdown or picture from the Presenter */
@@ -1148,7 +1151,8 @@ function viewSet(v,id){
     ${ro?`<p class="impnote">🔒 ${T('lockedSet')}</p>`:''}${madeBy(S)}
     <div class="eg set-h"><label class="f2">${T('setName')}<input id="sn" value="${esc(S.name||'')}" placeholder="${LANG==='tl'?'hal. Sunday Service, Cell Group Biyernes':'e.g. Sunday Service, Friday Cell Group'}"${ro?' readonly':''}></label><label>${T('date')}<input id="sd" type="date" value="${esc(S.date||'')}"${ro?' readonly':''}></label>
       ${wsMeta().team&&canAdmin()&&groups.length?`<label>${T('lineupFor')}<select id="sg"><option value="">${esc(T('secWorship'))}</option>${groups.map(g=>`<option value="${esc(g.id)}"${S.grp===g.id?' selected':''}>${esc(g.name||T('secGroup1'))}</option>`).join('')}</select></label>`:wsMeta().team&&(S.grp||groups.length)?`<p class="soft small">${T('lineupFor')}: ${esc(grpName(S.grp||''))}</p>`:''}</div>
-    <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button></div>
+    <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button>${crewFor(S.date).list.length&&ROLE()!=='group'?`<button class="btn ghost" data-act="crewtext">🎤 ${T('crewCopy')}</button>`:''}</div>
+    ${crewHTML(S.date)}
     <ol class="setl" id="setl">${items.map((it,i)=>{const s=it.deck?null:D.songs[it.song];return `<li data-i="${i}" draggable="true"${it.deck?' class="deck"':''}><span class="h" aria-hidden="true">⋮⋮</span><span class="n">${i+1}</span>
       ${it.deck?`<a class="t" href="#/play/${id}/${i}">${dIcon(D.decks[it.deck],it)} ${esc((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem'))}<small>${esc((t=>t==='ann'?(it.n||0)+' slide'+((it.n||0)===1?'':'s')+' · announcement':t==='cd'?'Countdown':t==='pic'?'Picture':T('deckSub',it.n||0))((D.decks[it.deck]&&D.decks[it.deck].type)||it.t))}</small></a>`:`<a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
       ${ro?(it.deck?'':`<span class="k">${esc(setKey(it))}</span>`):`${it.deck?'':`<select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>`}
@@ -1157,7 +1161,8 @@ function viewSet(v,id){
     if(!ro)S.items=items;
     if($('#sg'))$('#sg').onchange=e=>{S.grp=e.target.value;touch('set',id)};
     $('#sn').oninput=debounce(e=>{S.name=e.target.value;touch('set',id)},500);
-    $('#sd').onchange=e=>{S.date=e.target.value;touch('set',id)};
+    $('#sd').onchange=e=>{S.date=e.target.value;touch('set',id);draw()};
+    if($('#crew'))$('#crew').ontoggle=()=>{P.crewOpen=$('#crew').open;saveP()};
     /* drag to reorder (desktop); arrows work everywhere */
     let from=null;
     $$('#setl li').forEach(li=>{li.ondragstart=()=>{from=+li.dataset.i;li.classList.add('drag')};li.ondragend=()=>li.classList.remove('drag');
@@ -1178,10 +1183,26 @@ function viewSet(v,id){
     if(a==='tv'){const w=wsMeta();window.open('/presenter/?set='+encodeURIComponent(id)+(w.team?'#team='+w.team.id:'#local'),'awitan-presenter');return}
     if(a==='share')shareSet(id);
     if(a==='text'){closeMenus();copyText(setText(S))}
+    if(a==='crewtext'){copyText((S.name||'Lineup')+(S.date?' · '+fmtDate(S.date):'')+'\n\n'+crewText(S.date))}
     if(a==='dup'){closeMenus();const n=uid();D.sets[n]={...JSON.parse(JSON.stringify(S)),id:n,name:(S.name||'')+' (2)',grp:ROLE()==='group'?MYGRP():(S.grp||'')};['cby','cbyr','cbyg','cbyd','cat'].forEach(k=>delete D.sets[n][k]);Object.assign(D.sets[n],mkBy());touch('set',n);go('#/set/'+n)}
     if(a==='del'){closeMenus();if(await ask(T('delSetQ',S.name||T('setName')))){removeItem('set',id);go('#/sets')}}};
   v.onchange=e=>{if(ro)return;if(e.target.dataset.act==='ik'){const i=+e.target.dataset.i;const s=D.songs[S.items[i].song];const val=e.target.value;S.items[i].key=val&&val!==(s.key||'')?val:'';touch('set',id)}};
 }
+/* ---------- who serves on this lineup's date: from Takda (agapay.dunong.org/scheduler) ----------
+   A team library shows what Takda sent to the team (D.scheds). "On this device" reads Takda's own saved schedules. */
+function takdaLocal(){const out=[];try{
+  const books=JSON.parse(localStorage.getItem('takda-books')||'null')||[{id:'main',name:''}];
+  for(const b of books){const d=JSON.parse(localStorage.getItem(b.id==='main'?'freesched-v1':'takda-b-'+b.id)||'null');if(!d||!Array.isArray(d.scheds))continue;
+    out.push({name:b.name||'Worship team',title:(d.set&&d.set.title)||'',scheds:d.scheds.map(s=>({name:s.name,cols:s.cols.map(c=>c.name),rows:s.rows.map(r=>({d:r.date,t:r.time||'',l:r.label||'',x:r.text?1:0,c:r.text?[]:s.cols.map(c=>((r.cells||{})[c.id]||[]).slice(0,c.n).filter(e=>e&&e.n).map(e=>e.n))}))}))})}}catch(e){}return out}
+function crewFor(date){if(!date)return{any:false,list:[]};const src=wsMeta().team?live(D.scheds||{}):takdaLocal();const list=[];
+  for(const b of src)for(const s of b.scheds||[])for(const r of s.rows||[])if(r.d===date)list.push({book:b.name||'',svc:s.name||'',time:r.t||'',label:r.l||'',text:!!r.x,roles:(s.cols||[]).map((c,i)=>({role:c,names:(r.c&&r.c[i])||[]})).filter(x=>x.names.length)});
+  return{any:src.length>0,list}}
+function crewHTML(date){const c=crewFor(date);if(!c.any||ROLE()==='group')return '';
+  const many=new Set(c.list.map(x=>x.book)).size>1;
+  const body=c.list.length?c.list.map(x=>`<div class="crew1"><b>${esc([many?x.book:'',x.svc,x.time,x.text?'':x.label].filter(Boolean).join(' · '))}</b>${x.text?`<p class="soft">${esc(x.label)}</p>`:x.roles.length?`<dl>${x.roles.map(r=>`<dt>${esc(r.role)}</dt><dd>${r.names.map(esc).join(', ')}</dd>`).join('')}</dl>`:`<p class="soft">${T('crewEmpty')}</p>`}</div>`).join(''):`<p class="soft">${T('crewNone')}</p>`;
+  return `<details class="crew" id="crew"${P.crewOpen===false?'':' open'}><summary>🎤 ${T('crewT')}${c.list.length?'':' · '+T('crewNoneS')}</summary>${body}<p class="soft small">${T('crewFrom')} <a href="/scheduler/">Takda</a></p></details>`}
+function crewText(date){const c=crewFor(date);if(!c.list.length||ROLE()==='group')return '';
+  return '🎤 '+T('crewT')+'\n'+c.list.map(x=>[x.svc,x.time].filter(Boolean).join(' · ')+'\n'+(x.text?x.label:x.roles.map(r=>'• '+r.role+': '+r.names.join(', ')).join('\n'))).join('\n\n')}
 function setText(S){
   /* a countdown or a picture from the Presenter has no words to send */
   const items=playItems(S).filter(it=>!it.deck||!['cd','pic'].includes((D.decks[it.deck]&&D.decks[it.deck].type)||it.t));

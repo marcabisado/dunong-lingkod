@@ -4,7 +4,8 @@
    Needs one D1 database bound as DB. The tables are made on the first request.
    Routes (all under /api):
      POST   /api/teams                      {name}            -> {id, key}      make a team
-     POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info, sermon decks
+     POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info, sermon decks,
+                                                                 and worker schedules from Takda (kind "sched": editor and worship team links; small group links do not see them)
      GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 22 s until anything in the team changes
      GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Pangaral)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
@@ -74,7 +75,7 @@ const SCHEMA = [
 ];
 let ready = false;
 /* shown at the server's address, so anyone can see which worker.js is deployed; change it with every new worker.js */
-const WORKER_VERSION = '2026-12-09';
+const WORKER_VERSION = '2026-12-10';
 /* a phone that already has this version (?u=UPDATED): answer only the live state, not every song again */
 const same = (url, updated) => { const u = url.searchParams.get('u'); return u !== null && u !== '' && +u === +updated; };
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -537,11 +538,12 @@ export default {
             if (role === 'admin') return true;
             if (c.kind === 'song' || c.kind === 'file') return role === 'team';
             if (c.kind === 'set') return setAllowed(team, setGrp(c.data), c.id in cur ? cur[c.id] : null);
+            if (c.kind === 'sched') return role === 'team'; /* who serves on each date, sent from Takda */
             if (c.kind === 'deck') return true; /* sermon slides from Pangaral; the lineup change itself is checked above */
             return false; /* team name and groups: editor only */
           };
           ch.forEach((c, i) => {
-            if (!['song', 'set', 'file', 'team', 'grp', 'deck'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
+            if (!['song', 'set', 'file', 'team', 'grp', 'deck', 'sched'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
             if (!allowed(c)) { rejected.push({ kind: c.kind, id: c.id }); return; }
             const data = c.data ? JSON.stringify(c.data) : (c.deleted ? null : "{}");
             if (data && data.length > MAX_ITEM) return;
@@ -559,7 +561,7 @@ export default {
           const rs = await db.prepare('SELECT kind, id, data, updated, deleted, seq FROM items WHERE team = ? AND seq > ? ORDER BY seq LIMIT 2000').bind(id, since).all();
           const all = rs.results.map(r => ({ kind: r.kind, id: r.id, data: r.data ? JSON.parse(r.data) : null, updated: r.updated, deleted: !!r.deleted, seq: r.seq }));
           /* a small group sees all songs, but only its own group's lineups */
-          const visible = it => role !== 'group' || (it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
+          const visible = it => role !== 'group' || (it.kind === 'sched' ? false : it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
           const items = all.filter(visible);
           /* The next pull looks back 15 s before the cursor (see above). Once this pull has covered that window, move the
              cursor up to 15 s before now, so an idle device does not download the last big import again every minute. */
@@ -573,7 +575,7 @@ export default {
             back.push(row && visible({ kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null })
               ? { kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null, updated: row.updated, deleted: !!row.deleted } : { kind: r.kind, id: r.id, gone: true });
           }
-          return json(req, { items, cursor, more, name: team.name, role, grp: team.grp, rejected: back });
+          return json(req, { items, cursor, more, name: team.name, role, grp: team.grp, rejected: back, v: WORKER_VERSION });
         }
 
         /* lineups only, so Pangaral can add a sermon to one without pulling every song */
