@@ -1736,7 +1736,7 @@ guide('awitan', 'my-schedule-this-is-me', 'my-schedule-this-is-me', dict(
  cap2='My schedule: your next dates, your role on each, and Add to my calendar.',
  steps=[f'Tap {U("Lineups")}. Near the top, Awitan asks: “Are you on the worship schedule? Pick your name to see your dates.”',
         f'Choose your name from the list. If you do not serve, choose {U("I am not on the schedule")} and the question goes away.',
-        f'{U("⭐ My schedule")} now lists your next dates, the service and your role, with “This week” on the nearest one. Tap a date to open the lineup of that day.',
+        f'{U("⭐ My schedule")} shows your next date in its heading, for example “next: Sun, Dec 13 (Speaker)”. Tap it to see your next dates, the service and your role, with “This week” on the nearest one. Tap a date to open the lineup of that day.',
         f'In that lineup, your name is highlighted and the card says what you do, for example “⭐ You: Speaker”.',
         f'Picked the wrong name? Use {U("Not you? Change")} under the list.'],
  after='''<ul><li>Your choice stays on this phone only. Each member picks their own name on their own phone.</li>
@@ -1754,7 +1754,7 @@ dict(
  cap2='Schedule ko: ang mga susunod mong petsa, ang gawain mo sa bawat isa, at Idagdag sa calendar ko.',
  steps=[f'I-tap ang {U("Lineups")}. Sa bandang itaas, magtatanong ang Awitan: “Kasama ka ba sa worship schedule? Piliin ang pangalan mo para makita ang mga petsa mo.”',
         f'Piliin ang pangalan mo sa listahan. Kung hindi ka naglilingkod, piliin ang {U("Wala ako sa schedule")} at mawawala na ang tanong.',
-        f'Ililista na ng {U("⭐ Schedule ko")} ang mga susunod mong petsa, ang service at ang gawain mo, may “Ngayong linggo” sa pinakamalapit. I-tap ang petsa para buksan ang lineup ng araw na iyon.',
+        f'Ipinapakita ng heading ng {U("⭐ Schedule ko")} ang susunod mong petsa, halimbawa “susunod: Lin, Dis 13 (Speaker)”. I-tap ito para makita ang mga susunod mong petsa, ang service at ang gawain mo, may “Ngayong linggo” sa pinakamalapit. I-tap ang petsa para buksan ang lineup ng araw na iyon.',
         f'Sa lineup na iyon, naka-highlight ang pangalan mo at sinasabi ng card ang gawain mo, halimbawa “⭐ Ikaw: Speaker”.',
         f'Maling pangalan ang napili? Gamitin ang {U("Hindi ikaw? Palitan")} sa ilalim ng listahan.'],
  after='''<ul><li>Nasa phone na ito lang ang pili mo. Kanya-kanyang pili ng pangalan ang bawat member sa sarili nilang phone.</li>
@@ -1807,7 +1807,7 @@ guide('awitan', 'add-serving-dates-calendar', 'add-serving-dates-calendar', dict
  lead='Your serving dates in the calendar you already check every day, kept up to date by themselves.',
  cap='Add to my calendar: Google Calendar, Apple Calendar, a link for Outlook, or a one-time file.',
  steps=[f'Pick your name first (see <a href="/guides/en/my-schedule-this-is-me/">My schedule</a>).',
-        f'Under {U("⭐ My schedule")}, tap {U("📅 Add to my calendar")}.',
+        f'Open {U("⭐ My schedule")} on the Lineups page and tap {U("📅 Add to my calendar")}.',
         f'Choose your calendar: {U("Google Calendar")}, {U("iPhone, iPad or Mac (Apple Calendar)")}, or {U("🔗 Copy the calendar link (Outlook and others)")} and paste it in your calendar app.',
         'Confirm in your calendar app. Your serving dates appear with the service and your role.'],
  after=f'''<ul><li><b>It updates by itself.</b> When the schedule changes in Takda, your calendar changes too. Calendar apps check every few hours, so a change made just now may take a while.</li>
@@ -1824,7 +1824,7 @@ dict(
  lead='Ang mga petsa ng paglilingkod mo sa calendar na tinitingnan mo araw-araw, kusang napapanahon.',
  cap='Idagdag sa calendar ko: Google Calendar, Apple Calendar, link para sa Outlook, o file na isang beses lang.',
  steps=[f'Piliin muna ang pangalan mo (tingnan ang <a href="/guides/my-schedule-this-is-me/">Schedule ko</a>).',
-        f'Sa ilalim ng {U("⭐ Schedule ko")}, i-tap ang {U("📅 Idagdag sa calendar ko")}.',
+        f'Buksan ang {U("⭐ Schedule ko")} sa Lineups page at i-tap ang {U("📅 Idagdag sa calendar ko")}.',
         f'Piliin ang calendar mo: {U("Google Calendar")}, {U("iPhone, iPad o Mac (Apple Calendar)")}, o {U("🔗 Kopyahin ang calendar link (Outlook at iba pa)")} at i-paste ito sa calendar app mo.',
         'Kumpirmahin sa calendar app mo. Lalabas ang mga petsa ng paglilingkod mo kasama ang service at gawain mo.'],
  after=f'''<ul><li><b>Kusang nag-a-update.</b> Kapag nagbago ang schedule sa Takda, magbabago rin ang calendar mo. Ilang oras bago tingnan ng calendar apps ang mga pagbabago, kaya puwedeng matagalan ang bagong pagbabago.</li>
@@ -1834,6 +1834,39 @@ dict(
  faq=[('Kailangan ba ng internet?','Para lang matingnan ng calendar app mo ang mga pagbabago. Walang team key sa link; mga petsa mo lang ang ibinibigay nito.'),
       ('Puwede bang idagdag ito ng leader para sa lahat?','Hindi. Ang bawat member ang magdadagdag ng sarili niyang pangalan sa sarili niyang calendar.')],
  rel=[('/guides/my-schedule-this-is-me/','Paano makita ang sarili mong mga petsa ng paglilingkod'),('/guides/full-schedule-awitan/','Paano makita ang buong worship schedule')]))
+
+guide('awitan', 'announce-new-lineup', 'announce-new-lineup', dict(
+ title='How to Announce a New Worship Lineup in Messenger, Viber or Email · Awitan',
+ desc='Awitan writes the message for you: the event, date and time, who made it, the songs with their keys, who is serving and a link to open the lineup. Send it in one tap.',
+ h1='How to announce a new lineup to the team',
+ lead='One tap writes the whole announcement: songs, keys, who is serving and the link.',
+ cap='Announce this lineup: choose what to include, check the message, and send.',
+ steps=[f'Open the lineup and tap {U("📣 Announce")}. If you made the lineup, a reminder at the top also offers it: “New lineup ready? Let the team know in Messenger or email.”',
+        f'Choose what goes in the message: {U("Songs")} (with each song’s key), {U("Who is serving")} (from the Takda schedule, if names are set) and {U("Link to open the lineup")}.',
+        'Check the message and change any words you like. It starts with the lineup name, date and time, the church and who made it.',
+        f'Tap {U("💬 Messenger, Viber…")} to send it with your phone’s share menu, {U("✉️ Email")} to open an email, or {U("Copy")} to paste it anywhere.'],
+ after='''<ul><li><b>The link opens the lineup with each person’s own access.</b> A member who already has your team in Awitan opens it in their own Awitan, with their own link (editor, worship team or small group). Anyone else gets a view-only page with the lyrics.</li>
+<li>After announcing, the lineup says “Announced” with when and by whom, so the other leaders know.</li>
+<li>Changed the lineup after announcing? No need to announce again: the link always shows the latest lineup.</li></ul>''',
+ faq=[('Not now: will it keep asking?','No. Tap Not now and the reminder for that lineup goes away. The 📣 Announce button stays in the lineup.'),
+      ('Are the sermon and announcements in the message too?','Yes. Sermon slides and announcements in the lineup are listed with the songs, in lineup order.')],
+ rel=[('/guides/en/send-lineup-to-group-chat/','How to send the lineup to your group chat'),('/guides/en/who-is-serving-lineup/','How to see who is serving in each lineup')]),
+dict(
+ title='Paano I-announce ang Bagong Worship Lineup sa Messenger, Viber o Email · Awitan',
+ desc='Ang Awitan na ang gagawa ng message: ang event, petsa at oras, kung sino ang gumawa, ang songs kasama ang key, kung sino ang maglilingkod at link para buksan ang lineup. Ipadala sa isang tap.',
+ h1='Paano i-announce sa team ang bagong lineup',
+ lead='Isang tap lang, buo na ang announcement: songs, keys, sino ang maglilingkod at ang link.',
+ cap='I-announce ang lineup: piliin ang isasama, tingnan ang message, at i-send.',
+ steps=[f'Buksan ang lineup at i-tap ang {U("📣 I-announce")}. Kung ikaw ang gumawa ng lineup, may paalala rin sa itaas nito para dito.',
+        f'Piliin ang isasama sa message: {U("Songs")} (kasama ang key ng bawat song), {U("Sino ang maglilingkod")} (mula sa Takda schedule, kung may names na) at {U("Link para buksan ang lineup")}.',
+        'Tingnan ang message at baguhin ang kahit anong salita. Nagsisimula ito sa pangalan ng lineup, petsa at oras, ang church at kung sino ang gumawa.',
+        f'I-tap ang {U("💬 Messenger, Viber…")} para i-send gamit ang share menu ng phone mo, {U("✉️ Email")} para magbukas ng email, o {U("Copy")} para i-paste kahit saan.'],
+ after='''<ul><li><b>Binubuksan ng link ang lineup ayon sa access ng bawat tao.</b> Ang member na may team na ninyo sa Awitan ay bubuksan ito sa sarili niyang Awitan, gamit ang sarili niyang link (editor, worship team o small group). Ang iba ay makakakita ng page na pagtingin lang, may lyrics.</li>
+<li>Pagka-announce, sasabihin ng lineup na na-announce na ito, kung kailan at ni sino, para alam ng ibang leaders.</li>
+<li>Binago ang lineup pagka-announce? Hindi na kailangang i-announce ulit: laging ang pinakabagong lineup ang ipinapakita ng link.</li></ul>''',
+ faq=[('Mamaya na: magtatanong pa ba ito ulit?','Hindi. I-tap ang Mamaya na at mawawala ang paalala para sa lineup na iyon. Nananatili sa lineup ang button na 📣 I-announce.'),
+      ('Kasama rin ba sa message ang sermon at announcements?','Oo. Nakalista kasama ng songs ang sermon slides at announcements sa lineup, ayon sa ayos ng lineup.')],
+ rel=[('/guides/send-lineup-to-group-chat/','Paano ipadala ang lineup sa group chat'),('/guides/who-is-serving-lineup/','Paano makita kung sino ang maglilingkod sa bawat lineup')]))
 
 guide('awitan', 'chord-diagrams-numbers-capo', 'chord-diagrams-numbers-capo', dict(
  title='Chord Diagrams, Capo, Number Chords (1 4 5) and Key in Awitan · How-To',
