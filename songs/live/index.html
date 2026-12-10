@@ -79,15 +79,15 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:22px 10px}foot
 'use strict';
 const C=window.Chords,esc=C.esc,API=(window.SONGS_API||'https://songs-api.dunong.org');
 const $=s=>document.querySelector(s);
-const TX={en:{load:'Loading songs…',none:'This link is not working anymore. Ask your worship leader for a new link.',off:'No internet. Showing the songs saved on this phone.',offNone:'No internet, and these songs are not saved on this phone yet. Connect to the internet and open the link again.',
+const TX={en:{mine:'On your worship team? This page is view only. To open this lineup with your own Awitan link (editor, worship team or small group), open it in Chrome or Safari, or in the Awitan app on your home screen, where you joined the team.',load:'Loading songs…',none:'This link is not working anymore. Ask your worship leader for a new link.',off:'No internet. Showing the songs saved on this phone.',offNone:'No internet, and these songs are not saved on this phone yet. Connect to the internet and open the link again.',
   upd:'The songs were updated.',fol:'Following the worship leader',stop:'Stop following',fol2:'Follow the leader',add:'Add these songs to my Awitan',addOne:'Add this song to my Awitan',rep:'Report a problem',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Search songs',back:'‹ All songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'This link is incomplete. Ask for the link again.',sermon:'Sermon',lang:'TL',app:'Awitan'},
- tl:{load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
+ tl:{mine:'Kasali ka ba sa worship team? View only ang page na ito. Para mabuksan ang lineup gamit ang sarili mong Awitan link (editor, worship team o small group), buksan ito sa Chrome o Safari, o sa Awitan app sa home screen mo, kung saan ka sumali sa team.',load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
   upd:'Na-update ang songs.',fol:'Sinusundan ang worship leader',stop:'Huwag nang sundan',fol2:'Sundan ang leader',add:'Idagdag ang songs na ito sa Awitan ko',addOne:'Idagdag ang song na ito sa Awitan ko',rep:'Mag-report ng problema',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',sermon:'Sermon',lang:'EN',app:'Awitan'}};
 let P={fs:22,chords:false,theme:'',lang:''};try{Object.assign(P,JSON.parse(localStorage.getItem('songs-live')||'{}'))}catch(e){}
 {let g='';try{g=localStorage.getItem('agapay-lang')}catch(e){}if(g==='en'||g==='tl')P.lang=g}if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
 const T=(k,...a)=>{const v=TX[P.lang][k];return typeof v==='function'?v(...a):v};
 const save=()=>{try{localStorage.setItem('songs-live',JSON.stringify(P))}catch(e){}};
-let DATA=null,SID='',view=null;
+let DATA=null,SID='',view=null,MINE=false;
 function apply(){document.documentElement.style.setProperty('--fs',P.fs+'px');document.documentElement.dataset.theme=P.theme;$('#bch').setAttribute('aria-pressed',P.chords);$('#bch').textContent=T('chords');$('#blang').textContent=T('lang');document.documentElement.lang=P.lang==='tl'?'fil':'en'}
 function songHTML(s,i){
   const k=s.setKey||s.key||'';const st=s.key&&k?((C.semis(s.key,k)+6)%12)-6:0;
@@ -102,6 +102,7 @@ function draw(){
   apply();if(!DATA)return;
   const d=DATA;document.title=(d.name||T('app'))+' · '+T('app');
   $('#h1').textContent=d.name||d.team||T('app');
+  if(MINE&&!$('#minep')){$('#m').insertAdjacentHTML('beforebegin',`<p class="msg" id="minep" style="font-size:.85rem;margin:8px 16px">ℹ️ ${esc(T('mine'))}</p>`)}else if($('#minep'))$('#minep').textContent='ℹ️ '+T('mine');
   let dt='';if(d.date){try{dt=new Date(d.date+'T00:00').toLocaleDateString(P.lang==='tl'?'fil-PH':'en-PH',{weekday:'long',month:'long',day:'numeric'})}catch(e){dt=d.date}}
   $('#hp').textContent=[d.kind==='set'&&d.team?d.team:'',dt,T('songs',d.songs.length)].filter(Boolean).join(' · ');
   const hash=location.hash.slice(1);
@@ -189,7 +190,14 @@ async function start(){
   if(h.startsWith('d=')){
     try{const j=JSON.parse(await inflate(h.slice(2)));DATA={kind:'set',name:j.n,date:j.d,songs:j.s.map(a=>({title:a[0],artist:a[1],key:a[2],body:a[3],setKey:a[4]||'',flow:a[5]||''}))};draw()}
     catch(e){msg(T('bad'))}return}
-  SID=h.replace(/^s=/,'').replace(/[^A-Za-z0-9]/g,'');
+  /* a link from Announce (SID~TEAM~LINEUP): if this phone already joined that team in Awitan, open the lineup there instead,
+     with the person's own access (editor, worship team or small group) */
+  {const p=h.replace(/^s=/,'').split('~');if(p.length>=3){const tid=p[1].replace(/[^A-Za-z0-9_-]/g,''),lid=p[2].replace(/[^A-Za-z0-9_-]/g,'');
+    let mem=false;try{mem=JSON.parse(localStorage.getItem('songs-wslist')||'[]').some(w=>w&&w.team&&w.team.id===tid)}catch(e){}
+    const sid0=p[0].replace(/[^A-Za-z0-9]/g,'');
+    if(mem&&tid&&lid){location.replace('/songs/#open='+tid+'.'+lid+'.'+sid0);return}
+    MINE=!!(tid&&lid);history.replaceState(null,'','#'+sid0)}}
+  SID=location.hash.slice(1).replace(/^s=/,'').replace(/[^A-Za-z0-9]/g,'');
   if(!SID){msg(T('bad'));$('#h1').textContent=T('app');return}
   /* show the saved copy right away, then get the newest */
   try{const c=JSON.parse(localStorage.getItem('songs-live-'+SID)||'null');if(c){DATA=c;lastUp=c.updated;draw()}}catch(e){}

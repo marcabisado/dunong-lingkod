@@ -706,6 +706,7 @@ function parseHash(){
   const h=location.hash.slice(1);
   if(h.startsWith('join=')){joinFromHash(h.slice(5));return null}
   if(h.startsWith('add=')){addFromLink(h.slice(4));return null}
+  if(h.startsWith('open=')){openFromLink(h.slice(5));return null}
   if(h.startsWith('report=')){const ref=h.slice(7).replace(/[^A-Za-z0-9]/g,'');history.replaceState(null,'',location.pathname+'#/songs');setTimeout(()=>reportDialog('share',ref),50);return parseHash()}
   return h.replace(/^\//,'').replace(/\?.*$/,'').split('/').map(decodeURIComponent);
 }
@@ -729,6 +730,19 @@ async function joinFromHash(code){
   }
   if(!w){w={id:'t-'+id,name:'',team:{id,key}};WSL.push(w)}
   JUSTJOINED=w.id;CUR=w.id;saveWSL();await loadWS();renderHeader();render();sync();
+}
+/* a lineup link from Announce, opened on a phone that already joined the team: open it in the person's own Awitan,
+   with their own link's access (editor, worship team or small group). Several links of one team: the one with the most access
+   that can see the lineup. Not found (for example hidden from small groups): the read-only live page. */
+async function openFromLink(arg){
+  const [tid,setId,sid]=arg.split('.').map(x=>String(x||'').replace(/[^A-Za-z0-9_-]/g,''));
+  const rank={admin:0,team:1,group:2},cands=WSL.filter(w=>w.team&&w.team.id===tid).sort((a,b)=>(rank[a.team.role||'admin']??3)-(rank[b.team.role||'admin']??3));
+  const live=()=>location.replace('/songs/live/#'+sid);
+  if(!cands.length||!setId){if(sid)live();else{history.replaceState(null,'','#/sets');render()}return}
+  for(const w of cands){CUR=w.id;saveWSL();await loadWS();
+    let S=D.sets[setId];if(!S||S.deleted){try{await sync()}catch(e){}S=D.sets[setId]}
+    if(S&&!S.deleted){history.replaceState(null,'','#/set/'+setId);renderHeader();route=[];render();sync();return}}
+  if(sid)live();else{history.replaceState(null,'','#/sets');renderHeader();render()}
 }
 /* lists remember where you were: open a song (or lineup, or free song) and come back, and the list is at the same spot */
 const LISTOF={song:'songs',edit:'songs',set:'sets',play:'sets',lib:'library'},SCR={};let SCRBACK=0;
@@ -1325,7 +1339,7 @@ function annText(S,o,link){
   if(o.link&&link)L.push('',T('annOpen')+' '+link);
   return L.join('\n')}
 async function annLinkFor(S){const w=wsMeta();
-  if(w.team){try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:S.id}});sync();return SITE+'/songs/live/#'+r.sid}catch(e){return ''}}
+  if(w.team){try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:S.id}});sync();return SITE+'/songs/live/#'+r.sid+'~'+w.team.id+'~'+S.id}catch(e){return ''}}
   try{return SITE+'/songs/live/#d='+await b64url(JSON.stringify(setPayload(S)))}catch(e){return ''}}
 function annDialog(id,after){
   const S=D.sets[id];if(!S)return;
