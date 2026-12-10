@@ -13,7 +13,7 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 
 /* ---------------- language ---------------- */
 const TX={
-en:{crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',crewEdit:'Edit in Takda',
+en:{crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',crewEdit:'Edit in Takda',mineT:'My schedule',mineWho:'Are you on the worship schedule? Pick your name to see your dates.',minePick:'Pick your name',mineNot:'I am not on the schedule',mineNone:'No coming dates for you yet.',mineWeek:'This week',crewYou:r=>'You: '+r,mineChange:'Not you? Change',mineMore:n=>'and '+n+' more in Takda',
 songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
  sortTitle:'Title A–Z',azL:'Jump to a letter',sortArtist:'Artist',sortKey:'Key',sortNew:'Recently edited',noSongs:'No songs yet. Add one, or import PDFs or ChordPro files.',noMatch:'No songs match.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Back',edit:'Edit',transpose:'Key',capo:'Capo',size:'Text size',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics only',nums:'Numbers (1 4 5)',
@@ -105,7 +105,7 @@ dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer 
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
  publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
  shotT:'Screenshot or photo',shotP:'Choose a screenshot or a clear photo of a song with chords. You can also paste a screenshot into the box below.',many:'One file has many songs (one per page, or each song starts with a heading)'},
-tl:{crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',crewEdit:'Baguhin sa Takda',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
+tl:{crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',crewEdit:'Baguhin sa Takda',mineT:'Schedule ko',mineWho:'Kasama ka ba sa worship schedule? Piliin ang pangalan mo para makita ang mga petsa mo.',minePick:'Piliin ang pangalan mo',mineNot:'Wala ako sa schedule',mineNone:'Wala ka pang darating na petsa.',mineWeek:'Ngayong linggo',crewYou:r=>'Ikaw: '+r,mineChange:'Hindi ikaw? Palitan',mineMore:n=>'at '+n+' pa sa Takda',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
  sortTitle:'Title A–Z',azL:'Pumunta sa letra',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Bumalik',edit:'I-edit',transpose:'Key',capo:'Capo',size:'Laki ng letra',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics lang',nums:'Numbers (1 4 5)',
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa lineup',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
@@ -1121,11 +1121,13 @@ function viewSets(v){
   const row=s=>`<li><a href="#/set/${s.id}"><span class="t">${esc(s.name||T('setName'))}${showSec&&SETF==null?` <small class="secb">${esc(grpName(s.grp||''))}</small>`:''}${canSet(s)?'':' 🔒'}</span><span class="a">${s.date?esc(fmtDate(s.date)):''}${team&&s.cbyr?' · '+esc(s.cby?T('byShort',s.cby):T('byShortLink',s.cbyr==='group'?T('rsGroup',grpName(s.cbyg||'')):s.cbyr==='team'?T('rsTeam'):T('rsAdmin'))):''}</span><span class="k">${(s.items||[]).length}</span></a></li>`;
   const chip=(val,label)=>`<button class="tg" data-sec="${val==null?'*':esc(val)}" aria-pressed="${SETF===val}">${esc(label)}</button>`;
   v.innerHTML=`<div class="bar"><h2 class="vh">${T('sets')}${role==='group'?' · '+esc(grpName(MYGRP())):''}</h2><button class="btn" data-act="new">+ ${T('newSet')}</button></div>
+  ${mineHTML()}
   ${showSec?`<div class="row secrow">${chip(null,T('allSec'))}${chip('',T('secWorship'))}${groups.map(g=>chip(g.id,g.name||T('secGroup1'))).join('')}</div>`:''}
   ${sets.length>10?`<div class="filters">${perSelect('lper','perSets')}<span class="soft">${T('countSets',sets.length)}</span></div>`:''}
   <p class="trashlink">${(n=>n?`<a href="#/trash">🗑 ${T('trashT')} (${n})</a>`:'')(trashed().filter(x=>x[0]==='set').length)}</p>
   <ul class="list sets">${sets.length?(PG=pageSlice(sets,'perSets',LPAGE),LPAGE=PG.page,PG.items).map(row).join(''):`<li class="empty">${T('noSets')}</li>`}</ul>${sets.length?pagerHTML(PG):''}`;
   if($('#lper'))$('#lper').onchange=e=>{P.perSets=+e.target.value;saveP();LPAGE=0;viewSets(v)};
+  if($('#crewme'))$('#crewme').onchange=e=>{const x=e.target.value;if(!x)return;setCrewMe(x==='-'?'':x);viewSets(v)};
   v.onclick=e=>{const pb=e.target.closest('[data-pg]');if(pb){LPAGE+=+pb.dataset.pg;viewSets(v);window.scrollTo({top:0});return}
     const c=e.target.closest('[data-sec]');if(c){SETF=c.dataset.sec==='*'?null:c.dataset.sec;LPAGE=0;try{localStorage.setItem('songs-setf',c.dataset.sec)}catch(err){}viewSets(v);return}
     if(e.target.closest('[data-act=new]')){
@@ -1194,13 +1196,32 @@ function takdaLocal(){const out=[];try{
   const books=JSON.parse(localStorage.getItem('takda-books')||'null')||[{id:'main',name:''}];
   for(const b of books){const d=JSON.parse(localStorage.getItem(b.id==='main'?'freesched-v1':'takda-b-'+b.id)||'null');if(!d||!Array.isArray(d.scheds))continue;
     out.push({name:b.name||'Worship team',title:(d.set&&d.set.title)||'',scheds:d.scheds.map(s=>({name:s.name,cols:s.cols.map(c=>c.name),rows:s.rows.map(r=>({d:r.date,t:r.time||'',l:r.label||'',x:r.text?1:0,c:r.text?[]:s.cols.map(c=>((r.cells||{})[c.id]||[]).slice(0,c.n).filter(e=>e&&e.n).map(e=>e.n))}))}))})}}catch(e){}return out}
-function crewFor(date){if(!date)return{any:false,list:[]};const src=wsMeta().team?live(D.scheds||{}):takdaLocal();const list=[];
+const nrm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+const crewSrc=()=>wsMeta().team?live(D.scheds||{}):takdaLocal();
+function crewNames(){const m=new Map();for(const b of crewSrc())for(const s of b.scheds||[])for(const r of s.rows||[])for(const a of r.c||[])for(const n of a)if(n&&!m.has(nrm(n)))m.set(nrm(n),n);return[...m.values()].sort((a,b)=>a.localeCompare(b))}
+/* "This is me": the name this person picked on this device (shared with Takda's My schedules), or their Awitan name when it is on the schedule */
+function crewMe(){if(P.crewMe==='-')return '';const names=crewNames(),has=n=>n?names.find(x=>nrm(x)===nrm(n))||'':'';let tk='';try{tk=localStorage.getItem('freesched-me')||''}catch(e){}
+  return has(P.crewMe)||(!P.crewMe&&(has(P.myName)||has(tk)))||''}
+function setCrewMe(n){P.crewMe=n||'-';saveP();if(n)try{localStorage.setItem('freesched-me',n)}catch(e){}}
+function myCrew(me){const out=[],from=ymd(new Date());if(!me)return out;const k=nrm(me);
+  for(const b of crewSrc())for(const s of b.scheds||[])for(const r of s.rows||[]){if(r.x||!r.d||r.d<from)continue;const roles=(s.cols||[]).filter((c,i)=>(r.c&&r.c[i]||[]).some(n=>nrm(n)===k));if(roles.length)out.push({d:r.d,t:r.t||'',l:r.l||'',svc:s.name||'',book:b.name||'',roles})}
+  return out.sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t))}
+function mineHTML(){
+  if(!crewSrc().length)return '';const names=crewNames();if(!names.length)return '';const me=crewMe();
+  const pick=`<select id="crewme" aria-label="${esc(T('minePick'))}"><option value="">${esc(T('minePick'))}…</option>${names.map(n=>`<option${n===me?' selected':''}>${esc(n)}</option>`).join('')}<option value="-">${esc(T('mineNot'))}</option></select>`;
+  if(!me)return P.crewMe==='-'?'':`<div class="crew mine"><p style="margin:2px 0 8px">🎤 ${esc(T('mineWho'))}</p>${pick}</div>`;
+  const list=myCrew(me),wk=ymd(new Date(Date.now()+6*864e5)),sets=live(D.sets),many=new Set(list.map(x=>x.book)).size>1;
+  const li=x=>{const st=sets.find(s=>s.date===x.d&&(!s.grp||ROLE()==='group'));const lbl=`<b>${esc(fmtDate(x.d))}</b>${x.d<=wk?` <span class="wk">${esc(T('mineWeek'))}</span>`:''}<br><span class="soft">${esc([many?x.book:'',x.svc,x.t,x.l].filter(Boolean).join(' · '))}</span> — ${x.roles.map(esc).join(', ')}`;
+    return `<li>${st?`<a href="#/set/${st.id}">${lbl}</a>`:lbl}</li>`};
+  return `<details class="crew mine" open><summary>⭐ ${esc(T('mineT'))} · ${esc(me)}</summary>${list.length?`<ul class="minel">${list.slice(0,6).map(li).join('')}</ul>${list.length>6?`<p class="soft small">${esc(T('mineMore',list.length-6))}</p>`:''}`:`<p class="soft">${esc(T('mineNone'))}</p>`}<p class="soft small">${esc(T('mineChange'))} ${pick}</p></details>`}
+function crewFor(date){if(!date)return{any:false,list:[]};const src=crewSrc();const list=[];
   for(const b of src)for(const s of b.scheds||[])for(const r of s.rows||[])if(r.d===date)list.push({bid:b.id||'',book:b.name||'',svc:s.name||'',time:r.t||'',label:r.l||'',text:!!r.x,roles:(s.cols||[]).map((c,i)=>({role:c,names:(r.c&&r.c[i])||[]})).filter(x=>x.names.length)});
   return{any:src.length>0,list}}
 function crewHTML(date){const c=crewFor(date);if(!c.any)return '';
-  const many=new Set(c.list.map(x=>x.book)).size>1;
-  const body=c.list.length?c.list.map(x=>`<div class="crew1"><b>${esc([many?x.book:'',x.svc,x.time,x.text?'':x.label].filter(Boolean).join(' · '))}</b>${x.text?`<p class="soft">${esc(x.label)}</p>`:x.roles.length?`<dl>${x.roles.map(r=>`<dt>${esc(r.role)}</dt><dd>${r.names.map(esc).join(', ')}</dd>`).join('')}</dl>`:`<p class="soft">${T('crewEmpty')}</p>`}</div>`).join(''):`<p class="soft">${T('crewNone')}</p>`;
-  return `<details class="crew" id="crew"${P.crewOpen===false?'':' open'}><summary>🎤 ${T('crewT')}${c.list.length?'':' · '+T('crewNoneS')}</summary>${body}${crewEdit(c)}</details>`}
+  const many=new Set(c.list.map(x=>x.book)).size>1,me=nrm(crewMe()),nm=n=>me&&nrm(n)===me?`<mark class="me">${esc(n)}</mark>`:esc(n);
+  const mine=me?[...new Set(c.list.flatMap(x=>x.roles.filter(r=>r.names.some(n=>nrm(n)===me)).map(r=>r.role)))]:[];
+  const body=c.list.length?c.list.map(x=>`<div class="crew1"><b>${esc([many?x.book:'',x.svc,x.time,x.text?'':x.label].filter(Boolean).join(' · '))}</b>${x.text?`<p class="soft">${esc(x.label)}</p>`:x.roles.length?`<dl>${x.roles.map(r=>`<dt>${esc(r.role)}</dt><dd>${r.names.map(nm).join(', ')}</dd>`).join('')}</dl>`:`<p class="soft">${T('crewEmpty')}</p>`}</div>`).join(''):`<p class="soft">${T('crewNone')}</p>`;
+  return `<details class="crew" id="crew"${P.crewOpen===false?'':' open'}><summary>🎤 ${T('crewT')}${c.list.length?'':' · '+T('crewNoneS')}${mine.length?` · <span class="wk">⭐ ${esc(T('crewYou',mine.join(', ')))}</span>`:''}</summary>${body}${crewEdit(c)}</details>`}
 /* editors get a straight link to change this schedule in Takda; everyone else sees where it comes from */
 function crewEdit(c){const w=wsMeta(),bid=(c.list.find(x=>x.bid)||{}).bid;
   if(w.team&&ROLE()==='admin'&&bid)return `<p class="small"><a class="btn" href="/scheduler/#team=${encodeURIComponent(w.team.id)}&b=${encodeURIComponent(bid)}">✎ ${T('crewEdit')}</a></p>`;

@@ -67,6 +67,20 @@ with sync_playwright() as p:
     T.click('[data-v=sched]'); T.locator('.cell').first.click(); T.fill('#otherN', 'Ptr. Edwin Test'); T.click('#otherB'); T.wait_for_timeout(4500)
     Bp.evaluate("sync()"); Bp.wait_for_function("document.getElementById('crew')&&document.getElementById('crew').textContent.includes('Ptr. Edwin Test')", timeout=30000)
     ok('A change in Takda shows in the member lineup', 'Ptr. Edwin Test' in crew(Bp))
+    # ---- "This is me": a member picks their name once and sees their own dates
+    Bp.goto(B + '/songs/#/sets'); Bp.wait_for_selector('#crewme', timeout=15000)
+    ok('Lineups page asks which name is mine', 'Pick your name' in Bp.locator('.mine').inner_text())
+    myname = 'Ptr. Edwin Test'  # put in the first box of the first date above
+    Bp.select_option('#crewme', myname); Bp.wait_for_selector('details.mine .minel li', timeout=5000)
+    mt = Bp.locator('details.mine').inner_text()
+    ok('My schedule lists my coming dates and roles', myname in mt and s0['cols'][0]['name'] in mt, mt[:300])
+    ok('My schedule links to the lineup of that date', Bp.locator('details.mine a[href="#/set/%s"]' % sid).count() == 1)
+    Bp.goto(B + '/songs/#/set/' + sid); Bp.wait_for_selector('#crew mark.me', timeout=8000)
+    ok('My name is highlighted in the lineup', Bp.locator('#crew mark.me').first.inner_text() == myname)
+    ok('Lineup says what I do', 'You:' in Bp.locator('#crew summary').inner_text(), Bp.locator('#crew summary').inner_text())
+    ok('Same name is used in Takda My schedules', Bp.evaluate("localStorage.getItem('freesched-me')") == myname)
+    Bp.goto(B + '/songs/#/sets'); Bp.wait_for_selector('#crewme'); Bp.select_option('#crewme', '-'); Bp.wait_for_timeout(300)
+    ok('"I am not on the schedule" hides it', Bp.locator('.mine').count() == 0)
     # ---- small group link sees nothing
     cG = ctx(br, {'id': 'wG', 'name': 'BZ Church', 'team': {'id': team['id'], 'key': gkey, 'role': 'group', 'grp': 'youth1'}})
     G = page(cG, 'AwitanG'); lineup(G, r0['date']); G.wait_for_timeout(2500)
