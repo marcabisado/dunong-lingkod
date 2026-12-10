@@ -172,7 +172,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 #printArea{display:none}#printArea .tkd{font:1px/1px monospace;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0;letter-spacing:0;color:transparent;word-break:break-all;overflow-wrap:anywhere;margin:0;padding:0;height:auto;user-select:none}
 @media print{
   body>*:not(#printArea){display:none!important}
-  #printArea{display:block;color:#000;font:11pt/1.35 Outfit,system-ui,sans-serif}
+  #printArea{display:block;color:#000;font:11pt/1.35 Outfit,system-ui,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji'}
   #printArea h2{font-size:16pt;margin:0 0 2pt}#printArea h3{font-size:13pt;margin:12pt 0 4pt}
   #printArea p{margin:0 0 6pt;color:#444}
   #printArea table{border-collapse:collapse;width:100%;page-break-inside:auto}
@@ -295,7 +295,7 @@ dialog::backdrop{background:rgba(20,15,5,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER='1.23';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
+const VER='1.24';let KEY='freesched-v1';const MEKEY='freesched-me',BKEY='takda-books';
 const keyOf=id=>id==='main'?'freesched-v1':'takda-b-'+id;
 let BOOKS=[{id:'main',name:''}];try{const b=JSON.parse(localStorage.getItem(BKEY));if(Array.isArray(b)&&b.length)BOOKS=b}catch(e){}
 let BOOK='main';try{const b=localStorage.getItem(BKEY+'-cur');if(b&&BOOKS.some(x=>x.id===b))BOOK=b}catch(e){}
@@ -1613,7 +1613,7 @@ const TPL={
 const TPLN=['takda','blush','garden','plum','gold','pastel','classic','blue','christmas','minimal','dark'];
 const ST=()=>Object.assign({},TPL.takda,TPL[(D.set.style||{}).tpl]||{},D.set.style||{});
 const fontCss=f=>/\s/.test(f)?'"'+f+'"':f;
-const fontStack=f=>fontCss(f)+(['Lora','Merriweather','Playfair Display','Georgia','Times New Roman'].includes(f)?',Georgia,serif':',system-ui,Arial,sans-serif');
+const fontStack=f=>fontCss(f)+(['Lora','Merriweather','Playfair Display','Georgia','Times New Roman'].includes(f)?',Georgia,serif':',system-ui,Arial,sans-serif')+",'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji'";
 async function ensureFont(f){const g=FONTS.find(x=>x[0]===f);if(!g||!g[1])return;const id='gf-'+f.replace(/\W/g,'');
   if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f)+':ital,wght@0,400;0,700;1,400;1,700&display=swap';document.head.appendChild(l)}
   try{await Promise.race([Promise.all(['400 16px ','700 16px ','italic 400 16px '].map(w=>document.fonts.load(w+fontCss(f)))),new Promise(r=>setTimeout(r,4000))])}catch(e){}}

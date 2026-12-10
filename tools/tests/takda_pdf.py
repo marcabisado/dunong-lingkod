@@ -16,7 +16,7 @@ with sync_playwright() as p:
     P.goto(B + '/scheduler/'); P.wait_for_timeout(500); P.click('#smp2'); P.wait_for_timeout(400)
     # make it like a real one: a title, a text event, a second church, two names in one box
     P.evaluate("""(()=>{const D=Takda.data;D.set.title='Born in Zion Community Church - Main';const s=D.scheds[0];const rs=s.rows.filter(r=>!r.text);
-      rs[2].text=true;rs[2].label='Project L.O.V.E. (Let\\'s Open Venues for Everyone)';rs[2].time='5:00 PM';
+      rs[2].text=true;rs[2].label='💕 Project L.O.V.E. (Let\\'s Open Venues for Everyone) 💕';rs[2].time='5:00 PM';
       const c=s.cols[s.cols.length-1];c.n=2;rs[0].cells[c.id]=[{n:'Elaine B.',h:'h'},{n:'Ellaine J.',h:'h'}];Takda.save&&Takda.save()})()""")
     P.evaluate("localStorage.setItem(Takda.key||'freesched-v1',JSON.stringify(Takda.data))") if P.evaluate("!!Takda.key") else None
     P.reload(); P.wait_for_timeout(500)
