@@ -980,6 +980,715 @@ dict(
  rel=[('/guides/sermon-slides-powerpoint/','Paano gumawa ng sermon slides sa PowerPoint nang libre'),('/guides/church-tv-lyrics/','Paano maglagay ng lyrics sa TV ng church (HDMI, Extend, full screen)')]),
  img2='present-sermon-slides-clicker-stage')
 
+# ============================== THE REST ==============================
+guide('awitan', 'simple-full-mode-settings', 'simple-full-mode-settings', dict(
+ title='Simple and Full Mode, Theme, Font and Language in Awitan · How-To',
+ desc='Switch Awitan between Simple mode (fewer buttons) and Full mode (every tool), and choose the language, light or dark theme and the font of the songs.',
+ h1='How to switch Simple and Full mode, and change the theme and font',
+ lead='Simple mode keeps only the buttons most people need. Full mode shows every tool. Both have the same songs.',
+ cap='The ⋯ menu at the top right: Switch to Full mode, Settings, backup and sharing.',
+ cap2='Settings: mode, language, theme and the font of the songs.',
+ steps=[f'Tap {U("⋯")} at the top right.',
+        f'Tap {U("Switch to Full mode")}. The song ⋯ menu now also has {U("Duplicate")}, {U("Download ChordPro")} and {U("Copy chord chart")}. To go back, tap {U("Switch to Simple mode")}.',
+        f'For more choices, tap {U("Settings")} in the same menu.',
+        f'Choose the {U("Mode")}, the {U("Language")} (English or Tagalog), the {U("Theme")} ({U("Same as device")}, {U("Light")} or {U("Dark")}) and the {U("Font")} of the songs.'],
+ after='''<ul><li><b>Settings stay on this phone.</b> Each member chooses their own; it does not change anything for the team.</li>
+<li><b>For older eyes</b> or a dim stage, try the font Source Sans (clean, very easy to read) and the Dark theme.</li>
+<li>Oswald (narrow) fits more words on a line, which helps on small phones.</li></ul>''',
+ faq=[('Does Simple mode hide any songs?','No. Simple and Full mode show the same songs and lineups. Simple mode only hides the tools most people do not use.'),
+      ('Will my settings change the church TV?','No. The look of the TV is set in Awitan Presenter, under 🎨 Look.')],
+ rel=[('/guides/en/duplicate-song-copy-lyrics-chordpro/','How to duplicate a song, copy the lyrics or download ChordPro'),('/guides/en/church-tv-look-and-logo/','How to change the look of the TV')]),
+dict(
+ title='Simple at Full Mode, Theme, Font at Wika sa Awitan · How-To',
+ desc='Ilipat ang Awitan sa Simple mode (kaunting buttons) o Full mode (lahat ng tools), at piliin ang wika, maliwanag o madilim na theme at ang font ng songs.',
+ h1='Paano lumipat sa Simple at Full mode, at palitan ang theme at font',
+ lead='Sa Simple mode, nandoon lang ang buttons na kailangan ng karamihan. Sa Full mode, nandoon ang lahat ng tools. Pareho ang songs ng dalawa.',
+ cap='Ang ⋯ menu sa kanang itaas: Lumipat sa Full mode, Settings, backup at pag-share.',
+ cap2='Settings: mode, wika, theme at font ng songs.',
+ steps=[f'I-tap ang {U("⋯")} sa kanang itaas.',
+        f'I-tap ang {U("Lumipat sa Full mode")}. Madadagdagan ang song ⋯ menu ng {U("Gumawa ng kopya")}, {U("I-download bilang ChordPro")} at {U("Kopyahin ang chord chart")}. Para bumalik, i-tap ang {U("Lumipat sa Simple mode")}.',
+        f'Para sa iba pang pagpipilian, i-tap ang {U("Settings")} sa parehong menu.',
+        f'Piliin ang {U("Mode")}, ang {U("Wika")} (English o Tagalog), ang {U("Theme")} ({U("Kapareho ng device")}, {U("Maliwanag")} o {U("Madilim")}) at ang {U("Font")} ng songs.'],
+ after='''<ul><li><b>Nasa phone na ito lang ang settings.</b> Kanya-kanyang pili ang bawat member; walang nababago para sa team.</li>
+<li><b>Para sa may edad na</b> o madilim na stage, subukan ang font na Source Sans (clean, very easy to read) at ang Madilim na theme.</li>
+<li>Mas maraming salita sa isang line ang kasya sa Oswald (narrow), kaya bagay ito sa maliliit na phone.</li></ul>''',
+ faq=[('May itinatago bang songs ang Simple mode?','Wala. Pareho ang songs at lineups sa Simple at Full mode. Itinatago lang ng Simple mode ang tools na hindi ginagamit ng karamihan.'),
+      ('Mababago ba ng settings ko ang TV ng church?','Hindi. Sa Awitan Presenter itinatakda ang itsura ng TV, sa 🎨 Itsura.')],
+ rel=[('/guides/duplicate-song-copy-lyrics-chordpro/','Paano gumawa ng kopya ng song, kopyahin ang lyrics o i-download ang ChordPro'),('/guides/church-tv-look-and-logo/','Paano baguhin ang itsura ng TV')]),
+ img2='simple-full-mode-settings-settings')
+
+guide('awitan', 'song-order-sections', 'song-order-sections', dict(
+ title='How to Set the Song Order (Verse, Chorus, Bridge) in Awitan · How-To',
+ desc='Choose which parts of a song are sung and in what order, like V1 C V2 C B C, without retyping the song. Skip a verse or repeat the chorus.',
+ h1='How to set the song order: skip a verse or repeat the chorus',
+ lead='Tell Awitan the order your team sings the song in. The song is not retyped, and everyone sees the same order.',
+ cap='Order (optional): tap the parts in the order they are sung.',
+ steps=[f'Open the song and tap {U("Edit")}.',
+        f'Open {U("More details (capo, tempo, tags, song order, CCLI)")}.',
+        f'Under {U("Order (optional)")}, tap the parts in the order you sing them: for example {U("V1")}, {U("V3")}, {U("V4")} to skip verse 2. Tap {U("C")} again to repeat the chorus; {U("Cx2")} sings it twice.',
+        f'Tap {U("Save")}. The song now shows only those parts, in that order, on every phone of the team.'],
+ after='''<ul><li><b>Leave the order empty</b> to show the song as written.</li>
+<li>The parts come from the part names in the song (Verse 1, Chorus, Bridge). If a part is missing from the buttons, give it a name on its own line in the song.</li>
+<li>Awitan Presenter follows the same order on the church TV.</li></ul>''',
+ faq=[('Can I use a different order for one Sunday only?','The order is saved with the song. For a one-time change, change it before the service and clear it afterwards.'),
+      ('Do I need to type the chorus again to repeat it?','No. Type it once in the song, then tap C in the order as many times as it is sung.')],
+ rel=[('/guides/en/add-song-with-chords/','How to add a song with chords'),('/guides/en/start-worship-singers-musicians/','How to start worship for singers and musicians')]),
+dict(
+ title='Paano Itakda ang Ayos ng Song (Verse, Chorus, Bridge) sa Awitan · How-To',
+ desc='Piliin kung aling bahagi ng song ang kakantahin at sa anong ayos, gaya ng V1 C V2 C B C, nang hindi tina-type ulit ang song. Laktawan ang verse o ulitin ang chorus.',
+ h1='Paano itakda ang ayos ng song: laktawan ang verse o ulitin ang chorus',
+ lead='Sabihin sa Awitan kung paano kinakanta ng team ang song. Hindi na kailangang i-type ulit, at pareho ang ayos na nakikita ng lahat.',
+ cap='Ayos ng song (optional): i-tap ang bahagi ayon sa pagkakakanta.',
+ steps=[f'Buksan ang song at i-tap ang {U("I-edit")}.',
+        f'Buksan ang {U("Iba pang detalye (capo, tempo, tags, ayos ng song, CCLI)")}.',
+        f'Sa {U("Ayos ng song (optional)")}, i-tap ang bahagi ayon sa pagkakakanta: halimbawa {U("V1")}, {U("V3")}, {U("V4")} para laktawan ang verse 2. I-tap ulit ang {U("C")} para ulitin ang chorus; dalawang beses kinakanta ang {U("Cx2")}.',
+        f'I-tap ang {U("I-save")}. Ipapakita na ng song ang bahaging iyon lang, sa ayos na iyon, sa bawat phone ng team.'],
+ after='''<ul><li><b>Iwanang blangko ang ayos</b> para ipakita ang song kung paano ito isinulat.</li>
+<li>Galing ang bahagi sa pangalan ng bahagi sa song (Verse 1, Chorus, Bridge). Kung wala sa buttons ang isang bahagi, lagyan ito ng pangalan sa sariling linya sa song.</li>
+<li>Sinusunod din ng Awitan Presenter ang parehong ayos sa TV ng church.</li></ul>''',
+ faq=[('Puwede bang ibang ayos para sa isang Linggo lang?','Naka-save ang ayos kasama ng song. Para sa isang beses lang, palitan ito bago ang service at burahin pagkatapos.'),
+      ('Kailangan bang i-type ulit ang chorus para ulitin?','Hindi. I-type ito nang minsan sa song, tapos i-tap ang C sa ayos nang kung ilang beses ito kinakanta.')],
+ rel=[('/guides/add-song-with-chords/','Paano magdagdag ng song na may chords'),('/guides/start-worship-singers-musicians/','Paano simulan ang worship para sa singers at musicians')]))
+
+guide('awitan', 'share-song-link', 'share-song-link', dict(
+ title='How to Share One Song as a Link from Awitan · How-To',
+ desc='Send one song with its chords to a musician, another church or a group chat. They open it in the browser and can add it to their own Awitan.',
+ h1='How to share one song as a link',
+ lead='Send a single song, with its chords, to anyone. They open the link and can add the song to their own Awitan.',
+ cap='Share this song: copy the link, share it, open it or show a QR code.',
+ steps=[f'Open the song and tap {U("⋯")} at the top.',
+        f'Tap {U("🔗 Share this song")}.',
+        f'Tap {U("Copy")} and paste the link in Messenger or Viber, or tap {U("Share")}. {U("QR code")} shows a code to scan from your phone.',
+        'The person who opens the link sees the song with its chords and can tap to add it to their own Awitan.'],
+ after='''<ul><li><b>The link stays the same.</b> If you fix the song later, the people with the link see the fix.</li>
+<li>They can only view it. To change your song, someone needs your team link.</li>
+<li>To send a whole lineup instead, see <a href="/guides/en/send-lineup-to-group-chat/">how to send the lineup to the group chat</a>.</li></ul>''',
+ faq=[('Does the other person need Awitan?','No. The link opens in any browser. They need Awitan only if they want to keep the song.'),
+      ('Can I share a copyrighted song?','Your church decides what to share and is responsible for having the right to share it. See the <a href="/songs/terms/">Terms of Use</a>.')],
+ rel=[('/guides/en/send-lineup-to-group-chat/','How to send the lineup to the group chat'),('/guides/en/share-songs-another-church/','How to share all your songs with another church')]),
+dict(
+ title='Paano I-share ang Isang Song bilang Link mula sa Awitan · How-To',
+ desc='Ipadala ang isang song na may chords sa musician, ibang church o group chat. Bubuksan nila ito sa browser at puwede nilang idagdag sa sarili nilang Awitan.',
+ h1='Paano i-share ang isang song bilang link',
+ lead='Ipadala ang isang song, kasama ang chords, kahit kanino. Bubuksan nila ang link at puwede nilang idagdag ang song sa sarili nilang Awitan.',
+ cap='I-share ang song: kopyahin ang link, i-share, buksan o ipakita ang QR code.',
+ steps=[f'Buksan ang song at i-tap ang {U("⋯")} sa itaas.',
+        f'I-tap ang {U("🔗 I-share ang song")}.',
+        f'I-tap ang {U("Kopyahin")} at i-paste ang link sa Messenger o Viber, o i-tap ang {U("I-share")}. Nagpapakita ang {U("QR code")} ng code na puwedeng i-scan mula sa phone mo.',
+        'Makikita ng magbubukas ng link ang song na may chords at puwede niya itong idagdag sa sarili niyang Awitan.'],
+ after='''<ul><li><b>Hindi nagbabago ang link.</b> Kapag inayos mo ang song, makikita ng may link ang ayos.</li>
+<li>Pagtingin lang ang puwede nila. Para mabago ang song ninyo, kailangan ng team link.</li>
+<li>Para buong lineup ang ipadala, tingnan ang <a href="/guides/send-lineup-to-group-chat/">paano ipadala ang lineup sa group chat</a>.</li></ul>''',
+ faq=[('Kailangan ba ng Awitan ang tatanggap?','Hindi. Bubukas ang link sa kahit anong browser. Kailangan lang nila ng Awitan kung gusto nilang itago ang song.'),
+      ('Puwede bang i-share ang song na may copyright?','Ang church ninyo ang nagpapasya kung ano ang ishe-share, at responsable kayo na may karapatan kayong i-share ito. Tingnan ang <a href="/songs/terms/">Terms of Use</a>.')],
+ rel=[('/guides/send-lineup-to-group-chat/','Paano ipadala ang lineup sa group chat'),('/guides/share-songs-another-church/','Paano i-share ang lahat ng songs sa ibang church')]))
+
+guide('awitan', 'share-songs-another-church', 'share-songs-another-church', dict(
+ title='How to Share All Your Songs with Another Church · Awitan',
+ desc='Help a sister church or outreach get started: download one file with all your songs (no lineups, no team link) and send it. They choose which songs to add.',
+ h1='How to share all your songs with another church',
+ lead='Give a sister church or outreach your songs in one file. They choose which ones to add, and nothing of your team goes with it.',
+ cap='Share our songs with another church: download one file to send.',
+ steps=[f'Tap {U("⋯")} at the top right, then {U("Share our songs with another church")}.',
+        f'Tap {U("Download songs for another church (.json)")}. (Or {U("Download as Excel (.xlsx)")} if they keep songs in a spreadsheet.)',
+        'Send the file to the other church by Messenger or email.',
+        f'On their side: open Awitan, tap {U("From files")} and choose the file. Songs they already have start unticked. They pick the ones they want and tap {U("Add songs")}.'],
+ after='''<ul><li><b>Only songs go in the file:</b> no lineups and no team link. The other church cannot change your songs.</li>
+<li>The songs become their own copies. Changes on either side do not reach the other.</li>
+<li>Only share songs your church has the right to share.</li></ul>''',
+ faq=[('Is this the same as a backup?','No. A backup has everything, lineups included, to restore your own team. This file has only the songs, for someone else.'),
+      ('Can they also use our team instead?','Yes, if you want to share one library. Send them the worship team link. See <a href="/guides/en/awitan-team-links/">Team links</a>.')],
+ rel=[('/guides/en/backup-restore-songs/','How to back up and restore your songs'),('/guides/en/share-song-link/','How to share one song as a link')]),
+dict(
+ title='Paano I-share ang Lahat ng Songs sa Ibang Church · Awitan',
+ desc='Tulungang makapagsimula ang kapatid na church o outreach: i-download ang isang file na may lahat ng songs (walang lineups at walang team link) at ipadala. Sila ang pipili kung alin ang idadagdag.',
+ h1='Paano i-share ang lahat ng songs ninyo sa ibang church',
+ lead='Ibigay sa kapatid na church o outreach ang songs ninyo sa iisang file. Sila ang pipili kung alin ang idadagdag, at walang kasamang bahagi ng team ninyo.',
+ cap='I-share ang songs namin sa ibang church: mag-download ng isang file na ipapadala.',
+ steps=[f'I-tap ang {U("⋯")} sa kanang itaas, tapos {U("I-share ang songs namin sa ibang church")}.',
+        f'I-tap ang {U("I-download ang songs para sa ibang church (.json)")}. (O {U("I-download bilang Excel (.xlsx)")} kung spreadsheet ang gamit nila.)',
+        'Ipadala ang file sa ibang church sa Messenger o email.',
+        f'Sa kanila: buksan ang Awitan, i-tap ang {U("Mula sa file")} at piliin ang file. Naka-untick na ang songs na mayroon na sila. Pipiliin nila ang gusto at i-tap ang {U("Idagdag ang songs")}.'],
+ after='''<ul><li><b>Songs lang ang nasa file:</b> walang lineups at walang team link. Hindi mababago ng ibang church ang songs ninyo.</li>
+<li>Magiging sarili nilang kopya ang songs. Hindi umaabot sa kabila ang pagbabago sa magkabilang panig.</li>
+<li>I-share lang ang songs na may karapatan ang church ninyo na i-share.</li></ul>''',
+ faq=[('Pareho ba ito ng backup?','Hindi. Nasa backup ang lahat, kasama ang lineups, para maibalik ang sarili ninyong team. Songs lang ang nasa file na ito, para sa iba.'),
+      ('Puwede bang gamitin na lang nila ang team namin?','Oo, kung gusto ninyong iisang library lang. Ipadala ang worship team link. Tingnan ang <a href="/guides/awitan-team-links/">Team links</a>.')],
+ rel=[('/guides/backup-restore-songs/','Paano mag-backup at mag-restore ng songs'),('/guides/share-song-link/','Paano i-share ang isang song bilang link')]))
+
+guide('awitan', 'awitan-song-sheet-google-sheets', 'awitan-song-sheet-google-sheets', dict(
+ title='How to Get the Awitan Library as a Google Sheet · How-To',
+ desc='Get your own copy of the Awitan Library in Google Sheets, with a tab for your church’s songs, or download the free songs as a spreadsheet (.csv).',
+ h1='How to get the Awitan Library as a Google Sheet',
+ lead='Keep a list of the free songs, plus your church’s own songs, in Google Sheets.',
+ cap='Free songs: Get the Google Sheet makes your own copy.',
+ steps=[f'Open Awitan and tap {U("Free songs")}.',
+        f'Tap {U("Get the Google Sheet")}. Google asks to make a copy; tap {U("Make a copy")}. The copy is yours, in your own Google Drive.',
+        'The sheet has the library songs and a tab for your church’s songs. New library songs are filled in by themselves.',
+        f'Prefer a file? Tap {U("Download as spreadsheet (.csv)")} instead and open it in Excel or Google Sheets.'],
+ after='''<ul><li><b>Songs typed in the sheet can come back into Awitan.</b> Share the sheet as “Anyone with the link”, then in Awitan tap From files › More ways to add songs, paste the link and tap Import. Songs already in your library can be updated from the sheet.</li>
+<li>To save your own songs and lineups as a spreadsheet, use ⋯ › Save a copy (backup) › Download as Excel / Google Sheets (.xlsx).</li></ul>''',
+ faq=[('Do I need a Google account?','Yes, for Get the Google Sheet. The .csv download works without one.'),
+      ('Will my copy change if I edit it?','Your copy is yours to edit. New library songs are still filled in, in their own tab.')],
+ rel=[('/guides/en/free-hymns-with-chords/','How to add free hymns with chords'),('/guides/en/import-songs-pdf-word/','How to import songs from PDF, Word or Google Docs')]),
+dict(
+ title='Paano Kunin ang Awitan Library bilang Google Sheet · How-To',
+ desc='Kumuha ng sariling kopya ng Awitan Library sa Google Sheets, may tab para sa songs ng church ninyo, o i-download ang free songs bilang spreadsheet (.csv).',
+ h1='Paano kunin ang Awitan Library bilang Google Sheet',
+ lead='Magtago ng listahan ng free songs, pati ng sariling songs ng church, sa Google Sheets.',
+ cap='Free songs: gumagawa ng sariling kopya ang Kunin ang Google Sheet.',
+ steps=[f'Buksan ang Awitan at i-tap ang {U("Free songs")}.',
+        f'I-tap ang {U("Kunin ang Google Sheet")}. Magtatanong ang Google kung gagawa ng kopya; i-tap ang {U("Make a copy")}. Sa iyo ang kopya, nasa sarili mong Google Drive.',
+        'Nasa sheet ang library songs at may tab para sa songs ng church ninyo. Kusa itong nadadagdagan ng bagong library songs.',
+        f'Mas gusto ang file? I-tap na lang ang {U("I-download bilang spreadsheet (.csv)")} at buksan ito sa Excel o Google Sheets.'],
+ after='''<ul><li><b>Puwedeng ibalik sa Awitan ang songs na tinype sa sheet.</b> I-share ang sheet bilang “Anyone with the link”, tapos sa Awitan i-tap ang Mula sa file › Iba pang paraan, i-paste ang link at i-tap ang I-import. Puwedeng i-update mula sa sheet ang songs na nasa library na.</li>
+<li>Para i-save ang sarili ninyong songs at lineups bilang spreadsheet, gamitin ang ⋯ › Mag-save ng kopya (backup) › I-download bilang Excel / Google Sheets (.xlsx).</li></ul>''',
+ faq=[('Kailangan ba ng Google account?','Oo, para sa Kunin ang Google Sheet. Gumagana ang .csv download kahit wala.'),
+      ('Magbabago ba ang kopya ko kapag in-edit ko?','Sa iyo ang kopya, kaya puwede mo itong baguhin. Patuloy pa ring nadadagdagan ang bagong library songs, sa sarili nilang tab.')],
+ rel=[('/guides/free-hymns-with-chords/','Paano magdagdag ng libreng hymns na may chords'),('/guides/import-songs-pdf-word/','Paano mag-import ng songs mula sa PDF, Word o Google Docs')]))
+
+guide('awitan', 'report-problem-song', 'report-problem-song', dict(
+ title='How to Report a Wrong Chord or a Problem with a Free Song · Awitan',
+ desc='Found a wrong chord or word in a free song of the Awitan Library, or own the copyright of a song? Report it from the song page.',
+ h1='How to report a problem with a free song',
+ lead='Tell us about a wrong word or chord in the Awitan Library, or ask for a song to be taken down.',
+ cap='Report a problem: choose a reason, say what is wrong and send.',
+ steps=[f'Tap {U("Free songs")} and open the song.',
+        f'Scroll down and tap {U("⚑ Report a problem")}.',
+        f'Choose the {U("Reason")}: {U("Wrong lyrics or chords")}, {U("I own the copyright and want it removed")}, or {U("Something else")}.',
+        f'Under {U("Details")}, say where the problem is, for example “Verse 2, line 3: a chord is on the wrong word”. Add {U("Your email or phone (optional, so we can reply)")}.',
+        f'Tap {U("Send report")}.'],
+ after='''<ul><li>Reports are for the free songs in the Awitan Library. Your church’s own songs you can fix yourself: open the song and tap Edit.</li>
+<li>A copy of a library song already added to your songs does not change by itself. Fix it in your copy too.</li></ul>''',
+ faq=[('Will I get a reply?','Only if you leave an email or phone number. It is optional.'),
+      ('How do copyright owners ask for removal?','Choose “I own the copyright and want it removed” and say which song and how to reach you.')],
+ rel=[('/guides/en/free-hymns-with-chords/','How to add free hymns with chords'),('/guides/en/awitan-faq/','Awitan FAQ')]),
+dict(
+ title='Paano Mag-report ng Maling Chord o Problema sa Free Song · Awitan',
+ desc='May nakitang maling chord o salita sa free song ng Awitan Library, o ikaw ang may copyright ng song? I-report ito mula sa page ng song.',
+ h1='Paano mag-report ng problema sa free song',
+ lead='Sabihin sa amin ang maling salita o chord sa Awitan Library, o hilinging ipatanggal ang song.',
+ cap='Mag-report ng problema: pumili ng dahilan, sabihin kung ano ang mali at ipadala.',
+ steps=[f'I-tap ang {U("Free songs")} at buksan ang song.',
+        f'Mag-scroll pababa at i-tap ang {U("⚑ Mag-report ng problema")}.',
+        f'Piliin ang {U("Dahilan")}: {U("Mali ang lyrics o chords")}, {U("Ako ang may copyright at gusto kong ipatanggal ito")}, o {U("Iba pa")}.',
+        f'Sa {U("Detalye")}, sabihin kung saan ang problema, halimbawa “Verse 2, line 3: mali ang puwesto ng isang chord”. Ilagay ang {U("Email o phone mo (optional, para makasagot kami)")}.',
+        f'I-tap ang {U("Ipadala ang report")}.'],
+ after='''<ul><li>Para sa free songs ng Awitan Library ang reports. Ang sariling songs ng church ninyo, kayo na ang makakaayos: buksan ang song at i-tap ang I-edit.</li>
+<li>Hindi kusang nagbabago ang kopya ng library song na naidagdag na sa songs ninyo. Ayusin din ito sa kopya ninyo.</li></ul>''',
+ faq=[('Sasagutin ba ako?','Kung mag-iiwan ka lang ng email o phone number. Optional ito.'),
+      ('Paano hihilingin ng may copyright na ipatanggal ang song?','Piliin ang “Ako ang may copyright at gusto kong ipatanggal ito” at sabihin kung aling song at paano kayo makokontak.')],
+ rel=[('/guides/free-hymns-with-chords/','Paano magdagdag ng libreng hymns na may chords'),('/guides/awitan-faq/','Awitan FAQ')]))
+
+guide('awitan', 'search-filter-sort-songs', 'search-filter-sort-songs', dict(
+ title='How to Search, Filter and Sort Songs by Key, Artist or Tag · Awitan',
+ desc='Find a song fast: search by title, artist or a line of the lyrics, filter by key, artist or tag, and sort by title, artist, key or recently edited.',
+ h1='How to search, filter and sort your songs',
+ lead='Find a song even if you only remember one line of it.',
+ cap='The Songs list: search, filters by key, artist and tag, and sort.',
+ steps=[f'Tap {U("Songs")}.',
+        f'Type in {U("Search songs, artists, lyrics")}. It finds a song by its title, its artist or any words in the lyrics.',
+        f'To narrow the list, choose a key in {U("All keys")}, an artist in {U("All artists")} or a tag in {U("All tags")}.',
+        f'To change the order, choose {U("Title A–Z")}, {U("Artist")}, {U("Key")} or {U("Recently edited")}.'],
+ after='''<ul><li><b>Tags</b> are your own labels, like “praise”, “communion” or “Tagalog”. Add them under More details when editing a song.</li>
+<li>With Title A–Z, use Jump to a letter in a long list.</li>
+<li>Free songs has its own search and filters, including language.</li></ul>''',
+ faq=[('Does search need the internet?','No. Search works on the songs saved on the phone, even offline.'),
+      ('Why does a song show up that does not have the word in its title?','Search also looks in the lyrics, so a song with that word in a verse shows up too.')],
+ rel=[('/guides/en/make-worship-lineup/','How to make a worship lineup'),('/guides/en/add-song-with-chords/','How to add a song with chords')]),
+dict(
+ title='Paano Maghanap, Mag-filter at Mag-sort ng Songs ayon sa Key, Artist o Tag · Awitan',
+ desc='Hanapin agad ang song: maghanap ayon sa title, artist o isang linya ng lyrics, mag-filter ayon sa key, artist o tag, at mag-sort ayon sa title, artist, key o huling binago.',
+ h1='Paano maghanap, mag-filter at mag-sort ng songs',
+ lead='Mahanap ang song kahit isang linya lang nito ang naaalala mo.',
+ cap='Ang listahan ng Songs: search, filters ayon sa key, artist at tag, at sort.',
+ steps=[f'I-tap ang {U("Songs")}.',
+        f'Mag-type sa {U("Hanapin ang song, artist, lyrics")}. Hahanapin nito ang song ayon sa title, artist o kahit anong salita sa lyrics.',
+        f'Para paliitin ang listahan, pumili ng key sa {U("Lahat ng key")}, artist sa {U("Lahat ng artist")} o tag sa {U("Lahat ng tag")}.',
+        f'Para palitan ang ayos, piliin ang {U("Title A–Z")}, {U("Artist")}, {U("Key")} o {U("Huling binago")}.'],
+ after='''<ul><li><b>Ang tags</b> ay sarili ninyong label, gaya ng “praise”, “communion” o “Tagalog”. Idagdag ito sa Iba pang detalye habang ine-edit ang song.</li>
+<li>Kapag Title A–Z, gamitin ang Pumunta sa letra sa mahabang listahan.</li>
+<li>May sariling search at filters ang Free songs, kasama ang wika.</li></ul>''',
+ faq=[('Kailangan ba ng internet sa search?','Hindi. Gumagana ang search sa songs na naka-save sa phone, kahit offline.'),
+      ('Bakit may lumalabas na song na wala ang salita sa title?','Naghahanap din ang search sa lyrics, kaya lalabas din ang song na may salitang iyon sa verse.')],
+ rel=[('/guides/make-worship-lineup/','Paano gumawa ng worship lineup'),('/guides/add-song-with-chords/','Paano magdagdag ng song na may chords')]))
+
+guide('awitan', 'duplicate-song-copy-lyrics-chordpro', 'duplicate-song-copy-lyrics-chordpro', dict(
+ title='How to Duplicate a Song, Copy the Lyrics or Download ChordPro · Awitan',
+ desc='Make a copy of a song for another arrangement, copy only the words for a slide or bulletin, copy the chord chart, or download the song as a ChordPro file.',
+ h1='How to duplicate a song, copy the lyrics or download ChordPro',
+ lead='Make a second arrangement of a song, or take its words or chords somewhere else.',
+ cap='The song ⋯ menu in Full mode: Copy lyrics, Copy chord chart, Download ChordPro, Duplicate.',
+ steps=[f'Switch to Full mode: {U("⋯")} at the top right › {U("Switch to Full mode")}. (Copy lyrics works in Simple mode too.)',
+        f'Open the song and tap {U("⋯")}.',
+        f'{U("Copy lyrics")} copies the words only, without chords, ready to paste in a bulletin, slide or chat. {U("Copy chord chart")} copies the words with the chords above them.',
+        f'{U("Download ChordPro")} saves a .cho file for SongBook Pro, OnSong and other chord apps.',
+        f'{U("Duplicate")} makes a copy of the song and opens it in the editor. Change the title (for example “Amazing Grace (acoustic)”), the key or the order, then tap {U("Save")}.'],
+ after='''<ul><li>A duplicate is a separate song. Changes to one do not change the other.</li>
+<li>To send a song to a person instead of a file, use <a href="/guides/en/share-song-link/">Share this song</a>.</li>
+<li>To download every song as ChordPro at once, use ⋯ › Save a copy (backup) › Download all as ChordPro (.zip).</li></ul>''',
+ faq=[('Why don’t I see Duplicate or ChordPro?','They are in Full mode only. Switch from the ⋯ menu at the top right.'),
+      ('When should I duplicate instead of changing the key?','Changing the key with ♭ ♯ is enough for most Sundays. Duplicate when the arrangement itself is different, like other chords or another order.')],
+ rel=[('/guides/en/simple-full-mode-settings/','How to switch Simple and Full mode'),('/guides/en/print-song-sheet-pdf/','How to print a song sheet or save it as PDF')]),
+dict(
+ title='Paano Gumawa ng Kopya ng Song, Kopyahin ang Lyrics o I-download ang ChordPro · Awitan',
+ desc='Gumawa ng kopya ng song para sa ibang areglo, kopyahin ang salita lang para sa slide o bulletin, kopyahin ang chord chart, o i-download ang song bilang ChordPro file.',
+ h1='Paano gumawa ng kopya ng song, kopyahin ang lyrics o i-download ang ChordPro',
+ lead='Gumawa ng pangalawang areglo ng song, o dalhin ang salita o chords nito sa ibang lugar.',
+ cap='Ang song ⋯ menu sa Full mode: Kopyahin ang lyrics, Kopyahin ang chord chart, I-download bilang ChordPro, Gumawa ng kopya.',
+ steps=[f'Lumipat sa Full mode: {U("⋯")} sa kanang itaas › {U("Lumipat sa Full mode")}. (Gumagana rin sa Simple mode ang Kopyahin ang lyrics.)',
+        f'Buksan ang song at i-tap ang {U("⋯")}.',
+        f'Kinokopya ng {U("Kopyahin ang lyrics")} ang salita lang, walang chords, handang i-paste sa bulletin, slide o chat. Kinokopya ng {U("Kopyahin ang chord chart")} ang salita kasama ang chords sa itaas nito.',
+        f'Nagse-save ang {U("I-download bilang ChordPro")} ng .cho file para sa SongBook Pro, OnSong at ibang chord apps.',
+        f'Gumagawa ang {U("Gumawa ng kopya")} ng kopya ng song at binubuksan ito sa editor. Palitan ang title (halimbawa “Amazing Grace (acoustic)”), ang key o ang ayos, tapos i-tap ang {U("I-save")}.'],
+ after='''<ul><li>Hiwalay na song ang kopya. Hindi nagbabago ang isa kapag binago ang isa pa.</li>
+<li>Para ipadala ang song sa tao sa halip na file, gamitin ang <a href="/guides/share-song-link/">I-share ang song</a>.</li>
+<li>Para i-download ang lahat ng songs bilang ChordPro nang sabay, gamitin ang ⋯ › Mag-save ng kopya (backup) › I-download lahat bilang ChordPro (.zip).</li></ul>''',
+ faq=[('Bakit hindi ko makita ang Gumawa ng kopya o ChordPro?','Nasa Full mode lang ang mga ito. Lumipat mula sa ⋯ menu sa kanang itaas.'),
+      ('Kailan dapat gumawa ng kopya sa halip na palitan ang key?','Sapat na ang pagpalit ng key gamit ang ♭ ♯ sa karamihan ng Linggo. Gumawa ng kopya kapag iba mismo ang areglo, gaya ng ibang chords o ibang ayos.')],
+ rel=[('/guides/simple-full-mode-settings/','Paano lumipat sa Simple at Full mode'),('/guides/print-song-sheet-pdf/','Paano mag-print ng song sheet o i-save bilang PDF')]))
+
+guide('awitan', 'editor-link-card-your-name', 'editor-link-card-your-name', dict(
+ title='How to Save the Editor Link Card and Put Your Name on Changes · Awitan',
+ desc='Keep the editor link safe by saving it as a picture card, and set your name so the team sees who last changed a song or lineup.',
+ h1='How to save the editor link card and put your name on changes',
+ lead='Two small things every leader should do once: keep the editor link safe, and let the team see who changed what.',
+ cap='The Team page: your name on changes, and the editor link.',
+ steps=[f'Tap {U("Team")}.',
+        f'Under {U("👋 Your name on changes")}, type the name your team knows you by. When you add or change a song or lineup, the team sees “Last changed by” with this name.',
+        f'Under {U("Editor link (for leaders)")}, tap {U("💾 Save the editor link (card)")}. A picture of the card is saved to your phone.',
+        'Keep the card where you will find it: your photos, Google Drive, or a message to yourself.'],
+ after='''<ul><li><b>Why it matters:</b> the editor link controls the whole team: songs, lineups and every other link. Awitan has no accounts, so a lost editor link cannot be recovered.</li>
+<li>Give the editor link only to leaders. Singers and musicians use the worship team link.</li>
+<li>Your name stays on this phone. Each member sets their own.</li></ul>''',
+ faq=[('What if someone else gets the editor link?','Use it to make a new worship team link and new small group links, and keep the editor link to fewer people. See <a href="/guides/en/renew-turn-off-team-link/">how to renew or turn off a team link</a>.'),
+      ('Do I have to set a name?','No, but it helps the team know who to ask about a change.')],
+ rel=[('/guides/en/awitan-team-links/','Team links: who gets which link'),('/guides/en/renew-turn-off-team-link/','How to renew or turn off a team link')]),
+dict(
+ title='Paano I-save ang Editor Link Card at Ilagay ang Pangalan Mo sa Changes · Awitan',
+ desc='Ingatan ang editor link sa pag-save nito bilang picture card, at ilagay ang pangalan mo para makita ng team kung sino ang huling nagbago ng song o lineup.',
+ h1='Paano i-save ang editor link card at ilagay ang pangalan mo sa changes',
+ lead='Dalawang maliit na bagay na dapat gawin nang minsan ng bawat leader: ingatan ang editor link, at ipakita sa team kung sino ang nagbago ng ano.',
+ cap='Ang Team page: pangalan mo sa changes, at ang editor link.',
+ steps=[f'I-tap ang {U("Team")}.',
+        f'Sa {U("👋 Pangalan mo sa changes")}, i-type ang pangalang kilala ka ng team. Kapag nagdagdag o nagbago ka ng song o lineup, makikita ng team ang “Huling binago ni” kasama ang pangalang ito.',
+        f'Sa {U("Editor link (para sa leaders)")}, i-tap ang {U("💾 I-save ang editor link (card)")}. Mase-save sa phone mo ang picture ng card.',
+        'Itago ang card kung saan mo ito mahahanap: sa photos, Google Drive, o mensahe sa sarili mo.'],
+ after='''<ul><li><b>Bakit mahalaga:</b> kontrolado ng editor link ang buong team: songs, lineups at lahat ng ibang link. Walang account ang Awitan, kaya hindi na maibabalik ang nawalang editor link.</li>
+<li>Ibigay lang sa leaders ang editor link. Worship team link ang gamit ng singers at musicians.</li>
+<li>Nasa phone na ito lang ang pangalan mo. Kanya-kanya ang bawat member.</li></ul>''',
+ faq=[('Paano kung may ibang nakakuha ng editor link?','Gamitin ito para gumawa ng bagong worship team link at bagong small group links, at bawasan ang may hawak ng editor link. Tingnan ang <a href="/guides/renew-turn-off-team-link/">paano i-renew o i-off ang team link</a>.'),
+      ('Kailangan bang maglagay ng pangalan?','Hindi, pero nakakatulong ito para malaman ng team kung sino ang tatanungin tungkol sa pagbabago.')],
+ rel=[('/guides/awitan-team-links/','Team links: sino ang may aling link'),('/guides/renew-turn-off-team-link/','Paano i-renew o i-off ang team link')]))
+
+guide('awitan', 'renew-turn-off-team-link', 'renew-turn-off-team-link', dict(
+ title='How to Renew or Turn Off a Team Link in Awitan · How-To',
+ desc='A member left, or the link was posted where it shouldn’t be? Make a new worship team link so the old one stops working, or turn a link off.',
+ h1='How to renew or turn off a team link',
+ lead='When a link reaches the wrong people, make a new one. The old one stops working right away.',
+ cap='Team links: Copy, Share, QR code, New link and Turn off this link.',
+ steps=[f'With the editor link, tap {U("Team")} and go to {U("🔐 Team links")}.',
+        f'Under {U("Worship team link")}, tap {U("New link")}.',
+        f'Awitan asks: “Make a new link? The old one stops working, so send the new one.” Tap {U("OK")}.',
+        f'Send the new link to the members who should keep access: tap {U("Copy")}, {U("Share")} or {U("QR code")}.',
+        f'To stop a link with no replacement, tap {U("Turn off this link")} instead. People who use it lose access.'],
+ after='''<ul><li><b>Songs and lineups stay.</b> Only the link changes. Phones with the new link see everything as before.</li>
+<li>Only the editor link can renew or turn off links. Keep it safe; see <a href="/guides/en/editor-link-card-your-name/">how to save the editor link card</a>.</li></ul>''',
+ faq=[('Will members with the old link lose songs saved on their phone?','They keep what is on the phone, but get no more changes and cannot change anything until they open the new link.'),
+      ('Do members have to join again?','They just open the new link once. Their songs and lineups are there as before.')],
+ rel=[('/guides/en/awitan-team-links/','Team links: who gets which link'),('/guides/en/editor-link-card-your-name/','How to save the editor link card')]),
+dict(
+ title='Paano I-renew o I-off ang Team Link sa Awitan · How-To',
+ desc='May umalis na member, o napunta ang link sa hindi dapat? Gumawa ng bagong worship team link para hindi na gumana ang luma, o i-off ang link.',
+ h1='Paano i-renew o i-off ang team link',
+ lead='Kapag napunta ang link sa maling tao, gumawa ng bago. Titigil agad ang luma.',
+ cap='Team links: Kopyahin, I-share, QR code, Bagong link at Patayin ang link na ito.',
+ steps=[f'Gamit ang editor link, i-tap ang {U("Team")} at pumunta sa {U("🔐 Team links")}.',
+        f'Sa {U("Worship team link")}, i-tap ang {U("Bagong link")}.',
+        f'Magtatanong ang Awitan: “Gagawa ng bagong link? Hindi na gagana ang luma, kaya ipadala ang bago.” I-tap ang {U("OK")}.',
+        f'Ipadala ang bagong link sa members na dapat may access pa: i-tap ang {U("Kopyahin")}, {U("I-share")} o {U("QR code")}.',
+        f'Para patigilin ang link nang walang kapalit, i-tap na lang ang {U("Patayin ang link na ito")}. Mawawalan ng access ang gumagamit nito.'],
+ after='''<ul><li><b>Nananatili ang songs at lineups.</b> Link lang ang nagbabago. Nakikita pa rin ng phones na may bagong link ang lahat.</li>
+<li>Editor link lang ang makakapag-renew o makakapag-off ng links. Ingatan ito; tingnan ang <a href="/guides/editor-link-card-your-name/">paano i-save ang editor link card</a>.</li></ul>''',
+ faq=[('Mawawala ba ang songs na naka-save sa phone ng may lumang link?','Mananatili ang nasa phone, pero wala nang darating na pagbabago at wala na silang mababago hangga’t hindi nila binubuksan ang bagong link.'),
+      ('Kailangan bang sumali ulit ang members?','Bubuksan lang nila nang minsan ang bagong link. Nandoon pa rin ang songs at lineups gaya ng dati.')],
+ rel=[('/guides/awitan-team-links/','Team links: sino ang may aling link'),('/guides/editor-link-card-your-name/','Paano i-save ang editor link card')]))
+
+guide('awitan', 'empty-library-delete-team', 'empty-library-delete-team', dict(
+ title='How to Empty the Song Library, Delete a Team or Remove It from a Phone · Awitan',
+ desc='Start over with an empty library, remove a team from one phone only, or delete the whole team from the server. What each one does, and what can be undone.',
+ h1='How to empty the library, delete a team or remove it from a phone',
+ lead='Three buttons at the bottom of the Team page. They do very different things, so read this first.',
+ cap='Remove or delete: three choices at the bottom of the Team page.',
+ cap2='Empty the library: songs go to Recently deleted for 30 days.',
+ steps=[f'Tap {U("Team")} and scroll to {U("Remove or delete")}.',
+        f'<b>{U("Remove this team from this device")}</b> takes the team off this phone or computer only. The team and its songs stay for everyone. Open the team link again to bring it back.',
+        f'<b>{U("🗑 Empty the library")}</b> moves every song to Recently deleted. The team, its links and its members stay. Tick {U("Also delete all lineups")} to clear the lineups too. You can restore the songs for 30 days.',
+        f'<b>{U("⚠ Delete this team")}</b> (editor link only) deletes the team from the server: all songs, lineups, PDFs and every link. Awitan asks twice, and you type DELETE, then tap {U("Delete forever")}. This cannot be undone.'],
+ after='''<ul><li><b>Before deleting, save a backup:</b> ⋯ › Save a copy (backup) › Download backup (.json).</li>
+<li>Emptied by mistake? See <a href="/guides/en/restore-deleted-song/">how to restore a deleted song</a>; Restore all brings them all back.</li></ul>''',
+ faq=[('A member left. Should I delete the team?','No. Renew the team link instead so their link stops working. See <a href="/guides/en/renew-turn-off-team-link/">how to renew a team link</a>.'),
+      ('Can a singer delete the team?','No. Delete this team needs the editor link.')],
+ rel=[('/guides/en/restore-deleted-song/','How to restore a deleted song'),('/guides/en/backup-restore-songs/','How to back up and restore your songs')]),
+dict(
+ title='Paano Burahin ang Laman ng Library, Burahin ang Team o Alisin Ito sa Phone · Awitan',
+ desc='Magsimula ulit sa bakanteng library, alisin ang team sa isang phone lang, o burahin ang buong team sa server. Ano ang ginagawa ng bawat isa, at ano ang maibabalik.',
+ h1='Paano burahin ang laman ng library, burahin ang team o alisin ito sa phone',
+ lead='Tatlong button sa ibaba ng Team page. Magkakaiba ang ginagawa nila, kaya basahin muna ito.',
+ cap='Alisin o burahin: tatlong pagpipilian sa ibaba ng Team page.',
+ cap2='Burahin ang laman ng library: mapupunta ang songs sa Recently deleted nang 30 araw.',
+ steps=[f'I-tap ang {U("Team")} at mag-scroll sa {U("Alisin o burahin")}.',
+        f'Inaalis ng <b>{U("Alisin ang team sa device na ito")}</b> ang team sa phone o computer na ito lang. Mananatili ang team at ang songs para sa lahat. Buksan ulit ang team link para maibalik.',
+        f'Inililipat ng <b>{U("🗑 Burahin ang laman ng library")}</b> ang lahat ng songs sa Recently deleted. Mananatili ang team, ang links at ang members. I-tsek ang {U("Burahin din ang lahat ng lineups")} para burahin din ang lineups. Puwedeng ibalik ang songs sa loob ng 30 araw.',
+        f'Binubura ng <b>{U("⚠ Burahin ang team na ito")}</b> (editor link lang) ang team sa server: lahat ng songs, lineups, PDFs at lahat ng link. Dalawang beses magtatanong ang Awitan, ita-type mo ang DELETE, tapos i-tap ang {U("Burahin nang tuluyan")}. Hindi na ito maibabalik.'],
+ after='''<ul><li><b>Bago magbura, mag-save ng backup:</b> ⋯ › Mag-save ng kopya (backup) › I-download ang backup (.json).</li>
+<li>Nabura nang hindi sinasadya? Tingnan ang <a href="/guides/restore-deleted-song/">paano ibalik ang nabura na song</a>; ibinabalik ng Ibalik lahat ang lahat.</li></ul>''',
+ faq=[('Umalis ang isang member. Buburahin ko ba ang team?','Hindi. I-renew na lang ang team link para hindi na gumana ang link niya. Tingnan ang <a href="/guides/renew-turn-off-team-link/">paano i-renew ang team link</a>.'),
+      ('Kaya bang burahin ng singer ang team?','Hindi. Kailangan ng editor link sa Burahin ang team na ito.')],
+ rel=[('/guides/restore-deleted-song/','Paano ibalik ang nabura na song'),('/guides/backup-restore-songs/','Paano mag-backup at mag-restore ng songs')]),
+ img2='empty-library-delete-team-confirm')
+
+guide('awitan', 'lead-group-follow-leader', 'lead-group-follow-leader', dict(
+ title='How to Lead the Group: Members’ Phones Follow the Worship Leader · Awitan',
+ desc='With Lead group on, every phone that follows the leader jumps to the leader’s song and part. Good for a small group, cell group or practice with no TV.',
+ h1='How to lead the group so everyone’s phone follows you',
+ lead='No TV? The worship leader taps the part, and every member’s phone jumps there.',
+ cap='Start worship: Lead group for the leader, Follow the leader for members.',
+ steps=[f'Open the lineup and tap {U("▶ Start worship")}.',
+        f'The leader taps {U("📡 Lead group")}. Awitan says: “You are leading. Members with the lineup link follow your song and section.”',
+        'Tap a section name (V1, C, B) to show that part to everyone. Go to the next song as usual.',
+        f'Members open the lineup link, tap {U("▶ Start worship")}, then {U("Follow the leader")}. Their phones now follow the leader’s song and part. {U("Stop following")} lets them look around on their own.',
+        f'When done, the leader taps {U("📡 Lead group")} again to stop.'],
+ after='''<ul><li>Leading needs a team link.</li>
+<li>Members need internet to follow, but only a little: just the song and part number, not the songs again.</li>
+<li>With a church TV, you do not need this: members can follow the TV with its QR code. See <a href="/guides/en/phones-follow-tv-qr-code/">phones follow the TV</a>.</li></ul>''',
+ faq=[('What if the leader is not leading yet?','Followers see “The leader is not leading right now.” Their phone starts following as soon as the leader taps Lead group.'),
+      ('Can two people lead at once?','Use one leader per lineup, so the phones do not jump between two people.')],
+ rel=[('/guides/en/start-worship-singers-musicians/','How to start worship for singers and musicians'),('/guides/en/worship-without-tv/','Worship without a TV')]),
+dict(
+ title='Paano I-lead ang Grupo: Sumusunod ang Phones ng Members sa Worship Leader · Awitan',
+ desc='Kapag naka-on ang I-lead ang grupo, lilipat ang bawat phone na sumusunod sa leader sa song at bahaging nasa leader. Bagay sa small group, cell group o practice na walang TV.',
+ h1='Paano i-lead ang grupo para sumunod sa iyo ang phone ng lahat',
+ lead='Walang TV? I-tap ng worship leader ang bahagi, at lilipat doon ang phone ng bawat member.',
+ cap='Simulan ang worship: I-lead ang grupo para sa leader, Sundan ang leader para sa members.',
+ steps=[f'Buksan ang lineup at i-tap ang {U("▶ Simulan ang worship")}.',
+        f'I-tap ng leader ang {U("📡 I-lead ang grupo")}. Sasabihin ng Awitan: “Ikaw ang nagli-lead. Susunod sa song at section mo ang members na may lineup link.”',
+        'I-tap ang pangalan ng section (V1, C, B) para ipakita ang bahaging iyon sa lahat. Lumipat sa susunod na song gaya ng dati.',
+        f'Bubuksan ng members ang lineup link, ita-tap ang {U("▶ Simulan ang worship")}, tapos {U("Sundan ang leader")}. Susunod na ang phones nila sa song at bahagi ng leader. Sa {U("Huwag nang sundan")}, puwede silang tumingin nang sarili nila.',
+        f'Pagkatapos, i-tap ulit ng leader ang {U("📡 I-lead ang grupo")} para tumigil.'],
+ after='''<ul><li>Kailangan ng team link para mag-lead.</li>
+<li>Kailangan ng internet ng members para sumunod, pero kaunti lang: song at numero ng bahagi lang, hindi na ulit ang songs.</li>
+<li>Kung may TV ang church, hindi na ito kailangan: puwedeng sundan ng members ang TV gamit ang QR code nito. Tingnan ang <a href="/guides/phones-follow-tv-qr-code/">sumusunod sa TV ang phones</a>.</li></ul>''',
+ faq=[('Paano kung hindi pa nagli-lead ang leader?','Makikita ng sumusunod ang “Hindi nagli-lead ang leader ngayon.” Susunod agad ang phone nila kapag na-tap ng leader ang I-lead ang grupo.'),
+      ('Puwede bang dalawa ang mag-lead nang sabay?','Isang leader lang bawat lineup, para hindi magpalipat-lipat ang phones sa dalawang tao.')],
+ rel=[('/guides/start-worship-singers-musicians/','Paano simulan ang worship para sa singers at musicians'),('/guides/worship-without-tv/','Worship kahit walang TV')]))
+
+guide('presenter', 'black-hide-text-church-tv', 'black-hide-text-church-tv', dict(
+ title='How to Black Out the Church TV or Hide the Words · Awitan Presenter',
+ desc='During prayer or preaching: make the TV black, hide only the words and keep the background, show the logo, or take everything off the TV.',
+ h1='How to black out the TV or hide the words',
+ lead='For prayer, an altar call or the sermon: four buttons that change the TV in one click.',
+ cap='Under the TV preview: Stop, Black, Hide text and Logo.',
+ cap2='Hide text: the words go, the background stays.',
+ steps=[f'<b>{U("Black")}</b> (key B or the period key) makes the TV fully black. Click it or press B again to show the words.',
+        f'<b>{U("Hide text")}</b> (key H) takes the words off and keeps the background picture or video. Good during prayer, when a black screen feels too sudden.',
+        f'<b>{U("Logo")}</b> (key L) shows the logo screen with the church name.',
+        f'<b>{U("Stop")}</b> (key X) takes everything off the TV. Esc goes back to the lyrics.'],
+ after='''<ul><li>Many clickers have a button that sends B or the period key, so the speaker can black out the TV from the pulpit.</li>
+<li>The phones following the TV and the livestream follow the same screen.</li>
+<li>Set the logo and church name under 🎨 Look. See <a href="/guides/en/church-tv-look-and-logo/">how to add the church logo</a>.</li></ul>''',
+ faq=[('Black or Hide text: which one?','Black for a clean dark room, like an altar call. Hide text when you want the background to stay, like soft prayer between songs.'),
+      ('Will people on the livestream see the black screen too?','Yes. The livestream follows the TV.')],
+ rel=[('/guides/en/presenter-keyboard-shortcuts-clicker/','Keyboard shortcuts and clicker for Awitan Presenter'),('/guides/en/church-tv-look-and-logo/','How to change the look of the TV and add the logo')]),
+dict(
+ title='Paano Padilimin ang TV ng Church o Itago ang Salita · Awitan Presenter',
+ desc='Habang nananalangin o nangangaral: padilimin ang TV, itago lang ang salita at panatilihin ang background, ipakita ang logo, o alisin ang lahat sa TV.',
+ h1='Paano padilimin ang TV o itago ang salita',
+ lead='Para sa panalangin, altar call o sermon: apat na button na nagbabago ng TV sa isang click.',
+ cap='Sa ilalim ng TV preview: Stop, Black, Itago ang text at Logo.',
+ cap2='Itago ang text: mawawala ang salita, maiiwan ang background.',
+ steps=[f'Ginagawang itim ng <b>{U("Black")}</b> (key B o ang period key) ang buong TV. I-click o pindutin ulit ang B para ipakita ang salita.',
+        f'Inaalis ng <b>{U("Itago ang text")}</b> (key H) ang salita at iniiwan ang background na picture o video. Bagay habang nananalangin, kung masyadong biglaan ang itim na screen.',
+        f'Ipinapakita ng <b>{U("Logo")}</b> (key L) ang logo screen na may pangalan ng church.',
+        f'Inaalis ng <b>{U("Stop")}</b> (key X) ang lahat sa TV. Babalik sa lyrics ang Esc.'],
+ after='''<ul><li>May button ang maraming clicker na nagpapadala ng B o period key, kaya kayang padilimin ng speaker ang TV mula sa pulpito.</li>
+<li>Pareho ang screen na sinusundan ng phones na sumusunod sa TV at ng livestream.</li>
+<li>Itakda ang logo at pangalan ng church sa 🎨 Itsura. Tingnan ang <a href="/guides/church-tv-look-and-logo/">paano idagdag ang logo ng church</a>.</li></ul>''',
+ faq=[('Black o Itago ang text: alin?','Black para sa malinis at madilim na silid, gaya ng altar call. Itago ang text kapag gusto mong maiwan ang background, gaya ng tahimik na panalangin sa pagitan ng songs.'),
+      ('Makikita rin ba ng nasa livestream ang itim na screen?','Oo. Sinusundan ng livestream ang TV.')],
+ rel=[('/guides/presenter-keyboard-shortcuts-clicker/','Keyboard shortcuts at clicker para sa Awitan Presenter'),('/guides/church-tv-look-and-logo/','Paano baguhin ang itsura ng TV at idagdag ang logo')]),
+ img2='black-hide-text-church-tv-hidden')
+
+guide('presenter', 'presenter-keyboard-shortcuts-clicker', 'presenter-keyboard-shortcuts-clicker', dict(
+ title='Keyboard Shortcuts and Clicker for Awitan Presenter · How-To',
+ desc='Run the church TV from the keyboard or a presentation clicker: next and back, go to the chorus, jump to a part, black screen, hide text, logo and text size.',
+ h1='Keyboard shortcuts and clicker for Awitan Presenter',
+ lead='Keep your eyes on the worship leader, not the mouse. Every key, in one list.',
+ cap='The help window (?) lists every key.',
+ steps=[f'<b>Next slide</b> (then the next song): → , Space or PgDn. <b>Back</b>: ← or PgUp. A presentation clicker sends PgDn and PgUp, so it works with no setup.',
+        '<b>C</b> goes to the chorus. <b>1 to 9</b> go to that part of the song (the small number on each slide).',
+        '<b>B</b> or <b>.</b> black screen (press again to show). <b>H</b> hides the words and keeps the background. <b>L</b> logo screen. <b>Esc</b> back to the lyrics.',
+        '<b>− + 0</b> make the slide on the TV smaller, bigger or normal size. Saved for that slide.',
+        '<b>Space</b> on a video plays or pauses it.',
+        f'Forgot a key? Click {U("?")} at the top right.'],
+ after='''<ul><li>The keys also work when the TV window is the one in front. To get the mouse back from a full-screen TV window, press Esc.</li>
+<li>At the last slide of a song, Next goes to the next song in the lineup.</li></ul>''',
+ faq=[('Which clicker should we buy?','Any USB presentation clicker that works with PowerPoint works here, since it sends PgDn and PgUp.'),
+      ('Can the preacher use the same clicker for sermon slides?','Yes. Sermon slides in the lineup move with the same keys.')],
+ rel=[('/guides/en/black-hide-text-church-tv/','How to black out the TV or hide the words'),('/guides/en/present-sermon-slides-clicker/','How to present sermon slides with a clicker')]),
+dict(
+ title='Keyboard Shortcuts at Clicker para sa Awitan Presenter · How-To',
+ desc='Patakbuhin ang TV ng church gamit ang keyboard o presentation clicker: susunod at balik, pumunta sa chorus, lumipat sa bahagi, black screen, itago ang text, logo at laki ng text.',
+ h1='Keyboard shortcuts at clicker para sa Awitan Presenter',
+ lead='Nasa worship leader ang mata mo, hindi sa mouse. Lahat ng key, sa iisang listahan.',
+ cap='Nakalista sa help window (?) ang lahat ng key.',
+ steps=[f'<b>Susunod na slide</b> (tapos susunod na song): → , Space o PgDn. <b>Balik</b>: ← o PgUp. Nagpapadala ng PgDn at PgUp ang presentation clicker, kaya gagana ito nang walang setup.',
+        'Pupunta sa chorus ang <b>C</b>. Pupunta ang <b>1 hanggang 9</b> sa bahaging iyon ng song (ang maliit na numero sa bawat slide).',
+        '<b>B</b> o <b>.</b> black screen (pindutin ulit para ipakita). Itinatago ng <b>H</b> ang salita at iniiwan ang background. <b>L</b> logo screen. <b>Esc</b> balik sa lyrics.',
+        'Pinaliliit, pinalalaki o ibinabalik sa normal ng <b>− + 0</b> ang slide sa TV. Naka-save para sa slide na iyon.',
+        'Sa video, nagpe-play o nagpo-pause ang <b>Space</b>.',
+        f'Nakalimutan ang key? I-click ang {U("?")} sa kanang itaas.'],
+ after='''<ul><li>Gumagana rin ang keys kapag ang TV window ang nasa harap. Para makuha ulit ang mouse mula sa full-screen na TV window, pindutin ang Esc.</li>
+<li>Sa huling slide ng song, pupunta ang Susunod sa susunod na song sa lineup.</li></ul>''',
+ faq=[('Anong clicker ang dapat bilhin?','Gagana rito ang kahit anong USB presentation clicker na gumagana sa PowerPoint, dahil PgDn at PgUp ang ipinapadala nito.'),
+      ('Puwede bang gamitin ng mangangaral ang parehong clicker sa sermon slides?','Oo. Gumagalaw ang sermon slides sa lineup gamit ang parehong keys.')],
+ rel=[('/guides/black-hide-text-church-tv/','Paano padilimin ang TV o itago ang salita'),('/guides/present-sermon-slides-clicker/','Paano ipakita ang sermon slides gamit ang clicker')]))
+
+guide('presenter', 'slide-transitions-church-tv', 'slide-transitions-church-tv', dict(
+ title='How to Change the Slide Transition: Fade, Cut or Slide · Awitan Presenter',
+ desc='Choose how the church TV changes from one slide to the next: a soft fade, an instant cut or a slide, and how fast.',
+ h1='How to change how slides change on the TV',
+ lead='A soft fade for slow songs, an instant cut for fast ones. Choose once; it is saved on the laptop.',
+ cap='Look › Slides: Change between slides and Speed.',
+ steps=[f'Click {U("🎨")} (Look) at the top.',
+        f'Under Slides, open {U("Change between slides")} and choose {U("Fade")}, {U("Cut (instant)")} or {U("Slide")}.',
+        f'Choose the {U("Speed")}: {U("Quick")}, {U("Normal")} or {U("Slow")}.',
+        f'Click {U("Done")}. The next slide on the TV uses the new transition.'],
+ after='''<ul><li><b>Cut</b> is best for fast songs and for the livestream, since nothing is half-faded when the camera switches.</li>
+<li>The transition is saved on this laptop, so it is ready every Sunday.</li></ul>''',
+ faq=[('Does a slow fade make the words late?','A little. If the singers wait for the words, choose Quick or Cut.')],
+ rel=[('/guides/en/church-tv-look-and-logo/','How to change the look of the TV'),('/guides/en/presenter-keyboard-shortcuts-clicker/','Keyboard shortcuts and clicker')]),
+dict(
+ title='Paano Palitan ang Paglipat ng Slides: Fade, Cut o Slide · Awitan Presenter',
+ desc='Piliin kung paano lilipat ang TV ng church mula sa isang slide papunta sa susunod: dahan-dahang fade, biglaang cut o slide, at kung gaano kabilis.',
+ h1='Paano palitan kung paano lumilipat ang slides sa TV',
+ lead='Dahan-dahang fade para sa mabagal na songs, biglaang cut para sa mabilis. Pumili nang minsan; naka-save ito sa laptop.',
+ cap='Itsura › Slides: Paglipat ng slides at Bilis.',
+ steps=[f'I-click ang {U("🎨")} (Itsura) sa itaas.',
+        f'Sa Slides, buksan ang {U("Paglipat ng slides")} at piliin ang {U("Fade")}, {U("Cut (biglaan)")} o {U("Slide")}.',
+        f'Piliin ang {U("Bilis")}: {U("Mabilis")}, {U("Katamtaman")} o {U("Mabagal")}.',
+        f'I-click ang {U("Tapos")}. Gagamitin ng susunod na slide sa TV ang bagong paglipat.'],
+ after='''<ul><li><b>Cut</b> ang pinakamainam sa mabilis na songs at sa livestream, dahil walang kalahating naka-fade kapag lumipat ang camera.</li>
+<li>Naka-save sa laptop na ito ang paglipat, kaya handa ito tuwing Linggo.</li></ul>''',
+ faq=[('Mahuhuli ba ang salita kapag mabagal ang fade?','Kaunti. Kung naghihintay ang singers sa salita, piliin ang Mabilis o Cut.')],
+ rel=[('/guides/church-tv-look-and-logo/','Paano baguhin ang itsura ng TV'),('/guides/presenter-keyboard-shortcuts-clicker/','Keyboard shortcuts at clicker')]))
+
+guide('presenter', 'sermon-slides-library-presenter', 'sermon-slides-library-presenter', dict(
+ title='How to Use the Sermon Slides Library in Awitan Presenter · How-To',
+ desc='Every sermon sent from Pangaral is kept under More › Sermon slides. Add one to any lineup, show it, move it to another lineup, search or delete.',
+ h1='How to use the sermon slides library',
+ lead='Sermons sent from Pangaral stay in one list, ready to add to any lineup, this Sunday or next.',
+ cap='More › Sermon slides: ＋ adds to a lineup, ▶ shows it, 🗑 deletes it.',
+ steps=[f'In Awitan Presenter, click the {U("More")} tab, then find {U("📖 Sermon slides")}.',
+        f'Click {U("＋")} next to a sermon and choose the lineup. It is added at the end; drag it to its place.',
+        f'Click {U("▶")} to open it right away, or {U("🗑")} to delete it.',
+        f'With many sermons, type in {U("Search sermon slides")}. Each one shows how many lineups it is in.',
+        f'To move a sermon that is in the wrong lineup, click {U("⇄")} (Move to another lineup) on its row in the lineup.'],
+ after='''<ul><li>Sermons get here when the preacher clicks Send to Awitan Presenter in Pangaral. See <a href="/guides/en/send-sermon-slides-to-presenter/">how to send sermon slides to Presenter</a>.</li>
+<li>If the preacher changes the sermon and sends it again, the slides are updated in the lineup.</li></ul>''',
+ faq=[('Does deleting a sermon remove it from Pangaral?','No. It is removed from this list and the lineups. The preacher still has it in Pangaral and can send it again.'),
+      ('Can I use last year’s sermon again?','Yes. Click ＋ and add it to this Sunday’s lineup.')],
+ rel=[('/guides/en/send-sermon-slides-to-presenter/','How to send sermon slides to Awitan Presenter'),('/guides/en/present-sermon-slides-clicker/','How to present sermon slides with a clicker')]),
+dict(
+ title='Paano Gamitin ang Library ng Sermon Slides sa Awitan Presenter · How-To',
+ desc='Naitatago sa Iba pa › Sermon slides ang bawat sermon na ipinadala mula sa Pangaral. Idagdag sa kahit anong lineup, ipakita, ilipat sa ibang lineup, hanapin o burahin.',
+ h1='Paano gamitin ang library ng sermon slides',
+ lead='Nasa iisang listahan ang sermons na ipinadala mula sa Pangaral, handang idagdag sa kahit anong lineup, ngayong Linggo o sa susunod.',
+ cap='Iba pa › Sermon slides: nagdadagdag sa lineup ang ＋, ipinapakita ng ▶, binubura ng 🗑.',
+ steps=[f'Sa Awitan Presenter, i-click ang tab na {U("Iba pa")}, tapos hanapin ang {U("📖 Sermon slides")}.',
+        f'I-click ang {U("＋")} sa tabi ng sermon at piliin ang lineup. Idadagdag ito sa dulo; i-drag sa tamang puwesto.',
+        f'I-click ang {U("▶")} para buksan agad, o {U("🗑")} para burahin.',
+        f'Kapag marami na ang sermons, mag-type sa {U("Hanapin ang sermon slides")}. Makikita sa bawat isa kung ilang lineup ito nakalagay.',
+        f'Para ilipat ang sermon na nasa maling lineup, i-click ang {U("⇄")} (Ilipat sa ibang lineup) sa row nito sa lineup.'],
+ after='''<ul><li>Napupunta rito ang sermons kapag na-click ng mangangaral ang Ipadala sa Awitan Presenter sa Pangaral. Tingnan ang <a href="/guides/send-sermon-slides-to-presenter/">paano ipadala ang sermon slides sa Presenter</a>.</li>
+<li>Kapag binago ng mangangaral ang sermon at ipinadala ulit, maa-update ang slides sa lineup.</li></ul>''',
+ faq=[('Nabubura ba ito sa Pangaral kapag binura ko rito?','Hindi. Maaalis ito sa listahang ito at sa lineups. Nasa Pangaral pa rin ito ng mangangaral at puwede niyang ipadala ulit.'),
+      ('Puwede bang gamitin ulit ang sermon noong isang taon?','Oo. I-click ang ＋ at idagdag ito sa lineup ngayong Linggo.')],
+ rel=[('/guides/send-sermon-slides-to-presenter/','Paano ipadala ang sermon slides sa Awitan Presenter'),('/guides/present-sermon-slides-clicker/','Paano ipakita ang sermon slides gamit ang clicker')]))
+
+guide('presenter', 'switch-team-library-presenter', 'switch-team-library-presenter', dict(
+ title='How to Add or Switch Team Libraries in Awitan Presenter · How-To',
+ desc='Use one laptop for more than one team, like the main church and an outreach: add a team library with its team link and switch between them.',
+ h1='How to add or switch team libraries in Awitan Presenter',
+ lead='One laptop, more than one team: the main service and an outreach, or English and Tagalog services.',
+ cap='The library at the top left: choose a team, or add one.',
+ cap2='Add a team library: paste the team link from Awitan.',
+ steps=['Click the library list at the top left, next to the Awitan Presenter name.',
+        f'Choose {U("+ Add a team library…")}.',
+        'Paste the team link from Awitan (Team page, worship team link). It starts with agapay.dunong.org/songs/#join=',
+        f'Click {U("Add")}. The team’s songs and lineups load.',
+        'To switch, choose the other team in the same list. Each team keeps its own songs and lineups.'],
+ after=f'''<ul><li>A team made in Awitan on this same laptop shows up by itself.</li>
+<li>{U("This laptop (Awitan)")} is the library kept on this laptop only, with no team.</li>
+<li>Use the worship team link, not the editor link, for the church laptop.</li></ul>''',
+ faq=[('Do I need two laptops for two services?','No. Add both teams here and switch between services.'),
+      ('Does the TV look change when I switch teams?','No. The look is saved on the laptop and used for every team.')],
+ rel=[('/guides/en/awitan-team-links/','Team links: who gets which link'),('/guides/en/awitan-presenter/','Awitan Presenter: lyrics on the church TV')]),
+dict(
+ title='Paano Magdagdag o Lumipat ng Team Library sa Awitan Presenter · How-To',
+ desc='Gamitin ang isang laptop sa higit sa isang team, gaya ng main church at outreach: magdagdag ng team library gamit ang team link at lumipat-lipat sa mga ito.',
+ h1='Paano magdagdag o lumipat ng team library sa Awitan Presenter',
+ lead='Isang laptop, higit sa isang team: ang main service at outreach, o English at Tagalog services.',
+ cap='Ang library sa kaliwang itaas: pumili ng team, o magdagdag.',
+ cap2='Magdagdag ng team library: i-paste ang team link mula sa Awitan.',
+ steps=['I-click ang listahan ng library sa kaliwang itaas, sa tabi ng pangalan ng Awitan Presenter.',
+        f'Piliin ang {U("+ Magdagdag ng team library…")}.',
+        'I-paste ang team link mula sa Awitan (Team page, worship team link). Nagsisimula ito sa agapay.dunong.org/songs/#join=',
+        f'I-click ang {U("Idagdag")}. Maglo-load ang songs at lineups ng team.',
+        'Para lumipat, piliin ang ibang team sa parehong listahan. May sariling songs at lineups ang bawat team.'],
+ after=f'''<ul><li>Kusang lalabas ang team na ginawa sa Awitan sa laptop ding ito.</li>
+<li>Ang {U("Ang laptop na ito (Awitan)")} ay library na nasa laptop na ito lang, walang team.</li>
+<li>Worship team link ang gamitin sa laptop ng church, hindi ang editor link.</li></ul>''',
+ faq=[('Kailangan ba ng dalawang laptop para sa dalawang service?','Hindi. Idagdag dito ang dalawang team at lumipat sa pagitan ng services.'),
+      ('Nagbabago ba ang itsura ng TV kapag lumipat ng team?','Hindi. Naka-save sa laptop ang itsura at ginagamit ito sa bawat team.')],
+ rel=[('/guides/awitan-team-links/','Team links: sino ang may aling link'),('/guides/awitan-presenter/','Awitan Presenter: lyrics sa TV ng church')]),
+ img2='switch-team-library-presenter-add')
+
+guide('pangaral', 'sermon-main-points-bold', 'sermon-main-points-bold', dict(
+ title='How to Make Slides for Your Sermon Main Points (Bold Text) · Pangaral',
+ desc='Write your main points in bold in your sermon. Pangaral makes a big slide for each one, between the verses, in the same order as your sermon.',
+ h1='How to make slides for your main points',
+ lead='Write the main points in bold, the way you already do. Each one gets its own big slide.',
+ cap='Make slides for words in bold (main points), ticked.',
+ steps=['In your sermon (Word, Google Docs or PDF), put each main point in <b>bold</b> or as a heading.',
+        f'In Pangaral, make sure {U("Make slides for words in bold (main points)")} is ticked.',
+        f'Upload the sermon, or paste it, then tap {U("Find the verses")}.',
+        'The count shows the verses and main points found, for example “3 verses found · 2 main points”. Each main point sits between the verses in the same order as your sermon.'],
+ after='''<ul><li>Untick a main point in the list to leave it out, or use ↑ ↓ to move it.</li>
+<li>Bold a full phrase, not single words, so a slide has a whole point on it.</li>
+<li>You can also type a main point by hand. See <a href="/guides/en/add-verse-main-point-by-hand/">how to add a verse or main point by hand</a>.</li></ul>''',
+ faq=[('I bold many words for emphasis. Will they all become slides?','Yes, each bold phrase does. Untick the ones you do not want, or untick “Make slides for words in bold” and add the points by hand.'),
+      ('Do headings work too?','Yes. Headings in a Word or Google Doc are read as main points.')],
+ rel=[('/guides/en/sermon-verse-slides/','Pangaral: verse slides from your sermon'),('/guides/en/add-verse-main-point-by-hand/','How to add a verse or main point by hand')]),
+dict(
+ title='Paano Gumawa ng Slides para sa Main Points ng Sermon (Bold Text) · Pangaral',
+ desc='Isulat nang naka-bold ang main points sa sermon mo. Gagawa ang Pangaral ng malaking slide para sa bawat isa, sa pagitan ng verses, sa parehong ayos ng sermon.',
+ h1='Paano gumawa ng slides para sa main points mo',
+ lead='Isulat nang naka-bold ang main points, gaya ng dati mong ginagawa. Magkakaroon ng sariling malaking slide ang bawat isa.',
+ cap='Gumawa ng slides para sa mga salitang naka-bold (main points), naka-tsek.',
+ steps=['Sa sermon mo (Word, Google Docs o PDF), gawing <b>bold</b> o heading ang bawat main point.',
+        f'Sa Pangaral, siguraduhing naka-tsek ang {U("Gumawa ng slides para sa mga salitang naka-bold (main points)")}.',
+        f'I-upload ang sermon, o i-paste ito, tapos i-tap ang {U("Hanapin ang verses")}.',
+        'Ipapakita ng bilang ang verses at main points na nahanap, halimbawa “3 verse ang nahanap · 2 main points”. Nasa pagitan ng verses ang bawat main point, sa parehong ayos ng sermon mo.'],
+ after='''<ul><li>I-untick ang main point sa listahan para hindi isama, o gamitin ang ↑ ↓ para ilipat.</li>
+<li>I-bold ang buong parirala, hindi isang salita lang, para buong punto ang nasa slide.</li>
+<li>Puwede ring i-type ang main point. Tingnan ang <a href="/guides/add-verse-main-point-by-hand/">paano magdagdag ng verse o main point nang mano-mano</a>.</li></ul>''',
+ faq=[('Marami akong bina-bold para sa diin. Magiging slides ba lahat?','Oo, bawat naka-bold na parirala. I-untick ang ayaw mo, o i-untick ang “Gumawa ng slides para sa mga salitang naka-bold” at idagdag nang mano-mano ang points.'),
+      ('Gumagana rin ba ang headings?','Oo. Binabasa bilang main points ang headings sa Word o Google Doc.')],
+ rel=[('/guides/sermon-verse-slides/','Pangaral: verse slides mula sa sermon mo'),('/guides/add-verse-main-point-by-hand/','Paano magdagdag ng verse o main point nang mano-mano')]))
+
+guide('pangaral', 'add-verse-main-point-by-hand', 'add-verse-main-point-by-hand', dict(
+ title='How to Add a Bible Verse or Main Point by Hand in Pangaral · How-To',
+ desc='Add a verse Pangaral did not find, or a main point you did not bold: type it in, then move it up or down or remove it.',
+ h1='How to add a verse or main point by hand',
+ lead='Pangaral missed a verse, or you thought of one more point? Type it in.',
+ cap='Add a verse and Add a main point, below the list of verses.',
+ steps=[f'Below the list in step 2, type the reference in {U("Add a verse")}, for example “Romans 8:28” or “Juan 3:16”, and tap {U("Add")}.',
+        f'To add a main point, type it in {U("Add a main point")} and tap {U("Add")}.',
+        f'New items go at the end. Use {U("↑")} and {U("↓")} to move them to their place, or {U("✕")} to remove one.',
+        'Untick the box at the left of any verse to leave it out of the slides without removing it.'],
+ after='''<ul><li>A verse range works too, like “Psalm 23:1-4”. Long passages are split over several slides.</li>
+<li>Tagalog book names work, like “Juan” and “Roma”.</li>
+<li>For NKJV or another version not built in, see <a href="/guides/en/nkjv-verse-slides/">NKJV verse slides</a>.</li></ul>''',
+ faq=[('Why did Pangaral miss my verse?','It looks for references written like “John 3:16”. A verse written only as words, or with a typo in the book name, is missed. Add it here.'),
+      ('Can I change the words of a main point?','Yes. Tap the main point in the list and type over it.')],
+ rel=[('/guides/en/sermon-main-points-bold/','How to make slides for your main points'),('/guides/en/two-bible-versions-slides/','How to show two Bible versions on one slide')]),
+dict(
+ title='Paano Magdagdag ng Bible Verse o Main Point nang Mano-mano sa Pangaral · How-To',
+ desc='Idagdag ang verse na hindi nahanap ng Pangaral, o main point na hindi mo na-bold: i-type ito, tapos iakyat, ibaba o alisin.',
+ h1='Paano magdagdag ng verse o main point nang mano-mano',
+ lead='May verse na hindi nahanap ng Pangaral, o may naisip kang isa pang punto? I-type ito.',
+ cap='Magdagdag ng verse at Magdagdag ng main point, sa ilalim ng listahan ng verses.',
+ steps=[f'Sa ilalim ng listahan sa step 2, i-type ang reference sa {U("Magdagdag ng verse")}, halimbawa “Roma 8:28” o “Juan 3:16”, at i-tap ang {U("Idagdag")}.',
+        f'Para magdagdag ng main point, i-type ito sa {U("Magdagdag ng main point")} at i-tap ang {U("Idagdag")}.',
+        f'Napupunta sa dulo ang bago. Gamitin ang {U("↑")} at {U("↓")} para ilipat sa tamang puwesto, o {U("✕")} para alisin.',
+        'I-untick ang box sa kaliwa ng verse para hindi ito isama sa slides nang hindi inaalis.'],
+ after='''<ul><li>Gumagana rin ang range ng verses, gaya ng “Mga Awit 23:1-4”. Hinahati sa ilang slide ang mahabang passage.</li>
+<li>Gumagana ang Tagalog na pangalan ng aklat, gaya ng “Juan” at “Roma”.</li>
+<li>Para sa NKJV o ibang version na wala rito, tingnan ang <a href="/guides/nkjv-verse-slides/">NKJV verse slides</a>.</li></ul>''',
+ faq=[('Bakit hindi nahanap ng Pangaral ang verse ko?','Hinahanap nito ang reference na nakasulat gaya ng “Juan 3:16”. Hindi makikita ang verse na salita lang ang pagkakasulat, o may mali sa pangalan ng aklat. Idagdag ito rito.'),
+      ('Puwede bang palitan ang salita ng main point?','Oo. I-tap ang main point sa listahan at i-type sa ibabaw nito.')],
+ rel=[('/guides/sermon-main-points-bold/','Paano gumawa ng slides para sa main points mo'),('/guides/two-bible-versions-slides/','Paano magpakita ng dalawang Bible version sa isang slide')]))
+
+guide('pangaral', 'sermon-slide-look-title-slide', 'sermon-slide-look-title-slide', dict(
+ title='How to Change the Sermon Slide Look and Add a Title Slide · Pangaral',
+ desc='Choose how much text goes on each slide, dark or light colors, the letters and a background picture, and add a title slide with the sermon title, preacher and date.',
+ h1='How to change the slide look and add a title slide',
+ lead='Make the slides fit your church: bigger letters, your colors, a background picture, and a title slide to open the sermon.',
+ cap='Slide look: text on each slide, colors, letters and background.',
+ cap2='Add a title slide: sermon title, preacher and date.',
+ steps=[f'In step 3, open {U("Slide look")}.',
+        f'Under {U("Text on each slide")}, choose {U("Less text, bigger letters")}, {U("Normal")} or {U("More text, smaller letters")}.',
+        f'Pick the colors: {U("Dark background, light words")} or {U("Light background, dark words")}, and the {U("Letters")} (Classic, Clean, Bold, Book and more).',
+        f'For a background picture, tap {U("Choose a picture")}. A dark layer is added so the words stay easy to read.',
+        f'Tick {U("Add a title slide")} and type the {U("Sermon title")}, {U("Preacher")} and {U("Date")}. It becomes the first slide.'],
+ after='''<ul><li>The preview changes as you choose, so you can see it before presenting.</li>
+<li>In Awitan Presenter, the sermon can keep this look or use the same look as the songs.</li></ul>''',
+ faq=[('Which text size is best for a big church?','Less text, bigger letters. The back rows can read it, and long verses are split over more slides.'),
+      ('Do I have to fill in all three: title, preacher and date?','No. Fill in what you want shown.')],
+ rel=[('/guides/en/sermon-slides-powerpoint/','How to download sermon slides as PowerPoint'),('/guides/en/two-bible-versions-slides/','How to show two Bible versions on one slide')]),
+dict(
+ title='Paano Baguhin ang Itsura ng Sermon Slides at Magdagdag ng Title Slide · Pangaral',
+ desc='Piliin kung gaano karami ang text sa bawat slide, madilim o maliwanag na kulay, ang letra at background na larawan, at magdagdag ng title slide na may pamagat ng sermon, mangangaral at petsa.',
+ h1='Paano baguhin ang itsura ng slides at magdagdag ng title slide',
+ lead='Iangkop ang slides sa church ninyo: mas malalaking letra, sariling kulay, background na larawan, at title slide para buksan ang sermon.',
+ cap='Itsura ng slides: dami ng text, kulay, letra at background.',
+ cap2='Magdagdag ng title slide: pamagat ng sermon, mangangaral at petsa.',
+ steps=[f'Sa step 3, buksan ang {U("Itsura ng slides")}.',
+        f'Sa {U("Dami ng text sa bawat slide")}, piliin ang {U("Kaunting text, malalaking letra")}, {U("Katamtaman")} o {U("Mas maraming text, mas maliit na letra")}.',
+        f'Piliin ang kulay: {U("Madilim na background, maliwanag na letra")} o {U("Maliwanag na background, madilim na letra")}, at ang {U("Letra")} (Classic, Simple, Makapal, Aklat at iba pa).',
+        f'Para sa background na larawan, i-tap ang {U("Pumili ng larawan")}. May dagdag na madilim na layer para madaling basahin ang salita.',
+        f'I-tsek ang {U("Magdagdag ng title slide")} at i-type ang {U("Pamagat ng sermon")}, {U("Mangangaral")} at {U("Petsa")}. Ito ang magiging unang slide.'],
+ after='''<ul><li>Nagbabago ang preview habang pumipili ka, kaya makikita mo ito bago ipakita.</li>
+<li>Sa Awitan Presenter, puwedeng manatili ang itsurang ito ng sermon o gamitin ang itsura ng songs.</li></ul>''',
+ faq=[('Anong laki ng text ang bagay sa malaking church?','Kaunting text, malalaking letra. Mababasa ito sa likod, at hinahati sa mas maraming slide ang mahahabang verse.'),
+      ('Kailangan bang punan ang tatlo: pamagat, mangangaral at petsa?','Hindi. Punan lang ang gusto mong ipakita.')],
+ rel=[('/guides/sermon-slides-powerpoint/','Paano i-download ang sermon slides bilang PowerPoint'),('/guides/two-bible-versions-slides/','Paano magpakita ng dalawang Bible version sa isang slide')]),
+ img2='sermon-slide-look-title-slide-title')
+
+guide('pangaral', 'save-bibles-offline', 'save-bibles-offline', dict(
+ title='How to Use Pangaral Offline and Save the Bibles (No Internet) · How-To',
+ desc='Make sermon slides with no internet: open Pangaral once online, then save all 3 Bibles (KJV, BSB, Ang Biblia 1905) for offline, about 4 MB.',
+ h1='How to use Pangaral offline and save the Bibles',
+ lead='No signal in the chapel or the province? Save the Bibles once, and Pangaral works with no internet.',
+ cap='Use it without internet: Save all 3 Bibles for offline.',
+ steps=['Open Pangaral once with internet. From then on it opens on this device even offline.',
+        f'Scroll to {U("Use it without internet")} (step 4).',
+        f'Tap {U("Save all 3 Bibles for offline (about 4 MB)")}.',
+        'When it is done, it says “Ready offline: the app, King James Version, Berean Standard Bible, Ang Biblia 1905”. You can now make slides, present and download with no internet.'],
+ after='''<ul><li>Do this on Wi-Fi, once per phone or laptop.</li>
+<li>Install Pangaral as an app (the button is in the same box) to open it from the home screen like any app.</li>
+<li>Sending slides to Awitan Presenter needs internet, unless Presenter is on the same laptop.</li></ul>''',
+ faq=[('How much space does it take?','About 4 MB for the three Bibles.'),
+      ('Do I need to save them again after an update?','No. They stay saved. Pangaral gets its own updates the next time it is opened online.')],
+ rel=[('/guides/en/mobile-data/','How much mobile data do the apps use?'),('/guides/en/sermon-verse-slides/','Pangaral: verse slides from your sermon')]),
+dict(
+ title='Paano Gamitin ang Pangaral nang Offline at I-save ang Bibles (Walang Internet) · How-To',
+ desc='Gumawa ng sermon slides kahit walang internet: buksan nang minsan ang Pangaral nang online, tapos i-save ang 3 Bible (KJV, BSB, Ang Biblia 1905) para sa offline, mga 4 MB.',
+ h1='Paano gamitin ang Pangaral nang offline at i-save ang Bibles',
+ lead='Walang signal sa kapilya o sa probinsya? I-save nang minsan ang Bibles, at gagana ang Pangaral kahit walang internet.',
+ cap='Gamitin kahit walang internet: I-save ang 3 Bible para sa offline.',
+ steps=['Buksan nang minsan ang Pangaral nang may internet. Mula noon, bubukas na ito sa device na ito kahit offline.',
+        f'Mag-scroll sa {U("Gamitin kahit walang internet")} (step 4).',
+        f'I-tap ang {U("I-save ang 3 Bible para sa offline (mga 4 MB)")}.',
+        'Pagkatapos, sasabihin nito ang “Handa offline: ang app, King James Version, Berean Standard Bible, Ang Biblia 1905”. Puwede ka nang gumawa ng slides, magpakita at mag-download kahit walang internet.'],
+ after='''<ul><li>Gawin ito sa Wi-Fi, minsan bawat phone o laptop.</li>
+<li>I-install ang Pangaral bilang app (nasa parehong box ang button) para mabuksan ito mula sa home screen gaya ng ibang app.</li>
+<li>Kailangan ng internet para ipadala ang slides sa Awitan Presenter, maliban kung nasa parehong laptop ang Presenter.</li></ul>''',
+ faq=[('Gaano kalaking space ang kailangan?','Mga 4 MB para sa tatlong Bible.'),
+      ('Kailangan ko bang i-save ulit pagkatapos ng update?','Hindi. Nananatili silang naka-save. Kusang nag-a-update ang Pangaral sa susunod na buksan ito nang online.')],
+ rel=[('/guides/mobile-data/','Gaano karaming mobile data ang nagagamit ng apps?'),('/guides/sermon-verse-slides/','Pangaral: verse slides mula sa sermon mo')]))
+
 # ============================== HUB ==============================
 NAMES = {'awitan': ('🎵 Awitan', '🎵 Awitan'), 'presenter': ('📺 Awitan Presenter', '📺 Awitan Presenter'), 'pangaral': ('📖 Pangaral', '📖 Pangaral')}
 for lang in ('en', 'fil'):
