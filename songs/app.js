@@ -13,7 +13,7 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 
 /* ---------------- language ---------------- */
 const TX={
-en:{crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',crewEdit:'Edit in Takda',mineT:'My schedule',mineWho:'Are you on the worship schedule? Pick your name to see your dates.',minePick:'Pick your name',mineNot:'I am not on the schedule',mineNone:'No coming dates for you yet.',mineWeek:'This week',crewYou:r=>'You: '+r,mineChange:'Not you? Change',mineMore:n=>'and '+n+' more in Takda',
+en:{crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',crewEdit:'Edit in Takda',calBtn:'Add to my calendar',calP:n=>'Your serving dates as '+n+' show in your calendar app and update by themselves when the schedule changes.',calGoogle:'Google Calendar',calApple:'iPhone, iPad or Mac (Apple Calendar)',calCopy:'Copy the calendar link (Outlook and others)',calDl:'Download once (.ics file, does not update)',calNote:'Each date has a reminder 3 days before in Apple Calendar and Outlook. Google Calendar uses its own reminder settings. Calendar apps check for changes every few hours.',calLocal:'This device has no Team, so the calendar cannot update by itself. Download your dates as a file and open it to add them to your calendar.',calErr:'Could not make the calendar link. Check the internet, or download your dates once.',crewSvc:'Service:',crewAll:'All',crewUpd:(w,b)=>'Updated '+w+(b?' by '+b:''),mineT:'My schedule',mineWho:'Are you on the worship schedule? Pick your name to see your dates.',minePick:'Pick your name',mineNot:'I am not on the schedule',mineNone:'No coming dates for you yet.',mineWeek:'This week',crewYou:r=>'You: '+r,mineChange:'Not you? Change',mineMore:n=>'and '+n+' more in Takda',
 songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
  sortTitle:'Title A–Z',azL:'Jump to a letter',sortArtist:'Artist',sortKey:'Key',sortNew:'Recently edited',noSongs:'No songs yet. Add one, or import PDFs or ChordPro files.',noMatch:'No songs match.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Back',edit:'Edit',transpose:'Key',capo:'Capo',size:'Text size',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics only',nums:'Numbers (1 4 5)',
@@ -105,7 +105,7 @@ dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer 
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
  publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
  shotT:'Screenshot or photo',shotP:'Choose a screenshot or a clear photo of a song with chords. You can also paste a screenshot into the box below.',many:'One file has many songs (one per page, or each song starts with a heading)'},
-tl:{crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',crewEdit:'Baguhin sa Takda',mineT:'Schedule ko',mineWho:'Kasama ka ba sa worship schedule? Piliin ang pangalan mo para makita ang mga petsa mo.',minePick:'Piliin ang pangalan mo',mineNot:'Wala ako sa schedule',mineNone:'Wala ka pang darating na petsa.',mineWeek:'Ngayong linggo',crewYou:r=>'Ikaw: '+r,mineChange:'Hindi ikaw? Palitan',mineMore:n=>'at '+n+' pa sa Takda',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
+tl:{crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',crewEdit:'Baguhin sa Takda',calBtn:'Idagdag sa calendar ko',calP:n=>'Lalabas sa calendar app mo ang mga petsa ng paglilingkod mo bilang '+n+', at kusang mag-a-update kapag nagbago ang schedule.',calGoogle:'Google Calendar',calApple:'iPhone, iPad o Mac (Apple Calendar)',calCopy:'Kopyahin ang calendar link (Outlook at iba pa)',calDl:'I-download nang isang beses (.ics file, hindi mag-a-update)',calNote:'May paalala 3 araw bago ang bawat petsa sa Apple Calendar at Outlook. Sariling reminder settings ang gamit ng Google Calendar. Ilang oras bago makita ng calendar apps ang mga pagbabago.',calLocal:'Walang Team ang device na ito, kaya hindi kusang mag-a-update ang calendar. I-download ang mga petsa mo bilang file at buksan ito para maidagdag sa calendar mo.',calErr:'Hindi nagawa ang calendar link. Tingnan ang internet, o i-download nang isang beses ang mga petsa mo.',crewSvc:'Service:',crewAll:'Lahat',crewUpd:(w,b)=>'Na-update '+w+(b?' ni '+b:''),mineT:'Schedule ko',mineWho:'Kasama ka ba sa worship schedule? Piliin ang pangalan mo para makita ang mga petsa mo.',minePick:'Piliin ang pangalan mo',mineNot:'Wala ako sa schedule',mineNone:'Wala ka pang darating na petsa.',mineWeek:'Ngayong linggo',crewYou:r=>'Ikaw: '+r,mineChange:'Hindi ikaw? Palitan',mineMore:n=>'at '+n+' pa sa Takda',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
  sortTitle:'Title A–Z',azL:'Pumunta sa letra',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Bumalik',edit:'I-edit',transpose:'Key',capo:'Capo',size:'Laki ng letra',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics lang',nums:'Numbers (1 4 5)',
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa lineup',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
@@ -1133,7 +1133,8 @@ function viewSets(v){
     if(e.target.closest('[data-act=new]')){
       /* a new lineup goes to the section being looked at, the small group of a small group link, or the worship team */
       let grp=role==='group'?MYGRP():role==='admin'&&SETF?SETF:'';
-      const id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],grp,updated:now(),...mkBy()};touch('set',id);go('#/set/'+id)}};
+      const id=uid();D.sets[id]={id,name:'',date:nextSunday(),items:[],grp,updated:now(),...mkBy()};touch('set',id);go('#/set/'+id)}
+    if(e.target.closest('[data-act=crewcal]'))calDlg()};
 }
 function fmtDate(d){try{return new Date(d+'T00:00').toLocaleDateString(LANG==='tl'?'fil-PH':'en-PH',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}catch(e){return d}}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -1153,8 +1154,8 @@ function viewSet(v,id){
     ${ro?`<p class="impnote">🔒 ${T('lockedSet')}</p>`:''}${madeBy(S)}
     <div class="eg set-h"><label class="f2">${T('setName')}<input id="sn" value="${esc(S.name||'')}" placeholder="${LANG==='tl'?'hal. Sunday Service, Cell Group Biyernes':'e.g. Sunday Service, Friday Cell Group'}"${ro?' readonly':''}></label><label>${T('date')}<input id="sd" type="date" value="${esc(S.date||'')}"${ro?' readonly':''}></label>
       ${wsMeta().team&&canAdmin()&&groups.length?`<label>${T('lineupFor')}<select id="sg"><option value="">${esc(T('secWorship'))}</option>${groups.map(g=>`<option value="${esc(g.id)}"${S.grp===g.id?' selected':''}>${esc(g.name||T('secGroup1'))}</option>`).join('')}</select></label>`:wsMeta().team&&(S.grp||groups.length)?`<p class="soft small">${T('lineupFor')}: ${esc(grpName(S.grp||''))}</p>`:''}</div>
-    <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button>${crewFor(S.date).list.length?`<button class="btn ghost" data-act="crewtext">🎤 ${T('crewCopy')}</button>`:''}</div>
-    ${crewHTML(S.date)}
+    <div class="row sharerow"><button class="btn" data-act="share">🔗 ${T('share')}</button><button class="btn ghost" data-act="text">${T('copyText')}</button>${crewFor(S.date,S).list.length?`<button class="btn ghost" data-act="crewtext">🎤 ${T('crewCopy')}</button>`:''}</div>
+    ${crewHTML(S.date,S,ro)}
     <ol class="setl" id="setl">${items.map((it,i)=>{const s=it.deck?null:D.songs[it.song];return `<li data-i="${i}" draggable="true"${it.deck?' class="deck"':''}><span class="h" aria-hidden="true">⋮⋮</span><span class="n">${i+1}</span>
       ${it.deck?`<a class="t" href="#/play/${id}/${i}">${dIcon(D.decks[it.deck],it)} ${esc((D.decks[it.deck]&&D.decks[it.deck].title)||it.title||T('deckItem'))}<small>${esc((t=>t==='ann'?(it.n||0)+' slide'+((it.n||0)===1?'':'s')+' · announcement':t==='cd'?'Countdown':t==='pic'?'Picture':T('deckSub',it.n||0))((D.decks[it.deck]&&D.decks[it.deck].type)||it.t))}</small></a>`:`<a class="t" href="#/play/${id}/${i}">${esc(s.title)}<small>${esc(s.artist||'')}</small></a>`}
       ${ro?(it.deck?'':`<span class="k">${esc(setKey(it))}</span>`):`${it.deck?'':`<select data-act="ik" data-i="${i}" aria-label="${T('key')}">${keyOpts(setKey(it),'—')}</select>`}
@@ -1185,7 +1186,8 @@ function viewSet(v,id){
     if(a==='tv'){const w=wsMeta();window.open('/presenter/?set='+encodeURIComponent(id)+(w.team?'#team='+w.team.id:'#local'),'awitan-presenter');return}
     if(a==='share')shareSet(id);
     if(a==='text'){closeMenus();copyText(setText(S))}
-    if(a==='crewtext'){copyText((S.name||'Lineup')+(S.date?' · '+fmtDate(S.date):'')+'\n\n'+crewText(S.date))}
+    if(a==='crewtext'){copyText((S.name||'Lineup')+(S.date?' · '+fmtDate(S.date):'')+'\n\n'+crewText(S.date,S))}
+    if(a==='crewsvc'){if(ro)return;S.svc=b.dataset.k==='-'?'':b.dataset.k;touch('set',S.id);draw();return}
     if(a==='dup'){closeMenus();const n=uid();D.sets[n]={...JSON.parse(JSON.stringify(S)),id:n,name:(S.name||'')+' (2)',grp:ROLE()==='group'?MYGRP():(S.grp||'')};['cby','cbyr','cbyg','cbyd','cat'].forEach(k=>delete D.sets[n][k]);Object.assign(D.sets[n],mkBy());touch('set',n);go('#/set/'+n)}
     if(a==='del'){closeMenus();if(await ask(T('delSetQ',S.name||T('setName')))){removeItem('set',id);go('#/sets')}}};
   v.onchange=e=>{if(ro)return;if(e.target.dataset.act==='ik'){const i=+e.target.dataset.i;const s=D.songs[S.items[i].song];const val=e.target.value;S.items[i].key=val&&val!==(s.key||'')?val:'';touch('set',id)}};
@@ -1211,22 +1213,56 @@ function mineHTML(){
   const pick=`<select id="crewme" aria-label="${esc(T('minePick'))}"><option value="">${esc(T('minePick'))}…</option>${names.map(n=>`<option${n===me?' selected':''}>${esc(n)}</option>`).join('')}<option value="-">${esc(T('mineNot'))}</option></select>`;
   if(!me)return P.crewMe==='-'?'':`<div class="crew mine"><p style="margin:2px 0 8px">🎤 ${esc(T('mineWho'))}</p>${pick}</div>`;
   const list=myCrew(me),wk=ymd(new Date(Date.now()+6*864e5)),sets=live(D.sets),many=new Set(list.map(x=>x.book)).size>1;
-  const li=x=>{const st=sets.find(s=>s.date===x.d&&(!s.grp||ROLE()==='group'));const lbl=`<b>${esc(fmtDate(x.d))}</b>${x.d<=wk?` <span class="wk">${esc(T('mineWeek'))}</span>`:''}<br><span class="soft">${esc([many?x.book:'',x.svc,x.t,x.l].filter(Boolean).join(' · '))}</span> — ${x.roles.map(esc).join(', ')}`;
+  const li=x=>{const cand=sets.filter(s=>s.date===x.d&&(!s.grp||ROLE()==='group'));const st=cand.find(s=>crewFor(x.d,s).pick===svcKey(x))||cand.find(s=>!crewFor(x.d,s).pick)||cand[0];const lbl=`<b>${esc(fmtDate(x.d))}</b>${x.d<=wk?` <span class="wk">${esc(T('mineWeek'))}</span>`:''}<br><span class="soft">${esc([many?x.book:'',x.svc,x.t,x.l].filter(Boolean).join(' · '))}</span> — ${x.roles.map(esc).join(', ')}`;
     return `<li>${st?`<a href="#/set/${st.id}">${lbl}</a>`:lbl}</li>`};
-  return `<details class="crew mine" open><summary>⭐ ${esc(T('mineT'))} · ${esc(me)}</summary>${list.length?`<ul class="minel">${list.slice(0,6).map(li).join('')}</ul>${list.length>6?`<p class="soft small">${esc(T('mineMore',list.length-6))}</p>`:''}`:`<p class="soft">${esc(T('mineNone'))}</p>`}<p class="soft small">${esc(T('mineChange'))} ${pick}</p></details>`}
-function crewFor(date){if(!date)return{any:false,list:[]};const src=crewSrc();const list=[];
-  for(const b of src)for(const s of b.scheds||[])for(const r of s.rows||[])if(r.d===date)list.push({bid:b.id||'',book:b.name||'',svc:s.name||'',time:r.t||'',label:r.l||'',text:!!r.x,roles:(s.cols||[]).map((c,i)=>({role:c,names:(r.c&&r.c[i])||[]})).filter(x=>x.names.length)});
-  return{any:src.length>0,list}}
-function crewHTML(date){const c=crewFor(date);if(!c.any)return '';
+  return `<details class="crew mine" open><summary>⭐ ${esc(T('mineT'))} · ${esc(me)}</summary>${list.length?`<ul class="minel">${list.slice(0,6).map(li).join('')}</ul>${list.length>6?`<p class="soft small">${esc(T('mineMore',list.length-6))}</p>`:''}`:`<p class="soft">${esc(T('mineNone'))}</p>`}<p class="row" style="margin:8px 0"><button class="btn" data-act="crewcal">📅 ${esc(T('calBtn'))}</button></p><p class="soft small">${esc(T('mineChange'))} ${pick}</p></details>`}
+/* ---------- my serving dates in a calendar app ---------- */
+function icsLocal(me){const pad=n=>String(n).padStart(2,'0'),e=x=>String(x||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dunong Agapay//Takda//EN','X-WR-CALNAME:'+e(me)];
+  myCrew(me).forEach((x,i)=>{const d=x.d.replace(/-/g,''),m=String(x.t).match(/(\d{1,2})(?::(\d{2}))?\s*([ap])/i);L.push('BEGIN:VEVENT','UID:'+d+'-'+i+'-'+nrm(x.svc).replace(/\W/g,'')+'@agapay.dunong.org','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''));
+    if(m){let h=+m[1]%12+(/p/i.test(m[3])?12:0);const mi=+(m[2]||0);L.push('DTSTART:'+d+'T'+pad(h)+pad(mi)+'00','DTEND:'+d+'T'+pad(Math.min(23,h+2))+pad(h+2>23?59:mi)+'00')}
+    else{const n=new Date(x.d+'T00:00');n.setDate(n.getDate()+1);L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+ymd(n).replace(/-/g,''))}
+    L.push('SUMMARY:'+e(x.roles.join(', ')+' · '+[x.svc,x.l].filter(Boolean).join(' · ')),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(x.roles.join(', ')),'TRIGGER:-P3D','END:VALARM','END:VEVENT')});
+  L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
+function calDownload(me){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([icsLocal(me)],{type:'text/calendar'}));a.download=(me.replace(/[^\w .-]+/g,'')||'schedule')+'.ics';document.body.appendChild(a);a.click();a.remove()}
+async function calDlg(){const me=crewMe();if(!me)return;const w=wsMeta();
+  const dl=`<button class="btn ghost" data-a="dl">⬇ ${esc(T('calDl'))}</button>`;
+  if(!w.team){modal(`<h3>📅 ${esc(T('calBtn'))}</h3><p class="soft">${esc(T('calLocal'))}</p><div class="row">${dl}<button class="btn" data-a="no">${esc(T('done'))}</button></div>`);
+    $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='dl')calDownload(me);closeModal()};return}
+  modal(`<h3>📅 ${esc(T('calBtn'))}</h3><p class="soft">⏳</p>`);
+  let tok;try{tok=(await api('/api/t/'+w.team.id+'/cal',{method:'POST',body:{name:me}})).tok}catch(e){modal(`<h3>📅 ${esc(T('calBtn'))}</h3><p>${esc(T('calErr'))}</p><div class="row">${dl}<button class="btn" data-a="no">${esc(T('done'))}</button></div>`);
+    $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='dl')calDownload(me);closeModal()};return}
+  const https=API+'/api/cal/'+tok+'.ics',webcal=https.replace(/^https?:/,'webcal:');
+  modal(`<h3>📅 ${esc(T('calBtn'))}</h3><p class="soft">${esc(T('calP',me))}</p>
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:8px">
+      <a class="btn pri" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}">${esc(T('calGoogle'))}</a>
+      <a class="btn" href="${esc(webcal)}">${esc(T('calApple'))}</a>
+      <button class="btn ghost" data-a="copy">🔗 ${esc(T('calCopy'))}</button>${dl}</div>
+    <p class="soft small">${esc(T('calNote'))}</p><div class="row"><button class="btn" data-a="no">${esc(T('done'))}</button></div>`);
+  $('#dlg-in').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='copy'){copyText(https);return}if(a.dataset.a==='dl')calDownload(me);closeModal()}}
+/* one lineup = one service: the lineup keeps the service it is for (S.svc). With none picked, a service whose name is in the
+   lineup's name is used (e.g. "Youth Service" → Youth); otherwise every service of that date is shown */
+const svcKey=x=>x.svc+'|'+x.time;
+function crewFor(date,S){if(!date)return{any:false,list:[],all:[]};const src=crewSrc();const all=[];
+  for(const b of src)for(const s of b.scheds||[])for(const r of s.rows||[])if(r.d===date)all.push({bid:b.id||'',book:b.name||'',at:b.at||0,by:b.by||'',svc:s.name||'',time:r.t||'',label:r.l||'',text:!!r.x,roles:(s.cols||[]).map((c,i)=>({role:c,names:(r.c&&r.c[i])||[]})).filter(x=>x.names.length)});
+  let list=all,pick='';const keys=[...new Set(all.map(svcKey))];
+  if(S&&keys.length>1){
+    if(S.svc&&keys.includes(S.svc)){pick=S.svc;list=all.filter(x=>svcKey(x)===pick)}
+    else if(!S.svc){const nmS=nrm(S.name);const hit=nmS?keys.filter(k=>{const n=nrm(k.split('|')[0]);return n&&nmS.includes(n)}):[];if(hit.length===1){pick=hit[0];list=all.filter(x=>svcKey(x)===pick)}}}
+  return{any:src.length>0,list,all,keys,pick}}
+function crewHTML(date,S,ro){const c=crewFor(date,S);if(!c.any)return '';
   const many=new Set(c.list.map(x=>x.book)).size>1,me=nrm(crewMe()),nm=n=>me&&nrm(n)===me?`<mark class="me">${esc(n)}</mark>`:esc(n);
   const mine=me?[...new Set(c.list.flatMap(x=>x.roles.filter(r=>r.names.some(n=>nrm(n)===me)).map(r=>r.role)))]:[];
   const body=c.list.length?c.list.map(x=>`<div class="crew1"><b>${esc([many?x.book:'',x.svc,x.time,x.text?'':x.label].filter(Boolean).join(' · '))}</b>${x.text?`<p class="soft">${esc(x.label)}</p>`:x.roles.length?`<dl>${x.roles.map(r=>`<dt>${esc(r.role)}</dt><dd>${r.names.map(nm).join(', ')}</dd>`).join('')}</dl>`:`<p class="soft">${T('crewEmpty')}</p>`}</div>`).join(''):`<p class="soft">${T('crewNone')}</p>`;
-  return `<details class="crew" id="crew"${P.crewOpen===false?'':' open'}><summary>🎤 ${T('crewT')}${c.list.length?'':' · '+T('crewNoneS')}${mine.length?` · <span class="wk">⭐ ${esc(T('crewYou',mine.join(', ')))}</span>`:''}</summary>${body}${crewEdit(c)}</details>`}
+  const lab=k=>{const x=c.all.find(y=>svcKey(y)===k);return [x.svc,x.time].filter(Boolean).join(' · ')||T('crewT')};
+  const chips=S&&c.keys.length>1?`<div class="row crewsvc" role="group" aria-label="${esc(T('crewSvc'))}"><span class="soft small">${esc(T('crewSvc'))}</span><button class="tg" data-act="crewsvc" data-k="-" aria-pressed="${!c.pick}"${ro?' disabled':''}>${esc(T('crewAll'))}</button>${c.keys.map(k=>`<button class="tg" data-act="crewsvc" data-k="${esc(k)}" aria-pressed="${c.pick===k}"${ro?' disabled':''}>${esc(lab(k))}</button>`).join('')}</div>`:'';
+  const upd=(c.list.find(x=>x.at)||c.all.find(x=>x.at)||{});
+  return `<details class="crew" id="crew"${P.crewOpen===false?'':' open'}><summary>🎤 ${T('crewT')}${c.list.length?'':' · '+T('crewNoneS')}${mine.length?` · <span class="wk">⭐ ${esc(T('crewYou',mine.join(', ')))}</span>`:''}</summary>${chips}${body}${upd.at?`<p class="soft small">${esc(T('crewUpd',new Date(upd.at).toLocaleString(LANG==='tl'?'fil-PH':'en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),upd.by))}</p>`:''}${crewEdit(c)}</details>`}
 /* editors get a straight link to change this schedule in Takda; everyone else sees where it comes from */
 function crewEdit(c){const w=wsMeta(),bid=(c.list.find(x=>x.bid)||{}).bid;
   if(w.team&&ROLE()==='admin'&&bid)return `<p class="small"><a class="btn" href="/scheduler/#team=${encodeURIComponent(w.team.id)}&b=${encodeURIComponent(bid)}">✎ ${T('crewEdit')}</a></p>`;
   return `<p class="soft small">${T('crewFrom')} <a href="/scheduler/">Takda</a></p>`}
-function crewText(date){const c=crewFor(date);if(!c.list.length)return '';
+function crewText(date,S){const c=crewFor(date,S);if(!c.list.length)return '';
   return '🎤 '+T('crewT')+'\n'+c.list.map(x=>[x.svc,x.time].filter(Boolean).join(' · ')+'\n'+(x.text?x.label:x.roles.map(r=>'• '+r.role+': '+r.names.join(', ')).join('\n'))).join('\n\n')}
 function setText(S){
   /* a countdown or a picture from the Presenter has no words to send */

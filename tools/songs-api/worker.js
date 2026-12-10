@@ -11,6 +11,11 @@
                                                                  the change is refused (in "rejected", with the server's copy) so a device never writes over another's work.
      GET    /api/t/:id/tbooks                                 -> {books}        editor: the Takda schedules saved in this team [{id, name, updated}]
      GET    /api/t/:id/tbook/:bid                             -> {id, data, updated, deleted}   editor: one saved Takda schedule
+     GET    /api/t/:id/tbook/:bid/hist                        -> {versions}     editor: earlier versions kept (one per 10 minutes of work, each Publish, last 30)
+     GET    /api/t/:id/tbook/:bid/hist/:updated               -> {data, updated} editor: one earlier version
+     POST   /api/t/:id/cal                  {name}            -> {tok}          any link: a calendar link for one person's serving dates
+     GET    /api/cal/:tok.ics                                 -> text/calendar  no key: that person's dates from the team's Takda schedules
+                                                                 (a small group link's calendar is empty when the editor hides schedules from small groups)
      GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 22 s until anything in the team changes
      GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Pangaral)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
@@ -76,11 +81,44 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS lib (id TEXT PRIMARY KEY, data TEXT NOT NULL, rights TEXT NOT NULL, team TEXT, added INTEGER, updated INTEGER)`,
   /* links with less power than the editor link. The key is kept so the editor can show it again; only its hash is used to sign in */
   `CREATE TABLE IF NOT EXISTS keys (team TEXT NOT NULL, role TEXT NOT NULL, grp TEXT NOT NULL DEFAULT '', key TEXT NOT NULL, keyhash TEXT NOT NULL, created INTEGER, PRIMARY KEY (team, role, grp))`,
-  `CREATE INDEX IF NOT EXISTS keys_hash ON keys (team, keyhash)`
+  `CREATE INDEX IF NOT EXISTS keys_hash ON keys (team, keyhash)`,
+  /* earlier versions of Takda schedules (kind "tbook"), so a mistake can be undone from any device */
+  `CREATE TABLE IF NOT EXISTS hist (team TEXT NOT NULL, id TEXT NOT NULL, updated INTEGER NOT NULL, data TEXT, PRIMARY KEY (team, id, updated))`,
+  /* calendar links: one per person, shows only that person's serving dates */
+  `CREATE TABLE IF NOT EXISTS cals (tok TEXT PRIMARY KEY, team TEXT NOT NULL, role TEXT, grp TEXT, name TEXT, created INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS cals_team ON cals (team, name)`
 ];
+const HIST_GAP = 10 * 60e3, HIST_KEEP = 30;
+/* ---------- calendar (.ics) ---------- */
+const icsEsc = s => String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const icsFold = l => { const out = []; let x = l; while (x.length > 74) { out.push(x.slice(0, 74)); x = ' ' + x.slice(74); } out.push(x); return out.join('\r\n'); };
+function icsTime(t) { const m = String(t || '').match(/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m?\b/i) || String(t || '').match(/\b(\d{1,2}):(\d{2})\b/);
+  if (!m) return null; let h = +m[1], mi = +(m[2] || 0); if (m[3]) { const pm = /p/i.test(m[3]); if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; } if (h > 23 || mi > 59) return null; return [h, mi]; }
+function calICS(name, teamName, books) {
+  const k = String(name).trim().replace(/\s+/g, ' ').toLowerCase(), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const from = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10), pad = n => String(n).padStart(2, '0');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dunong Agapay//Takda//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-CALNAME:' + icsEsc(name + ' · ' + (teamName || 'Worship team')), 'X-PUBLISHED-TTL:PT1H', 'REFRESH-INTERVAL;VALUE=DURATION:PT1H'];
+  for (const b of books) (b.scheds || []).forEach((s, si) => (s.rows || []).forEach(r => {
+    if (r.x || !r.d || r.d < from) return;
+    const roles = (s.cols || []).filter((c, i) => ((r.c && r.c[i]) || []).some(n => String(n).trim().replace(/\s+/g, ' ').toLowerCase() === k));
+    if (!roles.length) return;
+    const d = r.d.replace(/-/g, ''), tm = icsTime(r.t);
+    const others = (s.cols || []).map((c, i) => ((r.c && r.c[i]) || []).length ? c + ': ' + r.c[i].join(', ') : '').filter(Boolean).join('\n');
+    L.push('BEGIN:VEVENT', 'UID:' + (b.id || 'b') + '-' + si + '-' + d + '-' + pad((tm || [0])[0]) + '@agapay.dunong.org', 'DTSTAMP:' + now);
+    if (tm) { const eh = tm[0] + 2 > 23 ? 23 : tm[0] + 2, em = tm[0] + 2 > 23 ? 59 : tm[1];
+      L.push('DTSTART:' + d + 'T' + pad(tm[0]) + pad(tm[1]) + '00', 'DTEND:' + d + 'T' + pad(eh) + pad(em) + '00'); }
+    else { const nx = new Date(r.d + 'T00:00:00Z'); nx.setUTCDate(nx.getUTCDate() + 1); L.push('DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + nx.toISOString().slice(0, 10).replace(/-/g, '')); }
+    L.push('SUMMARY:' + icsEsc(roles.join(', ') + ' · ' + [s.name, r.l].filter(Boolean).join(' · ')),
+      'DESCRIPTION:' + icsEsc((b.title ? b.title + '\n' : '') + [s.name, r.t, r.l].filter(Boolean).join(' · ') + '\n\n' + others),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(roles.join(', ') + ' · ' + (s.name || '')), 'TRIGGER:-P3D', 'END:VALARM', 'END:VEVENT');
+  }));
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n') + '\r\n';
+}
 let ready = false;
 /* shown at the server's address, so anyone can see which worker.js is deployed; change it with every new worker.js */
-const WORKER_VERSION = '2026-12-11';
+const WORKER_VERSION = '2026-12-12';
 /* a phone that already has this version (?u=UPDATED): answer only the live state, not every song again */
 const same = (url, updated) => { const u = url.searchParams.get('u'); return u !== null && u !== '' && +u === +updated; };
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -219,7 +257,7 @@ async function cleanFiles(db, dry) {
    Text tables only, unless BACKUP_FILES=1 (PDF pieces are big and can be re-uploaded from the phones).
    Keeps the last BACKUP_KEEP runs (default 35). On the Workers free plan a run has 10 ms of CPU; a library of
    a few thousand songs fits, bigger ones need the Workers Paid plan (the run then just stops at the limit, nothing breaks). */
-const BACKUP_TABLES = ['teams', 'keys', 'items', 'shares', 'lib', 'outs', 'reports'];
+const BACKUP_TABLES = ['teams', 'keys', 'items', 'shares', 'lib', 'outs', 'reports', 'hist', 'cals'];
 const BACKUP_PAGE = 400;
 function bkEsc(v) { /* a cell as JSON; data columns already hold JSON text, so they are embedded as they are */
   return v == null ? 'null' : typeof v === 'number' ? String(v) : JSON.stringify(v);
@@ -249,7 +287,7 @@ async function backupTable(db, bucket, prefix, table, keyCols) {
   await bucket.put(`${prefix}/${table}.ndjson`, new Blob(parts, { type: 'application/x-ndjson' }), { customMetadata: { rows: String(n) } });
   return n;
 }
-const BACKUP_KEYS = { teams: ['id'], keys: ['team', 'role', 'grp'], items: ['team', 'kind', 'id'], shares: ['sid'], lib: ['id'], outs: ['code'], reports: ['id'], files: ['team', 'fid', 'part'] };
+const BACKUP_KEYS = { teams: ['id'], keys: ['team', 'role', 'grp'], items: ['team', 'kind', 'id'], shares: ['sid'], lib: ['id'], outs: ['code'], reports: ['id'], files: ['team', 'fid', 'part'], hist: ['team', 'id', 'updated'], cals: ['tok'] };
 async function runBackup(env, why) {
   const db = env.DB, bucket = env.BACKUP;
   if (!bucket) throw new Error('No R2 bucket is bound as BACKUP.');
@@ -437,6 +475,19 @@ export default {
         return json(req, { ...JSON.parse(r.data), rights: r.rights, updated: r.updated }, 200, cache);
       }
 
+      /* one person's serving dates as a calendar feed (Google Calendar, iPhone, Outlook). The link is the only key. */
+      if (p[1] === 'cal' && p[2] && req.method === 'GET') {
+        const tok = p[2].replace(/\.ics$/i, '');
+        if (!/^[A-Za-z0-9]{16,40}$/.test(tok)) return fail(req, 'bad link');
+        const c = await db.prepare('SELECT team, role, grp, name FROM cals WHERE tok = ?').bind(tok).first();
+        if (!c) return fail(req, 'This calendar link is not valid anymore.', 404);
+        const tm = await db.prepare('SELECT name FROM teams WHERE id = ?').bind(c.team).first();
+        if (!tm) return fail(req, 'This calendar link is not valid anymore.', 404);
+        const rs = await db.prepare("SELECT id, data FROM items WHERE team = ? AND kind = 'sched' AND deleted = 0").bind(c.team).all();
+        const books = rs.results.map(r => { try { return { ...JSON.parse(r.data), id: r.id }; } catch (e) { return null; } }).filter(b => b && !(c.role === 'group' && b.nogrp));
+        return new Response(calICS(c.name, tm.name, books), { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'public, max-age=900', ...cors(req) } });
+      }
+
       /* livestream overlay: wait until the Presenter shows something new (long poll, checks every second) */
       if (p[1] === 'o' && p[2] && req.method === 'GET') {
         const code = p[2], since = +url.searchParams.get('v') || 0;
@@ -518,7 +569,7 @@ export default {
           const sids = (await db.prepare('SELECT sid FROM shares WHERE team = ?').bind(id).all()).results.map(r => r.sid);
           const st = [];
           for (let i = 0; i < sids.length; i += 90) { const part = sids.slice(i, i + 90); st.push(db.prepare(`DELETE FROM live WHERE sid IN (${part.map(() => '?').join(',')})`).bind(...part)); }
-          for (const t of ['shares', 'items', 'files', 'fileseen', 'keys', 'outs']) st.push(db.prepare(`DELETE FROM ${t} WHERE team = ?`).bind(id));
+          for (const t of ['shares', 'items', 'files', 'fileseen', 'keys', 'outs', 'hist', 'cals']) st.push(db.prepare(`DELETE FROM ${t} WHERE team = ?`).bind(id));
           st.push(db.prepare('DELETE FROM teams WHERE id = ?').bind(id));
           await db.batch(st);
           return json(req, { ok: true, deleted: id });
@@ -541,8 +592,9 @@ export default {
           }
           /* Takda schedules: refuse a change made from an older copy than the server has (another device saved first) */
           const tb = ch.filter(c => c.kind === 'tbook' && typeof c.id === 'string').slice(0, 20), tbNow = {};
-          for (const c of tb) { const r0 = await db.prepare("SELECT updated FROM items WHERE team = ? AND kind = 'tbook' AND id = ?").bind(id, c.id).first(); tbNow[c.id] = r0 ? r0.updated : null; }
-          const tooBig = [];
+          const tbRow = {};
+          for (const c of tb) { const r0 = await db.prepare("SELECT updated, data, deleted FROM items WHERE team = ? AND kind = 'tbook' AND id = ?").bind(id, c.id).first(); tbNow[c.id] = r0 ? r0.updated : null; tbRow[c.id] = r0; }
+          const tooBig = [], hist = [];
           const allowed = c => {
             if (c.kind === 'tbook') return role === 'admin' && (c.base == null || tbNow[c.id] == null || +c.base === tbNow[c.id]);
             if (role === 'admin') return true;
@@ -556,6 +608,7 @@ export default {
             if (!allowed(c)) { rejected.push({ kind: c.kind, id: c.id }); return; }
             const data = c.data ? JSON.stringify(c.data) : (c.deleted ? null : "{}");
             if (data && data.length > (c.kind === 'tbook' ? MAX_TBOOK : MAX_ITEM)) { tooBig.push({ kind: c.kind, id: c.id }); return; }
+            if (c.kind === 'tbook') hist.push({ c, data });
             st.push(db.prepare(`INSERT INTO items (team, kind, id, data, updated, deleted, seq) VALUES (?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(team, kind, id) DO UPDATE SET data = excluded.data, updated = excluded.updated, deleted = excluded.deleted, seq = excluded.seq
               WHERE excluded.updated >= items.updated`).bind(id, c.kind, c.id, data, Math.floor(+c.updated || 0), c.deleted ? 1 : 0, now + i));
@@ -564,6 +617,15 @@ export default {
             const n = ch.find(c => c.kind === 'team').data.name;
             st.push(db.prepare('UPDATE teams SET name = ? WHERE id = ?').bind(String(n).slice(0, 80), id));
           }
+          /* earlier versions: keep the copy being replaced when the last kept one is 10 minutes older; keep each Publish (snap) */
+          for (const { c, data } of hist) {
+            if (c.deleted) { st.push(db.prepare('DELETE FROM hist WHERE team = ? AND id = ?').bind(id, c.id)); continue; }
+            const old = tbRow[c.id], last = await db.prepare('SELECT MAX(updated) u FROM hist WHERE team = ? AND id = ?').bind(id, c.id).first();
+            const lu = last && last.u || 0;
+            if (old && !old.deleted && old.data && old.updated - lu >= HIST_GAP) st.push(db.prepare('INSERT OR IGNORE INTO hist (team, id, updated, data) VALUES (?, ?, ?, ?)').bind(id, c.id, old.updated, old.data));
+            if (c.snap) st.push(db.prepare('INSERT OR REPLACE INTO hist (team, id, updated, data) VALUES (?, ?, ?, ?)').bind(id, c.id, Math.floor(+c.updated || 0), data));
+            st.push(db.prepare('DELETE FROM hist WHERE team = ? AND id = ? AND updated NOT IN (SELECT updated FROM hist WHERE team = ? AND id = ? ORDER BY updated DESC LIMIT ?)').bind(id, c.id, id, c.id, HIST_KEEP));
+          }
           if (st.length) await db.batch(st);
           /* pull with 15 s of overlap so a write that finished late is never missed */
           const since = Math.max(0, (+body.since || 0) - 15e6);
@@ -571,7 +633,8 @@ export default {
           const all = rs.results.map(r => ({ kind: r.kind, id: r.id, data: r.data ? JSON.parse(r.data) : null, updated: r.updated, deleted: !!r.deleted, seq: r.seq }));
           /* a small group sees all songs, but only its own group's lineups */
           const visible = it => it.kind === 'tbook' ? false /* fetched on its own by Takda (GET tbook), never in a sync */ : role !== 'group' || (it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
-          const items = all.filter(visible);
+          /* the editor can hide Takda schedules from small groups: those devices get it as removed */
+          const items = all.map(it => role === 'group' && it.kind === 'sched' && it.data && it.data.nogrp ? { kind: 'sched', id: it.id, data: null, updated: it.updated, deleted: true, seq: it.seq } : it).filter(visible);
           /* The next pull looks back 15 s before the cursor (see above). Once this pull has covered that window, move the
              cursor up to 15 s before now, so an idle device does not download the last big import again every minute. */
           const more = all.length === 2000;
@@ -593,6 +656,28 @@ export default {
           if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
           const rs = await db.prepare("SELECT id, json_extract(data, '$.name') name, updated FROM items WHERE team = ? AND kind = 'tbook' AND deleted = 0 ORDER BY updated DESC").bind(id).all();
           return json(req, { books: rs.results.map(r => ({ id: r.id, name: r.name || '', updated: r.updated })), v: WORKER_VERSION }, 200, { 'Cache-Control': 'no-store' });
+        }
+        if (p[3] === 'tbook' && p[4] && p[5] === 'hist' && req.method === 'GET') {
+          if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
+          if (p[6]) {
+            const r = await db.prepare('SELECT data, updated FROM hist WHERE team = ? AND id = ? AND updated = ?').bind(id, p[4], +p[6] || 0).first();
+            if (!r) return fail(req, 'not found', 404);
+            return json(req, { data: JSON.parse(r.data), updated: r.updated }, 200, { 'Cache-Control': 'no-store' });
+          }
+          const rs = await db.prepare("SELECT updated, json_extract(data, '$.by') by, json_extract(data, '$.pub') pub FROM hist WHERE team = ? AND id = ? ORDER BY updated DESC").bind(id, p[4]).all();
+          return json(req, { versions: rs.results.map(r => ({ updated: r.updated, by: r.by || '', pub: !!r.pub })) }, 200, { 'Cache-Control': 'no-store' });
+        }
+        if (p[3] === 'cal' && req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+          if (!name) return fail(req, 'name needed');
+          const ex = await db.prepare('SELECT tok FROM cals WHERE team = ? AND name = ? AND role = ? AND grp = ?').bind(id, name, team.role, team.grp || '').first();
+          if (ex) return json(req, { tok: ex.tok });
+          const n = await db.prepare('SELECT COUNT(*) n FROM cals WHERE team = ?').bind(id).first();
+          if (n && n.n >= 1000) return fail(req, 'Too many calendar links in this team.', 429);
+          const tok = rid(24);
+          await db.prepare('INSERT INTO cals (tok, team, role, grp, name, created) VALUES (?, ?, ?, ?, ?, ?)').bind(tok, id, team.role, team.grp || '', name, Date.now()).run();
+          return json(req, { tok });
         }
         if (p[3] === 'tbook' && p[4] && req.method === 'GET') {
           if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
