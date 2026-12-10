@@ -14,6 +14,10 @@
      GET    /api/t/:id/tbook/:bid/hist                        -> {versions}     editor: earlier versions kept (one per 10 minutes of work, each Publish, last 30)
      GET    /api/t/:id/tbook/:bid/hist/:updated               -> {data, updated} editor: one earlier version
      POST   /api/t/:id/cal                  {name}            -> {tok}          any link: a calendar link for one person's serving dates
+     GET    /api/push/key                                     -> {key}          the public key phones need to turn on reminders ("" when not set up)
+     POST   /api/t/:id/push                 {sub, name, lang} -> {ok}           any link: remind this phone 3 days before "name" serves
+     DELETE /api/t/:id/push                 {endpoint}                         turn this phone's reminders off
+     POST   /api/t/:id/push/test            {endpoint}        -> {ok}           send a test reminder now
      GET    /api/cal/:tok.ics                                 -> text/calendar  no key: that person's dates from the team's Takda schedules
                                                                  (a small group link's calendar is empty when the editor hides schedules from small groups)
      GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 22 s until anything in the team changes
@@ -86,8 +90,92 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS hist (team TEXT NOT NULL, id TEXT NOT NULL, updated INTEGER NOT NULL, data TEXT, PRIMARY KEY (team, id, updated))`,
   /* calendar links: one per person, shows only that person's serving dates */
   `CREATE TABLE IF NOT EXISTS cals (tok TEXT PRIMARY KEY, team TEXT NOT NULL, role TEXT, grp TEXT, name TEXT, created INTEGER)`,
-  `CREATE INDEX IF NOT EXISTS cals_team ON cals (team, name)`
+  `CREATE INDEX IF NOT EXISTS cals_team ON cals (team, name)`,
+  /* push reminders: one row per phone and team; "sent" keeps a reminder from going out twice */
+  `CREATE TABLE IF NOT EXISTS subs (endpoint TEXT NOT NULL, team TEXT NOT NULL, role TEXT, grp TEXT, name TEXT, sub TEXT NOT NULL, lang TEXT, created INTEGER, PRIMARY KEY (endpoint, team))`,
+  `CREATE INDEX IF NOT EXISTS subs_team ON subs (team)`,
+  `CREATE TABLE IF NOT EXISTS sent (endpoint TEXT NOT NULL, team TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (endpoint, team, day))`
 ];
+/* ---------- Web Push (RFC 8291 message encryption + RFC 8292 VAPID), with the Workers' own WebCrypto ----------
+   Secrets: VAPID_PUBLIC (base64url, 65-byte P-256 point) and VAPID_PRIVATE (base64url, 32 bytes). Optional VAPID_SUBJECT (mailto:…).
+   Reminders go out from scheduled() on a Cron Trigger in the daytime (Manila), e.g. 0 0 * * * = 8:00 AM. */
+const b64u = b => { let s = ''; const u = new Uint8Array(b); for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = s => { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+const cat = (...a) => { const n = a.reduce((x, y) => x + y.length, 0), o = new Uint8Array(n); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const utf8 = s => new TextEncoder().encode(s);
+async function hmac(key, data) { const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return new Uint8Array(await crypto.subtle.sign('HMAC', k, data)); }
+async function vapidJWT(env, endpoint) {
+  const pub = unb64u(env.VAPID_PUBLIC);
+  const key = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', d: env.VAPID_PRIVATE, x: b64u(pub.slice(1, 33)), y: b64u(pub.slice(33, 65)), ext: true }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const head = b64u(utf8(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+  const body = b64u(utf8(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: env.VAPID_SUBJECT || 'mailto:hello@dunong.org' })));
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, utf8(head + '.' + body));
+  return head + '.' + body + '.' + b64u(sig);
+}
+async function pushEncrypt(sub, text) {
+  const ua = unb64u(sub.keys.p256dh), auth = unb64u(sub.keys.auth);
+  const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const as = new Uint8Array(await crypto.subtle.exportKey('raw', eph.publicKey));
+  const uaKey = await crypto.subtle.importKey('raw', ua, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: uaKey }, eph.privateKey, 256));
+  const ikm = await hmac(await hmac(auth, ecdh), cat(utf8('WebPush: info\0'), ua, as, new Uint8Array([1])));
+  const salt = crypto.getRandomValues(new Uint8Array(16)), prk = await hmac(salt, ikm);
+  const cek = (await hmac(prk, cat(utf8('Content-Encoding: aes128gcm\0'), new Uint8Array([1])))).slice(0, 16);
+  const nonce = (await hmac(prk, cat(utf8('Content-Encoding: nonce\0'), new Uint8Array([1])))).slice(0, 12);
+  const k = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, k, cat(utf8(text), new Uint8Array([2]))));
+  return cat(salt, new Uint8Array([0, 0, 16, 0]), new Uint8Array([65]), as, ct);
+}
+/* send one message; returns the HTTP status (404/410 = this phone turned reminders off or the browser dropped it) */
+async function pushSend(env, sub, msg) {
+  const body = await pushEncrypt(sub, JSON.stringify(msg));
+  const r = await fetch(sub.endpoint, { method: 'POST', body, headers: { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'normal',
+    Authorization: 'vapid t=' + await vapidJWT(env, sub.endpoint) + ', k=' + env.VAPID_PUBLIC } });
+  return r.status;
+}
+const pushReady = env => !!(env.VAPID_PUBLIC && env.VAPID_PRIVATE);
+const PUSH_TX = {
+  en: { t: d => 'Serving in 3 days · ' + d, test: 'Reminders are on', testB: n => 'You will get a reminder 3 days before ' + n + ' serves.' },
+  tl: { t: d => 'Maglilingkod sa loob ng 3 araw · ' + d, test: 'Naka-on ang paalala', testB: n => 'Makakatanggap ka ng paalala 3 araw bago maglingkod si ' + n + '.' }
+};
+const dayName = (d, lang) => { try { return new Date(d + 'T00:00:00Z').toLocaleDateString(lang === 'tl' ? 'fil-PH' : 'en-PH', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }); } catch (e) { return d; } };
+/* who serves on "day" in a team's published schedules: Map name(lowercase) → [{roles, svc, time, label}] */
+function servingOn(books, day) {
+  const m = new Map(), k = n => String(n).trim().replace(/\s+/g, ' ').toLowerCase();
+  for (const b of books) for (const s of b.scheds || []) for (const r of s.rows || []) {
+    if (r.d !== day || r.x) continue;
+    (s.cols || []).forEach((c, i) => ((r.c && r.c[i]) || []).forEach(n => { const key = k(n); if (!m.has(key)) m.set(key, []);
+      let e = m.get(key).find(x => x.svc === s.name && x.time === r.t); if (!e) { e = { roles: [], svc: s.name || '', time: r.t || '', label: r.l || '' }; m.get(key).push(e); } if (!e.roles.includes(c)) e.roles.push(c); }));
+  }
+  return m;
+}
+async function runReminders(env, when) {
+  const db = env.DB; if (!pushReady(env)) return { off: true };
+  await setup(db);
+  const day = new Date(when + 8 * 3600e3 + 3 * 864e5).toISOString().slice(0, 10); /* Manila date, 3 days ahead */
+  const teams = await db.prepare('SELECT DISTINCT team FROM subs').all();
+  let sent = 0, gone = 0;
+  for (const { team } of teams.results) {
+    const rs = await db.prepare("SELECT data FROM items WHERE team = ? AND kind = 'sched' AND deleted = 0").bind(team).all();
+    const books = rs.results.map(r => { try { return JSON.parse(r.data); } catch (e) { return null; } }).filter(Boolean);
+    if (!books.length) continue;
+    const subs = await db.prepare('SELECT endpoint, role, grp, name, sub, lang FROM subs WHERE team = ?').bind(team).all();
+    for (const s of subs.results) {
+      const vis = books.filter(b => !(s.role === 'group' && b.nogrp));
+      const mine = servingOn(vis, day).get(String(s.name || '').trim().replace(/\s+/g, ' ').toLowerCase());
+      if (!mine) continue;
+      const done = await db.prepare('SELECT 1 FROM sent WHERE endpoint = ? AND team = ? AND day = ?').bind(s.endpoint, team, day).first();
+      if (done) continue;
+      const L = PUSH_TX[s.lang === 'tl' ? 'tl' : 'en'];
+      const msg = { title: L.t(dayName(day, s.lang)), body: mine.map(e => e.roles.join(', ') + ' · ' + [e.svc, e.time, e.label].filter(Boolean).join(' · ')).join('\n'), url: '/songs/#/sets', tag: 'serve-' + day };
+      let st = 0; try { st = await pushSend(env, JSON.parse(s.sub), msg); } catch (e) { st = 0; }
+      if (st === 404 || st === 410) { gone++; await db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(s.endpoint).run(); continue; }
+      if (st >= 200 && st < 300) { sent++; await db.prepare('INSERT OR IGNORE INTO sent (endpoint, team, day) VALUES (?, ?, ?)').bind(s.endpoint, team, day).run(); }
+    }
+  }
+  await db.prepare('DELETE FROM sent WHERE day < ?').bind(new Date(when - 10 * 864e5).toISOString().slice(0, 10)).run();
+  return { day, sent, gone };
+}
 const HIST_GAP = 10 * 60e3, HIST_KEEP = 30;
 /* ---------- calendar (.ics) ---------- */
 const icsEsc = s => String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
@@ -118,7 +206,7 @@ function calICS(name, teamName, books) {
 }
 let ready = false;
 /* shown at the server's address, so anyone can see which worker.js is deployed; change it with every new worker.js */
-const WORKER_VERSION = '2026-12-12';
+const WORKER_VERSION = '2026-12-13';
 /* a phone that already has this version (?u=UPDATED): answer only the live state, not every song again */
 const same = (url, updated) => { const u = url.searchParams.get('u'); return u !== null && u !== '' && +u === +updated; };
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -475,6 +563,8 @@ export default {
         return json(req, { ...JSON.parse(r.data), rights: r.rights, updated: r.updated }, 200, cache);
       }
 
+      if (p[1] === 'push' && p[2] === 'key' && req.method === 'GET') return json(req, { key: pushReady(env) ? env.VAPID_PUBLIC : '' });
+
       /* one person's serving dates as a calendar feed (Google Calendar, iPhone, Outlook). The link is the only key. */
       if (p[1] === 'cal' && p[2] && req.method === 'GET') {
         const tok = p[2].replace(/\.ics$/i, '');
@@ -569,7 +659,7 @@ export default {
           const sids = (await db.prepare('SELECT sid FROM shares WHERE team = ?').bind(id).all()).results.map(r => r.sid);
           const st = [];
           for (let i = 0; i < sids.length; i += 90) { const part = sids.slice(i, i + 90); st.push(db.prepare(`DELETE FROM live WHERE sid IN (${part.map(() => '?').join(',')})`).bind(...part)); }
-          for (const t of ['shares', 'items', 'files', 'fileseen', 'keys', 'outs', 'hist', 'cals']) st.push(db.prepare(`DELETE FROM ${t} WHERE team = ?`).bind(id));
+          for (const t of ['shares', 'items', 'files', 'fileseen', 'keys', 'outs', 'hist', 'cals', 'subs', 'sent']) st.push(db.prepare(`DELETE FROM ${t} WHERE team = ?`).bind(id));
           st.push(db.prepare('DELETE FROM teams WHERE id = ?').bind(id));
           await db.batch(st);
           return json(req, { ok: true, deleted: id });
@@ -666,6 +756,32 @@ export default {
           }
           const rs = await db.prepare("SELECT updated, json_extract(data, '$.by') by, json_extract(data, '$.pub') pub FROM hist WHERE team = ? AND id = ? ORDER BY updated DESC").bind(id, p[4]).all();
           return json(req, { versions: rs.results.map(r => ({ updated: r.updated, by: r.by || '', pub: !!r.pub })) }, 200, { 'Cache-Control': 'no-store' });
+        }
+        if (p[3] === 'push') {
+          const b = await req.json().catch(() => ({}));
+          if (req.method === 'DELETE' && !p[4]) { await db.prepare('DELETE FROM subs WHERE endpoint = ? AND team = ?').bind(String(b.endpoint || ''), id).run(); return json(req, { ok: true }); }
+          if (!pushReady(env)) return fail(req, 'Reminders are not set up on the team server yet.', 501);
+          if (req.method === 'POST' && !p[4]) {
+            const sub = b.sub || {}, ep = String(sub.endpoint || '');
+            if (!(env.PUSH_ALLOW_HTTP ? /^https?:\/\// : /^https:\/\//).test(ep) || ep.length > 800 || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) return fail(req, 'bad subscription');
+            const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+            if (!name) return fail(req, 'name needed');
+            const n = await db.prepare('SELECT COUNT(*) n FROM subs WHERE team = ?').bind(id).first();
+            if (n && n.n >= 2000) return fail(req, 'Too many phones with reminders in this team.', 429);
+            const clean = JSON.stringify({ endpoint: ep, keys: { p256dh: String(sub.keys.p256dh).slice(0, 200), auth: String(sub.keys.auth).slice(0, 100) } });
+            await db.prepare(`INSERT INTO subs (endpoint, team, role, grp, name, sub, lang, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(endpoint, team) DO UPDATE SET role = excluded.role, grp = excluded.grp, name = excluded.name, sub = excluded.sub, lang = excluded.lang`)
+              .bind(ep, id, team.role, team.grp || '', name, clean, b.lang === 'tl' ? 'tl' : 'en', Date.now()).run();
+            return json(req, { ok: true });
+          }
+          if (req.method === 'POST' && p[4] === 'test') {
+            const s0 = await db.prepare('SELECT sub, name, lang FROM subs WHERE endpoint = ? AND team = ?').bind(String(b.endpoint || ''), id).first();
+            if (!s0) return fail(req, 'not found', 404);
+            const L = PUSH_TX[s0.lang === 'tl' ? 'tl' : 'en'];
+            const st = await pushSend(env, JSON.parse(s0.sub), { title: L.test, body: L.testB(s0.name), url: '/songs/#/sets', tag: 'test' });
+            if (st === 404 || st === 410) { await db.prepare('DELETE FROM subs WHERE endpoint = ?').bind(String(b.endpoint)).run(); return fail(req, 'gone', 410); }
+            return json(req, { ok: st >= 200 && st < 300, status: st });
+          }
         }
         if (p[3] === 'cal' && req.method === 'POST') {
           const b = await req.json().catch(() => ({}));
@@ -863,6 +979,9 @@ export default {
   },
   /* the nightly backup: Worker › Settings › Triggers › Cron Triggers, e.g. "0 19 * * *" (3 AM Manila) */
   async scheduled(event, env, ctx) {
+    /* a daytime run (Manila) sends the 3-day reminders; the 3 AM run does the clean-up and backup */
+    const when = event.scheduledTime || Date.now(), mh = (new Date(when).getUTCHours() + 8) % 24;
+    if (mh >= 6 && mh <= 21) { try { console.log('reminders ' + JSON.stringify(await runReminders(env, when))); } catch (e) { console.log('reminders failed: ' + (e && e.message || e)); } return; }
     /* once a week, Monday 3 AM Manila (the Sunday 19:00 UTC run), after the Sunday services: remove PDFs no song uses */
     if (new Date(event.scheduledTime || Date.now()).getUTCDay() === 0 || String(env.CLEAN_DAILY || '') === '1') {
       try { console.log('pdf clean-up ' + JSON.stringify(await cleanFiles(env.DB))); }
