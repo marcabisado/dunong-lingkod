@@ -6,6 +6,11 @@
      POST   /api/teams                      {name}            -> {id, key}      make a team
      POST   /api/t/:id/sync                 {since, changes}  -> {items, cursor} push and pull songs, setlists, file info, sermon decks,
                                                                  and worker schedules from Takda (kind "sched": only the editor link can add, change or delete them; worship team and small group links can only see them)
+                                                                 and the editor's whole Takda schedule (kind "tbook", editor link only: never sent to other links).
+                                                                 A "tbook" change may carry {base}: the "updated" it was made from. If the server's copy is newer,
+                                                                 the change is refused (in "rejected", with the server's copy) so a device never writes over another's work.
+     GET    /api/t/:id/tbooks                                 -> {books}        editor: the Takda schedules saved in this team [{id, name, updated}]
+     GET    /api/t/:id/tbook/:bid                             -> {id, data, updated, deleted}   editor: one saved Takda schedule
      GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 22 s until anything in the team changes
      GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Pangaral)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
@@ -52,7 +57,7 @@
    Team calls send the team key as "Authorization: Bearer KEY". Only a SHA-256 of the key is stored. */
 
 const ORIGINS = ['https://agapay.dunong.org', 'https://lingkod.dunong.org'];
-const LIVE_TTL = 4 * 3600e3, MAX_ITEM = 200000, MAX_CHANGES = 300, MAX_PART = 1600000, MAX_PARTS = 4, TEAMS_PER_IP_DAY = 20;
+const LIVE_TTL = 4 * 3600e3, MAX_ITEM = 200000, MAX_TBOOK = 900000, MAX_CHANGES = 300, MAX_PART = 1600000, MAX_PARTS = 4, TEAMS_PER_IP_DAY = 20;
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS teams (id TEXT PRIMARY KEY, name TEXT, keyhash TEXT NOT NULL, created INTEGER)`,
@@ -75,7 +80,7 @@ const SCHEMA = [
 ];
 let ready = false;
 /* shown at the server's address, so anyone can see which worker.js is deployed; change it with every new worker.js */
-const WORKER_VERSION = '2026-12-10b';
+const WORKER_VERSION = '2026-12-11';
 /* a phone that already has this version (?u=UPDATED): answer only the live state, not every song again */
 const same = (url, updated) => { const u = url.searchParams.get('u'); return u !== null && u !== '' && +u === +updated; };
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -534,7 +539,12 @@ export default {
             const rs = await db.prepare(`SELECT id, data FROM items WHERE team = ? AND kind = 'set' AND id IN (${part.map(() => '?').join(',')})`).bind(id, ...part).all();
             for (const r of rs.results) { let g = ''; try { g = setGrp(JSON.parse(r.data || '{}')); } catch (e) {} cur[r.id] = g; }
           }
+          /* Takda schedules: refuse a change made from an older copy than the server has (another device saved first) */
+          const tb = ch.filter(c => c.kind === 'tbook' && typeof c.id === 'string').slice(0, 20), tbNow = {};
+          for (const c of tb) { const r0 = await db.prepare("SELECT updated FROM items WHERE team = ? AND kind = 'tbook' AND id = ?").bind(id, c.id).first(); tbNow[c.id] = r0 ? r0.updated : null; }
+          const tooBig = [];
           const allowed = c => {
+            if (c.kind === 'tbook') return role === 'admin' && (c.base == null || tbNow[c.id] == null || +c.base === tbNow[c.id]);
             if (role === 'admin') return true;
             if (c.kind === 'song' || c.kind === 'file') return role === 'team';
             if (c.kind === 'set') return setAllowed(team, setGrp(c.data), c.id in cur ? cur[c.id] : null);
@@ -542,10 +552,10 @@ export default {
             return false; /* team name and groups: editor only */
           };
           ch.forEach((c, i) => {
-            if (!['song', 'set', 'file', 'team', 'grp', 'deck', 'sched'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
+            if (!['song', 'set', 'file', 'team', 'grp', 'deck', 'sched', 'tbook'].includes(c.kind) || typeof c.id !== 'string' || c.id.length > 40) return;
             if (!allowed(c)) { rejected.push({ kind: c.kind, id: c.id }); return; }
             const data = c.data ? JSON.stringify(c.data) : (c.deleted ? null : "{}");
-            if (data && data.length > MAX_ITEM) return;
+            if (data && data.length > (c.kind === 'tbook' ? MAX_TBOOK : MAX_ITEM)) { tooBig.push({ kind: c.kind, id: c.id }); return; }
             st.push(db.prepare(`INSERT INTO items (team, kind, id, data, updated, deleted, seq) VALUES (?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(team, kind, id) DO UPDATE SET data = excluded.data, updated = excluded.updated, deleted = excluded.deleted, seq = excluded.seq
               WHERE excluded.updated >= items.updated`).bind(id, c.kind, c.id, data, Math.floor(+c.updated || 0), c.deleted ? 1 : 0, now + i));
@@ -560,7 +570,7 @@ export default {
           const rs = await db.prepare('SELECT kind, id, data, updated, deleted, seq FROM items WHERE team = ? AND seq > ? ORDER BY seq LIMIT 2000').bind(id, since).all();
           const all = rs.results.map(r => ({ kind: r.kind, id: r.id, data: r.data ? JSON.parse(r.data) : null, updated: r.updated, deleted: !!r.deleted, seq: r.seq }));
           /* a small group sees all songs, but only its own group's lineups */
-          const visible = it => role !== 'group' || (it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
+          const visible = it => it.kind === 'tbook' ? false /* fetched on its own by Takda (GET tbook), never in a sync */ : role !== 'group' || (it.kind === 'set' ? setGrp(it.data) === team.grp : it.kind === 'grp' ? it.id === team.grp : true);
           const items = all.filter(visible);
           /* The next pull looks back 15 s before the cursor (see above). Once this pull has covered that window, move the
              cursor up to 15 s before now, so an idle device does not download the last big import again every minute. */
@@ -571,10 +581,24 @@ export default {
           const back = [];
           for (const r of rejected) {
             const row = await db.prepare('SELECT kind, id, data, updated, deleted FROM items WHERE team = ? AND kind = ? AND id = ?').bind(id, r.kind, r.id).first();
+            if (r.kind === 'tbook') { back.push(role === 'admin' && row ? { kind: 'tbook', id: r.id, data: row.data ? JSON.parse(row.data) : null, updated: row.updated, deleted: !!row.deleted } : { kind: 'tbook', id: r.id, gone: !row }); continue; }
             back.push(row && visible({ kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null })
               ? { kind: row.kind, id: row.id, data: row.data ? JSON.parse(row.data) : null, updated: row.updated, deleted: !!row.deleted } : { kind: r.kind, id: r.id, gone: true });
           }
-          return json(req, { items, cursor, more, name: team.name, role, grp: team.grp, rejected: back, v: WORKER_VERSION });
+          return json(req, { items, cursor, more, name: team.name, role, grp: team.grp, rejected: back, tooBig, v: WORKER_VERSION });
+        }
+
+        /* Takda: the editor's saved schedules (whole data), so any device with the editor link can open and keep working on them */
+        if (p[3] === 'tbooks' && req.method === 'GET') {
+          if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
+          const rs = await db.prepare("SELECT id, json_extract(data, '$.name') name, updated FROM items WHERE team = ? AND kind = 'tbook' AND deleted = 0 ORDER BY updated DESC").bind(id).all();
+          return json(req, { books: rs.results.map(r => ({ id: r.id, name: r.name || '', updated: r.updated })), v: WORKER_VERSION }, 200, { 'Cache-Control': 'no-store' });
+        }
+        if (p[3] === 'tbook' && p[4] && req.method === 'GET') {
+          if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
+          const r = await db.prepare("SELECT data, updated, deleted FROM items WHERE team = ? AND kind = 'tbook' AND id = ?").bind(id, p[4]).first();
+          if (!r) return fail(req, 'not found', 404);
+          return json(req, { id: p[4], data: r.data ? JSON.parse(r.data) : null, updated: r.updated, deleted: !!r.deleted, v: WORKER_VERSION }, 200, { 'Cache-Control': 'no-store' });
         }
 
         /* lineups only, so Pangaral can add a sermon to one without pulling every song */

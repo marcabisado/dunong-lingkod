@@ -1,6 +1,6 @@
 """Takda -> Awitan: the lineup shows who is serving. Run: node tools/tests/server.mjs, then python3 tools/tests/takda_awitan.py
 Uses the real worker.js (server.mjs on :8800)."""
-import json, urllib.request
+import json, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright
 B = 'http://localhost:8800'; FAILS = []; ERRS = []
 def ok(name, cond, info=''):
@@ -43,8 +43,8 @@ with sync_playwright() as p:
     T.click('[data-v=more]'); ok('More options has Show in Awitan', T.locator('[data-go=awitan]').count() == 1); T.click('[data-go=awitan]')
     ok('Team on this device is offered', 'BZ Church' in T.locator('#awT').inner_text())
     T.select_option('#awT', team['id'])
-    T.wait_for_function("document.getElementById('awSt')&&/Sent to Awitan/.test(document.getElementById('awSt').textContent)", timeout=15000)
-    ok('Status says sent', 'Sent to Awitan' in T.locator('#awSt').inner_text())
+    T.wait_for_function("document.getElementById('awSt')&&/Saved in the Team/.test(document.getElementById('awSt').textContent)", timeout=15000)
+    ok('Status says saved in the Team', 'Saved in the Team' in T.locator('#awSt').inner_text())
     D = T.evaluate("Takda.data"); s0 = D['scheds'][0]; r0 = [r for r in s0['rows'] if not r.get('text')][0]; ev = [r for r in s0['rows'] if r.get('text')][0]
     want = {c['name']: [e['n'] for e in (r0['cells'].get(c['id']) or []) if e and e.get('n')] for c in s0['cols']}
     # ---- pastor's Awitan
@@ -82,8 +82,49 @@ with sync_playwright() as p:
     sid_s = T.evaluate('Takda.data.set.awitan.id')
     r = api('/api/t/%s/sync' % team['id'], {'since': 0, 'changes': [{'kind': 'sched', 'id': sid_s, 'deleted': True, 'data': None, 'updated': 9999999999999}]}, tkey)
     ok('Server refuses a delete from the worship team link', any(x['kind'] == 'sched' for x in r.get('rejected', [])) and any(i['kind'] == 'sched' and i['id'] == sid_s and not i['deleted'] for i in r['items']))
+    # ---- editors' link straight to Takda; members do not get it
+    A.reload(); A.wait_for_selector('#crew', timeout=20000)
+    ok('Editor sees Edit in Takda in the lineup', A.locator('#crew a[href*="/scheduler/#team="]').count() == 1)
+    ok('Worship team member gets no edit link', Bp.locator('#crew a[href*="/scheduler/#team="]').count() == 0)
+    # ---- the whole schedule is kept in the Team, for editors only
+    bid = T.evaluate('Takda.data.set.awitan.id')
+    r = api('/api/t/%s/sync' % team['id'], {'since': 0, 'changes': []}, tkey)
+    ok('Whole schedule (days off, partners) never goes to a worship team link', not any(i['kind'] == 'tbook' for i in r['items']))
+    try: api('/api/t/%s/tbooks' % team['id'], key=tkey); ok('Worship team link cannot list saved schedules', False)
+    except urllib.error.HTTPError as e: ok('Worship team link cannot list saved schedules', e.code == 403)
+    try: api('/api/t/%s/tbook/%s' % (team['id'], bid), key=gkey); ok('Small group link cannot open a saved schedule', False)
+    except urllib.error.HTTPError as e: ok('Small group link cannot open a saved schedule', e.code == 403)
+    j = api('/api/t/%s/tbook/%s' % (team['id'], bid), key=team['key'])
+    ok('Editor can read the saved schedule', j['data']['name'] == 'BZ Worship Team' and len(j['data']['d']['scheds']) == 2, j.get('data', {}).get('name'))
+    r = api('/api/t/%s/sync' % team['id'], {'since': 0, 'changes': [{'kind': 'tbook', 'id': bid, 'base': 1, 'data': {'name': 'old copy', 'd': {}}, 'updated': 9999999999999}]}, team['key'])
+    ok('Server refuses a save made from an older copy', any(x['kind'] == 'tbook' and x['data']['name'] == 'BZ Worship Team' for x in r.get('rejected', [])), r.get('rejected'))
+    # ---- second editor device (e.g. a laptop): open from Team, keep working, changes flow both ways
+    cE = ctx(br, {'id': 'wE', 'name': 'BZ Church', 'team': {'id': team['id'], 'key': team['key'], 'role': 'admin'}})
+    E = page(cE, 'TakdaE'); E.goto(B + '/scheduler/'); E.wait_for_timeout(500)
+    ok('Open from Team button', E.locator('#bkCl').count() == 1); E.click('#bkCl'); E.wait_for_selector('#cl [data-cl]', timeout=10000)
+    ok('Team schedules listed', 'BZ Worship Team' in E.locator('#cl').inner_text()); E.locator('#cl [data-cl]').first.click(); E.wait_for_timeout(800)
+    ok('Opened on the second device, same schedule', E.evaluate('Takda.data.set.awitan&&Takda.data.set.awitan.id') == bid and E.evaluate('Takda.data.scheds.length') == 2 and E.locator('#bkName').input_value() == 'BZ Worship Team')
+    E.evaluate("Takda.data.set.title='Born in Zion'"); E.evaluate("Takda.data.scheds[0].name='Main Church'"); E.click('[data-v=sched]'); E.click('[data-v=more]'); E.wait_for_timeout(300)
+    E.evaluate("document.getElementById('bkName').dispatchEvent(new Event('change'))"); E.wait_for_timeout(200)
+    E.click('[data-go=awitan]'); E.click('#awGo'); E.wait_for_function("/Saved in the Team/.test(document.getElementById('awSt').textContent)", timeout=15000)
+    T.click('[data-v=sched]'); T.wait_for_function("Takda.data.scheds[0].name==='Main Church'", timeout=30000)
+    ok('Change from the other device shows up by itself', T.evaluate('Takda.data.set.title') == 'Born in Zion')
+    # ---- both devices changed: nothing is lost
+    cA.set_offline(True); T.evaluate("Takda.data.set.title='Title from phone';Takda.render()"); T.click('[data-v=more]'); T.wait_for_timeout(3000)
+    E.evaluate("Takda.data.set.title='Title from laptop'"); E.click('[data-v=sched]'); E.click('[data-v=more]'); E.click('[data-go=awitan]'); E.click('#awGo'); E.wait_for_timeout(1500)
+    cA.set_offline(False); T.evaluate("window.dispatchEvent(new Event('online'))"); T.wait_for_selector('#awTeam', timeout=20000)
+    ok('Both devices changed: Takda asks which to keep', 'two devices' in T.locator('#dlg').inner_text())
+    T.click('#awTeam'); T.wait_for_timeout(800)
+    ok('Use the Team copy: laptop change is here', T.evaluate('Takda.data.set.title') == 'Title from laptop')
+    keep = T.evaluate("(()=>{const b=JSON.parse(localStorage.getItem('takda-books'));return b.map(x=>x.name)})()")
+    ok('...and the phone change is kept as a separate copy', any('(this device)' in n for n in keep), keep)
+    # ---- Edit in Takda from Awitan on a device that does not have it yet
+    cF = ctx(br, {'id': 'wF', 'name': 'BZ Church', 'team': {'id': team['id'], 'key': team['key'], 'role': 'admin'}})
+    F = page(cF, 'TakdaF'); F.goto(B + '/scheduler/#team=%s&b=%s' % (team['id'], bid)); F.wait_for_function("Takda.data.set.awitan&&Takda.data.set.awitan.id==='%s'" % bid, timeout=15000)
+    ok('Edit in Takda link opens the Team schedule on a new device', F.evaluate('Takda.data.set.title') == 'Title from laptop')
     # ---- turn off
-    T.click('[data-v=more]'); T.click('[data-go=awitan]'); T.select_option('#awT', ''); T.wait_for_timeout(1500); A.evaluate("sync()"); A.wait_for_function("Object.values(D.scheds).filter(x=>!x.deleted).length===0", timeout=20000); ok('Editor turning it off removes it from Awitan', True)
+    T.click('[data-v=more]'); T.click('[data-go=awitan]'); T.wait_for_timeout(2500); T.select_option('#awT', ''); T.wait_for_timeout(1500); A.evaluate("sync()"); A.wait_for_function("Object.values(D.scheds).filter(x=>!x.deleted).length===0", timeout=20000); ok('Editor turning it off removes it from Awitan', True)
+    E.evaluate('1'); E.wait_for_function('!Takda.data.set.awitan', timeout=30000); ok('Other editor device is told it left the Team, keeps its copy', E.evaluate('Takda.data.scheds.length') == 2)
     # ---- delete the separate schedule removes it
     # ---- no team: Awitan "On this device" reads Takda directly
     cL = ctx(br); TL = page(cL, 'TakdaL'); TL.goto(B + '/scheduler/'); TL.wait_for_timeout(400); TL.click('#smp2'); TL.wait_for_timeout(300)

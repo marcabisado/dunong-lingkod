@@ -13,7 +13,7 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 
 /* ---------------- language ---------------- */
 const TX={
-en:{crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',
+en:{crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',crewEdit:'Edit in Takda',
 songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
  sortTitle:'Title A–Z',azL:'Jump to a letter',sortArtist:'Artist',sortKey:'Key',sortNew:'Recently edited',noSongs:'No songs yet. Add one, or import PDFs or ChordPro files.',noMatch:'No songs match.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Back',edit:'Edit',transpose:'Key',capo:'Capo',size:'Text size',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics only',nums:'Numbers (1 4 5)',
@@ -105,7 +105,7 @@ dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer 
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
  publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
  shotT:'Screenshot or photo',shotP:'Choose a screenshot or a clear photo of a song with chords. You can also paste a screenshot into the box below.',many:'One file has many songs (one per page, or each song starts with a heading)'},
-tl:{crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
+tl:{crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',crewEdit:'Baguhin sa Takda',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
  sortTitle:'Title A–Z',azL:'Pumunta sa letra',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Bumalik',edit:'I-edit',transpose:'Key',capo:'Capo',size:'Laki ng letra',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics lang',nums:'Numbers (1 4 5)',
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa lineup',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
@@ -1195,12 +1195,16 @@ function takdaLocal(){const out=[];try{
   for(const b of books){const d=JSON.parse(localStorage.getItem(b.id==='main'?'freesched-v1':'takda-b-'+b.id)||'null');if(!d||!Array.isArray(d.scheds))continue;
     out.push({name:b.name||'Worship team',title:(d.set&&d.set.title)||'',scheds:d.scheds.map(s=>({name:s.name,cols:s.cols.map(c=>c.name),rows:s.rows.map(r=>({d:r.date,t:r.time||'',l:r.label||'',x:r.text?1:0,c:r.text?[]:s.cols.map(c=>((r.cells||{})[c.id]||[]).slice(0,c.n).filter(e=>e&&e.n).map(e=>e.n))}))}))})}}catch(e){}return out}
 function crewFor(date){if(!date)return{any:false,list:[]};const src=wsMeta().team?live(D.scheds||{}):takdaLocal();const list=[];
-  for(const b of src)for(const s of b.scheds||[])for(const r of s.rows||[])if(r.d===date)list.push({book:b.name||'',svc:s.name||'',time:r.t||'',label:r.l||'',text:!!r.x,roles:(s.cols||[]).map((c,i)=>({role:c,names:(r.c&&r.c[i])||[]})).filter(x=>x.names.length)});
+  for(const b of src)for(const s of b.scheds||[])for(const r of s.rows||[])if(r.d===date)list.push({bid:b.id||'',book:b.name||'',svc:s.name||'',time:r.t||'',label:r.l||'',text:!!r.x,roles:(s.cols||[]).map((c,i)=>({role:c,names:(r.c&&r.c[i])||[]})).filter(x=>x.names.length)});
   return{any:src.length>0,list}}
 function crewHTML(date){const c=crewFor(date);if(!c.any)return '';
   const many=new Set(c.list.map(x=>x.book)).size>1;
   const body=c.list.length?c.list.map(x=>`<div class="crew1"><b>${esc([many?x.book:'',x.svc,x.time,x.text?'':x.label].filter(Boolean).join(' · '))}</b>${x.text?`<p class="soft">${esc(x.label)}</p>`:x.roles.length?`<dl>${x.roles.map(r=>`<dt>${esc(r.role)}</dt><dd>${r.names.map(esc).join(', ')}</dd>`).join('')}</dl>`:`<p class="soft">${T('crewEmpty')}</p>`}</div>`).join(''):`<p class="soft">${T('crewNone')}</p>`;
-  return `<details class="crew" id="crew"${P.crewOpen===false?'':' open'}><summary>🎤 ${T('crewT')}${c.list.length?'':' · '+T('crewNoneS')}</summary>${body}<p class="soft small">${T('crewFrom')} <a href="/scheduler/">Takda</a></p></details>`}
+  return `<details class="crew" id="crew"${P.crewOpen===false?'':' open'}><summary>🎤 ${T('crewT')}${c.list.length?'':' · '+T('crewNoneS')}</summary>${body}${crewEdit(c)}</details>`}
+/* editors get a straight link to change this schedule in Takda; everyone else sees where it comes from */
+function crewEdit(c){const w=wsMeta(),bid=(c.list.find(x=>x.bid)||{}).bid;
+  if(w.team&&ROLE()==='admin'&&bid)return `<p class="small"><a class="btn" href="/scheduler/#team=${encodeURIComponent(w.team.id)}&b=${encodeURIComponent(bid)}">✎ ${T('crewEdit')}</a></p>`;
+  return `<p class="soft small">${T('crewFrom')} <a href="/scheduler/">Takda</a></p>`}
 function crewText(date){const c=crewFor(date);if(!c.list.length)return '';
   return '🎤 '+T('crewT')+'\n'+c.list.map(x=>[x.svc,x.time].filter(Boolean).join(' · ')+'\n'+(x.text?x.label:x.roles.map(r=>'• '+r.role+': '+r.names.join(', ')).join('\n'))).join('\n\n')}
 function setText(S){

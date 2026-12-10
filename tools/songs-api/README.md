@@ -25,7 +25,7 @@ The worker code changed on December 6, 2026 (leading, Google Docs import, song o
 
 Open the worker › Edit code, paste the new `worker.js`, Deploy. Data stays in D1.
 
-**December 10, 2026: schedules from Takda.** The worker now keeps a new kind of item, `sched` (who serves on each date, sent from Takda at /scheduler/), so each Awitan lineup can show who is serving. Paste the new `worker.js` once and Deploy; no new table or setting. Until then Takda says "The team server needs its update first" and nothing is sent. Only the editor link can send, change or delete schedules; worship team and small group links can only see them in their lineups (worker version `2026-12-10b`).
+**December 10, 2026: schedules from Takda.** The worker now keeps a new kind of item, `sched` (who serves on each date, sent from Takda at /scheduler/), so each Awitan lineup can show who is serving. Paste the new `worker.js` once and Deploy; no new table or setting. Until then Takda says "The team server needs its update first" and nothing is sent. Only the editor link can send, change or delete schedules; worship team and small group links can only see them in their lineups (worker version `2026-12-10b`). From `2026-12-11` the editor's whole Takda schedule is also kept (kind `tbook`, editor link only, refused when made from an older copy), so it can be opened and changed on any device with the editor link.
 
 ## Or with Wrangler (command line)
 
