@@ -103,17 +103,6 @@ The first team link is the **editor link** (hash in `teams.keyhash`). The editor
 Groups are synced items of kind `grp` (`{id, name}`), editor only. Changes a link may not make are refused per item and returned in `rejected` with the server copy, so the device puts it back.
 To turn this on, paste the new `worker.js` into the worker and Deploy; nothing else to set.
 
-## Push reminders: 3 days before a person serves (December 2026)
-
-In Awitan › Lineups › My schedule, a person taps **Remind me 3 days before**. Every morning the worker checks the published Takda schedules of each team and sends a notification to every phone whose chosen name serves 3 days later (role, service, time). Works in Chrome on Android, and on iPhone/iPad (iOS 16.4+) only when Awitan is added to the Home Screen.
-
-Set up once:
-1. **Keys.** Worker › Settings › Variables and Secrets › Add, type **Secret**: `VAPID_PUBLIC` and `VAPID_PRIVATE` (a P-256 key pair in base64url: 65-byte public point, 32-byte private value). Make a pair with `node -e "const k=require('crypto').generateKeyPairSync('ec',{namedCurve:'P-256'}).privateKey.export({format:'jwk'});console.log(Buffer.concat([Buffer.from([4]),Buffer.from(k.x,'base64url'),Buffer.from(k.y,'base64url')]).toString('base64url'),k.d)"`. Optional: `VAPID_SUBJECT` = `mailto:you@example.org`. **Never change the keys afterwards**: every phone would have to turn reminders on again.
-2. **Morning run.** Worker › Settings › Triggers › Cron Triggers › Add `0 0 * * *` (8:00 AM Manila). Keep `0 19 * * *` for backups. A run between 6 AM and 9 PM Manila sends reminders; the 3 AM run does the backup and clean-up.
-3. Deploy worker.js `2026-12-13` or later.
-
-Tables: `subs` (one row per phone and team: name, role, the browser's push address and keys) and `sent` (so a reminder never goes out twice; kept 10 days). A phone that turned notifications off is removed the first time a reminder fails with 404/410. A small group phone gets nothing from a schedule hidden from small groups. Tests: start `tools/tests/server.mjs` with `TEST_VAPID_PUBLIC`/`TEST_VAPID_PRIVATE`, then `node tools/tests/push_reminders.mjs` (decrypts each message as a phone would and checks the VAPID signature) and `python3 tools/tests/push_ui.py`.
-
 ## Deleting a team (December 2026)
 
 `DELETE /api/t/:id` with the editor link removes the team and everything it owns (items, files, shares and their live state, keys, presenter outputs). Awitan asks twice and makes the editor type DELETE. Paste the new `worker.js` and Deploy to turn it on. "Empty the library" needs no server change: it moves songs to Recently deleted like single deletes.

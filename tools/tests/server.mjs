@@ -13,16 +13,11 @@ class Stmt{constructor(q){this.q=q;this.a=[]}bind(...a){const s=new Stmt(this.q)
   async _b(){return /^\s*(select|with)/i.test(this.q)?this.all():this.run()}}
 const DB={prepare:q=>new Stmt(q),batch:async st=>{const out=[];sql.exec('BEGIN');try{for(const s of st)out.push(await s._b());sql.exec('COMMIT')}catch(e){sql.exec('ROLLBACK');throw e}return out}};
 let OFFLINE=false;const LOG=[];
-const env={DB,CURATOR_TEAMS:'',VAPID_PUBLIC:process.env.TEST_VAPID_PUBLIC||'',VAPID_PRIVATE:process.env.TEST_VAPID_PRIVATE||'',PUSH_ALLOW_HTTP:'1'};
-const PUSHES=[]; /* a stand-in push service: /__push/ID takes messages, /__push/gone answers 410 like a phone that turned reminders off */
+const env={DB,CURATOR_TEAMS:''};
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json','.ico':'image/x-icon','.gz':'application/gzip','.wasm':'application/wasm','.txt':'text/plain'};
 http.createServer(async(req,res)=>{
   const u=new URL(req.url,'http://x');
   if(u.pathname==='/__offline'){OFFLINE=u.searchParams.get('v')==='1';res.end('ok');return}
-  if(u.pathname==='/__cron'){try{await worker.scheduled({scheduledTime:+u.searchParams.get('t')||Date.now(),cron:'test'},env,{waitUntil(){}})}catch(e){}res.end('ok');return}
-  if(u.pathname==='/__pushes'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(PUSHES.splice(0)));return}
-  if(u.pathname.startsWith('/__push/')){const c=[];for await(const d of req)c.push(d);if(u.pathname==='/__push/gone'){res.writeHead(410);res.end();return}
-    PUSHES.push({path:u.pathname,headers:req.headers,body:Buffer.concat(c).toString('base64')});res.writeHead(201);res.end();return}
   if(u.pathname==='/__log'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(LOG.splice(0)));return}
   if(u.pathname.startsWith('/api/')){
     if(OFFLINE){req.socket.destroy();return}

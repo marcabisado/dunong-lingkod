@@ -1,7 +1,7 @@
 /* Awitan: Lyrics & Chords offline support (Dunong Agapay).
    Bump VERSION when anything in FILES changes, so phones get the new files.
    Also change the ?v= on the three script tags in index.html to the same value. */
-const VERSION='2026-12-13push';
+const VERSION='2026-12-13cal';
 const CORE='songs-core-'+VERSION,OCR='songs-ocr-v1';
 const FILES=['/songs/icon.svg','/songs/icon-192.png','/songs/icon-512.png','/songs/awitan-icon-192.png','/songs/awitan-icon-512.png','/songs/apple-touch-icon.png','/songs/','/songs/live/','/songs/core.js','/songs/app.js','/songs/hymns.json','/songs/diagrams.js','/songs/manifest.webmanifest',
  '/sermon-slides/fonts/fonts.css','/sermon-slides/fonts/outfit-latin-400-normal.woff2','/sermon-slides/fonts/outfit-latin-500-normal.woff2','/sermon-slides/fonts/outfit-latin-600-normal.woff2','/sermon-slides/fonts/outfit-latin-700-normal.woff2',
@@ -28,9 +28,3 @@ self.addEventListener('fetch',e=>{
       .catch(()=>caches.match(key,{ignoreSearch:true}).then(m=>m||fetch(r))));return}
   e.respondWith(caches.match(u.pathname,{ignoreSearch:true}).then(m=>m||fetch(r)));
 });
-
-/* reminders from the team server (3 days before a person serves) */
-self.addEventListener('push',e=>{let m={};try{m=e.data?e.data.json():{}}catch(_){m={title:'Awitan',body:e.data?e.data.text():''}}
-  e.waitUntil(self.registration.showNotification(m.title||'Awitan',{body:m.body||'',icon:'/songs/awitan-icon-192.png',badge:'/songs/awitan-icon-192.png',tag:m.tag||'awitan',data:{url:m.url||'/songs/#/sets'}}))});
-self.addEventListener('notificationclick',e=>{e.notification.close();const url=new URL((e.notification.data&&e.notification.data.url)||'/songs/',self.location.origin).href;
-  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(x=>x.url.includes('/songs'));if(c){c.focus();return c.navigate?c.navigate(url).catch(()=>{}):null}return self.clients.openWindow(url)}))});
