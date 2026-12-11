@@ -13,7 +13,7 @@ const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(
 
 /* ---------------- language ---------------- */
 const TX={
-en:{annBtn:'Announce',annT:'Announce this lineup',annP:'Let the team know there is a new lineup. Check the message, then send it in Messenger, Viber or email.',annNew:'New lineup ready? Let the team know in Messenger or email.',annLater:'Not now',annSongs:'Songs',annCrew:'Who is serving',annLink:'Link to open the lineup',annMsgr:'Messenger, Viber…',annMsgrDesk:'Copied. Paste it in Messenger.',annEmail:'Email',annCopy:'Copy',annDone:w=>'Announced '+w,annHead:'📣 New lineup',annFor:g=>'for '+g,annBy:n=>'Made by '+n,annOpen:'Open the lineup:',annSubj:(n,d)=>'New lineup: '+n+(d?' ('+d+')':''),annNoLink:'Could not make the link (no internet?). The message is ready without it.',annSermon:'Sermon',annAnn:'Announcement',crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',crewEdit:'Edit in Takda',fullBtn:'Full schedule',fullT:'Full schedule',fullBack:'Lineups',fullComing:'Coming dates',fullPast:'Past dates',fullMine:'Only mine',fullNone:'No dates here.',fullOpen:'Open the lineup',fullCopy:'Copy for Messenger',fullNoSched:'No schedule from Takda yet.',calBtn:'Add to my calendar',calP:n=>'Your serving dates as '+n+' show in your calendar app and update by themselves when the schedule changes.',calGoogle:'Google Calendar',calApple:'iPhone, iPad or Mac (Apple Calendar)',calCopy:'Copy the calendar link (Outlook and others)',calDl:'Download once (.ics file, does not update)',calNote:'Each date has a reminder 3 days before in Apple Calendar and Outlook. Google Calendar uses its own reminder settings. Calendar apps check for changes every few hours.',calLocal:'This device has no Team, so the calendar cannot update by itself. Download your dates as a file and open it to add them to your calendar.',calErr:'Could not make the calendar link. Check the internet, or download your dates once.',crewSvc:'Service:',crewAll:'All',crewUpd:(w,b)=>'Updated '+w+(b?' by '+b:''),mineT:'My schedule',mineNext:(d,r)=>'next: '+d+' ('+r+')',mineWho:'Are you on the worship schedule? Pick your name to see your dates.',minePick:'Pick your name',mineNot:'I am not on the schedule',mineNone:'No coming dates for you yet.',mineWeek:'This week',crewYou:r=>'You: '+r,mineChange:'Not you? Change',mineMore:n=>'and '+n+' more in Takda',
+en:{annBtn:'Announce',annT:'Announce this lineup',annP:'Let the team know there is a new lineup. Check the message, then send it in Messenger, Viber or email.',annNew:'New lineup ready? Let the team know in Messenger or email.',annLater:'Not now',annSongs:'Songs',annCrew:'Who is serving',annLink:'Link to open the lineup',annMsgr:'Messenger, Viber…',annMsgrDesk:'Copied. Paste it in Messenger.',annEmail:'Email',annCopy:'Copy',annDone:w=>'Announced '+w,annHead:'📣 New lineup',annFor:g=>'for '+g,annBy:n=>'Made by '+n,annOpen:'Open the lineup:',annSubj:(n,d)=>'New lineup: '+n+(d?' ('+d+')':''),annNoLink:'Could not make the link (no internet?). The message is ready without it.',annSermon:'Sermon',annAnn:'Announcement',fPick:'Songs for the new team',fNone:'Start without them',fOpt:n=>'Follow the songs of '+n+' (kept updated)',fPickP:'Following: the new team gets all the songs of that team and gets their changes. It has its own lineups and links. Its own songs and changes never go back to that team.',fFrom:n=>'From '+n+' · updates when they change it',fOwn:n=>'Our copy · from '+n,fOwnS:'Our copy',fUpd:(n,w)=>'Updated from '+n+' · '+w,fOwnQ:n=>'This song comes from '+n+' and updates when they change it. Make it your own copy so you can change it? Your copy will not get their updates anymore. Their song stays as it is.',fT:n=>'Songs from '+n,fP:n=>'This team follows the songs of '+n+'. New songs and changes come in by themselves. Songs you change become your own copy. Songs you add stay here only.',fChecked:w=>'Last checked '+w,fNow:'Check now',fStop:'Stop following',fStopQ:n=>'Stop getting songs from '+n+'? The songs you have now stay, as your own copies.',fGone:n=>'The song book link of '+n+' was changed. An editor of '+n+' can open this team on their phone to reconnect it.',fNet:'Could not reach the other team\'s songs. Trying again later.',fStart:'Follow the songs of another team',fStartP:'Only for an editor of both teams.',crewT:'Who is serving',crewNoneS:'no one scheduled yet',crewNone:'No one is scheduled on this date in Takda. Change the lineup date, or add this date in Takda.',crewEmpty:'No names yet for this date.',crewFrom:'From the schedule in',crewCopy:'Copy who is serving',crewEdit:'Edit in Takda',fullBtn:'Full schedule',fullT:'Full schedule',fullBack:'Lineups',fullComing:'Coming dates',fullPast:'Past dates',fullMine:'Only mine',fullNone:'No dates here.',fullOpen:'Open the lineup',fullCopy:'Copy for Messenger',fullNoSched:'No schedule from Takda yet.',calBtn:'Add to my calendar',calP:n=>'Your serving dates as '+n+' show in your calendar app and update by themselves when the schedule changes.',calGoogle:'Google Calendar',calApple:'iPhone, iPad or Mac (Apple Calendar)',calCopy:'Copy the calendar link (Outlook and others)',calDl:'Download once (.ics file, does not update)',calNote:'Each date has a reminder 3 days before in Apple Calendar and Outlook. Google Calendar uses its own reminder settings. Calendar apps check for changes every few hours.',calLocal:'This device has no Team, so the calendar cannot update by itself. Download your dates as a file and open it to add them to your calendar.',calErr:'Could not make the calendar link. Check the internet, or download your dates once.',crewSvc:'Service:',crewAll:'All',crewUpd:(w,b)=>'Updated '+w+(b?' by '+b:''),mineT:'My schedule',mineNext:(d,r)=>'next: '+d+' ('+r+')',mineWho:'Are you on the worship schedule? Pick your name to see your dates.',minePick:'Pick your name',mineNot:'I am not on the schedule',mineNone:'No coming dates for you yet.',mineWeek:'This week',crewYou:r=>'You: '+r,mineChange:'Not you? Change',mineMore:n=>'and '+n+' more in Takda',
 songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search songs, artists, lyrics',newSong:'New song',allKeys:'All keys',allArtists:'All artists',allTags:'All tags',
  sortTitle:'Title A–Z',azL:'Jump to a letter',sortArtist:'Artist',sortKey:'Key',sortNew:'Recently edited',noSongs:'No songs yet. Add one, or import PDFs or ChordPro files.',noMatch:'No songs match.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Back',edit:'Edit',transpose:'Key',capo:'Capo',size:'Text size',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics only',nums:'Numbers (1 4 5)',
@@ -105,7 +105,7 @@ dangerT:'Remove or delete',leaveP:'Removes the team from this phone or computer 
  rPd:'Public domain',rOwn:'Church\'s own song',rPerm:'Shared with permission',rDet:'Details only',detNote:'The lyrics are not included because this song is copyrighted. Add the lyrics in your own library, covered by your church\'s license (for example CCLI).',
  publish:'Publish to the Awitan Library',unpublish:'Remove from the Awitan Library',pubT:'Publish to the Awitan Library',pubP:'Anyone can see and download songs in the library. Only publish lyrics you are allowed to share.',rights:'Rights',lang2:'Language',credit:'Credit line (optional)',creditP:'e.g. Words and music by Juan dela Cruz. Used with permission.',pubOk:'I confirm these lyrics may be shared publicly.',published:'Published to the library.',unpublished:'Removed from the library.',teamId:'Team ID',
  shotT:'Screenshot or photo',shotP:'Choose a screenshot or a clear photo of a song with chords. You can also paste a screenshot into the box below.',many:'One file has many songs (one per page, or each song starts with a heading)'},
-tl:{annBtn:'I-announce',annT:'I-announce ang lineup',annP:'Ipaalam sa team na may bagong lineup. Tingnan ang message, tapos i-send sa Messenger, Viber o email.',annNew:'Handa na ang bagong lineup? Ipaalam sa team sa Messenger o email.',annLater:'Mamaya na',annSongs:'Songs',annCrew:'Sino ang maglilingkod',annLink:'Link para buksan ang lineup',annMsgr:'Messenger, Viber…',annMsgrDesk:'Na-copy na. I-paste sa Messenger.',annEmail:'Email',annCopy:'Copy',annDone:w=>'Na-announce '+w,annHead:'📣 Bagong lineup',annFor:g=>'para sa '+g,annBy:n=>'Ginawa ni '+n,annOpen:'Buksan ang lineup:',annSubj:(n,d)=>'Bagong lineup: '+n+(d?' ('+d+')':''),annNoLink:'Hindi nagawa ang link (walang internet?). Handa na ang message kahit wala nito.',annSermon:'Sermon',annAnn:'Announcement',crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',crewEdit:'Baguhin sa Takda',fullBtn:'Buong schedule',fullT:'Buong schedule',fullBack:'Lineups',fullComing:'Darating na petsa',fullPast:'Nakaraang petsa',fullMine:'Akin lang',fullNone:'Walang petsa rito.',fullOpen:'Buksan ang lineup',fullCopy:'Kopyahin para sa Messenger',fullNoSched:'Wala pang schedule mula sa Takda.',calBtn:'Idagdag sa calendar ko',calP:n=>'Lalabas sa calendar app mo ang mga petsa ng paglilingkod mo bilang '+n+', at kusang mag-a-update kapag nagbago ang schedule.',calGoogle:'Google Calendar',calApple:'iPhone, iPad o Mac (Apple Calendar)',calCopy:'Kopyahin ang calendar link (Outlook at iba pa)',calDl:'I-download nang isang beses (.ics file, hindi mag-a-update)',calNote:'May paalala 3 araw bago ang bawat petsa sa Apple Calendar at Outlook. Sariling reminder settings ang gamit ng Google Calendar. Ilang oras bago makita ng calendar apps ang mga pagbabago.',calLocal:'Walang Team ang device na ito, kaya hindi kusang mag-a-update ang calendar. I-download ang mga petsa mo bilang file at buksan ito para maidagdag sa calendar mo.',calErr:'Hindi nagawa ang calendar link. Tingnan ang internet, o i-download nang isang beses ang mga petsa mo.',crewSvc:'Service:',crewAll:'Lahat',crewUpd:(w,b)=>'Na-update '+w+(b?' ni '+b:''),mineT:'Schedule ko',mineNext:(d,r)=>'susunod: '+d+' ('+r+')',mineWho:'Kasama ka ba sa worship schedule? Piliin ang pangalan mo para makita ang mga petsa mo.',minePick:'Piliin ang pangalan mo',mineNot:'Wala ako sa schedule',mineNone:'Wala ka pang darating na petsa.',mineWeek:'Ngayong linggo',crewYou:r=>'Ikaw: '+r,mineChange:'Hindi ikaw? Palitan',mineMore:n=>'at '+n+' pa sa Takda',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
+tl:{annBtn:'I-announce',annT:'I-announce ang lineup',annP:'Ipaalam sa team na may bagong lineup. Tingnan ang message, tapos i-send sa Messenger, Viber o email.',annNew:'Handa na ang bagong lineup? Ipaalam sa team sa Messenger o email.',annLater:'Mamaya na',annSongs:'Songs',annCrew:'Sino ang maglilingkod',annLink:'Link para buksan ang lineup',annMsgr:'Messenger, Viber…',annMsgrDesk:'Na-copy na. I-paste sa Messenger.',annEmail:'Email',annCopy:'Copy',annDone:w=>'Na-announce '+w,annHead:'📣 Bagong lineup',annFor:g=>'para sa '+g,annBy:n=>'Ginawa ni '+n,annOpen:'Buksan ang lineup:',annSubj:(n,d)=>'Bagong lineup: '+n+(d?' ('+d+')':''),annNoLink:'Hindi nagawa ang link (walang internet?). Handa na ang message kahit wala nito.',annSermon:'Sermon',annAnn:'Announcement',fPick:'Songs ng bagong team',fNone:'Magsimula nang wala',fOpt:n=>'Sundan ang songs ng '+n+' (laging updated)',fPickP:'Pagsunod: makukuha ng bagong team ang lahat ng songs ng team na iyan at ang mga pagbabago nila. May sarili itong lineups at links. Ang sarili nitong songs at changes ay hindi babalik sa team na iyan.',fFrom:n=>'Galing sa '+n+' · nag-a-update kapag binago nila',fOwn:n=>'Sariling kopya · galing sa '+n,fOwnS:'Sariling kopya',fUpd:(n,w)=>'Na-update mula sa '+n+' · '+w,fOwnQ:n=>'Galing ang song na ito sa '+n+' at nag-a-update kapag binago nila. Gawin itong sariling kopya para mabago mo? Hindi na nito makukuha ang updates nila. Hindi magbabago ang song nila.',fT:n=>'Songs mula sa '+n,fP:n=>'Sinusundan ng team na ito ang songs ng '+n+'. Kusang pumapasok ang bagong songs at changes. Ang song na babaguhin ninyo ay magiging sariling kopya. Ang songs na idadagdag ninyo ay dito lang.',fChecked:w=>'Huling tiningnan '+w,fNow:'Tingnan ngayon',fStop:'Itigil ang pagsunod',fStopQ:n=>'Itigil ang pagkuha ng songs mula sa '+n+'? Mananatili ang songs na nasa inyo na, bilang sariling kopya.',fGone:n=>'Napalitan ang song book link ng '+n+'. Puwedeng buksan ng editor ng '+n+' ang team na ito sa phone niya para maikonekta ulit.',fNet:'Hindi maabot ang songs ng kabilang team. Susubukan ulit mamaya.',fStart:'Sundan ang songs ng ibang team',fStartP:'Para lang sa editor ng dalawang team.',crewT:'Sino ang maglilingkod',crewNoneS:'wala pang naka-schedule',crewNone:'Walang naka-schedule sa petsang ito sa Takda. Palitan ang petsa ng lineup, o idagdag ang petsang ito sa Takda.',crewEmpty:'Wala pang pangalan sa petsang ito.',crewFrom:'Mula sa schedule sa',crewCopy:'Kopyahin kung sino ang maglilingkod',crewEdit:'Baguhin sa Takda',fullBtn:'Buong schedule',fullT:'Buong schedule',fullBack:'Lineups',fullComing:'Darating na petsa',fullPast:'Nakaraang petsa',fullMine:'Akin lang',fullNone:'Walang petsa rito.',fullOpen:'Buksan ang lineup',fullCopy:'Kopyahin para sa Messenger',fullNoSched:'Wala pang schedule mula sa Takda.',calBtn:'Idagdag sa calendar ko',calP:n=>'Lalabas sa calendar app mo ang mga petsa ng paglilingkod mo bilang '+n+', at kusang mag-a-update kapag nagbago ang schedule.',calGoogle:'Google Calendar',calApple:'iPhone, iPad o Mac (Apple Calendar)',calCopy:'Kopyahin ang calendar link (Outlook at iba pa)',calDl:'I-download nang isang beses (.ics file, hindi mag-a-update)',calNote:'May paalala 3 araw bago ang bawat petsa sa Apple Calendar at Outlook. Sariling reminder settings ang gamit ng Google Calendar. Ilang oras bago makita ng calendar apps ang mga pagbabago.',calLocal:'Walang Team ang device na ito, kaya hindi kusang mag-a-update ang calendar. I-download ang mga petsa mo bilang file at buksan ito para maidagdag sa calendar mo.',calErr:'Hindi nagawa ang calendar link. Tingnan ang internet, o i-download nang isang beses ang mga petsa mo.',crewSvc:'Service:',crewAll:'Lahat',crewUpd:(w,b)=>'Na-update '+w+(b?' ni '+b:''),mineT:'Schedule ko',mineNext:(d,r)=>'susunod: '+d+' ('+r+')',mineWho:'Kasama ka ba sa worship schedule? Piliin ang pangalan mo para makita ang mga petsa mo.',minePick:'Piliin ang pangalan mo',mineNot:'Wala ako sa schedule',mineNone:'Wala ka pang darating na petsa.',mineWeek:'Ngayong linggo',crewYou:r=>'Ikaw: '+r,mineChange:'Hindi ikaw? Palitan',mineMore:n=>'at '+n+' pa sa Takda',songs:'Songs',sets:'Lineups',imp:'Mula sa file',team:'Team namin',search:'Hanapin ang song, artist, lyrics',newSong:'Bagong song',allKeys:'Lahat ng key',allArtists:'Lahat ng artist',allTags:'Lahat ng tag',
  sortTitle:'Title A–Z',azL:'Pumunta sa letra',sortArtist:'Artist',sortKey:'Key',sortNew:'Huling binago',noSongs:'Wala pang song. Magdagdag, o mag-import ng PDF o ChordPro files.',noMatch:'Walang tugmang song.',
  count:n=>n+' song'+(n===1?'':'s'),back:'Bumalik',edit:'I-edit',transpose:'Key',capo:'Capo',size:'Laki ng letra',cols:'Columns',auto:'Auto',chords:'Chords',lyricsOnly:'Lyrics lang',nums:'Numbers (1 4 5)',
  scroll:'Auto-scroll',full:'Full screen',addToSet:'Idagdag sa lineup',copyLyrics:'Kopyahin ang lyrics',copyChart:'Kopyahin ang chord chart',exportCho:'I-download bilang ChordPro',print:'I-print o i-save bilang PDF',dup:'Gumawa ng kopya',del:'Burahin',
@@ -407,7 +407,7 @@ function setupWizard(){
     if(w==='make'){const name=$('#wzn').value.trim();if(!name){$('#wzn').focus();return}$('#wzst').textContent='…';b.disabled=true;
       try{const r=await api('/api/teams',{method:'POST',body:{name},noAuth:true});await persistNow();
         const copy=JSON.parse(JSON.stringify(D));const nw={id:'t-'+r.id,name:r.name,team:{id:r.id,key:r.key}};WSL.push(nw);CUR=nw.id;saveWSL();
-        D={songs:{},sets:{},files:{},groups:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
+        D={songs:{},sets:{},files:{},groups:{},decks:{},scheds:{},meta:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
         for(const k2 of ['songs','sets','files'])for(const [id,x] of Object.entries(copy[k2])){if(x.deleted)continue;D[k2][id]={...x,updated:now()};if(k2==='files')D[k2][id].up=false;D.dirty[(k2==='songs'?'song':k2==='sets'?'set':'file')+':'+id]=1}
         await persistNow();made=nw;sync();step=steps.indexOf('invite');draw()}
       catch(err){b.disabled=false;$('#wzst').textContent=/fetch|network|Failed/i.test(err.message)?T('serverOff'):err.message}return}
@@ -452,7 +452,7 @@ async function loadWS(){
   const id=CUR;
   const nd=await idb.get('data',id).catch(()=>null)||{songs:{},sets:{},files:{},groups:{},decks:{},scheds:{},cursor:0,dirty:{},synced:0,deckPull:1,schedPull:1};
   nd._ws=id;D=nd;
-  for(const k of ['songs','sets','files','groups','decks','scheds','dirty'])D[k]=D[k]||{};
+  for(const k of ['songs','sets','files','groups','decks','scheds','dirty','meta'])D[k]=D[k]||{};
   /* worker schedules from Takda are new: get the team's items once more so ones already sent show up */
   if(!D.schedPull){D.schedPull=1;if(id!=='local')D.cursor=0}
   /* sermon slides used to be skipped here: get the team's items once more so the ones already sent show up */
@@ -461,7 +461,7 @@ async function loadWS(){
 }
 const persist=debounce(()=>{if(D)idb.put('data',D._ws,D).catch(e=>console.warn(e))},300);
 function persistNow(){return D?idb.put('data',D._ws,D):Promise.resolve()}
-const collOf=kind=>kind==='song'?D.songs:kind==='set'?D.sets:kind==='grp'?D.groups:kind==='file'?D.files:kind==='deck'?D.decks:kind==='sched'?D.scheds:null;
+const collOf=kind=>kind==='team'?D.meta:kind==='song'?D.songs:kind==='set'?D.sets:kind==='grp'?D.groups:kind==='file'?D.files:kind==='deck'?D.decks:kind==='sched'?D.scheds:null;
 /* sermon slides kept for reading on the phone: no background picture, and only what the reading view needs */
 const slimDeck=d=>d?{id:d.id,type:d.type||'',title:d.title||'',spk:d.spk||'',date:d.date||'',slides:d.slides||[],deleted:d.deleted}:d;
 /* lineup rows that are not songs: sermon slides from Pangaral, or an announcement, countdown or picture from the Presenter */
@@ -504,11 +504,61 @@ function madeBy(S){const w=wsMeta();if(!w||!w.team||!S||!S.cbyr)return'';const r
 function byRole(x){return x.byr==='group'?T('rsGroup',grpName(x.byg||'')):x.byr==='team'?T('rsTeam'):T('rsAdmin')}
 function byWhen(t){const d=new Date(t),td=new Date();const same=d.toDateString()===td.toDateString();
   return same?d.toLocaleTimeString(LANG==='tl'?'fil-PH':undefined,{hour:'numeric',minute:'2-digit'}):d.toLocaleString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
-function byLine(x){const w=wsMeta();if(!w||!w.team||!x||!x.byr)return'';return `<p class="byline">✎ ${esc(T(x.by?'lastBy':'lastByLink',x.by,byRole(x),byWhen(x.updated)))}</p>`}
+function byLine(x){const w=wsMeta();if(x&&x.fid&&!x.own&&w&&w.team)return `<p class="byline">⤵ ${esc(T('fUpd',x.from||'',byWhen(x.updated)))}</p>`;if(!w||!w.team||!x||!x.byr)return'';return `<p class="byline">✎ ${esc(T(x.by?'lastBy':'lastByLink',x.by,byRole(x),byWhen(x.updated)))}</p>`}
 function askName(){P.nameAsked=1;saveP();
   modal(`<h3>👋 ${T('nameT')}</h3><p class="soft">${T('nameP')}</p><form id="nmf"><input name="n" maxlength="40" required autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}"><div class="row end"><button type="button" class="btn ghost" data-a="skip">${T('later')}</button><button class="btn">${T('save')}</button></div></form>`,
     {onOpen:d=>{const f=$('#nmf',d);setTimeout(()=>f.n.focus(),50);f.onsubmit=e=>{e.preventDefault();setMyName(f.n.value);closeModal()};$('[data-a=skip]',d).onclick=()=>closeModal()}})}
 function setMyName(n){P.myName=(n||'').trim().slice(0,40);P.nameAsked=1;saveP();if(P.myName&&D&&P.dev)live(D.sets).forEach(x=>{if(x.cbyd===P.dev&&!x.cby){x.cby=P.myName;touch('set',x.id)}});if($('#myn'))$('#myn').value=P.myName;if(P.myName)toast(T('nameSaved',P.myName))}
+/* ---------- following another team's songs ----------
+   A team made by an editor of another team can follow that team's songs: they come in as the team's own songs ("From Main Church")
+   and stay updated. Changing one makes it "Our copy" (no more updates). The other team's library is never changed.
+   Kept in the team item "src" (kind "team", editor only): {sid: the other team's song book link, team, tname} (not "name": a team item with a name renames the team). */
+const srcOf=()=>{const x=D&&D.meta&&D.meta.src;return x&&!x.deleted&&x.sid?x:null};
+const FSKIP=['title','artist','key','capo','flow','body'];
+let followBusy=false,followAt={};
+async function followSync(force){
+  const w=wsMeta(),src=srcOf();if(!w||!w.team||!src||!canSongs()||followBusy||!navigator.onLine)return;
+  if(!force&&now()-(followAt[CUR]||0)<5*60000)return;followAt[CUR]=now();followBusy=true;const D0=D;
+  try{
+    let r=await fetch(API+'/api/s/'+encodeURIComponent(src.sid),{cache:'no-store'});
+    if(r.status===404){/* the song book link was renewed: an editor of the other team can reconnect it */
+      const ow=WSL.find(x=>x.team&&x.team.id===src.team&&(x.team.role||'admin')==='admin');
+      if(ow){try{const n=await api('/api/t/'+src.team+'/shares',{method:'POST',body:{kind:'book'},ws:ow});if(D!==D0)return;src.sid=n.sid;touch('team','src');r=await fetch(API+'/api/s/'+n.sid,{cache:'no-store'})}catch(e){}}
+      if(r.status===404){D.followErr='gone';persist();return}}
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();if(D!==D0)return;
+    const name=j.team||src.tname||'',seen=new Set();let n=0;
+    for(const x of j.songs||[]){const id=('f-'+x.id).slice(0,40);seen.add(id);const ex=D.songs[id];
+      if(ex&&(ex.deleted||ex.own))continue;
+      const nx={...(ex||{id,created:now(),tempo:'',time:'',tags:'',lang:'',notes:'',ccli:'',file:''}),fid:x.id,from:name};
+      FSKIP.forEach(k=>nx[k]=x[k]!=null?x[k]:'');nx.capo=+nx.capo||0;
+      if(ex&&FSKIP.every(k=>String(ex[k]??'')===String(nx[k]??''))&&ex.from===name)continue;
+      nx.updated=now();D.songs[id]=nx;D.dirty['song:'+id]=1;n++}
+    /* gone from the other team: removed here too, unless one of this team's lineups uses it */
+    const used=new Set();live(D.sets).forEach(t=>(t.items||[]).forEach(i=>i.song&&used.add(i.song)));
+    for(const x of live(D.songs))if(x.fid&&!x.own&&!seen.has(x.id)&&!used.has(x.id)){const t=now();D.songs[x.id]={...x,deleted:true,deletedAt:t,updated:t};D.dirty['song:'+x.id]=1;n++}
+    if(src.tname!==name&&name&&(w.team.role||'admin')==='admin'){src.tname=name;touch('team','src')}
+    D.followAt=now();delete D.followErr;persist();
+    if(n){scheduleSync(300);rerenderSoft()}
+  }catch(e){D.followErr='net';persist()}
+  finally{followBusy=false;if($('#flst'))$('#flst').innerHTML=followStatus()}
+}
+function followStatus(){const src=srcOf();if(!src)return'';
+  return D.followErr==='gone'?'⚠️ '+esc(T('fGone',src.tname)):D.followErr==='net'&&!D.followAt?'⚠️ '+esc(T('fNet')):D.followAt?esc(T('fChecked',byWhen(D.followAt))):''}
+function followCard(){const w=wsMeta(),src=srcOf(),adm=(w.team.role||'admin')==='admin';
+  if(src)return `<section class="card" id="fcard"><h3>⤵ ${esc(T('fT',src.tname))}</h3><p class="soft">${esc(T('fP',src.tname))}</p><p class="soft small" id="flst">${followStatus()}</p>
+    ${canSongs()?`<div class="row"><button class="btn sm ghost" data-f="now">${T('fNow')}</button>${adm?`<button class="btn sm ghost danger" data-f="stop">${T('fStop')}</button>`:''}</div>`:''}</section>`;
+  const others=adm?WSL.filter(x=>x.team&&x.team.id!==w.team.id&&(x.team.role||'admin')==='admin'):[];
+  if(!others.length)return'';
+  return `<section class="card" id="fcard"><h3>⤵ ${T('fStart')}</h3><p class="soft small">${T('fPickP')} ${T('fStartP')}</p>
+    <div class="row"><select id="fsel">${others.map(x=>`<option value="${esc(x.id)}">${esc(T('fOpt',wsName(x)))}</option>`).join('')}</select><button class="btn sm" data-f="start">${T('fStart')}</button></div></section>`}
+function fromTag(x){if(!x||!x.fid)return'';return `<p class="soft small fromtag">${x.own?'✎ '+esc(T('fOwn',x.from||'')):'⤵ '+esc(T('fFrom',x.from||''))}</p>`}
+/* changing a followed song: ask first, then it becomes this team's own copy and stops updating */
+async function ensureOwn(id){const x=D.songs[id];if(!x||!x.fid||x.own)return true;
+  if(!await ask(T('fOwnQ',x.from||'')))return false;x.own=1;touch('song',id);return true}
+async function startFollow(srcWs,name){
+  const n=await api('/api/t/'+srcWs.team.id+'/shares',{method:'POST',body:{kind:'book'},ws:srcWs});
+  D.meta.src={id:'src',sid:n.sid,team:srcWs.team.id,tname:name||wsName(srcWs)};touch('team','src')}
 const trashed=()=>[...Object.values(D.songs).map(x=>['song',x]),...Object.values(D.sets).map(x=>['set',x])].filter(([k,x])=>x&&x.deleted&&!x.purged&&x.deletedAt&&now()-x.deletedAt<TRASH_DAYS*864e5&&(x.title||x.name||(x.items&&x.items.length)));
 const live=o=>Object.values(o).filter(x=>x&&!x.deleted);
 
@@ -637,6 +687,7 @@ async function sync(){
     await uploadFiles();
     await dropFiles();
     D.synced=now();persist();setSync('ok');lastErr='';syncFails=0;
+    setTimeout(()=>followSync(),50);
   }catch(e){
     if(e.code===401){setSync('bad');}
     else{lastErr=e.message;setSync(navigator.onLine?'err':'offline');
@@ -774,7 +825,9 @@ function renderView(r){
   document.body.dataset.view=a||'songs';
   $$('.tabs a').forEach(t=>t.setAttribute('aria-current',t.dataset.tab===(['song','edit'].includes(a)?'songs':a==='set'||a==='play'||a==='crew'?'sets':a==='lib'?'library':a||'songs')?'page':'false'));
   if(a==='song'&&D.songs[b]&&!D.songs[b].deleted)return viewSong(v,b);
-  if(a==='edit'){if(!canSongs()){toast(T('lockedSongs'),5000);location.replace(b&&b!=='new'&&b!=='draft'?'#/song/'+b:'#/songs');return}return viewEdit(v,b)}
+  if(a==='edit'){if(!canSongs()){toast(T('lockedSongs'),5000);location.replace(b&&b!=='new'&&b!=='draft'?'#/song/'+b:'#/songs');return}
+    {const x=D.songs[b];if(x&&x.fid&&!x.own){location.replace('#/song/'+b);setTimeout(async()=>{if(await ensureOwn(b))go('#/edit/'+b)},50);return}}
+    return viewEdit(v,b)}
   if(a==='sets')return viewSets(v);
   if(a==='crew')return viewCrew(v);
   if(a==='set'&&D.sets[b]&&!D.sets[b].deleted)return viewSet(v,b);
@@ -848,7 +901,7 @@ function viewSongs(v){
     else L.sort(songSort);
     $('#cnt').textContent=T('count',L.length);
     const r=pageSlice(L,'per',SPAGE);SPAGE=r.page;$('#pgs').innerHTML=pagerHTML(r);
-    $('#sl').innerHTML=L.length?r.items.map(s=>`<li><a href="#/song/${s.id}"><span class="t">${esc(s.title||T('untitled'))}</span><span class="a">${esc(s.artist||'')}</span>${s.file?`<span class="pdfb" title="PDF">PDF</span>`:''}<span class="k">${esc(s.key||'')}</span></a></li>`).join('')
+    $('#sl').innerHTML=L.length?r.items.map(s=>`<li><a href="#/song/${s.id}"><span class="t">${esc(s.title||T('untitled'))}</span><span class="a">${esc(s.artist||'')}${s.fid?`<small class="fromb">${s.own?'✎ '+esc(T('fOwnS')):'⤵ '+esc(s.from||'')}</small>`:''}</span>${s.file?`<span class="pdfb" title="PDF">PDF</span>`:''}<span class="k">${esc(s.key||'')}</span></a></li>`).join('')
       :`<li class="empty">${songs.length?T('noMatch'):T('noSongs')}</li>`;
     /* A-Z strip at the right: only when the list is in title order, not searching, and long enough to need it */
     const az=$('#az'),on=!q&&(!P.sort||P.sort==='title')&&L.length>=15;az.hidden=!on;AZL=on?L:null;
@@ -935,7 +988,7 @@ function viewSong(v,id){
         <button data-act="copyly">${T('copyLyrics')}</button>${simple()?'':`<button data-act="copych">${T('copyChart')}</button>`}
         ${simple()?'':`<button data-act="cho">${T('exportCho')}</button>`}<button data-act="print">${T('print')}</button>
         ${simple()||!canSongs()?'':`<button data-act="dup">${T('dup')}</button>`}${CURATOR[CUR]?`<button data-act="pub">📚 ${T('publish')}</button>${s.libPub?`<button data-act="unpub">${T('unpublish')}</button>`:''}`:''}${canSongs()?`<button data-act="del" class="danger">${T('del')}</button>`:''}</div></details></div>
-      ${tab==='chart'?toolsHTML(s,st,capo)+`<article class="song ${colsClass()}" id="song">${sheetHTML(s,st,capo)}</article>`+byLine(s):`<div id="pdfv" class="pdfv"><p class="soft">${T('pdfLoading')}</p></div>`}`;
+      ${tab==='chart'?toolsHTML(s,st,capo)+`${fromTag(s)}<article class="song ${colsClass()}" id="song">${sheetHTML(s,st,capo)}</article>`+byLine(s):`<div id="pdfv" class="pdfv"><p class="soft">${T('pdfLoading')}</p></div>`}`;
     if(tab==='pdf')showPdf($('#pdfv'),s.file);
   };
   draw();
@@ -952,7 +1005,7 @@ function viewSong(v,id){
     else if(a==='scroll'){toggleScroll(b)}
     else if(a==='full'){fullScreen($('#song')||v)}
     else if(a==='addset'){closeMenus();pickSet(id)}
-    else if(a==='savekey'){closeMenus();s.key=C.transposeKey(s.key,st);s.body=transposeBody(s.body,st,C.useFlats(s.key));st=0;VP[id]={...VP[id],st:0};saveVP();touch('song',id);toast(T('saved'));draw()}
+    else if(a==='savekey'){closeMenus();if(!(await ensureOwn(id)))return;s.key=C.transposeKey(s.key,st);s.body=transposeBody(s.body,st,C.useFlats(s.key));st=0;VP[id]={...VP[id],st:0};saveVP();touch('song',id);toast(T('saved'));draw()}
     else if(a==='copyly'){closeMenus();copyText(s.title+'\n\n'+C.lyricsText(C.arrange(s.body,s.flow||'')))}
     else if(a==='copych'){closeMenus();copyText(s.title+(s.key?' ('+C.transposeKey(s.key,st)+')':'')+'\n\n'+C.chordSheetText(C.arrange(s.body,s.flow||'',{compact:P.compact}),viewOpts(s,st,capo)))}
     else if(a==='cho'){closeMenus();download(fileSafe(s.title)+'.cho',toChoFile(s),'text/plain')}
@@ -1923,17 +1976,21 @@ async function viewTeam(v){
     ${WSL.some(x=>x.team)?`<p>${T('teamMine')} ${WSL.filter(x=>x.team).map(x=>`<button class="btn sm" data-act="openws" data-id="${esc(x.id)}">${T('teamOpen')}: ${esc(wsName(x))}</button>`).join(' ')}</p>`:''}
     <form class="card" id="jn"><h3>${T('join')}</h3><p class="soft">${T('joinP')}</p><input name="l" placeholder="${SITE}/songs/#join=…"><p><button class="btn ghost">${T('joinBtn')}</button></p></form>
     <form class="card" id="mk"><h3>${T('makeTeam')}</h3><label>${T('teamName')}<input name="n" required placeholder="${esc(T('teamNameP'))}" maxlength="80"></label>
-      <label class="chk"><input type="checkbox" name="c"${NEWTEAM||WSL.some(x=>x.team)?'':' checked'}> ${T('copyMine')}</label><p class="soft small">${T('termsAgree')} <a href="/songs/terms/" target="_blank">${T('terms')}</a>. ${T('termsResp')}</p><p><button class="btn">${T('makeTeam')}</button></p><p class="soft" id="mkst" aria-live="polite"></p></form>
+      ${WSL.some(x=>x.team&&(x.team.role||'admin')==='admin')?`<label>${T('fPick')}<select name="fs"><option value="">${T('fNone')}</option>${WSL.filter(x=>x.team&&(x.team.role||'admin')==='admin').map(x=>`<option value="${esc(x.id)}">${esc(T('fOpt',wsName(x)))}</option>`).join('')}</select></label><p class="soft small">${T('fPickP')}</p>`:''}
+      <label class="chk" id="cml"><input type="checkbox" name="c"${NEWTEAM||WSL.some(x=>x.team)?'':' checked'}> ${T('copyMine')}</label><p class="soft small">${T('termsAgree')} <a href="/songs/terms/" target="_blank">${T('terms')}</a>. ${T('termsResp')}</p><p><button class="btn">${T('makeTeam')}</button></p><p class="soft" id="mkst" aria-live="polite"></p></form>
     <section class="card"><h3>${T('bkT')}</h3><p class="soft">${T('bkP')}</p><button class="btn ghost" data-act="bk">${T('backup')}</button></section>`;
+    if($('#mk').fs)$('#mk').fs.onchange=e=>{$('#cml').hidden=!!e.target.value};
     v.querySelectorAll('[data-act=openws]').forEach(b=>b.onclick=()=>{const sel=$('#ws');sel.value=b.dataset.id;sel.onchange({target:sel})});
     $('#mk').onsubmit=async e=>{e.preventDefault();const f=e.target;if(!NEWTEAM&&!await ask(T('makeQ')))return;$('#mkst').textContent='…';
       try{const r=await api('/api/teams',{method:'POST',body:{name:f.n.value},noAuth:true});
         const nw={id:'t-'+r.id,name:r.name,team:{id:r.id,key:r.key}};
-        await persistNow();let copy=null;if(f.c.checked)copy=JSON.parse(JSON.stringify(D));
+        const fws=f.fs&&f.fs.value?WSL.find(x=>x.id===f.fs.value):null;
+        await persistNow();let copy=null;if(f.c.checked&&!fws)copy=JSON.parse(JSON.stringify(D));
         WSL.push(nw);CUR=nw.id;saveWSL();
-        D={songs:{},sets:{},files:{},groups:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
+        D={songs:{},sets:{},files:{},groups:{},decks:{},scheds:{},meta:{},cursor:0,dirty:{},synced:0,_ws:nw.id};
         if(copy){for(const k of ['songs','sets','files'])for(const [id,x] of Object.entries(copy[k])){if(x.deleted)continue;D[k][id]={...x,updated:now()};if(k==='files')D[k][id].up=false;D.dirty[(k==='songs'?'song':k==='sets'?'set':'file')+':'+id]=1}}
-        await persistNow();renderHeader();await sync();NEWTEAM=false;render();editorCardReminder();
+        if(fws){try{await startFollow(fws)}catch(err){toast(T('fNet'),5000)}}
+        await persistNow();renderHeader();await sync();NEWTEAM=false;render();editorCardReminder();if(fws)followSync(true);
       }catch(err){$('#mkst').textContent=/fetch|network|Failed/i.test(err.message)?T('serverOff'):err.message}};
     $('#jn').onsubmit=e=>{e.preventDefault();const m=/join=([A-Za-z0-9]+\.[A-Za-z0-9]+)/.exec(e.target.l.value);if(m)joinFromHash(m[1]);else toast(T('badLink'))};
     v.onclick=e=>{if(e.target.closest('[data-act=bk]'))backupDialog()};
@@ -1941,6 +1998,7 @@ async function viewTeam(v){
   }
   const link=teamLink(w);
   v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
+  ${followCard()}
   <section class="card"><h3>👋 ${T('nameT')}</h3><p class="soft small">${T('nameP')}</p><div class="linkbox"><input id="myn" maxlength="40" autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}" aria-label="${esc(T('nameT'))}"></div></section>
   ${ROLE()!=='admin'?`<p class="impnote">${ROLE()==='group'?T('roleGroupNote',grpName(MYGRP())):T('roleTeamNote')}</p>`:''}
   <section class="card"><h3>${ROLE()==='admin'?T('roleAdmin'):ROLE()==='team'?T('roleTeam'):T('roleGroup')+' · '+esc(grpName(MYGRP()))}</h3><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" data-act="copy">${T('copy')}</button></div>
@@ -1962,6 +2020,10 @@ async function viewTeam(v){
     <p><button class="btn danger" data-act="delteam">⚠ ${T('delTeam')}</button></p><p class="soft small">${T('delTeamP')}</p>`:''}</section>`;
   $('#syt').textContent=D.synced?T('synced',timeAgo(D.synced)):'';
   $('#myn').onchange=e=>setMyName(e.target.value);
+  if($('#fcard'))$('#fcard').onclick=async e=>{const b=e.target.closest('[data-f]');if(!b)return;const src=srcOf();
+    if(b.dataset.f==='now'){$('#flst').textContent='…';await followSync(true);return}
+    if(b.dataset.f==='stop'&&src&&await ask(T('fStopQ',src.tname))){live(D.songs).forEach(x=>{if(x.fid&&!x.own){x.own=1;touch('song',x.id)}});removeItem('team','src');render();return}
+    if(b.dataset.f==='start'){const ws=WSL.find(x=>x.id===$('#fsel').value);if(!ws)return;try{await startFollow(ws);await sync();await followSync(true);render()}catch(err){toast(T('fNet'),5000)}}};
   if($('#tn'))$('#tn').onchange=e=>{w.name=e.target.value;saveWSL();renderHeader();teamRename(e.target.value)};
   /* editor: the worship team link and the small group links */
   let KEYS=[];
