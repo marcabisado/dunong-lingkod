@@ -1532,7 +1532,7 @@ function showShare(url,isLive,title,heading,text){
 async function shareSet(id){
   const S=D.sets[id],w=wsMeta();
   if(w.team){
-    try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:id}});await sync();showShare(SITE+'/songs/live/#'+r.sid,true,S.name||'Lineup');return}
+    try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:id}});await sync();showShare(SITE+'/songs/live/?s='+r.sid+'&t='+w.team.id+'&l='+id,true,S.name||'Lineup');return}
     catch(e){if(e.code===401){toast(T('badLink'),5000);return}toast(T('syncErr'),4000)}
   }
   showShare(SITE+'/songs/live/#d='+await b64url(JSON.stringify(setPayload(S))),false,S.name||'Lineup');
