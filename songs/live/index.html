@@ -142,7 +142,9 @@ function leadBar(){const b=$('#lead');if(!LIVE.on||!DATA||DATA.kind!=='set'){b.h
 function applyLive(){
   leadBar();if(!LIVE.on||!FOL||!DATA||DATA.kind!=='set')return;
   /* "song" is the song's id, or the sermon slides' id while they are on the TV */
-  let i=rows().findIndex(x=>LIVE.song&&(x.d?x.d.id===LIVE.song:x.s.id===LIVE.song));if(i<0)i=LIVE.i||0;
+  /* a song can be in the lineup twice: the leader's place when it matches, else the nearest copy */
+  const R=rows(),hit=x=>LIVE.song&&(x.d?x.d.id===LIVE.song:x.s.id===LIVE.song),li=LIVE.i||0;let i=-1;
+  if(R[li]&&hit(R[li]))i=li;else R.forEach((x,k)=>{if(hit(x)&&(i<0||Math.abs(k-li)<Math.abs(i-li)))i=k});if(i<0)i=li;
   const art=document.getElementById('s'+i);if(!art)return;
   document.querySelectorAll('.sec.cur').forEach(x=>x.classList.remove('cur'));
   const sec=LIVE.sec>=0?art.querySelectorAll('.sheet .sec')[LIVE.sec]:null;
