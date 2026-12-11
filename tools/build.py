@@ -17,7 +17,7 @@ ANALYTICS_TOKEN = '77a8cf904a3b4189ab30166551de8e02'       # Cloudflare Web Anal
 
 def footer():
     fb = f' \u00b7 <a href="{html.escape(FEEDBACK_URL)}" rel="noopener">Send feedback</a>' if FEEDBACK_URL else ''
-    return f'<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> \u00b7 <a href="/privacy/" style="font-weight:600">Privacy</a>{fb}</footer>'
+    return f'<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> \u00b7 <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> \u00b7 <a href="/privacy/" style="font-weight:600">Privacy</a>{fb}</footer>'
 
 
 # Google Sheets templates (owner's Drive, "anyone with the link can view"; the site links to /copy)
