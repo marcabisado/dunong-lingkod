@@ -190,14 +190,17 @@ async function start(){
   if(h.startsWith('d=')){
     try{const j=JSON.parse(await inflate(h.slice(2)));DATA={kind:'set',name:j.n,date:j.d,songs:j.s.map(a=>({title:a[0],artist:a[1],key:a[2],body:a[3],setKey:a[4]||'',flow:a[5]||''}))};draw()}
     catch(e){msg(T('bad'))}return}
-  /* a link from Announce (SID~TEAM~LINEUP): if this phone already joined that team in Awitan, open the lineup there instead,
-     with the person's own access (editor, worship team or small group) */
-  {const p=h.replace(/^s=/,'').split('~');if(p.length>=3){const tid=p[1].replace(/[^A-Za-z0-9_-]/g,''),lid=p[2].replace(/[^A-Za-z0-9_-]/g,'');
-    let mem=false;try{mem=JSON.parse(localStorage.getItem('songs-wslist')||'[]').some(w=>w&&w.team&&w.team.id===tid)}catch(e){}
-    const sid0=p[0].replace(/[^A-Za-z0-9]/g,'');
-    if(mem&&tid&&lid){location.replace('/songs/#open='+tid+'.'+lid+'.'+sid0);return}
-    MINE=!!(tid&&lid);history.replaceState(null,'','#'+sid0)}}
-  SID=location.hash.slice(1).replace(/^s=/,'').replace(/[^A-Za-z0-9]/g,'');
+  /* a link from Announce: /songs/live/?s=SID&t=TEAM&l=LINEUP (older ones: #SID~TEAM~LINEUP). Facebook, Messenger and some apps
+     change the part after # (they encode ~ as %7E or drop it), so new links keep everything in the ?query.
+     If this phone already joined that team in Awitan, open the lineup there, with the person's own access. */
+  {let sid0='',tid='',lid='';const q=new URLSearchParams(location.search);
+    if(q.get('s')){sid0=q.get('s');tid=q.get('t')||'';lid=q.get('l')||''}
+    else{let hh=h;try{hh=decodeURIComponent(h)}catch(e){}const p=hh.replace(/^s=/,'').split(/[~.]/);if(p.length>=3){sid0=p[0];tid=p[1];lid=p[2]}}
+    sid0=sid0.replace(/[^A-Za-z0-9]/g,'');tid=tid.replace(/[^A-Za-z0-9_-]/g,'');lid=lid.replace(/[^A-Za-z0-9_-]/g,'');
+    if(sid0){let mem=false;try{mem=JSON.parse(localStorage.getItem('songs-wslist')||'[]').some(w=>w&&w.team&&w.team.id===tid)}catch(e){}
+      if(mem&&tid&&lid){location.replace('/songs/#open='+tid+'.'+lid+'.'+sid0);return}
+      MINE=!!(tid&&lid);history.replaceState(null,'',location.pathname+'#'+sid0)}}
+  {let hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}SID=hs.replace(/^s=/,'').split(/[~.?&]/)[0].replace(/[^A-Za-z0-9]/g,'')}
   if(!SID){msg(T('bad'));$('#h1').textContent=T('app');return}
   /* show the saved copy right away, then get the newest */
   try{const c=JSON.parse(localStorage.getItem('songs-live-'+SID)||'null');if(c){DATA=c;lastUp=c.updated;draw()}}catch(e){}

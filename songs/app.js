@@ -1339,7 +1339,7 @@ function annText(S,o,link){
   if(o.link&&link)L.push('',T('annOpen')+' '+link);
   return L.join('\n')}
 async function annLinkFor(S){const w=wsMeta();
-  if(w.team){try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:S.id}});sync();return SITE+'/songs/live/#'+r.sid+'~'+w.team.id+'~'+S.id}catch(e){return ''}}
+  if(w.team){try{const r=await api('/api/t/'+w.team.id+'/shares',{method:'POST',body:{kind:'set',ref:S.id}});sync();return SITE+'/songs/live/?s='+r.sid+'&t='+w.team.id+'&l='+S.id}catch(e){return ''}}
   try{return SITE+'/songs/live/#d='+await b64url(JSON.stringify(setPayload(S)))}catch(e){return ''}}
 function annDialog(id,after){
   const S=D.sets[id];if(!S)return;
