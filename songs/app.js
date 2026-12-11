@@ -32,7 +32,7 @@ songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search son
  makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'All',lineupFor:'Lineup for',
 lockedSongs:'Songs are locked on this link. Your worship leader can add or change songs.',lockedSet:'This lineup belongs to another group or team. You can look at it, but not change it.',notAllowed:'Some changes were not allowed on this link and were put back.',
-roleAdmin:'Editor link (for leaders)',nameT:'Your name on changes',nameP:'When you add or change a song or lineup, the team sees "Last changed by" with this name. It stays on this phone. Use the name your team knows you by.',nameEx:'e.g. Marc (keys)',later:'Later',nameSaved:n=>'Saved. Your changes will show "'+n+'".',madeBy:(n,r,w)=>'Made by '+n+' ('+r+')'+(w?' · '+w:''),madeByLink:(n,r,w)=>'Made with the '+r+(w?' · '+w:''),byShort:n=>'by '+n,byShortLink:r=>'made with the '+r,lastBy:(n,r,w)=>'Last changed by '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Last changed with the '+r+' · '+w,delBy:n=>'deleted by '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>g+' small group link',roleTeam:'Worship team link',roleGroup:'Small group link',
+roleAdmin:'Editor link (for leaders)',nameReq:'Add your name first. Changes to team songs and lineups are shared only with a name.',nameHeldN:n=>n+(n===1?' change is':' changes are')+' saved on this phone but not shared yet. Add your name to share them with the team.',nameHeld:'Not shared yet: add your name on the Team tab to share your changes with the team.',nameT:'Your name on changes',nameP:'When you add or change a song or lineup, the team sees "Last changed by" with this name. It stays on this phone. Use the name your team knows you by.',nameEx:'e.g. Marc (keys)',later:'Later',nameSaved:n=>'Saved. Your changes will show "'+n+'".',madeBy:(n,r,w)=>'Made by '+n+' ('+r+')'+(w?' · '+w:''),madeByLink:(n,r,w)=>'Made with the '+r+(w?' · '+w:''),byShort:n=>'by '+n,byShortLink:r=>'made with the '+r,lastBy:(n,r,w)=>'Last changed by '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Last changed with the '+r+' · '+w,delBy:n=>'deleted by '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>g+' small group link',roleTeam:'Worship team link',roleGroup:'Small group link',
 editorWarn:'The editor link can change everything: songs, all lineups, team settings and links. Keep it with the leaders who manage Awitan. Give singers and musicians the worship team link, and small group leaders their group link.',
 teamLinkP:'For singers and musicians: can add and change songs and worship team lineups, but not team settings or links.',
 groupLinkP:'For a small group’s song leader: makes lineups for this group only. Songs are locked, and only this group’s lineups are shown.',
@@ -123,7 +123,7 @@ tl:{annBtn:'I-announce',annT:'I-announce ang lineup',annP:'Ipaalam sa team na ma
  makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'Lahat',lineupFor:'Lineup para sa',
 lockedSongs:'Naka-lock ang songs sa link na ito. Ang worship leader ang makakapagdagdag o makakapagbago ng songs.',lockedSet:'Lineup ito ng ibang grupo o team. Puwede mo itong tingnan, pero hindi baguhin.',notAllowed:'May changes na hindi pinapayagan sa link na ito, kaya ibinalik ang dati.',
-roleAdmin:'Editor link (para sa leaders)',nameT:'Pangalan mo sa changes',nameP:'Kapag nagdagdag o nagbago ka ng song o lineup, makikita ng team ang "Huling binago ni" kasama ang pangalang ito. Nasa phone na ito lang ito naka-save. Gamitin ang pangalang kilala ng team mo.',nameEx:'hal. Marc (keys)',later:'Mamaya na',nameSaved:n=>'Na-save. Lalabas ang "'+n+'" sa changes mo.',madeBy:(n,r,w)=>'Ginawa ni '+n+' ('+r+')'+(w?' · '+w:''),madeByLink:(n,r,w)=>'Ginawa gamit ang '+r+(w?' · '+w:''),byShort:n=>'ni '+n,byShortLink:r=>'ginawa gamit ang '+r,lastBy:(n,r,w)=>'Huling binago ni '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Huling binago gamit ang '+r+' · '+w,delBy:n=>'binura ni '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>'small group link ng '+g,roleTeam:'Worship team link',roleGroup:'Small group link',
+roleAdmin:'Editor link (para sa leaders)',nameReq:'Ilagay muna ang pangalan mo. Naibabahagi lang ang changes sa team songs at lineups kapag may pangalan.',nameHeldN:n=>n+' change ang naka-save sa phone na ito pero hindi pa naibabahagi. Ilagay ang pangalan mo para maibahagi sa team.',nameHeld:'Hindi pa naibabahagi: ilagay ang pangalan mo sa Team tab para maibahagi ang changes mo sa team.',nameT:'Pangalan mo sa changes',nameP:'Kapag nagdagdag o nagbago ka ng song o lineup, makikita ng team ang "Huling binago ni" kasama ang pangalang ito. Nasa phone na ito lang ito naka-save. Gamitin ang pangalang kilala ng team mo.',nameEx:'hal. Marc (keys)',later:'Mamaya na',nameSaved:n=>'Na-save. Lalabas ang "'+n+'" sa changes mo.',madeBy:(n,r,w)=>'Ginawa ni '+n+' ('+r+')'+(w?' · '+w:''),madeByLink:(n,r,w)=>'Ginawa gamit ang '+r+(w?' · '+w:''),byShort:n=>'ni '+n,byShortLink:r=>'ginawa gamit ang '+r,lastBy:(n,r,w)=>'Huling binago ni '+n+' ('+r+') · '+w,lastByLink:(n,r,w)=>'Huling binago gamit ang '+r+' · '+w,delBy:n=>'binura ni '+n,rsAdmin:'editor link',rsTeam:'worship team link',rsGroup:g=>'small group link ng '+g,roleTeam:'Worship team link',roleGroup:'Small group link',
 editorWarn:'Kaya ng editor link na baguhin ang lahat: songs, lahat ng lineups, team settings at links. Sa leaders na nag-aasikaso ng Awitan lang ito ibigay. Ibigay sa singers at musicians ang worship team link, at sa small group leaders ang link ng grupo nila.',
 teamLinkP:'Para sa singers at musicians: puwedeng magdagdag at magbago ng songs at worship team lineups, pero hindi ng team settings o links.',
 groupLinkP:'Para sa song leader ng small group: gumagawa ng lineups para sa grupong ito lang. Naka-lock ang songs, at lineups lang ng grupong ito ang makikita.',
@@ -495,7 +495,14 @@ const TRASH_DAYS=30;
 /* "last changed by": each phone signs its changes to team songs and lineups with a name and the kind of link it used */
 function stampBy(kind,x){if(kind!=='song'&&kind!=='set')return;const w=wsMeta();if(!w||!w.team)return;
   x.by=(P.myName||'').slice(0,40);x.byr=ROLE();if(kind==='set'&&x.cbyd&&x.cbyd===P.dev&&!x.cby&&P.myName)x.cby=P.myName.slice(0,40);if(ROLE()==='group')x.byg=MYGRP();else delete x.byg;
-  if(!P.myName&&!P.nameAsked)setTimeout(()=>{if(!$('#dlg').open&&!P.myName&&!P.nameAsked)askName()},700)}
+  /* a name is required: without one, the change stays on this phone (held) and is shared with the team once a name is added */
+  if(!P.myName){D.hold=D.hold||{};D.hold[kind+':'+x.id]=1;setTimeout(()=>{if(!$('#dlg').open&&!P.myName)askName(true)},400)}}
+/* held changes go out once there is a name: stamp the name on them, then sync */
+function releaseHold(){if(!P.myName||!D||!D.hold)return;const n=P.myName.slice(0,40);
+  for(const k of Object.keys(D.hold)){const [kind,id]=k.split(':');const it=(collOf(kind)||{})[id];
+    if(it){it.by=n;if(kind==='set'&&it.cbyd===P.dev&&!it.cby)it.cby=n;D.dirty[k]=1}}
+  delete D.hold;persist()}
+const heldN=()=>D&&D.hold?Object.keys(D.hold).length:0;
 /* who made a lineup: stamped once when it is made (or copied), kept through later edits */
 function devId(){if(!P.dev){P.dev=Math.random().toString(36).slice(2,10);saveP()}return P.dev}
 function mkBy(){const w=wsMeta();if(!w||!w.team)return {};const o={cby:(P.myName||'').slice(0,40),cbyr:ROLE(),cbyd:devId(),cat:now()};if(ROLE()==='group')o.cbyg=MYGRP();return o}
@@ -505,10 +512,11 @@ function byRole(x){return x.byr==='group'?T('rsGroup',grpName(x.byg||'')):x.byr=
 function byWhen(t){const d=new Date(t),td=new Date();const same=d.toDateString()===td.toDateString();
   return same?d.toLocaleTimeString(LANG==='tl'?'fil-PH':undefined,{hour:'numeric',minute:'2-digit'}):d.toLocaleString(LANG==='tl'?'fil-PH':undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function byLine(x){const w=wsMeta();if(x&&x.fid&&!x.own&&w&&w.team)return `<p class="byline">⤵ ${esc(T('fUpd',x.from||'',byWhen(x.updated)))}</p>`;if(!w||!w.team||!x||!x.byr)return'';return `<p class="byline">✎ ${esc(T(x.by?'lastBy':'lastByLink',x.by,byRole(x),byWhen(x.updated)))}</p>`}
-function askName(){P.nameAsked=1;saveP();
-  modal(`<h3>👋 ${T('nameT')}</h3><p class="soft">${T('nameP')}</p><form id="nmf"><input name="n" maxlength="40" required autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}"><div class="row end"><button type="button" class="btn ghost" data-a="skip">${T('later')}</button><button class="btn">${T('save')}</button></div></form>`,
-    {onOpen:d=>{const f=$('#nmf',d);setTimeout(()=>f.n.focus(),50);f.onsubmit=e=>{e.preventDefault();setMyName(f.n.value);closeModal()};$('[data-a=skip]',d).onclick=()=>closeModal()}})}
-function setMyName(n){P.myName=(n||'').trim().slice(0,40);P.nameAsked=1;saveP();if(P.myName&&D&&P.dev)live(D.sets).forEach(x=>{if(x.cbyd===P.dev&&!x.cby){x.cby=P.myName;touch('set',x.id)}});if($('#myn'))$('#myn').value=P.myName;if(P.myName)toast(T('nameSaved',P.myName))}
+function askName(req){P.nameAsked=1;saveP();const held=heldN();
+  modal(`<h3>👋 ${T('nameT')}</h3><p class="soft">${T('nameP')}</p>${req||held?`<p class="impnote">🔒 ${T(held?'nameHeldN':'nameReq',held)}</p>`:''}<form id="nmf"><input name="n" maxlength="40" required autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}"><div class="row end">${req||held?'':`<button type="button" class="btn ghost" data-a="skip">${T('later')}</button>`}<button class="btn">${T('save')}</button></div></form>`,
+    {onOpen:d=>{const f=$('#nmf',d);setTimeout(()=>f.n.focus(),50);f.onsubmit=e=>{e.preventDefault();if(!f.n.value.trim())return;setMyName(f.n.value);closeModal()};const sk=$('[data-a=skip]',d);if(sk)sk.onclick=()=>closeModal();
+      if(req||held)d.addEventListener('close',()=>{if(!P.myName&&heldN())toast(T('nameHeld'),7000)},{once:true})}})}
+function setMyName(n){P.myName=(n||'').trim().slice(0,40);P.nameAsked=1;saveP();if(P.myName&&heldN()){releaseHold();scheduleSync(100)}if(P.myName&&D&&P.dev)live(D.sets).forEach(x=>{if(x.cbyd===P.dev&&!x.cby){x.cby=P.myName;touch('set',x.id)}});if($('#myn'))$('#myn').value=P.myName;if(P.myName)toast(T('nameSaved',P.myName))}
 /* ---------- following another team's songs ----------
    A team made by an editor of another team can follow that team's songs: they come in as the team's own songs ("From Main Church")
    and stay updated. Changing one makes it "Our copy" (no more updates). The other team's library is never changed.
@@ -649,9 +657,10 @@ let syncFails=0;
 async function sync(){
   const w=wsMeta();if(!w||!w.team||syncing||!D||D._ws!==CUR)return;
   if(!navigator.onLine){setSync('offline');return}
+  releaseHold();
   syncing=true;setSync('syncing');const D0=D;
   try{
-    let more=true,guard=0;const tried=new Set();
+    let more=true,guard=0;const tried=new Set(Object.keys(D.hold||{}));
     while(more&&guard++<100){
       const keys=Object.keys(D.dirty).filter(k=>!tried.has(k)).slice(0,40);keys.forEach(k=>tried.add(k));const sent={};
       const changes=keys.map(k=>{const [kind,id]=k.split(':');const coll=collOf(kind);if(!coll)return null;const it=coll[id];if(!it)return null;sent[k]=it.updated;
@@ -2027,7 +2036,7 @@ async function viewTeam(v){
   const link=teamLink(w);
   v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
   ${followCard()}
-  <section class="card"><h3>👋 ${T('nameT')}</h3><p class="soft small">${T('nameP')}</p><div class="linkbox"><input id="myn" maxlength="40" autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}" aria-label="${esc(T('nameT'))}"></div></section>
+  <section class="card"><h3>👋 ${T('nameT')}</h3><p class="soft small">${T('nameP')}</p>${P.myName?'':`<p class="impnote">🔒 ${heldN()?T('nameHeldN',heldN()):T('nameReq')}</p>`}<div class="linkbox"><input id="myn" maxlength="40" autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}" aria-label="${esc(T('nameT'))}"></div></section>
   ${ROLE()!=='admin'?`<p class="impnote">${ROLE()==='group'?T('roleGroupNote',grpName(MYGRP())):T('roleTeamNote')}</p>`:''}
   <section class="card"><h3>${ROLE()==='admin'?T('roleAdmin'):ROLE()==='team'?T('roleTeam'):T('roleGroup')+' · '+esc(grpName(MYGRP()))}</h3><div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" data-act="copy">${T('copy')}</button></div>
     <p class="warn">${ROLE()==='admin'?T('editorWarn'):ROLE()==='team'?T('teamLinkP'):T('groupLinkP')}</p>
