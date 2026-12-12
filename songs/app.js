@@ -1207,9 +1207,8 @@ const archCut=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
 const isArch=s=>!!s.date&&s.date<archCut();
 function viewSets(v){
   const cut=archCut(),every=live(D.sets),nArch=every.filter(isArch).length;if(!nArch)ARCH=false;
-  /* current: soonest first (no date at the end); archives: most recent first */
-  const all=ARCH?every.filter(isArch).sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.updated)
-    :every.filter(s=>!isArch(s)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||b.updated-a.updated);
+  /* latest date on top, in Lineups and in Archives */
+  const all=every.filter(s=>ARCH===isArch(s)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.updated-a.updated);
   const groups=live(D.groups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   const role=ROLE(),team=!!wsMeta().team;
   /* sections: Worship team, then each small group (a small group link only ever gets its own group's lineups) */
