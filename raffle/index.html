@@ -315,7 +315,7 @@ const TX={
 en:{draw1:'1 draw',draw2:'2 draws',draw3:'3 draws',drawsAria:'How many draws side by side',drawAll:'Draw all',winners:'Winners',setup:'Names & setup',look:'Logo, look & sounds',tv:'TV screen',tvTip:'Open a second window for the TV and keep the controls here',fs:'Full screen',fsx:'Exit full screen',nosu:'✓ No sign-up',nosuTip:'No sign-up, no account, no password to remember',langAria:'Language',titleAria:'Event title',qrTop:'QR sign-up',
  tvH:'TV screen',tvP:'Move this window to the TV (drag it there, or press Windows/Command + Shift + Arrow), then click anywhere here to go full screen. The draws are controlled from the other window.',
  tvOk:'· connected',tvClick:'· click the TV window once',tvNo:'· not supported in this browser',tvBlocked:'· pop-up blocked: allow pop-ups, or open this page with #tv at the end in a new window',
- left:n=>`${n} ${n===1?'name':'names'} left`,pzLeft:(l,a)=>`${l} of ${a} prizes left`,sampleTag:' (sample names)',nextPz:'Next prize: ',pz:'Prize: ',allPz:'All prizes drawn',
+ left:n=>`${n} ${n===1?'name':'names'} left`,pzLeft:(l,a)=>`${l} of ${a} prizes left`,sampleTag:' (sample names)',nextPz:'Next prize: ',pz:'Prize: ',allPz:'All prizes drawn. To draw more, add prizes in Names & setup.',
  drawBtn:n=>'Draw '+n+' winner',wonH:n=>n+' winner',wins:p=>'wins '+p,next:'Next draw',claimBtn:'Claimed',foBtn:'Not here: draw again',
  noDraws:'No draws turned on',noDrawsP:'Open Names & setup and turn on at least one draw.',noLeft:'No names left',ready:'Ready!',ticket:n=>'Ticket #'+n,
  claimHow:'Come up to claim your prize',timeUp:'Time’s up',claimedBig:'✓ Claimed',
@@ -362,7 +362,7 @@ en:{draw1:'1 draw',draw2:'2 draws',draw3:'3 draws',drawsAria:'How many draws sid
 tl:{draw1:'1 draw',draw2:'2 draws',draw3:'3 draws',drawsAria:'Ilang draw ang magkakatabi',drawAll:'Draw all',winners:'Winners',setup:'Names at setup',look:'Logo, itsura at tunog',tv:'TV screen',tvTip:'Magbukas ng pangalawang window para sa TV, at dito ang controls',fs:'Full screen',fsx:'Lumabas sa full screen',nosu:'✓ Walang sign-up',nosuTip:'Walang sign-up, walang account, walang password na kailangang tandaan',langAria:'Wika',titleAria:'Pangalan ng event',qrTop:'QR sign-up',
  tvH:'TV screen',tvP:'Ilipat ang window na ito sa TV (i-drag papunta roon, o pindutin ang Windows/Command + Shift + Arrow), tapos i-click kahit saan dito para mag-full screen. Sa kabilang window kinokontrol ang draws.',
  tvOk:'· konektado',tvClick:'· i-click nang isang beses ang TV window',tvNo:'· hindi gumagana sa browser na ito',tvBlocked:'· na-block ang pop-up: i-allow ang pop-ups, o buksan ang page na ito sa bagong window na may #tv sa dulo',
- left:n=>`${n} pangalan pa ang natitira`,pzLeft:(l,a)=>`${l} sa ${a} prizes ang natitira`,sampleTag:' (sample names)',nextPz:'Susunod na prize: ',pz:'Prize: ',allPz:'Naibigay na lahat ng prizes',
+ left:n=>`${n} pangalan pa ang natitira`,pzLeft:(l,a)=>`${l} sa ${a} prizes ang natitira`,sampleTag:' (sample names)',nextPz:'Susunod na prize: ',pz:'Prize: ',allPz:'Naibigay na lahat ng prizes. Para mag-draw pa, magdagdag ng prizes sa Names at setup.',
  drawBtn:n=>'I-draw ang winner sa '+n,wonH:n=>'Winner sa '+n,wins:p=>'panalo ng '+p,next:'Susunod na draw',claimBtn:'Na-claim na',foBtn:'Wala rito: draw ulit',
  noDraws:'Walang naka-on na draw',noDrawsP:'Buksan ang Names at setup at i-on ang kahit isang draw.',noLeft:'Ubos na ang names',ready:'Handa na!',ticket:n=>'Ticket #'+n,
  claimHow:'Pumunta sa harap para i-claim ang prize',timeUp:'Tapos na ang oras',claimedBig:'✓ Na-claim na',
@@ -555,7 +555,7 @@ function info(g){
   const p=P(g.id);if(!p)return;const n=pool(g).length,sample=Object.values(SAMPLE).includes(g.names),c=cur(g);
   p.querySelector('.pz').textContent=c.p?(c.pl?t('nextPz'):t('pz'))+c.p:(c.all?t('allPz'):'');
   p.querySelector('.ct').textContent=t('left',n)+(c.all?' · '+t('pzLeft',c.left,c.all):'')+(sample?t('sampleTag'):'');
-  p.querySelector('.go').disabled=!n||R[g.id].busy;
+  p.querySelector('.go').disabled=!n||R[g.id].busy||!!(c.all&&!c.left);
   const tw=S.groups.reduce((a,x)=>a+x.winners.filter(w=>!w.fo).length,0);$('#wcount').textContent=tw?`(${tw})`:'';
   p.querySelector('.wl').innerHTML=g.winners.filter(w=>!w.fo).slice(-8).reverse().map(w=>`<span class="chip${w.cl?' cl':''}">${w.cl?'✓ ':''}${esc(w.n)}</span>`).join('');
 }
@@ -639,6 +639,7 @@ function draw(id,m){
   const g=G(id),r=R[id],p=P(id);if(!g||!p||r.busy)return;
   if(TV&&!m)return;                                  // the TV window only follows the control window
   const list=m?m.list:pool(g);if(!list.length)return;
+  if(!m){const c=cur(g);if(c.all&&!c.left)return}          // every prize in the list is given: add more prizes to keep drawing
   if(!quiet())try{ac()}catch(e){}
   stopClaim(id);p.querySelector('.won').hidden=true;
   const dur=S.snd.dur*1000;
@@ -738,8 +739,15 @@ if(TV){
 
 $('#nseg').onclick=e=>{const b=e.target.closest('button');if(!b||anyBusy())return;
   const n=+b.dataset.n;S.groups.forEach((g,i)=>g.on=i<n);save();render()};
+/* switch the language of panels that stay on screen (a winner is showing) without redrawing them */
+function relabel(){S.groups.filter(g=>g.on).forEach(g=>{const p=P(g.id);if(!p)return;
+  const set=(sel,txt)=>{const e=p.querySelector(sel);if(e&&e.textContent)e.textContent=txt};
+  set('.go',t('drawBtn',g.name));set('[data-cl]',t('claimBtn'));set('[data-fo]',t('foBtn'));set('[data-ok]',t('next'));set('.wg',t('wonH',g.name));
+  const wp=p.querySelector('.wp');if(wp&&wp.textContent)wp.textContent=t('wins',wp.textContent.replace(/^(wins |panalo ng )/,''));
+  const c=p.querySelector('.clm');if(c&&!c.hidden){set('.clm-l',t('claimHow'));const d=c.querySelector('.clm-d');if(c.classList.contains('ok'))d.textContent=t('claimedBig');else if(c.classList.contains('up'))d.textContent=t('timeUp')}
+  info(g)})}
 $('#lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b||anyBusy())return;LANG=S.lang=b.dataset.lang;try{localStorage.setItem('raffle-lang',LANG);localStorage.setItem('agapay-lang',LANG);window.AgapayLang&&AgapayLang.show(LANG)}catch(x){}save();
-  if(anyOpen()){applyLang();needRender=true}else render();
+  if(anyOpen()){applyLang();relabel();needRender=true}else render();
   if(!mod.hidden)drawSetup();if(!wmod.hidden)showW(wview);tvUI()};
 
 /* ---------- confetti ---------- */
@@ -751,6 +759,7 @@ function confetti(){
   if(!cfOn){cfOn=true;requestAnimationFrame(cfStep)}
 }
 function cfStep(){cx.clearRect(0,0,cf.width,cf.height);
+  if(!mod.hidden||!wmod.hidden)parts=[];               // no confetti over Setup or Winners
   parts=parts.filter(q=>q.y<cf.height+20&&q.life<400);
   for(const q of parts){q.life++;q.x+=q.vx+Math.sin(q.life/12);q.y+=q.vy;q.r+=.1;cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);cx.fillStyle=q.c;cx.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);cx.restore()}
   if(parts.length)requestAnimationFrame(cfStep);else{cfOn=false;cx.clearRect(0,0,cf.width,cf.height)}}
@@ -915,7 +924,7 @@ function drawSetup(){
     $('#s-impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
       try{const r=await DunongImport.fromFile(f);if(r)applyImp(r.data,r.name)}catch(err){console.error(err);impMsg(t('impBad'))}};
     ta.addEventListener('paste',e=>{const a=window.DunongImport&&DunongImport.fromPaste((e.clipboardData||{}).getData?e.clipboardData.getData('text/plain'):'');if(!a)return;e.preventDefault();applyImp(a,'Google Sheets')});
-    $('#s-dup').onclick=()=>set([...new Set(parse(g))].join('\n'));
+    $('#s-dup').onclick=()=>{const seen=new Set(),key=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();set(parse(g).filter(x=>{const k=key(x);if(seen.has(k))return false;seen.add(k);return true}).join('\n'))};
     $('#s-sort').onclick=()=>set(parse(g).sort((x,y)=>x.localeCompare(y)).join('\n'));
     $('#s-clear').onclick=()=>{set('');ta.focus()};
     $('#s-fill').onclick=()=>{let a=parseInt($('#s-from').value),b=parseInt($('#s-num').value);if(isNaN(a))a=1;if(isNaN(b))b=a;if(b<a)[a,b]=[b,a];b=Math.min(b,a+4999);
