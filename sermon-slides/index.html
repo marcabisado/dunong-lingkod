@@ -73,6 +73,8 @@ legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-ra
 label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(--soft)}
 input:not([type=checkbox]):not([type=color]):not([type=radio]):not([type=file]),select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 textarea{min-height:150px;resize:vertical;line-height:1.5}
+.vm{display:grid;gap:6px;margin-top:6px}.vm label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--ln,#e3d3a8);border-radius:12px;background:#fff;cursor:pointer;font-size:15px;line-height:1.3}
+.vm label:has(input:checked){border-color:var(--acd);box-shadow:inset 0 0 0 1px var(--acd);background:#fffaf0}.vm input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--acd)}.vm small{display:block;color:var(--soft,#7a6a4a);font-size:13px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--acd)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .hint{font-size:13.5px;color:var(--soft);margin:6px 0 0}
@@ -230,8 +232,6 @@ body.tv #stage .hud{display:none}
       <textarea id="text" spellcheck="false"></textarea>
       <label class="chk"><input type="checkbox" id="boldOn"><span data-t="boldOn">Make slides for words in bold (main points)</span></label>
       <p class="hint" data-t="boldH">Bold words and headings each get their own slide, in sermon order. Works with Word (.docx) and OpenDocument files, most PDFs, and text copied from Google Docs or Word. Bold Bible references are skipped.</p>
-      <label class="chk"><input type="checkbox" id="italOn"><span data-t="italOn">Use italic text as the verse words</span></label>
-      <p class="hint" data-t="italH">If the verses are typed or pasted in italics next to their references, those exact words go on the slides, in regular letters. Good for NKJV and other versions that aren’t built in. Write the version after the reference, like “John 3:16 (NKJV)”.</p>
       <div class="row"><button type="button" class="pri" id="findBtn" data-t="find">Find the verses</button><button type="button" id="clearBtn" data-t="clear">Clear</button></div>
     </fieldset>
 
@@ -254,10 +254,11 @@ body.tv #stage .hud{display:none}
 
     <fieldset>
       <legend><b>3</b><span data-t="s3">Slides</span></legend>
-      <label class="f" for="ver" data-t="verL">Bible version</label>
-      <select id="ver"></select>
-      <label class="f" for="ver2" data-t="ver2L">Second version below (optional)</label>
-      <select id="ver2"></select>
+      <div class="f" id="vmL" data-t="vmL">Verses on the slides</div>
+      <div class="vm" id="vm" role="radiogroup" aria-labelledby="vmL"></div>
+      <p class="hint" id="vmH" data-t="vmH" hidden></p>
+      <div id="enBox"><label class="f" for="ver" data-t="enVerL">English version</label>
+      <select id="ver"></select></div>
       <details class="fold" id="lookBox">
       <summary><span><span data-t="lookT">Slide look</span><small data-t="lookS">Text size, colors, letters, layout, background</small></span></summary>
       <div class="foldIn">
@@ -596,6 +597,13 @@ const def=()=>({mode:'sermon',text:'',bold:[],heads:[],ital:[],boldOn:true,italO
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign(def(),S||{});
 if(!VERS[S.ver])S.ver='kjv';
+/* one choice for the verses (vmode) sets the Bible version, the second version and the italic verses */
+const VM={en:['en','',0],en_tl:['en','ab',0],tl:['ab','',0],own:['en','',1],own_tl:['en','ab',1]};
+if(!S.vmode){S.enVer=S.ver==='ab'?(S.ver2&&S.ver2!=='ab'?S.ver2:'kjv'):S.ver;const it=S.italOn!==false;
+  S.vmode=S.ver==='ab'&&!S.ver2?'tl':(S.ver2==='ab'||S.ver==='ab')?(it?'own_tl':'en_tl'):(it?'own':'en')}
+if(!S.enVer||S.enVer==='ab')S.enVer='kjv';
+function vmApply(){const m=VM[S.vmode]||VM.en;S.ver=m[0]==='en'?S.enVer:m[0];S.ver2=m[1];const it=!!m[2];const ch=(S.italOn!==false)!==it;S.italOn=it;return ch}
+vmApply();
 let bgData=null;try{bgData=localStorage.getItem(BKEY)}catch(e){}
 let bgImg=null;
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)};
@@ -628,6 +636,9 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  mSermon:'Sermon',mSermonS:'Bible verses and main points',mLec:'Lecture or Bible class',mLecS:'Big bold headers stay on top while points and verses change below',
  lecH:'Headers are the bold text in a bigger font size (or Word headings) in your file. Each header gets its own slide, then stays at the top, smaller, while the points and verses under it show one by one. A new header replaces it.',
  header:'Header',headBig:'big and bold in your file',makeHead:'Make this a header',
+ vmL:'Verses on the slides',enVerL:'English version',
+ vm:{en:['English','KJV or BSB, chosen below'],en_tl:['English, with Tagalog below','Ang Biblia 1905 in smaller letters under the English'],tl:['Tagalog only','Ang Biblia 1905, in place of the English'],own:['The English verses in my sermon','The verses typed in italics, like NKJV or NIV'],own_tl:['The English verses in my sermon, with Tagalog below','Ang Biblia 1905 under your own verses']},
+ vmH:'Verses in your sermon that are not in italics come from the English version chosen below. Write the version after the reference, like “John 3:16 (NKJV)”.',
  italOn:'Use italic text as the verse words',italH:'If the verses are typed or pasted in italics next to their references, those exact words go on the slides, in regular letters. Good for NKJV and other versions that aren’t built in. Write the version after the reference, like “John 3:16 (NKJV)”.',
  fromItal:v=>'Italic text from your sermon'+(v?' ('+v+')':''),ownVerL:'Version of this text',
  point:'Main point',pointBold:'bold in your sermon',addPL:'Add a main point',addPP:'e.g. Love never gives up',foundP:(n,k)=>n+(n===1?' main point':' main points')+', '+k+' shown',clear:'Clear',
@@ -676,6 +687,9 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  mSermon:'Sermon',mSermonS:'Bible verses at main points',mLec:'Lecture o Bible class',mLecS:'Nasa itaas ang malalaking bold na header habang nagbabago ang points at verses sa ilalim',
  lecH:'Ang header ay ang bold na text na mas malaki ang font size (o Word headings) sa file mo. May sariling slide ang bawat header, tapos mananatili ito sa itaas, mas maliit, habang isa-isang lumalabas ang points at verses sa ilalim nito. Papalitan ito ng susunod na header.',
  header:'Header',headBig:'malaki at bold sa file mo',makeHead:'Gawing header',
+ vmL:'Verses sa slides',enVerL:'English version',
+ vm:{en:['English','KJV o BSB, piliin sa ibaba'],en_tl:['English, may Tagalog sa ilalim','Ang Biblia 1905 sa mas maliit na letra sa ilalim ng English'],tl:['Tagalog lang','Ang Biblia 1905, kapalit ng English'],own:['Ang English verses sa sermon ko','Ang verses na naka-italic, gaya ng NKJV o NIV'],own_tl:['Ang English verses sa sermon ko, may Tagalog sa ilalim','Ang Biblia 1905 sa ilalim ng sarili mong verses']},
+ vmH:'Ang verses sa sermon mo na hindi naka-italic ay kukunin sa English version na pipiliin sa ibaba. Isulat ang version pagkatapos ng reference, gaya ng “John 3:16 (NKJV)”.',
  italOn:'Gamitin ang naka-italic na text bilang verse',italH:'Kung naka-italic ang verses na tinype o kinopya mo katabi ng reference, ang mismong mga salitang iyon ang ilalagay sa slides, sa regular na letra. Maganda ito para sa NKJV at iba pang version na wala sa tool. Isulat ang version pagkatapos ng reference, gaya ng “John 3:16 (NKJV)”.',
  fromItal:v=>'Naka-italic na text mula sa sermon mo'+(v?' ('+v+')':''),ownVerL:'Version ng text na ito',
  point:'Main point',pointBold:'naka-bold sa sermon mo',addPL:'Magdagdag ng main point',addPP:'hal. Ang pag-ibig ay hindi nagkukulang kailanman',foundP:(n,k)=>n+' main point'+(n===1?'':'s')+', '+k+' ang ipapakita',clear:'Burahin',
@@ -887,7 +901,7 @@ async function find(){
     S.items=S.items.concat(pts).sort((a,b)=>pos.get(a)-pos.get(b));
     pts.forEach(p=>delete p.pos);
   }
-  idx=0;listOpen=null;save();renderList();rebuild();
+  idx=0;listOpen=null;save();vmUI();renderList();rebuild();
   if(!S.items.length&&tx.trim())msg(t('nothing'));else msg('');
 }
 
@@ -1324,16 +1338,16 @@ $('text').addEventListener('paste',e=>{
 $('text').addEventListener('paste',()=>setTimeout(()=>{S.text=$('text').value;if(S.text.trim().length>40){S.tTitle='';find()}},30));
 $('findBtn').onclick=()=>{S.text=$('text').value;find()};
 $('clearBtn').onclick=()=>{delete S.deckId;S.text='';S.bold=[];S.heads=[];S.ital=[];$('text').value='';$('dropTxt').textContent=t('drop');save();$('text').focus()};
-$('resetBtn').onclick=()=>{if(!confirm(t('resetQ')))return;const keep={mode:S.mode,boldOn:S.boldOn,italOn:S.italOn,ver:S.ver,ver2:S.ver2,verManual:S.verManual,verAuto:S.verAuto,size:S.size,theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,ownName:S.ownName,ownCredit:S.ownCredit};
+$('resetBtn').onclick=()=>{if(!confirm(t('resetQ')))return;const keep={mode:S.mode,boldOn:S.boldOn,italOn:S.italOn,ver:S.ver,ver2:S.ver2,vmode:S.vmode,enVer:S.enVer,size:S.size,theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,ownName:S.ownName,ownCredit:S.ownCredit};
   S=Object.assign(def(),keep);save();syncForm();$('dropTxt').textContent=t('drop');renderList();rebuild()};
 
 /* ---------- step 3 ---------- */
 function opts(box,list,key,lab){const el=$(box);el.textContent='';list.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=lab[v];b.setAttribute('aria-pressed',S[key]===v);b.onclick=()=>{S[key]=v;save();buildOpts();rebuild()};el.append(b)})}
 function buildOpts(){
-  const vs=$('ver'),v2=$('ver2');vs.textContent='';v2.textContent='';
-  const lab={kjv:'KJV · King James Version',bsb:'BSB · Berean Standard Bible (modern English)',ab:'Ang Biblia 1905 (Tagalog)'};
-  Object.keys(VERS).forEach(k=>{vs.append(new Option(lab[k],k,false,S.ver===k));v2.append(new Option(lab[k],k,false,S.ver2===k))});
-  v2.prepend(new Option(t('none2'),'',false,!S.ver2));
+  const vs=$('ver');vs.textContent='';
+  const lab={kjv:'KJV · King James Version',bsb:'BSB · Berean Standard Bible (modern English)'};
+  Object.keys(lab).forEach(k=>vs.append(new Option(lab[k],k,false,S.enVer===k)));
+  vmUI();
   opts('sizeOpts',['big','normal','more'],'size',t('sz'));
   opts('fontOpts',Object.keys(FONTS),'font',t('fonts'));
   [...$('fontOpts').children].forEach((b,i)=>{const F=FONTS[Object.keys(FONTS)[i]];b.style.fontFamily='"'+F.f+'",serif';b.style.fontWeight=F.h});
@@ -1343,17 +1357,21 @@ function buildOpts(){
   [[DARK_T,t('darkBg')],[LIGHT_T,t('lightBg')]].forEach(([keys,lab])=>{const h=document.createElement('p');h.className='swl';h.textContent=lab;th.append(h);
   keys.map(k=>[k,THEMES[k]]).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.textContent='Aa';b.style.background=v.bg2?`radial-gradient(circle at 50% 45%,${v.bg2},${v.bg})`:v.bg;b.style.color=v.sw;b.setAttribute('aria-label',k);b.setAttribute('aria-pressed',S.theme===k&&!bgImg);b.onclick=()=>{S.theme=k;save();buildOpts();rebuild()};th.append(b)})});
 }
-$('ver').onchange=()=>{S.ver=$('ver').value;S.verManual=true;S.verAuto=false;if(S.ver2===S.ver)S.ver2='';save();buildOpts();renderAfterLoad()};
-$('ver2').onchange=()=>{S.ver2=$('ver2').value;S.verManual=true;S.verAuto=false;save();renderAfterLoad()};
+$('ver').onchange=()=>{S.enVer=$('ver').value;vmApply();save();renderAfterLoad()};
+/* the five choices; the two "my sermon" ones show only when the sermon has italic text */
+function vmUI(){const box=$('vm');if(!box)return;const hasIt=(S.ital||[]).length>0||S.items.some(i=>i.fromItal);
+  const show=hasIt?S.vmode:S.vmode.replace('own','en');const W=t('vm');
+  box.innerHTML=Object.keys(VM).filter(k=>hasIt||!k.startsWith('own')).map(k=>'<label><input type="radio" name="vm" value="'+k+'"'+(k===show?' checked':'')+'><span>'+W[k][0]+'<small>'+W[k][1]+'</small></span></label>').join('');
+  $('vmH').hidden=!(hasIt&&show.startsWith('own'));$('enBox').hidden=show==='tl'}
+$('vm').addEventListener('change',e=>{if(e.target.name!=='vm')return;S.vmode=e.target.value;const ch=vmApply();save();vmUI();if(ch&&S.text.trim())find();else renderAfterLoad()});
 async function renderAfterLoad(){await ensureBibles();renderList();rebuild()}
 $('boldOn').onchange=()=>{S.boldOn=$('boldOn').checked;if(!S.boldOn){S.items=S.items.filter(i=>i.kind!=='pt'||!i.bold)}save();if(S.boldOn&&S.text.trim())find();else{renderList();rebuild()}};
-$('italOn').onchange=()=>{S.italOn=$('italOn').checked;save();if(S.text.trim())find()};
 $('nums').onchange=()=>{S.nums=$('nums').checked;save();rebuild()};
 $('titleOn').onchange=()=>{S.titleOn=$('titleOn').checked;$('titleBox').hidden=!S.titleOn;save();rebuild()};
 ['tTitle','tSpk','tDate','ownName','ownCredit'].forEach(k=>$(k).oninput=()=>{S[k]=$(k).value;if(k==='ownName'&&/^\s*nkjv\s*$/i.test(S[k])&&!S.ownCredit.trim()){S.ownCredit=NKJV_CREDIT;$('ownCredit').value=S.ownCredit}save();rebuild()});
 $('ownName').onchange=()=>renderList();
 function syncForm(){
-  $('text').value=S.text;$('nums').checked=S.nums;$('boldOn').checked=S.boldOn!==false;$('italOn').checked=S.italOn!==false;$('titleOn').checked=S.titleOn;$('titleBox').hidden=!S.titleOn;
+  $('text').value=S.text;$('nums').checked=S.nums;$('boldOn').checked=S.boldOn!==false;$('titleOn').checked=S.titleOn;$('titleBox').hidden=!S.titleOn;
   ['tTitle','tSpk','tDate','ownName','ownCredit'].forEach(k=>$(k).value=S[k]||'');
 }
 async function loadBg(){

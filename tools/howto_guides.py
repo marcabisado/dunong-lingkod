@@ -627,7 +627,7 @@ guide('pangaral', 'nkjv-verse-slides', 'nkjv-verse-slides', dict(
  cap='The NKJV verse from the sermon, taken from the italic words, ready as a slide.',
  steps=['In your sermon (Word or Google Docs), write the reference with the version, like “John 3:16 (NKJV)”.',
         'Right after it, type or paste the verse from your Bible and make it italic.',
-        f'Upload the sermon in Pangaral (or copy everything and paste it). Keep {U("Use italic text as the verse words")} ticked.',
+        f'Upload the sermon in Pangaral (or copy everything and paste it). In step 3, {U("Verses on the slides")}, choose {U("The English verses in my sermon")}.',
         f'Click {U("Find the verses")}. The verse shows as “Italic text from your sermon (NKJV)” and its slide uses your words.',
         'Under “Your own Bible version (NKJV and others)”, check the version name and copyright line. For NKJV it is filled in for you, and it shows on the last slide.'],
  after='''<ul><li><b>Forgot a verse?</b> In the verse list, tap “Use my own text (NKJV and other versions)” under a verse and paste it there.</li>
@@ -644,7 +644,7 @@ dict(
  cap='Ang NKJV verse mula sa sermon, kinuha sa naka-italic na salita, handa bilang slide.',
  steps=['Sa sermon mo (Word o Google Docs), isulat ang reference kasama ang version, gaya ng “John 3:16 (NKJV)”.',
         'Kasunod nito, i-type o i-paste ang verse mula sa Bible mo at gawing italic.',
-        f'I-upload ang sermon sa Pangaral (o kopyahin lahat at i-paste). Panatilihing naka-tsek ang {U("Gamitin ang naka-italic na text bilang verse")}.',
+        f'I-upload ang sermon sa Pangaral (o kopyahin lahat at i-paste). Sa step 3, {U("Verses sa slides")}, piliin ang {U("Ang English verses sa sermon ko")}.',
         f'I-click ang {U("Hanapin ang verses")}. Lalabas ang verse bilang text na naka-italic mula sa sermon (NKJV), at ang salita mo ang gagamitin ng slide nito.',
         'Sa “Sarili mong Bible version (NKJV at iba pa)”, suriin ang pangalan ng version at ang copyright line. Para sa NKJV, nakalagay na ito, at lalabas sa huling slide.'],
  after='''<ul><li><b>May nakalimutang verse?</b> Sa listahan ng verses, i-tap ang “Gamitin ang sarili kong text” sa ilalim ng verse at i-paste ito roon.</li>
@@ -914,12 +914,12 @@ guide('pangaral', 'two-bible-versions-slides', 'two-bible-versions-slides', dict
  h1='How to show two Bible versions on one slide',
  lead='English on top, Tagalog below, on the same slide, for a church that reads both.',
  cap='John 3:16 in the Berean Standard Bible, with Ang Biblia 1905 below.',
- cap2='Step 3, Slides: choose the Bible version and the second version below.',
+ cap2='Step 3, Slides: choose which verses go on the slides.',
  steps=[f'In Pangaral, upload or paste the sermon and click {U("Find the verses")}.',
-        f'In step 3, Slides, choose the {U("Bible version")}, for example the Berean Standard Bible.',
-        f'In {U("Second version below (optional)")}, choose the other one, for example Ang Biblia 1905.',
-        'Every verse slide now shows both, the second version smaller below. Present it or download it.'],
- after='''<ul><li>Built in: KJV, the Berean Standard Bible (modern English) and Ang Biblia 1905 (Tagalog). Any two can go together.</li>
+        f'In step 3, {U("Verses on the slides")}, choose {U("English, with Tagalog below")}.',
+        f'Under {U("English version")}, pick KJV or the Berean Standard Bible. Using NKJV or NIV in italics in your sermon? Choose {U("The English verses in my sermon, with Tagalog below")} instead.',
+        'Every verse slide now shows the English with the Tagalog smaller below. Present it or download it.'],
+ after='''<ul><li>Built in: KJV, the Berean Standard Bible (modern English) and Ang Biblia 1905 (Tagalog). Ang Biblia goes under the English.</li>
 <li>Long verses with two versions get smaller letters. Check the preview.</li>
 <li>To show one version again, set the second version to None.</li></ul>''',
  faq=[('Can the Tagalog be on top?','Yes. Choose Ang Biblia 1905 as the Bible version and the English version as the second one.'),
@@ -931,12 +931,12 @@ dict(
  h1='Paano magpakita ng dalawang Bible version sa isang slide',
  lead='English sa itaas, Tagalog sa ibaba, sa iisang slide, para sa church na nagbabasa ng dalawa.',
  cap='John 3:16 sa Berean Standard Bible, may Ang Biblia 1905 sa ilalim.',
- cap2='Step 3, Slides: piliin ang Bible version at ang pangalawang version sa ibaba.',
+ cap2='Step 3, Slides: piliin kung aling verses ang ilalagay sa slides.',
  steps=[f'Sa Pangaral, i-upload o i-paste ang sermon at i-click ang {U("Hanapin ang verses")}.',
-        f'Sa step 3, Slides, piliin ang {U("Bible version na gagamitin")}, halimbawa ang Berean Standard Bible.',
-        f'Sa {U("Pangalawang version sa ibaba (kung gusto)")}, piliin ang isa pa, halimbawa ang Ang Biblia 1905.',
-        'Nasa bawat verse slide na ang dalawa, mas maliit ang pangalawang version sa ilalim. Ipakita o i-download ito.'],
- after='''<ul><li>Kasama na: KJV, Berean Standard Bible (modernong English) at Ang Biblia 1905 (Tagalog). Puwedeng pagsamahin ang kahit anong dalawa.</li>
+        f'Sa step 3, {U("Verses sa slides")}, piliin ang {U("English, may Tagalog sa ilalim")}.',
+        f'Sa {U("English version")}, piliin ang KJV o ang Berean Standard Bible. May NKJV o NIV na naka-italic sa sermon mo? Piliin na lang ang {U("Ang English verses sa sermon ko, may Tagalog sa ilalim")}.',
+        'Nasa bawat verse slide na ang English, at mas maliit ang Tagalog sa ilalim. Ipakita o i-download ito.'],
+ after='''<ul><li>Kasama na: KJV, Berean Standard Bible (modernong English) at Ang Biblia 1905 (Tagalog). Sa ilalim ng English inilalagay ang Ang Biblia.</li>
 <li>Lumiliit ang letters ng mahahabang verse kapag dalawa ang version. Tingnan ang preview.</li>
 <li>Para bumalik sa isang version, itakda sa None ang pangalawang version.</li></ul>''',
  faq=[('Puwede bang nasa itaas ang Tagalog?','Oo. Piliin ang Ang Biblia 1905 bilang Bible version at ang English version bilang pangalawa.'),
