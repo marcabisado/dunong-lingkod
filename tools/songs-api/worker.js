@@ -16,7 +16,7 @@
      POST   /api/t/:id/cal                  {name}            -> {tok}          any link: a calendar link for one person's serving dates
      GET    /api/cal/:tok.ics                                 -> text/calendar  no key: that person's dates from the team's Takda schedules
                                                                  (a small group link's calendar is empty when the editor hides schedules from small groups)
-     GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 22 s until anything in the team changes
+     GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 50 s until anything in the team changes
      GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Pangaral)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
      GET    /api/t/:id/keys                                   -> {keys}         editor: the worship team link and small group links
@@ -692,9 +692,10 @@ export default {
         if (p[3] === 'wait' && req.method === 'GET') {
           const since = Math.max(0, +url.searchParams.get('since') || 0);
           let hit = null;
-          for (let i = 0; i < 22; i++) {
+          /* up to 50 s, checking every 2 s: half the requests (and fewer database reads) of the old 22 s wait */
+          for (let i = 0; i < 25; i++) {
             hit = await db.prepare('SELECT seq FROM items WHERE team = ? AND seq > ? LIMIT 1').bind(id, since).first();
-            if (hit) break; await sleep(1000);
+            if (hit) break; await sleep(2000);
           }
           return json(req, { changed: !!hit }, 200, { 'Cache-Control': 'no-store' });
         }
