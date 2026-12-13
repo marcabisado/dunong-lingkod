@@ -79,6 +79,14 @@ TOOLS = {
      "<tr>" + "".join(f"""<td style="border-bottom:2px solid #f0e8d4;border-right:2px solid #f0e8d4;padding:10px 12px;{'font-weight:700;background:#fbf6e8' if h else ''}">{c}</td>""" for c in row) + "</tr>"
      for h,row in [(1,["Name","Grade","Day 1"]),(0,["Juan","3","✓"]),(0,["Maria","1","✓"]),(0,["Jose","5","✓"]),(0,["Ana","2",""]),(0,["Pedro","4","✓"])]) + """</table>
    <div style="padding:0 22px 20px"><div class="btn">Make a copy</div></div></div></div>"""),
+"crasm": dict(icon="📜", name="CRASM", sub="Document Maker",
+  lead="Church papers for a pastor's solemnizing officer application",
+  chips=["Endorsement letter", "Board resolution", "Certificate of appointment", "No sign-up"],
+  right="""<div class="card"><div class="hd">Endorsement to PSA</div><div class="bd" style="font-family:'Times New Roman',serif;font-size:20px;line-height:1.35">
+   <div style="font-weight:700">THE PROVINCIAL STATISTICAL OFFICER</div><div>Philippine Statistics Authority</div>
+   <div style="margin-top:14px">I respectfully endorse and designate <b>Ptr. Juan Dela Cruz</b> to apply for a CRASM&hellip;</div>
+   <div style="margin-top:12px;color:#7a705c">1. Full name &middot; 2. Nationality &middot; 3. Address<br>4. Place of worship &middot; 5. Jurisdiction</div>
+   <div class="btn" style="font-family:'Outfit',sans-serif">Print all 6 documents</div></div></div>"""),
 }
 
 def page(key, t):
@@ -92,14 +100,15 @@ def page(key, t):
 if __name__ == "__main__":
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     os.makedirs(os.path.join(root, "tools", "og_tmp"), exist_ok=True)
-    for k, t in TOOLS.items():
+    only = os.environ.get("ONLY"); TOOLS_RUN = {k:v for k,v in TOOLS.items() if not only or k==only}
+    for k, t in TOOLS_RUN.items():
         open(os.path.join(root, "tools", "og_tmp", k + ".html"), "w", encoding="utf-8").write(page(k, t))
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
-        for k in TOOLS:
+        for k in TOOLS_RUN:
             pg.goto(f"http://127.0.0.1:{port}/tools/og_tmp/{k}.html"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
             pg.screenshot(path=os.path.join(root, k, "og.png")); print("wrote", k + "/og.png")
         b.close()

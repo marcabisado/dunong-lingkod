@@ -176,3 +176,12 @@ The templates have their own page, `templates/index.html` (hand-written), a card
 - Small TVs (`drawThumb`): lyric, verse and text slides in Preview, Live and the slide editor are drawn by the same `drawScreen` as the TV (640 px wide, scaled, with the TV's shape and the Look theme; a video background is shown as plain), so what you see is how the lines fall on the TV. Live redraws them only when its slides change; moving to another slide only moves the highlight.
 - Top bar (`fitTop`): measured, not fixed breakpoints. Level 1 shows icons only for the header buttons (their labels become tooltips), 2 hides the app title, 3 shows only the TV icon too; on very narrow windows it wraps and the panes take the space left (`--toph`). Re-measured on resize, language change, fonts loading and any change of the bar's size.
 - `tools/tests/presenter_cuts.py` checks Stop, the slide editor, sizes on the TV and the top bar.
+
+## CRASM Document Maker
+
+`crasm/index.html` is one hand-written page for a pastor's CRASM (Certificate of Registration of Authority to Solemnize Marriage) application with the PSA. One form (church, head of the church, applicant, board, PSA office) fills six documents in formal English: Certificate of Ordination and Appointment, Endorsement letter (with the five details PSA requires), Board Resolution, Secretary's Certificate with jurat, cover letter and a checklist. Each one previews on a sheet, prints alone or all together (long bond, short bond or A4; `#pageSize`), and "Download as Word" saves the filled set as an HTML-based `.doc`. Everything is kept in localStorage `crasm-v1` (plus the letterhead logo as a small data URL). Yellow `.miss` spans mark blanks. The interface is English/Tagalog through `data-tl`; the documents stay English.
+
+- Blank Word templates: `node tools/crasm_templates.js` writes `crasm/templates/CRASM-*.docx` (docx-js, long bond, same wording); then zip them as `CRASM-All-Templates.zip` in that folder.
+- Guides: `python3 tools/crasm_guides.py` writes `guides/crasm-solemnizing-officer/` (Taglish) and `guides/en/crasm-solemnizing-officer/`; then `python3 tools/build.py`.
+- Share image: `ONLY=crasm python3 tools/og_images.py`.
+- Requirements come from the PSA Regional Offices' Citizen's Charters (RSSO III, IV-A, MIMAROPA); the page says offices differ and that it is not legal advice.
