@@ -599,11 +599,11 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign(def(),S||{});
 if(!VERS[S.ver])S.ver='kjv';
 /* one choice for the verses (vmode) sets the Bible version, the second version and the italic verses */
-const VM={en:['en','',0],en_tl:['en','ab',0],tl:['ab','',0],own:['en','',1],own_tl:['en','ab',1]};
+const VM={en:['en','',0],en_tl:['en','ab',0],tl:['ab','',0],tl_en:['ab','en',0],own:['en','',1],own_tl:['en','ab',1]};
 if(!S.vmode){S.enVer=S.ver==='ab'?(S.ver2&&S.ver2!=='ab'?S.ver2:'kjv'):S.ver;const it=S.italOn!==false;
-  S.vmode=S.ver==='ab'&&!S.ver2?'tl':(S.ver2==='ab'||S.ver==='ab')?(it?'own_tl':'en_tl'):(it?'own':'en')}
+  S.vmode=S.ver==='ab'&&!S.ver2?'tl':S.ver==='ab'&&S.ver2!=='ab'?'tl_en':S.ver2==='ab'?(it?'own_tl':'en_tl'):(it?'own':'en')}
 if(!S.enVer||S.enVer==='ab')S.enVer='kjv';
-function vmApply(){const m=VM[S.vmode]||VM.en;S.ver=m[0]==='en'?S.enVer:m[0];S.ver2=m[1];const it=!!m[2];const ch=(S.italOn!==false)!==it;S.italOn=it;return ch}
+function vmApply(){const m=VM[S.vmode]||VM.en;S.ver=m[0]==='en'?S.enVer:m[0];S.ver2=m[1]==='en'?S.enVer:m[1];const it=!!m[2];const ch=(S.italOn!==false)!==it;S.italOn=it;return ch}
 vmApply();
 let bgData=null;try{bgData=localStorage.getItem(BKEY)}catch(e){}
 let bgImg=null;
@@ -638,7 +638,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  lecH:'Headers are the bold text in a bigger font size (or Word headings) in your file. Each header gets its own slide, then stays at the top, smaller, while the points and verses under it show one by one. A new header replaces it.',
  header:'Header',headBig:'big and bold in your file',makeHead:'Make this a header',
  vmL:'Verses on the slides',enVerL:'English version',
- vm:{en:['English','KJV or BSB, chosen below'],en_tl:['English, with Tagalog below','Ang Biblia 1905 in smaller letters under the English'],tl:['Tagalog only','Ang Biblia 1905, in place of the English'],own:['The English verses in my sermon','The verses typed in italics, like NKJV or NIV'],own_tl:['The English verses in my sermon, with Tagalog below','Ang Biblia 1905 under your own verses']},
+ vm:{en:['English','KJV or BSB, chosen below'],en_tl:['English, with Tagalog below','Ang Biblia 1905 in smaller letters under the English'],tl:['Tagalog only','Ang Biblia 1905, in place of the English'],tl_en:['Tagalog, with English below','KJV or BSB in smaller letters under the Tagalog'],own:['The English verses in my sermon','The verses typed in italics, like NKJV or NIV'],own_tl:['The English verses in my sermon, with Tagalog below','Ang Biblia 1905 under your own verses']},
  vmH:'Verses in your sermon that are not in italics come from the English version chosen below. Write the version after the reference, like “John 3:16 (NKJV)”.',
  italOn:'Use italic text as the verse words',italH:'If the verses are typed or pasted in italics next to their references, those exact words go on the slides, in regular letters. Good for NKJV and other versions that aren’t built in. Write the version after the reference, like “John 3:16 (NKJV)”.',
  fromItal:v=>'Italic text from your sermon'+(v?' ('+v+')':''),ownVerL:'Version of this text',
@@ -689,7 +689,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  lecH:'Ang header ay ang bold na text na mas malaki ang font size (o Word headings) sa file mo. May sariling slide ang bawat header, tapos mananatili ito sa itaas, mas maliit, habang isa-isang lumalabas ang points at verses sa ilalim nito. Papalitan ito ng susunod na header.',
  header:'Header',headBig:'malaki at bold sa file mo',makeHead:'Gawing header',
  vmL:'Verses sa slides',enVerL:'English version',
- vm:{en:['English','KJV o BSB, piliin sa ibaba'],en_tl:['English, may Tagalog sa ilalim','Ang Biblia 1905 sa mas maliit na letra sa ilalim ng English'],tl:['Tagalog lang','Ang Biblia 1905, kapalit ng English'],own:['Ang English verses sa sermon ko','Ang verses na naka-italic, gaya ng NKJV o NIV'],own_tl:['Ang English verses sa sermon ko, may Tagalog sa ilalim','Ang Biblia 1905 sa ilalim ng sarili mong verses']},
+ vm:{en:['English','KJV o BSB, piliin sa ibaba'],en_tl:['English, may Tagalog sa ilalim','Ang Biblia 1905 sa mas maliit na letra sa ilalim ng English'],tl:['Tagalog lang','Ang Biblia 1905, kapalit ng English'],tl_en:['Tagalog, may English sa ilalim','KJV o BSB sa mas maliit na letra sa ilalim ng Tagalog'],own:['Ang English verses sa sermon ko','Ang verses na naka-italic, gaya ng NKJV o NIV'],own_tl:['Ang English verses sa sermon ko, may Tagalog sa ilalim','Ang Biblia 1905 sa ilalim ng sarili mong verses']},
  vmH:'Ang verses sa sermon mo na hindi naka-italic ay kukunin sa English version na pipiliin sa ibaba. Isulat ang version pagkatapos ng reference, gaya ng “John 3:16 (NKJV)”.',
  italOn:'Gamitin ang naka-italic na text bilang verse',italH:'Kung naka-italic ang verses na tinype o kinopya mo katabi ng reference, ang mismong mga salitang iyon ang ilalagay sa slides, sa regular na letra. Maganda ito para sa NKJV at iba pang version na wala sa tool. Isulat ang version pagkatapos ng reference, gaya ng “John 3:16 (NKJV)”.',
  fromItal:v=>'Naka-italic na text mula sa sermon mo'+(v?' ('+v+')':''),ownVerL:'Version ng text na ito',

@@ -919,7 +919,7 @@ guide('pangaral', 'two-bible-versions-slides', 'two-bible-versions-slides', dict
         f'In step 3, {U("Verses on the slides")}, choose {U("English, with Tagalog below")}.',
         f'Under {U("English version")}, pick KJV or the Berean Standard Bible. Using NKJV or NIV in italics in your sermon? Choose {U("The English verses in my sermon, with Tagalog below")} instead.',
         'Every verse slide now shows the English with the Tagalog smaller below. Present it or download it.'],
- after='''<ul><li>Built in: KJV, the Berean Standard Bible (modern English) and Ang Biblia 1905 (Tagalog). Ang Biblia goes under the English.</li>
+ after='''<ul><li>Built in: KJV, the Berean Standard Bible (modern English) and Ang Biblia 1905 (Tagalog). Ang Biblia can go under the English, or the English under Ang Biblia (choose “Tagalog, with English below”).</li>
 <li>Long verses with two versions get smaller letters. Check the preview.</li>
 <li>To show one version again, set the second version to None.</li></ul>''',
  faq=[('Can the Tagalog be on top?','Yes. Choose Ang Biblia 1905 as the Bible version and the English version as the second one.'),
@@ -936,7 +936,7 @@ dict(
         f'Sa step 3, {U("Verses sa slides")}, piliin ang {U("English, may Tagalog sa ilalim")}.',
         f'Sa {U("English version")}, piliin ang KJV o ang Berean Standard Bible. May NKJV o NIV na naka-italic sa sermon mo? Piliin na lang ang {U("Ang English verses sa sermon ko, may Tagalog sa ilalim")}.',
         'Nasa bawat verse slide na ang English, at mas maliit ang Tagalog sa ilalim. Ipakita o i-download ito.'],
- after='''<ul><li>Kasama na: KJV, Berean Standard Bible (modernong English) at Ang Biblia 1905 (Tagalog). Sa ilalim ng English inilalagay ang Ang Biblia.</li>
+ after='''<ul><li>Kasama na: KJV, Berean Standard Bible (modernong English) at Ang Biblia 1905 (Tagalog). Puwedeng nasa ilalim ng English ang Ang Biblia, o nasa ilalim ng Ang Biblia ang English (piliin ang “Tagalog, may English sa ilalim”).</li>
 <li>Lumiliit ang letters ng mahahabang verse kapag dalawa ang version. Tingnan ang preview.</li>
 <li>Para bumalik sa isang version, itakda sa None ang pangalawang version.</li></ul>''',
  faq=[('Puwede bang nasa itaas ang Tagalog?','Oo. Piliin ang Ang Biblia 1905 bilang Bible version at ang English version bilang pangalawa.'),
