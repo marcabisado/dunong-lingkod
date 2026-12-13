@@ -649,7 +649,6 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  docOld:'Old .doc files can’t be read. Open it in Word or Google Docs and save it as .docx, or copy the text and paste it.',err:'Something went wrong. Please try again.',
  netErr:'Couldn’t load the Bible. Check your internet connection and try again.',saved:n=>'Downloaded '+n,making:'Making the file…',noSlides:'There are no slides yet.',
  tvOn:'TV screen connected',blocked:'Your browser blocked the new window. Allow pop-ups for this site, then try again.',tvWait:'Waiting for the slides…\nKeep the Pangaral page open in the other window.',
- autoAb:'This sermon is in Tagalog, so the verses come from Ang Biblia 1905. To use another version, change it under Bible version.',
  nothing:'No Bible verses were found. Check that the references look like “John 3:16”, or add them in step 2.',scrip:'Scripture',cont:'(continued)',
  iab:['You’re viewing this inside an app like Facebook or Messenger, where downloads often don’t work. Tap ⋯ or ⋮ at the top, then “Open in browser” (Chrome or Safari).','Copy link','Link copied. Paste it in Chrome or Safari.']},
  tl:{awBtn:'Ipadala sa Awitan Presenter',awH:'Ipadala ang slides na ito sa lineup ng worship team sa Awitan. Ang may hawak ng Awitan Presenter sa laptop ng church ang maglalabas nito kasama ng songs. Kapag may inayos ka pa, ipadala ulit at mag-a-update ito roon.',
@@ -698,7 +697,6 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  docOld:'Hindi mabasa ang lumang .doc file. Buksan ito sa Word o Google Docs at i-save bilang .docx, o kopyahin ang text at i-paste.',err:'May nangyaring mali. Pakisubukan ulit.',
  netErr:'Hindi makuha ang Bible. Tingnan ang internet connection mo at subukan ulit.',saved:n=>'Na-download ang '+n,making:'Ginagawa ang file…',noSlides:'Wala pang slides.',
  tvOn:'Nakakonekta ang TV screen',blocked:'Hinarang ng browser ang bagong window. Payagan ang pop-ups para sa site na ito, tapos subukan ulit.',tvWait:'Hinihintay ang slides…\nHuwag isara ang Pangaral page sa kabilang window.',
- autoAb:'Tagalog ang sermon kaya Ang Biblia 1905 ang ginamit sa verses. Para gumamit ng ibang version, palitan sa Bible version na gagamitin.',
  nothing:'Walang nahanap na Bible verse. Tingnan kung ganito ang ayos ng references: “John 3:16”, o idagdag sila sa step 2.',scrip:'Kasulatan',cont:'(karugtong)',
  iab:['Nasa loob ka ng app gaya ng Facebook o Messenger, kung saan madalas hindi gumagana ang download. I-tap ang ⋯ o ⋮ sa itaas, tapos “Open in browser” (Chrome o Safari).','Kopyahin ang link','Na-copy na ang link. I-paste sa Chrome o Safari.']}};
 let LANG='en';try{LANG=localStorage.getItem('agapay-lang')||localStorage.getItem(LKEY)||localStorage.getItem('idmaker-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
@@ -865,19 +863,9 @@ function shareOut(tx,parts){const w=tx.split(/\s+/).filter(Boolean);if(parts.len
       for(const re of [/[.;:!?]$/,/,$/]){for(let d=0;d<=r&&best<0;d++)for(const j of [end+d,end-d])if(best<0&&j>i&&j<w.length&&re.test(w[j-1]))best=j;if(best>=0)break}
       if(best>=0)end=best}
     out.push(w.slice(i,Math.max(i,end)).join(' '));i=Math.max(i,end)});return out}
-/* a sermon written in Tagalog gets Ang Biblia 1905 by itself, until the pastor picks a version */
-function isTagalog(tx){const w=(tx.toLowerCase().match(/[a-zñ]+/g)||[]).slice(0,4000);if(w.length<12)return false;
-  const TL=new Set(['ang','ng','mga','sa','ay','natin','ating','ito','siya','hindi','kay','nang','ni','tayo','kanya','kaniya','niya','po','pag','dahil','kung','lamang','lang','din','rin','ko','mo','ka','kayo','ninyo','namin','atin','ba','pa','na']),
-    EN=new Set(['the','and','of','to','is','that','you','in','we','it','he','his','was','for','are','be','this','with','our','not','they','will','have']);
-  let a=0,b=0;w.forEach(x=>{if(TL.has(x))a++;else if(EN.has(x))b++});return a>=6&&a>b*1.3}
 async function find(){
-  const tx=S.text||'';
-  let autoNote='';
-  if(!S.verManual){const tl=isTagalog(tx);
-    if(tl&&S.ver!=='ab'){S.ver='ab';S.verAuto=true;if(S.ver2==='ab')S.ver2='';buildOpts();autoNote=t('autoAb')}
-    else if(!tl&&S.verAuto){S.ver='kjv';S.verAuto=false;if(S.ver2==='kjv')S.ver2='';buildOpts()}
-    else if(tl&&S.verAuto)autoNote=t('autoAb')}
   if(!(await ensureBibles()))return;
+  const tx=S.text||'';
   const found=findAll(tx);
   const seen=new Set();
   S.items=found.map(r=>{
@@ -900,7 +888,7 @@ async function find(){
     pts.forEach(p=>delete p.pos);
   }
   idx=0;listOpen=null;save();renderList();rebuild();
-  if(!S.items.length&&tx.trim())msg(t('nothing'));else msg(autoNote);
+  if(!S.items.length&&tx.trim())msg(t('nothing'));else msg('');
 }
 
 /* italic text next to a reference is taken as that verse's own words (e.g. NKJV pasted by the pastor) */
