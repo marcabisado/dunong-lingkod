@@ -145,11 +145,12 @@ body.live>*:not(#live){display:none!important}
 <script src="/assets/agapay-lang.js"></script>
 </head>
 <body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
 <header class="top">
   <a class="back" href="/">‹ Dunong Agapay</a>
   <h1 data-t="h1">Free Registration Form with QR Code</h1>
   <p data-t="intro">Make a sign-up form for VBS, Christmas parties, raffles, Bible classes and other events. People scan the QR code or open the link, and every registration goes straight into your own Google Sheet.</p>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl">Tagalog</button><button type="button" data-lang="en">English</button></div>
   <ul class="nosign" aria-label="No sign-up needed"><li data-t="ns1">No sign-up</li><li data-t="ns2">No account</li><li data-t="ns3">No password to remember</li></ul>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
 </header>
@@ -553,12 +554,12 @@ if(H.startsWith('#r=')){
   document.body.classList.add('live');$('live').hidden=false;
   if(cfg&&cfg.e)document.title=cfg.e+(cfg.g?' · '+cfg.g:'')+' · Registration';
   document.querySelector('meta[name=robots]')||document.head.append(el('meta',{name:'robots',content:'noindex'}));
-  renderForm(cfg||{l:/^tl|^fil/i.test(navigator.language)?'tl':'en'},$('live'),false);
+  renderForm(cfg||{l:'tl'},$('live'),false);
   window.addEventListener('hashchange',()=>location.reload());
 }else{
 /* ---------- set-up page ---------- */
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
-let LANG='en';try{LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('register-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
+let LANG='en';try{LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('register-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||'tl';if(LANG!=='en')LANG='tl'}catch(e){}
 const t=k=>TX[LANG][k];
 const q=(k,lang,req)=>{const p=P[k];return{k,t:p.t,l:p[lang],r:!!req,o:p.t==='choice'?p['o'+lang]:''}};
 const starter=(lang,full)=>({event:full?'Vacation Bible School 2027':'',org:full?'Grace Bible Church':'',msg:full?(lang==='tl'?'July 7 hanggang 11, 8 AM hanggang 12 NN, sa church. Libre para sa kids edad 4 hanggang 17!':'July 7 to 11, 8 AM to 12 NN, at the church. Free for kids ages 4 to 17!'):'',close:'',flang:lang,color:'#1f3b57',consent:'',

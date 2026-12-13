@@ -66,7 +66,7 @@ const remember=(n,no)=>{try{const m=mine();if(!m.some(x=>norm(x.n)===norm(n))){m
 let view='form',msg=null,last=null;
 function draw(){
   const t=T[L];document.documentElement.lang=L==='tl'?'fil':'en';document.getElementById('fns').textContent=t.ns;
-  const top=`<div class="top"><span class="k">${t.k}</span><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="${L==='en'}">English</button><button data-l="tl" aria-pressed="${L==='tl'}">Tagalog</button></div></div>`;
+  const top=`<div class="top"><span class="k">${t.k}</span><div class="lang" role="group" aria-label="Language"><button data-l="tl" aria-pressed="${L==='tl'}">Tagalog</button><button data-l="en" aria-pressed="${L==='en'}">English</button></div></div>`;
   if(!C||!okUrl(C.u)||!C.e){app.innerHTML=top+`<div class="box bad"><p class="big">${t.bad}</p></div>`;return}
   const gs=Array.isArray(C.g)?C.g:[],m=mine();
   const list=m.length?`<div class="box"><p style="margin:0">${t.fromPhone}</p><ul>${m.map(x=>`<li>${esc(x.n)}${x.no?' · '+t.okNo+' '+esc(x.no):''}</li>`).join('')}</ul></div>`:'';

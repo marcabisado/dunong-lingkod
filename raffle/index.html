@@ -89,6 +89,7 @@ body.resv{overflow:hidden}
 <script src="/assets/agapay-lang.js"></script>
 </head>
 <body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
 <div class="app">
 <style>
 .top{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px max(2vw,12px);border-bottom:1px solid var(--line)}
@@ -120,7 +121,7 @@ body.stage .top{display:none}body.stage .fsx{display:flex}
  <button class="btn" id="qrtop" data-t="qrTop" hidden>QR sign-up</button>
  <button class="btn" id="tvb" data-tt="tvTip" title="Open a second window for the TV and keep the controls here"><span data-t="tv">TV screen</span> <span class="tvst" id="tvst"></span></button>
  <button class="btn" id="fs" data-t="fs">Full screen</button>
- <div class="seg" id="lang" role="group" data-ta="langAria" aria-label="Language"><button data-lang="en" title="English">EN</button><button data-lang="tl" title="Tagalog">TL</button></div>
+ <div class="seg" id="lang" role="group" data-ta="langAria" aria-label="Language"><button data-lang="tl" title="Tagalog">TL</button><button data-lang="en" title="English">EN</button></div>
  <span class="nosu" data-t="nosu" data-tt="nosuTip" title="No sign-up, no account, no password to remember">✓ No sign-up</span>
  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
 </header>
@@ -433,7 +434,7 @@ if(!S||!Array.isArray(S.groups)||S.groups.length!==3)S=JSON.parse(JSON.stringify
 fix(S);
 LANG=S.lang;
 if(LANG!=='en'&&LANG!=='tl'){try{LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('raffle-lang')||localStorage.getItem('register-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')}catch(e){}
-  if(LANG!=='en'&&LANG!=='tl')LANG=/^(tl|fil)/i.test(navigator.language||'')?'tl':'en';S.lang=LANG}
+  if(LANG!=='en'&&LANG!=='tl')LANG='tl';S.lang=LANG}
 const TV=location.hash==='#tv';
 const ch=('BroadcastChannel' in window)?new BroadcastChannel('raffle-draw-sync'):null;
 const send=m=>{try{if(ch)ch.postMessage(m)}catch(e){}};

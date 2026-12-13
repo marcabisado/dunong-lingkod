@@ -139,7 +139,7 @@ const TX={en:{
   slides:n=>n+' slide'+(n===1?'':'s'),
   tl:'English'
 }};
-let LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('presenter-lang')||(/^(fil|tl)/i.test(navigator.language)?'tl':'en');
+let LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('presenter-lang')||('tl');
 const T=(k,...a)=>{const v=(TX[LANG]||TX.en)[k];return typeof v==='function'?v(...a):(v==null?(TX.en[k]==null?k:(typeof TX.en[k]==='function'?TX.en[k](...a):TX.en[k])):v)};
 
 /* ---------------- settings on this laptop ---------------- */

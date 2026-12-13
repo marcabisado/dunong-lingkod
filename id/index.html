@@ -101,11 +101,12 @@ textarea{min-height:170px;resize:vertical;line-height:1.5}
 <script src="/assets/agapay-lang.js"></script>
 </head>
 <body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
 <header class="top">
   <a class="back" href="/">‹ Dunong Agapay</a>
   <h1 data-t="h1">Free ID Maker</h1>
   <p data-t="intro">Type the names once and get a name ID for every person, with your logo, organization and grade or level. Many IDs print on one page, with cut lines.</p>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tl">Tagalog</button><button type="button" data-lang="en">English</button></div>
   <ul class="nosign" aria-label="No sign-up needed"><li data-t="ns1">No sign-up</li><li data-t="ns2">No account</li><li data-t="ns3">No password to remember</li></ul>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
 </header>
@@ -318,7 +319,7 @@ const TX={en:{h1:'Free ID Maker',intro:'Type the names once and get a name ID fo
  noNames:'Maglagay muna ng kahit isang pangalan.',making:(i,n)=>'Ginagawa ang papel '+i+' sa '+n+'…',saved:n=>'Na-download ang '+n,noPdf:'Hindi nag-load ang PDF tool. I-check ang internet at i-reload ang page.',err:'May nangyaring mali sa paggawa ng PDF.',frame:'Dito, sa PDF dumadaan ang pag-print. Ginagawa na ito; buksan ang file at i-print.',badImg:'Pumili ng picture (PNG, JPG o SVG).',cleared:'Binura ang names. Naiwan ang organization, logo at design.',
  imp:'I-import mula sa Google Sheets o Excel',impH:'Galing sa registration sheet? Sa Google Sheets, i-click ang File › Download › Microsoft Excel, tapos piliin dito ang file. Kusang makikita ang Full name at Class columns. Puwede ring kopyahin ang buong table at i-paste sa box.',imported:(n,f,c)=>'Naidagdag ang '+n+' na pangalan mula sa '+f+(c?', kasama ang class nila.':'.'),impNone:'Walang nakitang pangalan. Tingnan kung may Full name column ang sheet.',impErr:'Hindi mabasa ang file. Sa Google Sheets, gamitin ang File › Download › Microsoft Excel (.xlsx) o CSV, at subukan ulit.',
  ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',iab:['Nasa loob ka ng app gaya ng Facebook o Messenger, kung saan madalas hindi gumagana ang download. I-tap ang ⋯ o ⋮ sa itaas, tapos “Open in browser” (Chrome o Safari).','Kopyahin ang link','Na-copy na ang link. I-paste sa Chrome o Safari.']}};
-let LANG='en';try{LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||'en';if(LANG!=='tl')LANG='en'}catch(e){}
+let LANG='en';try{LANG=localStorage.getItem('agapay-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||'tl';if(LANG!=='en')LANG='tl'}catch(e){}
 const t=k=>TX[LANG][k];
 function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});

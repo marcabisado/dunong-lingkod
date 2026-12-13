@@ -316,7 +316,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}</style>
-<script>(function(){{var L='en';try{{L=localStorage.getItem('agapay-lang')||localStorage.getItem('register-lang')||(/^(tl|fil)/i.test(navigator.language)?'tl':'en')}}catch(e){{}}if(L==='tl')document.documentElement.classList.add('tl');document.documentElement.classList.add('js')}})();</script>
+<script>(function(){{var L='en';try{{L=localStorage.getItem('agapay-lang')||localStorage.getItem('register-lang')||('tl')}}catch(e){{}}if(L==='tl')document.documentElement.classList.add('tl');document.documentElement.classList.add('js')}})();</script>
 <!--lan--><!--/lan-->
 </head>
 <body>
@@ -335,8 +335,8 @@ def T(en, tl, tag='span'):
     return f'<{tag} class="en">{en}</{tag}><{tag} class="tl" lang="fil">{tl}</{tag}>'
 
 
-LSW = ('<div class="lsw" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button>'
-       '<button type="button" data-l="tl" aria-pressed="false">Tagalog</button></div>')
+LSW = ('<div class="lsw" role="group" aria-label="Language"><button type="button" data-l="tl" aria-pressed="true">Tagalog</button>'
+       '<button type="button" data-l="en" aria-pressed="false">English</button></div>')
 LSW_JS = ("<script>(function(){var h=document.documentElement;function set(l){h.classList.toggle('tl',l==='tl');"
           "document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});"
           "try{localStorage.setItem('register-lang',l);localStorage.setItem('agapay-lang',l)}catch(e){}}document.querySelectorAll('.lsw button').forEach(function(b){"

@@ -9,7 +9,7 @@
   function get(){
     try{var v=norm(localStorage.getItem(K));if(v)return v;
       for(var i=0;i<OLD.length;i++){v=norm(localStorage.getItem(OLD[i]));if(v)return v}}catch(e){}
-    return /^(tl|fil)/i.test(navigator.language||'')?'tl':'en';
+    return 'tl';
   }
   var cur='';
   function show(l){

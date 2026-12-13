@@ -57,6 +57,7 @@ footer.lfoot a{color:var(--acd)}
 <script src="/assets/agapay-lang.js"></script>
 </head>
 <body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
 <header class="hero">
  <div class="nav"><a href="/">‹ Dunong Agapay</a><a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></div>
  <svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#fff8e6" stroke="#2b2414" stroke-opacity=".15"/><rect x="16" y="11" width="32" height="42" rx="4" fill="#fff"/><rect x="16" y="11" width="32" height="10" rx="4" fill="#1f7a4d"/><rect x="16" y="17" width="32" height="4" fill="#1f7a4d"/><path d="M16 29h32M16 37h32M16 45h32M27 21v32M38 21v32" stroke="#9fc9b0" stroke-width="1.6"/><path d="M44 44l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.4-4.4 2.4.8-5-3.6-3.5 5-.7z" fill="#3a2e12" stroke="#fff" stroke-width="1.2"/></svg>
@@ -66,7 +67,7 @@ footer.lfoot a{color:var(--acd)}
 </header>
 <main>
 <article class="art" style="max-width:980px">
-<div class="lsw" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="tl" aria-pressed="false">Tagalog</button></div>
+<div class="lsw" role="group" aria-label="Language"><button type="button" data-l="tl" aria-pressed="false">Tagalog</button><button type="button" data-l="en" aria-pressed="true">English</button></div>
 <div class="lang-en" lang="en">
 <div class="tcs">
 <div class="tc"><h2>Children’s list</h2><p>For VBS, Sunday School, children’s Bible class and other events for kids. A parent or guardian gives the details.</p>
@@ -147,7 +148,7 @@ footer.lfoot a{color:var(--acd)}
 <p>Oo. Walang sign-up sa amin, walang ads, walang watermark.</p>
 </div>
 </article>
-<script>(function(){var L='en';try{L=localStorage.getItem('agapay-lang')||localStorage.getItem('register-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||(/^(tl|fil)/i.test(navigator.language)?'tl':'en')}catch(e){}
+<script>(function(){var L='en';try{L=localStorage.getItem('agapay-lang')||localStorage.getItem('register-lang')||localStorage.getItem('idmaker-lang')||localStorage.getItem('certmaker-lang')||('tl')}catch(e){}
 function set(l){L=l==='tl'?'tl':'en';document.documentElement.classList.add('js');document.querySelector('.lang-en').hidden=L!=='en';document.querySelector('.lang-tl').hidden=L!=='tl';document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});try{localStorage.setItem('register-lang',L);localStorage.setItem('agapay-lang',L);window.AgapayLang&&AgapayLang.show(L)}catch(e){}}
 document.querySelectorAll('.lsw button').forEach(function(b){b.onclick=function(){set(b.dataset.l)}});set(L)})();</script>
 </main>

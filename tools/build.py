@@ -446,4 +446,7 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)
+# Dunong bar (lamp + strand name) at the top of every page with the Dunong strip, hand-written tools included
+import dunong_bar
+dunong_bar.apply_all('.', 'agapay', skip=('tools/',))
 print('built', len(TYPES))

@@ -232,7 +232,7 @@ html[data-mode=simple] .lfoot{padding-bottom:8px}
       <li data-d="4"><b>4</b><span data-t="d4">Download</span></li>
     </ol>
     <div class="sm-lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">English</button><button type="button" data-lang="tl">Tagalog</button>
+      <button type="button" data-lang="tl">Tagalog</button><button type="button" data-lang="en">English</button>
     </div>
   </div>
 
@@ -844,7 +844,7 @@ const TX={
   dl:'I-download lahat (PDF)',print:'I-print lahat',dlOne:'I-download ang isang ito (PDF)',printOne:'I-print ang isang ito',keep:'Itago ang PDF. Sa susunod, buksan ito sa "Buksan ang dating design" para pareho ang itsura ng mga bagong certificate.',again:'Gumawa ulit ng bagong batch',
   back:'Bumalik',see:'Tingnan',next:'Susunod',close:'Isara',full:'Iba pang options: font, border, Excel import (full editor)',fullNow:'Full editor',toSimple:'Bumalik sa Simple mode',
   needName:'Mag-type muna ng kahit isang pangalan.',count:n=>n+' pangalan, tig-iisang certificate',of:(i,n)=>i+' sa '+n,again2:'Na-clear na ang mga pangalan. I-type ang susunod na batch.',namesPh:'Juan Dela Cruz\nMaria Santos\nJose Reyes',rowPh:'Buong pangalan',rm:'Alisin',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan'}};
-let LANG='en';try{LANG=window.AgapayLang?AgapayLang.get():(localStorage.getItem('certmaker-lang')==='tl'?'tl':'en')}catch(e){}
+let LANG='en';try{LANG=window.AgapayLang?AgapayLang.get():(localStorage.getItem('certmaker-lang')==='en'?'en':'tl')}catch(e){}
 const tx=k=>TX[LANG][k]??TX.en[k];
 const lab=o=>o?(o[LANG]||o.en):'';
 let step=1;

@@ -84,7 +84,7 @@ const TX={en:{mine:'On your worship team? This page is view only. To open this l
  tl:{mine:'Kasali ka ba sa worship team? View only ang page na ito. Para mabuksan ang lineup gamit ang sarili mong Awitan link (editor, worship team o small group), buksan ito sa Chrome o Safari, o sa Awitan app sa home screen mo, kung saan ka sumali sa team.',load:'Kinukuha ang songs…',none:'Hindi na gumagana ang link na ito. Humingi ng bagong link sa worship leader.',off:'Walang internet. Ang songs na naka-save sa phone na ito ang ipinapakita.',offNone:'Walang internet, at hindi pa naka-save ang songs sa phone na ito. Mag-internet at buksan ulit ang link.',
   upd:'Na-update ang songs.',fol:'Sinusundan ang worship leader',stop:'Huwag nang sundan',fol2:'Sundan ang leader',add:'Idagdag ang songs na ito sa Awitan ko',addOne:'Idagdag ang song na ito sa Awitan ko',rep:'Mag-report ng problema',terms:'Terms of Use',chords:'Chords',key:'Key',search:'Hanapin ang song',back:'‹ Lahat ng songs',songs:n=>n+' song'+(n===1?'':'s'),bad:'Kulang ang link na ito. Hingin ulit ang link.',sermon:'Sermon',lang:'EN',app:'Awitan'}};
 let P={fs:22,chords:false,theme:'',lang:''};try{Object.assign(P,JSON.parse(localStorage.getItem('songs-live')||'{}'))}catch(e){}
-{let g='';try{g=localStorage.getItem('agapay-lang')}catch(e){}if(g==='en'||g==='tl')P.lang=g}if(!P.lang){P.lang=/^(fil|tl)/i.test(navigator.language||'')?'tl':'en'}
+{let g='';try{g=localStorage.getItem('agapay-lang')}catch(e){}if(g==='en'||g==='tl')P.lang=g}if(!P.lang){P.lang='tl'}
 const T=(k,...a)=>{const v=TX[P.lang][k];return typeof v==='function'?v(...a):v};
 const save=()=>{try{localStorage.setItem('songs-live',JSON.stringify(P))}catch(e){}};
 let DATA=null,SID='',view=null,MINE=false;
