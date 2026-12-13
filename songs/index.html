@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="/songs/icon.ico" sizes="48x48"><link rel="icon" href="/songs/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/songs/apple-touch-icon.png"><meta name="theme-color" content="#e3c786">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Awitan: Free Lyrics & Chords App and Church Songbook</title>
+<title>Awitan: Free Lyrics &amp; Chords App and Church Songbook</title>
 <meta name="description" content="Free lyrics and chords app: your church songbook on every phone. Transpose, lineups, and one team link to the TV and livestream. No sign-up, no install.">
 <link rel="canonical" href="https://agapay.dunong.org/songs/">
 <link rel="manifest" href="/songs/manifest.webmanifest?v=2">
@@ -98,7 +98,8 @@ details.menu{position:relative}details.menu summary{list-style:none}details.menu
 .mnu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -16px rgba(0,0,0,.4);padding:6px;display:flex;flex-direction:column}
 .mnu button,.mnu a{text-align:left;border:0;background:none;padding:11px 12px;border-radius:8px;cursor:pointer;font-weight:500;text-decoration:none;color:inherit}.mnu button:hover,.mnu a:hover{background:var(--hi)}
 .song{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,30px)}
-.sh-h h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15}.sh-h .by{margin:2px 0 0;color:var(--soft)}
+.sh-h h1,
+.sh-h .h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15}.sh-h .by{margin:2px 0 0;color:var(--soft)}
 .sh-h .meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:14px;color:var(--soft)}.sh-h .meta b{color:var(--ink)}
 .sheet{font-size:var(--fs,20px);margin-top:16px;column-gap:2.4em;column-rule:1px solid var(--line)}
 [data-font=serif] .sheet{font-family:Lora,Georgia,serif}[data-font=mono] .sheet{font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -202,7 +203,8 @@ label.chk.inl{margin:0;font-size:15px;color:var(--ink)}.rights{display:flex;flex
 body.wzon{overflow:hidden}
 .wz{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:max(4vh,16px) 14px calc(24px + env(safe-area-inset-bottom))}
 .wzcard{position:relative;width:min(560px,100%);margin:auto 0;padding:18px 4px}
-.wzcard h1{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:8px 0 10px}.wzcard p{font-size:17px}
+.wzcard h1,
+.wzcard .h1{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:8px 0 10px}.wzcard p{font-size:17px}
 .wzsub{font-size:20px;margin:22px 0 4px}
 .wzlogo svg{width:64px;height:64px}.wzlogo.big{font-size:56px}
 .wzskip{position:absolute;right:0;top:0;color:var(--soft)!important;font-weight:600;width:auto!important}
@@ -234,7 +236,8 @@ dialog h2{margin:0 0 8px;font-size:22px}dialog label{margin:10px 0}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#2b2414;color:#fbf3dc;border-radius:12px;padding:10px 16px;max-width:92vw;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 /* about (search text) */
 .about{max-width:1180px;margin:10px auto 0;padding:24px max(3vw,12px) 36px;border-top:1px solid var(--line)}
-.about h1,.about h2{font-size:24px;margin:24px 0 6px}.about h3{font-size:18px;margin:18px 0 2px}.about p,.about li{max-width:70ch}.about .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:4px 32px}
+.about h1,.about h2,
+.about .h1{font-size:24px;margin:24px 0 6px}.about h3{font-size:18px;margin:18px 0 2px}.about p,.about li{max-width:70ch}.about .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:4px 32px}
 body[data-view=song] .about,body[data-view=edit] .about{display:none}
 noscript p{padding:20px}
 @media print{
@@ -254,7 +257,7 @@ noscript p{padding:20px}
 </style>
 <script>window.SONGS_API='https://songs-api.dunong.org';</script>
 <!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
-</head>
+<style>/*h1x*/:where(p.h1){display:block;margin-top:0;font-weight:700}</style></head>
 <body data-view="songs">
 <!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
 <header class="top">
@@ -301,7 +304,7 @@ noscript p{padding:20px}
   <p class="suitev">📦 <b>Worship Service Suite · Version 1.1.1</b> (December 2026). Awitan, Awitan Presenter and Pangaral each work on their own, and are more powerful together. <a href="/guides/en/worship-service-suite/">Start here</a> · <a href="/guides/en/whats-new/">What’s new</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">Report a problem</a> · <a href="mailto:balitangpanalo@gmail.com?subject=Worship%20Service%20Suite%20feedback">balitangpanalo@gmail.com</a> · <a href="#" data-ag-reload>🔄 Reload the app</a></p>
 </div>
 <div data-ab="tl" lang="fil" hidden>
-  <h1>Awitan: libreng lyrics at chords app, ang songbook ng church sa bawat phone</h1>
+  <p class="h1" role="heading" aria-level="1">Awitan: libreng lyrics at chords app, ang songbook ng church sa bawat phone</p>
   <p class="hook"><b>Isang team link, at ang phone ng worship leader ang nagpapatakbo ng lahat.</b> Baguhin ang lyrics, key o order ng songs, at magbabago sa loob ng ilang segundo ang chord chart ng bawat singer, ang TV ng church, ang livestream at ang phone ng bawat member. Walang account, walang app store, walang bayad.</p>
   <p>Maraming cell group at maliit na Bible study ang walang TV, phones lang. Sa halip na i-copy at i-paste ang bawat song sa Messenger, ilagay nang isang beses ang songs ninyo sa Awitan, at ito na ang songbook ng church ninyo sa phone ng lahat. (Ang awitan ay pagtitipon kung saan sama-samang umaawit ang mga tao.) Ang worship team ay may chord charts na napapalitan ang key sa isang tap, at ang buong grupo ay may simpleng link para i-scroll ang lyrics habang nagwo-worship.</p>
   <div class="cols">
