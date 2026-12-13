@@ -16,7 +16,7 @@
      POST   /api/t/:id/cal                  {name}            -> {tok}          any link: a calendar link for one person's serving dates
      GET    /api/cal/:tok.ics                                 -> text/calendar  no key: that person's dates from the team's Takda schedules
                                                                  (a small group link's calendar is empty when the editor hides schedules from small groups)
-     GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 50 s until anything in the team changes
+     GET    /api/t/:id/wait?since=CURSOR                      -> {changed}      waits up to 48 s until anything in the team changes
      GET    /api/t/:id/sets                                   -> {sets}         the lineups this link can see (for Pangaral)
      POST   /api/t/:id/rekey                                  -> {key}          new editor link (old one stops working)
      GET    /api/t/:id/keys                                   -> {keys}         editor: the worship team link and small group links
@@ -118,7 +118,7 @@ function calICS(name, teamName, books) {
 }
 let ready = false;
 /* shown at the server's address, so anyone can see which worker.js is deployed; change it with every new worker.js */
-const WORKER_VERSION = '2026-12-12';
+const WORKER_VERSION = '2026-12-13';
 /* a phone that already has this version (?u=UPDATED): answer only the live state, not every song again */
 const same = (url, updated) => { const u = url.searchParams.get('u'); return u !== null && u !== '' && +u === +updated; };
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -177,6 +177,19 @@ function chordsAbove(body) {
   return out.join('\n');
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* Workers Free: each request may use only 10 ms of CPU, and each D1 call costs about 1 ms of it (sleeping costs nothing).
+   So the long polls check less often, and requests that land on the same server share one answer for a moment
+   (all the phones in one church usually do). Only plain values are kept here, never promises. */
+const hot = new Map();
+const hotGet = (k, ms) => { const e = hot.get(k); return e && Date.now() - e.t < ms ? e.v : undefined; };
+const hotSet = (k, v) => { if (hot.size > 3000) hot.clear(); hot.set(k, { t: Date.now(), v }); };
+const dropAuth = team => { for (const k of hot.keys()) if (k.startsWith('a:' + team + ':')) hot.delete(k); };
+async function teamSeq(db, team) { /* the newest change in the team (uses the items_seq index) */
+  let v = hotGet('q:' + team, 2000);
+  if (v === undefined) { const r = await db.prepare('SELECT MAX(seq) s FROM items WHERE team = ?').bind(team).first(); v = (r && r.s) || 0; hotSet('q:' + team, v); }
+  return v;
+}
+async function liveHot(db, sid) { let v = hotGet('l:' + sid, 900); if (v === undefined) { v = await liveState(db, sid); hotSet('l:' + sid, v); } return v; }
 async function groupOwnsSet(db, team, ref) {
   const r = await db.prepare("SELECT data FROM items WHERE team = ? AND kind = 'set' AND id = ?").bind(team.id, ref).first();
   if (!r) return false; try { return setGrp(JSON.parse(r.data || '{}')) === team.grp; } catch (e) { return false; }
@@ -190,13 +203,21 @@ async function auth(req, db, id) {
   const h = req.headers.get('Authorization') || '';
   const key = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
   if (!key || !/^[A-Za-z0-9]{6,32}$/.test(id)) return null;
+  /* a link checked in the last minute on this server is not looked up again (saves 1-2 D1 calls per request).
+     A new editor link, a removed link or a deleted team clears this at once on this server, within a minute on others. */
+  const kh = await sha(key), ck = 'a:' + id + ':' + kh, c = hotGet(ck, 60e3);
+  if (c) return c;
   const row = await db.prepare('SELECT id, name, keyhash FROM teams WHERE id = ?').bind(id).first();
   if (!row) return null;
-  const kh = await sha(key);
-  if (row.keyhash === kh) return { id: row.id, name: row.name, role: 'admin', grp: '' };
-  const k = await db.prepare('SELECT role, grp FROM keys WHERE team = ? AND keyhash = ?').bind(id, kh).first();
-  if (!k) return null;
-  return { id: row.id, name: row.name, role: k.role, grp: k.grp || '' };
+  let t;
+  if (row.keyhash === kh) t = { id: row.id, name: row.name, role: 'admin', grp: '' };
+  else {
+    const k = await db.prepare('SELECT role, grp FROM keys WHERE team = ? AND keyhash = ?').bind(id, kh).first();
+    if (!k) return null;
+    t = { id: row.id, name: row.name, role: k.role, grp: k.grp || '' };
+  }
+  hotSet(ck, t);
+  return t;
 }
 /* may this link write this lineup? (existing = the lineup's group on the server now, or null if it is new) */
 function setAllowed(team, grp, existing) {
@@ -488,14 +509,15 @@ export default {
         return new Response(calICS(c.name, tm.name, books), { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'public, max-age=900', ...cors(req) } });
       }
 
-      /* livestream overlay: wait until the Presenter shows something new (long poll, checks every second) */
+      /* livestream overlay: wait until the Presenter shows something new (long poll, checks every 1.5 s for about 10 s) */
       if (p[1] === 'o' && p[2] && req.method === 'GET') {
         const code = p[2], since = +url.searchParams.get('v') || 0;
         if (!/^[A-Za-z0-9]{10,32}$/.test(code)) return fail(req, 'bad link');
-        const get = async () => { const r = await db.prepare('SELECT state, v, updated FROM outs WHERE code = ?').bind(code).first();
-          return r ? { v: r.v, state: JSON.parse(r.state || 'null'), updated: r.updated } : { v: 0, state: null }; };
+        const get = async () => { let v = hotGet('o:' + code, 900); if (v !== undefined) return v;
+          const r = await db.prepare('SELECT state, v, updated FROM outs WHERE code = ?').bind(code).first();
+          v = r ? { v: r.v, state: JSON.parse(r.state || 'null'), updated: r.updated } : { v: 0, state: null }; hotSet('o:' + code, v); return v; };
         let st = await get();
-        for (let i = 0; i < 20 && st.v <= since; i++) { await sleep(1000); st = await get(); }
+        for (let i = 0; i < 7 && st.v <= since; i++) { await sleep(1500); st = await get(); }
         return json(req, st, 200, { 'Cache-Control': 'no-store' });
       }
 
@@ -503,9 +525,10 @@ export default {
       if (p[1] === 's' && p[3] === 'live' && req.method === 'GET') {
         const sid = p[2], since = +url.searchParams.get('v') || 0;
         if (!/^[A-Za-z0-9]{4,20}$/.test(sid)) return fail(req, 'bad link');
-        let st = await liveState(db, sid);
-        /* also waits while nobody leads, so phones opened early start following the moment the leader does */
-        for (let i = 0; i < 24 && st.v <= since; i++) { await sleep(1000); st = await liveState(db, sid); }
+        let st = await liveHot(db, sid);
+        /* also waits while nobody leads, so phones opened early start following the moment the leader does.
+           Checks every 1.5 s for about 10 s (each check costs CPU); phones on the same server share each check */
+        for (let i = 0; i < 7 && st.v <= since; i++) { await sleep(1500); st = await liveHot(db, sid); }
         return json(req, st, 200, { 'Cache-Control': 'no-store' });
       }
 
@@ -572,6 +595,7 @@ export default {
           for (const t of ['shares', 'items', 'files', 'fileseen', 'keys', 'outs', 'hist', 'cals']) st.push(db.prepare(`DELETE FROM ${t} WHERE team = ?`).bind(id));
           st.push(db.prepare('DELETE FROM teams WHERE id = ?').bind(id));
           await db.batch(st);
+          dropAuth(id);
           return json(req, { ok: true, deleted: id });
         }
 
@@ -626,7 +650,7 @@ export default {
             if (c.snap) st.push(db.prepare('INSERT OR REPLACE INTO hist (team, id, updated, data) VALUES (?, ?, ?, ?)').bind(id, c.id, Math.floor(+c.updated || 0), data));
             st.push(db.prepare('DELETE FROM hist WHERE team = ? AND id = ? AND updated NOT IN (SELECT updated FROM hist WHERE team = ? AND id = ? ORDER BY updated DESC LIMIT ?)').bind(id, c.id, id, c.id, HIST_KEEP));
           }
-          if (st.length) await db.batch(st);
+          if (st.length) { await db.batch(st); hot.delete('q:' + id); if (role === 'admin' && ch.some(c => c.kind === 'team')) dropAuth(id); }
           /* pull with 15 s of overlap so a write that finished late is never missed */
           const since = Math.max(0, (+body.since || 0) - 15e6);
           const rs = await db.prepare('SELECT kind, id, data, updated, deleted, seq FROM items WHERE team = ? AND seq > ? ORDER BY seq LIMIT 2000').bind(id, since).all();
@@ -687,17 +711,19 @@ export default {
         }
 
         /* lineups only, so Pangaral can add a sermon to one without pulling every song */
-        /* wait until anything in the team changes (long poll, checks every second): devices sync the moment it answers,
+        /* wait until anything in the team changes (long poll, checks every 6 s): devices sync soon after it answers,
            instead of asking every few seconds */
         if (p[3] === 'wait' && req.method === 'GET') {
           const since = Math.max(0, +url.searchParams.get('since') || 0);
-          let hit = null;
-          /* up to 50 s, checking every 2 s: half the requests (and fewer database reads) of the old 22 s wait */
-          for (let i = 0; i < 25; i++) {
-            hit = await db.prepare('SELECT seq FROM items WHERE team = ? AND seq > ? LIMIT 1').bind(id, since).first();
-            if (hit) break; await sleep(2000);
+          /* up to about 48 s (few requests), checking at 0, 6, 12 … 42 s: at most 8 D1 calls, so it stays under the
+             free plan's 10 ms of CPU. Devices of the same team on this server share each check */
+          let changed = false;
+          for (let i = 0; i < 8; i++) {
+            if (i) await sleep(6000);
+            if (await teamSeq(db, id) > since) { changed = true; break; }
           }
-          return json(req, { changed: !!hit }, 200, { 'Cache-Control': 'no-store' });
+          if (!changed) await sleep(6000);
+          return json(req, { changed }, 200, { 'Cache-Control': 'no-store' });
         }
 
         if (p[3] === 'sets' && req.method === 'GET') {
@@ -716,6 +742,7 @@ export default {
           const own = await db.prepare('SELECT team FROM outs WHERE code = ?').bind(code).first();
           if (own && own.team !== id) return fail(req, 'not your link', 403);
           await db.prepare('INSERT INTO outs (code, team, state, v, updated) VALUES (?, ?, ?, 1, ?) ON CONFLICT(code) DO UPDATE SET state = excluded.state, v = outs.v + 1, updated = excluded.updated').bind(code, id, st, Date.now()).run();
+          hot.delete('o:' + code);
           const r = await db.prepare('SELECT v FROM outs WHERE code = ?').bind(code).first();
           return json(req, { v: r.v });
         }
@@ -729,6 +756,7 @@ export default {
           const st = b.state || {};
           const clean = JSON.stringify({ on: !!st.on, i: Math.max(0, Math.min(200, +st.i || 0)), song: String(st.song || '').slice(0, 40), sec: Math.max(-1, Math.min(200, st.sec == null ? -1 : +st.sec)), t: Date.now() });
           await db.prepare('INSERT INTO live (sid, state, v, updated) VALUES (?, ?, 1, ?) ON CONFLICT(sid) DO UPDATE SET state = excluded.state, v = live.v + 1, updated = excluded.updated').bind(sid, clean, Date.now()).run();
+          hot.delete('l:' + sid);
           const r = await db.prepare('SELECT v FROM live WHERE sid = ?').bind(sid).first();
           return json(req, { v: r.v });
         }
@@ -771,6 +799,7 @@ export default {
           }
           if (p[3] === 'admin' && p[4] === 'shares' && p[5] && req.method === 'DELETE') {
             await db.batch([db.prepare('DELETE FROM shares WHERE sid = ?').bind(p[5]), db.prepare('DELETE FROM live WHERE sid = ?').bind(p[5])]);
+            hot.delete('l:' + p[5]);
             return json(req, { ok: true });
           }
         }
@@ -788,10 +817,12 @@ export default {
             const key = rid(22);
             await db.prepare('INSERT INTO keys (team, role, grp, key, keyhash, created) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(team, role, grp) DO UPDATE SET key = excluded.key, keyhash = excluded.keyhash')
               .bind(id, role, grp, key, await sha(key), Date.now()).run();
+            dropAuth(id);
             return json(req, { key, role, grp });
           }
           if (req.method === 'DELETE' && p[4]) {
             await db.prepare('DELETE FROM keys WHERE team = ? AND role = ? AND grp = ?').bind(id, p[4], p[5] || '').run();
+            dropAuth(id);
             return json(req, { ok: true });
           }
         }
@@ -800,6 +831,7 @@ export default {
           if (team.role !== 'admin') return fail(req, 'Only the editor link can do this.', 403);
           const key = rid(22);
           await db.prepare('UPDATE teams SET keyhash = ? WHERE id = ?').bind(await sha(key), id).run();
+          dropAuth(id);
           return json(req, { key });
         }
 
