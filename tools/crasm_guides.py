@@ -109,14 +109,15 @@ BODY_TL = f'''
 <li><b>Bayad:</b> ₱500 para sa application; ₱100 bawat certified true copy o certification; ₱15 kung walang documentary stamp.</li>
 </ol>
 <h2 id="church">4. Ang mga papeles mula sa church</h2>
-<p>Dito karaniwang natatagalan ang mga small church, dahil wala pang nakahandang sulat. Anim na dokumento ang ginagawa ng <a href="/crasm/">CRASM Document Maker</a> mula sa isang form:</p>
+<p>Dito karaniwang natatagalan ang mga small church, dahil wala pang nakahandang sulat. Pitong dokumento ang ginagawa ng <a href="/crasm/">CRASM Document Maker</a> mula sa isang form:</p>
 <div class="ex"><span class="lb">1 · Certificate of Ordination and Appointment</span><p>Ang “kopya ng appointment” na hinihingi ng PSA. Nagsasaad kung kailan at saan na-ordain at na-appoint ang pastor, at na awtorisado siyang magsagawa ng rites ng church kabilang ang kasal. Pinipirmahan ng head ng church.</p></div>
 <div class="ex"><span class="lb">2 · Endorsement letter</span><p>Sulat ng head ng church sa Provincial Statistical Officer, na may limang detalyeng hinihingi ng PSA: buong pangalan, nationality, kumpletong address, lugar ng sambahan, at territorial jurisdiction. Petsahan ito nang malapit sa araw ng pag-file (sa loob ng 3 buwan).</p></div>
 <div class="ex"><span class="lb">3 · Board Resolution</span><p>Resolusyon ng Board of Trustees na nagde-designate sa pastor bilang solemnizing officer at nagpapahintulot sa pag-file. Pinipirmahan ng trustees at ni-certify ng Corporate Secretary.</p></div>
 <div class="ex"><span class="lb">4 · Secretary’s Certificate</span><p>Sinumpaang pahayag ng Corporate Secretary na totoo ang resolution at certified true copies ang kalakip na SEC papers. <b>Pa-notaryo</b> ito, at pirmahan din ng head ng church bilang attestation.</p></div>
 <div class="ex"><span class="lb">5 · Cover letter</span><p>Transmittal ng applicant sa PSO na may listahan ng lahat ng kalakip. Nakakatulong para mabilis ma-check ng SO clerk ang completeness.</p></div>
 <div class="ex"><span class="lb">6 · Checklist</span><p>Para sa pastor: lahat ng requirements at hakbang sa isang pahina.</p></div>
-<p>Mas gusto mong punan sa Word? Nasa parehong page ang <a href="/crasm/#templates">blank .docx templates</a> ng lahat ng anim.</p>
+<div class="ex"><span class="lb">7 · Sworn Statement ng head ng church</span><p>Kailangan ito kapag walang CRASM ang senior pastor at associate pastor, junior pastor o minister ang mag-a-apply: sinumpaang pahayag ng head na hindi siya nag-apply at ayaw niyang kumuha ng sariling CRASM. <b>Pa-notaryo</b>. Hindi na kailangan kung ang head mismo ang applicant o may CRASM na siya.</p></div>
+<p>Mas gusto mong punan sa Word? Nasa parehong page ang <a href="/crasm/#templates">blank .docx templates</a> ng lahat ng pito.</p>
 <h2 id="hakbang">5. Hakbang-hakbang</h2>
 <ol>
 <li><b>Ihanda ang SEC papers ng church.</b> Hanapin ang SEC Certificate of Registration, Articles of Incorporation, By-Laws at ang pinakabagong GIS. Mag-photocopy at lagyan ng “Certified true copy” at pirma ng Secretary.</li>
@@ -145,6 +146,7 @@ BODY_TL = f'''
 <li>Certificate of Ordination and Appointment (pirmado ng head)</li>
 <li>Endorsement letter (pirmado ng head, sa loob ng 3 buwan)</li>
 <li>Cover letter (pirmado ng applicant)</li>
+<li>Sworn Statement ng head ng church (notarized, kung hinihingi ng PSO)</li>
 <li>OCRG-SO Form No. 1, 3 kopya, notarized, may documentary stamp</li>
 <li>Tatlong 2×2 pictures, puting background, pirmado sa likod</li>
 <li>PSA birth certificate (o passport / PhilID na may original)</li>
@@ -186,14 +188,15 @@ BODY_EN = f'''
 <li><b>Fees:</b> ₱500 for the application; ₱100 per certified true copy or certification; ₱15 if there is no documentary stamp.</li>
 </ol>
 <h2 id="church">4. The papers from the church</h2>
-<p>This is where small churches usually get stuck, because nobody has a letter ready. The <a href="/crasm/">CRASM Document Maker</a> makes six documents from one form:</p>
+<p>This is where small churches usually get stuck, because nobody has a letter ready. The <a href="/crasm/">CRASM Document Maker</a> makes seven documents from one form:</p>
 <div class="ex"><span class="lb">1 · Certificate of Ordination and Appointment</span><p>The “copy of appointment” PSA asks for. It states when and where the pastor was ordained and appointed, and that he or she is authorized to perform the church’s rites, including marriage. Signed by the head of the church.</p></div>
 <div class="ex"><span class="lb">2 · Endorsement letter</span><p>The head of the church’s letter to the Provincial Statistical Officer, with the five details PSA requires: full name, nationality, complete address, place of worship, and territorial jurisdiction. Date it close to the filing day (within 3 months).</p></div>
 <div class="ex"><span class="lb">3 · Board Resolution</span><p>The Board of Trustees’ resolution designating the pastor as a solemnizing officer and authorizing the filing. Signed by the trustees and certified by the Corporate Secretary.</p></div>
 <div class="ex"><span class="lb">4 · Secretary’s Certificate</span><p>The Corporate Secretary’s sworn statement that the resolution is genuine and the attached SEC papers are certified true copies. <b>Have it notarized</b>, and have the head of the church sign it as attestation.</p></div>
 <div class="ex"><span class="lb">5 · Cover letter</span><p>The applicant’s transmittal to the PSO listing everything enclosed. It helps the SO clerk check completeness quickly.</p></div>
 <div class="ex"><span class="lb">6 · Checklist</span><p>For the pastor: every requirement and step on one page.</p></div>
-<p>Prefer to fill them in Word? The same page has <a href="/crasm/#templates">blank .docx templates</a> of all six.</p>
+<div class="ex"><span class="lb">7 · Head’s Sworn Statement</span><p>Needed when the senior pastor has no CRASM and an associate pastor, junior pastor or minister is the one applying: the head’s sworn statement that he or she has not applied for, and does not wish to obtain, a CRASM. <b>Have it notarized</b>. Not needed if the head is the applicant or already holds a CRASM.</p></div>
+<p>Prefer to fill them in Word? The same page has <a href="/crasm/#templates">blank .docx templates</a> of all seven.</p>
 <h2 id="steps">5. Step by step</h2>
 <ol>
 <li><b>Gather the church’s SEC papers.</b> Find the SEC Certificate of Registration, Articles of Incorporation, By-Laws and the latest GIS. Photocopy them and mark each “Certified true copy” with the Secretary’s signature.</li>
@@ -222,6 +225,7 @@ BODY_EN = f'''
 <li>Certificate of Ordination and Appointment (signed by the head)</li>
 <li>Endorsement letter (signed by the head, within 3 months)</li>
 <li>Cover letter (signed by the applicant)</li>
+<li>Head’s Sworn Statement (notarized, if the PSO asks for it)</li>
 <li>OCRG-SO Form No. 1, 3 copies, notarized, with documentary stamp</li>
 <li>Three 2×2 pictures, white background, signed at the back</li>
 <li>PSA birth certificate (or passport / PhilID with the original)</li>
