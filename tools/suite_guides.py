@@ -8,7 +8,7 @@ page=G.page
 
 VERSION='1.1.1'
 FB='https://www.facebook.com/share/193kXb8V5a/'  # Dunong Facebook page (feedback and problem reports)
-MAIL='balitangpanalo@gmail.com'
+MAIL='dunong.org@gmail.com'
 MA=f'<a href="mailto:{MAIL}?subject=Worship%20Service%20Suite%20feedback">{MAIL}</a>'
 U=lambda t:f'<span class="ui">{t}</span>'
 
