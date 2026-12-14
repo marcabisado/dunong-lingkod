@@ -133,6 +133,11 @@ function drawTable(x,s,left,top,w,h,c,F){
   let cx=tx;x.fillStyle=c.soft;x.globalAlpha=.3;T.cw.slice(0,-1).forEach(cwj=>{cx+=cwj;x.fillRect(cx-1,top+Math.max(0,(h-T.tot)/2),2,T.tot)});x.globalAlpha=1;
   S.align=sv;
 }
+/* the letter size a list or table slide would get; the page uses it to decide how many points or rows go on one slide */
+function blockSize(x,s){const W=BW(),pad=W*0.075,boxW=W-pad*2,F=FONTS[S.font]||FONTS.serif;
+  const hb=s.head?HEAD_TOP+headLay(x,s.head,boxW).h:0,aT=s.head?hb+50:80,aH=BH-aT-70;
+  const B=s.type==='l'?listLay(x,s,boxW,aH,F):tableLay(x,s,boxW,aH,F);if(!B)return 0;
+  const fits=B.tot<=aH+1;return fits?B.sz:Math.min(B.sz,13)}
 function fitText(x,str,font,fam,maxW,maxSize,minSize){let sz=maxSize;for(;sz>minSize;sz-=2){x.font=font+' '+sz+'px "'+fam+'"';if(x.measureText(str).width<=maxW)break}return sz}
 function drawSlide(x,s,scale){
   const W=BW(),H=BH;x.save();x.setTransform(scale,0,0,scale,0,0);x.textBaseline='alphabetic';x.textAlign='left';
@@ -188,6 +193,6 @@ function fitPoint(x,s,w,maxH,maxSz){const F=FONTS[S.font]||FONTS.serif;const tk=
 const HEAD_TOP=40;
 function headLay(x,s,w){const F=FONTS[S.font]||FONTS.serif;const tk=s.split(/\s+/).filter(Boolean).map(v=>({t:v}));let L;for(let sz=66;sz>=32;sz-=2){L=lay(x,tk,sz,w,F.h);if(L.lines.length<=2&&L.widest<=w)return L}return L}
 function fitTitle(x,s,boxW){const F=FONTS[S.font]||FONTS.serif;for(let sz=118;sz>48;sz-=4){const L=lay(x,s.split(/\s+/).map(w=>({t:w})),sz,boxW,F.h);if(L.lines.length<=3&&L.widest<=boxW)return sz}return 48}
-return {THEMES,DARK_T,LIGHT_T,FONTS,PFONT,BW,BH,LH,col,paintBg,tokens,lay,fitBody,drawLines,fitText,drawSlide,fitPoint,headLay,fitTitle,HEAD_TOP,pic,picsReady,listLay,tableLay};
+return {THEMES,DARK_T,LIGHT_T,FONTS,PFONT,BW,BH,LH,col,paintBg,tokens,lay,fitBody,drawLines,fitText,drawSlide,fitPoint,headLay,fitTitle,HEAD_TOP,pic,picsReady,listLay,tableLay,blockSize};
 };
 })(typeof window!=='undefined'?window:globalThis);

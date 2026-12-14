@@ -254,7 +254,7 @@ body.tv #stage .hud{display:none}
       <button type="button" class="count tog" id="count" aria-expanded="true" aria-controls="items" hidden><span id="countTxt"></span><span class="togL"><span id="togTxt"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
       <p class="empty" id="empty" data-t="none">No verses yet. Upload or paste your sermon, then tap “Find the verses”.</p>
       <ol class="items" id="items"></ol>
-      <div class="add">
+      <div class="add" id="addVBox">
         <div><label class="f" for="addQ" data-t="addL">Add a verse</label><input id="addQ" data-tp="addP" placeholder="e.g. Romans 8:28 or Juan 3:16" autocomplete="off"></div>
         <button type="button" id="addBtn" data-t="add">Add</button>
       </div>
@@ -301,7 +301,7 @@ body.tv #stage .hud{display:none}
         </div>
       </div>
 
-      <details class="fold own">
+      <details class="fold own" id="ownBox">
         <summary><span><span data-t="ownT">Your own Bible version (NKJV and others)</span><small data-t="ownS">Version name and copyright line</small></span></summary>
         <div class="foldIn">
         <p class="hint" data-t="ownP">Put the verses in italics in your sermon, or for any verse in step 2 tap “Use my own text” and paste it from your Bible. Name the version and its copyright line here; the line is shown on the last slide.</p>
@@ -662,7 +662,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  notesOn:'Keep the other text as speaker notes',notesH:'The rest of your text goes with each slide as notes. You see them under the preview while the slides are on the TV, and in the PowerPoint download. The audience doesn’t see them.',
  listStep:'Show list points one at a time',notesT:'Notes',noNote:'No notes for this slide.',nextT:'Next: ',tmrGo:'Start',tmrStop:'Pause',pic:'Picture',capP:'Caption (optional)',
  k_img:'Picture',k_list:'List',k_tbl:'Table',k_listN:n=>'List · '+n+' points',k_tblN:(r,c)=>'Table · '+r+' rows, '+c+' columns',foundB:n=>n+(n===1?' picture, list or table':' pictures, lists and tables'),
- dropL:'Choose your lesson, or drop it here',pasteLL:'Or paste your lesson here',findL:'Make the slides',s2L:'Check the slides',noneL:'No slides yet. Upload or paste your lesson, then tap “Make the slides”.',picDrop:'The pictures were too big to send, so they were left out. Download the PowerPoint to show them.',
+ titleLL:'Lesson title',spkLL:'Teacher',listHL:'Untick anything you won’t show. Use ↑ ↓ to move a slide. They follow the order in your lesson.',dropL:'Choose your lesson, or drop it here',pasteLL:'Or paste your lesson here',findL:'Make the slides',s2L:'Check the slides',noneL:'No slides yet. Upload or paste your lesson, then tap “Make the slides”.',picDrop:'The pictures were too big to send, so they were left out. Download the PowerPoint to show them.',
  pasteL:'Or paste your sermon here',find:'Find the verses',boldOn:'Make slides for words in bold (main points)',boldH:'Bold words and headings each get their own slide, in sermon order. Works with Word (.docx) and OpenDocument files, most PDFs, and text copied from Google Docs or Word. Bold Bible references are skipped.',
  mSermon:'Preacher',mSermonS:'For sermons and devotionals',mLec:'Teacher',mLecS:'For Bible studies, class lessons and lectures',findV:'Find Bible verses',findVH:'Turn this off for a class with no Bible verses, like science or history. Then only the headers and bold points become slides, and nothing is mistaken for a verse.',s1L:'Your lesson',nothingL:'No headers or bold points were found. Make the headers bold in a bigger font size (or use Word headings), and the main points bold.',
  lecH:'Headers are the bold text in a bigger font size (or Word headings) in your file. Each header gets its own slide, then stays at the top, smaller, while the points and verses under it show one by one. A new header replaces it.',
@@ -718,7 +718,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  notesOn:'Gawing speaker notes ang ibang text',notesH:'Ang natitirang text mo ay magiging notes ng bawat slide. Makikita mo ito sa ilalim ng preview habang nasa TV ang slides, at sa PowerPoint na ida-download. Hindi ito makikita ng audience.',
  listStep:'Isa-isang ipakita ang points ng list',notesT:'Notes',noNote:'Walang notes ang slide na ito.',nextT:'Susunod: ',tmrGo:'Simulan',tmrStop:'I-pause',pic:'Larawan',capP:'Caption (kung gusto)',
  k_img:'Larawan',k_list:'List',k_tbl:'Table',k_listN:n=>'List · '+n+' points',k_tblN:(r,c)=>'Table · '+r+' rows, '+c+' columns',foundB:n=>n+(n===1?' picture, list o table':' pictures, lists at tables'),
- dropL:'Piliin ang lesson mo, o i-drop dito',pasteLL:'O i-paste dito ang lesson mo',findL:'Gawin ang slides',s2L:'Tingnan ang slides',noneL:'Wala pang slide. I-upload o i-paste ang lesson mo, tapos i-tap ang “Gawin ang slides”.',picDrop:'Masyadong malaki ang pictures para maipadala, kaya hindi sila isinama. I-download ang PowerPoint para maipakita sila.',
+ titleLL:'Pamagat ng lesson',spkLL:'Teacher',listHL:'Alisin ang tsek sa ayaw mong ipakita. Gamitin ang ↑ ↓ para ilipat ang slide. Sinusunod nito ang ayos ng lesson mo.',dropL:'Piliin ang lesson mo, o i-drop dito',pasteLL:'O i-paste dito ang lesson mo',findL:'Gawin ang slides',s2L:'Tingnan ang slides',noneL:'Wala pang slide. I-upload o i-paste ang lesson mo, tapos i-tap ang “Gawin ang slides”.',picDrop:'Masyadong malaki ang pictures para maipadala, kaya hindi sila isinama. I-download ang PowerPoint para maipakita sila.',
  pasteL:'O i-paste dito ang sermon mo',find:'Hanapin ang verses',boldOn:'Gumawa ng slides para sa mga salitang naka-bold (main points)',boldH:'May sariling slide ang bawat bold na words at headings, ayon sa ayos ng sermon. Gumagana sa Word (.docx) at OpenDocument files, sa karamihan ng PDF, at sa text na kinopya mula sa Google Docs o Word. Hindi isasama ang Bible references na naka-bold.',
  mSermon:'Preacher',mSermonS:'Para sa sermon at devotion',mLec:'Teacher',mLecS:'Para sa Bible study, class lessons at lectures',findV:'Hanapin ang Bible verses',findVH:'I-off ito para sa class na walang Bible verses, gaya ng science o history. Headers at bold points lang ang magiging slides, at walang mapagkakamalang verse.',s1L:'Ang lesson mo',nothingL:'Walang nahanap na header o bold na point. Gawing bold at mas malaki ang font ng headers (o gamitin ang Word headings), at gawing bold ang main points.',
  lecH:'Ang header ay ang bold na text na mas malaki ang font size (o Word headings) sa file mo. May sariling slide ang bawat header, tapos mananatili ito sa itaas, mas maliit, habang isa-isang lumalabas ang points at verses sa ilalim nito. Papalitan ito ng susunod na header.',
@@ -1050,7 +1050,7 @@ function findBlocks(tx){
   const HS=new Set((S.heads||[]).map(norm));
   const listLine=l=>{const t=l.trim();if(!t||HS.has(norm(t))||HS.has(norm(t.replace(LIST_RE,'$3'))))return null;
     const m=LIST_RE.exec(l);if(m){const ind=m[1].replace(/\t/g,'   ').length;const mk=m[2];let lv=Math.min(3,Math.floor(ind/3));if(!ind){if(mk==='◦')lv=1;else if(mk==='▪')lv=2}
-      return{t:m[3].trim(),lv,mk:/^[•◦▪●○■▸►✓✔\-–*]$/.test(mk)?'•':mk}}
+      return{t:m[3].trim(),lv,ind,sub:!ind&&lv>0,mk:/^[•◦▪●○■▸►✓✔\-–*]$/.test(mk)?'•':mk}}
     const o=LT.get(norm(t));if(o)return{t,lv:o.lvl||0,mk:o.ord?'#':'•'};return null};
   for(let i=0;i<lines.length;i++){const {l,at:a}=lines[i];
     const pm=PIC_RE.exec(l);
@@ -1062,7 +1062,9 @@ function findBlocks(tx){
     const f=listLine(l);
     if(f){let j=i;const rows=[];
       while(j<lines.length){const g=listLine(lines[j].l);if(g){rows.push(g);j++;continue}if(!lines[j].l.trim()&&j+1<lines.length&&listLine(lines[j+1].l)){j++;continue}break}
-      if(rows.length>=2){let n=0;const cnt={};rows.forEach(r=>{if(r.mk==='#'){for(const k in cnt)if(+k>r.lv)delete cnt[k];cnt[r.lv]=(cnt[r.lv]||0)+1;r.mk=cnt[r.lv]+'.'}});
+      if(rows.length>=2){/* how deep each point is, from how far it is indented (2 spaces, 4 spaces or a tab all work) */
+        const inds=[...new Set(rows.filter(r=>r.ind!==undefined&&!r.sub).map(r=>r.ind))].sort((a,b)=>a-b);rows.forEach(r=>{if(r.ind!==undefined&&!r.sub)r.lv=Math.min(3,inds.indexOf(r.ind));delete r.ind;delete r.sub});
+        let n=0;const cnt={};rows.forEach(r=>{if(r.mk==='#'){for(const k in cnt)if(+k>r.lv)delete cnt[k];cnt[r.lv]=(cnt[r.lv]||0)+1;r.mk=cnt[r.lv]+'.'}});
         const z=lines[j-1].at+lines[j-1].l.length;out.push({id:nid(),kind:'list',rows,on:true,pos:a,end:z});used.push([a,z+1]);i=j-1;continue}}
   }
   return{items:out,used};
@@ -1238,8 +1240,10 @@ const LIMIT={big:210,normal:350,more:540};
 const SD=SSDraw({S:()=>S,bg:()=>bgImg,t});
 /* redraw when a picture has loaded */
 let imgT;addEventListener('ss-img',()=>{clearTimeout(imgT);imgT=setTimeout(()=>{if(TVMODE){if(stageOpen)drawStage()}else{thumbs();draw()}},80)});
-const {THEMES,DARK_T,LIGHT_T,FONTS,PFONT,BW,BH,LH,col,paintBg,tokens,lay,fitBody,drawLines,fitText,drawSlide,fitPoint,headLay,fitTitle,HEAD_TOP,picsReady,listLay,tableLay}=SD;
-let slides=[],idx=0;
+const {THEMES,DARK_T,LIGHT_T,FONTS,PFONT,BW,BH,LH,col,paintBg,tokens,lay,fitBody,drawLines,fitText,drawSlide,fitPoint,headLay,fitTitle,HEAD_TOP,picsReady,listLay,tableLay,blockSize}=SD;
+let slides=[],idx=0,slidesVer=0,sentVer=-1;
+/* a canvas only for measuring text */
+let mxc=null;const MX=()=>mxc||(mxc=document.createElement('canvas').getContext('2d'));
 const KNOWN_CREDIT={NKJV:NKJV_CREDIT,
   NIV:'Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.',
   ESV:'Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.',
@@ -1281,6 +1285,14 @@ function sentenceParts(s,limit){
   out.forEach(x=>{if(x.length<=limit*1.3){res.push(x);return}const w=x.split(' ');let c='';w.forEach(y=>{if(c&&(c+' '+y).length>limit){res.push(c);c=y}else c=c?c+' '+y:y});if(c)res.push(c)});
   return res;
 }
+/* how many rows go on each slide: as many as fit at a readable size, at most `per`; the last slide is not left with a single row */
+function chunkFit(rows,per,min,stub){const out=[];const sz=r=>blockSize(MX(),stub(r));
+  for(let i=0;i<rows.length;){let k=Math.min(per,rows.length-i);while(k>1&&sz(rows.slice(i,i+k))<min)k--;
+    /* one row that is small by itself (a very long word or link): splitting more would not help */
+    if(k===1){const one=sz(rows.slice(i,i+1));if(one<min)while(k<Math.min(per,rows.length-i)&&sz(rows.slice(i,i+k+1))>=one-1)k++}
+    out.push(rows.slice(i,i+k));i+=k}
+  const n=out.length;if(n>1&&out[n-1].length===1&&out[n-2].length>=3){const two=[out[n-2][out[n-2].length-1],out[n-1][0]];if(sz(two)>=min||sz(two)>=sz(out[n-1])-1){out[n-1].unshift(out[n-2].pop())}}
+  return out}
 function buildSlides(){
   const out=[];
   if(S.titleOn&&(S.tTitle.trim()||S.tSpk.trim()))out.push({type:'t',title:S.tTitle.trim(),spk:S.tSpk.trim(),date:S.tDate.trim()});
@@ -1291,13 +1303,14 @@ function buildSlides(){
     if(!it.on||it.badq)return;
     const hd=lec?head:'';
     if(it.kind==='img'){const pc=PIC[it.n];if(!pc)return;out.push({type:'im',src:pc.src,w:pc.w,h:pc.h,cap:(it.cap||'').trim(),head:hd,item:it.id});return}
-    if(it.kind==='list'){const per={big:5,normal:7,more:10}[S.size]||7;const rows=it.rows.filter(r=>r.t.trim());
-      for(let i=0;i<rows.length;i+=per){const ch=rows.slice(i,i+per);
-        if(S.listStep)for(let k=1;k<=ch.length;k++)out.push({type:'l',rows:ch,show:k,head:hd,item:it.id});
+    /* a long list or table goes over more slides, so the letters stay big enough to read from the back */
+    if(it.kind==='list'){const per={big:5,normal:7,more:10}[S.size]||7,min={big:58,normal:48,more:36}[S.size]||48;const rows=it.rows.filter(r=>r.t.trim());
+      for(const ch of chunkFit(rows,per,min,r=>({type:'l',rows:r,head:hd}))){
+        if(S.listStep)for(let j=1;j<=ch.length;j++)out.push({type:'l',rows:ch,show:j,head:hd,item:it.id});
         else out.push({type:'l',rows:ch,show:ch.length,head:hd,item:it.id})}return}
-    if(it.kind==='tbl'){const per={big:4,normal:6,more:9}[S.size]||6;const [h0,...bd]=it.rows;
+    if(it.kind==='tbl'){const per={big:4,normal:6,more:9}[S.size]||6,min={big:42,normal:34,more:26}[S.size]||34;const [h0,...bd]=it.rows;
       if(!bd.length){out.push({type:'tb',rows:[h0],head:hd,item:it.id});return}
-      for(let i=0;i<bd.length;i+=per)out.push({type:'tb',rows:[h0,...bd.slice(i,i+per)],head:hd,item:it.id});return}
+      for(const ch of chunkFit(bd,per,min,r=>({type:'tb',rows:[h0,...r],head:hd})))out.push({type:'tb',rows:[h0,...ch],head:hd,item:it.id});return}
     if(it.kind==='pt'){const tx=it.text.replace(/\s+/g,' ').trim();if(!tx)return;
       if(lec&&it.head){head=tx;out.push({type:'h',text:tx,item:it.id});return}
       out.push(lec&&head?{type:'p',text:tx,head,item:it.id}:{type:'p',text:tx,item:it.id});return}
@@ -1327,7 +1340,7 @@ function buildSlides(){
   const nOn=notesOn();
   S.items.forEach(it=>{const n0=out.length;one(it);if(nOn&&it.note&&out.length>n0)out[n0].note=it.note});
   if(nOn&&S.introNote&&out[0]&&out[0].type==='t')out[0].note=S.introNote;
-  slides=out;
+  slides=out;slidesVer++;
   const cr=credits();if(cr.length)slides.push({type:'c',lines:cr});
   return slides;
 }
@@ -1355,7 +1368,7 @@ function tmrShow(){const ms=tmrAcc+(tmrAt?Date.now()-tmrAt:0),m=Math.floor(ms/60
 function tmrStart(){if(!tmrAt){tmrAt=Date.now();tmrShow()}}
 $('tmrGo').onclick=()=>{if(tmrAt){tmrAcc+=Date.now()-tmrAt;tmrAt=0}else tmrAt=Date.now();tmrShow()};
 $('tmrR').onclick=()=>{tmrAcc=0;tmrAt=tmrAt?Date.now():0;tmrShow()};
-setInterval(()=>{if(tmrAt)tmrShow()},1000);
+setInterval(()=>{if(tmrAt)tmrShow()},250);
 function notesUI(){const on=notesOn()&&slides.some(s=>s.note);$('notesP').hidden=!on;if(!on)return;const s=slides[idx]||{};
   $('noteTx').textContent=s.note||t('noNote');$('noteTx').classList.toggle('none',!s.note);const nx=slides[idx+1];$('nextTx').textContent=nx?t('nextT')+slideName(nx):'';tmrShow()}
 function thumbs(){
@@ -1412,12 +1425,12 @@ function act(k){if(k==='next')go(1);else if(k==='prev')go(-1);else if(k==='black
 let bc=null;try{bc=new BroadcastChannel('sermon-slides-sync')}catch(e){}
 const send=o=>{try{bc&&bc.postMessage(o)}catch(e){}};
 let tvSeen=0,tvWin=null;
-function broadcast(){if(TVMODE||!bc||(!(tvWin&&!tvWin.closed)&&Date.now()-tvSeen>10000))return;send({type:'state',slides,idx,black,S:{theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,size:S.size,lang:LANG},bg:bgData||null})}
+function broadcast(){if(TVMODE||!bc||(!(tvWin&&!tvWin.closed)&&Date.now()-tvSeen>10000))return;const full=sentVer!==slidesVer;sentVer=slidesVer;send({type:'state',slides:full?slides:undefined,idx,black,S:{theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,size:S.size,lang:LANG},bg:bgData||null})}
 if(bc)bc.onmessage=async e=>{const d=e.data||{};
-  if(TVMODE){if(d.type==='state'){Object.assign(S,d.S);LANG=d.S.lang||LANG;slides=d.slides||[];idx=d.idx||0;black=!!d.black;
+  if(TVMODE){if(d.type==='state'){if(!d.slides&&!slides.length){send({type:'hello'});return}Object.assign(S,d.S);LANG=d.S.lang||LANG;if(d.slides)slides=d.slides;idx=d.idx||0;black=!!d.black;
       if((d.bg||null)!==bgData){bgData=d.bg||null;await loadBg()}await fontsReady();$('tvWait').hidden=true;drawStage()}
     return}
-  if(d.type==='hello'){tvSeen=Date.now();liveUI();broadcast()}
+  if(d.type==='hello'){tvSeen=Date.now();liveUI();sentVer=-1;broadcast()}
   else if(d.k){tvSeen=Date.now();liveUI();act(d.k==='exit'?'black':d.k)}
 };
 function liveUI(){const on=Date.now()-tvSeen<8000||(tvWin&&!tvWin.closed);$('live').hidden=!on;$('live').textContent=on?t('tvOn'):''}
@@ -1533,11 +1546,11 @@ $('text').addEventListener('paste',e=>{
   const ta=$('text'),whole=!ta.value.trim()||(ta.selectionStart===0&&ta.selectionEnd===ta.value.length);
   const st=h?stylesFromHtml(h):{bold:[],ital:[],body:0,lists:[]};const hb=st.bold.map(o=>o.t),hh=headsOf(st.bold,st.body);
   if(whole)delete S.deckId;
-  S.bold=whole?hb:(S.bold||[]).concat(hb);S.heads=whole?hh:(S.heads||[]).concat(hh);S.ital=whole?st.ital:(S.ital||[]).concat(st.ital);S.listT=whole?st.lists:(S.listT||[]).concat(st.lists);if(whole)S.pics={};
+  S.bold=whole?hb:(S.bold||[]).concat(hb);S.heads=whole?hh:(S.heads||[]).concat(hh);S.ital=whole?st.ital:(S.ital||[]).concat(st.ital);S.listT=whole?st.lists:(S.listT||[]).concat(st.lists);
 });
 $('text').addEventListener('paste',()=>setTimeout(()=>{S.text=$('text').value;if(S.text.trim().length>40){S.tTitle='';find()}},30));
 $('findBtn').onclick=()=>{S.text=$('text').value;find()};
-$('clearBtn').onclick=()=>{delete S.deckId;S.text='';S.bold=[];S.heads=[];S.ital=[];S.listT=[];S.pics={};$('text').value='';$('dropTxt').textContent=t(S.mode==='lecture'?'dropL':'drop');save();$('text').focus()};
+$('clearBtn').onclick=()=>{delete S.deckId;S.text='';S.bold=[];S.heads=[];S.ital=[];S.listT=[];$('text').value='';$('dropTxt').textContent=t(S.mode==='lecture'?'dropL':'drop');save();$('text').focus()};
 $('resetBtn').onclick=()=>{if(!confirm(t('resetQ')))return;const keep={mode:S.mode,findV:S.findV,blocksOn:S.blocksOn,notesOn:S.notesOn,listStep:S.listStep,boldOn:S.boldOn,italOn:S.italOn,ver:S.ver,ver2:S.ver2,vmode:S.vmode,enVer:S.enVer,size:S.size,theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,ownName:S.ownName,ownCredit:S.ownCredit};
   S=Object.assign(def(),keep);save();syncForm();$('dropTxt').textContent=t(S.mode==='lecture'?'dropL':'drop');renderList();rebuild()};
 
@@ -1591,10 +1604,10 @@ $('bgRm').onclick=async()=>{bgData=null;try{localStorage.removeItem(BKEY)}catch(
 function modeUI(){document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===(S.mode||'sermon')));const lec=S.mode==='lecture',nv=noVerses();
   $('lecHint').hidden=!lec;$('findVBox').hidden=!lec;$('findV').checked=!nv;$('blocksOn').checked=blocksOn();$('listStepL').hidden=!blocksOn();$('notesOn').checked=notesOn();
   /* Teacher mode talks about a lesson */
-  [['pasteL','pasteLL'],['find','findL'],['s2','s2L'],['none','noneL']].forEach(([a,b])=>document.querySelectorAll('[data-t="'+a+'"]').forEach(e=>e.textContent=t(lec?b:a)));
+  [['pasteL','pasteLL'],['find','findL'],['s2','s2L'],['none','noneL'],['listH','listHL'],['titleL','titleLL'],['spkL','spkLL']].forEach(([a,b])=>document.querySelectorAll('[data-t="'+a+'"]').forEach(e=>e.textContent=t(lec?b:a)));
   const dt=$('dropTxt');if(dt&&(dt.textContent===t('drop')||dt.textContent===t('dropL')))dt.textContent=t(lec?'dropL':'drop');
   const lg=document.querySelector('fieldset legend span[data-t="s1"]');if(lg)lg.textContent=t(lec?'s1L':'s1');
-  ['vmL','vm','enBox'].forEach(id=>{const e=$(id);if(e)e.style.display=nv?'none':''});const h=$('vmH');if(h&&nv)h.hidden=true}
+  ['vmL','vm','enBox','addVBox','ownBox'].forEach(id=>{const e=$(id);if(e)e.style.display=nv?'none':''});if(nv)$('addBad').hidden=true;const h=$('vmH');if(h&&nv)h.hidden=true}
 $('findV').onchange=()=>{S.findV=$('findV').checked;save();modeUI();if(S.text.trim())find();else{renderList();rebuild()}};
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{
   const was=[noVerses(),blocksOn(),notesOn()].join();S.mode=b.dataset.mode;modeUI();
