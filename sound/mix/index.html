@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!-- Tunog: Mix Balance Analyzer · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/sound/mix/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en" data-ag-doclang>
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Mix Balance Analyzer for Worship Teams: Vocals, Mud and Instrument Levels | Tunog · Dunong Agapay</title>
+<meta name="description" content="See where the worship mix is crowded: mud in the low-mids, vocals buried, too much sub. Six-band meter with plain-language fixes, a reference balance from a good Sunday, and a soundcheck checklist with EQ starting points. Free, no sign-up.">
+<link rel="canonical" href="https://agapay.dunong.org/sound/mix/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Tunog: free mix balance analyzer for worship teams">
+<meta property="og:description" content="Six-band meter that says in plain words what is crowding the mix, plus a soundcheck checklist with EQ starting points. Free, no sign-up.">
+<meta property="og:url" content="https://agapay.dunong.org/sound/mix/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Tunog: Mix Balance Analyzer","url":"https://agapay.dunong.org/sound/mix/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"A free six-band mix balance meter for church worship teams with plain-language flags and a soundcheck checklist.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do the vocals get buried in our worship mix?","acceptedAnswer":{"@type":"Answer","text":"Usually because keys, acoustic guitar and backing vocals pile up in the 150-400 Hz and 2-4 kHz ranges where the lead vocal lives. Cut those ranges on the instruments first, then raise the vocal fader until it sits 3 to 6 dB above the band."}},{"@type":"Question","name":"What is mud in a mix?","acceptedAnswer":{"@type":"Answer","text":"Mud is a pile-up around 150 to 400 Hz that makes everything sound thick and unclear. A high-pass filter on every channel except kick and bass, plus a small cut around 250 Hz on keys and acoustic guitar, clears most of it."}},{"@type":"Question","name":"Can a phone microphone analyze a mix?","acceptedAnswer":{"@type":"Answer","text":"Roughly. A phone in the middle of the hall shows the balance the congregation hears, which is what matters, but the room and the phone colour it. The flags are hints to check with your ears, and a reference balance from a Sunday that sounded right makes them much more useful."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
+<style>
+/* VOICE: a sound desk at night. One big number the whole team can read from across the hall, and a calm calibration bench under it. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17);--red:light-dark(#a3202c,#f08a8f);
+--ok:#2e9e5b;--warn:#e0a81c;--bad:#d2423a;--soft2:#5f8fd8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:22px;margin:0 0 6px;line-height:1.15}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px}
+a{color:var(--acd)}
+.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;max-width:1100px;margin:0 auto}
+.top p{margin:0;color:var(--soft);flex:1 1 320px}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}.made:hover{color:var(--acd)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}.nosign li::before{content:'\2713';font-weight:800}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+button.pri{background:#3a2e12;color:#fff;border-color:#3a2e12;font-weight:600}
+button.big{font-size:18px;min-height:54px;padding:10px 24px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=number],input[type=text]{font:inherit;font-size:18px;min-height:46px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:10px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--soft);font-size:14.5px}
+.small{font-size:13.5px;color:var(--soft)}
+/* meter */
+.meter{text-align:center;padding:22px 18px 18px;position:relative}
+.meter .big{font-size:clamp(72px,18vw,150px);font-weight:700;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--zc,var(--ink));transition:color .3s}
+.meter .unit{font-size:clamp(16px,3vw,22px);font-weight:600;color:var(--soft);margin-top:2px}
+.meter .zone{font-size:clamp(20px,4vw,28px);font-weight:700;margin:8px 0 2px;color:var(--zc,var(--ink))}
+.meter .sub{color:var(--soft);font-size:15px;min-height:22px}
+.gauge{position:relative;height:18px;border-radius:999px;margin:16px 4px 6px;background:linear-gradient(90deg,var(--bad) 0 var(--g1),var(--warn) var(--g1) var(--g2),var(--ok) var(--g2) var(--g3),var(--warn) var(--g3) var(--g4),var(--bad) var(--g4) 100%);opacity:.9}
+.gauge i{position:absolute;top:-6px;width:6px;height:30px;background:var(--ink);border-radius:3px;left:var(--x,0%);transform:translateX(-50%);box-shadow:0 0 0 2px var(--card);transition:left .12s linear}
+.gauge-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);padding:0 2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 6px}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.warn{border-color:var(--warn);color:light-dark(#8a6400,#f2c94c)}.chip.bad{border-color:var(--bad);color:var(--bad)}
+.chip::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.clip{display:inline-block;margin-bottom:8px;background:var(--bad);color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;font-size:13px;animation:bl .5s steps(2) infinite}
+@keyframes bl{to{opacity:.4}}
+.startbox{padding:10px 0 4px}
+.alert{border-left:4px solid var(--warn);background:light-dark(#fff7df,#3a2f10);padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14.5px}
+.alert.bad{border-color:var(--bad);background:light-dark(#fde9e7,#3a1a18)}
+.alert.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#15301d)}
+/* calibration */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tabs button{min-height:40px;padding:4px 12px;font-size:14px;border-radius:999px}
+.tabs button[aria-selected=true]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+.steps{margin:0 0 10px;padding-left:22px}.steps li{margin:0 0 6px}
+.raw{display:flex;align-items:baseline;justify-content:center;gap:8px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.raw b{font-size:40px;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.raw span{color:var(--soft);font-size:14px}
+.pts{list-style:none;margin:8px 0;padding:0;font-size:14.5px}.pts li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.ref-big{font-size:clamp(56px,16vw,120px);font-weight:700;text-align:center;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.prof{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.prof b{font-size:16px}
+.cd{font-size:48px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.guide{max-width:1100px;margin:0 auto;padding:10px max(4vw,16px) 30px}
+.guide .card{margin-bottom:14px}
+.noise{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.noise input[type=range]{flex:1 1 140px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:480px){.stats b{font-size:18px}}
+
+select{font:inherit;font-size:16px;min-height:46px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:6px}
+.subnav a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.subnav a[aria-current]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+.bands{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;height:240px;align-items:end;margin:14px 0 4px;padding:0 2px}
+.band{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.band .bar{height:var(--h,0%);background:var(--bc,var(--acd));border-radius:8px 8px 3px 3px;transition:height .15s linear;min-height:3px}
+.band .ref{position:absolute;left:0;right:0;bottom:var(--r,0%);height:0;border-top:3px dashed var(--ink);opacity:.55;display:none}
+.band.hasref .ref{display:block}
+.band .v{position:absolute;left:0;right:0;bottom:calc(var(--h,0%) + 4px);text-align:center;font-size:12px;font-variant-numeric:tabular-nums;color:var(--soft)}
+.blab{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center;font-size:12.5px;line-height:1.2}
+.blab b{display:block;font-size:13.5px}
+.blab span{color:var(--soft)}
+.flags{margin-top:14px;display:grid;gap:8px}
+.flag{border-left:4px solid var(--warn);background:light-dark(#fff7df,#3a2f10);padding:10px 12px;border-radius:10px;font-size:15px}
+.flag.bad{border-color:var(--bad);background:light-dark(#fde9e7,#3a1a18)}
+.flag.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#15301d)}
+.flag b{display:block}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+.chk{list-style:none;padding:0;margin:0}.chk li{position:relative;padding-left:30px;margin:6px 0}.chk li::before{content:"";position:absolute;left:0;top:.25em;width:18px;height:18px;border:2px solid var(--acd);border-radius:5px}
+</style>
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
+
+<header class="top">
+  <a class="back" href="/sound/">‹ Tunog</a>
+  <h1 data-tl="Mix Balance Analyzer">Mix Balance Analyzer</h1>
+  <p data-tl="Ipinapakita kung saan nagsisiksikan ang mix: mud sa low-mids, nakabaon na vocals, sobrang sub. Anim na band, simpleng salita kung ano ang aayusin, at checklist para sa soundcheck.">Shows where the mix is crowded: mud in the low-mids, buried vocals, too much sub. Six bands, plain words on what to fix, and a soundcheck checklist.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="tl">Tagalog</button><button type="button" data-ag-lang="en">English</button></div>
+  <nav class="subnav" aria-label="Tunog tools"><a href="/sound/" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" data-tl="Livestream LUFS">Livestream LUFS</a><a href="/sound/mix/" aria-current="page" data-tl="Mix balance">Mix balance</a><a href="/sound/speakers/" data-tl="Sapat ba ang speakers?">Are the speakers enough?</a></nav>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+
+<main class="wrap">
+  <section class="card" id="meterCard">
+    <h2 data-tl="Balanse ng anim na band">Balance of six bands</h2>
+    <p class="muted" id="subTxt" data-tl="Phone sa gitna ng hall (ang naririnig ng congregation) o line input mula sa mixer. Pindutin ang Start habang tumutugtog ang buong banda.">Phone in the middle of the hall (what the congregation hears) or a line input from the mixer. Press Start while the whole band plays.</p>
+    <div class="row" style="margin:8px 0">
+      <select id="devSel" aria-label="Audio input" style="flex:1 1 200px"><option value="" data-tl="Default input (mic)">Default input (mic)</option></select>
+      <button class="pri" id="startBtn" type="button" data-tl="▶ Start">▶ Start</button><button id="stopBtn" type="button" hidden data-tl="■ Stop">■ Stop</button>
+    </div>
+    <div class="bands" id="bands"></div>
+    <div class="blab">
+      <div><b>Sub</b><span>20–60 Hz</span></div><div><b>Low</b><span>60–150</span></div><div><b data-tl="Low-mid">Low-mid</b><span>150–400</span></div><div><b>Mid</b><span>400–1.5k</span></div><div><b>Presence</b><span>1.5k–5k</span></div><div><b>Air</b><span>5k–16k</span></div>
+    </div>
+    <p class="small" style="margin-top:6px" data-tl="Bawat bar: lakas ng band kada octave, kumpara sa pinakamalakas na band (0 dB sa itaas). Average ng huling 2 segundo. Ang dashed line ay ang na-save na reference.">Each bar: band level per octave, relative to the loudest band (0 dB at the top). Average of the last 2 seconds. The dashed line is the saved reference.</p>
+    <div class="flags" id="flags"></div>
+    <div class="row" style="margin-top:14px">
+      <button type="button" id="refBtn" data-tl="I-save bilang reference (10 s)">Save as reference (10 s)</button><span class="cd" id="cdRef" style="font-size:28px"></span>
+      <button type="button" id="refClear" hidden data-tl="Alisin ang reference">Remove reference</button>
+    </div>
+    <p class="small" id="refNote" style="margin-top:6px"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-tl="Soundcheck checklist">Soundcheck checklist</h2>
+    <p class="muted" data-tl="Ganitong pagkakasunod, bawat Sunday. Ang layunin: malinaw ang bawat instrumento nang mag-isa bago pagsamahin, at ang lead vocal ang pinakamalinaw sa lahat.">In this order, every Sunday. The goal: each instrument is clear on its own before they are combined, and the lead vocal is the clearest of all.</p>
+    <ul class="chk">
+      <li data-tl="<b>High-pass lahat</b> maliban sa kick at bass (80–100 Hz sa vocals at guitars, 120 Hz sa keys at BGVs). Ito ang pinakamalaking ayos laban sa mud."><b>High-pass everything</b> except kick and bass (80–100 Hz on vocals and guitars, 120 Hz on keys and BGVs). This is the single biggest fix for mud.</li>
+      <li data-tl="<b>Kick at bass muna</b>, isa-isa, hanggang magkasya sila: kick ang malinaw na pukpok, bass ang nota."><b>Kick and bass first</b>, one at a time, until they fit together: the kick gives the punch, the bass gives the note.</li>
+      <li data-tl="<b>Drums ang susunod</b>, tapos keys, acoustic, electric. Bawat isa, mas mababa ang fader kaysa sa inaakala mo."><b>Drums next</b>, then keys, acoustic, electric. Each one lower on the fader than you think.</li>
+      <li data-tl="<b>Lead vocal</b>: itaas hanggang maintindihan ang bawat salita mula sa likod ng hall. Karaniwang 3–6 dB sa itaas ng banda."><b>Lead vocal</b>: bring it up until every word is understood from the back of the hall. Usually 3–6 dB above the band.</li>
+      <li data-tl="<b>BGVs</b> sa ilalim ng lead, hindi kapantay. Cut sa 250 Hz at 3 kHz para hindi magbanggaan sa lead."><b>BGVs</b> under the lead, never level with it. Cut at 250 Hz and 3 kHz so they don't collide with the lead.</li>
+      <li data-tl="<b>Lakad sa gitna at likod ng hall</b> habang tumutugtog ang lahat. Ang balanse sa desk ay hindi ang balanse sa hall."><b>Walk to the middle and back of the hall</b> while everyone plays. The balance at the desk is not the balance in the hall.</li>
+      <li data-tl="<b>Tingnan ang meter</b>: average sa loob ng target band, walang clipping."><b>Check the meter</b>: average inside the target band, no clipping.</li>
+    </ul>
+    <h3 data-tl="Panimulang EQ bawat instrumento">Starting EQ per instrument</h3>
+    <p class="small" data-tl="Panimula lang ito, hindi batas. Maliit na cut (2–4 dB) ang mas madalas tama kaysa malaking boost.">These are starting points, not rules. Small cuts (2–4 dB) are right more often than big boosts.</p>
+    <table>
+      <thead><tr><th data-tl="Channel">Channel</th><th>HPF</th><th data-tl="Cut (bawasan)">Cut (reduce)</th><th data-tl="Boost (kung kailangan)">Boost (if needed)</th></tr></thead>
+      <tbody>
+        <tr><td>Lead vocal</td><td>90–100 Hz</td><td data-tl="250–350 Hz kung makapal; 2.5–4 kHz kung masakit sa tenga">250–350 Hz if thick; 2.5–4 kHz if harsh</td><td data-tl="3–5 kHz para sa linaw; 10 kHz kaunti para sa air">3–5 kHz for clarity; a touch of 10 kHz for air</td></tr>
+        <tr><td>BGVs</td><td>120 Hz</td><td>250 Hz, 3 kHz</td><td>—</td></tr>
+        <tr><td>Kick</td><td>30–40 Hz</td><td data-tl="300–500 Hz (boxy)">300–500 Hz (boxy)</td><td data-tl="60–80 Hz (bigat), 3–4 kHz (pukpok)">60–80 Hz (weight), 3–4 kHz (click)</td></tr>
+        <tr><td>Snare</td><td>80 Hz</td><td>400–600 Hz</td><td>200 Hz, 5 kHz</td></tr>
+        <tr><td>Overheads / hi-hat</td><td>300–400 Hz</td><td data-tl="2–3 kHz kung harsh">2–3 kHz if harsh</td><td>8–10 kHz</td></tr>
+        <tr><td>Bass</td><td>40 Hz</td><td data-tl="200–300 Hz kung mud">200–300 Hz if muddy</td><td data-tl="80–100 Hz; 700 Hz–1 kHz para marinig sa maliit na speakers">80–100 Hz; 700 Hz–1 kHz to be heard on small speakers</td></tr>
+        <tr><td>Acoustic guitar</td><td>100 Hz</td><td data-tl="200–300 Hz (boom), 2–3 kHz kung nagbabanggaan sa vocal">200–300 Hz (boom), 2–3 kHz if fighting the vocal</td><td>5–8 kHz</td></tr>
+        <tr><td>Electric guitar</td><td>100 Hz</td><td data-tl="3–4 kHz kung nagbabanggaan sa vocal; 5 kHz pataas kung fizzy">3–4 kHz if fighting the vocal; 5 kHz up if fizzy</td><td>1–2 kHz</td></tr>
+        <tr><td>Keys / pads</td><td>120 Hz</td><td data-tl="250 Hz; 2–4 kHz (iwan ang espasyo para sa vocal)">250 Hz; 2–4 kHz (leave room for the vocal)</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <h3 data-tl="Kung saan nagkakabanggaan">Where things collide</h3>
+    <ul>
+      <li data-tl="<b>150–400 Hz (mud):</b> keys, acoustic, BGVs, bass. Isa lang ang dapat may ari ng rehiyon na ito, karaniwang ang bass."><b>150–400 Hz (mud):</b> keys, acoustic, BGVs, bass. Only one should own this region, usually the bass.</li>
+      <li data-tl="<b>2–4 kHz (presence):</b> ang lead vocal ang may-ari. Lahat ng iba ay cut dito, kahit 2 dB."><b>2–4 kHz (presence):</b> the lead vocal owns it. Everything else gets a cut here, even 2 dB.</li>
+      <li data-tl="<b>60–100 Hz:</b> kick at bass lang. Kung may iba pa rito, HPF."><b>60–100 Hz:</b> kick and bass only. If anything else is here, HPF it.</li>
+    </ul>
+    <p class="small" data-tl="Ang analyzer ay pahiwatig, hindi hukom. Ang tenga mo sa gitna ng hall ang panghuling salita.">The analyzer is a hint, not a judge. Your ears in the middle of the hall have the last word.</p>
+  </section>
+</main>
+
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb" data-tl="May mali o suggestion? &lt;a href=&quot;https://dunong.org/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2Fmix%2F&quot;&gt;Sabihin sa amin ›&lt;/a&gt;">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2Fmix%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
+<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+
+<script src="/assets/agapay-lang.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='tunog-mixref';
+var BANDS=[[20,60],[60,150],[150,400],[400,1500],[1500,5000],[5000,16000]];
+var NAMES=['Sub','Low','Low-mid','Mid','Presence','Air'];
+var T={en:{
+  noSig:'Waiting for sound…',
+  mud:['Mud in the low-mids (150–400 Hz)','Cut 2–4 dB around 250 Hz on keys, acoustic guitar and BGVs, and high-pass everything except kick and bass.'],
+  boom:['Too much sub (20–60 Hz)','High-pass everything except kick and bass; check that the subwoofer level is not above the mains.'],
+  buried:['Vocals likely buried: presence (1.5–5 kHz) is low','Cut 2–4 kHz on keys, electric and acoustic guitars, then bring the lead vocal fader up until every word is clear.'],
+  harsh:['Harsh: too much presence (1.5–5 kHz)','Pull 3 kHz down on overheads, electric guitar and BGVs; check the vocal mic is not too close to the mouth.'],
+  dull:['Dull: little air above 5 kHz','Open the high end slightly on overheads and lead vocal (8–10 kHz). If the phone is far from the speakers, the room may be eating the highs.'],
+  thin:['Thin: not enough low end (60–150 Hz)','Bring up the bass and kick slightly, or raise the subwoofer level a little.'],
+  okAll:['Balanced','No band is crowding the others. Now use your ears for the vocal level.'],
+  refUp:' is louder than the reference by ',refDown:' is softer than the reference by ',
+  refOk:['Matches the reference','All six bands are within 3 dB of the reference Sunday.'],
+  refNote:'Reference saved on ',startFirst:'Start the analyzer first.',capturing:'Keep the band playing…',refDone:'Reference saved.'},
+ tl:{
+  noSig:'Naghihintay ng tunog…',
+  mud:['Mud sa low-mids (150–400 Hz)','Cut ng 2–4 dB sa paligid ng 250 Hz sa keys, acoustic guitar at BGVs, at high-pass ang lahat maliban sa kick at bass.'],
+  boom:['Sobrang sub (20–60 Hz)','High-pass ang lahat maliban sa kick at bass; tingnan kung hindi mas mataas ang subwoofer kaysa sa mains.'],
+  buried:['Baka nakabaon ang vocals: mababa ang presence (1.5–5 kHz)','Cut sa 2–4 kHz sa keys, electric at acoustic guitars, tapos itaas ang lead vocal fader hanggang malinaw ang bawat salita.'],
+  harsh:['Harsh: sobra ang presence (1.5–5 kHz)','Ibaba ang 3 kHz sa overheads, electric guitar at BGVs; tingnan kung hindi masyadong malapit sa bibig ang vocal mic.'],
+  dull:['Dull: kaunti ang air sa itaas ng 5 kHz','Buksan nang kaunti ang high end sa overheads at lead vocal (8–10 kHz). Kung malayo ang phone sa speakers, baka kinakain ng room ang highs.'],
+  thin:['Thin: kulang ang low end (60–150 Hz)','Itaas nang kaunti ang bass at kick, o dagdagan nang kaunti ang subwoofer.'],
+  okAll:['Balanse','Walang band na sumisiksik sa iba. Ngayon, tenga na ang gamitin para sa level ng vocal.'],
+  refUp:' ay mas malakas kaysa reference ng ',refDown:' ay mas mahina kaysa reference ng ',
+  refOk:['Tugma sa reference','Lahat ng anim na band ay nasa loob ng 3 dB ng reference Sunday.'],
+  refNote:'Na-save ang reference noong ',startFirst:'I-start muna ang analyzer.',capturing:'Patuloy na patugtugin ang banda…',refDone:'Na-save ang reference.'}};
+function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var ref=load(KEY,null);
+var ctx,stream,src,an,fdata,running=false,raf=0,lastT=0,binRanges=null,octW=null;
+var smooth=[0,0,0,0,0,0],cur=[0,0,0,0,0,0],lastFlags='',lastFlagT=0;
+var cap={active:false,sum:[0,0,0,0,0,0],n:0};
+
+// build bars
+var bandsEl=$('bands');
+for(var i=0;i<6;i++){var d=document.createElement('div');d.className='band';d.innerHTML='<span class="v"></span><div class="ref"></div><div class="bar"></div>';bandsEl.appendChild(d)}
+var bandEls=bandsEl.children;
+
+function setup(){var n=an.frequencyBinCount,bw=ctx.sampleRate/an.fftSize;binRanges=[];octW=[];
+  BANDS.forEach(function(b){binRanges.push([Math.max(1,Math.round(b[0]/bw)),Math.min(n-1,Math.round(b[1]/bw))]);octW.push(Math.log2(b[1]/b[0]))})}
+function measure(){an.getFloatFrequencyData(fdata);var out=[];
+  for(var k=0;k<6;k++){var p=0,r=binRanges[k];for(var i=r[0];i<=r[1];i++){var v=fdata[i];if(v>-180)p+=Math.pow(10,v/10)}
+    out.push(p>0?10*Math.log10(p)-10*Math.log10(octW[k]):-150)}
+  return out}
+async function listDevices(){try{var ds=await navigator.mediaDevices.enumerateDevices();var sel=$('devSel'),c=sel.value;while(sel.options.length>1)sel.remove(1);var k=0;
+  ds.forEach(function(d){if(d.kind==='audioinput'){var o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Input '+(++k));sel.appendChild(o)}});sel.value=c}catch(e){}}
+async function start(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+  $('startBtn').disabled=true;var c={echoCancellation:false,noiseSuppression:false,autoGainControl:false};var dev=$('devSel').value;if(dev)c.deviceId={exact:dev};
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:c})}catch(e){$('startBtn').disabled=false;return}
+  listDevices();ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
+  src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0.5;fdata=new Float32Array(an.frequencyBinCount);src.connect(an);setup();
+  running=true;smooth=[0,0,0,0,0,0];lastT=performance.now();$('startBtn').hidden=true;$('stopBtn').hidden=false;$('startBtn').disabled=false;
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}
+  loop();
+}
+function stop(){running=false;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(function(x){x.stop()});stream=null}if(src){try{src.disconnect()}catch(e){}}$('startBtn').hidden=false;$('stopBtn').hidden=true}
+function loop(){
+  if(!running)return;raf=requestAnimationFrame(loop);
+  var now=performance.now(),dt=Math.min(0.1,(now-lastT)/1000);lastT=now;var a=1-Math.exp(-dt/2);
+  var m=measure();var mx=-999;
+  for(var k=0;k<6;k++){var p=Math.pow(10,m[k]/10);smooth[k]=smooth[k]?smooth[k]+(p-smooth[k])*a:p;cur[k]=10*Math.log10(smooth[k]);if(cur[k]>mx)mx=cur[k]}
+  if(cap.active){for(k=0;k<6;k++)cap.sum[k]+=Math.pow(10,m[k]/10);cap.n++}
+  var total=10*Math.log10(smooth.reduce(function(s,x){return s+x},0));
+  if(total<-85){flagsHtml([['warn',t('noSig'),'']]);for(k=0;k<6;k++)bandEls[k].style.setProperty('--h','0%');return}
+  for(k=0;k<6;k++){var rel=cur[k]-mx;var h=Math.max(0,Math.min(100,(rel+40)/40*100));var el=bandEls[k];el.style.setProperty('--h',h+'%');el.querySelector('.v').textContent=rel.toFixed(0);
+    if(ref){el.classList.add('hasref');var rr=ref.v[k]-ref.max;el.style.setProperty('--r',Math.max(0,Math.min(100,(rr+40)/40*100))+'%');var dv=rel-rr;el.style.setProperty('--bc',Math.abs(dv)<=3?'var(--ok)':Math.abs(dv)<=6?'var(--warn)':'var(--bad)')}
+    else{el.classList.remove('hasref');el.style.removeProperty('--bc')}}
+  if(now-lastFlagT>1000){lastFlagT=now;flags(cur,mx)}
+}
+function flags(v,mx){var out=[];
+  if(ref){var dev=[];for(var k=0;k<6;k++){var d=(v[k]-mx)-(ref.v[k]-ref.max);if(Math.abs(d)>3)dev.push([Math.abs(d)>6?'bad':'warn',NAMES[k]+(d>0?t('refUp'):t('refDown'))+Math.abs(d).toFixed(0)+' dB',hint(k,d)])}
+    if(!dev.length)out.push(['ok',t('refOk')[0],t('refOk')[1]]);else out=dev}
+  else{
+    var S=v[0],L=v[1],LM=v[2],M=v[3],P=v[4],A=v[5];
+    if(LM>L+2)out.push(['warn',t('mud')[0],t('mud')[1]]);
+    if(S>L+1)out.push(['warn',t('boom')[0],t('boom')[1]]);
+    if(L<M-4)out.push(['warn',t('thin')[0],t('thin')[1]]);
+    if(P<M-10)out.push(['bad',t('buried')[0],t('buried')[1]]);
+    if(P>M-2)out.push(['warn',t('harsh')[0],t('harsh')[1]]);
+    if(A<P-12)out.push(['warn',t('dull')[0],t('dull')[1]]);
+    if(!out.length)out.push(['ok',t('okAll')[0],t('okAll')[1]]);
+  }
+  flagsHtml(out)}
+function hint(k,d){var up=d>0;var keys=[['boom','boom'],['thin','boom'],['mud','mud'],['mud','buried'],['harsh','buried'],['dull','dull']];
+  // up: too much of this band -> cut hint; down: too little
+  var map={0:up?'boom':null,1:up?null:'thin',2:up?'mud':null,3:up?'mud':null,4:up?'harsh':'buried',5:up?null:'dull'};var key=map[k];return key?t(key)[1]:''}
+function flagsHtml(list){var h='';list.forEach(function(f){h+='<div class="flag '+f[0]+'"><b></b><span></span></div>'});var el=$('flags');
+  if(el.dataset.sig!==JSON.stringify(list)){el.dataset.sig=JSON.stringify(list);el.innerHTML=h;var ch=el.children;list.forEach(function(f,i){ch[i].querySelector('b').textContent=f[1];ch[i].querySelector('span').textContent=f[2]})}}
+function refUI(){$('refClear').hidden=!ref;$('refNote').textContent=ref?t('refNote')+ref.date:''}
+$('refBtn').onclick=function(){if(!running){alert(t('startFirst'));return}if(cap.active)return;cap={active:true,sum:[0,0,0,0,0,0],n:0};var left=10,cd=$('cdRef');cd.textContent=left;$('refNote').textContent=t('capturing');
+  var iv=setInterval(function(){left--;cd.textContent=left>0?left:'';if(left<=0){clearInterval(iv);cap.active=false;if(!cap.n)return;var v=cap.sum.map(function(s){return 10*Math.log10(s/cap.n)});var d=new Date();
+    ref={v:v,max:Math.max.apply(null,v),date:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};save(KEY,ref);refUI();$('refNote').textContent=t('refDone')+' '+t('refNote')+ref.date}},1000)};
+$('refClear').onclick=function(){ref=null;try{localStorage.removeItem(KEY)}catch(e){}refUI()};
+$('startBtn').onclick=start;$('stopBtn').onclick=stop;
+document.addEventListener('agapaylang',function(){refUI();$('flags').dataset.sig='';lastFlagT=0});
+if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices){listDevices();navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',listDevices)}
+refUI();
+})();
+</script>
+</body>
+</html>

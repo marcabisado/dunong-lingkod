@@ -92,6 +92,13 @@ summary{cursor:pointer;font-weight:600}
 .guide .card{margin-bottom:14px}
 .noise{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .noise input[type=range]{flex:1 1 140px}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:6px}
+.subnav a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.subnav a[aria-current]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.tools a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit}
+.tools a b{display:block;font-size:17px;margin-bottom:4px}.tools a span{color:var(--soft);font-size:14.5px}.tools a:hover{border-color:var(--acd)}
+.glist{margin:0;padding-left:20px}.glist li{margin:4px 0}
 .sr{position:absolute;left:-9999px}
 @media(max-width:480px){.stats b{font-size:18px}}
 </style>
@@ -105,6 +112,7 @@ summary{cursor:pointer;font-weight:600}
   <p data-tl="Gawing loudness meter ang kahit anong phone para malaman kung sobrang lakas o sobrang hina ang service. I-calibrate ito nang isang beses: sa SPL meter, sa isa pang phone, o sa isang Sunday na tama ang tunog.">Turn any phone into a loudness meter so the team knows when the service is too loud or too soft. Calibrate it once: against an SPL meter, against another phone, or against a Sunday that sounded right.</p>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="tl">Tagalog</button><button type="button" data-ag-lang="en">English</button></div>
   <ul class="nosign" aria-label="No sign-up needed"><li data-tl="Walang sign-up">No sign-up</li><li data-tl="Hindi nire-record ang audio">Audio is never recorded</li><li data-tl="Nasa phone mo lang ang calibration">Calibration stays on your phone</li></ul>
+  <nav class="subnav" aria-label="Tunog tools"><a href="/sound/" aria-current="page" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" data-tl="Livestream LUFS">Livestream LUFS</a><a href="/sound/mix/" data-tl="Mix balance">Mix balance</a><a href="/sound/speakers/" data-tl="Sapat ba ang speakers?">Are the speakers enough?</a></nav>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
 </header>
 
@@ -211,6 +219,25 @@ summary{cursor:pointer;font-weight:600}
     </div>
   </section>
 </main>
+
+<section class="guide">
+  <div class="card">
+    <h2 data-tl="Iba pang Tunog tools">More Tunog tools</h2>
+    <div class="tools">
+      <a href="/sound/stream/"><b data-tl="Livestream Loudness Meter (LUFS)">Livestream Loudness Meter (LUFS)</b><span data-tl="Para sa laptop na nagsi-stream: short-term, integrated at true peak, na may target para sa YouTube o Facebook.">For the laptop that streams: short-term, integrated and true peak, with a target for YouTube or Facebook.</span></a>
+      <a href="/sound/mix/"><b data-tl="Mix Balance Analyzer">Mix Balance Analyzer</b><span data-tl="Anim na band at simpleng salita: may mud ba, nakabaon ba ang vocals, sobra ba ang sub. May soundcheck checklist at EQ bawat instrumento.">Six bands in plain words: is there mud, are the vocals buried, is there too much sub. With a soundcheck checklist and EQ per instrument.</span></a>
+      <a href="/sound/speakers/"><b data-tl="Sapat ba ang speakers at monitors?">Are the speakers and monitors enough?</b><span data-tl="Sukat ng hall at specs ng speakers in, verdict out: lakas sa likod, headroom, coverage, at bleed ng monitors.">Hall size and speaker specs in, verdict out: level at the back, headroom, coverage, and monitor bleed.</span></a>
+    </div>
+    <h3 data-tl="Mga gabay">Guides</h3>
+    <ul class="glist">
+      <li><a href="/guides/en/worship-loudness-dba/" data-tl-href="/guides/worship-loudness-dba/" data-tl="Gaano dapat kalakas ang worship service?">How loud should a worship service be?</a></li>
+      <li><a href="/guides/en/calibrate-phone-sound-meter/" data-tl-href="/guides/calibrate-phone-sound-meter/" data-tl="Paano i-calibrate ang phone bilang sound level meter">How to calibrate a phone as a sound level meter</a></li>
+      <li><a href="/guides/en/worship-mix-vocals-instruments/" data-tl-href="/guides/worship-mix-vocals-instruments/" data-tl="Paano i-mix ang worship band para malinaw ang vocals">How to mix a worship band so the vocals are clear</a></li>
+      <li><a href="/guides/en/livestream-loudness-lufs/" data-tl-href="/guides/livestream-loudness-lufs/" data-tl="Bakit sobrang hina (o sobrang lakas) ang livestream namin?">Why is our livestream so soft (or so loud)?</a></li>
+      <li><a href="/guides/en/church-speakers-enough/" data-tl-href="/guides/church-speakers-enough/" data-tl="Sapat ba ang speakers ng church namin?">Are our church speakers enough?</a></li>
+    </ul>
+  </div>
+</section>
 
 <section class="guide">
   <div class="card">

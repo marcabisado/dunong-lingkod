@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!-- Tunog: Speaker and Monitor Calculator · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/sound/speakers/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en" data-ag-doclang>
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are Our Church Speakers Enough? Free Speaker and Monitor Calculator | Tunog · Dunong Agapay</title>
+<meta name="description" content="Type the hall size and the speaker specs and see the loudness at the front and back rows, whether the coverage reaches the side seats, how much headroom you have, and whether the stage monitors are bleeding into the congregation. Free, no sign-up.">
+<link rel="canonical" href="https://agapay.dunong.org/sound/speakers/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Are our church speakers enough? Free calculator">
+<meta property="og:description" content="Hall size plus speaker specs in, loudness at the back row and a plain verdict out. Monitors and stage bleed too. Free, no sign-up.">
+<meta property="og:url" content="https://agapay.dunong.org/sound/speakers/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Tunog: Speaker and Monitor Calculator","url":"https://agapay.dunong.org/sound/speakers/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"A free calculator that estimates the sound level a church PA delivers at the front and back rows, its coverage width and headroom, and stage monitor bleed.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How loud does a church PA need to be?","acceptedAnswer":{"@type":"Answer","text":"A worship set averages about 85 to 90 dBA in the congregation, and music peaks are around 10 dB above the average. So the system should reach about 98 to 100 dB at the back row without clipping, with a few dB of headroom to spare."}},{"@type":"Question","name":"Why is the back row so much softer than the front?","acceptedAnswer":{"@type":"Answer","text":"Sound drops about 6 dB every time the distance from the speaker doubles. If the front row is 3 m from the speakers and the back row is 24 m, the back is about 18 dB softer. Raising the speakers higher, aiming them at the back, or adding delay speakers halfway back evens this out."}},{"@type":"Question","name":"How do I find my speaker's sensitivity and power?","acceptedAnswer":{"@type":"Answer","text":"Look at the spec sheet or the label on the back: sensitivity is given as dB at 1 W / 1 m (typically 93 to 99 dB), and power as program or continuous watts. Powered speakers often list a maximum SPL directly, which you can enter instead."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
+<style>
+/* VOICE: a sound desk at night. One big number the whole team can read from across the hall, and a calm calibration bench under it. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17);--red:light-dark(#a3202c,#f08a8f);
+--ok:#2e9e5b;--warn:#e0a81c;--bad:#d2423a;--soft2:#5f8fd8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:22px;margin:0 0 6px;line-height:1.15}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px}
+a{color:var(--acd)}
+.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;max-width:1100px;margin:0 auto}
+.top p{margin:0;color:var(--soft);flex:1 1 320px}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}.made:hover{color:var(--acd)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}.nosign li::before{content:'\2713';font-weight:800}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+button.pri{background:#3a2e12;color:#fff;border-color:#3a2e12;font-weight:600}
+button.big{font-size:18px;min-height:54px;padding:10px 24px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=number],input[type=text]{font:inherit;font-size:18px;min-height:46px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:10px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--soft);font-size:14.5px}
+.small{font-size:13.5px;color:var(--soft)}
+/* meter */
+.meter{text-align:center;padding:22px 18px 18px;position:relative}
+.meter .big{font-size:clamp(72px,18vw,150px);font-weight:700;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--zc,var(--ink));transition:color .3s}
+.meter .unit{font-size:clamp(16px,3vw,22px);font-weight:600;color:var(--soft);margin-top:2px}
+.meter .zone{font-size:clamp(20px,4vw,28px);font-weight:700;margin:8px 0 2px;color:var(--zc,var(--ink))}
+.meter .sub{color:var(--soft);font-size:15px;min-height:22px}
+.gauge{position:relative;height:18px;border-radius:999px;margin:16px 4px 6px;background:linear-gradient(90deg,var(--bad) 0 var(--g1),var(--warn) var(--g1) var(--g2),var(--ok) var(--g2) var(--g3),var(--warn) var(--g3) var(--g4),var(--bad) var(--g4) 100%);opacity:.9}
+.gauge i{position:absolute;top:-6px;width:6px;height:30px;background:var(--ink);border-radius:3px;left:var(--x,0%);transform:translateX(-50%);box-shadow:0 0 0 2px var(--card);transition:left .12s linear}
+.gauge-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);padding:0 2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 6px}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.warn{border-color:var(--warn);color:light-dark(#8a6400,#f2c94c)}.chip.bad{border-color:var(--bad);color:var(--bad)}
+.chip::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.clip{display:inline-block;margin-bottom:8px;background:var(--bad);color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;font-size:13px;animation:bl .5s steps(2) infinite}
+@keyframes bl{to{opacity:.4}}
+.startbox{padding:10px 0 4px}
+.alert{border-left:4px solid var(--warn);background:light-dark(#fff7df,#3a2f10);padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14.5px}
+.alert.bad{border-color:var(--bad);background:light-dark(#fde9e7,#3a1a18)}
+.alert.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#15301d)}
+/* calibration */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tabs button{min-height:40px;padding:4px 12px;font-size:14px;border-radius:999px}
+.tabs button[aria-selected=true]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+.steps{margin:0 0 10px;padding-left:22px}.steps li{margin:0 0 6px}
+.raw{display:flex;align-items:baseline;justify-content:center;gap:8px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.raw b{font-size:40px;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.raw span{color:var(--soft);font-size:14px}
+.pts{list-style:none;margin:8px 0;padding:0;font-size:14.5px}.pts li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.ref-big{font-size:clamp(56px,16vw,120px);font-weight:700;text-align:center;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.prof{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.prof b{font-size:16px}
+.cd{font-size:48px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.guide{max-width:1100px;margin:0 auto;padding:10px max(4vw,16px) 30px}
+.guide .card{margin-bottom:14px}
+.noise{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.noise input[type=range]{flex:1 1 140px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:480px){.stats b{font-size:18px}}
+
+.subnav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:6px}
+.subnav a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.subnav a[aria-current]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+select{font:inherit;font-size:16px;min-height:46px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px 14px;margin:0 0 14px}
+legend{font-weight:700;padding:0 6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+.verdict{border-radius:14px;padding:16px 18px;margin:0 0 14px;border-left:6px solid var(--vc,var(--line));background:var(--card)}
+.verdict b.t{display:block;font-size:22px;color:var(--vc,var(--ink))}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.kv div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.kv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kv span{font-size:12.5px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;text-align:right}
+.tip{font-size:14.5px;margin:6px 0;padding-left:18px;position:relative}.tip::before{content:'→';position:absolute;left:0;color:var(--acd)}
+</style>
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
+
+<header class="top">
+  <a class="back" href="/sound/">‹ Tunog</a>
+  <h1 data-tl="Sapat ba ang speakers at monitors namin?">Are our speakers and monitors enough?</h1>
+  <p data-tl="I-type ang sukat ng hall at ang specs ng speakers. Makikita ang lakas sa unahan at likod, kung umaabot ang coverage sa gilid, kung may headroom pa, at kung tumatagos ang monitors sa congregation.">Type the hall size and the speaker specs. See the level at the front and back rows, whether the coverage reaches the sides, how much headroom is left, and whether the monitors bleed into the congregation.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="tl">Tagalog</button><button type="button" data-ag-lang="en">English</button></div>
+  <nav class="subnav" aria-label="Tunog tools"><a href="/sound/" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" data-tl="Livestream LUFS">Livestream LUFS</a><a href="/sound/mix/" data-tl="Mix balance">Mix balance</a><a href="/sound/speakers/" aria-current="page" data-tl="Sapat ba ang speakers?">Are the speakers enough?</a></nav>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+
+<main class="wrap">
+  <form class="card" id="f" onsubmit="return false">
+    <fieldset>
+      <legend data-tl="Ang hall">The hall</legend>
+      <div class="grid2">
+        <div><label class="f" for="len" data-tl="Haba: stage hanggang huling upuan (m)">Length: stage to last row (m)</label><input type="number" id="len" min="4" max="80" step="0.5" value="18"></div>
+        <div><label class="f" for="wid" data-tl="Lapad ng hall (m)">Width of the hall (m)</label><input type="number" id="wid" min="3" max="60" step="0.5" value="10"></div>
+        <div><label class="f" for="dfront" data-tl="Speaker hanggang unang upuan (m)">Speaker to first row (m)</label><input type="number" id="dfront" min="1" max="20" step="0.5" value="3"></div>
+        <div><label class="f" for="target" data-tl="Target average sa congregation (dBA)">Target average in the congregation (dBA)</label><input type="number" id="target" min="70" max="100" step="1" value="88"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-tl="Main speakers (FOH)">Main speakers (FOH)</legend>
+      <div class="grid2">
+        <div><label class="f" for="nbox" data-tl="Bilang ng main speakers">Number of main speakers</label><select id="nbox"><option value="1">1</option><option value="2" selected>2 (L/R)</option><option value="4">4</option></select></div>
+        <div><label class="f" for="mode" data-tl="Spec na alam mo">Spec you have</label><select id="mode"><option value="sens" data-tl="Sensitivity + watts">Sensitivity + watts</option><option value="max" data-tl="Max SPL (powered speaker)">Max SPL (powered speaker)</option></select></div>
+        <div id="wSens"><label class="f" for="sens" data-tl="Sensitivity (dB, 1 W / 1 m)">Sensitivity (dB, 1 W / 1 m)</label><input type="number" id="sens" min="80" max="110" step="0.5" value="96"></div>
+        <div id="wWatt"><label class="f" for="watt" data-tl="Power bawat speaker (W, program)">Power per speaker (W, program)</label><input type="number" id="watt" min="10" max="5000" step="10" value="300"></div>
+        <div id="wMax" hidden><label class="f" for="maxspl" data-tl="Max SPL sa spec sheet (dB)">Max SPL on the spec sheet (dB)</label><input type="number" id="maxspl" min="90" max="145" step="1" value="124"></div>
+        <div><label class="f" for="angle" data-tl="Horizontal coverage (°)">Horizontal coverage (°)</label><input type="number" id="angle" min="40" max="180" step="5" value="90"></div>
+        <div><label class="f" for="height" data-tl="Taas ng speaker sa sahig (m)">Speaker height above the floor (m)</label><input type="number" id="height" min="0.5" max="10" step="0.1" value="2.2"></div>
+      </div>
+      <p class="small" data-tl="Nasa likod ng speaker o sa spec sheet ang sensitivity at power. Para sa powered speaker, piliin ang Max SPL. Ang program power ay karaniwang doble ng continuous/RMS.">Sensitivity and power are on the back of the speaker or the spec sheet. For a powered speaker, choose Max SPL. Program power is usually double the continuous/RMS figure.</p>
+    </fieldset>
+    <fieldset>
+      <legend data-tl="Stage monitors (wedges)">Stage monitors (wedges)</legend>
+      <div class="grid2">
+        <div><label class="f" for="msens" data-tl="Sensitivity ng wedge (dB)">Wedge sensitivity (dB)</label><input type="number" id="msens" min="80" max="110" step="0.5" value="95"></div>
+        <div><label class="f" for="mwatt" data-tl="Power bawat wedge (W)">Power per wedge (W)</label><input type="number" id="mwatt" min="10" max="2000" step="10" value="150"></div>
+        <div><label class="f" for="mdist" data-tl="Wedge hanggang tenga ng musikero (m)">Wedge to the musician's ears (m)</label><input type="number" id="mdist" min="0.5" max="5" step="0.1" value="1.2"></div>
+        <div><label class="f" for="mrow" data-tl="Wedge hanggang unang upuan (m)">Wedge to the first row (m)</label><input type="number" id="mrow" min="1" max="20" step="0.5" value="4"></div>
+        <div><label class="f" for="mlevel" data-tl="Gaano kalakas ang monitors (dB sa ilalim ng max)">How hard the monitors are driven (dB below max)</label><input type="number" id="mlevel" min="0" max="30" step="1" value="15"></div>
+        <div><label class="f" for="nmon" data-tl="Bilang ng wedges na nakabukas">Number of wedges in use</label><input type="number" id="nmon" min="0" max="12" step="1" value="4"></div>
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="card" id="res">
+    <div class="verdict" id="vFoh"><b class="t"></b><span></span></div>
+    <div class="kv">
+      <div><b id="kBack"></b><span data-tl="dB peak sa huling upuan">dB peak at the last row</span></div>
+      <div><b id="kFront"></b><span data-tl="dB peak sa unang upuan">dB peak at the first row</span></div>
+      <div><b id="kHead"></b><span data-tl="dB headroom sa likod">dB headroom at the back</span></div>
+      <div><b id="kDiff"></b><span data-tl="dB pagkakaiba unahan–likod">dB difference front–back</span></div>
+      <div><b id="kCov"></b><span data-tl="m lapad ng coverage sa likod">m coverage width at the back</span></div>
+    </div>
+    <div id="tipsFoh"></div>
+    <h3 data-tl="Level sa bawat distansya">Level at each distance</h3>
+    <table><thead><tr><th data-tl="Distansya">Distance</th><th class="n" data-tl="Peak (dB)">Peak (dB)</th><th class="n" data-tl="Average (dBA, tantiya)">Average (dBA, est.)</th></tr></thead><tbody id="tbl"></tbody></table>
+    <div class="verdict" id="vMon" style="margin-top:18px"><b class="t"></b><span></span></div>
+    <div class="kv">
+      <div><b id="kMus"></b><span data-tl="dB sa tenga ng musikero">dB at the musician's ears</span></div>
+      <div><b id="kBleed"></b><span data-tl="dB bleed sa unang upuan">dB bleed at the first row</span></div>
+      <div><b id="kFohFront"></b><span data-tl="dB average ng FOH sa unang upuan">dB FOH average at the first row</span></div>
+    </div>
+    <div id="tipsMon"></div>
+    <details style="margin-top:14px"><summary data-tl="Paano kinukwenta">How it is calculated</summary>
+      <p class="small" data-tl="Max SPL sa 1 m = sensitivity + 10·log10(watts). Bawat pagdoble ng distansya, bawas 6 dB (20·log10 ng distansya). Dalawang speaker na magkapatong ang coverage ay nagdadagdag ng hanggang 3 dB; apat ay 6 dB. Ang peak na kailangan = target average + 10 dB para sa peaks ng musika. Ang headroom = peak na kaya ng system sa likod − peak na kailangan. Ang coverage sa likod = 2 × distansya × tan(angle/2), dagdag ang pagitan ng L at R boxes (mga 0.6 ng lapad). Tantiya ito: ang room reflections ay nagdadagdag ng 2–3 dB sa malalayong upuan, at ang tao ay sumisipsip ng tunog. Ang monitors: parehong formula, at ang bleed ay ang level ng lahat ng wedges sa unang upuan.">Max SPL at 1 m = sensitivity + 10·log10(watts). Each doubling of distance loses 6 dB (20·log10 of distance). Two speakers with overlapping coverage add up to 3 dB; four add 6 dB. Peak needed = target average + 10 dB for music peaks. Headroom = peak the system can deliver at the back − peak needed. Coverage at the back = 2 × distance × tan(angle/2), plus the spacing between the L and R boxes (about 0.6 of the width). It is an estimate: room reflections add 2–3 dB at the far seats, and people absorb sound. Monitors use the same formula, and bleed is the level of all wedges at the first row.</p>
+    </details>
+  </section>
+</main>
+
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb" data-tl="May mali o suggestion? &lt;a href=&quot;https://dunong.org/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2Fspeakers%2F&quot;&gt;Sabihin sa amin ›&lt;/a&gt;">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2Fspeakers%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
+<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+
+<script src="/assets/agapay-lang.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='tunog-spk';
+var T={en:{
+  ok:['Enough, with headroom','The system reaches the target at the back row with room to spare. If it still sounds weak, the problem is aiming or the mix, not power.'],
+  tight:['Just enough','It reaches the target at the back, but with little headroom. Loud songs will clip or the operator will hold it back. A second pair, more efficient boxes, or delay speakers halfway back would help.'],
+  short:['Not enough for this hall','The back row cannot get the target level without clipping. Options: more or louder speakers, raising and aiming them at the back row, or delay speakers halfway back. Or lower the target: a smaller hall may be fine at 85 dBA.'],
+  diffBig:'Front-to-back difference is more than 8 dB: the front rows get blasted so the back can hear. Raise the speakers higher and aim them at the back row, or add delay speakers halfway back.',
+  covNarrow:'Coverage at the back is narrower than the hall: the side seats are out of the pattern. Spread the speakers apart, turn them slightly outward, or use boxes with a wider horizontal pattern.',
+  covOk:'Coverage at the back is wider than the hall: side seats are covered.',
+  low:'Speakers are below 2 m: the first rows block the sound for everyone behind. Raise them above head height.',
+  monOk:['Monitors are fine','Stage bleed stays well below the FOH level at the first row.'],
+  monWarn:['Monitors are loud on stage','Stage bleed at the first row is within 6 dB of the FOH level. The front rows hear the wedges more than the mix, and the operator has to push FOH to cover it.'],
+  monBad:['Monitors are louder than FOH at the front','The first rows hear the stage, not the mix. Lower the wedges, aim them at ears not the hall, use fewer wedges, or move to in-ear monitors (IEM).'],
+  monTips:'Wedges at 100 dB or more at the musician\'s ears cause fatigue and feedback; most musicians are fine at 92–98 dB. If a singer keeps asking for more, cut 250 Hz and 2.5 kHz in the wedge instead of raising the level.',
+  none:'No wedges in use.'},
+ tl:{
+  ok:['Sapat, may headroom','Umaabot ang system sa target sa huling upuan at may natitira pa. Kung mahina pa rin ang dating, ang problema ay ang aim o ang mix, hindi ang power.'],
+  tight:['Sakto lang','Umaabot sa target sa likod, pero kaunti ang headroom. Magki-clip sa malalakas na kanta o pipigilan ng operator. Makakatulong ang pangalawang pares, mas efficient na boxes, o delay speakers sa gitna ng hall.'],
+  short:['Kulang para sa hall na ito','Hindi maaabot ng huling upuan ang target nang hindi nagki-clip. Options: dagdag o mas malakas na speakers, itaas at i-aim sa huling upuan, o delay speakers sa gitna. O ibaba ang target: ayos na ang 85 dBA sa mas maliit na hall.'],
+  diffBig:'Higit 8 dB ang pagkakaiba ng unahan at likod: binobomba ang unahan para marinig sa likod. Itaas ang speakers at i-aim sa huling upuan, o magdagdag ng delay speakers sa gitna.',
+  covNarrow:'Mas makitid ang coverage sa likod kaysa sa hall: nasa labas ng pattern ang mga upuan sa gilid. Ilayo ang speakers sa isa\'t isa, ibaling nang kaunti palabas, o gumamit ng boxes na mas malapad ang horizontal pattern.',
+  covOk:'Mas malapad ang coverage sa likod kaysa sa hall: sakop ang mga upuan sa gilid.',
+  low:'Mas mababa sa 2 m ang speakers: hinaharangan ng unang hanay ang tunog para sa lahat ng nasa likod. Itaas sa ibabaw ng ulo.',
+  monOk:['Ayos ang monitors','Malayo sa FOH level ang bleed ng stage sa unang upuan.'],
+  monWarn:['Malakas ang monitors sa stage','Nasa loob ng 6 dB ng FOH level ang bleed sa unang upuan. Mas naririnig ng unahan ang wedges kaysa sa mix, at kailangang itulak ng operator ang FOH para matakpan ito.'],
+  monBad:['Mas malakas ang monitors kaysa FOH sa unahan','Stage ang naririnig ng unang hanay, hindi ang mix. Hinaan ang wedges, i-aim sa tenga hindi sa hall, bawasan ang wedges, o lumipat sa in-ear monitors (IEM).'],
+  monTips:'Ang wedges na 100 dB o higit sa tenga ng musikero ay nakakapagod at nagdudulot ng feedback; ayos ang karamihan sa 92–98 dB. Kung laging humihingi ng dagdag ang singer, cut sa 250 Hz at 2.5 kHz sa wedge sa halip na lakasan.',
+  none:'Walang wedges na nakabukas.'}};
+function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var ids=['len','wid','dfront','target','nbox','mode','sens','watt','maxspl','angle','height','msens','mwatt','mdist','mrow','mlevel','nmon'];
+var saved=load(KEY,null);if(saved)ids.forEach(function(i){if(saved[i]!=null)$(i).value=saved[i]});
+function v(id){return parseFloat($(id).value)||0}
+function calc(){
+  var st={};ids.forEach(function(i){st[i]=$(i).value});save(KEY,st);
+  var mode=$('mode').value;$('wSens').hidden=$('wWatt').hidden=mode!=='sens';$('wMax').hidden=mode!=='max';
+  var len=v('len'),wid=v('wid'),df=Math.max(1,v('dfront')),tgt=v('target'),n=+$('nbox').value,ang=v('angle'),h=v('height');
+  var max1=mode==='sens'?v('sens')+10*Math.log10(Math.max(1,v('watt'))):v('maxspl');
+  var sum=n>=4?6:n>=2?3:0; // 2 boxes +3 dB in the overlap, 4 boxes +6 dB
+  var dback=Math.max(df,len),slant=function(d){return Math.sqrt(d*d+Math.max(0,h-1.2)*Math.max(0,h-1.2))};
+  var spl=function(d){return max1+sum-20*Math.log10(slant(d))};
+  var pkNeed=tgt+10,back=spl(dback),front=spl(df),head=back-pkNeed,diff=front-back;
+  var cov=2*dback*Math.tan(ang/2*Math.PI/180)+(n>=2?0.6*wid:0); // L/R boxes about 0.6 of the width apart
+  $('kBack').textContent=back.toFixed(0);$('kFront').textContent=front.toFixed(0);$('kHead').textContent=(head>=0?'+':'')+head.toFixed(0);$('kDiff').textContent=diff.toFixed(0);$('kCov').textContent=cov.toFixed(0);
+  var vf=$('vFoh'),k=head>=6?'ok':head>=0?'tight':'short';vf.style.setProperty('--vc',k==='ok'?'var(--ok)':k==='tight'?'var(--warn)':'var(--bad)');vf.querySelector('.t').textContent=t(k)[0];vf.querySelector('span').textContent=t(k)[1];
+  var tips=[];if(diff>8)tips.push(t('diffBig'));tips.push(cov<wid?t('covNarrow'):t('covOk'));if(h<2)tips.push(t('low'));
+  $('tipsFoh').innerHTML=tips.map(function(x){return '<p class="tip"></p>'}).join('');Array.prototype.forEach.call($('tipsFoh').children,function(el,i){el.textContent=tips[i]});
+  var rows='',ds=[df,2,4,8,12,16,24,32,48].filter(function(d,i,a){return d<=Math.max(dback*1.2,df)&&a.indexOf(d)===i}).sort(function(a,b){return a-b});
+  if(ds.indexOf(dback)<0)ds.push(dback);ds.sort(function(a,b){return a-b});
+  $('tbl').innerHTML=ds.map(function(d){return '<tr><td>'+d+' m'+(d===df?' ·':'')+(d===dback?' ·':'')+'</td><td class="n">'+spl(d).toFixed(0)+'</td><td class="n">'+(spl(d)-10).toFixed(0)+'</td></tr>'}).join('');
+  // monitors
+  var nm=Math.max(0,Math.round(v('nmon'))),mmax=v('msens')+10*Math.log10(Math.max(1,v('mwatt')))-v('mlevel');
+  var mus=mmax-20*Math.log10(Math.max(0.5,v('mdist')));
+  var bleed=nm?mmax-20*Math.log10(Math.max(1,v('mrow')))+10*Math.log10(nm):-Infinity;
+  var fohFrontAvg=front-10;
+  $('kMus').textContent=nm?mus.toFixed(0):'--';$('kBleed').textContent=nm?bleed.toFixed(0):'--';$('kFohFront').textContent=fohFrontAvg.toFixed(0);
+  var vm=$('vMon'),mk;if(!nm){mk=null}else{var m=fohFrontAvg-bleed;mk=m>=6?'monOk':m>=0?'monWarn':'monBad'}
+  if(mk){vm.style.setProperty('--vc',mk==='monOk'?'var(--ok)':mk==='monWarn'?'var(--warn)':'var(--bad)');vm.querySelector('.t').textContent=t(mk)[0];vm.querySelector('span').textContent=t(mk)[1]}
+  else{vm.style.setProperty('--vc','var(--line)');vm.querySelector('.t').textContent='';vm.querySelector('span').textContent=t('none')}
+  $('tipsMon').innerHTML='<p class="tip"></p>';$('tipsMon').firstChild.textContent=t('monTips');
+}
+ids.forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+document.addEventListener('agapaylang',calc);
+calc();
+})();
+</script>
+</body>
+</html>

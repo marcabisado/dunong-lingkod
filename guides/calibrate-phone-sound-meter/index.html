@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- Made by Dunong (https://dunong.org). Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paano i-calibrate ang phone bilang sound level meter: SPL meter, isa pang phone, o walang meter</title>
+<meta name="description" content="Hakbang-hakbang na pag-calibrate ng phone para sa Tunog meter: sa murang SPL meter, sa isa pang naka-calibrate na phone, o sa relative reference na walang meter. Kasama kung aling SPL meter ang bibilhin at bakit magkaiba ang bawat phone.">
+<link rel="canonical" href="https://agapay.dunong.org/guides/calibrate-phone-sound-meter/"><link rel="alternate" hreflang="fil" href="https://agapay.dunong.org/guides/calibrate-phone-sound-meter/"><link rel="alternate" hreflang="en" href="https://agapay.dunong.org/guides/en/calibrate-phone-sound-meter/"><link rel="alternate" hreflang="x-default" href="https://agapay.dunong.org/guides/calibrate-phone-sound-meter/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Paano i-calibrate ang phone bilang sound level meter para sa church"><meta property="og:description" content="Hakbang-hakbang na pag-calibrate ng phone para sa Tunog meter: sa murang SPL meter, sa isa pang naka-calibrate na phone, o sa relative reference na walang meter. Kasama kung aling SPL meter ang bibilhin at bakit magkaiba ang bawat phone."><meta property="og:url" content="https://agapay.dunong.org/guides/calibrate-phone-sound-meter/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Paano i-calibrate ang phone bilang sound level meter para sa church", "description": "Hakbang-hakbang na pag-calibrate ng phone para sa Tunog meter: sa murang SPL meter, sa isa pang naka-calibrate na phone, o sa relative reference na walang meter. Kasama kung aling SPL meter ang bibilhin at bakit magkaiba ang bawat phone.", "url": "https://agapay.dunong.org/guides/calibrate-phone-sound-meter/", "inLanguage": "fil", "author": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}, "publisher": {"@type": "Organization", "name": "Dunong Agapay", "url": "https://agapay.dunong.org"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Aling SPL meter ang bibilhin?", "acceptedAnswer": {"@type": "Answer", "text": "Kahit anong basic na digital sound level meter na may A weighting at Slow response, mga ₱500–1,500 online. Hindi kailangan ng Class 1 o Class 2 na mamahalin; ang target ay pare-pareho at makatwirang numbers, hindi laboratory accuracy."}}, {"@type": "Question", "name": "Gaano katumpak pagkatapos i-calibrate?", "acceptedAnswer": {"@type": "Answer", "text": "Karaniwang nasa 1–2 dB sa normal na worship level, basta nasa parehong lugar at direksyon ang phone. Hindi maaasahan ang readings sa itaas ng 100 dB dahil nagki-clip ang mic."}}, {"@type": "Question", "name": "Bakit nagbabago ang reading kapag hawak ko ang phone?", "acceptedAnswer": {"@type": "Answer", "text": "Ang kamay at katawan ay humaharang at nagre-reflect ng tunog, at ang paggalaw ay gumagawa ng ingay sa mic. Ilagay sa stand o sa upuan at huwag hawakan habang sumusukat."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap"></noscript>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--mat:light-dark(#e3c786,#4a3b17);--acd:light-dark(#8a6516,#ecd59f);--red:light-dark(#a3202c,#f08a8f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acd)}
+.hero{background:var(--mat);padding:20px max(5vw,16px) clamp(36px,5vw,64px);position:relative}
+.hero .nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:clamp(20px,4vw,40px)}
+.hero .nav a{color:#2b2414;font-weight:600;text-decoration:none}.hero .nav a.made{font-weight:400;font-size:13px;opacity:.75}
+.hero small{font-weight:600;font-size:15px;color:#2b2414;opacity:.8}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;margin:6px 0 12px;font-weight:700;color:#2b2414;text-wrap:balance;max-width:20em}
+.hero p{margin:0;max-width:38em;color:#2b2414;font-size:18px}
+@media(prefers-color-scheme:dark){.hero .nav a,.hero small,.hero h1,.hero p{color:#f4eee0}}
+:root[data-theme=dark] .hero *{color:#f4eee0}
+main{padding:clamp(28px,4vw,48px) max(5vw,16px) 56px}
+.art{max-width:740px;margin:0 auto}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;margin:0 0 28px}
+.toc b{width:100%}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:40px 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 4px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:1.3em}li{margin:4px 0}
+.note{color:var(--soft);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:34px 0;padding:20px 22px;border-radius:16px;background:var(--mat);color:#2b2414}
+.cta p{margin:0;flex:1 1 260px;color:#2b2414;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#2b2414;color:#fbf3dc;font-weight:600;text-decoration:none}
+.chk{list-style:none;padding:0}.chk li{position:relative;padding-left:34px;margin:8px 0}.chk li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border:2px solid var(--acd);border-radius:5px}
+.ex{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin:12px 0}
+.ex .lb{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.ex p{margin:0 0 4px;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.5}
+.vs{border-left:4px solid var(--mat);padding:4px 0 4px 14px;margin:12px 0;font-style:italic}
+.vs cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:2px}
+.go{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;max-width:1000px;margin:0 auto}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit}
+.card h2{font-size:22px;margin:0 0 6px}.card p{margin:0;color:var(--soft);font-size:16px}.card span{display:inline-block;margin-top:12px;font-weight:600;color:var(--acd)}
+footer.lfoot a{color:var(--acd)}
+@media print{.hero .nav,.cta,.dfam,.lfoot{display:none!important}}
+.hero .lsw{font-size:14px;color:#2b2414}.hero .lsw b{font-weight:700}.hero .lsw a{font-weight:600}@media(prefers-color-scheme:dark){.hero .lsw{color:#f4eee0}}
+</style>
+<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('agapay-lang',a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}})</script><!--/lan-->
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
+<header class="hero">
+ <div class="nav"><a href="/guides/">‹ Mga gabay</a><span class="lsw"><b>Tagalog</b> · <a href="/guides/en/calibrate-phone-sound-meter/" hreflang="en" lang="en">English</a> · <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></span></div>
+ <small>Gabay · Tunog: sound para sa worship team</small>
+ <h1>Paano i-calibrate ang phone bilang sound level meter</h1>
+ <p>Magkaiba ang mic ng bawat phone, kaya ang hindi naka-calibrate na phone ay pwedeng mali ng 5–10 dB. Isang beses lang itong ayusin. Tatlong paraan, mula pinakatumpak hanggang walang gastos.</p>
+</header>
+<main>
+<article class="art">
+
+<nav class="toc" aria-label="Laman"><b>Laman ng gabay</b><a href="#bakit">Bakit kailangan</a><a href="#meter">Paraan 1: SPL meter</a><a href="#phone">Paraan 2: isa pang phone</a><a href="#ref">Paraan 3: walang meter</a><a href="#tips">Tips para tumpak</a><a href="#faq">FAQ</a></nav>
+
+<h2 id="bakit">1. Bakit kailangan i-calibrate</h2>
+<p>Ang phone ay hindi ginawa bilang sound meter. Tatlong bagay ang nagpapaiba ng reading:</p>
+<ul>
+<li><b>Sensitivity ng mic.</b> Ang isang phone ay nagbibigay ng mas malakas na signal kaysa sa isa pa sa parehong tunog. Ito ang inaayos ng calibration: isang <b>offset</b> (halimbawa +106.3 dB) na idinadagdag sa raw reading.</li>
+<li><b>Auto gain control.</b> Hinihinaan ng phone ang mic kapag lumakas ang tunog, para sa video at tawag. Hinihiling ng Tunog sa browser na i-off ito at sinasabi kung hindi sumunod ang phone.</li>
+<li><b>Clipping.</b> Nagsa-saturate ang mic ng phone sa paligid ng 100–110 dB. Sa itaas nito, hindi na tumataas ang reading. Ipinapakita ng meter ang CLIPPING kapag nangyari ito.</li>
+</ul>
+<p>Kaya <b>bawat phone ay may sariling calibration</b>, naka-save sa browser ng phone na iyon lang. Kapag nagpalit ng phone o ng case, ulitin.</p>
+<h2 id="meter">2. Paraan 1: sa SPL meter (pinakatumpak)</h2>
+<p>Ang basic na handheld SPL meter ay nasa <b>₱500–1,500</b> sa Shopee o Lazada (hanapin ang “sound level meter” o “decibel meter”; ang mga may A/C weighting at Fast/Slow switch ay sapat na). Isa lang bawat church, at pwedeng hiramin ng ibang church.</p>
+<ol>
+<li>I-set ang meter sa <b>A weighting</b> at <b>Slow</b> response. Kung may range switch, ilagay sa 80–130 o Auto.</li>
+<li>Buksan ang <a href="/sound/">Tunog</a> sa phone, pindutin ang Start, at pumunta sa <b>I-calibrate ang phone na ito › 1 · SPL meter</b>.</li>
+<li>Patugtugin ang <b>pink noise</b> sa PA (may button sa page; patugtugin mula sa laptop na nakakabit sa mixer) o kahit isang kanta, sa normal na lakas ng worship. Mas maganda ang pink noise dahil pare-pareho ang lakas, walang mahina at malakas na bahagi.</li>
+<li>Tumayo sa <b>gitna ng hall</b>. Hawakan nang magkatabi ang phone at ang meter sa taas ng tenga, mic ng phone nakaharap sa stage, walang nakatakip.</li>
+<li>Pindutin ang <b>Capture 5 s</b>. Habang nagbibilang, basahin ang meter. I-type ang nabasa (halimbawa 88.5) at <b>I-save ang point</b>.</li>
+<li>Ulitin sa mas malakas o mas mahinang level para sa <b>pangalawang point</b>. Kung higit 3 dB ang pagkakaiba ng dalawang offset, may mali: tingnan ang setting ng meter, o baka nagki-clip ang phone sa malakas na level.</li>
+<li>Pindutin ang <b>I-save ang calibration</b>. Ipapakita na ng meter ang tunay na dBA.</li>
+</ol>
+<h2 id="phone">3. Paraan 2: sa isa pang phone na naka-calibrate</h2>
+<p>Kapag may isa nang “golden phone” na naka-calibrate sa meter, pwedeng i-match dito ang ibang phone ng team nang hindi na hinihiram ang meter.</p>
+<ol>
+<li>Sa golden phone: Start, tapos <b>2 · Isa pang phone › Ipakita ang reference number (5 s)</b>.</li>
+<li>Sa bagong phone: Start, tapos <b>2 · Isa pang phone › Capture 5 s</b>.</li>
+<li>Hawakan nang magkatabi ang dalawa habang may tumutugtog, at <b>sabay na pindutin</b> ang dalawang button. Isang tao ang magbilang: “isa, dalawa, pindot.”</li>
+<li>I-type sa bagong phone ang malaking number na ipinakita ng golden phone, i-save ang point, at i-save ang calibration.</li>
+</ol>
+<p>Bawat pag-match ay nagdadagdag ng kaunting error, kaya huwag mag-match mula sa phone na na-match lang din. Golden phone lagi ang pinagmumulan.</p>
+<h2 id="ref">4. Paraan 3: walang meter (relative reference)</h2>
+<p>Kung walang meter, hindi masasabi ng phone ang tunay na dBA, pero <b>kaya nitong sabihin kung mas malakas o mas mahina ang ngayon kaysa sa isang Sunday na tama ang tunog</b>. Para sa karamihan ng team, ito na ang kalahati ng solusyon.</p>
+<ol>
+<li>Sa isang Sunday na sang-ayon ang pastor, ang team, at ang congregation na tama ang lakas, ilagay ang phone sa <b>pirming lugar</b> (parehong upuan o stand, parehong direksyon).</li>
+<li>Habang kumakanta ang lahat sa isang kanta na nasa normal na lakas, pindutin ang <b>3 · Walang meter › I-save bilang reference (30 s)</b>.</li>
+<li>Sa susunod na Sunday, parehong lugar, parehong phone. Ipapakita ng meter ang “+3 dB” o “−2 dB” kumpara sa reference. Berde sa loob ng ±3 dB.</li>
+</ol>
+<p>Kapag nagkaroon ng meter sa ibang araw, i-calibrate sa Paraan 1; mananatili ang reference at magiging tunay na dBA ang numbers.</p>
+<h2 id="tips">5. Tips para tumpak</h2>
+<ul>
+<li>I-calibrate sa lakas na malapit sa tunay na worship level (85–95 dBA), hindi sa tahimik na hall.</li>
+<li>Huwag i-calibrate habang nagsasalita ang tao sa tabi mo o may air-con na humahangin sa mic.</li>
+<li>Iwasan ang case na tumatakip sa mic hole. Kung may case, i-calibrate na may case, at laging gamitin na may case.</li>
+<li>Sa iPhone, mas hindi pare-pareho ang pag-off ng auto gain, kaya i-calibrate ang bawat iPhone nang hiwalay at i-check ang chip na “Auto gain” sa meter.</li>
+<li>Mag-recalibrate tuwing 3–6 buwan, o kapag kakaiba na ang readings.</li>
+</ul>
+<div class="cta"><p>Handa na ang meter. I-calibrate ngayon, at isang beses lang.</p><a class="btn" href="/sound/">Buksan ang Tunog meter ›</a></div>
+<h2 id="faq">Mga madalas itanong</h2><h3>Aling SPL meter ang bibilhin?</h3><p>Kahit anong basic na digital sound level meter na may A weighting at Slow response, mga ₱500–1,500 online. Hindi kailangan ng Class 1 o Class 2 na mamahalin; ang target ay pare-pareho at makatwirang numbers, hindi laboratory accuracy.</p><h3>Gaano katumpak pagkatapos i-calibrate?</h3><p>Karaniwang nasa 1–2 dB sa normal na worship level, basta nasa parehong lugar at direksyon ang phone. Hindi maaasahan ang readings sa itaas ng 100 dB dahil nagki-clip ang mic.</p><h3>Bakit nagbabago ang reading kapag hawak ko ang phone?</h3><p>Ang kamay at katawan ay humaharang at nagre-reflect ng tunog, at ang paggalaw ay gumagawa ng ingay sa mic. Ilagay sa stand o sa upuan at huwag hawakan habang sumusukat.</p>
+
+</article>
+</main>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb">May mali o suggestion? <a href="https://dunong.org/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fguides%2Fcalibrate-phone-sound-meter%2F">Sabihin sa amin ›</a></p></div></nav><!-- /dunong-family -->
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!-- Tunog: Livestream Loudness Meter (LUFS) · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/sound/stream/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en" data-ag-doclang>
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Livestream Loudness Meter (LUFS) for Church Services | Tunog · Dunong Agapay</title>
+<meta name="description" content="Measure your church livestream in LUFS and true peak, the way YouTube and Facebook do. Short-term, integrated and peak readings with a target band. Free, no sign-up, runs in the browser.">
+<link rel="canonical" href="https://agapay.dunong.org/sound/stream/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Tunog: free livestream loudness meter (LUFS) for church services">
+<meta property="og:description" content="Is the livestream too soft or too loud? Measure it in LUFS and true peak with a target band. Free, no sign-up.">
+<meta property="og:url" content="https://agapay.dunong.org/sound/stream/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Tunog: Livestream Loudness Meter","url":"https://agapay.dunong.org/sound/stream/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"A free LUFS and true-peak loudness meter for church livestreams, following ITU-R BS.1770 with gating.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What loudness should a church livestream be?","acceptedAnswer":{"@type":"Answer","text":"Aim for an integrated loudness around -14 LUFS for YouTube and about -16 LUFS for Facebook, with true peaks no higher than -1 dBTP. If the stream is much softer, viewers turn their phones up and hear noise; if it is louder, the platform turns it down and it sounds squashed."}},{"@type":"Question","name":"How do I get the stream audio into this meter?","acceptedAnswer":{"@type":"Answer","text":"Pick the same input the streaming software uses: the audio interface or USB mixer channel in the input list. If you stream from OBS, you can also route OBS monitor output to a virtual cable or loopback device and select that here."}},{"@type":"Question","name":"Why is the livestream a different level from the hall?","acceptedAnswer":{"@type":"Answer","text":"The hall level comes from speakers, the congregation and the room. The stream only gets what is in the mixer's stream mix, so the two must be balanced separately. Use the phone meter for the hall and this LUFS meter for the stream."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
+<style>
+/* VOICE: a sound desk at night. One big number the whole team can read from across the hall, and a calm calibration bench under it. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17);--red:light-dark(#a3202c,#f08a8f);
+--ok:#2e9e5b;--warn:#e0a81c;--bad:#d2423a;--soft2:#5f8fd8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:22px;margin:0 0 6px;line-height:1.15}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px}
+a{color:var(--acd)}
+.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;max-width:1100px;margin:0 auto}
+.top p{margin:0;color:var(--soft);flex:1 1 320px}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}.made:hover{color:var(--acd)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}.nosign li::before{content:'\2713';font-weight:800}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+button.pri{background:#3a2e12;color:#fff;border-color:#3a2e12;font-weight:600}
+button.big{font-size:18px;min-height:54px;padding:10px 24px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=number],input[type=text]{font:inherit;font-size:18px;min-height:46px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:10px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--soft);font-size:14.5px}
+.small{font-size:13.5px;color:var(--soft)}
+/* meter */
+.meter{text-align:center;padding:22px 18px 18px;position:relative}
+.meter .big{font-size:clamp(72px,18vw,150px);font-weight:700;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--zc,var(--ink));transition:color .3s}
+.meter .unit{font-size:clamp(16px,3vw,22px);font-weight:600;color:var(--soft);margin-top:2px}
+.meter .zone{font-size:clamp(20px,4vw,28px);font-weight:700;margin:8px 0 2px;color:var(--zc,var(--ink))}
+.meter .sub{color:var(--soft);font-size:15px;min-height:22px}
+.gauge{position:relative;height:18px;border-radius:999px;margin:16px 4px 6px;background:linear-gradient(90deg,var(--bad) 0 var(--g1),var(--warn) var(--g1) var(--g2),var(--ok) var(--g2) var(--g3),var(--warn) var(--g3) var(--g4),var(--bad) var(--g4) 100%);opacity:.9}
+.gauge i{position:absolute;top:-6px;width:6px;height:30px;background:var(--ink);border-radius:3px;left:var(--x,0%);transform:translateX(-50%);box-shadow:0 0 0 2px var(--card);transition:left .12s linear}
+.gauge-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);padding:0 2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 6px}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.warn{border-color:var(--warn);color:light-dark(#8a6400,#f2c94c)}.chip.bad{border-color:var(--bad);color:var(--bad)}
+.chip::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.clip{display:inline-block;margin-bottom:8px;background:var(--bad);color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;font-size:13px;animation:bl .5s steps(2) infinite}
+@keyframes bl{to{opacity:.4}}
+.startbox{padding:10px 0 4px}
+.alert{border-left:4px solid var(--warn);background:light-dark(#fff7df,#3a2f10);padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14.5px}
+.alert.bad{border-color:var(--bad);background:light-dark(#fde9e7,#3a1a18)}
+.alert.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#15301d)}
+/* calibration */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tabs button{min-height:40px;padding:4px 12px;font-size:14px;border-radius:999px}
+.tabs button[aria-selected=true]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+.steps{margin:0 0 10px;padding-left:22px}.steps li{margin:0 0 6px}
+.raw{display:flex;align-items:baseline;justify-content:center;gap:8px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.raw b{font-size:40px;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.raw span{color:var(--soft);font-size:14px}
+.pts{list-style:none;margin:8px 0;padding:0;font-size:14.5px}.pts li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.ref-big{font-size:clamp(56px,16vw,120px);font-weight:700;text-align:center;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.prof{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.prof b{font-size:16px}
+.cd{font-size:48px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.guide{max-width:1100px;margin:0 auto;padding:10px max(4vw,16px) 30px}
+.guide .card{margin-bottom:14px}
+.noise{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.noise input[type=range]{flex:1 1 140px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:480px){.stats b{font-size:18px}}
+
+.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+select{font:inherit;font-size:16px;min-height:46px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.lufs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.lufs div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 6px}
+.lufs b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.lufs span{font-size:12.5px;color:var(--soft)}
+.tp{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:10px;font-weight:600}
+.tp b{font-size:26px;font-variant-numeric:tabular-nums}
+.tp.over{color:var(--bad)}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:6px}
+.subnav a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.subnav a[aria-current]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+.elapsed{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
+
+<header class="top">
+  <a class="back" href="/sound/">‹ Tunog</a>
+  <h1 data-tl="Livestream Loudness Meter (LUFS)">Livestream Loudness Meter (LUFS)</h1>
+  <p data-tl="Sukatin ang livestream mix sa LUFS at true peak, ang sukat na ginagamit ng YouTube at Facebook. Ibang level ang hall at ang stream, kaya hiwalay silang binabantayan.">Measure the livestream mix in LUFS and true peak, the units YouTube and Facebook use. The hall and the stream are different levels, so they are watched separately.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="tl">Tagalog</button><button type="button" data-ag-lang="en">English</button></div>
+  <nav class="subnav" aria-label="Tunog tools"><a href="/sound/" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" aria-current="page" data-tl="Livestream LUFS">Livestream LUFS</a><a href="/sound/mix/" data-tl="Mix balance">Mix balance</a><a href="/sound/speakers/" data-tl="Sapat ba ang speakers?">Are the speakers enough?</a></nav>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+
+<main class="wrap">
+  <section class="card meter" id="meterCard">
+    <div class="big" id="bigNum">--</div>
+    <div class="unit" data-tl="LUFS · short-term (3 s)">LUFS · short-term (3 s)</div>
+    <div class="zone" id="zoneTxt">&nbsp;</div>
+    <div class="sub" id="subTxt" data-tl="Piliin ang input ng stream audio at pindutin ang Start.">Choose the stream audio input and press Start.</div>
+    <div class="startbox">
+      <select id="devSel" aria-label="Audio input" style="max-width:420px;margin:0 auto 10px"><option value="" data-tl="Default input">Default input</option></select>
+      <button class="pri big" id="startBtn" type="button" data-tl="▶ Start meter">▶ Start meter</button> <button id="stopBtn" type="button" hidden data-tl="■ Stop">■ Stop</button>
+    </div>
+    <div class="gauge" id="gauge" style="--g1:20%;--g2:35%;--g3:65%;--g4:80%"><i id="needle" style="--x:0%"></i></div>
+    <div class="gauge-l"><span id="gl0">-30</span><span id="gl1">-22</span><span id="gl2">-14</span><span id="gl3">-6</span><span id="gl4">0</span></div>
+    <div class="lufs">
+      <div><b id="stInt">--</b><span data-tl="integrated (buong session)">integrated (whole session)</span></div>
+      <div><b id="stMom">--</b><span data-tl="momentary (400 ms)">momentary (400 ms)</span></div>
+      <div><b id="stTime" class="elapsed">0:00</b><span data-tl="oras mula Start">time since Start</span></div>
+    </div>
+    <div class="tp" id="tpBox"><span data-tl="True peak max:">True peak max:</span> <b id="stTp">--</b> dBTP <button type="button" id="tpReset" style="min-height:32px;padding:2px 10px;font-size:13px" data-tl="i-reset">reset</button></div>
+    <div class="chips">
+      <span class="chip" id="chipSig" data-tl="Walang signal">No signal</span>
+      <span class="chip" id="chipCh" hidden></span>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button type="button" id="resetBtn" data-tl="I-reset ang integrated">Reset integrated</button></div>
+    <details style="text-align:left;margin-top:14px"><summary data-tl="Target at settings">Target and settings</summary>
+      <label class="f" for="preset" data-tl="Platform">Platform</label>
+      <select id="preset">
+        <option value="-14" data-tl="YouTube (−14 LUFS)">YouTube (−14 LUFS)</option>
+        <option value="-16" data-tl="Facebook Live (−16 LUFS)">Facebook Live (−16 LUFS)</option>
+        <option value="-23" data-tl="Broadcast / TV (−23 LUFS)">Broadcast / TV (−23 LUFS)</option>
+        <option value="custom" data-tl="Custom">Custom</option>
+      </select>
+      <div class="row" style="margin-top:8px">
+        <div style="flex:1 1 120px"><label class="f" for="tgt" data-tl="Target (LUFS)">Target (LUFS)</label><input type="number" id="tgt" step="0.5" min="-40" max="0" value="-14"></div>
+        <div style="flex:1 1 120px"><label class="f" for="tol" data-tl="Berde kung ± (LU)">Green within ± (LU)</label><input type="number" id="tol" step="0.5" min="0.5" max="6" value="2"></div>
+        <div style="flex:1 1 120px"><label class="f" for="tpMax" data-tl="Peak ceiling (dBTP)">Peak ceiling (dBTP)</label><input type="number" id="tpMax" step="0.5" min="-9" max="0" value="-1"></div>
+      </div>
+      <p class="small" style="margin-top:8px" data-tl="Ang short-term (3 s) ang binabantayan habang live. Ang integrated ang average ng buong session na may gating ayon sa ITU-R BS.1770 (hindi binibilang ang katahimikan). Ang dilaw na zone ay doble ng berde.">Watch the short-term (3 s) while live. Integrated is the gated average of the whole session per ITU-R BS.1770 (silence is not counted). The yellow zone is twice the green.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2 data-tl="Paano ipasok ang stream audio">How to feed the stream audio in</h2>
+    <ol class="steps">
+      <li data-tl="Buksan ang page na ito sa laptop na nagsi-stream (o sa laptop na nakakabit sa mixer).">Open this page on the laptop that streams (or the laptop connected to the mixer).</li>
+      <li data-tl="Sa <b>input list</b> sa itaas, piliin ang audio interface o USB mixer na ginagamit din ng OBS / streaming app. Kung walang lumalabas, pindutin muna ang Start para humingi ng permission, tapos piliin.">In the <b>input list</b> above, pick the audio interface or USB mixer that OBS / the streaming app also uses. If nothing shows, press Start once to grant permission, then pick.</li>
+      <li data-tl="Kung ang stream mix ay nasa loob ng OBS (may filters at music), i-route ang OBS monitor output sa isang virtual cable o loopback device at piliin iyon dito.">If the stream mix lives inside OBS (with filters and music), route the OBS monitor output to a virtual cable or loopback device and pick that here.</li>
+      <li data-tl="I-set ang platform sa Target at settings. Bantayan ang short-term habang live at ang integrated pagkatapos ng service.">Set the platform under Target and settings. Watch the short-term while live and the integrated after the service.</li>
+    </ol>
+    <h3 data-tl="Ano ang ibig sabihin ng numbers">What the numbers mean</h3>
+    <ul>
+      <li data-tl="<b>Short-term</b>: average ng huling 3 segundo. Ito ang babantayan ng operator.">
+        <b>Short-term</b>: the average of the last 3 seconds. This is what the operator watches.</li>
+      <li data-tl="<b>Integrated</b>: average ng buong session. Ito ang titingnan ng YouTube o Facebook para i-normalize ang volume. Kung mas mababa sa target, lalakasan ng viewers ang phone nila at maririnig ang noise; kung mas mataas, hihinaan ng platform at magiging squashed.">
+        <b>Integrated</b>: the average of the whole session. This is what YouTube or Facebook look at to normalize the volume. Below target, viewers turn their phones up and hear noise; above it, the platform turns it down and it sounds squashed.</li>
+      <li data-tl="<b>True peak</b>: ang pinakamataas na peak kasama ang nasa pagitan ng samples. Panatilihing mas mababa sa −1 dBTP para hindi mag-distort pagkatapos i-encode.">
+        <b>True peak</b>: the highest peak including what lies between samples. Keep it under −1 dBTP so it does not distort after encoding.</li>
+    </ul>
+    <div class="alert" data-tl="<b>Walang signal?</b> Hindi makikita ng browser ang audio na dumadaan sa OBS maliban kung may loopback. Ang pinakasimple: piliin ang parehong interface na pinagkukunan ng OBS, bago ang OBS filters."><b>No signal?</b> The browser cannot see audio passing through OBS unless there is a loopback. Simplest: pick the same interface OBS takes its audio from, before OBS filters.</div>
+    <p class="small" data-tl="Walang nire-record at walang ipinapadala. Ang sukat ay ginagawa sa laptop mismo. Gumagana ang meter kahit nasa ibang tab ka; ang numbers lang ang hindi nag-a-update hangga't hindi ka bumabalik.">Nothing is recorded or sent anywhere. The measurement happens on the laptop itself. The meter keeps measuring even when you switch tabs; only the numbers pause updating until you come back.</p>
+  </section>
+</main>
+
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb" data-tl="May mali o suggestion? &lt;a href=&quot;https://dunong.org/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2Fstream%2F&quot;&gt;Sabihin sa amin ›&lt;/a&gt;">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2Fstream%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
+<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+
+<script src="/assets/agapay-lang.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='tunog-stream';
+var T={en:{soft:'Too soft',bitsoft:'A bit soft',ok:'On target',bitloud:'A bit loud',loud:'Too loud',nosig:'No signal',sig:'Signal OK',mono:'Mono input',stereo:'Stereo input',
+  noMic:'Input not available. Allow the microphone / audio input in the browser and reload.',noSupport:'This browser cannot read audio inputs. Try Chrome or Edge.',tpOver:'Peak over the ceiling: lower the master'},
+  tl:{soft:'Sobrang hina',bitsoft:'Medyo mahina',ok:'Nasa target',bitloud:'Medyo malakas',loud:'Sobrang lakas',nosig:'Walang signal',sig:'May signal',mono:'Mono input',stereo:'Stereo input',
+  noMic:'Hindi available ang input. Payagan ang microphone / audio input sa browser at i-reload.',noSupport:'Hindi kayang basahin ng browser na ito ang audio input. Subukan ang Chrome o Edge.',tpOver:'Lampas sa ceiling ang peak: hinaan ang master'}};
+function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var set=load(KEY,{preset:'-14',tgt:-14,tol:2,tp:-1});
+var ctx,stream,src,node,running=false,raf=0,t0=0;
+var blocks=[];      // energy per 100 ms block: sum over channels of mean square
+var winE=[];        // energy of each 400 ms window (every 100 ms)
+var tpMax=-Infinity,lastInt=-Infinity,lastIntCalc=0,chCount=1;
+
+/* ---------- K-weighting coefficients (BS.1770-4) for any sample rate ---------- */
+function kCoefs(fs){
+  // stage 1: high shelf  f0=1681.97, G=+3.9998 dB, Q=0.70717
+  var f0=1681.974450955533,G=3.999843853973347,Q=0.7071752369554196;
+  var K=Math.tan(Math.PI*f0/fs),Vh=Math.pow(10,G/20),Vb=Math.pow(Vh,0.4996667741545416);
+  var a0=1+K/Q+K*K;
+  var s1={b:[(Vh+Vb*K/Q+K*K)/a0,2*(K*K-Vh)/a0,(Vh-Vb*K/Q+K*K)/a0],a:[1,2*(K*K-1)/a0,(1-K/Q+K*K)/a0]};
+  // stage 2: high pass f0=38.135, Q=0.50033
+  f0=38.13547087602444;Q=0.5003270373238773;K=Math.tan(Math.PI*f0/fs);
+  var d=1+K/Q+K*K;
+  var s2={b:[1,-2,1],a:[1,2*(K*K-1)/d,(1-K/Q+K*K)/d]};
+  return [s1,s2];
+}
+/* true-peak 4x FIR (BS.1770-4 Annex 2), 12 taps per phase */
+var TP=[[0.0017089843750,0.0109863281250,-0.0196533203125,0.0332031250000,-0.0594482421875,0.1373291015625,0.9721679687500,-0.1022949218750,0.0476074218750,-0.0266113281250,0.0148925781250,-0.0083007812500],
+[-0.0291748046875,0.0292968750000,-0.0517578125000,0.0891113281250,-0.1665039062500,0.4650878906250,0.7797851562500,-0.2003173828125,0.1015625000000,-0.0582275390625,0.0330810546875,-0.0189208984375],
+[-0.0189208984375,0.0330810546875,-0.0582275390625,0.1015625000000,-0.2003173828125,0.7797851562500,0.4650878906250,-0.1665039062500,0.0891113281250,-0.0517578125000,0.0292968750000,-0.0291748046875],
+[-0.0083007812500,0.0148925781250,-0.0266113281250,0.0476074218750,-0.1022949218750,0.9721679687500,0.1373291015625,-0.0594482421875,0.0332031250000,-0.0196533203125,0.0109863281250,0.0017089843750]];
+
+var WORKLET=`
+class P extends AudioWorkletProcessor{
+  constructor(o){super();var d=o.processorOptions;this.c=d.coefs;this.tp=d.tp;this.N=Math.round(sampleRate/10);this.n=0;this.acc=[];this.st=[];this.hist=[];this.pk=0}
+  process(inputs){var inp=inputs[0];if(!inp||!inp.length)return true;var ch=inp.length;
+    while(this.acc.length<ch){this.acc.push(0);this.st.push([[0,0,0,0],[0,0,0,0]]);this.hist.push(new Float32Array(12))}
+    var L=inp[0].length;
+    for(var c=0;c<ch;c++){var x=inp[c],s=this.st[c],h=this.hist[c],C=this.c;
+      for(var i=0;i<L;i++){var v=x[i];
+        // true peak: shift history, evaluate 4 phases
+        for(var k=11;k>0;k--)h[k]=h[k-1];h[0]=v;
+        for(var p=0;p<4;p++){var y=0,f=this.tp[p];for(k=0;k<12;k++)y+=f[k]*h[k];if(y<0)y=-y;if(y>this.pk)this.pk=y}
+        // K-weighting: 2 biquads (direct form I)
+        for(var j=0;j<2;j++){var b=C[j].b,a=C[j].a,z=s[j];var w=b[0]*v+b[1]*z[0]+b[2]*z[1]-a[1]*z[2]-a[2]*z[3];z[1]=z[0];z[0]=v;z[3]=z[2];z[2]=w;v=w}
+        this.acc[c]+=v*v}}
+    this.n+=L;
+    if(this.n>=this.N){var e=0;for(c=0;c<ch;c++){e+=this.acc[c]/this.n;this.acc[c]=0}
+      this.port.postMessage({e:e,pk:this.pk,ch:ch});this.n=0;this.pk=0}
+    return true}}
+registerProcessor('tunog-lufs',P);`;
+
+function lufs(e){return e>0?-0.691+10*Math.log10(e):-Infinity}
+function onBlock(m){
+  blocks.push(m.e);if(blocks.length>30)blocks.shift();chCount=m.ch;
+  if(m.pk>0){var tp=20*Math.log10(m.pk);if(tp>tpMax)tpMax=tp}
+  if(blocks.length>=4){var w=(blocks[blocks.length-1]+blocks[blocks.length-2]+blocks[blocks.length-3]+blocks[blocks.length-4])/4;winE.push(w)}
+}
+function integrated(){
+  if(!winE.length)return -Infinity;
+  var abs=[],s=0;for(var i=0;i<winE.length;i++){var l=lufs(winE[i]);if(l>-70){abs.push(winE[i]);s+=winE[i]}}
+  if(!abs.length)return -Infinity;
+  var thr=lufs(s/abs.length)-10,s2=0,n=0;for(i=0;i<abs.length;i++){if(lufs(abs[i])>thr){s2+=abs[i];n++}}
+  return n?lufs(s2/n):-Infinity;
+}
+function mean(arr,n){if(arr.length<n)return -Infinity;var s=0;for(var i=arr.length-n;i<arr.length;i++)s+=arr[i];return lufs(s/n)}
+
+async function listDevices(){
+  try{var ds=await navigator.mediaDevices.enumerateDevices();var sel=$('devSel'),cur=sel.value;
+    while(sel.options.length>1)sel.remove(1);var k=0;
+    ds.forEach(function(d){if(d.kind==='audioinput'){var o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Input '+(++k));sel.appendChild(o)}});
+    sel.value=cur}catch(e){}
+}
+async function start(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.AudioWorkletNode){setSub(t('noSupport'),true,'noSupport');return}
+  $('startBtn').disabled=true;
+  var c={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:2};
+  var dev=$('devSel').value;if(dev)c.deviceId={exact:dev};
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:c})}
+  catch(e){$('startBtn').disabled=false;setSub(t('noMic'),true,'noMic');return}
+  listDevices();
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
+  if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
+  if(!ctx._tunog){var url=URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'}));await ctx.audioWorklet.addModule(url);ctx._tunog=true}
+  src=ctx.createMediaStreamSource(stream);
+  node=new AudioWorkletNode(ctx,'tunog-lufs',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],processorOptions:{coefs:kCoefs(ctx.sampleRate),tp:TP}});
+  var g=ctx.createGain();g.gain.value=0;src.connect(node);node.connect(g);g.connect(ctx.destination);
+  node.port.onmessage=function(ev){onBlock(ev.data)};
+  running=true;blocks=[];winE=[];tpMax=-Infinity;t0=Date.now();
+  $('startBtn').hidden=true;$('stopBtn').hidden=false;$('startBtn').disabled=false;setSub('');
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}
+  loop();
+}
+function stop(){
+  running=false;cancelAnimationFrame(raf);
+  if(stream){stream.getTracks().forEach(function(x){x.stop()});stream=null}
+  if(src){try{src.disconnect()}catch(e){}}if(node){try{node.disconnect()}catch(e){}}
+  $('startBtn').hidden=false;$('stopBtn').hidden=true;
+}
+function setSub(msg,bad,key){var s=$('subTxt');s.textContent=msg;s.style.color=bad?'var(--red)':'';s.dataset.k=key||''}
+function fmt(v){return isFinite(v)?v.toFixed(1):'--'}
+function loop(){
+  if(!running)return;raf=requestAnimationFrame(loop);
+  var st=mean(blocks,30),mom=mean(blocks,4);
+  var now=Date.now();if(now-lastIntCalc>1000){lastInt=integrated();lastIntCalc=now}
+  $('bigNum').textContent=fmt(st);$('stMom').textContent=fmt(mom);$('stInt').textContent=fmt(lastInt);$('stTp').textContent=fmt(tpMax);
+  var sec=Math.floor((now-t0)/1000);$('stTime').textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2);
+  var sig=$('chipSig');if(mom>-60){sig.className='chip ok';sig.textContent=t('sig')}else{sig.className='chip warn';sig.textContent=t('nosig')}
+  var cc=$('chipCh');cc.hidden=false;cc.className='chip';cc.textContent=chCount>1?t('stereo'):t('mono');
+  var tpb=$('tpBox');tpb.classList.toggle('over',tpMax>set.tp);
+  zone(st);
+}
+function zone(v){var z=$('zoneTxt'),card=$('meterCard'),k,c,d=v-set.tgt,tol=set.tol;
+  if(!isFinite(v)){z.innerHTML='&nbsp;';card.style.removeProperty('--zc');$('needle').style.setProperty('--x','0%');return}
+  if(d<-2*tol){k='soft';c='var(--bad)'}else if(d<-tol){k='bitsoft';c='var(--warn)'}else if(d<=tol){k='ok';c='var(--ok)'}else if(d<=2*tol){k='bitloud';c='var(--warn)'}else{k='loud';c='var(--bad)'}
+  z.textContent=t(k)+(tpMax>set.tp?' · '+t('tpOver'):'');card.style.setProperty('--zc',tpMax>set.tp?'var(--bad)':c);
+  var lo=set.tgt-16,hi=set.tgt+14;$('needle').style.setProperty('--x',Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))+'%');
+}
+function gaugeLayout(){var lo=set.tgt-16,hi=set.tgt+14,sp=hi-lo,g=$('gauge');function pc(v){return ((v-lo)/sp*100).toFixed(1)+'%'}
+  g.style.setProperty('--g1',pc(set.tgt-2*set.tol));g.style.setProperty('--g2',pc(set.tgt-set.tol));g.style.setProperty('--g3',pc(set.tgt+set.tol));g.style.setProperty('--g4',pc(set.tgt+2*set.tol));
+  for(var i=0;i<5;i++)$('gl'+i).textContent=Math.round(lo+sp*i/4)}
+function applySet(){$('preset').value=set.preset;$('tgt').value=set.tgt;$('tol').value=set.tol;$('tpMax').value=set.tp;gaugeLayout()}
+$('preset').onchange=function(){set.preset=this.value;if(this.value!=='custom')set.tgt=+this.value;save(KEY,set);applySet()};
+$('tgt').onchange=function(){set.tgt=+this.value;set.preset='custom';save(KEY,set);applySet()};
+$('tol').onchange=function(){set.tol=Math.max(0.5,+this.value);save(KEY,set);applySet()};
+$('tpMax').onchange=function(){set.tp=+this.value;save(KEY,set)};
+$('startBtn').onclick=start;$('stopBtn').onclick=stop;
+$('resetBtn').onclick=function(){winE=[];lastInt=-Infinity;lastIntCalc=0;t0=Date.now();tpMax=-Infinity};
+$('tpReset').onclick=function(){tpMax=-Infinity};
+document.addEventListener('agapaylang',function(){var s=$('subTxt');if(running)s.textContent='';else if(s.dataset.k)s.textContent=t(s.dataset.k)});
+if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices){listDevices();navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',listDevices)}
+applySet();
+})();
+</script>
+</body>
+</html>
