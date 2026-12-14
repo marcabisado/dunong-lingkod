@@ -237,7 +237,7 @@ var T={en:{
   refUp:' is louder than the reference by ',refDown:' is softer than the reference by ',
   refOk:['Matches the reference','All six bands are within 3 dB of the reference Sunday.'],
   refNote:'Reference saved on ',startFirst:'Start the analyzer first.',capturing:'Keep the band playing…',refDone:'Reference saved.',
-  solo:'Solo 10 s',remove:'remove',today:'today',refd:'ref',noSolo:'not yet',soloRefDone:'Solo reference saved: ',soloNeed:'Solo at least one instrument first.',mostly:'Mostly: ',soloClearQ:'Clear all solo data on this phone?',dflt:['Kick','Snare','Overheads','Bass','Keys','Acoustic guitar','Electric guitar','Lead vocal','BGVs']},
+  solo:'Solo 10 s',remove:'remove',today:'today',refd:'ref',noSolo:'not yet',soloRefDone:'Solo reference saved: ',soloNeed:'Solo at least one instrument first.',mostly:'Mostly: ',soloClearQ:'Clear all solo data on this phone?',dflt:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads']},
  tl:{
   noSig:'Naghihintay ng tunog…',
   mud:['Mud sa low-mids (150–400 Hz)','Cut ng 2–4 dB sa paligid ng 250 Hz sa keys, acoustic guitar at BGVs, at high-pass ang lahat maliban sa kick at bass.'],
@@ -250,7 +250,7 @@ var T={en:{
   refUp:' ay mas malakas kaysa reference ng ',refDown:' ay mas mahina kaysa reference ng ',
   refOk:['Tugma sa reference','Lahat ng anim na band ay nasa loob ng 3 dB ng reference Sunday.'],
   refNote:'Na-save ang reference noong ',startFirst:'I-start muna ang analyzer.',capturing:'Patuloy na patugtugin ang banda…',refDone:'Na-save ang reference.',
-  solo:'Solo 10 s',remove:'alisin',today:'ngayon',refd:'ref',noSolo:'wala pa',soloRefDone:'Na-save ang solo reference: ',soloNeed:'I-solo muna kahit isang instrumento.',mostly:'Pinakamalamang: ',soloClearQ:'Burahin ang lahat ng solo data sa phone na ito?',dflt:['Kick','Snare','Overheads','Bass','Keys','Acoustic guitar','Electric guitar','Lead vocal','BGVs']}};
+  solo:'Solo 10 s',remove:'alisin',today:'ngayon',refd:'ref',noSolo:'wala pa',soloRefDone:'Na-save ang solo reference: ',soloNeed:'I-solo muna kahit isang instrumento.',mostly:'Pinakamalamang: ',soloClearQ:'Burahin ang lahat ng solo data sa phone na ito?',dflt:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads']}};
 function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -320,6 +320,7 @@ function refUI(){$('refClear').hidden=!ref;$('refNote').textContent=ref?t('refNo
 /* ---------- solo check ---------- */
 var SKEY='tunog-mixsolo';
 var solo=load(SKEY,null)||{names:null,today:{},ref:{},refDate:''};
+var OLDD=['Kick','Snare','Overheads','Bass','Keys','Acoustic guitar','Electric guitar','Lead vocal','BGVs'];var OLDS=['Kick','Bass','Keys','Acoustic guitar','Electric guitar','Lead vocal','BGVs'];if(solo.names&&(JSON.stringify(solo.names)===JSON.stringify(OLDD)||JSON.stringify(solo.names)===JSON.stringify(OLDS)))solo.names=null;
 if(!solo.names)solo.names=T.en.dflt.slice();
 function soloSave(){save(SKEY,solo)}
 function totalDb(bands){var s=0;for(var k=0;k<6;k++)s+=Math.pow(10,bands[k]/10)*Math.log2(BANDS[k][1]/BANDS[k][0]);return 10*Math.log10(s)}
