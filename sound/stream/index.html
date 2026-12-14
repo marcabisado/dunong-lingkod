@@ -144,7 +144,9 @@ select{font:inherit;font-size:16px;min-height:46px;padding:6px 12px;border-radiu
       <span class="chip" id="chipSig" data-tl="Walang signal">No signal</span>
       <span class="chip" id="chipCh" hidden></span>
     </div>
-    <div class="row" style="justify-content:center;margin-top:12px"><button type="button" id="resetBtn" data-tl="I-reset ang integrated">Reset integrated</button></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button type="button" id="resetBtn" data-tl="I-reset ang integrated">Reset integrated</button><button type="button" id="logBtn" data-tl="📒 I-save sa Sunday log">📒 Save to Sunday log</button><button type="button" id="bkBtn" data-tl="⬇ Backup ng log">⬇ Backup the log</button></div>
+    <p class="small" id="logSt" style="text-align:center"></p>
+    <p class="small" style="text-align:center" data-tl="Pagkatapos ng service: I-save sa Sunday log. Para pagsamahin sa log ng hall phone, i-Backup dito at i-Restore sa hall phone (idinadagdag ang log, hindi pinapalitan).">After the service: Save to Sunday log. To combine it with the hall phone's log, Backup here and Restore on the hall phone (the log is added, not replaced).</p>
     <details style="text-align:left;margin-top:14px"><summary data-tl="Target at settings">Target and settings</summary>
       <label class="f" for="preset" data-tl="Platform">Platform</label>
       <select id="preset">
@@ -194,8 +196,10 @@ select{font:inherit;font-size:16px;min-height:46px;padding:6px 12px;border-radiu
 var $=function(id){return document.getElementById(id)};
 var KEY='tunog-stream';
 var T={en:{soft:'Too soft',bitsoft:'A bit soft',ok:'On target',bitloud:'A bit loud',loud:'Too loud',nosig:'No signal',sig:'Signal OK',mono:'Mono input',stereo:'Stereo input',
+  logSaved:'Saved to the Sunday log: {l} LUFS, true peak {p} dBTP.',logNone:'Nothing to save yet: let it run during the service first.',
   noMic:'Input not available. Allow the microphone / audio input in the browser and reload.',noSupport:'This browser cannot read audio inputs. Try Chrome or Edge.',tpOver:'Peak over the ceiling: lower the master'},
   tl:{soft:'Sobrang hina',bitsoft:'Medyo mahina',ok:'Nasa target',bitloud:'Medyo malakas',loud:'Sobrang lakas',nosig:'Walang signal',sig:'May signal',mono:'Mono input',stereo:'Stereo input',
+  logSaved:'Na-save sa Sunday log: {l} LUFS, true peak {p} dBTP.',logNone:'Wala pang ise-save: patakbuhin muna habang service.',
   noMic:'Hindi available ang input. Payagan ang microphone / audio input sa browser at i-reload.',noSupport:'Hindi kayang basahin ng browser na ito ang audio input. Subukan ang Chrome o Edge.',tpOver:'Lampas sa ceiling ang peak: hinaan ang master'}};
 function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -319,6 +323,10 @@ $('preset').onchange=function(){set.preset=this.value;if(this.value!=='custom')s
 $('tgt').onchange=function(){set.tgt=+this.value;set.preset='custom';save(KEY,set);applySet()};
 $('tol').onchange=function(){set.tol=Math.max(0.5,+this.value);save(KEY,set);applySet()};
 $('tpMax').onchange=function(){set.tp=+this.value;save(KEY,set)};
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+$('logBtn').onclick=function(){if(!isFinite(lastInt)){$('logSt').textContent=t('logNone');return}var log=load('tunog-log',[]),id=today()+'|stream',row={id:id,type:'stream',date:today(),lufs:+lastInt.toFixed(1),tp:isFinite(tpMax)?+tpMax.toFixed(1):null,target:set.tgt,min:Math.round((Date.now()-t0)/60000)};
+  var f=false;for(var i=0;i<log.length;i++)if(log[i].id===id){log[i]=row;f=true}if(!f)log.push(row);save('tunog-log',log);$('logSt').textContent=t('logSaved').replace('{l}',row.lufs).replace('{p}',row.tp)};
+$('bkBtn').onclick=function(){var o={tunog:1,date:today(),'tunog-log':load('tunog-log',[]),'tunog-stream':set};var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='tunog-stream-log-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()};
 $('startBtn').onclick=start;$('stopBtn').onclick=stop;
 $('resetBtn').onclick=function(){winE=[];lastInt=-Infinity;lastIntCalc=0;t0=Date.now();tpMax=-Infinity};
 $('tpReset').onclick=function(){tpMax=-Infinity};

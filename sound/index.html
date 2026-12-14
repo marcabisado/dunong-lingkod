@@ -143,6 +143,33 @@ body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
 .more a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
 .more a b{display:block}.more a span{color:var(--soft);font-size:13.5px}
 .more a:hover{border-color:var(--acd)}
+/* hall phone mode */
+.hallmode{position:fixed;inset:0;z-index:60;background:#0d0b07;color:#f4eee0;display:flex;flex-direction:column;padding:14px 16px;border:10px solid var(--hz,#3d3422);transition:border-color .3s}
+.hallmode.alerting{animation:hmFlash .5s steps(2) 6}
+@keyframes hmFlash{50%{background:var(--hz,#a3202c)}}
+.hm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.hm-top span{opacity:.75}
+.hm-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px}
+.hm-num{font-size:min(36vw,30vh,240px);font-weight:700;line-height:.95;color:var(--hz,#f4eee0);font-variant-numeric:tabular-nums}
+.hm-zone{font-size:clamp(24px,7vw,46px);font-weight:700;color:var(--hz,#f4eee0);min-height:1.2em}
+.hm-unit{font-size:14px;opacity:.7}
+.hallmode .bar{width:100%;max-width:560px;--card:#0d0b07}
+.hallmode .bar i{background:#f4eee0}
+.hm-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;font-size:14.5px}
+.hm-foot label{display:inline-flex;gap:6px;align-items:center;min-height:36px}
+.hm-foot input{width:20px;height:20px}
+.hallmode button{background:#2b2414;color:#f4eee0;border-color:#4a3b17}
+.hallmode button.pri{background:#e3c786;color:#2b2414;border-color:#e3c786}
+.hm-note{font-size:12.5px;opacity:.65;text-align:center;flex-basis:100%}
+/* log */
+.lrows{display:grid;gap:8px}.lrow{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}.lrow .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.lrow .h b{font-size:15.5px}.lrow .h span{color:var(--soft);font-size:13.5px}.lrow .m{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-variant-numeric:tabular-nums}.lrow .o{margin-top:4px;font-size:13.5px;color:light-dark(#8a6400,#f2c94c)}
+.logt{width:100%;border-collapse:collapse;font-size:14px}
+.logt th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--soft);text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.logt td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.logt .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gbar{display:inline-block;width:56px;height:8px;border-radius:4px;background:var(--bad);overflow:hidden;vertical-align:middle;margin-right:4px}
+.gbar i{display:block;height:100%;background:var(--ok)}
+#diagPre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all}
 </style>
 </head>
 <body>
@@ -165,7 +192,7 @@ body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
       <span class="pill" id="pillRef" data-tl="Wala pang na-remember na Sunday">No remembered Sunday yet</span>
     </div>
     <div class="row" id="teamRow" hidden style="flex-basis:100%"><label for="teamSel" style="font-weight:600;font-size:14.5px" data-tl="Sinong team ang tumutugtog ngayon?">Which team is playing today?</label><select id="teamSel" style="flex:1 1 180px;font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></select></div>
-    <button type="button" id="storyBtn" data-tl="▶ Subukan ang kuwento (walang banda)">▶ Try the story (no band needed)</button>
+    <div class="row"><button type="button" id="hallBtn" data-tl="📱 Hall phone mode">📱 Hall phone mode</button><button type="button" id="storyBtn" data-tl="▶ Subukan ang kuwento (walang banda)">▶ Try the story (no band needed)</button></div>
   </section>
   <p class="small" id="micNote" style="margin:-4px 2px 0" data-tl="Ilagay ang phone sa gitna ng hall, sa upuan o stand, mic nakaharap sa stage. Isang Makinig lang para sa lahat ng hakbang.">Put the phone in the middle of the hall, on a seat or a stand, mic facing the stage. One Listen covers every step.</p>
 
@@ -221,6 +248,14 @@ body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
     <div class="st" id="remSt"></div>
   </section>
 
+  <section class="card" id="logCard">
+    <h2 data-tl="📒 Log ng mga Sunday <small style='display:block;font-size:13px;font-weight:500;color:var(--soft)'>Session log: average sa hall, oras sa berde, pinakamalakas, mga lumihis sa soundcheck, stream LUFS</small>">📒 Sunday log <small style="display:block;font-size:13px;font-weight:500;color:var(--soft)">Session log: hall average, time in green, loudest, what was off at soundcheck, stream LUFS</small></h2>
+    <p class="muted" data-tl="Kusang naitatala habang nakikinig ang phone (isang row bawat araw bawat team). Ganito makikita kung pare-pareho ang tunog buwan-buwan.">Recorded by itself while the phone listens (one row per day per team). This is how you see whether the sound stays the same month to month.</p>
+    <div id="logBody" class="lrows"></div>
+    <p class="small" id="logEmpty" data-tl="Wala pang laman. Pindutin ang Makinig tuwing service at kusang mapupuno ito.">Empty so far. Press Listen during the service and it fills itself.</p>
+    <div class="row" style="margin-top:10px"><button type="button" id="logCsv" data-tl="⬇ I-download (CSV para sa Sheets/Excel)">⬇ Download (CSV for Sheets/Excel)</button><button type="button" id="logClear" data-tl="Burahin ang log">Clear log</button></div>
+  </section>
+
   <section class="card">
     <h2 data-tl="Setup at iba pa">Setup and more</h2>
     <div class="row" style="margin-bottom:12px"><button type="button" id="bkBtn" data-tl="⬇ Backup (i-download ang lahat ng na-remember)">⬇ Backup (download everything remembered)</button><button type="button" id="rsBtn" data-tl="⬆ Restore mula sa backup">⬆ Restore from backup</button><input type="file" id="rsFile" accept="application/json,.json" hidden></div>
@@ -233,8 +268,31 @@ body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
       <a href="/guides/en/tunog-complete-guide/" data-tl-href="/guides/tunog-complete-guide/"><b data-tl="Kumpletong Gabay">Complete Guide</b><span data-tl="Para sa bagong sound operator: bawat hakbang, may screenshots">For a new sound operator: every step, with screenshots</span></a>
       <a href="/guides/en/worship-loudness-dba/" data-tl-href="/guides/worship-loudness-dba/"><b data-tl="Iba pang gabay">More guides</b><span data-tl="Lakas, calibration, mix, livestream, speakers">Loudness, calibration, mix, livestream, speakers</span></a>
     </div>
+    <details id="diag" style="margin-top:14px"><summary data-tl="🔧 Diagnostics (para sa field test)">🔧 Diagnostics (for the field test)</summary>
+      <p class="small" data-tl="Para sa pag-tune ng app sa inyong hall. I-type ang label (hal. “pink noise, meter 85.0”) at pindutin ang I-save ang snapshot. Kasama ang lahat ng snapshot sa Backup file.">For tuning the app to your hall. Type a label (e.g. “pink noise, meter 85.0”) and press Save snapshot. All snapshots are included in the Backup file.</p>
+      <pre id="diagPre"></pre>
+      <div class="row"><input type="text" id="diagLabel" placeholder="pink noise, meter 85.0" style="flex:1 1 180px;font-size:15px;min-height:40px"><button type="button" class="pri" id="diagSave" data-tl="I-save ang snapshot">Save snapshot</button></div>
+      <p class="small" id="diagSt"></p>
+    </details>
   </section>
 </main>
+
+<div class="hallmode" id="hallMode" hidden role="dialog" aria-label="Hall phone mode">
+  <div class="hm-top"><span id="hmTeam"></span><button type="button" id="hmExit" data-tl="✕ Lumabas">✕ Exit</button></div>
+  <div class="hm-mid">
+    <div class="hm-num" id="hmNum">--</div>
+    <div class="hm-zone" id="hmZone" aria-live="polite"></div>
+    <div class="hm-unit" id="hmUnit"></div>
+    <div class="bar" id="hmBar"><i id="hmNeedle" style="--x:0%"></i></div>
+  </div>
+  <div class="hm-foot">
+    <button type="button" class="pri big" id="hmListen" data-tl="▶ Makinig">▶ Listen</button>
+    <label><input type="checkbox" id="alVib"> <span data-tl="Mag-vibrate kapag pula">Vibrate when red</span></label>
+    <label><input type="checkbox" id="alVoice"> <span data-tl="Boses (may earphones)">Voice (with earphones)</span></label>
+    <label><input type="checkbox" id="alSoft"> <span data-tl="Pati kapag sobrang hina">Also when too soft</span></label>
+    <span class="hm-note" id="hmNote" data-tl="Mag-a-alert kapag pula nang 20 segundo, hindi hihigit sa isang beses bawat minuto. Patuloy na naitatala ang log.">Alerts when red for 20 seconds, at most once a minute. The log keeps recording.</span>
+  </div>
+</div>
 
 <div class="story" id="story" hidden><div class="box">
   <div class="who" id="stWho"></div>
@@ -276,7 +334,9 @@ var T={en:{
   hOk:'Just right',hBitSoft:'A bit soft',hSoft:'Too soft',hBitLoud:'A bit loud',hLoud:'Too loud: turn the master down',
   hAbs:'dBA · target {a}–{b}',hRel:'dB vs remembered Sunday',hEst:'dBA, estimate (not calibrated) · target {a}–{b}',
   noMic:'The microphone was not allowed. In the browser settings, allow the microphone for agapay.dunong.org, then reload the page.',noMic2:'No microphone found. Check that nothing else is using the mic, then try again.',noSupport:'This browser cannot use the microphone. Try Chrome or Safari.',
-  badBackup:'That file is not a Tunog backup.',teamNone:'(no team chosen)',defName:'Sunday {date}',teamQ:'Forget “{n}” on this phone?',
+  badBackup:'That file is not a Tunog backup.',teamNone:'(no team chosen)',rsQ:'Replace the teams, calibration and settings on this phone with the ones in the backup? (The log is always added, never replaced.)',
+  vLoud:'Too loud. Turn the master down.',vSoft:'Too soft. Turn the master up.',noVib:'This phone cannot vibrate from a web page (iPhone). Use the voice alert with earphones.',
+  logQ:'Clear the whole Sunday log on this phone?',logRel:'vs ref',logMin:'min',saved:'Saved: ',copied:' (also copied)',defName:'Sunday {date}',teamQ:'Forget “{n}” on this phone?',
   remNeed:'Press Listen first, then press Remember while the band plays.',remRun:'Listening… keep the band playing.',remDone:'Remembered: {date}. Every reading now compares with this Sunday.',remQ:'Forget the remembered Sunday on this phone?',
   st:[['The story','Meet Kuya Jun, the sound operator at a small church. The team keeps arguing: the elders say it is too loud, the band says it is too soft, and the piano always seems to cover the singer. Let us follow two Sundays with him. The numbers you will see are made up.'],
       ['Sunday 1 · Soundcheck','Kuya Jun puts a phone on a seat in the middle of the hall and presses Listen. He solos the piano on the mixer and presses the Piano button. The app records how loud the piano is and what they sound like. He does the same for the bass and the singer.'],
@@ -309,7 +369,9 @@ var T={en:{
   hOk:'Tama lang',hBitSoft:'Medyo mahina',hSoft:'Sobrang hina',hBitLoud:'Medyo malakas',hLoud:'Sobrang lakas: hinaan ang master',
   hAbs:'dBA · target {a}–{b}',hRel:'dB vs na-remember na Sunday',hEst:'dBA, tantiya (hindi naka-calibrate) · target {a}–{b}',
   noMic:'Hindi pinayagan ang microphone. Sa settings ng browser, payagan ang microphone para sa agapay.dunong.org, tapos i-reload ang page.',noMic2:'Walang nakitang microphone. Tingnan kung may ibang app na gumagamit ng mic, tapos subukan ulit.',noSupport:'Hindi kayang gamitin ng browser na ito ang microphone. Subukan ang Chrome o Safari.',
-  badBackup:'Hindi Tunog backup ang file na iyan.',teamNone:'(walang napiling team)',defName:'Sunday {date}',teamQ:'Kalimutan ang “{n}” sa phone na ito?',
+  badBackup:'Hindi Tunog backup ang file na iyan.',teamNone:'(walang napiling team)',rsQ:'Palitan ang teams, calibration at settings sa phone na ito ng nasa backup? (Ang log ay laging idinadagdag, hindi pinapalitan.)',
+  vLoud:'Sobrang lakas. Hinaan ang master.',vSoft:'Sobrang hina. Lakasan ang master.',noVib:'Hindi kayang mag-vibrate ng phone na ito mula sa web page (iPhone). Gamitin ang voice alert na may earphones.',
+  logQ:'Burahin ang buong Sunday log sa phone na ito?',logRel:'vs ref',logMin:'min',saved:'Na-save: ',copied:' (na-copy rin)',defName:'Sunday {date}',teamQ:'Kalimutan ang “{n}” sa phone na ito?',
   remNeed:'Pindutin muna ang Makinig, tapos ang I-remember habang tumutugtog ang banda.',remRun:'Nakikinig… patuloy na patugtugin ang banda.',remDone:'Na-remember: {date}. Bawat reading ay ikukumpara na sa Sunday na ito.',remQ:'Kalimutan ang na-remember na Sunday sa phone na ito?',
   st:[['Ang kuwento','Si Kuya Jun ang sound operator ng isang maliit na church. Laging may away: sabi ng elders sobrang lakas, sabi ng banda sobrang hina, at laging natatakpan ng piano ang singer. Sundan natin siya sa dalawang Sunday. Gawa-gawa lang ang numbers na makikita mo.'],
       ['Sunday 1 · Soundcheck','Inilagay ni Kuya Jun ang phone sa upuan sa gitna ng hall at pinindot ang Makinig. Ini-solo niya ang piano sa mixer at pinindot ang button ng Piano. Naitala ng app kung gaano kalakas ang piano at kung ano ang tunog nito. Ganoon din sa bass at sa singer.'],
@@ -336,6 +398,7 @@ function remDate(){return (cal&&cal.ref&&cal.ref.date)||(mixref&&mixref.date)||s
 var ctx,stream,src,an,fdata,tdata,K=0,running=false,raf=0,lastT=0,wTab=null,binR=null,octW=null;
 var slowP=0,hist=[],bandS=[0,0,0,0,0,0],bandCur=[0,0,0,0,0,0],lastMixT=0;
 var cap=null; // {sum, n, bsum:[6]} for solo/remember captures
+var trackSet={},lastAvg=null;
 var demo=null; // when set, overrides readings
 function aW(f){var f2=f*f,n=12194*12194*f2*f2,d=(f2+20.6*20.6)*Math.sqrt((f2+107.7*107.7)*(f2+737.9*737.9))*(f2+12194*12194);return 20*Math.log10(n/d)+2.0}
 function setup(){var n=an.frequencyBinCount,bw=ctx.sampleRate/an.fftSize;wTab=new Float32Array(n);for(var i=0;i<n;i++){var f=i*bw;wTab[i]=(f<20||f>20000)?-200:aW(f)}
@@ -352,24 +415,24 @@ async function start(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micMsg('noSupport');return}$('startBtn').disabled=true;
   ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(e){$('startBtn').disabled=false;micMsg(e&&/NotAllowed|Permission/i.test(e.name+e.message)?'noMic':'noMic2');return}
-  micMsg('');if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
+  micMsg('');try{trackSet=stream.getAudioTracks()[0].getSettings()||{}}catch(e){trackSet={}}if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
   src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0.5;fdata=new Float32Array(an.frequencyBinCount);src.connect(an);setup();
   calScale(function(){running=true;slowP=0;hist=[];bandS=[0,0,0,0,0,0];lastT=performance.now();$('startBtn').hidden=true;$('stopBtn').hidden=false;$('startBtn').disabled=false;
     try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}pills();loop()})}
-function stop(){running=false;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(function(x){x.stop()});stream=null}if(src){try{src.disconnect()}catch(e){}}$('startBtn').hidden=false;$('stopBtn').hidden=true;pills();renderHall(null);renderMix(null)}
+function stop(){if(typeof logFlush==='function')logFlush();running=false;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(function(x){x.stop()});stream=null}if(src){try{src.disconnect()}catch(e){}}$('startBtn').hidden=false;$('stopBtn').hidden=true;pills();renderHall(null);renderMix(null)}
 function loop(){if(!running)return;raf=requestAnimationFrame(loop);var now=performance.now(),dt=Math.min(0.1,(now-lastT)/1000);lastT=now;
   var r=read();if(r.L<=-119)return;var p=Math.pow(10,r.L/10),aS=1-Math.exp(-dt/1.0),aB=1-Math.exp(-dt/2);
   slowP=slowP?slowP+(p-slowP)*aS:p;hist.push([now,p]);while(hist.length&&now-hist[0][0]>30000)hist.shift();
   for(var k=0;k<6;k++){var q=Math.pow(10,r.bands[k]/10);bandS[k]=bandS[k]?bandS[k]+(q-bandS[k])*aB:q;bandCur[k]=10*Math.log10(bandS[k])}
   if(cap){cap.sum+=p;cap.n++;for(k=0;k<6;k++)cap.bsum[k]+=Math.pow(10,r.bands[k]/10)}
-  var sum=0;for(var i=0;i<hist.length;i++)sum+=hist[i][1];var avg=10*Math.log10(sum/hist.length);
+  var sum=0;for(var i=0;i<hist.length;i++)sum+=hist[i][1];var avg=10*Math.log10(sum/hist.length);lastAvg=avg;
   renderHall({slow:10*Math.log10(slowP),avg:avg});
   if(now-lastMixT>1500){lastMixT=now;renderMix(bandCur)}}
 
 /* ---------- pills ---------- */
 function pills(){var m=$('pillMic');m.className='pill'+(running?' on':'');m.textContent=t(running?'micOn':'micOff');
   var ap=(typeof activeProf==='function')?activeProf():null;var r=$('pillRef');r.className='pill'+(remembered()||preset()?' on':'');r.textContent=remembered()?t('refOn')+(ap?ap.name+' · ':'')+remDate():preset()?t('refPreset'):t('refOff');if(typeof lineupUI==='function')lineupUI();if(typeof teamUI==='function')teamUI();
-  $('remClear').hidden=!remembered();$('remSt').textContent=remembered()?fill(t('remDone'),{date:remDate()}):''}
+  $('remClear').hidden=!remembered();$('remSt').textContent=remembered()?fill(t('remDone'),{date:remDate()}):'';if(typeof hallUI==='function')hallUI()}
 
 /* ---------- lineup presets: typical level vs lead vocal (dB, as heard in the room) and band balance ---------- */
 var TYP={'Lead vocal':0,'BGVs':-5,'Piano':-6,'Synth / 2nd keys':-9,'Acoustic guitar':-8,'Electric guitar':-8,'Bass':-5,'Kick':-4,'Snare':-5,'Overheads':-9,'Cajon':-7,'Drums':-4,'Violin':-8,'Flute':-9,'Ukulele':-9,'Guitar':-8,'Keys':-6};
@@ -425,6 +488,7 @@ function mixVerdicts(v){var out=[];var mx=Math.max.apply(null,v);
   return out}
 function renderMix(v){var el=$('mixV'),list;
   if(demo&&demo.mix)list=demo.mix;else if(!v)list=[['info',t('listenFirst'),'','']];else{var tot=10*Math.log10(bandS.reduce(function(s,x){return s+x},0)||1e-12);list=tot<-85?[['info',t('waiting'),'','']]:mixVerdicts(v)}
+  if(!demo)lastMixTitles=list.filter(function(r){return r[0]!=='info'}).map(function(r){return r[1]});
   var sig=JSON.stringify(list);if(el.dataset.sig===sig)return;el.dataset.sig=sig;el.innerHTML='';
   list.forEach(function(r){var d=document.createElement('div');d.className='verdict '+r[0];d.innerHTML='<b></b><span></span><small></small>';d.querySelector('b').textContent=r[1];d.querySelector('span').textContent=r[2];d.querySelector('small').textContent=r[3];if(!r[3])d.querySelector('small').remove();el.appendChild(d)})}
 
@@ -432,7 +496,7 @@ function renderMix(v){var el=$('mixV'),list;
 function hallMode(){if(cal&&cal.mode==='abs')return 'abs';if(cal&&cal.ref)return 'rel';return 'est'}
 function renderHall(r){var num=$('hallNum'),z=$('hallZone'),u=$('hallUnit'),card=$('s3');
   if(demo&&demo.hall)r=demo.hall;
-  if(!r){num.textContent='--';z.innerHTML='&nbsp;';u.textContent='';card.style.removeProperty('--zc');$('hallNeedle').style.setProperty('--x','0%');return}
+  if(!r){num.textContent='--';z.innerHTML='&nbsp;';u.textContent='';card.style.removeProperty('--zc');$('hallNeedle').style.setProperty('--x','0%');afterHall(null);return}
   var mode=demo?(cal&&cal.mode==='abs'?'abs':'est'):hallMode(),v,k,c,lo,hi;
   if(mode==='rel'){var d=r.avg-cal.ref.raw;v=(Math.abs(d)<0.05?'':d>=0?'+':'−')+Math.abs(d).toFixed(1);u.textContent=t('hRel');k=d<-6?'hSoft':d<-3?'hBitSoft':d<=3?'hOk':d<=6?'hBitLoud':'hLoud';lo=-15;hi=15;var x=d}
   else{var off=mode==='abs'?cal.offset:DEFAULT_OFFSET;x=r.avg+off;v=Math.round(x);u.textContent=fill(t(mode==='abs'?'hAbs':'hEst'),{a:target.min,b:target.max});
@@ -441,7 +505,78 @@ function renderHall(r){var num=$('hallNum'),z=$('hallZone'),u=$('hallUnit'),card
   num.textContent=v;z.textContent=t(k);card.style.setProperty('--zc',c);$('hallNeedle').style.setProperty('--x',Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100))+'%');
   var g=$('hallBar');function pc(a){return ((a-lo)/(hi-lo)*100).toFixed(1)+'%'}
   if(mode==='rel'){g.style.setProperty('--g1',pc(-6));g.style.setProperty('--g2',pc(-3));g.style.setProperty('--g3',pc(3));g.style.setProperty('--g4',pc(6))}
-  else{g.style.setProperty('--g1',pc(target.min-3));g.style.setProperty('--g2',pc(target.min));g.style.setProperty('--g3',pc(target.max));g.style.setProperty('--g4',pc(target.max+3))}}
+  else{g.style.setProperty('--g1',pc(target.min-3));g.style.setProperty('--g2',pc(target.min));g.style.setProperty('--g3',pc(target.max));g.style.setProperty('--g4',pc(target.max+3))}
+  afterHall({v:v,k:k,c:c,x:x,mode:mode,unit:u.textContent,active:mode==='rel'?x>=-12:x>=target.min-15})}
+
+/* ---------- hall phone mode, alerts, session log ---------- */
+var KAL='tunog-alerts',KLOG='tunog-log',KDIAG='tunog-diag';
+var al=load(KAL,{vib:true,voice:false,soft:false}),redSince=0,lastAlert=0,lastTick=0,lastHall=null,lastMixTitles=[];
+function afterHall(h){lastHall=h;var hm=$('hallMode');
+  if(!h){$('hmNum').textContent='--';$('hmZone').textContent='';$('hmUnit').textContent='';hm.style.removeProperty('--hz');$('hmNeedle').style.setProperty('--x','0%');return}
+  $('hmNum').textContent=h.v;$('hmZone').textContent=t(h.k);$('hmUnit').textContent=h.unit;hm.style.setProperty('--hz',h.c);
+  $('hmBar').setAttribute('style',$('hallBar').getAttribute('style')||'');$('hmNeedle').style.setProperty('--x',$('hallNeedle').style.getPropertyValue('--x'));
+  if(!running||demo)return;var now=Date.now();
+  var bad=h.k==='hLoud'||(al.soft&&h.k==='hSoft'&&h.active);
+  if(bad){if(!redSince)redSince=now;if(now-redSince>20000&&now-lastAlert>60000){lastAlert=now;fireAlert(h.k)}}else redSince=0;
+  if(now-lastTick>=1000){lastTick=now;logTick(h)}}
+function fireAlert(k){var hm=$('hallMode');hm.classList.remove('alerting');void hm.offsetWidth;hm.classList.add('alerting');
+  if(al.vib&&navigator.vibrate){try{navigator.vibrate([400,200,400,200,400])}catch(e){}}
+  if(al.voice&&window.speechSynthesis){try{var u=new SpeechSynthesisUtterance(t(k==='hLoud'?'vLoud':'vSoft'));u.lang=AgapayLang.now()==='tl'?'fil-PH':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}}
+function hallOpen(){$('hallMode').hidden=false;try{var de=document.documentElement;if(de.requestFullscreen)de.requestFullscreen().catch(function(){})}catch(e){}hallUI();if(!running)start()}
+function hallClose(){$('hallMode').hidden=true;try{if(/[?&]hall=1/.test(location.search))history.replaceState(null,'',location.pathname)}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function hallUI(){var ap=activeProf();$('hmTeam').textContent=ap?ap.name:(remembered()?remDate():'Tunog');$('hmListen').hidden=running;
+  $('alVib').checked=!!al.vib;$('alVoice').checked=!!al.voice;$('alSoft').checked=!!al.soft;
+  var n=$('hmNote');if(!navigator.vibrate){n.textContent=t('noVib');n.removeAttribute('data-tl')}}
+$('hallBtn').onclick=hallOpen;$('hmExit').onclick=hallClose;$('hmListen').onclick=function(){start()};
+['alVib','alVoice','alSoft'].forEach(function(id){$(id).onchange=function(){al={vib:$('alVib').checked,voice:$('alVoice').checked,soft:$('alSoft').checked};save(KAL,al);
+  if(id==='alVoice'&&al.voice&&window.speechSynthesis){try{var u=new SpeechSynthesisUtterance(t('vLoud'));u.lang=AgapayLang.now()==='tl'?'fil-PH':'en-US';u.volume=.6;speechSynthesis.speak(u)}catch(e){}}}});
+
+/* session log: one row per day per team per unit; accumulates while listening */
+function soloDelta(n){var td=solo.today[n],rf=solo.ref[n];if(!td)return null;if(rf)return td.level-rf.level;
+  if(preset()){var typ=typOf(n),lv=solo.today['Lead vocal'];if(typ==null||typ===0||!lv)return null;return td.level-(lv.level+typ)}return null}
+function logRow(h){var log=load(KLOG,[]),ap=activeProf(),d=today(),id=d+'|'+(ap?ap.id:'-')+'|'+h.mode;
+  for(var i=0;i<log.length;i++)if(log[i].id===id)return {log:log,row:log[i]};
+  var row={id:id,date:d,team:ap?ap.name:'',mode:h.mode,sec:0,sumP:0,max:-999,z:{ok:0,warn:0,bad:0}};log.push(row);return {log:log,row:row}}
+var pend=null,pendN=0;
+function logTick(h){if(!h.active)return;if(!pend)pend=logRow(h);var r=pend.row;if(r.mode!==h.mode){logFlush();pend=logRow(h);r=pend.row}
+  r.sec++;r.sumP+=Math.pow(10,h.x/10);if(h.x>r.max)r.max=+h.x.toFixed(1);var b=h.k==='hOk'?'ok':(h.k==='hBitSoft'||h.k==='hBitLoud')?'warn':'bad';r.z[b]++;
+  if(++pendN>=15)logFlush()}
+function logFlush(){if(!pend)return;var r=pend.row,sd={};solo.names.forEach(function(n){var d=soloDelta(n);if(d!=null)sd[n]=+d.toFixed(1)});r.solos=sd;r.mix=lastMixTitles.join(' · ');
+  var fresh=load(KLOG,[]),f=false;for(var i=0;i<fresh.length;i++)if(fresh[i].id===r.id){fresh[i]=r;f=true}if(!f)fresh.push(r);save(KLOG,fresh);pend=null;pendN=0;renderLog()}
+window.addEventListener('pagehide',logFlush);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')logFlush()});
+function fmtSigned(x){return (Math.abs(x)<0.05?'':x>=0?'+':'−')+Math.abs(x).toFixed(1)}
+function niceDate(d){try{var x=new Date(d+'T12:00:00');return x.toLocaleDateString(AgapayLang.now()==='tl'?'fil-PH':'en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}catch(e){return d}}
+function renderLog(){var log=load(KLOG,[]),hall=log.filter(function(r){return r.type!=='stream'}),str={};log.forEach(function(r){if(r.type==='stream')str[r.date]=r});
+  var dates={};hall.forEach(function(r){dates[r.date]=1});Object.keys(str).forEach(function(d){if(!dates[d])hall.push({date:d,team:'',sec:0})});
+  hall.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});var box=$('logBody');box.innerHTML='';$('logEmpty').hidden=hall.length>0;
+  var L=AgapayLang.now()==='tl'?{g:'berde',lo:'pinakamalakas',off:'Lumihis sa soundcheck: ',st:'stream'}:{g:'green',lo:'loudest',off:'Off at soundcheck: ',st:'stream'};
+  hall.slice(0,26).forEach(function(r){var d=document.createElement('div');d.className='lrow';var h=document.createElement('div');h.className='h';var b=document.createElement('b');b.textContent=niceDate(r.date);var tm=document.createElement('span');tm.textContent=r.team||'';h.appendChild(b);h.appendChild(tm);d.appendChild(h);
+    var m=document.createElement('div');m.className='m';var parts=[];
+    if(r.sec){var avg=10*Math.log10(r.sumP/r.sec),g=Math.round(r.z.ok/r.sec*100);
+      parts.push((r.mode==='rel'?fmtSigned(avg)+' dB '+t('logRel'):Math.round(avg)+' dBA'+(r.mode==='est'?'*':''))+' · '+Math.round(r.sec/60)+' '+t('logMin'));
+      parts.push('<span class="gbar"><i style="width:'+g+'%"></i></span>'+g+'% '+L.g);
+      parts.push(L.lo+' '+(r.mode==='rel'?fmtSigned(r.max):Math.round(r.max)))}
+    var st=str[r.date];if(st)parts.push(L.st+' '+st.lufs+' LUFS');
+    m.innerHTML=parts.map(function(x){return '<span>'+x+'</span>'}).join('');d.appendChild(m);
+    var off=Object.keys(r.solos||{}).filter(function(n){return Math.abs(r.solos[n])>2}).map(function(n){return n+' '+fmtSigned(r.solos[n])});
+    if(off.length){var o=document.createElement('div');o.className='o';o.textContent=L.off+off.join(', ');d.appendChild(o)}
+    box.appendChild(d)})}
+$('logCsv').onclick=function(){logFlush();var log=load(KLOG,[]),str={};log.forEach(function(r){if(r.type==='stream')str[r.date]=r});
+  var rows=[['date','team','minutes','hall_avg','unit','pct_green','pct_yellow','pct_red','loudest','off_at_soundcheck','mix','stream_lufs','stream_true_peak']];
+  log.filter(function(r){return r.type!=='stream'&&r.sec}).sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(r){var st=str[r.date]||{};
+    rows.push([r.date,r.team,Math.round(r.sec/60),(10*Math.log10(r.sumP/r.sec)).toFixed(1),r.mode==='rel'?'dB vs ref':r.mode==='est'?'dBA (estimate)':'dBA',Math.round(r.z.ok/r.sec*100),Math.round(r.z.warn/r.sec*100),Math.round(r.z.bad/r.sec*100),r.max,Object.keys(r.solos||{}).map(function(n){return n+' '+r.solos[n]}).join('; '),r.mix||'',st.lufs!=null?st.lufs:'',st.tp!=null?st.tp:''])});
+  var csv=rows.map(function(r){return r.map(function(c){c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='tunog-log-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove()};
+$('logClear').onclick=function(){if(!confirm(t('logQ')))return;pend=null;pendN=0;try{localStorage.removeItem(KLOG)}catch(e){}renderLog()};
+
+/* diagnostics for the field test */
+function diagData(){var ap=activeProf(),mx=Math.max.apply(null,bandCur);return {label:$('diagLabel').value.trim(),time:new Date().toISOString(),ua:navigator.userAgent,
+  sampleRate:ctx?ctx.sampleRate:null,agc:trackSet.autoGainControl,noiseSuppression:trackSet.noiseSuppression,echoCancellation:trackSet.echoCancellation,K:+K.toFixed(2),
+  rawSlow:slowP?+(10*Math.log10(slowP)).toFixed(1):null,raw30:lastAvg!=null?+lastAvg.toFixed(1):null,bands:bandCur.map(function(x){return +x.toFixed(1)}),bandsRel:bandCur.map(function(x){return +(x-mx).toFixed(1)}),
+  hallMode:hallMode(),calOffset:cal&&cal.offset!=null?cal.offset:null,shown:{hall:$('hallNum').textContent,zone:$('hallZone').textContent,mix:lastMixTitles},team:ap?ap.name:'',lineup:solo.lineup||'',running:running}}
+setInterval(function(){if($('diag').open)$('diagPre').textContent=JSON.stringify(diagData(),null,1)},1000);
+$('diagSave').onclick=function(){var d=diagData(),list=load(KDIAG,[]);list.push(d);save(KDIAG,list);var txt=JSON.stringify(d);var st=$('diagSt');st.textContent=t('saved')+(d.label||d.time)+' ('+list.length+')';
+  try{navigator.clipboard.writeText(txt).then(function(){st.textContent+=t('copied')}).catch(function(){})}catch(e){}$('diagLabel').value=''};
 
 /* ---------- named references: one remembered Sunday per team / worship leader ---------- */
 var KPROF='tunog-teams';
@@ -496,13 +631,17 @@ function storyStep(){var st=t('st')[stepI];$('stWho').textContent=st[0];$('stTex
 function storyClose(){$('story').hidden=true;demo=null;hl(null);solo=saved.solo;cal=saved.cal;mixref=saved.mixref;prof=saved.prof;document.querySelectorAll('.demo-tag').forEach(function(e){e.remove()});renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);renderHall(null);pills()}
 $('storyBtn').onclick=storyOpen;$('stNext').onclick=function(){if(stepI<SCENES.length-1){stepI++;storyStep()}};$('stBack').onclick=function(){if(stepI>0){stepI--;storyStep()}};$('stClose').onclick=storyClose;
 
-$('bkBtn').onclick=function(){var o={tunog:1,date:today()};['tunog-cal','tunog-mixref','tunog-mixsolo','tunog-teams','tunog-target','tunog-stream','tunog-spk','tunog-mixer'].forEach(function(k){var v=localStorage.getItem(k);if(v!=null)o[k]=JSON.parse(v)});
+$('bkBtn').onclick=function(){logFlush();var o={tunog:1,date:today()};['tunog-cal','tunog-mixref','tunog-mixsolo','tunog-teams','tunog-target','tunog-stream','tunog-spk','tunog-mixer','tunog-alerts','tunog-log','tunog-diag'].forEach(function(k){var v=localStorage.getItem(k);if(v!=null)o[k]=JSON.parse(v)});
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='tunog-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()};
 $('rsBtn').onclick=function(){$('rsFile').click()};
-$('rsFile').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.tunog!==1)throw 0;Object.keys(o).forEach(function(k){if(k.indexOf('tunog-')===0)localStorage.setItem(k,JSON.stringify(o[k]))});location.reload()}catch(e){alert(t('badBackup'))}};r.readAsText(f);this.value=''};
+$('rsFile').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.tunog!==1)throw 0;var others=Object.keys(o).filter(function(k){return k.indexOf('tunog-')===0&&k!=='tunog-log'&&k!=='tunog-diag'});
+    if(others.length&&confirm(t('rsQ')))others.forEach(function(k){localStorage.setItem(k,JSON.stringify(o[k]))});
+    ['tunog-log','tunog-diag'].forEach(function(k){if(!o[k])return;var cur=load(k,[]),byId={};cur.forEach(function(x,i){byId[x.id||x.time]=i});o[k].forEach(function(x){var key=x.id||x.time;if(key in byId){var e=cur[byId[key]];if((x.sec||0)>=(e.sec||0)||x.type==='stream')cur[byId[key]]=x}else cur.push(x)});save(k,cur)});
+    location.reload()}catch(e){alert(t('badBackup'))}};r.readAsText(f);this.value=''};
 $('startBtn').onclick=start;$('stopBtn').onclick=stop;
-document.addEventListener('agapaylang',function(){var mn=$('micNote');if(mn.dataset.k)mn.textContent=t(mn.dataset.k);pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);if(!$('story').hidden)storyStep();var ph=$('instNew');ph.placeholder=(AgapayLang.now()==='tl')?'hal. Cajon':'e.g. Cajon'});
-pills();renderInst();renderMix(null);renderHall(null);
+document.addEventListener('agapaylang',function(){renderLog();if(lastHall)afterHall(lastHall);var mn=$('micNote');if(mn.dataset.k)mn.textContent=t(mn.dataset.k);pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);if(!$('story').hidden)storyStep();var ph=$('instNew');ph.placeholder=(AgapayLang.now()==='tl')?'hal. Cajon':'e.g. Cajon'});
+pills();renderInst();renderMix(null);renderHall(null);renderLog();
+if(/[?&]hall=1/.test(location.search)){$('hallMode').hidden=false;hallUI()}
 })();
 </script>
 </body>
