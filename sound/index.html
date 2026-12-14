@@ -112,8 +112,9 @@ summary{cursor:pointer;font-weight:600}
 .verdict.ok{--vc:var(--ok)}.verdict.warn{--vc:light-dark(#8a6400,#f2c94c)}.verdict.bad{--vc:var(--bad)}.verdict.info{--vc:var(--soft2)}
 .inst{list-style:none;margin:8px 0;padding:0}
 .inst li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.inst .nm{font-weight:600;display:block}.inst .vd{font-size:14px;display:block;margin-top:1px}.inst .vd b{display:block}.inst .vd.ok b{color:var(--ok)}.inst .vd.warn b{color:light-dark(#8a6400,#f2c94c)}.inst .vd.bad b{color:var(--bad)}.inst .vd small{color:var(--soft)}
+.inst .nm{font-weight:600;display:block}.inst .vd{font-size:14px;display:block;margin-top:1px}.inst .vd b{display:block}.inst .vd:not(.ok):not(.warn):not(.bad) b{font-weight:500;color:var(--soft)}.inst .vd.ok b{color:var(--ok)}.inst .vd.warn b{color:light-dark(#8a6400,#f2c94c)}.inst .vd.bad b{color:var(--bad)}.inst .vd small{color:var(--soft)}
 .inst button{min-height:38px;padding:4px 12px;font-size:14px}
+body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
 .inst .x{min-height:30px;padding:2px 8px;font-size:13px;opacity:.6}
 .bignum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .bignum .v{font-size:clamp(56px,14vw,96px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--zc,var(--ink))}
@@ -190,14 +191,14 @@ summary{cursor:pointer;font-weight:600}
     <div class="when" data-tl="Buong banda · bago ang service">Whole band · before the service</div>
     <h2 data-tl="Malinaw ba ang banda? <small>Mix check: balanse ng anim na band (sub, low, low-mid, mid, presence, air) at kung sino ang sanhi</small>">Is the band clear? <small>Mix check: balance of six bands (sub, low, low-mid, mid, presence, air) and who is causing it</small></h2>
     <p class="muted" data-tl="Patugtugin ang lahat nang sabay sa isang kanta. Pagkatapos ng ilang segundo, isang pangungusap ang sagot.">Have everyone play one song together. After a few seconds, the answer is one sentence.</p>
-    <div id="mixV"></div>
+    <div id="mixV" aria-live="polite"></div>
   </section>
 
   <!-- STEP 3 -->
   <section class="card step" id="s3"><div class="n">3</div>
     <div class="when" data-tl="Habang service">During the service</div>
     <h2 data-tl="Tama ba ang lakas sa hall? <small>Hall level: A-weighted, slow, average ng 30 segundo (dBA)</small>">Is the hall at the right loudness? <small>Hall level: A-weighted, slow, 30-second average (dBA)</small></h2>
-    <div class="bignum"><span class="v" id="hallNum">--</span><span><span class="z" id="hallZone">&nbsp;</span><br><span class="u" id="hallUnit"></span></span></div>
+    <div class="bignum"><span class="v" id="hallNum">--</span><span><span class="z" id="hallZone" aria-live="polite">&nbsp;</span><br><span class="u" id="hallUnit"></span></span></div>
     <div class="bar" id="hallBar" style="--g1:20%;--g2:35%;--g3:65%;--g4:80%"><i id="hallNeedle" style="--x:0%"></i></div>
     <p class="small" id="hallNote" data-tl="Berde = tama. Dilaw = bantayan. Pula = ayusin ang master ngayon. Ang 30-segundong average ang tinitingnan, hindi ang biglaang peak.">Green = right. Yellow = watch it. Red = fix the master now. It watches the 30-second average, not momentary peaks.</p>
   </section>
@@ -222,6 +223,8 @@ summary{cursor:pointer;font-weight:600}
 
   <section class="card">
     <h2 data-tl="Setup at iba pa">Setup and more</h2>
+    <div class="row" style="margin-bottom:12px"><button type="button" id="bkBtn" data-tl="⬇ Backup (i-download ang lahat ng na-remember)">⬇ Backup (download everything remembered)</button><button type="button" id="rsBtn" data-tl="⬆ Restore mula sa backup">⬆ Restore from backup</button><input type="file" id="rsFile" accept="application/json,.json" hidden></div>
+    <p class="small" style="margin:-6px 0 10px" data-tl="Nasa browser ng phone na ito ang lahat ng teams, calibration at lineup. I-backup paminsan-minsan, o ilipat sa bagong phone gamit ang Restore.">All teams, calibration and lineups live in this phone's browser. Back up now and then, or move to a new phone with Restore.</p>
     <div class="more">
       <a href="/sound/meter/"><b data-tl="Hall meter at calibration">Hall meter and calibration</b><span data-tl="Tunay na dBA gamit ang SPL meter o isa pang phone (optional)">Real dBA with an SPL meter or another phone (optional)</span></a>
       <a href="/sound/mix/"><b data-tl="Mix (detalyado)">Mix (detailed)</b><span data-tl="Anim na band bars, EQ cheat sheet, soundcheck checklist">Six band bars, EQ cheat sheet, soundcheck checklist</span></a>
@@ -272,7 +275,8 @@ var T={en:{
   bands:['rumble (sub)','bass (low)','body (low-mid)','middle (mid)','clarity (presence)','sparkle (air)'],
   hOk:'Just right',hBitSoft:'A bit soft',hSoft:'Too soft',hBitLoud:'A bit loud',hLoud:'Too loud: turn the master down',
   hAbs:'dBA · target {a}–{b}',hRel:'dB vs remembered Sunday',hEst:'dBA, estimate (not calibrated) · target {a}–{b}',
-  teamNone:'(no team chosen)',defName:'Sunday {date}',teamQ:'Forget “{n}” on this phone?',
+  noMic:'The microphone was not allowed. In the browser settings, allow the microphone for agapay.dunong.org, then reload the page.',noMic2:'No microphone found. Check that nothing else is using the mic, then try again.',noSupport:'This browser cannot use the microphone. Try Chrome or Safari.',
+  badBackup:'That file is not a Tunog backup.',teamNone:'(no team chosen)',defName:'Sunday {date}',teamQ:'Forget “{n}” on this phone?',
   remNeed:'Press Listen first, then press Remember while the band plays.',remRun:'Listening… keep the band playing.',remDone:'Remembered: {date}. Every reading now compares with this Sunday.',remQ:'Forget the remembered Sunday on this phone?',
   st:[['The story','Meet Kuya Jun, the sound operator at a small church. The team keeps arguing: the elders say it is too loud, the band says it is too soft, and the piano always seems to cover the singer. Let us follow two Sundays with him. The numbers you will see are made up.'],
       ['Sunday 1 · Soundcheck','Kuya Jun puts a phone on a seat in the middle of the hall and presses Listen. He solos the piano on the mixer and presses the Piano button. The app records how loud the piano is and what they sound like. He does the same for the bass and the singer.'],
@@ -304,7 +308,8 @@ var T={en:{
   bands:['dagundong (sub)','bass (low)','katawan (low-mid)','gitna (mid)','linaw (presence)','kinang (air)'],
   hOk:'Tama lang',hBitSoft:'Medyo mahina',hSoft:'Sobrang hina',hBitLoud:'Medyo malakas',hLoud:'Sobrang lakas: hinaan ang master',
   hAbs:'dBA · target {a}–{b}',hRel:'dB vs na-remember na Sunday',hEst:'dBA, tantiya (hindi naka-calibrate) · target {a}–{b}',
-  teamNone:'(walang napiling team)',defName:'Sunday {date}',teamQ:'Kalimutan ang “{n}” sa phone na ito?',
+  noMic:'Hindi pinayagan ang microphone. Sa settings ng browser, payagan ang microphone para sa agapay.dunong.org, tapos i-reload ang page.',noMic2:'Walang nakitang microphone. Tingnan kung may ibang app na gumagamit ng mic, tapos subukan ulit.',noSupport:'Hindi kayang gamitin ng browser na ito ang microphone. Subukan ang Chrome o Safari.',
+  badBackup:'Hindi Tunog backup ang file na iyan.',teamNone:'(walang napiling team)',defName:'Sunday {date}',teamQ:'Kalimutan ang “{n}” sa phone na ito?',
   remNeed:'Pindutin muna ang Makinig, tapos ang I-remember habang tumutugtog ang banda.',remRun:'Nakikinig… patuloy na patugtugin ang banda.',remDone:'Na-remember: {date}. Bawat reading ay ikukumpara na sa Sunday na ito.',remQ:'Kalimutan ang na-remember na Sunday sa phone na ito?',
   st:[['Ang kuwento','Si Kuya Jun ang sound operator ng isang maliit na church. Laging may away: sabi ng elders sobrang lakas, sabi ng banda sobrang hina, at laging natatakpan ng piano ang singer. Sundan natin siya sa dalawang Sunday. Gawa-gawa lang ang numbers na makikita mo.'],
       ['Sunday 1 · Soundcheck','Inilagay ni Kuya Jun ang phone sa upuan sa gitna ng hall at pinindot ang Makinig. Ini-solo niya ang piano sa mixer at pinindot ang button ng Piano. Naitala ng app kung gaano kalakas ang piano at kung ano ang tunog nito. Ganoon din sa bass at sa singer.'],
@@ -342,10 +347,12 @@ function read(){an.getFloatFrequencyData(fdata);var p=0,bands=[];
 function calScale(cb){var osc=ctx.createOscillator(),a2=ctx.createAnalyser(),g=ctx.createGain();a2.fftSize=an.fftSize;a2.smoothingTimeConstant=0;g.gain.value=0;osc.frequency.value=1000;osc.connect(a2);a2.connect(g);g.connect(ctx.destination);osc.start();
   var tries=0;(function poll(){tries++;var d=new Float32Array(a2.frequencyBinCount);a2.getFloatFrequencyData(d);var p=0;for(var i=1;i<d.length;i++){if(d[i]>-180)p+=Math.pow(10,(d[i]+wTab[i])/10)}
     if(p>0&&tries>3){K=-3.01-10*Math.log10(p);osc.stop();cb()}else if(tries<40)setTimeout(poll,50);else{K=0;osc.stop();cb()}})()}
+function micMsg(key){var n=$('micNote');n.textContent=key?t(key):'';n.style.color=key?'var(--red)':'';n.dataset.k=key||''}
 async function start(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;$('startBtn').disabled=true;
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(e){$('startBtn').disabled=false;return}
-  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micMsg('noSupport');return}$('startBtn').disabled=true;
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(e){$('startBtn').disabled=false;micMsg(e&&/NotAllowed|Permission/i.test(e.name+e.message)?'noMic':'noMic2');return}
+  micMsg('');if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
   src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0.5;fdata=new Float32Array(an.frequencyBinCount);src.connect(an);setup();
   calScale(function(){running=true;slowP=0;hist=[];bandS=[0,0,0,0,0,0];lastT=performance.now();$('startBtn').hidden=true;$('stopBtn').hidden=false;$('startBtn').disabled=false;
     try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}pills();loop()})}
@@ -393,8 +400,8 @@ function renderInst(){var ul=$('instList');ul.innerHTML='';
     var b=li.querySelector('.sb');b.textContent=t('solo');b.onclick=function(){soloCapture(n,b)};
     li.querySelector('.x').onclick=function(){solo.names.splice(i,1);delete solo.today[n];delete solo.ref[n];save(KSOLO,solo);renderInst()};
     ul.appendChild(li)})}
-function soloCapture(name,btn){if(demo)return;if(!running){alert(t('startFirst'));return}if(cap)return;cap={sum:0,n:0,bsum:[0,0,0,0,0,0]};var left=10;btn.disabled=true;btn.textContent=left;
-  var iv=setInterval(function(){left--;btn.textContent=left>0?left:t('solo');if(left<=0){clearInterval(iv);btn.disabled=false;var c=cap;cap=null;if(!c.n)return;
+function soloCapture(name,btn){if(demo)return;if(!running){alert(t('startFirst'));return}if(cap)return;cap={sum:0,n:0,bsum:[0,0,0,0,0,0]};document.body.classList.add('capturing');var left=10;btn.disabled=true;btn.style.pointerEvents='auto';btn.style.opacity='1';btn.textContent=left;
+  var iv=setInterval(function(){left--;btn.textContent=left>0?left:t('solo');if(left<=0){clearInterval(iv);btn.disabled=false;document.body.classList.remove('capturing');var c=cap;cap=null;if(!c.n)return;
     var v=c.bsum.map(function(x){return 10*Math.log10(x/c.n)});solo.today[name]={bands:v,level:totalDb(v)};save(KSOLO,solo);renderInst()}},1000)}
 $('instAdd').onclick=function(){var n=$('instNew').value.trim();if(!n||solo.names.indexOf(n)>=0)return;solo.names.push(n);$('instNew').value='';save(KSOLO,solo);renderInst()};
 $('instNew').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('instAdd').click()}};
@@ -456,8 +463,8 @@ $('teamSel').onchange=function(){prof.active=this.value;save(KPROF,prof);var ap=
 if(!prof.list.length&&remembered()){var m0={id:'p'+Date.now(),name:fill(t('defName'),{date:remDate()}),date:remDate()};Object.assign(m0,snapshotActive());prof.list.push(m0);prof.active=m0.id;save(KPROF,prof)}
 
 /* ---------- remember ---------- */
-$('remBtn').onclick=function(){if(demo)return;if(!running){alert(t('remNeed'));return}if(cap)return;cap={sum:0,n:0,bsum:[0,0,0,0,0,0]};var left=20,cd=$('cdRem');cd.textContent=left;$('remSt').textContent=t('remRun');
-  var iv=setInterval(function(){left--;cd.textContent=left>0?left:'';if(left<=0){clearInterval(iv);var c=cap;cap=null;if(!c.n)return;var d=today();
+$('remBtn').onclick=function(){if(demo)return;if(!running){alert(t('remNeed'));return}if(cap)return;cap={sum:0,n:0,bsum:[0,0,0,0,0,0]};document.body.classList.add('capturing');var left=20,cd=$('cdRem');cd.textContent=left;$('remSt').textContent=t('remRun');
+  var iv=setInterval(function(){left--;cd.textContent=left>0?left:'';if(left<=0){clearInterval(iv);document.body.classList.remove('capturing');var c=cap;cap=null;if(!c.n)return;var d=today();
     cal=cal||{};cal.ref={raw:+(10*Math.log10(c.sum/c.n)).toFixed(2),date:d};save(KCAL,cal);
     var v=c.bsum.map(function(x){return 10*Math.log10(x/c.n)});mixref={v:v,max:Math.max.apply(null,v),date:d};save(KMIX,mixref);
     solo.names.forEach(function(n){if(solo.today[n])solo.ref[n]=solo.today[n]});solo.refDate=d;save(KSOLO,solo);
@@ -489,8 +496,12 @@ function storyStep(){var st=t('st')[stepI];$('stWho').textContent=st[0];$('stTex
 function storyClose(){$('story').hidden=true;demo=null;hl(null);solo=saved.solo;cal=saved.cal;mixref=saved.mixref;prof=saved.prof;document.querySelectorAll('.demo-tag').forEach(function(e){e.remove()});renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);renderHall(null);pills()}
 $('storyBtn').onclick=storyOpen;$('stNext').onclick=function(){if(stepI<SCENES.length-1){stepI++;storyStep()}};$('stBack').onclick=function(){if(stepI>0){stepI--;storyStep()}};$('stClose').onclick=storyClose;
 
+$('bkBtn').onclick=function(){var o={tunog:1,date:today()};['tunog-cal','tunog-mixref','tunog-mixsolo','tunog-teams','tunog-target','tunog-stream','tunog-spk','tunog-mixer'].forEach(function(k){var v=localStorage.getItem(k);if(v!=null)o[k]=JSON.parse(v)});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='tunog-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()};
+$('rsBtn').onclick=function(){$('rsFile').click()};
+$('rsFile').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.tunog!==1)throw 0;Object.keys(o).forEach(function(k){if(k.indexOf('tunog-')===0)localStorage.setItem(k,JSON.stringify(o[k]))});location.reload()}catch(e){alert(t('badBackup'))}};r.readAsText(f);this.value=''};
 $('startBtn').onclick=start;$('stopBtn').onclick=stop;
-document.addEventListener('agapaylang',function(){pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);if(!$('story').hidden)storyStep();var ph=$('instNew');ph.placeholder=(AgapayLang.now()==='tl')?'hal. Cajon':'e.g. Cajon'});
+document.addEventListener('agapaylang',function(){var mn=$('micNote');if(mn.dataset.k)mn.textContent=t(mn.dataset.k);pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);if(!$('story').hidden)storyStep();var ph=$('instNew');ph.placeholder=(AgapayLang.now()==='tl')?'hal. Cajon':'e.g. Cajon'});
 pills();renderInst();renderMix(null);renderHall(null);
 })();
 </script>

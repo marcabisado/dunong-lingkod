@@ -271,10 +271,10 @@ async function start(){
   $('startBtn').disabled=true;
   var c={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:2};
   var dev=$('devSel').value;if(dev)c.deviceId={exact:dev};
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:c})}
   catch(e){$('startBtn').disabled=false;setSub(t('noMic'),true,'noMic');return}
   listDevices();
-  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
   if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
   if(!ctx._tunog){var url=URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'}));await ctx.audioWorklet.addModule(url);ctx._tunog=true}
   src=ctx.createMediaStreamSource(stream);

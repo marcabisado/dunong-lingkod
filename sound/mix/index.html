@@ -190,7 +190,7 @@ td:first-child{font-weight:600;white-space:nowrap}
     </ul>
     <h3 data-tl="Panimulang EQ bawat instrumento">Starting EQ per instrument</h3>
     <p class="small" data-tl="Panimula lang ito, hindi batas. Maliit na cut (2–4 dB) ang mas madalas tama kaysa malaking boost.">These are starting points, not rules. Small cuts (2–4 dB) are right more often than big boosts.</p>
-    <table>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
       <thead><tr><th data-tl="Channel">Channel</th><th>HPF</th><th data-tl="Cut (bawasan)">Cut (reduce)</th><th data-tl="Boost (kung kailangan)">Boost (if needed)</th></tr></thead>
       <tbody>
         <tr><td>Lead vocal</td><td>90–100 Hz</td><td data-tl="250–350 Hz kung makapal; 2.5–4 kHz kung masakit sa tenga">250–350 Hz if thick; 2.5–4 kHz if harsh</td><td data-tl="3–5 kHz para sa linaw; 10 kHz kaunti para sa air">3–5 kHz for clarity; a touch of 10 kHz for air</td></tr>
@@ -203,7 +203,7 @@ td:first-child{font-weight:600;white-space:nowrap}
         <tr><td>Electric guitar</td><td>100 Hz</td><td data-tl="3–4 kHz kung nagbabanggaan sa vocal; 5 kHz pataas kung fizzy">3–4 kHz if fighting the vocal; 5 kHz up if fizzy</td><td>1–2 kHz</td></tr>
         <tr><td>Keys / pads</td><td>120 Hz</td><td data-tl="250 Hz; 2–4 kHz (iwan ang espasyo para sa vocal)">250 Hz; 2–4 kHz (leave room for the vocal)</td><td>—</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <h3 data-tl="Kung saan nagkakabanggaan">Where things collide</h3>
     <ul>
       <li data-tl="<b>150–400 Hz (mud):</b> keys, acoustic, BGVs, bass. Isa lang ang dapat may ari ng rehiyon na ito, karaniwang ang bass."><b>150–400 Hz (mud):</b> keys, acoustic, BGVs, bass. Only one should own this region, usually the bass.</li>
@@ -236,7 +236,7 @@ var T={en:{
   okAll:['Balanced','No band is crowding the others. Now use your ears for the vocal level.'],
   refUp:' is louder than the reference by ',refDown:' is softer than the reference by ',
   refOk:['Matches the reference','All six bands are within 3 dB of the reference Sunday.'],
-  refNote:'Reference saved on ',startFirst:'Start the analyzer first.',capturing:'Keep the band playing…',refDone:'Reference saved.',
+  noMic:'The microphone was not allowed. In the browser settings, allow the microphone for agapay.dunong.org, then reload.',refNote:'Reference saved on ',startFirst:'Start the analyzer first.',capturing:'Keep the band playing…',refDone:'Reference saved.',
   solo:'Solo 10 s',remove:'remove',today:'today',refd:'ref',noSolo:'not yet',soloRefDone:'Solo reference saved: ',soloNeed:'Solo at least one instrument first.',mostly:'Mostly: ',soloClearQ:'Clear all solo data on this phone?',dflt:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads']},
  tl:{
   noSig:'Naghihintay ng tunog…',
@@ -249,7 +249,7 @@ var T={en:{
   okAll:['Balanse','Walang band na sumisiksik sa iba. Ngayon, tenga na ang gamitin para sa level ng vocal.'],
   refUp:' ay mas malakas kaysa reference ng ',refDown:' ay mas mahina kaysa reference ng ',
   refOk:['Tugma sa reference','Lahat ng anim na band ay nasa loob ng 3 dB ng reference Sunday.'],
-  refNote:'Na-save ang reference noong ',startFirst:'I-start muna ang analyzer.',capturing:'Patuloy na patugtugin ang banda…',refDone:'Na-save ang reference.',
+  noMic:'Hindi pinayagan ang microphone. Sa settings ng browser, payagan ang microphone para sa agapay.dunong.org, tapos i-reload.',refNote:'Na-save ang reference noong ',startFirst:'I-start muna ang analyzer.',capturing:'Patuloy na patugtugin ang banda…',refDone:'Na-save ang reference.',
   solo:'Solo 10 s',remove:'alisin',today:'ngayon',refd:'ref',noSolo:'wala pa',soloRefDone:'Na-save ang solo reference: ',soloNeed:'I-solo muna kahit isang instrumento.',mostly:'Pinakamalamang: ',soloClearQ:'Burahin ang lahat ng solo data sa phone na ito?',dflt:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads']}};
 function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -275,8 +275,9 @@ async function listDevices(){try{var ds=await navigator.mediaDevices.enumerateDe
 async function start(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
   $('startBtn').disabled=true;var c={echoCancellation:false,noiseSuppression:false,autoGainControl:false};var dev=$('devSel').value;if(dev)c.deviceId={exact:dev};
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:c})}catch(e){$('startBtn').disabled=false;return}
-  listDevices();ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:c})}catch(e){$('startBtn').disabled=false;var st=$('subTxt');st.textContent=t('noMic');st.style.color='var(--red)';return}
+  listDevices();if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
   src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0.5;fdata=new Float32Array(an.frequencyBinCount);src.connect(an);setup();
   running=true;smooth=[0,0,0,0,0,0];lastT=performance.now();$('startBtn').hidden=true;$('stopBtn').hidden=false;$('startBtn').disabled=false;
   try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}

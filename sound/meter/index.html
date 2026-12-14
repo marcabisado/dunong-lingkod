@@ -331,9 +331,9 @@ function calibrateScale(cb){
 async function start(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setSub(t('noSupport'),true,'noSupport');return}
   $('startBtn').disabled=true;
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
   catch(e){$('startBtn').disabled=false;setSub(t('noMic'),true,'noMic');return}
-  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
   if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
   src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0;
   fdata=new Float32Array(an.frequencyBinCount);tdata=new Float32Array(an.fftSize);
