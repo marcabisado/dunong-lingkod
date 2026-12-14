@@ -299,7 +299,7 @@ NEW_EN=f'''
 <ul>
 <li>Upload a sermon (Word, PDF, OpenDocument or text) and every Bible verse becomes a slide, in order. Bold main points get their own slides.</li>
 <li>KJV, Berean Standard Bible and Ang Biblia 1905 built in, or two versions on one slide. NKJV and other versions by typing the verses in italics in the sermon.</li>
-<li>Lecture or Bible class mode: big bold headers stay on top while the points and verses change below.</li>
+<li>Teacher mode: big bold headers stay on top while the points and verses change below.</li>
 <li>Present on the TV, or download PowerPoint or PDF. Works offline.</li>
 <li>Send to Awitan Presenter: the slides join the worship team’s lineup and update when sent again. If the lineup already has slides made on another device, Pangaral asks whether to replace them.</li>
 </ul>
@@ -394,7 +394,7 @@ NEW_FIL=f'''
 <ul>
 <li>I-upload ang sermon (Word, PDF, OpenDocument o text) at magiging slide ang bawat Bible verse, ayon sa pagkakasunod. May sariling slide din ang naka-bold na main points.</li>
 <li>May KJV, Berean Standard Bible at Ang Biblia 1905, o dalawang version sa isang slide. Ang NKJV at ibang versions ay sa pag-type ng verses nang naka-italic sa sermon.</li>
-<li>Lecture o Bible class mode: nananatili sa itaas ang malalaking bold na headers habang nagpapalit sa ibaba ang points at verses.</li>
+<li>Teacher mode: nananatili sa itaas ang malalaking bold na headers habang nagpapalit sa ibaba ang points at verses.</li>
 <li>Ilabas sa TV, o i-download bilang PowerPoint o PDF. Gumagana offline.</li>
 <li>Ipadala sa Awitan Presenter: papasok ang slides sa lineup ng worship team at mag-a-update kapag ipinadala ulit. Kung may slides na ang lineup na ginawa sa ibang device, tatanungin ng Pangaral kung papalitan ito.</li>
 </ul>
@@ -541,7 +541,7 @@ WA=[
   ('Read a sermon file and make a slide for every verse','Basahin ang sermon file at gawan ng slide ang bawat verse','❌','❌','✅'),
   ('English and Tagalog references (Juan 3:16, Mga Gawa 2:38)','English at Tagalog na references (Juan 3:16, Mga Gawa 2:38)','❌',('✅','typed one at a time','isa-isang tina-type'),('✅','found in the sermon','hinahanap sa sermon')),
   ('Slides for the bold main points','Slides para sa naka-bold na main points','❌','👁','✅'),
-  ('Lecture or Bible class mode','Lecture o Bible class mode','❌','👁','✅'),
+  ('Teacher mode','Teacher mode','❌','👁','✅'),
   ('KJV, Berean Standard Bible, Ang Biblia 1905','KJV, Berean Standard Bible, Ang Biblia 1905','❌','✅','✅'),
   ('Two versions on one slide','Dalawang version sa isang slide','❌','❌','✅'),
   ('NKJV or NIV (verses typed in the sermon)','NKJV o NIV (verses na naka-type sa sermon)','❌','👁','✅'),
@@ -1206,7 +1206,7 @@ G_EN=[
  ('Making the slides','make',[
  ('Does Pangaral use a lot of data?','Only the first time: about 2 MB for the app and about 1.2 MB for each Bible version you use. Reading the sermon, making the slides and downloading PowerPoint or PDF happen on the device and use none. Details: <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.'),
   ('How does Pangaral find the verses?','Upload the sermon (Word .docx, PDF, OpenDocument or text) or paste it. Pangaral reads references like “John 3:16”, “Juan 3:16-18” or “Rom. 8:28” and makes one slide per verse, in the order of the sermon. Check the list in step 2: untick a verse you won’t show, or fix a reference by typing over it.'),
-  ('Can main points have their own slides?','Yes. Words in bold in your sermon each get a slide, in sermon order. In “Lecture or Bible class” mode, big bold headers stay at the top while the points and verses under them change below.'),
+  ('Can main points have their own slides?','Yes. Words in bold in your sermon each get a slide, in sermon order. In Teacher mode, big bold headers stay at the top while the points and verses under them change below.'),
   ('Which Bible versions are built in?','The King James Version, the Berean Standard Bible and Ang Biblia 1905 (Tagalog). You can show two at once, for example English with Tagalog below it.'),
   ('How do we use the NKJV, NIV or another version?','Those versions are copyrighted, so they can’t be built into a free tool. Type or paste the verses in italics next to their references in your sermon, like “John 3:16 (NKJV) <i>For God so loved the world…</i>”. Those exact words go on the slides. For NKJV, the required copyright line is filled in for you on the last slide.'),
   ('Is my sermon uploaded anywhere?','No. The file is read inside your browser and stays on your device. Only when you tap “Send to Awitan Presenter” are the slides themselves sent to your team’s lineup.'),
@@ -1238,7 +1238,7 @@ G_FIL=[
  ('Paggawa ng slides','make',[
  ('Malakas ba sa data ang Pangaral?','Sa unang beses lang: mga 2 MB para sa app at mga 1.2 MB sa bawat Bible version na gagamitin. Sa device mismo ginagawa ang pagbasa ng sermon, paggawa ng slides at pag-download ng PowerPoint o PDF, kaya walang data. Detalye: <a href="/guides/mobile-data/">Gaano kalaking data ang nagagamit ng apps</a>.'),
   ('Paano hinahanap ng Pangaral ang verses?','I-upload ang sermon (Word .docx, PDF, OpenDocument o text) o i-paste ito. Binabasa ng Pangaral ang references gaya ng “John 3:16”, “Juan 3:16-18” o “Rom. 8:28” at gumagawa ng isang slide bawat verse, ayon sa pagkakasunod sa sermon. I-check ang listahan sa step 2: alisin ang check sa verse na hindi ipapakita, o ayusin ang reference sa pag-type sa ibabaw nito.'),
-  ('Puwede bang may sariling slide ang main points?','Oo. May sariling slide ang bawat salitang naka-bold sa sermon, ayon sa pagkakasunod. Sa “Lecture o Bible class” mode, nananatili sa itaas ang malalaking bold na headers habang nagpapalit sa ibaba ang points at verses.'),
+  ('Puwede bang may sariling slide ang main points?','Oo. May sariling slide ang bawat salitang naka-bold sa sermon, ayon sa pagkakasunod. Sa Teacher mode, nananatili sa itaas ang malalaking bold na headers habang nagpapalit sa ibaba ang points at verses.'),
   ('Anong Bible versions ang kasama na?','Ang King James Version, ang Berean Standard Bible at ang Ang Biblia 1905 (Tagalog). Puwedeng sabay ang dalawa, halimbawa English na may Tagalog sa ibaba.'),
   ('Paano gagamitin ang NKJV, NIV o ibang version?','Copyrighted ang mga version na iyon, kaya hindi sila maisasama sa libreng tool. I-type o i-paste ang verses nang naka-italic sa tabi ng references sa sermon, gaya ng “John 3:16 (NKJV) <i>For God so loved the world…</i>”. Ang eksaktong mga salitang iyon ang ilalagay sa slides. Para sa NKJV, kusang inilalagay ang kailangang copyright line sa huling slide.'),
   ('Ina-upload ba kung saan ang sermon ko?','Hindi. Binabasa ang file sa loob ng browser mo at nananatili sa device mo. Kapag i-tap mo lang ang “Ipadala sa Awitan Presenter” saka ipinapadala ang slides mismo sa lineup ng team ninyo.'),
