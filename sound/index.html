@@ -99,8 +99,28 @@ summary{cursor:pointer;font-weight:600}
 .subnav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:6px}
 .subnav a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
 .subnav a[aria-current]{background:#3a2e12;color:#fff;border-color:#3a2e12}
-.listen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.listen .l{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.start{border:2px solid var(--ac);background:light-dark(#fffaf0,#1f1a10)}
+.start-k{display:inline-block;background:var(--ac);color:#2b2414;font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.start-h{font-size:clamp(20px,4.6vw,26px);line-height:1.2;margin:0 0 12px}
+.start-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:14px}
+.start-svg{width:100%;height:auto}
+.start-steps{margin:0;padding-left:22px;font-size:15.5px}.start-steps li{margin:0 0 10px}.start-steps li::marker{font-weight:700;color:var(--acd)}
+@media(max-width:480px){.start-grid{grid-template-columns:110px minmax(0,1fr);gap:12px}.start-steps{font-size:14.5px;padding-left:18px}}
+.start-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:600px){
+  .top{padding-top:14px;padding-bottom:8px;gap:4px 12px}
+  .top h1{font-size:24px}
+  .top > p{display:none}
+  .subnav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:calc(-1 * max(4vw,16px));padding-right:16px}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav a{white-space:nowrap;flex:none}
+  .wrap{gap:12px}
+}
+@media(max-width:380px){.top h1{font-size:21px}.start-h{font-size:19px}.start-grid{grid-template-columns:96px minmax(0,1fr)}}
+.start-go #startBtn{min-width:200px}
+.start-more{margin-top:12px}
+.start.is-on{border-color:var(--ok)}.start.is-on .start-h,.start.is-on .start-k,.start.is-on #startHow{display:none}
+.start.is-on.show-how .start-h,.start.is-on.show-how #startHow{display:grid}.start.is-on.show-how .start-h{display:block}
 .step{position:relative;padding-left:58px}
 .step .n{position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:#3a2e12;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .step h2{font-size:20px}
@@ -185,16 +205,38 @@ body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
 </header>
 
 <main class="wrap">
-  <section class="card listen">
-    <div class="l">
+  <section class="card start" id="startCard">
+    <div class="start-k" data-tl="Magsimula dito">Start here</div>
+    <h2 class="start-h" data-tl="Ilagay ang phone sa gitna ng hall, tapos pindutin ang Makinig">Put the phone in the middle of the hall, then press Listen</h2>
+    <div class="start-grid" id="startHow">
+      <svg class="start-svg" viewBox="0 0 220 250" role="img" aria-labelledby="startSvgT"><title id="startSvgT">Top view of the hall: the phone lies on a seat in the middle of the congregation, its bottom edge pointing to the stage</title>
+      <rect x="20" y="10" width="180" height="40" rx="8" fill="#3a2e12"/><text x="110" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#e3c786" font-family="Outfit,system-ui,sans-serif">STAGE</text>
+      <g fill="none" stroke="#c9bb98" stroke-width="2">
+        <rect x="30" y="82" width="22" height="16" rx="3"/><rect x="58" y="82" width="22" height="16" rx="3"/><rect x="86" y="82" width="22" height="16" rx="3"/><rect x="112" y="82" width="22" height="16" rx="3"/><rect x="140" y="82" width="22" height="16" rx="3"/><rect x="168" y="82" width="22" height="16" rx="3"/>
+        <rect x="30" y="112" width="22" height="16" rx="3"/><rect x="58" y="112" width="22" height="16" rx="3"/><rect x="86" y="112" width="22" height="16" rx="3"/><rect x="112" y="112" width="22" height="16" rx="3"/><rect x="140" y="112" width="22" height="16" rx="3"/><rect x="168" y="112" width="22" height="16" rx="3"/>
+        <rect x="30" y="172" width="22" height="16" rx="3"/><rect x="58" y="172" width="22" height="16" rx="3"/><rect x="86" y="172" width="22" height="16" rx="3"/><rect x="112" y="172" width="22" height="16" rx="3"/><rect x="140" y="172" width="22" height="16" rx="3"/><rect x="168" y="172" width="22" height="16" rx="3"/>
+        <rect x="30" y="202" width="22" height="16" rx="3"/><rect x="58" y="202" width="22" height="16" rx="3"/><rect x="86" y="202" width="22" height="16" rx="3"/><rect x="112" y="202" width="22" height="16" rx="3"/><rect x="140" y="202" width="22" height="16" rx="3"/><rect x="168" y="202" width="22" height="16" rx="3"/>
+      </g>
+      <rect x="86" y="142" width="48" height="16" rx="3" fill="#e3c786" opacity=".35"/>
+      <rect x="101" y="138" width="18" height="30" rx="4" fill="#14504a"/><rect x="104" y="142" width="12" height="18" rx="1.5" fill="#7fd1b9"/><circle cx="110" cy="139.5" r="1.6" fill="#e3c786"/>
+      <path d="M110 132V60" stroke="#2e9e5b" stroke-width="3" stroke-dasharray="5 4"/><path d="M103 66l7-10 7 10" fill="none" stroke="#2e9e5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="110" y="244" text-anchor="middle" font-size="12" fill="#8a7d61" font-family="Outfit,system-ui,sans-serif">BOOTH</text><rect x="80" y="226" width="60" height="6" rx="3" fill="#c9bb98"/>
+    </svg>
+      <ol class="start-steps">
+        <li data-tl="<b>Sa gitna ng congregation</b>, sa upuan o stand. Hindi sa booth. Parehong lugar tuwing Sunday."><b>In the middle of the congregation</b>, on a seat or stand. Not at the booth. Same spot every Sunday.</li>
+        <li data-tl="<b>Ibaba ng phone nakaturo sa stage</b> (nandoon ang mic). Walang nakatakip; huwag hawakan."><b>Bottom of the phone toward the stage</b> (that is where the mic is). Nothing covering it; hands off.</li>
+        <li data-tl="<b>Pindutin ang Makinig</b> at payagan ang mic. Isang beses lang para sa lahat ng hakbang."><b>Press Listen</b> and allow the mic. Once covers every step.</li>
+      </ol>
+    </div>
+    <div class="start-go">
       <button class="pri big" id="startBtn" type="button" data-tl="▶ Makinig">▶ Listen</button><button id="stopBtn" type="button" hidden data-tl="■ Itigil">■ Stop</button>
       <span class="pill" id="pillMic" data-tl="Mic: naka-off">Mic: off</span>
       <span class="pill" id="pillRef" data-tl="Wala pang na-remember na Sunday">No remembered Sunday yet</span>
     </div>
+    <p class="small" id="micNote" style="margin:8px 0 0"></p>
     <div class="row" id="teamRow" hidden style="flex-basis:100%"><label for="teamSel" style="font-weight:600;font-size:14.5px" data-tl="Sinong team ang tumutugtog ngayon?">Which team is playing today?</label><select id="teamSel" style="flex:1 1 180px;font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></select></div>
-    <div class="row"><button type="button" id="hallBtn" data-tl="📱 Hall phone mode">📱 Hall phone mode</button><button type="button" id="storyBtn" data-tl="▶ Subukan ang kuwento (walang banda)">▶ Try the story (no band needed)</button></div>
+    <div class="row start-more"><button type="button" id="storyBtn" data-tl="▶ Bago pa lang? Subukan muna ang kuwento (5 min, walang banda)">▶ New here? Try the story first (5 min, no band)</button><button type="button" id="hallBtn" data-tl="📱 Hall phone mode">📱 Hall phone mode</button><button type="button" id="howBtn" hidden data-tl="Paano ilagay ang phone?">How to place the phone?</button></div>
   </section>
-  <p class="small" id="micNote" style="margin:-4px 2px 0" data-tl="Ilagay ang phone sa gitna ng hall, sa upuan o stand, mic nakaharap sa stage. Isang Makinig lang para sa lahat ng hakbang.">Put the phone in the middle of the hall, on a seat or a stand, mic facing the stage. One Listen covers every step.</p>
 
   <!-- STEP 1 -->
   <section class="card step" id="s1"><div class="n">1</div>
@@ -430,7 +472,9 @@ function loop(){if(!running)return;raf=requestAnimationFrame(loop);var now=perfo
   if(now-lastMixT>1500){lastMixT=now;renderMix(bandCur)}}
 
 /* ---------- pills ---------- */
-function pills(){var m=$('pillMic');m.className='pill'+(running?' on':'');m.textContent=t(running?'micOn':'micOff');
+function startCardUI(){var c=$('startCard');c.classList.toggle('is-on',running);if(!running)c.classList.remove('show-how');$('howBtn').hidden=!running}
+$('howBtn').onclick=function(){$('startCard').classList.toggle('show-how')};
+function pills(){startCardUI();var m=$('pillMic');m.className='pill'+(running?' on':'');m.textContent=t(running?'micOn':'micOff');
   var ap=(typeof activeProf==='function')?activeProf():null;var r=$('pillRef');r.className='pill'+(remembered()||preset()?' on':'');r.textContent=remembered()?t('refOn')+(ap?ap.name+' · ':'')+remDate():preset()?t('refPreset'):t('refOff');if(typeof lineupUI==='function')lineupUI();if(typeof teamUI==='function')teamUI();
   $('remClear').hidden=!remembered();$('remSt').textContent=remembered()?fill(t('remDone'),{date:remDate()}):'';if(typeof hallUI==='function')hallUI()}
 
