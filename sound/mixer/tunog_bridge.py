@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Tunog Bridge: feeds the Tunog mixer page (https://agapay.dunong.org/sound/mixer/) with
-  - per-channel audio levels from the mixer's USB interface (Allen & Heath CQ, SQ, Qu: up to 24/32 channels)
+  - per-channel audio levels from any mixer or interface with USB multitrack (Allen & Heath CQ, Zoom LiveTrak L-12/L-20,
+    Tascam Model 12/16/24, Soundcraft Signature MTK, a Behringer UMC1820 on an analog mixer's direct outs, ...)
   - fader positions and mutes from the mixer over MIDI-over-TCP (Allen & Heath CQ protocol, port 51325)
 It only READS. It never changes anything on the mixer. Nothing leaves the laptop: the page talks to this
 program on localhost only.
@@ -11,7 +12,7 @@ Made by Dunong (https://dunong.org). Free to use and share.
 Setup (once):
     python3 -m pip install sounddevice numpy websockets
 Run:
-    python3 tunog_bridge.py                      # auto-picks the first input device whose name contains "CQ"
+    python3 tunog_bridge.py                      # auto-picks the input device with the most channels (the mixer)
     python3 tunog_bridge.py --device "CQ"        # pick a device by (part of) its name
     python3 tunog_bridge.py --cq 192.168.1.1     # also read faders from the CQ at this IP (see the mixer's Settings > Network)
     python3 tunog_bridge.py --list               # list audio input devices
@@ -169,11 +170,17 @@ class DemoSource(threading.Thread):
 
 # ---------------------------------------------------------------- main
 def pick_device(sd, name):
+    """By name if given/found; otherwise the input device with the most channels (the mixer, not the built-in mic)."""
     devs = sd.query_devices()
+    if name:
+        for i, d in enumerate(devs):
+            if d["max_input_channels"] > 0 and name.lower() in d["name"].lower():
+                return i, d
+    best = None
     for i, d in enumerate(devs):
-        if d["max_input_channels"] > 0 and name.lower() in d["name"].lower():
-            return i, d
-    return None, None
+        if d["max_input_channels"] >= 4 and (best is None or d["max_input_channels"] > devs[best]["max_input_channels"]):
+            best = i
+    return (best, devs[best]) if best is not None else (None, None)
 
 async def serve(analyzer, cq, device_name):
     import websockets
@@ -200,7 +207,7 @@ async def serve(analyzer, cq, device_name):
 
 def main():
     ap = argparse.ArgumentParser(description="Tunog Bridge (read-only)")
-    ap.add_argument("--device", default="CQ", help="part of the audio input device name (default: CQ)")
+    ap.add_argument("--device", default="", help="part of the audio input device name (default: the input with the most channels, e.g. CQ, L-12, Model 12, UMC1820)")
     ap.add_argument("--cq", default=None, help="IP address of the CQ for fader positions (MIDI over TCP)")
     ap.add_argument("--channels", type=int, default=0, help="number of channels to read (default: all)")
     ap.add_argument("--list", action="store_true"); ap.add_argument("--demo", action="store_true")
@@ -224,7 +231,7 @@ def main():
         return
     idx, dev = pick_device(sd, a.device)
     if idx is None:
-        print(f"No input device containing '{a.device}'. Is the mixer's USB cable connected? Use --list to see devices."); sys.exit(1)
+        print(f"No multichannel input device found{(' containing ' + repr(a.device)) if a.device else ''}. Is the mixer's USB cable connected? Use --list to see devices."); sys.exit(1)
     ch = a.channels or dev["max_input_channels"]; sr = int(dev["default_samplerate"]) or 48000
     an = Analyzer(ch, sr)
     def cb(indata, frames, t, status):
