@@ -162,7 +162,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 
   <section class="card" id="soloCard">
     <h2 data-tl="Solo check: aling instrumento ang sobra?">Solo check: which instrument is too loud?</h2>
-    <p class="muted" data-tl="Sa soundcheck, i-solo ang bawat instrumento nang 10 segundo habang nakikinig ang phone. Sa Sunday na tama ang mix, i-save ang lahat bilang reference. Sa susunod na soundcheck, i-solo ulit at makikita agad kung sino ang +4 dB. Parehong phone, parehong lugar.">At soundcheck, solo each instrument for 10 seconds while the phone listens. On a Sunday the mix is right, save them all as the reference. At the next soundcheck, solo again and you see at once who is +4 dB. Same phone, same spot.</p>
+    <p class="muted" data-tl="Sa soundcheck, <b>isang musikero lang ang tutugtog</b> nang 10 segundo habang nakikinig ang phone; tahimik muna ang iba (huwag gamitin ang Solo/PFL ng mixer, sa headphones lang iyon). Sa Sunday na tama ang mix, i-save ang lahat bilang reference. Sa susunod na soundcheck, ulitin at makikita agad kung sino ang +4 dB. Parehong phone, parehong lugar.">At soundcheck, <b>only one musician plays</b> for 10 seconds while the phone listens; everyone else stays quiet (don't use the mixer's Solo/PFL, which only changes the headphones). On a Sunday the mix is right, save them all as the reference. At the next soundcheck, repeat and you see at once who is +4 dB. Same phone, same spot.</p>
     <ul class="inst" id="instList"></ul>
     <div class="row" style="margin-top:6px">
       <input type="text" id="instNew" placeholder="e.g. Cajon" style="flex:1 1 160px;font-size:15px;min-height:40px" data-tl-ph="hal. Cajon">
@@ -237,7 +237,7 @@ var T={en:{
   refUp:' is louder than the reference by ',refDown:' is softer than the reference by ',
   refOk:['Matches the reference','All six bands are within 3 dB of the reference Sunday.'],
   noMic:'The microphone was not allowed. In the browser settings, allow the microphone for agapay.dunong.org, then reload.',refNote:'Reference saved on ',startFirst:'Start the analyzer first.',capturing:'Keep the band playing…',refDone:'Reference saved.',
-  solo:'Solo 10 s',remove:'remove',today:'today',refd:'ref',noSolo:'not yet',soloRefDone:'Solo reference saved: ',soloNeed:'Solo at least one instrument first.',mostly:'Mostly: ',soloClearQ:'Clear all solo data on this phone?',dflt:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads']},
+  solo:'Solo 10 s',remove:'remove',today:'today',refd:'ref',noSolo:'not yet',soloRefDone:'Solo reference saved: ',soloNeed:'Check at least one instrument first.',mostly:'Mostly: ',soloClearQ:'Clear all solo data on this phone?',dflt:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads']},
  tl:{
   noSig:'Naghihintay ng tunog…',
   mud:['Mud sa low-mids (150–400 Hz)','Cut ng 2–4 dB sa paligid ng 250 Hz sa keys, acoustic guitar at BGVs, at high-pass ang lahat maliban sa kick at bass.'],
@@ -250,7 +250,7 @@ var T={en:{
   refUp:' ay mas malakas kaysa reference ng ',refDown:' ay mas mahina kaysa reference ng ',
   refOk:['Tugma sa reference','Lahat ng anim na band ay nasa loob ng 3 dB ng reference Sunday.'],
   noMic:'Hindi pinayagan ang microphone. Sa settings ng browser, payagan ang microphone para sa agapay.dunong.org, tapos i-reload.',refNote:'Na-save ang reference noong ',startFirst:'I-start muna ang analyzer.',capturing:'Patuloy na patugtugin ang banda…',refDone:'Na-save ang reference.',
-  solo:'Solo 10 s',remove:'alisin',today:'ngayon',refd:'ref',noSolo:'wala pa',soloRefDone:'Na-save ang solo reference: ',soloNeed:'I-solo muna kahit isang instrumento.',mostly:'Pinakamalamang: ',soloClearQ:'Burahin ang lahat ng solo data sa phone na ito?',dflt:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads']}};
+  solo:'Solo 10 s',remove:'alisin',today:'ngayon',refd:'ref',noSolo:'wala pa',soloRefDone:'Na-save ang solo reference: ',soloNeed:'I-check muna kahit isang instrumento.',mostly:'Pinakamalamang: ',soloClearQ:'Burahin ang lahat ng solo data sa phone na ito?',dflt:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads']}};
 function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Made by Dunong (https://dunong.org). Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tunog Quick Start: your first Sunday in 10 steps (for a new sound operator)</title>
+<meta name="description" content="The simplest Tunog guide for someone new to the sound booth: where to put the phone, how to check each instrument, what to do for every answer the app gives, and where gain, low cut, EQ and fader are on your mixer. With screenshots.">
+<link rel="canonical" href="https://agapay.dunong.org/guides/en/tunog-quick-start/"><link rel="alternate" hreflang="fil" href="https://agapay.dunong.org/guides/tunog-quick-start/"><link rel="alternate" hreflang="en" href="https://agapay.dunong.org/guides/en/tunog-quick-start/"><link rel="alternate" hreflang="x-default" href="https://agapay.dunong.org/guides/tunog-quick-start/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Tunog Quick Start: your first Sunday in 10 steps"><meta property="og:description" content="The simplest Tunog guide for someone new to the sound booth: where to put the phone, how to check each instrument, what to do for every answer the app gives, and where gain, low cut, EQ and fader are on your mixer. With screenshots."><meta property="og:url" content="https://agapay.dunong.org/guides/en/tunog-quick-start/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Tunog Quick Start: your first Sunday in 10 steps", "description": "The simplest Tunog guide for someone new to the sound booth: where to put the phone, how to check each instrument, what to do for every answer the app gives, and where gain, low cut, EQ and fader are on your mixer. With screenshots.", "url": "https://agapay.dunong.org/guides/en/tunog-quick-start/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}, "publisher": {"@type": "Organization", "name": "Dunong Agapay", "url": "https://agapay.dunong.org"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can't I use the mixer's Solo button?", "acceptedAnswer": {"@type": "Answer", "text": "On most mixers, Solo or PFL only sends the channel to the operator's headphones. Everything keeps playing through the speakers, so the phone would hear the whole band. That is why only one musician plays while the app counts."}}, {"@type": "Question", "name": "What if our mixer has no “Mid” knob?", "acceptedAnswer": {"@type": "Answer", "text": "Use the closest one: with only Low and High, cut Low for “muddy” and High for “sharp.” With two Mids, Low-Mid is for “muddy” and High-Mid is for “the singer is hard to understand.”"}}, {"@type": "Question", "name": "What do I do when there is a squeal (feedback)?", "acceptedAnswer": {"@type": "Answer", "text": "Bring the master down at once, then find the mic pointing at a speaker or monitor and move it away. Tunog does not detect this."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap"></noscript>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--mat:light-dark(#e3c786,#4a3b17);--acd:light-dark(#8a6516,#ecd59f);--red:light-dark(#a3202c,#f08a8f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acd)}
+.hero{background:var(--mat);padding:20px max(5vw,16px) clamp(36px,5vw,64px);position:relative}
+.hero .nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:clamp(20px,4vw,40px)}
+.hero .nav a{color:#2b2414;font-weight:600;text-decoration:none}.hero .nav a.made{font-weight:400;font-size:13px;opacity:.75}
+.hero small{font-weight:600;font-size:15px;color:#2b2414;opacity:.8}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;margin:6px 0 12px;font-weight:700;color:#2b2414;text-wrap:balance;max-width:20em}
+.hero p{margin:0;max-width:38em;color:#2b2414;font-size:18px}
+@media(prefers-color-scheme:dark){.hero .nav a,.hero small,.hero h1,.hero p{color:#f4eee0}}
+:root[data-theme=dark] .hero *{color:#f4eee0}
+main{padding:clamp(28px,4vw,48px) max(5vw,16px) 56px}
+.art{max-width:740px;margin:0 auto}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;margin:0 0 28px}
+.toc b{width:100%}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:40px 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 4px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:1.3em}li{margin:4px 0}
+.note{color:var(--soft);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:34px 0;padding:20px 22px;border-radius:16px;background:var(--mat);color:#2b2414}
+.cta p{margin:0;flex:1 1 260px;color:#2b2414;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#2b2414;color:#fbf3dc;font-weight:600;text-decoration:none}
+.chk{list-style:none;padding:0}.chk li{position:relative;padding-left:34px;margin:8px 0}.chk li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border:2px solid var(--acd);border-radius:5px}
+.ex{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin:12px 0}
+.ex .lb{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.ex p{margin:0 0 4px;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.5}
+.vs{border-left:4px solid var(--mat);padding:4px 0 4px 14px;margin:12px 0;font-style:italic}
+.vs cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:2px}
+.go{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;max-width:1000px;margin:0 auto}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit}
+.card h2{font-size:22px;margin:0 0 6px}.card p{margin:0;color:var(--soft);font-size:16px}.card span{display:inline-block;margin-top:12px;font-weight:600;color:var(--acd)}
+footer.lfoot a{color:var(--acd)}
+@media print{.hero .nav,.cta,.dfam,.lfoot{display:none!important}}
+.hero .lsw{font-size:14px;color:#2b2414}.hero .lsw b{font-weight:700}.hero .lsw a{font-weight:600}@media(prefers-color-scheme:dark){.hero .lsw{color:#f4eee0}}
+</style>
+<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('agapay-lang',a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}})</script><!--/lan-->
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
+<header class="hero">
+ <div class="nav"><a href="/guides/">‹ Guides</a><span class="lsw"><a href="/guides/tunog-quick-start/" hreflang="fil" lang="fil">Tagalog</a> · <b>English</b> · <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></span></div>
+ <small>Guide · Tunog: sound for the worship team</small>
+ <h1>Tunog Quick Start: your first Sunday in 10 steps</h1>
+ <p>New to the sound booth? This is all you need for your first Sunday. One phone, about 30 minutes before the service. Everything else can wait.</p>
+</header>
+<main>
+<article class="art">
+
+<nav class="toc" aria-label="Contents"><b>Contents</b><a href="#before">Before Sunday</a><a href="#mixer">Where it is on the mixer</a><a href="#sunday">On Sunday</a><a href="#says">When the app says…</a><a href="#next">Next</a></nav>
+<style>
+.shot{margin:12px 0 20px;max-width:400px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -14px rgba(58,46,18,.45)}.shot figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.qs{counter-reset:qs;list-style:none;padding:0;margin:0}
+.qs>li{position:relative;padding:0 0 6px 54px;margin:0 0 18px;counter-increment:qs}
+.qs>li::before{content:counter(qs);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;background:#3a2e12;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.qs>li>b.t{display:block;font-size:19px;margin-bottom:4px}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 18px;margin:14px 0}.box b.h{display:block;margin-bottom:6px;font-size:17px}
+.vm{border-left:5px solid var(--vc);background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 14px;border:1px solid var(--line);border-left-width:5px;border-left-color:var(--vc)}
+.vm .s{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.vm .say{display:block;font-weight:700;font-size:17px;color:var(--vc);margin:2px 0 6px}
+.vm .do{display:block}.vm .do b{color:inherit}
+.vm small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.vm.ok{--vc:#2e9e5b}.vm.warn{--vc:#a87a00}.vm.bad{--vc:#c23a33}
+.mixmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0}
+.mixmap svg{width:100%;height:auto;max-width:330px;display:block;margin:0 auto}
+.mixmap .lg{margin:6px 0 0;padding-left:0;list-style:none;font-size:15px}.mixmap .lg li{margin:0 0 5px}
+</style>
+<div class="box"><b class="h">Three things to remember</b>
+<ul>
+<li>The <b>lead vocal</b> is the clearest thing in the room.</li>
+<li>Check <b>one at a time</b>: one musician plays, everyone else quiet.</li>
+<li><b>One change</b> at a time, then look at the app again.</li>
+</ul></div>
+
+<h2 id="before">Before Sunday (once, 10 minutes)</h2>
+<ol class="qs">
+<li><b class="t">Open Tunog and add it to the home screen</b>
+On the phone, open <a href="/sound/">agapay.dunong.org/sound</a>. Android (Chrome): menu ⋮ › <i>Add to Home screen</i>. iPhone (Safari): Share › <i>Add to Home Screen</i>. It then looks like an app, with its own icon.</li>
+<li><b class="t">Try the story</b>
+Press <b>New here? Try the story first</b>. Five minutes, no band, and you see the whole app with an example.
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/02-listen-button.webp" width="760" height="1270" alt="The Start here card with Listen and Try the story" loading="lazy"><figcaption>The <b>Start here</b> card: Listen and the story are here.</figcaption></figure></li>
+<li><b class="t">Pick the band lineup</b>
+In Step 1, pick the closest one in the dropdown: <i>Acoustic set</i>, <i>Keys-led</i>, <i>Full band</i>, or <i>Small group</i>. Press <b>×</b> on instruments you don't have.
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/25-lineup-picker.webp" width="604" height="82" alt="Band lineup dropdown" loading="lazy"><figcaption>The lineup picker.</figcaption></figure></li>
+</ol>
+
+<h2 id="mixer">Where is it on the mixer?</h2>
+<p>You will touch only five things. Mixers look different, but this is a typical analog mixer, and below it the Allen &amp; Heath CQ.</p>
+<div class="mixmap">
+<div><svg viewBox="0 0 330 560" role="img" aria-label="Analog mixer channel strip with numbered controls" font-family="Outfit,system-ui,sans-serif">
+<rect x="40" y="8" width="60" height="540" rx="10" fill="#efe6d0" stroke="#c9bb98"/><text x="70" y="26" text-anchor="middle" font-size="8.5" fill="#8a7d61">one channel</text>
+<circle cx="70" cy="55" r="15" fill="#2b2414" stroke="#c23a33" stroke-width="3"/><path d="M70 55 L70 43" stroke="#c23a33" stroke-width="3" stroke-linecap="round"/><text x="100" y="60" font-size="13" font-weight="700" fill="#3a2e12">① GAIN</text>
+<rect x="52" y="88" width="36" height="18" rx="4" fill="#2b2414"/><circle cx="62" cy="97" r="4" fill="#7fd1b9"/><text x="100" y="102" font-size="13" font-weight="700" fill="#3a2e12">② LOW CUT</text>
+<circle cx="70" cy="140" r="15" fill="#2b2414" stroke="#e3c786" stroke-width="3"/><path d="M70 140 L70 128" stroke="#e3c786" stroke-width="3" stroke-linecap="round"/><text x="100" y="145" font-size="13" font-weight="700" fill="#3a2e12">③ HIGH</text><circle cx="70" cy="185" r="15" fill="#2b2414" stroke="#e3c786" stroke-width="3"/><path d="M70 185 L70 173" stroke="#e3c786" stroke-width="3" stroke-linecap="round"/><text x="100" y="190" font-size="13" font-weight="700" fill="#3a2e12">③ MID</text><circle cx="70" cy="230" r="15" fill="#2b2414" stroke="#e3c786" stroke-width="3"/><path d="M70 230 L70 218" stroke="#e3c786" stroke-width="3" stroke-linecap="round"/><text x="100" y="235" font-size="13" font-weight="700" fill="#3a2e12">③ LOW</text>
+<text x="100" y="250" font-size="11" fill="#8a7d61">EQ</text>
+<circle cx="70" cy="285" r="15" fill="#2b2414" stroke="#e3c786" stroke-width="3"/><path d="M70 285 L70 273" stroke="#e3c786" stroke-width="3" stroke-linecap="round"/><text x="100" y="290" font-size="13" font-weight="700" fill="#3a2e12"> PAN</text>
+<circle cx="70" cy="322" r="6" fill="#c23a33"/><text x="100" y="327" font-size="13" font-weight="700" fill="#3a2e12">④ PEAK</text>
+<rect x="50" y="342" width="40" height="18" rx="4" fill="#2b2414"/><text x="70" y="355" text-anchor="middle" font-size="9" fill="#fff">MUTE</text>
+<rect x="50" y="366" width="40" height="18" rx="4" fill="#5f8fd8"/><text x="70" y="379" text-anchor="middle" font-size="9" fill="#fff">SOLO</text>
+<text x="100" y="380" font-size="13" font-weight="700" fill="#5f8fd8">⑥ SOLO / PFL</text>
+<rect x="66" y="400" width="8" height="130" rx="4" fill="#c9bb98"/><rect x="52" y="450" width="36" height="22" rx="4" fill="#3a2e12"/><rect x="52" y="459" width="36" height="4" fill="#e3c786"/>
+<text x="100" y="466" font-size="13" font-weight="700" fill="#3a2e12">⑤ FADER</text>
+<rect x="238" y="380" width="60" height="168" rx="10" fill="#efe6d0" stroke="#c9bb98"/><text x="268" y="398" text-anchor="middle" font-size="10" fill="#8a7d61">main</text>
+<rect x="264" y="410" width="8" height="120" rx="4" fill="#c9bb98"/><rect x="250" y="440" width="36" height="22" rx="4" fill="#c23a33"/>
+<text x="268" y="372" text-anchor="middle" font-size="13" font-weight="700" fill="#c23a33">⑦ MASTER</text>
+</svg></div>
+<div>
+<ol class="lg">
+<li><b>① Gain</b> (or Trim): how strong the signal comes in from the mic. Set once at soundcheck.</li>
+<li><b>② Low cut</b> (or HPF, 80 Hz): ON for everything except kick and bass.</li>
+<li><b>③ EQ</b> (High, Mid, Low): the “colour” of the sound. Cut before you boost.</li>
+<li><b>④ Peak / meter</b>: red means too much gain. Lower ①.</li>
+<li><b>⑤ Fader</b>: how loud the channel is in the mix. This is the app's “turn down about 4.”</li>
+<li><b>⑥ Solo / PFL</b>: <b>don't use it for Tunog.</b> It only changes the headphones, not the speakers.</li>
+<li><b>⑦ Master</b>: the loudness of the whole hall. Move this when Step 3 is red.</li>
+</ol>
+</div></div>
+<div class="box"><b class="h">On an Allen &amp; Heath CQ (CQ-MixPad on a tablet)</b>
+<ul>
+<li>Tap the channel's name to open its <b>Processing</b>.</li>
+<li><b>① Gain</b> and <b>② HPF</b> (low cut): in <b>Preamp</b>. The CQ has <b>Gain Assistant › Auto Set</b>, which sets the gain by itself while the instrument plays: a good choice for a beginner.</li>
+<li><b>③ EQ</b>: in <b>PEQ</b>. For something simpler, <b>EasyEQ</b> (a Quick Channel) has just Low, Mid and High.</li>
+<li><b>⑤ Fader</b> and <b>④ meter</b>: on the main Mix screen. <b>⑦ Master</b>: the Main LR fader.</li>
+</ul></div>
+
+<h2 id="sunday">On Sunday (about 30 minutes before the service)</h2>
+<ol class="qs" start="4" style="counter-reset:qs 3">
+<li><b class="t">Put the phone in the middle of the hall</b>
+On a seat or stand where the congregation sits, not at the booth. <b>Bottom of the phone toward the stage</b> (that is where the mic is). Press <b>Listen</b> and allow the mic. Same spot every Sunday.</li>
+<li><b class="t">Gain and low cut</b>
+While the band sets up: switch the <b>low cut ②</b> ON for everything except kick and bass. Have each one sing or play loud and raise the <b>gain ①</b> until the meter is yellow, not red. (On a CQ: Auto Set.) Then leave the gain alone.</li>
+<li><b class="t">One at a time</b>
+Start with the lead vocal: <b>only they sing, everyone else quiet</b>. Press <b>Solo 10 s</b> next to their name and let them sing until the count ends. Repeat for BGVs, piano and the rest.
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/10-solo-countdown.webp" width="604" height="128" alt="Solo button counting down" loading="lazy"><figcaption>While it counts, keep playing. Don't touch the phone.</figcaption></figure></li>
+<li><b class="t">Fix what the app says for each instrument</b>
+When it says “Too loud: turn down about 4,” lower that channel's <b>fader ⑤</b> by about 4 dB. “Just right” = nothing to do. (On the first Sunday with no lineup chosen you only see “Checked”; that is normal.)
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/17-step1-sunday2.webp" width="760" height="2130" alt="Step 1 answers: Just right, Too loud, A bit soft" loading="lazy"><figcaption>Example answers in Step 1.</figcaption></figure></li>
+<li><b class="t">Whole band, one song</b>
+Have everyone play together. Read the answer in <b>Step 2</b> and find it in <a href="#says">When the app says…</a> below. One change, wait 5 seconds, look again. Then walk to the middle of the hall and listen: can you understand every word the singer sings?</li>
+<li><b class="t">During the service: watch the colour</b>
+In <b>Step 3</b>, green = right. Red = move the <b>master ⑦</b> (down if too loud). It is easier with one person watching the phone and texting the booth.
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/14-step3-too-loud.webp" width="760" height="806" alt="Step 3: 96, Too loud" loading="lazy"><figcaption>Red: bring the master down until it is green.</figcaption></figure></li>
+<li><b class="t">When it sounds right: Remember</b>
+When everyone agrees it sounds good, while the band plays, press <b>★ Remember this Sunday</b>. From then on every answer is “same as the good Sunday,” “louder,” or “softer.”
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/07-remember-card.webp" width="760" height="586" alt="The Remember card" loading="lazy"><figcaption>The most important button in the app.</figcaption></figure></li>
+</ol>
+
+<h2 id="says">When the app says…</h2>
+<p>One card per possible answer. The big text is what you see in the app; underneath is what to do.</p>
+<div class="vm warn"><span class="s">Step 2</span><span class="say">Sounds muddy or thick</span><span class="do">Make sure the <b>low cut ②</b> is ON for everything except kick and bass. On the instruments the app names, turn the <b>Mid ③</b> (or Low-Mid, around 250 Hz) down a little.</span><small>Technical: low-mids 150–400 Hz too strong (mud)</small></div>
+<div class="vm bad"><span class="s">Step 2</span><span class="say">The singer is hard to understand</span><span class="do">Turn the <b>High ③</b> (or High-Mid, 2–4 kHz) down a little on piano and guitars. Then raise the lead vocal <b>fader ⑤</b> until every word is clear at the back.</span><small>Technical: presence 1.5–5 kHz weak</small></div>
+<div class="vm warn"><span class="s">Step 2</span><span class="say">Sharp or tiring to the ears</span><span class="do">Turn the <b>High ③</b> down a little on the instruments named. Move the mic a little further from the singer's mouth.</span><small>Technical: presence around 3 kHz too strong</small></div>
+<div class="vm warn"><span class="s">Step 2</span><span class="say">Too much rumble</span><span class="do">Switch the <b>low cut ②</b> ON for everything except kick and bass. Lower the subwoofer a little if there is one.</span><small>Technical: sub 20–60 Hz too strong</small></div>
+<div class="vm warn"><span class="s">Step 2</span><span class="say">Sounds thin, no body</span><span class="do">Raise the bass and kick <b>faders ⑤</b> a little.</span><small>Technical: low 60–150 Hz weak</small></div>
+<div class="vm warn"><span class="s">Step 2</span><span class="say">Sounds dull or covered</span><span class="do">Add a little <b>High ③</b> on the lead vocal.</span><small>Technical: air above 5 kHz weak</small></div>
+<div class="vm ok"><span class="s">Step 2</span><span class="say">Clear and balanced · Same as the remembered Sunday</span><span class="do">Nothing to do. Use your ears.</span></div>
+<div class="vm bad"><span class="s">Step 1</span><span class="say">Too loud: turn down about 4</span><span class="do">Lower that instrument's <b>fader ⑤</b> by about 4 dB. (“A bit soft: turn up about 2” = raise it about 2.)</span><small>Technical: +4 dB vs remembered Sunday</small></div>
+<div class="vm bad"><span class="s">Step 3</span><span class="say">Too loud: turn the master down</span><span class="do">Lower the <b>master ⑦</b>, not the individual faders, until it is green.</span><small>Technical: 30-second average above the target (dBA)</small></div>
+
+<h2 id="next">Next (once you are comfortable)</h2>
+<p>That is your first Sunday. Once it feels routine, read <a href="/guides/en/tunog-complete-guide/">Part 2: the Complete Guide</a> for the livestream, hall phone mode and alerts, the Sunday log, several worship teams, and real dBA with an SPL meter or an iPhone.</p>
+<div class="cta"><p>Ready. Open Tunog and try the story first.</p><a class="btn" href="/sound/">Open Tunog ›</a></div>
+<h2 id="faq">FAQ</h2><h3>Why can't I use the mixer's Solo button?</h3><p>On most mixers, Solo or PFL only sends the channel to the operator's headphones. Everything keeps playing through the speakers, so the phone would hear the whole band. That is why only one musician plays while the app counts.</p><h3>What if our mixer has no “Mid” knob?</h3><p>Use the closest one: with only Low and High, cut Low for “muddy” and High for “sharp.” With two Mids, Low-Mid is for “muddy” and High-Mid is for “the singer is hard to understand.”</p><h3>What do I do when there is a squeal (feedback)?</h3><p>Bring the master down at once, then find the mic pointing at a speaker or monitor and move it away. Tunog does not detect this.</p>
+
+</article>
+</main>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fguides%2Fen%2Ftunog-quick-start%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
+</body>
+</html>
