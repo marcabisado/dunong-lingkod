@@ -114,18 +114,18 @@ select{font:inherit;font-size:16px;min-height:46px;padding:6px 12px;border-radiu
 <!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
 
 <header class="top">
-  <a class="back" href="/sound/">‹ Tunog</a>
-  <h1 data-tl="Livestream Loudness Meter (LUFS)">Livestream Loudness Meter (LUFS)</h1>
+  <a class="back" href="/sound/">‹ Tunog · Sunday</a>
+  <h1 data-tl="Tama ba ang volume ng livestream? <small style='display:block;font-size:14px;font-weight:500;color:var(--soft)'>Livestream loudness meter: LUFS at true peak, ITU-R BS.1770</small>">Is the livestream volume right? <small style="display:block;font-size:14px;font-weight:500;color:var(--soft)">Livestream loudness meter: LUFS and true peak, ITU-R BS.1770</small></h1>
   <p data-tl="Sukatin ang livestream mix sa LUFS at true peak, ang sukat na ginagamit ng YouTube at Facebook. Ibang level ang hall at ang stream, kaya hiwalay silang binabantayan.">Measure the livestream mix in LUFS and true peak, the units YouTube and Facebook use. The hall and the stream are different levels, so they are watched separately.</p>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="tl">Tagalog</button><button type="button" data-ag-lang="en">English</button></div>
-  <nav class="subnav" aria-label="Tunog tools"><a href="/sound/" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" aria-current="page" data-tl="Livestream LUFS">Livestream LUFS</a><a href="/sound/mix/" data-tl="Mix balance">Mix balance</a><a href="/sound/speakers/" data-tl="Sapat ba ang speakers?">Are the speakers enough?</a><a href="/sound/mixer/" data-tl="Mixer mode (CQ)">Mixer mode (CQ)</a></nav>
+  <nav class="subnav" aria-label="Tunog tools"><a href="/sound/" data-tl="Sunday">Sunday</a><a href="/sound/meter/" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" aria-current="page" data-tl="Livestream LUFS">Livestream LUFS</a><a href="/sound/mix/" data-tl="Mix balance">Mix balance</a><a href="/sound/speakers/" data-tl="Sapat ba ang speakers?">Are the speakers enough?</a><a href="/sound/mixer/" data-tl="Mixer mode (CQ)">Mixer mode (CQ)</a></nav>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
 </header>
 
 <main class="wrap">
   <section class="card meter" id="meterCard">
     <div class="big" id="bigNum">--</div>
-    <div class="unit" data-tl="LUFS · short-term (3 s)">LUFS · short-term (3 s)</div>
+    <div class="unit" data-tl="volume ng stream ngayon (short-term LUFS, 3 s)">stream volume now (short-term LUFS, 3 s)</div>
     <div class="zone" id="zoneTxt">&nbsp;</div>
     <div class="sub" id="subTxt" data-tl="Piliin ang input ng stream audio at pindutin ang Start.">Choose the stream audio input and press Start.</div>
     <div class="startbox">
@@ -135,8 +135,8 @@ select{font:inherit;font-size:16px;min-height:46px;padding:6px 12px;border-radiu
     <div class="gauge" id="gauge" style="--g1:20%;--g2:35%;--g3:65%;--g4:80%"><i id="needle" style="--x:0%"></i></div>
     <div class="gauge-l"><span id="gl0">-30</span><span id="gl1">-22</span><span id="gl2">-14</span><span id="gl3">-6</span><span id="gl4">0</span></div>
     <div class="lufs">
-      <div><b id="stInt">--</b><span data-tl="integrated (buong session)">integrated (whole session)</span></div>
-      <div><b id="stMom">--</b><span data-tl="momentary (400 ms)">momentary (400 ms)</span></div>
+      <div><b id="stInt">--</b><span data-tl="buong service (integrated LUFS)">whole service (integrated LUFS)</span></div>
+      <div><b id="stMom">--</b><span data-tl="ngayong sandali (momentary, 400 ms)">this instant (momentary, 400 ms)</span></div>
       <div><b id="stTime" class="elapsed">0:00</b><span data-tl="oras mula Start">time since Start</span></div>
     </div>
     <div class="tp" id="tpBox"><span data-tl="True peak max:">True peak max:</span> <b id="stTp">--</b> dBTP <button type="button" id="tpReset" style="min-height:32px;padding:2px 10px;font-size:13px" data-tl="i-reset">reset</button></div>

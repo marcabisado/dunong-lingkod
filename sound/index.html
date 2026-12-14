@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<!-- Tunog: Sound Level Meter and Phone Calibrator · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/sound/
+<!-- Tunog: Sunday screen for the worship team · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/sound/
      Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
 <html lang="en" data-ag-doclang>
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Sound Level Meter for Church Worship Teams, with Phone Calibration | Dunong Agapay</title>
-<meta name="description" content="Turn any phone into a loudness meter for the worship service. Calibrate it against a cheap SPL meter, match it to another phone, or set a good Sunday as the reference. Free, no sign-up.">
+<title>Tunog: Free Sound Tool for Church Worship Teams (Hall Loudness, Mix Check, Soundcheck) | Dunong Agapay</title>
+<meta name="description" content="One screen for the worship team's Sunday: solo each instrument and see who is too loud, check the band for mud or buried vocals, keep the hall at the right loudness, and remember a Sunday that sounded right so every week matches it. Free, no sign-up, works on any phone.">
 <link rel="canonical" href="https://agapay.dunong.org/sound/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay">
-<meta property="og:title" content="Tunog: free sound level meter for the worship team, with phone calibration">
-<meta property="og:description" content="Know if the service is too loud or too soft. Calibrate the phone once against an SPL meter, another phone, or a good Sunday. Free, no sign-up, works offline.">
+<meta property="og:title" content="Tunog: free sound tool for church worship teams">
+<meta property="og:description" content="Soundcheck, mix check and hall loudness on one phone screen, compared with a Sunday that sounded right. Free, no sign-up.">
 <meta property="og:url" content="https://agapay.dunong.org/sound/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Tunog: Sound Level Meter","url":"https://agapay.dunong.org/sound/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"A free sound level meter for church worship teams. Shows if the service is too loud or too soft, and calibrates the phone against an SPL meter, another phone, or a reference Sunday.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is a phone as a sound level meter?","acceptedAnswer":{"@type":"Answer","text":"Uncalibrated, a phone can be off by 5 to 10 dB because every phone microphone is different. After calibration against a real SPL meter it is usually within 1 to 2 dB at normal worship levels. Readings above about 100 dB are unreliable because phone microphones start to clip."}},{"@type":"Question","name":"Do I need an SPL meter?","acceptedAnswer":{"@type":"Answer","text":"For readings in real dBA, yes, at least once: a basic handheld SPL meter costs around 500 to 1,500 pesos online. One per church is enough. You can also calibrate against a phone that was already calibrated, or skip absolute numbers and set a good Sunday as the reference to compare against each week."}},{"@type":"Question","name":"What loudness is right for a worship service?","acceptedAnswer":{"@type":"Answer","text":"For most halls, a worship set averaging about 82 to 92 dBA at the middle of the congregation sounds full without being tiring. Sustained levels above 95 dBA get complaints and can harm hearing over long exposure. You can set your own target band in the meter."}},{"@type":"Question","name":"Why do phone sound meter apps give different numbers?","acceptedAnswer":{"@type":"Answer","text":"Most phones apply automatic gain control and noise suppression to the microphone, which quietly turns the input down when the band gets loud. Tunog asks the browser to switch these off and warns you if the phone still applies them, which is why each phone should be calibrated on its own."}},{"@type":"Question","name":"Do I need to sign up?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up, no account and no password. The calibration is saved on the phone itself, and nothing is sent anywhere. Your microphone audio never leaves the phone."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Tunog","url":"https://agapay.dunong.org/sound/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"A free sound tool for church worship teams: soundcheck per instrument, mix check for mud and buried vocals, hall loudness meter, livestream loudness, and a remembered reference Sunday for week-to-week consistency.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do we need any equipment?","acceptedAnswer":{"@type":"Answer","text":"No. One phone in the hall is enough for the soundcheck, the mix check and the hall loudness. A laptop is only needed for the livestream meter, and an SPL meter is optional for real dBA numbers."}},{"@type":"Question","name":"What does Remember this Sunday do?","acceptedAnswer":{"@type":"Answer","text":"It saves the hall loudness, the band's tone balance and each instrument's solo level from a Sunday that sounded right. From then on every reading is compared with that Sunday, so the team gets the same sound every week without arguing about taste."}},{"@type":"Question","name":"Is there a way to learn it without the band?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Try the story and the app walks you through two Sundays with made-up numbers: the first Sunday to set things right, the second to show how the comparisons work."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
 <style>
@@ -92,15 +92,56 @@ summary{cursor:pointer;font-weight:600}
 .guide .card{margin-bottom:14px}
 .noise{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .noise input[type=range]{flex:1 1 140px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:480px){.stats b{font-size:18px}}
+
+.wrap{grid-template-columns:minmax(0,1fr);max-width:820px;gap:14px}
 .subnav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:6px}
 .subnav a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
 .subnav a[aria-current]{background:#3a2e12;color:#fff;border-color:#3a2e12}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
-.tools a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit}
-.tools a b{display:block;font-size:17px;margin-bottom:4px}.tools a span{color:var(--soft);font-size:14.5px}.tools a:hover{border-color:var(--acd)}
-.glist{margin:0;padding-left:20px}.glist li{margin:4px 0}
-.sr{position:absolute;left:-9999px}
-@media(max-width:480px){.stats b{font-size:18px}}
+.listen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.listen .l{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.step{position:relative;padding-left:58px}
+.step .n{position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:#3a2e12;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step h2{font-size:20px}
+.step h2 small{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:2px}
+.when{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acd);margin-bottom:2px}
+.verdict{border-left:5px solid var(--vc,var(--line));background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0 6px;font-size:16px}
+.verdict b{display:block;color:var(--vc,var(--ink))}
+.verdict small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.verdict.ok{--vc:var(--ok)}.verdict.warn{--vc:light-dark(#8a6400,#f2c94c)}.verdict.bad{--vc:var(--bad)}.verdict.info{--vc:var(--soft2)}
+.inst{list-style:none;margin:8px 0;padding:0}
+.inst li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.inst .nm{font-weight:600;display:block}.inst .vd{font-size:14px;display:block;margin-top:1px}.inst .vd b{display:block}.inst .vd.ok b{color:var(--ok)}.inst .vd.warn b{color:light-dark(#8a6400,#f2c94c)}.inst .vd.bad b{color:var(--bad)}.inst .vd small{color:var(--soft)}
+.inst button{min-height:38px;padding:4px 12px;font-size:14px}
+.inst .x{min-height:30px;padding:2px 8px;font-size:13px;opacity:.6}
+.bignum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bignum .v{font-size:clamp(56px,14vw,96px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--zc,var(--ink))}
+.bignum .z{font-size:22px;font-weight:700;color:var(--zc,var(--ink))}
+.bignum .u{color:var(--soft);font-size:14px}
+.bar{height:14px;border-radius:999px;margin:10px 0 4px;background:linear-gradient(90deg,var(--bad) 0 var(--g1),var(--warn) var(--g1) var(--g2),var(--ok) var(--g2) var(--g3),var(--warn) var(--g3) var(--g4),var(--bad) var(--g4) 100%);position:relative;opacity:.9}
+.bar i{position:absolute;top:-5px;width:6px;height:24px;background:var(--ink);border-radius:3px;left:var(--x,0%);transform:translateX(-50%);box-shadow:0 0 0 2px var(--card);transition:left .12s linear}
+.remember{background:var(--mat);color:#2b2414;border-radius:16px;padding:18px}
+.remember h2{color:#2b2414}.remember p{color:#2b2414}
+.remember button.pri{background:#2b2414;color:#fbf3dc;border-color:#2b2414}
+.remember button{border-color:rgba(43,36,20,.3);background:rgba(255,255,255,.55);color:#2b2414}
+.remember .st{font-size:14px;margin-top:8px}
+@media(prefers-color-scheme:dark){.remember,.remember h2,.remember p{color:#f4eee0}}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);color:var(--soft)}
+.pill.on{color:var(--ok);border-color:var(--ok)}
+/* story */
+.story{position:fixed;inset:0;background:rgba(20,16,8,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:10px}
+.story .box{background:var(--card);color:var(--ink);border-radius:18px;max-width:560px;width:100%;padding:18px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
+.story .who{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acd)}
+.story p{font-size:16px;margin:6px 0 12px}
+.story .row{justify-content:space-between}
+.story .dots{display:flex;gap:4px}.story .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.story .dots i.on{background:var(--acd)}
+.hl{outline:3px solid var(--acd);outline-offset:4px;border-radius:16px}
+.demo-tag{display:inline-block;background:var(--acd);color:var(--bg);font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin-left:6px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.more a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+.more a b{display:block}.more a span{color:var(--soft);font-size:13.5px}
+.more a:hover{border-color:var(--acd)}
 </style>
 </head>
 <body>
@@ -108,158 +149,83 @@ summary{cursor:pointer;font-weight:600}
 
 <header class="top">
   <a class="back" href="/">‹ Dunong Agapay</a>
-  <h1 data-tl="Tunog: Sound Level Meter para sa Worship Team">Tunog: Sound Level Meter for the Worship Team</h1>
-  <p data-tl="Gawing loudness meter ang kahit anong phone para malaman kung sobrang lakas o sobrang hina ang service. I-calibrate ito nang isang beses: sa SPL meter, sa isa pang phone, o sa isang Sunday na tama ang tunog.">Turn any phone into a loudness meter so the team knows when the service is too loud or too soft. Calibrate it once: against an SPL meter, against another phone, or against a Sunday that sounded right.</p>
+  <h1 data-tl="Tunog: ang sound ng worship team, isang screen tuwing Sunday">Tunog: the worship team's sound, one screen every Sunday</h1>
+  <p data-tl="Isa-isang i-check ang instrumento, tingnan kung malinaw ang banda, panatilihing tama ang lakas sa hall, at i-remember ang Sunday na tama ang tunog para pare-pareho tuwing linggo. Isang phone lang. Walang sign-up.">Check each instrument, see if the band is clear, keep the hall at the right loudness, and remember the Sunday that sounded right so every week matches it. One phone. No sign-up.</p>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="tl">Tagalog</button><button type="button" data-ag-lang="en">English</button></div>
-  <ul class="nosign" aria-label="No sign-up needed"><li data-tl="Walang sign-up">No sign-up</li><li data-tl="Hindi nire-record ang audio">Audio is never recorded</li><li data-tl="Nasa phone mo lang ang calibration">Calibration stays on your phone</li></ul>
-  <nav class="subnav" aria-label="Tunog tools"><a href="/sound/" aria-current="page" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" data-tl="Livestream LUFS">Livestream LUFS</a><a href="/sound/mix/" data-tl="Mix balance">Mix balance</a><a href="/sound/speakers/" data-tl="Sapat ba ang speakers?">Are the speakers enough?</a><a href="/sound/mixer/" data-tl="Mixer mode (CQ)">Mixer mode (CQ)</a></nav>
+  <nav class="subnav" aria-label="Tunog"><a href="/sound/" aria-current="page" data-tl="Sunday">Sunday</a><a href="/sound/meter/" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" data-tl="Livestream">Livestream</a><a href="/sound/mix/" data-tl="Mix (detalyado)">Mix (detailed)</a><a href="/sound/speakers/" data-tl="Speakers">Speakers</a><a href="/sound/mixer/" data-tl="Mixer mode (CQ)">Mixer mode (CQ)</a></nav>
   <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
 </header>
 
 <main class="wrap">
-  <!-- METER -->
-  <section class="card meter" id="meterCard" aria-live="off">
-    <div class="clip" id="clip" hidden data-tl="CLIPPING: masyadong malakas para sa mic">CLIPPING: too loud for the mic</div>
-    <div class="big" id="bigNum">--</div>
-    <div class="unit" id="unit">dBA</div>
-    <div class="zone" id="zoneTxt">&nbsp;</div>
-    <div class="sub" id="subTxt" data-tl="Pindutin ang Start at payagan ang microphone.">Press Start and allow the microphone.</div>
-    <div class="startbox"><button class="pri big" id="startBtn" type="button" data-tl="▶ Start meter">▶ Start meter</button> <button id="stopBtn" type="button" hidden data-tl="■ Stop">■ Stop</button></div>
-    <div class="gauge" id="gauge" style="--g1:20%;--g2:35%;--g3:65%;--g4:80%"><i id="needle" style="--x:0%"></i></div>
-    <div class="gauge-l"><span id="gl0">70</span><span id="gl1">80</span><span id="gl2">90</span><span id="gl3">100</span><span id="gl4">110</span></div>
-    <div class="stats">
-      <div><b id="stAvg">--</b><span data-tl="average, huling 30 s">average, last 30 s</span></div>
-      <div><b id="stPeak">--</b><span data-tl="peak, huling 3 s">peak, last 3 s</span></div>
-      <div><b id="stMax">--</b><span data-tl="pinakamataas mula Start">highest since Start</span></div>
+  <section class="card listen">
+    <div class="l">
+      <button class="pri big" id="startBtn" type="button" data-tl="▶ Makinig">▶ Listen</button><button id="stopBtn" type="button" hidden data-tl="■ Itigil">■ Stop</button>
+      <span class="pill" id="pillMic" data-tl="Mic: naka-off">Mic: off</span>
+      <span class="pill" id="pillRef" data-tl="Wala pang na-remember na Sunday">No remembered Sunday yet</span>
     </div>
-    <div class="chips">
-      <span class="chip" id="chipCal" data-tl="Hindi pa naka-calibrate">Not calibrated</span>
-      <span class="chip" id="chipAgc" hidden></span>
-      <span class="chip ok" id="chipWake" hidden data-tl="Screen stays on">Screen stays on</span>
-    </div>
-    <div class="alert" id="agcAlert" hidden data-tl="<b>Auto gain control ay naka-on pa sa phone na ito.</b> Mas hihina ang reading kapag lumakas ang banda. Mas maaasahan ang relative reference (Paraan 3) sa phone na ito, o subukan ang Chrome sa Android."><b>Auto gain control is still on in this phone.</b> The reading will drop when the band gets loud. On this phone, the relative reference (Method 3) is more dependable, or try Chrome on Android.</div>
-    <details style="text-align:left;margin-top:14px"><summary data-tl="Target band at settings">Target band and settings</summary>
-      <div class="row" style="margin-top:8px">
-        <div style="flex:1 1 120px"><label class="f" for="tMin" data-tl="Masyadong mahina kung mas mababa sa">Too soft below</label><input type="number" id="tMin" min="50" max="110" step="1" value="82"></div>
-        <div style="flex:1 1 120px"><label class="f" for="tMax" data-tl="Masyadong malakas kung mas mataas sa">Too loud above</label><input type="number" id="tMax" min="50" max="120" step="1" value="92"></div>
-      </div>
-      <p class="small" style="margin-top:8px" data-tl="Default: 82 hanggang 92 dBA sa gitna ng congregation, slow (1 segundo) na reading, A-weighted. Ang dilaw na zone ay 3 dB sa bawat gilid. Ang 30-segundong average ang mas mahalaga kaysa sa mga biglaang peak.">Default: 82 to 92 dBA at the middle of the congregation, slow (1-second) reading, A-weighted. The yellow zone is 3 dB on each side. The 30-second average matters more than momentary peaks.</p>
-      <p class="small" data-tl="Ilagay ang phone sa stand o sa upuan sa gitna ng hall, mic nakaharap sa stage, hindi hawak sa kamay at hindi nakatakip ang mic.">Put the phone on a stand or a seat in the middle of the hall, mic facing the stage, not held in the hand and nothing covering the mic.</p>
-    </details>
+    <button type="button" id="storyBtn" data-tl="▶ Subukan ang kuwento (walang banda)">▶ Try the story (no band needed)</button>
+  </section>
+  <p class="small" id="micNote" style="margin:-4px 2px 0" data-tl="Ilagay ang phone sa gitna ng hall, sa upuan o stand, mic nakaharap sa stage. Isang Makinig lang para sa lahat ng hakbang.">Put the phone in the middle of the hall, on a seat or a stand, mic facing the stage. One Listen covers every step.</p>
+
+  <!-- STEP 1 -->
+  <section class="card step" id="s1"><div class="n">1</div>
+    <div class="when" data-tl="Soundcheck · bago ang service">Soundcheck · before the service</div>
+    <h2 data-tl="Isa-isang i-check ang instrumento <small>Solo check: level at tone fingerprint ng bawat channel, kumpara sa na-remember na Sunday</small>">Check each instrument one at a time <small>Solo check: level and tone fingerprint per channel, compared with the remembered Sunday</small></h2>
+    <p class="muted" data-tl="I-solo ang instrumento sa mixer, pindutin ang button nito, at tumugtog nang 10 segundo. Sasabihin ng app kung mas malakas o mas mahina kaysa sa Sunday na tama.">Solo the instrument on the mixer, press its button, and play for 10 seconds. The app says whether it is louder or softer than the Sunday that was right.</p>
+    <ul class="inst" id="instList"></ul>
+    <div class="row"><input type="text" id="instNew" placeholder="e.g. Cajon" style="flex:1 1 140px;font-size:15px;min-height:40px"><button type="button" id="instAdd" data-tl="+ Idagdag">+ Add</button></div>
   </section>
 
-  <!-- CALIBRATION -->
-  <section class="card" id="calCard">
-    <h2 data-tl="I-calibrate ang phone na ito">Calibrate this phone</h2>
-    <div class="prof" id="profBox"><span data-tl="Wala pang calibration sa phone na ito. Ang number sa meter ay tantiya lang (pwedeng mali ng 5 hanggang 10 dB). Piliin ang isa sa tatlong paraan sa ibaba.">No calibration on this phone yet. The meter number is only an estimate (it can be off by 5 to 10 dB). Pick one of the three methods below.</span></div>
-    <div class="row" style="margin-top:8px"><button id="clearCal" type="button" hidden data-tl="Burahin ang calibration">Clear calibration</button></div>
+  <!-- STEP 2 -->
+  <section class="card step" id="s2"><div class="n">2</div>
+    <div class="when" data-tl="Buong banda · bago ang service">Whole band · before the service</div>
+    <h2 data-tl="Malinaw ba ang banda? <small>Mix check: balanse ng anim na band (sub, low, low-mid, mid, presence, air) at kung sino ang sanhi</small>">Is the band clear? <small>Mix check: balance of six bands (sub, low, low-mid, mid, presence, air) and who is causing it</small></h2>
+    <p class="muted" data-tl="Patugtugin ang lahat nang sabay sa isang kanta. Pagkatapos ng ilang segundo, isang pangungusap ang sagot.">Have everyone play one song together. After a few seconds, the answer is one sentence.</p>
+    <div id="mixV"></div>
+  </section>
 
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-m="meter" data-tl="1 · SPL meter">1 · SPL meter</button>
-      <button type="button" role="tab" aria-selected="false" data-m="phone" data-tl="2 · Isa pang phone">2 · Another phone</button>
-      <button type="button" role="tab" aria-selected="false" data-m="rel" data-tl="3 · Walang meter">3 · No meter</button>
-    </div>
+  <!-- STEP 3 -->
+  <section class="card step" id="s3"><div class="n">3</div>
+    <div class="when" data-tl="Habang service">During the service</div>
+    <h2 data-tl="Tama ba ang lakas sa hall? <small>Hall level: A-weighted, slow, average ng 30 segundo (dBA)</small>">Is the hall at the right loudness? <small>Hall level: A-weighted, slow, 30-second average (dBA)</small></h2>
+    <div class="bignum"><span class="v" id="hallNum">--</span><span><span class="z" id="hallZone">&nbsp;</span><br><span class="u" id="hallUnit"></span></span></div>
+    <div class="bar" id="hallBar" style="--g1:20%;--g2:35%;--g3:65%;--g4:80%"><i id="hallNeedle" style="--x:0%"></i></div>
+    <p class="small" id="hallNote" data-tl="Berde = tama. Dilaw = bantayan. Pula = ayusin ang master ngayon. Ang 30-segundong average ang tinitingnan, hindi ang biglaang peak.">Green = right. Yellow = watch it. Red = fix the master now. It watches the 30-second average, not momentary peaks.</p>
+  </section>
 
-    <!-- Method 1 -->
-    <div id="m-meter" role="tabpanel">
-      <p class="muted" data-tl="Pinakatumpak. Kailangan ng handheld SPL meter (mga ₱500–1,500 online), isa lang bawat church.">Most accurate. Needs a handheld SPL meter (about ₱500–1,500 online); one per church is enough.</p>
-      <ol class="steps">
-        <li data-tl="I-set ang SPL meter sa <b>A</b> weighting at <b>Slow</b> response.">Set the SPL meter to <b>A</b> weighting and <b>Slow</b> response.</li>
-        <li data-tl="Patugtugin ang pink noise sa PA (button sa ibaba, mula sa laptop na nakakabit sa sound system) o kahit isang kanta, sa normal na lakas ng worship.">Play pink noise through the PA (button below, from the laptop connected to the sound system) or just a song, at normal worship level.</li>
-        <li data-tl="Hawakan nang magkatabi ang phone at ang meter, sa taas ng tenga, sa gitna ng hall. Huwag takpan ang mic.">Hold the phone and the meter side by side at ear height in the middle of the hall. Don't cover the mic.</li>
-        <li data-tl="Pindutin ang <b>Capture 5 s</b>, basahin ang meter habang nagbibilang, i-type ang nabasa, at i-save ang point.">Press <b>Capture 5 s</b>, read the meter while it counts, type what it said, and save the point.</li>
-        <li data-tl="Ulitin sa mas malakas o mas mahinang level para sa pangalawang point (optional pero mas mabuti).">Repeat at a louder or softer level for a second point (optional but better).</li>
-      </ol>
-      <div class="noise"><button type="button" id="noiseBtn" data-tl="Pink noise: patugtugin">Pink noise: play</button><input type="range" id="noiseVol" min="0" max="100" value="50" aria-label="Pink noise volume"><span class="small" data-tl="volume ng laptop">laptop volume</span></div>
-      <div class="raw"><b id="rawMeter">--</b><span data-tl="reading ng phone ngayon (raw)">phone reading now (raw)</span></div>
-      <div class="row"><button class="pri" type="button" id="capMeter" data-tl="Capture 5 s">Capture 5 s</button><span class="cd" id="cdMeter"></span></div>
-      <div id="capMeterRes" hidden>
-        <p class="small" data-tl="Na-capture: <b id=capMeterVal></b> (phone, raw average ng 5 s)">Captured: <b id="capMeterVal"></b> (phone, raw 5-s average)</p>
-        <label class="f" for="refMeter" data-tl="Ano ang nabasa sa SPL meter? (dBA)">What did the SPL meter read? (dBA)</label>
-        <div class="row"><input type="number" id="refMeter" inputmode="decimal" step="0.1" min="40" max="130" placeholder="e.g. 88.5" style="flex:1 1 140px"><button class="pri" type="button" id="savePtMeter" data-tl="I-save ang point">Save point</button></div>
-      </div>
-      <ul class="pts" id="ptsMeter"></ul>
-      <div class="row"><button class="pri big" type="button" id="finMeter" disabled data-tl="I-save ang calibration">Save calibration</button></div>
-    </div>
+  <!-- STEP 4 -->
+  <section class="card step" id="s4"><div class="n">4</div>
+    <div class="when" data-tl="Livestream · sa laptop">Livestream · on the laptop</div>
+    <h2 data-tl="Tama ba ang volume ng livestream? <small>Stream loudness: short-term at integrated LUFS, true peak (ITU-R BS.1770)</small>">Is the livestream volume right? <small>Stream loudness: short-term and integrated LUFS, true peak (ITU-R BS.1770)</small></h2>
+    <p class="muted" data-tl="Ibang mundo ang stream: ang nasa mixer lang ang naririnig ng viewers. Sa laptop na nagsi-stream, buksan ang stream meter at bantayan ang isang number: berde kung tama para sa YouTube o Facebook.">The stream is a different world: viewers hear only what is in the mixer. On the laptop that streams, open the stream meter and watch one number: green when it is right for YouTube or Facebook.</p>
+    <div class="row"><a class="pri" href="/sound/stream/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:#3a2e12;color:#fff;text-decoration:none;font-weight:600" data-tl="Buksan ang stream meter sa laptop ›">Open the stream meter on the laptop ›</a></div>
+  </section>
 
-    <!-- Method 2 -->
-    <div id="m-phone" role="tabpanel" hidden>
-      <p class="muted" data-tl="Kapag may isang phone nang naka-calibrate sa SPL meter (ang “golden phone”), pwedeng i-match dito ang ibang phone ng team.">Once one phone is calibrated against the SPL meter (the “golden phone”), the other team phones can be matched to it.</p>
-      <h3 data-tl="Sa golden phone (naka-calibrate na)">On the golden phone (already calibrated)</h3>
-      <ol class="steps">
-        <li data-tl="Buksan ang page na ito, i-start ang meter, at pindutin ang <b>Ipakita ang reference number</b>.">Open this page, start the meter, and press <b>Show reference number</b>.</li>
-        <li data-tl="Hawakan nang magkatabi ang dalawang phone habang may tumutugtog, at sabay na pindutin ang capture sa dalawa.">Hold both phones side by side while music plays, and press capture on both at the same time.</li>
-      </ol>
-      <div class="row"><button type="button" id="goldBtn" data-tl="Ipakita ang reference number (5 s)">Show reference number (5 s)</button><span class="cd" id="cdGold"></span></div>
-      <div class="ref-big" id="goldNum" hidden></div>
-      <p class="small" id="goldNote" hidden data-tl="I-type ang number na ito sa pangalawang phone.">Type this number into the second phone.</p>
-      <h3 data-tl="Sa bagong phone (ito)">On the new phone (this one)</h3>
-      <div class="raw"><b id="rawPhone">--</b><span data-tl="reading ng phone ngayon (raw)">phone reading now (raw)</span></div>
-      <div class="row"><button class="pri" type="button" id="capPhone" data-tl="Capture 5 s">Capture 5 s</button><span class="cd" id="cdPhone"></span></div>
-      <div id="capPhoneRes" hidden>
-        <p class="small" data-tl="Na-capture: <b id=capPhoneVal></b> (raw average ng 5 s)">Captured: <b id="capPhoneVal"></b> (raw 5-s average)</p>
-        <label class="f" for="refPhone" data-tl="Ano ang ipinakita ng golden phone? (dBA)">What did the golden phone show? (dBA)</label>
-        <div class="row"><input type="number" id="refPhone" inputmode="decimal" step="0.1" min="40" max="130" placeholder="e.g. 87.2" style="flex:1 1 140px"><button class="pri" type="button" id="savePtPhone" data-tl="I-save ang point">Save point</button></div>
-      </div>
-      <ul class="pts" id="ptsPhone"></ul>
-      <div class="row"><button class="pri big" type="button" id="finPhone" disabled data-tl="I-save ang calibration">Save calibration</button></div>
-    </div>
+  <!-- REMEMBER -->
+  <section class="card remember" id="rem">
+    <h2 data-tl="Tama ang tunog ngayong Sunday? I-remember ito. <small style='display:block;font-size:13px;font-weight:500;opacity:.8'>Reference: hall level, band balance at solo levels, naka-save sa phone na ito</small>">Does this Sunday sound right? Remember it. <small style="display:block;font-size:13px;font-weight:500;opacity:.8">Reference: hall level, band balance and solo levels, saved on this phone</small></h2>
+    <p data-tl="Pindutin habang tumutugtog ang buong banda at kumakanta ang congregation. 20 segundo. Mula noon, bawat sagot ay “pareho sa magandang Sunday,” “mas malakas,” o “mas mahina.”">Press while the whole band plays and the congregation sings. 20 seconds. From then on every answer is “same as the good Sunday,” “louder,” or “softer.”</p>
+    <div class="row"><button type="button" class="pri big" id="remBtn" data-tl="★ I-remember ang Sunday na ito (20 s)">★ Remember this Sunday (20 s)</button><span class="cd" id="cdRem" style="font-size:30px"></span><button type="button" id="remClear" hidden data-tl="Kalimutan">Forget it</button></div>
+    <div class="st" id="remSt"></div>
+  </section>
 
-    <!-- Method 3 -->
-    <div id="m-rel" role="tabpanel" hidden>
-      <p class="muted" data-tl="Walang meter? Ayos lang. Sa isang Sunday na tama ang lakas ng mix, i-save ito bilang reference. Mula noon, ipapakita ng meter kung mas malakas o mas mahina kaysa sa Sunday na iyon, sa dB.">No meter? That's fine. On a Sunday when the mix sounded right, save it as the reference. From then on the meter shows how much louder or softer today is than that Sunday, in dB.</p>
-      <ol class="steps">
-        <li data-tl="Ilagay ang phone sa parehong lugar tuwing Sunday (parehong upuan, parehong stand).">Put the phone in the same place every Sunday (same seat, same stand).</li>
-        <li data-tl="Habang kumakanta ang congregation sa isang kanta na tama ang lakas, pindutin ang <b>I-save bilang reference (30 s)</b>.">While the congregation sings a song that is at the right level, press <b>Save as reference (30 s)</b>.</li>
-        <li data-tl="Sa susunod na Sunday, ipapakita ng meter ang “+3 dB” o “−2 dB” kumpara sa reference. Ang berde ay ±3 dB.">Next Sunday, the meter shows “+3 dB” or “−2 dB” compared with the reference. Green is within ±3 dB.</li>
-      </ol>
-      <div class="raw"><b id="rawRel">--</b><span data-tl="reading ng phone ngayon (raw)">phone reading now (raw)</span></div>
-      <div class="row"><button class="pri big" type="button" id="capRel" data-tl="I-save bilang reference (30 s)">Save as reference (30 s)</button><span class="cd" id="cdRel"></span></div>
-      <p class="small" style="margin-top:8px" data-tl="Kung may SPL meter sa ibang araw, pwedeng i-upgrade ang phone sa tunay na dBA gamit ang Paraan 1; mananatili ang reference.">If an SPL meter becomes available later, upgrade this phone to real dBA with Method 1; the reference is kept.</p>
+  <section class="card">
+    <h2 data-tl="Setup at iba pa">Setup and more</h2>
+    <div class="more">
+      <a href="/sound/meter/"><b data-tl="Hall meter at calibration">Hall meter and calibration</b><span data-tl="Tunay na dBA gamit ang SPL meter o isa pang phone (optional)">Real dBA with an SPL meter or another phone (optional)</span></a>
+      <a href="/sound/mix/"><b data-tl="Mix (detalyado)">Mix (detailed)</b><span data-tl="Anim na band bars, EQ cheat sheet, soundcheck checklist">Six band bars, EQ cheat sheet, soundcheck checklist</span></a>
+      <a href="/sound/speakers/"><b data-tl="Sapat ba ang speakers?">Are the speakers enough?</b><span data-tl="Calculator para sa hall, speakers at monitors">Calculator for the hall, speakers and monitors</span></a>
+      <a href="/sound/mixer/"><b data-tl="Mixer mode (CQ)">Mixer mode (CQ)</b><span data-tl="Faders at levels diretso mula sa mixer">Faders and levels straight from the mixer</span></a>
+      <a href="/guides/worship-loudness-dba/" data-tl-href="/guides/worship-loudness-dba/"><b data-tl="Mga gabay">Guides</b><span data-tl="Lakas, calibration, mix, livestream, speakers">Loudness, calibration, mix, livestream, speakers</span></a>
     </div>
   </section>
 </main>
 
-<section class="guide">
-  <div class="card">
-    <h2 data-tl="Iba pang Tunog tools">More Tunog tools</h2>
-    <div class="tools">
-      <a href="/sound/stream/"><b data-tl="Livestream Loudness Meter (LUFS)">Livestream Loudness Meter (LUFS)</b><span data-tl="Para sa laptop na nagsi-stream: short-term, integrated at true peak, na may target para sa YouTube o Facebook.">For the laptop that streams: short-term, integrated and true peak, with a target for YouTube or Facebook.</span></a>
-      <a href="/sound/mix/"><b data-tl="Mix Balance Analyzer">Mix Balance Analyzer</b><span data-tl="Anim na band at simpleng salita: may mud ba, nakabaon ba ang vocals, sobra ba ang sub. May soundcheck checklist at EQ bawat instrumento.">Six bands in plain words: is there mud, are the vocals buried, is there too much sub. With a soundcheck checklist and EQ per instrument.</span></a>
-      <a href="/sound/speakers/"><b data-tl="Sapat ba ang speakers at monitors?">Are the speakers and monitors enough?</b><span data-tl="Sukat ng hall at specs ng speakers in, verdict out: lakas sa likod, headroom, coverage, at bleed ng monitors.">Hall size and speaker specs in, verdict out: level at the back, headroom, coverage, and monitor bleed.</span></a>
-      <a href="/sound/mixer/"><b data-tl="Mixer Mode (Allen &amp; Heath CQ)">Mixer Mode (Allen &amp; Heath CQ)</b><span data-tl="Bawat channel ay may tunay na level at fader position mula sa mixer, reference Sunday, at rekomendasyon kung aling channel ang sobra. Kailangan ng maliit na helper sa laptop.">Every channel's real level and fader position from the mixer, a reference Sunday, and recommendations on which channel is too loud. Needs a small helper on the laptop.</span></a>
-    </div>
-    <h3 data-tl="Mga gabay">Guides</h3>
-    <ul class="glist">
-      <li><a href="/guides/en/worship-loudness-dba/" data-tl-href="/guides/worship-loudness-dba/" data-tl="Gaano dapat kalakas ang worship service?">How loud should a worship service be?</a></li>
-      <li><a href="/guides/en/calibrate-phone-sound-meter/" data-tl-href="/guides/calibrate-phone-sound-meter/" data-tl="Paano i-calibrate ang phone bilang sound level meter">How to calibrate a phone as a sound level meter</a></li>
-      <li><a href="/guides/en/worship-mix-vocals-instruments/" data-tl-href="/guides/worship-mix-vocals-instruments/" data-tl="Paano i-mix ang worship band para malinaw ang vocals">How to mix a worship band so the vocals are clear</a></li>
-      <li><a href="/guides/en/livestream-loudness-lufs/" data-tl-href="/guides/livestream-loudness-lufs/" data-tl="Bakit sobrang hina (o sobrang lakas) ang livestream namin?">Why is our livestream so soft (or so loud)?</a></li>
-      <li><a href="/guides/en/church-speakers-enough/" data-tl-href="/guides/church-speakers-enough/" data-tl="Sapat ba ang speakers ng church namin?">Are our church speakers enough?</a></li>
-      <li><a href="/guides/en/mixer-mode-allen-heath-cq/" data-tl-href="/guides/mixer-mode-allen-heath-cq/" data-tl="Paano i-set up ang Mixer Mode sa Allen &amp; Heath CQ">How to set up Mixer Mode with an Allen &amp; Heath CQ</a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="guide">
-  <div class="card">
-    <h2 data-tl="Paano gamitin tuwing Sunday">How to use it every Sunday</h2>
-    <ol class="steps">
-      <li data-tl="Buksan ang page sa phone na naka-calibrate, pindutin ang Start, at ilagay sa gitna ng hall. Mananatiling bukas ang screen.">Open the page on the calibrated phone, press Start, and put it in the middle of the hall. The screen stays on.</li>
-      <li data-tl="Tingnan ang <b>average ng huling 30 s</b>, hindi ang biglaang peak. Berde = tama. Dilaw = bantayan. Pula = ayusin na.">Watch the <b>last-30-s average</b>, not the momentary peak. Green = right. Yellow = watch it. Red = fix it now.</li>
-      <li data-tl="Kapag lumabas ang CLIPPING, hindi na maaasahan ang number: sobrang lakas para sa mic ng phone (karaniwang higit 100 dB).">If CLIPPING appears, the number is no longer reliable: it is beyond what the phone mic can take (usually above 100 dB).</li>
-      <li data-tl="Mag-recalibrate tuwing ilang buwan, o kapag nagpalit ng phone o ng phone case.">Recalibrate every few months, or when the phone or the phone case changes.</li>
-    </ol>
-  </div>
-  <div class="card">
-    <h2 data-tl="Mga madalas itanong">Frequently asked questions</h2>
-    <details><summary data-tl="Gaano katumpak ang phone bilang sound level meter?">How accurate is a phone as a sound level meter?</summary><p data-tl="Kung hindi naka-calibrate, pwedeng mali ng 5–10 dB dahil magkakaiba ang mic ng bawat phone. Pagkatapos i-calibrate sa tunay na SPL meter, karaniwang nasa 1–2 dB lang ang pagkakaiba sa normal na worship level. Hindi maaasahan ang reading na higit 100 dB dahil nagka-clip na ang mic ng phone.">Uncalibrated, a phone can be off by 5–10 dB because every phone microphone is different. After calibration against a real SPL meter it is usually within 1–2 dB at normal worship levels. Readings above about 100 dB are unreliable because phone microphones start to clip.</p></details>
-    <details><summary data-tl="Ano ang tamang lakas para sa worship service?">What loudness is right for a worship service?</summary><p data-tl="Sa karamihan ng hall, ang worship set na nasa 82–92 dBA average sa gitna ng congregation ay puno ang tunog pero hindi nakakapagod. Ang tuloy-tuloy na higit 95 dBA ay nagdudulot ng reklamo at pwedeng makasira ng pandinig sa matagalang exposure. Pwedeng baguhin ang target band sa meter.">For most halls, a worship set averaging 82–92 dBA at the middle of the congregation sounds full without being tiring. Sustained levels above 95 dBA get complaints and can harm hearing over long exposure. You can set your own target band in the meter.</p></details>
-    <details><summary data-tl="Bakit magkakaiba ang number ng ibang sound meter apps?">Why do other sound meter apps give different numbers?</summary><p data-tl="Karamihan ng phone ay may automatic gain control at noise suppression sa mic, na tahimik na hinihinaan ang input kapag lumakas ang banda. Hinihiling ng Tunog sa browser na i-off ang mga ito at magbababala kung naka-on pa rin, kaya dapat i-calibrate ang bawat phone nang hiwalay.">Most phones apply automatic gain control and noise suppression to the microphone, which quietly turns the input down when the band gets loud. Tunog asks the browser to switch these off and warns you if the phone still applies them, which is why each phone should be calibrated on its own.</p></details>
-    <details><summary data-tl="Nire-record ba ang audio?">Is the audio recorded?</summary><p data-tl="Hindi. Sinusukat lang ang lakas sa mismong phone at agad na itinatapon ang audio. Walang ipinapadala kahit saan. Ang calibration ay naka-save sa browser ng phone na ito lang.">No. The level is measured on the phone itself and the audio is discarded immediately. Nothing is sent anywhere. The calibration is saved only in this phone's browser.</p></details>
-    <details><summary data-tl="Pwede bang gamitin sa laptop na nakakabit sa mixer?">Can I use it on the laptop connected to the mixer?</summary><p data-tl="Pwede para sa pink noise (patugtugin mula sa laptop papunta sa PA). Para sa pagsukat ng hall, mas maganda ang phone sa gitna ng congregation: ang narinig ng mga tao ang mahalaga, hindi ang nasa desk.">Yes, for the pink noise (play it from the laptop into the PA). For measuring the hall, a phone in the middle of the congregation is better: what the people hear is what matters, not what is at the desk.</p></details>
-  </div>
-</section>
+<div class="story" id="story" hidden><div class="box">
+  <div class="who" id="stWho"></div>
+  <p id="stText"></p>
+  <div class="row"><div class="dots" id="stDots"></div><div class="row"><button type="button" id="stBack" data-tl="‹ Balik">‹ Back</button><button type="button" class="pri" id="stNext" data-tl="Susunod ›">Next ›</button><button type="button" id="stClose" data-tl="Isara">Close</button></div></div>
+</div></div>
 
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb" data-tl="May mali o suggestion? &lt;a href=&quot;https://dunong.org/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2F&quot;&gt;Sabihin sa amin ›&lt;/a&gt;">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
 <footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
@@ -269,226 +235,201 @@ summary{cursor:pointer;font-weight:600}
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
-var KEY='tunog-cal',KEYT='tunog-target';
-var T={
-  en:{est:'estimate',rel:'vs. reference',soft:'Too soft',bitsoft:'A bit soft',ok:'Just right',bitloud:'A bit loud',loud:'Too loud',quiet:'Waiting for sound…',
-      calMeter:'Calibrated with SPL meter',calPhone:'Matched to another phone',calRel:'Reference Sunday set',notcal:'Not calibrated (estimate)',
-      agcOn:'Auto gain still on',agcOff:'Auto gain off',agcUnk:'Auto gain: unknown',
-      noMic:'Microphone not available. Allow the microphone in the browser settings and reload.',noSupport:'This browser cannot read the microphone. Try Chrome or Safari.',
-      profMeter:'Calibrated against an SPL meter',profPhone:'Matched to another phone',profRel:'Reference set',on:'on',offset:'offset',spread:'spread between points',
-      spreadWarn:'The two points differ by more than 3 dB. Check the meter setting (A, Slow) and redo one point.',
-      relLine:'Readings show the difference from this reference. Green within ±3 dB.',pt:'Point',phone:'phone',meter:'meter',raw:'raw',remove:'remove',
-      saved:'Saved. The meter now shows calibrated dBA.',savedRel:'Saved. The meter now compares every reading with this reference.',
-      startFirst:'Start the meter first.',capturing:'Keep both still…',noiseOn:'Pink noise: stop',noiseOff:'Pink noise: play',clearQ:'Remove the calibration from this phone?'},
-  tl:{est:'tantiya',rel:'vs. reference',soft:'Sobrang hina',bitsoft:'Medyo mahina',ok:'Tama lang',bitloud:'Medyo malakas',loud:'Sobrang lakas',quiet:'Naghihintay ng tunog…',
-      calMeter:'Naka-calibrate sa SPL meter',calPhone:'Naka-match sa isa pang phone',calRel:'May reference Sunday',notcal:'Hindi naka-calibrate (tantiya)',
-      agcOn:'Auto gain naka-on pa',agcOff:'Auto gain naka-off',agcUnk:'Auto gain: hindi alam',
-      noMic:'Hindi available ang microphone. Payagan ang microphone sa settings ng browser at i-reload.',noSupport:'Hindi kayang basahin ng browser na ito ang microphone. Subukan ang Chrome o Safari.',
-      profMeter:'Naka-calibrate sa SPL meter',profPhone:'Naka-match sa isa pang phone',profRel:'May reference',on:'noong',offset:'offset',spread:'pagkakaiba ng points',
-      spreadWarn:'Higit 3 dB ang pagkakaiba ng dalawang point. Tingnan ang setting ng meter (A, Slow) at ulitin ang isang point.',
-      relLine:'Ipinapakita ng reading ang pagkakaiba sa reference na ito. Berde kung nasa ±3 dB.',pt:'Point',phone:'phone',meter:'meter',raw:'raw',remove:'alisin',
-      saved:'Na-save. Calibrated dBA na ang ipinapakita ng meter.',savedRel:'Na-save. Ikukumpara na ng meter ang bawat reading sa reference na ito.',
-      startFirst:'I-start muna ang meter.',capturing:'Huwag igalaw…',noiseOn:'Pink noise: itigil',noiseOff:'Pink noise: patugtugin',clearQ:'Alisin ang calibration sa phone na ito?'}
-};
-function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
+var KCAL='tunog-cal',KMIX='tunog-mixref',KSOLO='tunog-mixsolo',KTGT='tunog-target';
+var BANDS=[[20,60],[60,150],[150,400],[400,1500],[1500,5000],[5000,16000]],NAMES=['Sub','Low','Low-mid','Mid','Presence','Air'];
+var DEFAULT_OFFSET=105;
+var T={en:{
+  micOn:'Mic: listening',micOff:'Mic: off',refOn:'Remembered Sunday: ',refOff:'No remembered Sunday yet',
+  solo:'Solo 10 s',remove:'remove',noSolo:'Not checked yet',noRefSolo:'Checked. No remembered Sunday to compare with yet.',
+  sOk:'Just right',sLoud:'A bit loud: turn down about {d}',sSoft:'A bit soft: turn up about {d}',sLoud2:'Too loud: turn down about {d}',sSoft2:'Too soft: turn up about {d}',
+  tech:'{d} dB vs remembered Sunday',
+  startFirst:'Press Listen first.',waiting:'Waiting for the band…',listenFirst:'Press Listen, then have the band play.',
+  mOk:['Clear and balanced','Nothing is crowding anything. Use your ears for taste.'],
+  mud:['Sounds muddy or thick','Turn down {who} a little around 250 Hz, and make sure everything except kick and bass has its low cut on.','Low-mids 150–400 Hz too strong'],
+  boom:['Too much rumble','Put the low cut (high-pass) on {who}; check the subwoofer is not above the mains.','Sub 20–60 Hz above the low band'],
+  buried:['The singer is hard to understand','Turn down keys, electric and acoustic a little at 2–4 kHz, then bring the lead vocal up.','Presence 1.5–5 kHz weak against the mids'],
+  harsh:['Sharp or tiring to the ears','Turn down {who} a little at 3 kHz; check the vocal mic is not too close.','Presence 1.5–5 kHz too strong'],
+  dull:['Sounds dull or covered','Open the top a little on vocals and overheads (8–10 kHz).','Air above 5 kHz weak'],
+  thin:['Sounds thin, no body','Bring the bass and kick up a little.','Low 60–150 Hz weak against the mids'],
+  rUp:['{band} is stronger than the remembered Sunday','Turn down {who} a little.','{band}: +{d} dB vs reference'],
+  rDown:['{band} is weaker than the remembered Sunday','Bring it up a little.','{band}: −{d} dB vs reference'],
+  rOk:['Same as the remembered Sunday','All six bands within 3 dB of the good Sunday.'],
+  mostly:'',theBand:'the band',
+  bands:['rumble (sub)','bass (low)','body (low-mid)','middle (mid)','clarity (presence)','sparkle (air)'],
+  hOk:'Just right',hBitSoft:'A bit soft',hSoft:'Too soft',hBitLoud:'A bit loud',hLoud:'Too loud: turn the master down',
+  hAbs:'dBA · target {a}–{b}',hRel:'dB vs remembered Sunday',hEst:'dBA, estimate (not calibrated) · target {a}–{b}',
+  remNeed:'Press Listen first, then press Remember while the band plays.',remRun:'Listening… keep the band playing.',remDone:'Remembered: {date}. Every reading now compares with this Sunday.',remQ:'Forget the remembered Sunday on this phone?',
+  st:[['The story','Meet Kuya Jun, the sound operator at a small church. The team keeps arguing: the elders say it is too loud, the band says it is too soft, and the keys always seem to cover the singer. Let us follow two Sundays with him. The numbers you will see are made up.'],
+      ['Sunday 1 · Soundcheck','Kuya Jun puts a phone on a seat in the middle of the hall and presses Listen. He solos the keys on the mixer and presses the Keys button. The app records how loud the keys are and what they sound like. He does the same for the bass and the singer.'],
+      ['Sunday 1 · Whole band','Everyone plays one song. The app says: “Sounds muddy or thick, mostly keys and acoustic.” He turns both down a little at 250 Hz. Then it says: “The singer is hard to understand.” He turns the keys down at 3 kHz and brings the vocal up. Now: “Clear and balanced.”'],
+      ['Sunday 1 · Service','During worship the big number shows 96: “Too loud.” He brings the master down until it is green at 88. The elders stop frowning; the band still sounds full.'],
+      ['Sunday 1 · Remember','Everyone agrees: this is how it should sound. While the band plays and the congregation sings, Kuya Jun presses “Remember this Sunday.” Twenty seconds. The phone now holds the hall level, the band balance and every solo.'],
+      ['Sunday 2 · Soundcheck','New week, a different keyboardist. Kuya Jun solos the keys: “Too loud: turn down about 4.” One fader move and it is “Just right.” The bass is “A bit soft: turn up about 2.” No arguing; the phone just compares with the good Sunday.'],
+      ['Sunday 2 · Band and service','The whole band: “Same as the remembered Sunday.” During worship: 87, green. The sound is the same as last week, and the team spent five minutes instead of forty.'],
+      ['That is the whole app','Four steps, one button to remember. Everything else is under Setup and more: real dBA with an SPL meter, the detailed mix page, the speaker calculator, and Mixer Mode for a CQ. Ready to try it with your own band?']]},
+ tl:{
+  micOn:'Mic: nakikinig',micOff:'Mic: naka-off',refOn:'Na-remember na Sunday: ',refOff:'Wala pang na-remember na Sunday',
+  solo:'Solo 10 s',remove:'alisin',noSolo:'Hindi pa na-check',noRefSolo:'Na-check. Wala pang na-remember na Sunday na pagkukumparahan.',
+  sOk:'Tama lang',sLoud:'Medyo malakas: hinaan ng mga {d}',sSoft:'Medyo mahina: lakasan ng mga {d}',sLoud2:'Sobrang lakas: hinaan ng mga {d}',sSoft2:'Sobrang hina: lakasan ng mga {d}',
+  tech:'{d} dB vs na-remember na Sunday',
+  startFirst:'Pindutin muna ang Makinig.',waiting:'Naghihintay sa banda…',listenFirst:'Pindutin ang Makinig, tapos patugtugin ang banda.',
+  mOk:['Malinaw at balanse','Walang nagsisiksikan. Tenga na ang gamitin para sa lasa.'],
+  mud:['Malabo o makapal ang tunog','Hinaan nang kaunti ang {who} sa paligid ng 250 Hz, at siguraduhing naka-on ang low cut ng lahat maliban sa kick at bass.','Sobra ang low-mids 150–400 Hz'],
+  boom:['Sobra ang dagundong','Ilagay ang low cut (high-pass) sa {who}; tingnan kung hindi mas mataas ang subwoofer kaysa sa mains.','Sub 20–60 Hz mas mataas kaysa low'],
+  buried:['Hindi maintindihan ang singer','Hinaan nang kaunti ang keys, electric at acoustic sa 2–4 kHz, tapos itaas ang lead vocal.','Mahina ang presence 1.5–5 kHz kumpara sa mids'],
+  harsh:['Matalim o nakakapagod sa tenga','Hinaan nang kaunti ang {who} sa 3 kHz; tingnan kung hindi masyadong malapit ang vocal mic.','Sobra ang presence 1.5–5 kHz'],
+  dull:['Mapurol o parang natatakpan','Buksan nang kaunti ang itaas sa vocals at overheads (8–10 kHz).','Mahina ang air sa itaas ng 5 kHz'],
+  thin:['Manipis, walang katawan','Itaas nang kaunti ang bass at kick.','Mahina ang low 60–150 Hz kumpara sa mids'],
+  rUp:['Mas malakas ang {band} kaysa sa na-remember na Sunday','Hinaan nang kaunti ang {who}.','{band}: +{d} dB vs reference'],
+  rDown:['Mas mahina ang {band} kaysa sa na-remember na Sunday','Lakasan nang kaunti.','{band}: −{d} dB vs reference'],
+  rOk:['Pareho sa na-remember na Sunday','Lahat ng anim na band ay nasa loob ng 3 dB ng magandang Sunday.'],
+  mostly:'',theBand:'ang banda',
+  bands:['dagundong (sub)','bass (low)','katawan (low-mid)','gitna (mid)','linaw (presence)','kinang (air)'],
+  hOk:'Tama lang',hBitSoft:'Medyo mahina',hSoft:'Sobrang hina',hBitLoud:'Medyo malakas',hLoud:'Sobrang lakas: hinaan ang master',
+  hAbs:'dBA · target {a}–{b}',hRel:'dB vs na-remember na Sunday',hEst:'dBA, tantiya (hindi naka-calibrate) · target {a}–{b}',
+  remNeed:'Pindutin muna ang Makinig, tapos ang I-remember habang tumutugtog ang banda.',remRun:'Nakikinig… patuloy na patugtugin ang banda.',remDone:'Na-remember: {date}. Bawat reading ay ikukumpara na sa Sunday na ito.',remQ:'Kalimutan ang na-remember na Sunday sa phone na ito?',
+  st:[['Ang kuwento','Si Kuya Jun ang sound operator ng isang maliit na church. Laging may away: sabi ng elders sobrang lakas, sabi ng banda sobrang hina, at laging natatakpan ng keys ang singer. Sundan natin siya sa dalawang Sunday. Gawa-gawa lang ang numbers na makikita mo.'],
+      ['Sunday 1 · Soundcheck','Inilagay ni Kuya Jun ang phone sa upuan sa gitna ng hall at pinindot ang Makinig. Ini-solo niya ang keys sa mixer at pinindot ang button ng Keys. Naitala ng app kung gaano kalakas ang keys at kung ano ang tunog nito. Ganoon din sa bass at sa singer.'],
+      ['Sunday 1 · Buong banda','Tumugtog ang lahat ng isang kanta. Sabi ng app: “Malabo o makapal ang tunog, lalo na ang keys at acoustic.” Hininaan niya ang dalawa nang kaunti sa 250 Hz. Tapos: “Hindi maintindihan ang singer.” Hininaan niya ang keys sa 3 kHz at itinaas ang vocal. Ngayon: “Malinaw at balanse.”'],
+      ['Sunday 1 · Service','Habang worship, 96 ang malaking number: “Sobrang lakas.” Hininaan niya ang master hanggang berde sa 88. Tumigil ang simangot ng elders; puno pa rin ang tunog ng banda.'],
+      ['Sunday 1 · I-remember','Sang-ayon ang lahat: ganito dapat ang tunog. Habang tumutugtog ang banda at kumakanta ang congregation, pinindot ni Kuya Jun ang “I-remember ang Sunday na ito.” Dalawampung segundo. Hawak na ng phone ang lakas sa hall, ang balanse ng banda at ang bawat solo.'],
+      ['Sunday 2 · Soundcheck','Bagong linggo, ibang keyboardist. Ini-solo ni Kuya Jun ang keys: “Sobrang lakas: hinaan ng mga 4.” Isang galaw ng fader at “Tama lang” na. Ang bass: “Medyo mahina: lakasan ng mga 2.” Walang away; kinukumpara lang ng phone sa magandang Sunday.'],
+      ['Sunday 2 · Banda at service','Buong banda: “Pareho sa na-remember na Sunday.” Habang worship: 87, berde. Pareho ang tunog sa nakaraang linggo, at limang minuto lang ang ginugol ng team sa halip na apatnapu.'],
+      ['Iyan ang buong app','Apat na hakbang, isang button para mag-remember. Ang iba ay nasa Setup at iba pa: tunay na dBA gamit ang SPL meter, ang detalyadong mix page, ang speaker calculator, at Mixer Mode para sa CQ. Handa nang subukan sa sariling banda?']]}};
+function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';var v=(T[l]||T.en)[k];return v==null?T.en[k]:v}
+function fill(s,o){return s.replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function fmt(x,d){return isFinite(x)?x.toFixed(d==null?1:d):'--'}
-function sgn(x){return (x>=0?'+':'−')+Math.abs(x).toFixed(1)}
-
-/* ---------- state ---------- */
-var cal=load(KEY,null);         // {mode:'abs',offset,points:[{raw,ref}],source:'meter'|'phone',date} and/or {ref:{raw,date}}
-var target=load(KEYT,{min:82,max:92});
-var DEFAULT_OFFSET=105;         // uncalibrated guess: 0 dBFS (A-weighted) ≈ 105 dB SPL on a typical phone
-var ctx,src,an,fdata,tdata,K=0,running=false,raf=0,stream=null,wake=null;
-var slowP=0,fastP=0,lastT=0,hist=[],peakHist=[],maxSince=-Infinity,clipUntil=0;
-var noiseNode=null,noiseGain=null;
-var points={meter:[],phone:[]};
-
-/* ---------- A-weighting ---------- */
-function aW(f){var f2=f*f,n=12194*12194*f2*f2,d=(f2+20.6*20.6)*Math.sqrt((f2+107.7*107.7)*(f2+737.9*737.9))*(f2+12194*12194);return 20*Math.log10(n/d)+2.0}
-var wTab=null;
-function buildW(){var n=an.frequencyBinCount,sr=ctx.sampleRate,bw=sr/an.fftSize;wTab=new Float32Array(n);for(var i=0;i<n;i++){var f=i*bw;wTab[i]=(f<20||f>20000)?-200:aW(f)}}
-function levelNow(){ // A-weighted sum of the spectrum, dB, before offset
-  an.getFloatFrequencyData(fdata);var p=0;
-  for(var i=1;i<fdata.length;i++){var v=fdata[i];if(v>-180){p+=Math.pow(10,(v+wTab[i])/10)}}
-  return p>0?10*Math.log10(p)+K:-120;
-}
-function clipNow(){an.getFloatTimeDomainData(tdata);var m=0;for(var i=0;i<tdata.length;i++){var a=tdata[i]<0?-tdata[i]:tdata[i];if(a>m)m=a}return m>0.985}
-
-/* ---------- reference scale: full-scale 1 kHz sine should read -3.0 dBFS ---------- */
-function calibrateScale(cb){
-  var osc=ctx.createOscillator(),a2=ctx.createAnalyser(),g=ctx.createGain();
-  a2.fftSize=an.fftSize;a2.smoothingTimeConstant=0;g.gain.value=0;
-  osc.frequency.value=1000;osc.connect(a2);a2.connect(g);g.connect(ctx.destination);osc.start();
-  var tries=0;(function poll(){tries++;var d=new Float32Array(a2.frequencyBinCount);a2.getFloatFrequencyData(d);var p=0;
-    for(var i=1;i<d.length;i++){if(d[i]>-180)p+=Math.pow(10,(d[i]+wTab[i])/10)}
-    if(p>0&&tries>3){var L=10*Math.log10(p);K=-3.01-L;osc.stop();osc.disconnect();a2.disconnect();g.disconnect();cb()}
-    else if(tries<40)setTimeout(poll,50);else{K=0;osc.stop();cb()}})();
-}
-
-/* ---------- start / stop ---------- */
-async function start(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setSub(t('noSupport'),true,'noSupport');return}
-  $('startBtn').disabled=true;
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
-  catch(e){$('startBtn').disabled=false;setSub(t('noMic'),true,'noMic');return}
-  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
-  if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
-  src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0;
-  fdata=new Float32Array(an.frequencyBinCount);tdata=new Float32Array(an.fftSize);
-  src.connect(an);buildW();
-  // AGC check
-  var st=stream.getAudioTracks()[0].getSettings?stream.getAudioTracks()[0].getSettings():{};
-  var agc=st.autoGainControl;var c=$('chipAgc');c.hidden=false;
-  if(agc===false){c.className='chip ok';c.textContent=t('agcOff');$('agcAlert').hidden=true}
-  else if(agc===true){c.className='chip bad';c.textContent=t('agcOn');$('agcAlert').hidden=false}
-  else{c.className='chip warn';c.textContent=t('agcUnk');$('agcAlert').hidden=true}
-  calibrateScale(function(){
-    running=true;slowP=0;fastP=0;hist=[];peakHist=[];maxSince=-Infinity;lastT=performance.now();
-    $('startBtn').hidden=true;$('stopBtn').hidden=false;$('startBtn').disabled=false;
-    setSub('');requestWake();loop();
-  });
-}
-function stop(){
-  running=false;cancelAnimationFrame(raf);
-  if(stream){stream.getTracks().forEach(function(x){x.stop()});stream=null}
-  if(src){try{src.disconnect()}catch(e){}}
-  $('startBtn').hidden=false;$('stopBtn').hidden=true;
-  $('bigNum').textContent='--';$('zoneTxt').innerHTML='&nbsp;';$('needle').style.setProperty('--x','0%');$('clip').hidden=true;
-  ['rawMeter','rawPhone','rawRel'].forEach(function(id){$(id).textContent='--'});
-  if(wake){try{wake.release()}catch(e){}wake=null;$('chipWake').hidden=true}
-}
-function setSub(msg,bad,key){var s=$('subTxt');s.textContent=msg;s.style.color=bad?'var(--red)':'';s.dataset.k=key||''}
-async function requestWake(){try{if(navigator.wakeLock){wake=await navigator.wakeLock.request('screen');$('chipWake').hidden=false;wake.addEventListener('release',function(){$('chipWake').hidden=true})}}catch(e){}}
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&running&&!wake)requestWake()});
-
-/* ---------- loop ---------- */
-function loop(){
-  if(!running)return;raf=requestAnimationFrame(loop);
-  var now=performance.now(),dt=Math.min(0.1,(now-lastT)/1000);lastT=now;
-  var L=levelNow();if(L<=-119)return;
-  var p=Math.pow(10,L/10);
-  var aS=1-Math.exp(-dt/1.0),aF=1-Math.exp(-dt/0.125);
-  slowP=slowP?slowP+(p-slowP)*aS:p;fastP=fastP?fastP+(p-fastP)*aF:p;
-  var slow=10*Math.log10(slowP),fast=10*Math.log10(fastP);
-  hist.push([now,p]);while(hist.length&&now-hist[0][0]>30000)hist.shift();
-  peakHist.push([now,fast]);while(peakHist.length&&now-peakHist[0][0]>3000)peakHist.shift();
-  if(clipNow())clipUntil=now+800;$('clip').hidden=now>clipUntil;
-  var sum=0;for(var i=0;i<hist.length;i++)sum+=hist[i][1];var avg=10*Math.log10(sum/hist.length);
-  var pk=-Infinity;for(i=0;i<peakHist.length;i++)if(peakHist[i][1]>pk)pk=peakHist[i][1];
-  if(slow>maxSince&&hist.length>20)maxSince=slow;
-  // raw displays for calibration panels
-  var rawTxt=fmt(slow);$('rawMeter').textContent=rawTxt;$('rawPhone').textContent=rawTxt;$('rawRel').textContent=rawTxt;
-  if(cap.active){cap.sum+=p;cap.n++}
-  render(slow,avg,pk,maxSince);
-}
-function render(slow,avg,pk,mx){
-  var mode=calMode(),off=calOffset(),big=$('bigNum'),z=$('zoneTxt'),card=$('meterCard');
-  if(mode==='rel'&&!(cal&&cal.mode==='abs')){
-    var d=slow-cal.ref.raw;big.textContent=sgn(d);$('unit').textContent='dB '+t('rel');
-    $('stAvg').textContent=sgn(avg-cal.ref.raw);$('stPeak').textContent=sgn(pk-cal.ref.raw);$('stMax').textContent=sgn(mx-cal.ref.raw);
-    zoneRel(d,z,card);needleRel(d);
-  }else{
-    var v=slow+off;big.textContent=Math.round(v);$('unit').textContent='dBA'+(mode==='none'?' · '+t('est'):'');
-    $('stAvg').textContent=fmt(avg+off,0);$('stPeak').textContent=fmt(pk+off,0);$('stMax').textContent=fmt(mx+off,0);
-    zoneAbs(v,z,card);needleAbs(v);
-  }
-}
-function calMode(){if(!cal)return'none';if(cal.mode==='abs')return'abs';if(cal.ref)return'rel';return'none'}
-function calOffset(){return cal&&cal.mode==='abs'?cal.offset:DEFAULT_OFFSET}
-function zoneAbs(v,z,card){var mn=target.min,mxv=target.max,k,c;
-  if(v<mn-3){k='soft';c='var(--bad)'}else if(v<mn){k='bitsoft';c='var(--warn)'}else if(v<=mxv){k='ok';c='var(--ok)'}else if(v<=mxv+3){k='bitloud';c='var(--warn)'}else{k='loud';c='var(--bad)'}
-  z.textContent=t(k);card.style.setProperty('--zc',c)}
-function zoneRel(d,z,card){var k,c;if(d<-6){k='soft';c='var(--bad)'}else if(d<-3){k='bitsoft';c='var(--warn)'}else if(d<=3){k='ok';c='var(--ok)'}else if(d<=6){k='bitloud';c='var(--warn)'}else{k='loud';c='var(--bad)'}
-  z.textContent=t(k);card.style.setProperty('--zc',c)}
-function needleAbs(v){var lo=target.min-12,hi=target.max+18;var x=(v-lo)/(hi-lo)*100;$('needle').style.setProperty('--x',Math.max(0,Math.min(100,x))+'%')}
-function needleRel(d){var x=(d+15)/30*100;$('needle').style.setProperty('--x',Math.max(0,Math.min(100,x))+'%')}
-function gaugeLayout(){var g=$('gauge');
-  if(calMode()==='rel'&&!(cal&&cal.mode==='abs')){g.style.setProperty('--g1','30%');g.style.setProperty('--g2','40%');g.style.setProperty('--g3','60%');g.style.setProperty('--g4','70%');
-    ['−15','−7','0','+7','+15'].forEach(function(s,i){$('gl'+i).textContent=s})}
-  else{var lo=target.min-12,hi=target.max+18,sp=hi-lo;function pc(v){return ((v-lo)/sp*100).toFixed(1)+'%'}
-    g.style.setProperty('--g1',pc(target.min-3));g.style.setProperty('--g2',pc(target.min));g.style.setProperty('--g3',pc(target.max));g.style.setProperty('--g4',pc(target.max+3));
-    for(var i=0;i<5;i++)$('gl'+i).textContent=Math.round(lo+sp*i/4)}
-}
-
-/* ---------- capture (5 s / 30 s averages) ---------- */
-var cap={active:false,sum:0,n:0};
-function capture(secs,cdEl,done){
-  if(!running){alert(t('startFirst'));return}
-  if(cap.active)return;cap={active:true,sum:0,n:0};var left=secs;cdEl.textContent=left;
-  var iv=setInterval(function(){left--;cdEl.textContent=left>0?left:'';if(left<=0){clearInterval(iv);cap.active=false;var v=cap.n?10*Math.log10(cap.sum/cap.n):NaN;done(v)}},1000);
-}
-
-/* ---------- calibration profile UI ---------- */
-function showProfile(msg){
-  var b=$('profBox'),h='';
-  if(cal&&cal.mode==='abs'){h+='<b>'+(cal.source==='phone'?t('profPhone'):t('profMeter'))+'</b> · '+t('on')+' '+cal.date+'<br>'+t('offset')+': '+sgn(cal.offset)+' dB';
-    if(cal.points&&cal.points.length>1){var s=spreadOf(cal.points);h+=' · '+t('spread')+': '+fmt(s)+' dB'}
-    if(cal.ref)h+='<br>'+t('profRel')+' · '+cal.ref.date}
-  else if(cal&&cal.ref){h+='<b>'+t('profRel')+'</b> · '+t('on')+' '+cal.ref.date+'<br>'+t('relLine')}
-  if(!h){b.innerHTML=b.getAttribute('data-empty');var sp=b.querySelector('[data-tl]');if(sp&&window.AgapayLang&&AgapayLang.now()==='tl')sp.innerHTML=sp.getAttribute('data-tl')}
-  else b.innerHTML=h;
-  if(msg){var a=document.createElement('div');a.className='alert ok';a.textContent=msg;b.appendChild(a)}
-  $('clearCal').hidden=!cal;
-  var c=$('chipCal');var m=calMode();
-  if(cal&&cal.mode==='abs'){c.className='chip ok';c.textContent=cal.source==='phone'?t('calPhone'):t('calMeter')}
-  else if(m==='rel'){c.className='chip ok';c.textContent=t('calRel')}
-  else{c.className='chip warn';c.textContent=t('notcal')}
-  gaugeLayout();
-}
-function spreadOf(pts){var o=pts.map(function(p){return p.ref-p.raw});return Math.max.apply(null,o)-Math.min.apply(null,o)}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function renderPts(kind){
-  var ul=$(kind==='meter'?'ptsMeter':'ptsPhone');ul.innerHTML='';
-  points[kind].forEach(function(p,i){var li=document.createElement('li');
-    li.innerHTML='<span>'+t('pt')+' '+(i+1)+': '+t('phone')+' '+fmt(p.raw)+' '+t('raw')+' → '+(kind==='meter'?t('meter'):t('phone'))+' '+fmt(p.ref)+' dBA · '+t('offset')+' '+sgn(p.ref-p.raw)+'</span>';
-    var b=document.createElement('button');b.type='button';b.textContent=t('remove');b.style.minHeight='32px';b.style.padding='2px 10px';b.style.fontSize='13px';
-    b.onclick=function(){points[kind].splice(i,1);renderPts(kind)};li.appendChild(b);ul.appendChild(li)});
-  var warn=points[kind].length>1&&spreadOf(points[kind])>3;
-  var old=ul.querySelector('.alert');if(warn){var a=document.createElement('li');a.className='alert';a.style.display='block';a.textContent=t('spreadWarn');ul.appendChild(a)}
-  $(kind==='meter'?'finMeter':'finPhone').disabled=!points[kind].length;
-}
-function finish(kind){
-  var pts=points[kind];if(!pts.length)return;var o=0;pts.forEach(function(p){o+=p.ref-p.raw});o/=pts.length;
-  var prev=cal||{};cal={mode:'abs',offset:+o.toFixed(2),points:pts.slice(),source:kind,date:today()};if(prev.ref)cal.ref=prev.ref;
-  save(KEY,cal);points[kind]=[];renderPts(kind);showProfile(t('saved'));window.scrollTo({top:0,behavior:'smooth'});
-}
 
-/* ---------- pink noise ---------- */
-function toggleNoise(){
-  if(noiseNode){noiseNode.stop();noiseNode.disconnect();noiseNode=null;$('noiseBtn').textContent=t('noiseOff');return}
-  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
-  var sr=ctx.sampleRate,len=sr*8,buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0);
-  var b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
-  for(var i=0;i<len;i++){var w=Math.random()*2-1;b0=0.99886*b0+w*0.0555179;b1=0.99332*b1+w*0.0750759;b2=0.96900*b2+w*0.1538520;b3=0.86650*b3+w*0.3104856;b4=0.55000*b4+w*0.5329522;b5=-0.7616*b5-w*0.0168980;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.11;b6=w*0.115926}
-  noiseNode=ctx.createBufferSource();noiseNode.buffer=buf;noiseNode.loop=true;noiseGain=noiseGain||ctx.createGain();
-  setNoiseVol();noiseNode.connect(noiseGain);noiseGain.connect(ctx.destination);noiseNode.start();$('noiseBtn').textContent=t('noiseOn');
-}
-function setNoiseVol(){if(noiseGain)noiseGain.gain.value=Math.pow($('noiseVol').value/100,2)}
+/* ---------- stores shared with the other Tunog pages ---------- */
+var cal=load(KCAL,null), mixref=load(KMIX,null), solo=load(KSOLO,null)||{names:null,today:{},ref:{},refDate:''}, target=load(KTGT,{min:82,max:92});
+if(!solo.names)solo.names=['Kick','Bass','Keys','Acoustic guitar','Electric guitar','Lead vocal','BGVs'];
+function remembered(){return (cal&&cal.ref)||mixref||solo.refDate}
+function remDate(){return (cal&&cal.ref&&cal.ref.date)||(mixref&&mixref.date)||solo.refDate||''}
 
-/* ---------- wire up ---------- */
-$('profBox').setAttribute('data-empty',$('profBox').innerHTML);
+/* ---------- engine: one mic, A-weighted level + six bands ---------- */
+var ctx,stream,src,an,fdata,tdata,K=0,running=false,raf=0,lastT=0,wTab=null,binR=null,octW=null;
+var slowP=0,hist=[],bandS=[0,0,0,0,0,0],bandCur=[0,0,0,0,0,0],lastMixT=0;
+var cap=null; // {sum, n, bsum:[6]} for solo/remember captures
+var demo=null; // when set, overrides readings
+function aW(f){var f2=f*f,n=12194*12194*f2*f2,d=(f2+20.6*20.6)*Math.sqrt((f2+107.7*107.7)*(f2+737.9*737.9))*(f2+12194*12194);return 20*Math.log10(n/d)+2.0}
+function setup(){var n=an.frequencyBinCount,bw=ctx.sampleRate/an.fftSize;wTab=new Float32Array(n);for(var i=0;i<n;i++){var f=i*bw;wTab[i]=(f<20||f>20000)?-200:aW(f)}
+  binR=[];octW=[];BANDS.forEach(function(b){binR.push([Math.max(1,Math.round(b[0]/bw)),Math.min(n-1,Math.round(b[1]/bw))]);octW.push(Math.log2(b[1]/b[0]))})}
+function read(){an.getFloatFrequencyData(fdata);var p=0,bands=[];
+  for(var i=1;i<fdata.length;i++){var v=fdata[i];if(v>-180)p+=Math.pow(10,(v+wTab[i])/10)}
+  for(var k=0;k<6;k++){var q=0,r=binR[k];for(i=r[0];i<=r[1];i++){v=fdata[i];if(v>-180)q+=Math.pow(10,v/10)}bands.push(q>0?10*Math.log10(q)-10*Math.log10(octW[k]):-150)}
+  return {L:p>0?10*Math.log10(p)+K:-120,bands:bands}}
+function calScale(cb){var osc=ctx.createOscillator(),a2=ctx.createAnalyser(),g=ctx.createGain();a2.fftSize=an.fftSize;a2.smoothingTimeConstant=0;g.gain.value=0;osc.frequency.value=1000;osc.connect(a2);a2.connect(g);g.connect(ctx.destination);osc.start();
+  var tries=0;(function poll(){tries++;var d=new Float32Array(a2.frequencyBinCount);a2.getFloatFrequencyData(d);var p=0;for(var i=1;i<d.length;i++){if(d[i]>-180)p+=Math.pow(10,(d[i]+wTab[i])/10)}
+    if(p>0&&tries>3){K=-3.01-10*Math.log10(p);osc.stop();cb()}else if(tries<40)setTimeout(poll,50);else{K=0;osc.stop();cb()}})()}
+async function start(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;$('startBtn').disabled=true;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(e){$('startBtn').disabled=false;return}
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{await ctx.resume()}catch(e){}}
+  src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0.5;fdata=new Float32Array(an.frequencyBinCount);src.connect(an);setup();
+  calScale(function(){running=true;slowP=0;hist=[];bandS=[0,0,0,0,0,0];lastT=performance.now();$('startBtn').hidden=true;$('stopBtn').hidden=false;$('startBtn').disabled=false;
+    try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}pills();loop()})}
+function stop(){running=false;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(function(x){x.stop()});stream=null}if(src){try{src.disconnect()}catch(e){}}$('startBtn').hidden=false;$('stopBtn').hidden=true;pills();renderHall(null);renderMix(null)}
+function loop(){if(!running)return;raf=requestAnimationFrame(loop);var now=performance.now(),dt=Math.min(0.1,(now-lastT)/1000);lastT=now;
+  var r=read();if(r.L<=-119)return;var p=Math.pow(10,r.L/10),aS=1-Math.exp(-dt/1.0),aB=1-Math.exp(-dt/2);
+  slowP=slowP?slowP+(p-slowP)*aS:p;hist.push([now,p]);while(hist.length&&now-hist[0][0]>30000)hist.shift();
+  for(var k=0;k<6;k++){var q=Math.pow(10,r.bands[k]/10);bandS[k]=bandS[k]?bandS[k]+(q-bandS[k])*aB:q;bandCur[k]=10*Math.log10(bandS[k])}
+  if(cap){cap.sum+=p;cap.n++;for(k=0;k<6;k++)cap.bsum[k]+=Math.pow(10,r.bands[k]/10)}
+  var sum=0;for(var i=0;i<hist.length;i++)sum+=hist[i][1];var avg=10*Math.log10(sum/hist.length);
+  renderHall({slow:10*Math.log10(slowP),avg:avg});
+  if(now-lastMixT>1500){lastMixT=now;renderMix(bandCur)}}
+
+/* ---------- pills ---------- */
+function pills(){var m=$('pillMic');m.className='pill'+(running?' on':'');m.textContent=t(running?'micOn':'micOff');
+  var r=$('pillRef');r.className='pill'+(remembered()?' on':'');r.textContent=remembered()?t('refOn')+remDate():t('refOff');
+  $('remClear').hidden=!remembered();$('remSt').textContent=remembered()?fill(t('remDone'),{date:remDate()}):''}
+
+/* ---------- step 1: solo ---------- */
+function totalDb(b){var s=0;for(var k=0;k<6;k++)s+=Math.pow(10,b[k]/10)*Math.log2(BANDS[k][1]/BANDS[k][0]);return 10*Math.log10(s)}
+function soloVerdict(n){var td=solo.today[n],rf=solo.ref[n];if(!td)return ['',t('noSolo'),''];if(!rf)return ['',t('noRefSolo'),''];
+  var d=td.level-rf.level,a=Math.abs(d),r=Math.round(a);var k=a<=2?'ok':a<=4?'warn':'bad';
+  var s=a<=2?t('sOk'):a<=4?t(d>0?'sLoud':'sSoft'):t(d>0?'sLoud2':'sSoft2');return [k,fill(s,{d:r}),fill(t('tech'),{d:(d>=0?'+':'−')+a.toFixed(1)})]}
+function renderInst(){var ul=$('instList');ul.innerHTML='';
+  solo.names.forEach(function(n,i){var li=document.createElement('li');var v=soloVerdict(n);
+    li.innerHTML='<span><span class="nm"></span><span class="vd"><b></b><small></small></span></span><span style="display:flex;gap:4px"><button type="button" class="sb"></button><button type="button" class="x" title="">×</button></span>';
+    li.querySelector('.nm').textContent=n;li.querySelector('.vd').className='vd '+v[0];li.querySelector('.vd b').textContent=v[1];li.querySelector('.vd small').textContent=v[2];
+    var b=li.querySelector('.sb');b.textContent=t('solo');b.onclick=function(){soloCapture(n,b)};
+    li.querySelector('.x').onclick=function(){solo.names.splice(i,1);delete solo.today[n];delete solo.ref[n];save(KSOLO,solo);renderInst()};
+    ul.appendChild(li)})}
+function soloCapture(name,btn){if(demo)return;if(!running){alert(t('startFirst'));return}if(cap)return;cap={sum:0,n:0,bsum:[0,0,0,0,0,0]};var left=10;btn.disabled=true;btn.textContent=left;
+  var iv=setInterval(function(){left--;btn.textContent=left>0?left:t('solo');if(left<=0){clearInterval(iv);btn.disabled=false;var c=cap;cap=null;if(!c.n)return;
+    var v=c.bsum.map(function(x){return 10*Math.log10(x/c.n)});solo.today[name]={bands:v,level:totalDb(v)};save(KSOLO,solo);renderInst()}},1000)}
+$('instAdd').onclick=function(){var n=$('instNew').value.trim();if(!n||solo.names.indexOf(n)>=0)return;solo.names.push(n);$('instNew').value='';save(KSOLO,solo);renderInst()};
+$('instNew').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('instAdd').click()}};
+
+/* ---------- step 2: mix ---------- */
+function attribute(v,band){var names=[],P=[];solo.names.forEach(function(n){var f=solo.today[n]||solo.ref[n];if(f){names.push(n);P.push(f.bands.map(function(d){return Math.pow(10,d/10)}))}});
+  if(names.length<2)return '';var y=v.map(function(d){return Math.pow(10,d/10)}),m=names.length,g=[];for(var i=0;i<m;i++)g.push(1);var norm=P.map(function(p){return Math.sqrt(p.reduce(function(s,x){return s+x*x},0))||1});
+  for(var it=0;it<300;it++){for(i=0;i<m;i++){var grad=0;for(var k=0;k<6;k++){var pred=0;for(var j=0;j<m;j++)pred+=g[j]*P[j][k];grad+=(pred-y[k])*P[i][k]}g[i]=Math.max(0,g[i]-grad*0.5/(norm[i]*norm[i]))}}
+  var c=[],tot=0;for(i=0;i<m;i++){var x=g[i]*P[i][band];c.push([names[i],x]);tot+=x}if(tot<=0)return '';c.sort(function(a,b){return b[1]-a[1]});var out=[];
+  for(i=0;i<Math.min(2,c.length);i++){if(c[i][1]/tot>=0.2)out.push(c[i][0])}return out.join(' at ')}
+function who(v,band){var a=attribute(v,band);return a?t('mostly')+a:t('theBand')}
+function mixVerdicts(v){var out=[];var mx=Math.max.apply(null,v);
+  if(mixref){var dev=[];for(var k=0;k<6;k++){var d=(v[k]-mx)-(mixref.v[k]-mixref.max);if(Math.abs(d)>3){var s=t(d>0?'rUp':'rDown');dev.push([Math.abs(d)>6?'bad':'warn',fill(s[0],{band:t('bands')[k]}),fill(s[1],{who:who(v,k)}),fill(s[2],{band:NAMES[k],d:Math.abs(d).toFixed(0)})])}}
+    if(!dev.length)out.push(['ok',t('rOk')[0],t('rOk')[1],'']);else out=dev.slice(0,2)}
+  else{var S=v[0],L=v[1],LM=v[2],M=v[3],P=v[4],A=v[5];
+    function add(k,key,band){var s=t(key);out.push([k,s[0],fill(s[1],{who:who(v,band)}),s[2]])}
+    if(LM>L+2)add('warn','mud',2);if(S>L+1)add('warn','boom',0);if(P<M-10)add('bad','buried',4);if(P>M-2)add('warn','harsh',4);if(L<M-4)add('warn','thin',1);if(A<P-12)add('warn','dull',5);
+    if(!out.length)out.push(['ok',t('mOk')[0],t('mOk')[1],'']);out=out.slice(0,2)}
+  return out}
+function renderMix(v){var el=$('mixV'),list;
+  if(demo&&demo.mix)list=demo.mix;else if(!v)list=[['info',t('listenFirst'),'','']];else{var tot=10*Math.log10(bandS.reduce(function(s,x){return s+x},0)||1e-12);list=tot<-85?[['info',t('waiting'),'','']]:mixVerdicts(v)}
+  var sig=JSON.stringify(list);if(el.dataset.sig===sig)return;el.dataset.sig=sig;el.innerHTML='';
+  list.forEach(function(r){var d=document.createElement('div');d.className='verdict '+r[0];d.innerHTML='<b></b><span></span><small></small>';d.querySelector('b').textContent=r[1];d.querySelector('span').textContent=r[2];d.querySelector('small').textContent=r[3];if(!r[3])d.querySelector('small').remove();el.appendChild(d)})}
+
+/* ---------- step 3: hall ---------- */
+function hallMode(){if(cal&&cal.mode==='abs')return 'abs';if(cal&&cal.ref)return 'rel';return 'est'}
+function renderHall(r){var num=$('hallNum'),z=$('hallZone'),u=$('hallUnit'),card=$('s3');
+  if(demo&&demo.hall)r=demo.hall;
+  if(!r){num.textContent='--';z.innerHTML='&nbsp;';u.textContent='';card.style.removeProperty('--zc');$('hallNeedle').style.setProperty('--x','0%');return}
+  var mode=demo?(cal&&cal.mode==='abs'?'abs':'est'):hallMode(),v,k,c,lo,hi;
+  if(mode==='rel'){var d=r.avg-cal.ref.raw;v=(d>=0?'+':'−')+Math.abs(d).toFixed(1);u.textContent=t('hRel');k=d<-6?'hSoft':d<-3?'hBitSoft':d<=3?'hOk':d<=6?'hBitLoud':'hLoud';lo=-15;hi=15;var x=d}
+  else{var off=mode==='abs'?cal.offset:DEFAULT_OFFSET;x=r.avg+off;v=Math.round(x);u.textContent=fill(t(mode==='abs'?'hAbs':'hEst'),{a:target.min,b:target.max});
+    k=x<target.min-3?'hSoft':x<target.min?'hBitSoft':x<=target.max?'hOk':x<=target.max+3?'hBitLoud':'hLoud';lo=target.min-12;hi=target.max+18}
+  c=(k==='hOk')?'var(--ok)':(k==='hBitSoft'||k==='hBitLoud')?'var(--warn)':'var(--bad)';
+  num.textContent=v;z.textContent=t(k);card.style.setProperty('--zc',c);$('hallNeedle').style.setProperty('--x',Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100))+'%');
+  var g=$('hallBar');function pc(a){return ((a-lo)/(hi-lo)*100).toFixed(1)+'%'}
+  if(mode==='rel'){g.style.setProperty('--g1',pc(-6));g.style.setProperty('--g2',pc(-3));g.style.setProperty('--g3',pc(3));g.style.setProperty('--g4',pc(6))}
+  else{g.style.setProperty('--g1',pc(target.min-3));g.style.setProperty('--g2',pc(target.min));g.style.setProperty('--g3',pc(target.max));g.style.setProperty('--g4',pc(target.max+3))}}
+
+/* ---------- remember ---------- */
+$('remBtn').onclick=function(){if(demo)return;if(!running){alert(t('remNeed'));return}if(cap)return;cap={sum:0,n:0,bsum:[0,0,0,0,0,0]};var left=20,cd=$('cdRem');cd.textContent=left;$('remSt').textContent=t('remRun');
+  var iv=setInterval(function(){left--;cd.textContent=left>0?left:'';if(left<=0){clearInterval(iv);var c=cap;cap=null;if(!c.n)return;var d=today();
+    cal=cal||{};cal.ref={raw:+(10*Math.log10(c.sum/c.n)).toFixed(2),date:d};save(KCAL,cal);
+    var v=c.bsum.map(function(x){return 10*Math.log10(x/c.n)});mixref={v:v,max:Math.max.apply(null,v),date:d};save(KMIX,mixref);
+    solo.names.forEach(function(n){if(solo.today[n])solo.ref[n]=solo.today[n]});solo.refDate=d;save(KSOLO,solo);
+    pills();renderInst();$('mixV').dataset.sig='';renderMix(bandCur)}},1000)};
+$('remClear').onclick=function(){if(!confirm(t('remQ')))return;if(cal){delete cal.ref;if(cal.mode)save(KCAL,cal);else{cal=null;try{localStorage.removeItem(KCAL)}catch(e){}}}mixref=null;try{localStorage.removeItem(KMIX)}catch(e){}solo.ref={};solo.refDate='';save(KSOLO,solo);pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null)};
+
+/* ---------- the story (demo) ---------- */
+var stepI=0,saved=null;
+function hallDemo(dba){return {avg:dba-(cal&&cal.mode==='abs'?cal.offset:DEFAULT_OFFSET),slow:0}}
+var SCENES=[
+  function(){demo={};hl(null)},
+  function(){demo={};solo.today={'Keys':{bands:[-40,-20,-5,-8,-20,-30],level:-12},'Bass':{bands:[-8,-3,-18,-30,-40,-50],level:-10},'Lead vocal':{bands:[-50,-30,-15,-6,-8,-20],level:-14}};solo.ref={};solo.refDate='';hl('s1')},
+  function(){demo={mix:[['warn',t('mud')[0],fill(t('mud')[1],{who:'Keys, Acoustic guitar'}),t('mud')[2]],['bad',t('buried')[0],fill(t('buried')[1],{}),t('buried')[2]]]};hl('s2')},
+  function(){demo={hall:hallDemo(96)};hl('s3')},
+  function(){demo={hall:hallDemo(88)};solo.ref={'Keys':solo.today['Keys'],'Bass':solo.today['Bass'],'Lead vocal':solo.today['Lead vocal']};solo.refDate=today();hl('rem')},
+  function(){demo={};solo.today={'Keys':{bands:[-36,-16,-1,-4,-16,-26],level:-7.8},'Bass':{bands:[-10,-5,-20,-32,-42,-52],level:-12.3},'Lead vocal':solo.ref['Lead vocal']};hl('s1')},
+  function(){demo={mix:[['ok',t('rOk')[0],t('rOk')[1],'']],hall:hallDemo(87)};hl('s3')},
+  function(){demo={};hl(null)}];
+function hl(id){document.querySelectorAll('.hl').forEach(function(e){e.classList.remove('hl')});if(id){var e=$(id);e.classList.add('hl');e.scrollIntoView({behavior:'smooth',block:'center'})}}
+function storyOpen(){saved={solo:JSON.parse(JSON.stringify(solo)),cal:cal,mixref:mixref};stepI=0;$('story').hidden=false;document.querySelectorAll('.step h2').forEach(function(h){if(!h.querySelector('.demo-tag')){var s=document.createElement('span');s.className='demo-tag';s.textContent='DEMO';h.insertBefore(s,h.querySelector('small'))}});storyStep()}
+function storyStep(){var st=t('st')[stepI];$('stWho').textContent=st[0];$('stText').textContent=st[1];SCENES[stepI]();renderInst();$('mixV').dataset.sig='';renderMix(bandCur);renderHall(running?{avg:10*Math.log10(slowP||1e-12)}:null);
+  var d=$('stDots');d.innerHTML='';for(var i=0;i<SCENES.length;i++){var o=document.createElement('i');if(i===stepI)o.className='on';d.appendChild(o)}
+  $('stBack').disabled=stepI===0;$('stNext').hidden=stepI===SCENES.length-1;$('stClose').hidden=stepI!==SCENES.length-1}
+function storyClose(){$('story').hidden=true;demo=null;hl(null);solo=saved.solo;cal=saved.cal;mixref=saved.mixref;document.querySelectorAll('.demo-tag').forEach(function(e){e.remove()});renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);renderHall(null);pills()}
+$('storyBtn').onclick=storyOpen;$('stNext').onclick=function(){if(stepI<SCENES.length-1){stepI++;storyStep()}};$('stBack').onclick=function(){if(stepI>0){stepI--;storyStep()}};$('stClose').onclick=storyClose;
+
 $('startBtn').onclick=start;$('stopBtn').onclick=stop;
-$('tMin').value=target.min;$('tMax').value=target.max;
-function tChange(){var mn=+$('tMin').value,mx=+$('tMax').value;if(mn>=mx)mx=mn+4;target={min:mn,max:mx};save(KEYT,target);gaugeLayout()}
-$('tMin').onchange=tChange;$('tMax').onchange=tChange;
-document.querySelectorAll('.tabs [role=tab]').forEach(function(b){b.onclick=function(){
-  document.querySelectorAll('.tabs [role=tab]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
-  ['meter','phone','rel'].forEach(function(m){$('m-'+m).hidden=m!==b.getAttribute('data-m')})}});
-$('noiseBtn').onclick=toggleNoise;$('noiseVol').oninput=setNoiseVol;
-$('capMeter').onclick=function(){capture(5,$('cdMeter'),function(v){$('capMeterVal').textContent=fmt(v);$('capMeterRes').hidden=false;$('capMeterRes').dataset.raw=v;$('refMeter').focus()})};
-$('savePtMeter').onclick=function(){var r=parseFloat($('refMeter').value),raw=parseFloat($('capMeterRes').dataset.raw);if(!isFinite(r)||!isFinite(raw))return;points.meter.push({raw:+raw.toFixed(2),ref:r});$('refMeter').value='';$('capMeterRes').hidden=true;renderPts('meter')};
-$('finMeter').onclick=function(){finish('meter')};
-$('capPhone').onclick=function(){capture(5,$('cdPhone'),function(v){$('capPhoneVal').textContent=fmt(v);$('capPhoneRes').hidden=false;$('capPhoneRes').dataset.raw=v;$('refPhone').focus()})};
-$('savePtPhone').onclick=function(){var r=parseFloat($('refPhone').value),raw=parseFloat($('capPhoneRes').dataset.raw);if(!isFinite(r)||!isFinite(raw))return;points.phone.push({raw:+raw.toFixed(2),ref:r});$('refPhone').value='';$('capPhoneRes').hidden=true;renderPts('phone')};
-$('finPhone').onclick=function(){finish('phone')};
-$('goldBtn').onclick=function(){capture(5,$('cdGold'),function(v){var val=v+calOffset();$('goldNum').textContent=fmt(val);$('goldNum').hidden=false;$('goldNote').hidden=false})};
-$('capRel').onclick=function(){capture(30,$('cdRel'),function(v){if(!isFinite(v))return;cal=cal||{};cal.ref={raw:+v.toFixed(2),date:today()};save(KEY,cal);showProfile(t('savedRel'));window.scrollTo({top:0,behavior:'smooth'})})};
-$('clearCal').onclick=function(){if(confirm(t('clearQ'))){cal=null;try{localStorage.removeItem(KEY)}catch(e){}showProfile()}};
-document.addEventListener('agapaylang',function(){showProfile();renderPts('meter');renderPts('phone');$('noiseBtn').textContent=noiseNode?t('noiseOn'):t('noiseOff');
-  var s=$('subTxt');if(running)s.textContent='';else if(s.dataset.k)s.textContent=t(s.dataset.k)});
-showProfile();
+document.addEventListener('agapaylang',function(){pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);if(!$('story').hidden)storyStep();var ph=$('instNew');ph.placeholder=(AgapayLang.now()==='tl')?'hal. Cajon':'e.g. Cajon'});
+pills();renderInst();renderMix(null);renderHall(null);
 })();
 </script>
 </body>
