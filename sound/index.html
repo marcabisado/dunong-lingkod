@@ -163,6 +163,7 @@ summary{cursor:pointer;font-weight:600}
       <span class="pill" id="pillMic" data-tl="Mic: naka-off">Mic: off</span>
       <span class="pill" id="pillRef" data-tl="Wala pang na-remember na Sunday">No remembered Sunday yet</span>
     </div>
+    <div class="row" id="teamRow" hidden style="flex-basis:100%"><label for="teamSel" style="font-weight:600;font-size:14.5px" data-tl="Sinong team ang tumutugtog ngayon?">Which team is playing today?</label><select id="teamSel" style="flex:1 1 180px;font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></select></div>
     <button type="button" id="storyBtn" data-tl="▶ Subukan ang kuwento (walang banda)">▶ Try the story (no band needed)</button>
   </section>
   <p class="small" id="micNote" style="margin:-4px 2px 0" data-tl="Ilagay ang phone sa gitna ng hall, sa upuan o stand, mic nakaharap sa stage. Isang Makinig lang para sa lahat ng hakbang.">Put the phone in the middle of the hall, on a seat or a stand, mic facing the stage. One Listen covers every step.</p>
@@ -213,7 +214,9 @@ summary{cursor:pointer;font-weight:600}
   <section class="card remember" id="rem">
     <h2 data-tl="Tama ang tunog ngayong Sunday? I-remember ito. <small style='display:block;font-size:13px;font-weight:500;opacity:.8'>Reference: hall level, band balance at solo levels, naka-save sa phone na ito</small>">Does this Sunday sound right? Remember it. <small style="display:block;font-size:13px;font-weight:500;opacity:.8">Reference: hall level, band balance and solo levels, saved on this phone</small></h2>
     <p data-tl="Pindutin habang tumutugtog ang buong banda at kumakanta ang congregation. 20 segundo. Mula noon, bawat sagot ay “pareho sa magandang Sunday,” “mas malakas,” o “mas mahina.”">Press while the whole band plays and the congregation sings. 20 seconds. From then on every answer is “same as the good Sunday,” “louder,” or “softer.”</p>
-    <div class="row"><button type="button" class="pri big" id="remBtn" data-tl="★ I-remember ang Sunday na ito (20 s)">★ Remember this Sunday (20 s)</button><span class="cd" id="cdRem" style="font-size:30px"></span><button type="button" id="remClear" hidden data-tl="Kalimutan">Forget it</button></div>
+    <div class="row" style="margin-bottom:8px"><label for="remName" style="font-weight:600;font-size:14.5px" data-tl="Pangalan (team o worship leader)">Name (team or worship leader)</label><input type="text" id="remName" placeholder="e.g. Team A · Kuya Jun" style="flex:1 1 200px;font-size:15px;min-height:40px;background:rgba(255,255,255,.7);color:#2b2414"></div>
+    <div class="row"><button type="button" class="pri big" id="remBtn" data-tl="★ I-remember ang Sunday na ito (20 s)">★ Remember this Sunday (20 s)</button><span class="cd" id="cdRem" style="font-size:30px"></span><button type="button" id="remClear" hidden data-tl="Kalimutan ang team na ito">Forget this team</button></div>
+    <p class="small" style="margin-top:8px;opacity:.85" data-tl="Maraming worship team? Mag-remember ng isa bawat team (o bawat worship leader). Sa itaas, piliin kung sino ang tumutugtog ngayon, at sa kanila ikukumpara ang lahat. Kapag parehong pangalan, mapapalitan ang luma.">Several worship teams? Remember one per team (or per worship leader). At the top, pick who is playing today, and everything is compared with them. Same name replaces the old one.</p>
     <div class="st" id="remSt"></div>
   </section>
 
@@ -269,6 +272,7 @@ var T={en:{
   bands:['rumble (sub)','bass (low)','body (low-mid)','middle (mid)','clarity (presence)','sparkle (air)'],
   hOk:'Just right',hBitSoft:'A bit soft',hSoft:'Too soft',hBitLoud:'A bit loud',hLoud:'Too loud: turn the master down',
   hAbs:'dBA · target {a}–{b}',hRel:'dB vs remembered Sunday',hEst:'dBA, estimate (not calibrated) · target {a}–{b}',
+  teamNone:'(no team chosen)',defName:'Sunday {date}',teamQ:'Forget “{n}” on this phone?',
   remNeed:'Press Listen first, then press Remember while the band plays.',remRun:'Listening… keep the band playing.',remDone:'Remembered: {date}. Every reading now compares with this Sunday.',remQ:'Forget the remembered Sunday on this phone?',
   st:[['The story','Meet Kuya Jun, the sound operator at a small church. The team keeps arguing: the elders say it is too loud, the band says it is too soft, and the piano always seems to cover the singer. Let us follow two Sundays with him. The numbers you will see are made up.'],
       ['Sunday 1 · Soundcheck','Kuya Jun puts a phone on a seat in the middle of the hall and presses Listen. He solos the piano on the mixer and presses the Piano button. The app records how loud the piano is and what they sound like. He does the same for the bass and the singer.'],
@@ -300,6 +304,7 @@ var T={en:{
   bands:['dagundong (sub)','bass (low)','katawan (low-mid)','gitna (mid)','linaw (presence)','kinang (air)'],
   hOk:'Tama lang',hBitSoft:'Medyo mahina',hSoft:'Sobrang hina',hBitLoud:'Medyo malakas',hLoud:'Sobrang lakas: hinaan ang master',
   hAbs:'dBA · target {a}–{b}',hRel:'dB vs na-remember na Sunday',hEst:'dBA, tantiya (hindi naka-calibrate) · target {a}–{b}',
+  teamNone:'(walang napiling team)',defName:'Sunday {date}',teamQ:'Kalimutan ang “{n}” sa phone na ito?',
   remNeed:'Pindutin muna ang Makinig, tapos ang I-remember habang tumutugtog ang banda.',remRun:'Nakikinig… patuloy na patugtugin ang banda.',remDone:'Na-remember: {date}. Bawat reading ay ikukumpara na sa Sunday na ito.',remQ:'Kalimutan ang na-remember na Sunday sa phone na ito?',
   st:[['Ang kuwento','Si Kuya Jun ang sound operator ng isang maliit na church. Laging may away: sabi ng elders sobrang lakas, sabi ng banda sobrang hina, at laging natatakpan ng piano ang singer. Sundan natin siya sa dalawang Sunday. Gawa-gawa lang ang numbers na makikita mo.'],
       ['Sunday 1 · Soundcheck','Inilagay ni Kuya Jun ang phone sa upuan sa gitna ng hall at pinindot ang Makinig. Ini-solo niya ang piano sa mixer at pinindot ang button ng Piano. Naitala ng app kung gaano kalakas ang piano at kung ano ang tunog nito. Ganoon din sa bass at sa singer.'],
@@ -356,7 +361,7 @@ function loop(){if(!running)return;raf=requestAnimationFrame(loop);var now=perfo
 
 /* ---------- pills ---------- */
 function pills(){var m=$('pillMic');m.className='pill'+(running?' on':'');m.textContent=t(running?'micOn':'micOff');
-  var r=$('pillRef');r.className='pill'+(remembered()||preset()?' on':'');r.textContent=remembered()?t('refOn')+remDate():preset()?t('refPreset'):t('refOff');if(typeof lineupUI==='function')lineupUI();
+  var ap=(typeof activeProf==='function')?activeProf():null;var r=$('pillRef');r.className='pill'+(remembered()||preset()?' on':'');r.textContent=remembered()?t('refOn')+(ap?ap.name+' · ':'')+remDate():preset()?t('refPreset'):t('refOff');if(typeof lineupUI==='function')lineupUI();if(typeof teamUI==='function')teamUI();
   $('remClear').hidden=!remembered();$('remSt').textContent=remembered()?fill(t('remDone'),{date:remDate()}):''}
 
 /* ---------- lineup presets: typical level vs lead vocal (dB, as heard in the room) and band balance ---------- */
@@ -431,14 +436,38 @@ function renderHall(r){var num=$('hallNum'),z=$('hallZone'),u=$('hallUnit'),card
   if(mode==='rel'){g.style.setProperty('--g1',pc(-6));g.style.setProperty('--g2',pc(-3));g.style.setProperty('--g3',pc(3));g.style.setProperty('--g4',pc(6))}
   else{g.style.setProperty('--g1',pc(target.min-3));g.style.setProperty('--g2',pc(target.min));g.style.setProperty('--g3',pc(target.max));g.style.setProperty('--g4',pc(target.max+3))}}
 
+/* ---------- named references: one remembered Sunday per team / worship leader ---------- */
+var KPROF='tunog-teams';
+var prof=load(KPROF,{active:'',list:[]});
+function activeProf(){for(var i=0;i<prof.list.length;i++)if(prof.list[i].id===prof.active)return prof.list[i];return null}
+function snapshotActive(){ // current single-store refs -> profile fields
+  return {calRef:cal&&cal.ref?cal.ref:null,mixref:mixref,soloRef:solo.ref,soloNames:solo.names.slice(),lineup:solo.lineup||''}}
+function applyProf(pf){ // profile -> single stores the other pages read
+  cal=cal||{};if(pf.calRef)cal.ref=pf.calRef;else delete cal.ref;if(cal.mode||cal.ref)save(KCAL,cal);else{cal=null;try{localStorage.removeItem(KCAL)}catch(e){}}
+  mixref=pf.mixref||null;if(mixref)save(KMIX,mixref);else{try{localStorage.removeItem(KMIX)}catch(e){}}
+  var keep=solo.today||{};solo.names=(pf.soloNames&&pf.soloNames.length)?pf.soloNames.slice():solo.names;solo.lineup=pf.lineup||'';solo.ref=pf.soloRef||{};solo.refDate=pf.date||'';
+  solo.today={};solo.names.forEach(function(n){if(keep[n])solo.today[n]=keep[n]});save(KSOLO,solo)}
+function teamUI(){var sel=$('teamSel'),row=$('teamRow');row.hidden=!prof.list.length;if(!prof.list.length)return;sel.innerHTML='';
+  prof.list.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name+' · '+p.date;sel.appendChild(o)});
+  if(!activeProf()){var o=document.createElement('option');o.value='';o.textContent=t('teamNone');sel.insertBefore(o,sel.firstChild)}sel.value=prof.active||'';
+  var ap=activeProf();if(ap&&!$('remName').value)$('remName').value=ap.name}
+$('teamSel').onchange=function(){prof.active=this.value;save(KPROF,prof);var ap=activeProf();if(ap){applyProf(ap);$('remName').value=ap.name}pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null)};
+// migrate: an existing single remembered Sunday (from before teams) becomes a profile
+if(!prof.list.length&&remembered()){var m0={id:'p'+Date.now(),name:fill(t('defName'),{date:remDate()}),date:remDate()};Object.assign(m0,snapshotActive());prof.list.push(m0);prof.active=m0.id;save(KPROF,prof)}
+
 /* ---------- remember ---------- */
 $('remBtn').onclick=function(){if(demo)return;if(!running){alert(t('remNeed'));return}if(cap)return;cap={sum:0,n:0,bsum:[0,0,0,0,0,0]};var left=20,cd=$('cdRem');cd.textContent=left;$('remSt').textContent=t('remRun');
   var iv=setInterval(function(){left--;cd.textContent=left>0?left:'';if(left<=0){clearInterval(iv);var c=cap;cap=null;if(!c.n)return;var d=today();
     cal=cal||{};cal.ref={raw:+(10*Math.log10(c.sum/c.n)).toFixed(2),date:d};save(KCAL,cal);
     var v=c.bsum.map(function(x){return 10*Math.log10(x/c.n)});mixref={v:v,max:Math.max.apply(null,v),date:d};save(KMIX,mixref);
     solo.names.forEach(function(n){if(solo.today[n])solo.ref[n]=solo.today[n]});solo.refDate=d;save(KSOLO,solo);
+    var nm=$('remName').value.trim()||fill(t('defName'),{date:d});var ex=null;prof.list.forEach(function(p){if(p.name.toLowerCase()===nm.toLowerCase())ex=p});
+    var pf=ex||{id:'p'+Date.now(),name:nm};pf.date=d;Object.assign(pf,snapshotActive());if(!ex)prof.list.push(pf);prof.active=pf.id;save(KPROF,prof);
     pills();renderInst();$('mixV').dataset.sig='';renderMix(bandCur)}},1000)};
-$('remClear').onclick=function(){if(!confirm(t('remQ')))return;if(cal){delete cal.ref;if(cal.mode)save(KCAL,cal);else{cal=null;try{localStorage.removeItem(KCAL)}catch(e){}}}mixref=null;try{localStorage.removeItem(KMIX)}catch(e){}solo.ref={};solo.refDate='';save(KSOLO,solo);pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null)};
+$('remClear').onclick=function(){var ap=activeProf();if(!confirm(ap?fill(t('teamQ'),{n:ap.name}):t('remQ')))return;
+  if(ap){prof.list=prof.list.filter(function(p){return p.id!==ap.id});prof.active=prof.list.length?prof.list[0].id:'';save(KPROF,prof)}
+  if(cal){delete cal.ref;if(cal.mode)save(KCAL,cal);else{cal=null;try{localStorage.removeItem(KCAL)}catch(e){}}}mixref=null;try{localStorage.removeItem(KMIX)}catch(e){}solo.ref={};solo.refDate='';save(KSOLO,solo);
+  var np=activeProf();if(np)applyProf(np);$('remName').value=np?np.name:'';pills();renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null)};
 
 /* ---------- the story (demo) ---------- */
 var stepI=0,saved=null;
@@ -453,11 +482,11 @@ var SCENES=[
   function(){demo={mix:[['ok',t('rOk')[0],t('rOk')[1],'']],hall:hallDemo(87)};hl('s3')},
   function(){demo={};hl(null)}];
 function hl(id){document.querySelectorAll('.hl').forEach(function(e){e.classList.remove('hl')});if(id){var e=$(id);e.classList.add('hl');e.scrollIntoView({behavior:'smooth',block:'center'})}}
-function storyOpen(){saved={solo:JSON.parse(JSON.stringify(solo)),cal:cal,mixref:mixref};stepI=0;$('story').hidden=false;document.querySelectorAll('.step h2').forEach(function(h){if(!h.querySelector('.demo-tag')){var s=document.createElement('span');s.className='demo-tag';s.textContent='DEMO';h.insertBefore(s,h.querySelector('small'))}});storyStep()}
+function storyOpen(){saved={solo:JSON.parse(JSON.stringify(solo)),cal:cal,mixref:mixref,prof:JSON.parse(JSON.stringify(prof))};stepI=0;$('story').hidden=false;document.querySelectorAll('.step h2').forEach(function(h){if(!h.querySelector('.demo-tag')){var s=document.createElement('span');s.className='demo-tag';s.textContent='DEMO';h.insertBefore(s,h.querySelector('small'))}});storyStep()}
 function storyStep(){var st=t('st')[stepI];$('stWho').textContent=st[0];$('stText').textContent=st[1];SCENES[stepI]();renderInst();$('mixV').dataset.sig='';renderMix(bandCur);renderHall(running?{avg:10*Math.log10(slowP||1e-12)}:null);
   var d=$('stDots');d.innerHTML='';for(var i=0;i<SCENES.length;i++){var o=document.createElement('i');if(i===stepI)o.className='on';d.appendChild(o)}
   $('stBack').disabled=stepI===0;$('stNext').hidden=stepI===SCENES.length-1;$('stClose').hidden=stepI!==SCENES.length-1}
-function storyClose(){$('story').hidden=true;demo=null;hl(null);solo=saved.solo;cal=saved.cal;mixref=saved.mixref;document.querySelectorAll('.demo-tag').forEach(function(e){e.remove()});renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);renderHall(null);pills()}
+function storyClose(){$('story').hidden=true;demo=null;hl(null);solo=saved.solo;cal=saved.cal;mixref=saved.mixref;prof=saved.prof;document.querySelectorAll('.demo-tag').forEach(function(e){e.remove()});renderInst();$('mixV').dataset.sig='';renderMix(running?bandCur:null);renderHall(null);pills()}
 $('storyBtn').onclick=storyOpen;$('stNext').onclick=function(){if(stepI<SCENES.length-1){stepI++;storyStep()}};$('stBack').onclick=function(){if(stepI>0){stepI--;storyStep()}};$('stClose').onclick=storyClose;
 
 $('startBtn').onclick=start;$('stopBtn').onclick=stop;
