@@ -593,7 +593,7 @@ guide('pangaral', 'send-sermon-slides-to-presenter', 'send-sermon-slides-to-pres
  lead='Make the slides from your sermon at home, and they are waiting in Sunday’s lineup on the church laptop.',
  cap='Send to Awitan Presenter: choose the team and the lineup.',
  steps=['On the pastor’s phone or laptop, open the team link in Awitan once, so Pangaral knows the team.',
-        f'In Pangaral, upload or paste the sermon and click {U("Find the verses")}. Check the list.',
+        f'In Pangaral, upload or paste the sermon and click {U("Make the slides")}. Check the list.',
         f'Click {U("🎵 Send to Awitan Presenter")}.',
         f'Choose the team and the lineup, then click {U("Send to the lineup")}. The 📖 sermon shows in the lineup in Awitan and in Awitan Presenter within seconds.'],
  after='''<ul><li><b>Fixed something later?</b> Send it again to the same lineup: the slides update in the same place. There is no second sermon.</li>
@@ -609,7 +609,7 @@ dict(
  lead='Gawin sa bahay ang slides mula sa sermon, at naghihintay na ito sa lineup ng Linggo sa laptop ng church.',
  cap='Ipadala sa Awitan Presenter: piliin ang team at ang lineup.',
  steps=['Sa phone o laptop ng pastor, buksan nang isang beses ang team link sa Awitan, para kilala ng Pangaral ang team.',
-        f'Sa Pangaral, i-upload o i-paste ang sermon at i-click ang {U("Hanapin ang verses")}. Suriin ang listahan.',
+        f'Sa Pangaral, i-upload o i-paste ang sermon at i-click ang {U("Gawin ang slides")}. Suriin ang listahan.',
         f'I-click ang {U("🎵 Ipadala sa Awitan Presenter")}.',
         f'Piliin ang team at ang lineup, tapos i-click ang {U("Ipadala sa lineup")}. Lalabas ang 📖 sermon sa lineup sa Awitan at sa Awitan Presenter sa loob ng ilang segundo.'],
  after='''<ul><li><b>May inayos pagkatapos?</b> Ipadala ulit sa parehong lineup: maa-update ang slides sa parehong puwesto. Walang pangalawang sermon.</li>
@@ -883,10 +883,13 @@ guide('pangaral', 'lecture-bible-class-slides', 'lecture-bible-class-slides', di
  cap='Teacher: “1. God is faithful” stays on top while Lamentations 3:22-23 shows below.',
  steps=['In your lesson (Word or Google Docs), write each header in bold with a bigger font size, or use Word’s Heading styles.',
         f'Open Pangaral and choose {U("Teacher")} at the top.',
-        f'Upload the lesson (or paste it) and click {U("Find the verses")}.',
+        f'Upload the lesson (or paste it) and click {U("Make the slides")}.',
         'Each header gets its own slide, then stays at the top, smaller, while the points and verses under it show one by one. The next header replaces it.',
         f'Click {U("Present")}, or download PowerPoint or PDF.'],
- after='''<ul><li>For a sermon with main points, choose “Sermon” instead: bold main points get their own big slides between the verses.</li>
+ after='''<ul><li>For a sermon with main points, choose “Preacher” instead: bold main points get their own big slides between the verses.</li>
+<li>Pictures, lists and tables in your Word file become slides too: a picture with its caption, a bulleted or numbered list (tick “Show list points one at a time” to reveal them one by one), and a table with its first row as the header.</li>
+<li>The rest of your text becomes speaker notes. They show under the preview while the slides are on the TV, with what comes next and a timer, and in the PowerPoint download.</li>
+<li>For a class with no Bible verses, like science or history, untick “Find Bible verses”.</li>
 <li>Verses can be in English or Tagalog references: John 3:16, Juan 3:16, Awit 23.</li></ul>''',
  faq=[('My headers are not found. Why?','Headers must be bold and bigger than the rest of the text, or use Word’s Heading styles. Plain bold text of the same size counts as a main point.'),
       ('Can I send these slides to Awitan Presenter?','Yes, the same way as sermon slides. See <a href="/guides/en/send-sermon-slides-to-presenter/">How to send sermon slides to the Presenter</a>.')],
@@ -899,10 +902,13 @@ dict(
  cap='Teacher: nasa itaas ang “1. God is faithful” habang nasa ilalim ang Lamentations 3:22-23.',
  steps=['Sa aralin mo (Word o Google Docs), isulat ang bawat header nang bold at mas malaking font size, o gamitin ang Heading styles ng Word.',
         f'Buksan ang Pangaral at piliin ang {U("Teacher")} sa itaas.',
-        f'I-upload ang aralin (o i-paste) at i-click ang {U("Hanapin ang verses")}.',
+        f'I-upload ang aralin (o i-paste) at i-click ang {U("Gawin ang slides")}.',
         'May sariling slide ang bawat header, tapos mananatili ito sa itaas, mas maliit, habang isa-isang lumalabas ang points at verses sa ilalim nito. Papalitan ito ng susunod na header.',
         f'I-click ang {U("Ipakita")}, o i-download ang PowerPoint o PDF.'],
- after='''<ul><li>Para sa sermon na may main points, piliin ang “Sermon”: may sariling malaking slide ang naka-bold na main points sa pagitan ng verses.</li>
+ after='''<ul><li>Para sa sermon na may main points, piliin ang “Preacher”: may sariling malaking slide ang naka-bold na main points sa pagitan ng verses.</li>
+<li>Nagiging slides din ang pictures, lists at tables sa Word file mo: ang picture kasama ang caption, ang bulleted o numbered list (i-tsek ang “Isa-isang ipakita ang points ng list” para isa-isang lumabas), at ang table na header ang unang row.</li>
+<li>Ang natitirang text mo ay magiging speaker notes. Makikita mo ito sa ilalim ng preview habang nasa TV ang slides, kasama ang susunod na slide at timer, at sa PowerPoint na ida-download.</li>
+<li>Para sa class na walang Bible verses, gaya ng science o history, alisin ang tsek sa “Hanapin ang Bible verses”.</li>
 <li>Puwedeng English o Tagalog ang references: John 3:16, Juan 3:16, Awit 23.</li></ul>''',
  faq=[('Hindi nahahanap ang headers ko. Bakit?','Kailangang bold at mas malaki kaysa sa ibang text ang headers, o gumamit ng Heading styles ng Word. Ang bold na text na pareho ang laki ay itinuturing na main point.'),
       ('Puwede bang ipadala ang slides na ito sa Awitan Presenter?','Oo, gaya ng sermon slides. Tingnan ang <a href="/guides/send-sermon-slides-to-presenter/">Paano ipadala ang sermon slides sa Presenter</a>.')],
@@ -915,7 +921,7 @@ guide('pangaral', 'two-bible-versions-slides', 'two-bible-versions-slides', dict
  lead='English on top, Tagalog below, on the same slide, for a church that reads both.',
  cap='John 3:16 in the Berean Standard Bible, with Ang Biblia 1905 below.',
  cap2='Step 3, Slides: choose which verses go on the slides.',
- steps=[f'In Pangaral, upload or paste the sermon and click {U("Find the verses")}.',
+ steps=[f'In Pangaral, upload or paste the sermon and click {U("Make the slides")}.',
         f'In step 3, {U("Verses on the slides")}, choose {U("English, with Tagalog below")}.',
         f'Under {U("English version")}, pick KJV or the Berean Standard Bible. Using NKJV or NIV in italics in your sermon? Choose {U("The English verses in my sermon, with Tagalog below")} instead.',
         'Every verse slide now shows the English with the Tagalog smaller below. Present it or download it.'],
@@ -932,7 +938,7 @@ dict(
  lead='English sa itaas, Tagalog sa ibaba, sa iisang slide, para sa church na nagbabasa ng dalawa.',
  cap='John 3:16 sa Berean Standard Bible, may Ang Biblia 1905 sa ilalim.',
  cap2='Step 3, Slides: piliin kung aling verses ang ilalagay sa slides.',
- steps=[f'Sa Pangaral, i-upload o i-paste ang sermon at i-click ang {U("Hanapin ang verses")}.',
+ steps=[f'Sa Pangaral, i-upload o i-paste ang sermon at i-click ang {U("Gawin ang slides")}.',
         f'Sa step 3, {U("Verses sa slides")}, piliin ang {U("English, may Tagalog sa ilalim")}.',
         f'Sa {U("English version")}, piliin ang KJV o ang Berean Standard Bible. May NKJV o NIV na naka-italic sa sermon mo? Piliin na lang ang {U("Ang English verses sa sermon ko, may Tagalog sa ilalim")}.',
         'Nasa bawat verse slide na ang English, at mas maliit ang Tagalog sa ilalim. Ipakita o i-download ito.'],

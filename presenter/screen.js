@@ -97,8 +97,12 @@ function fmtCD(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000),h=Math.floor(s/3
 const DKIMG={};let DKS=null,DKB=null,DKW={};
 const DKR=G.SSDraw?G.SSDraw({S:()=>DKS,bg:()=>DKB,t:k=>DKW[k]||''}):null;
 function deckBg(src){if(!src)return null;let e=DKIMG[src];if(!e){e=DKIMG[src]={img:new Image(),ok:false,cbs:[]};e.img.onload=()=>{e.ok=true;e.cbs.splice(0).forEach(f=>f())};e.img.src=src}return e}
+/* sermon slides with pictures: draw again once a picture has loaded */
+const DK_CV=new Set();
+try{addEventListener('ss-img',()=>{DK_CV.forEach(cv=>{if(!cv.isConnected){DK_CV.delete(cv);return}const a=cv._dk;if(a)drawDeck(cv,a[0],a[1],a[2])})})}catch(e){}
 function drawDeck(cv,sl,W,H){
   if(!DKR||!cv||!sl||!sl.s)return;
+  if(sl.s.type==='im'){cv._dk=[sl,W,H];DK_CV.add(cv)}
   const look=sl.look||{};const bw=look.ratio==='4:3'?1440:1920,bh=1080,sc=Math.min(W/bw,H/bh);
   cv.width=Math.max(1,Math.round(bw*sc));cv.height=Math.max(1,Math.round(bh*sc));
   const e=deckBg(sl.bg);
@@ -108,8 +112,8 @@ function drawDeck(cv,sl,W,H){
   if(doc.fonts){const want=[F.w+' 40px "'+F.f+'"',F.h+' 40px "'+F.f+'"',F.s+' 40px "'+F.f+'"','500 40px "Outfit"','400 40px "Outfit"'];
     if(!want.every(f=>{try{return doc.fonts.check(f)}catch(er){return true}}))Promise.all(want.map(f=>doc.fonts.load(f).catch(()=>{}))).then(paint)}
 }
-function deckText(s){if(!s)return '';if(s.type==='v')return (s.vs||[]).map(u=>u.t).join(' ');if(s.type==='p'||s.type==='h')return s.text||'';if(s.type==='t')return [s.title,s.spk].filter(Boolean).join(' · ');if(s.type==='c')return (s.lines||[]).join(' ');return ''}
-function deckLabel(s,lang){const tl=lang==='tl';if(!s)return '';if(s.type==='v')return s.ref||'';if(s.type==='h')return 'Header';if(s.type==='p')return 'Main point';if(s.type==='t')return tl?'Pamagat':'Title';if(s.type==='c')return 'Copyright';return ''}
+function deckText(s){if(!s)return '';if(s.type==='l')return (s.rows||[]).map(r=>r.t).join(' · ');if(s.type==='tb')return (s.rows||[]).map(r=>r.join(' ')).join(' · ');if(s.type==='im')return s.cap||'';if(s.type==='v')return (s.vs||[]).map(u=>u.t).join(' ');if(s.type==='p'||s.type==='h')return s.text||'';if(s.type==='t')return [s.title,s.spk].filter(Boolean).join(' · ');if(s.type==='c')return (s.lines||[]).join(' ');return ''}
+function deckLabel(s,lang){const tl=lang==='tl';if(!s)return '';if(s.type==='l')return 'List';if(s.type==='tb')return 'Table';if(s.type==='im')return tl?'Larawan':'Picture';if(s.type==='v')return s.ref||'';if(s.type==='h')return 'Header';if(s.type==='p')return 'Main point';if(s.type==='t')return tl?'Pamagat':'Title';if(s.type==='c')return 'Copyright';return ''}
 
 /* the TV. S = {mode, slide, theme, notice, logo, name, dir, vol, seq}. opt.mute: the operator's small copy (no sound) */
 const SPEED={quick:200,normal:380,slow:750};

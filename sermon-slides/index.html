@@ -73,6 +73,10 @@ legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-ra
 label.f{display:block;margin-top:12px;font-weight:500;font-size:14px;color:var(--soft)}
 input:not([type=checkbox]):not([type=color]):not([type=radio]):not([type=file]),select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 textarea{min-height:150px;resize:vertical;line-height:1.5}
+.notesP{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#fffaf0;border:1px solid #e3d3a8;color:#2b2414}.notesP .nh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.notesP .tmr{display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums;font-weight:600}.notesP .tmr button{padding:3px 10px;font-size:13px;border-radius:8px}
+#noteTx{margin:8px 0 6px;font-size:17px;line-height:1.45;white-space:pre-wrap;max-height:13em;overflow:auto}#noteTx.none{color:#8a7a5a;font-style:italic;font-size:15px}.notesP .nx{margin:0;font-size:13px;color:#7a6a4a}
+.items .kimg{display:block;max-width:180px;max-height:110px;border-radius:6px;margin:4px 0 6px;border:1px solid #e3d3a8}.items .kl{margin:4px 0 4px;padding-left:18px;font-size:14px;color:#5f4e2b}.items .nb{margin-top:6px;font-size:13px}.items .nb summary{cursor:pointer;color:#7a6a4a}.items .nb textarea{width:100%;margin-top:4px;min-height:4em;font-size:14px}
 .vm{display:grid;gap:6px;margin-top:6px}.vm label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--ln,#e3d3a8);border-radius:12px;background:#fff;cursor:pointer;font-size:15px;line-height:1.3}
 .vm label:has(input:checked){border-color:var(--acd);box-shadow:inset 0 0 0 1px var(--acd);background:#fffaf0}.vm input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--acd)}.vm small{display:block;color:var(--soft,#7a6a4a);font-size:13px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--acd)}
@@ -188,6 +192,7 @@ body.tv #stage .hud{display:none}
   <section class="pv" aria-label="Slides preview">
     <canvas id="pvc" width="960" height="540" aria-label="Preview of the current slide"></canvas>
     <div class="nav"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="pos"></span><button type="button" id="next" aria-label="Next slide">›</button></div>
+    <div class="notesP" id="notesP" hidden><div class="nh"><b data-t="notesT">Notes</b><span class="tmr"><span id="tmr">0:00</span><button type="button" id="tmrGo" data-t="tmrGo">Start</button><button type="button" id="tmrR" aria-label="Reset">↺</button></span></div><p id="noteTx"></p><p class="nx" id="nextTx"></p></div>
     <div class="thumbs" id="thumbs" aria-label="All slides"></div>
     <div class="acts">
       <button type="button" class="pri" id="present" data-t="present">Present</button>
@@ -235,6 +240,11 @@ body.tv #stage .hud{display:none}
       <textarea id="text" spellcheck="false"></textarea>
       <label class="chk"><input type="checkbox" id="boldOn"><span data-t="boldOn">Make slides for words in bold (main points)</span></label>
       <p class="hint" data-t="boldH">Bold words and headings each get their own slide, in sermon order. Works with Word (.docx) and OpenDocument files, most PDFs, and text copied from Google Docs or Word. Bold Bible references are skipped.</p>
+      <label class="chk"><input type="checkbox" id="blocksOn"><span data-t="blocksOn">Make slides from pictures, lists and tables</span></label>
+      <p class="hint" data-t="blocksH">Pictures in a Word file, bulleted or numbered lists, and tables each become slides, where they are in your file. On by itself in Teacher mode.</p>
+      <label class="chk" id="listStepL" style="margin-left:28px"><input type="checkbox" id="listStep"><span data-t="listStep">Show list points one at a time</span></label>
+      <label class="chk"><input type="checkbox" id="notesOn"><span data-t="notesOn">Keep the other text as speaker notes</span></label>
+      <p class="hint" data-t="notesH">The rest of your text goes with each slide as notes. You see them under the preview while the slides are on the TV, and in the PowerPoint download. The audience doesn’t see them.</p>
       <div class="row"><button type="button" class="pri" id="findBtn" data-t="find">Find the verses</button><button type="button" id="clearBtn" data-t="clear">Clear</button></div>
     </fieldset>
 
@@ -616,6 +626,15 @@ let bgImg=null;
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)};
 const msg=t=>{$('msg').textContent=t||''};
 let uid=Date.now();const nid=()=>'i'+(uid++).toString(36);
+/* pictures from the file are kept on this device (IndexedDB), not in the saved settings */
+const PIC={};
+const picDB=(()=>{let pr;return()=>pr||(pr=new Promise((res,rej)=>{try{const r=indexedDB.open('pangaral-pics',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))})();
+async function picStore(list){try{const db=await picDB();await new Promise(res=>{const tx=db.transaction('p','readwrite');const st=tx.objectStore('p');st.clear();list.forEach(x=>st.put(x,'p'+x.n));tx.oncomplete=res;tx.onerror=res})}catch(e){}}
+async function picLoad(){const want=Object.keys(S.pics||{}).filter(n=>!PIC[n]);if(!want.length)return;
+  try{const db=await picDB();await new Promise(res=>{const tx=db.transaction('p','readonly');const st=tx.objectStore('p');want.forEach(n=>{const r=st.get('p'+n);r.onsuccess=()=>{if(r.result)PIC[n]=r.result}});tx.oncomplete=res;tx.onerror=res})}catch(e){}}
+/* Teacher mode makes slides from pictures, lists and tables, and keeps the other text as speaker notes; Preacher mode can too */
+const blocksOn=()=>S.blocksOn===undefined?S.mode==='lecture':!!S.blocksOn;
+const notesOn=()=>S.notesOn===undefined?S.mode==='lecture':!!S.notesOn;
 
 /* ---------- text ---------- */
 const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker for sermons and Bible classes',intro:'Upload your sermon and get a slide for every Bible verse in it, in order. The verses are found for you. Show them on the church TV or projector, or download PowerPoint or PDF.',
@@ -639,6 +658,11 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  tvH:'Laptop connected to a TV? Tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from here or with a clicker.',
  keys:'While presenting: → or Space for next, ← for back, B for a black screen, Esc to stop.',
  s1:'Your sermon',drop:'Choose your sermon file, or drop it here',fileH:'Word (.docx), PDF, OpenDocument (.odt) or a text file. Using Google Docs? Click File › Download › Microsoft Word (.docx), or copy everything and paste it below.',
+ blocksOn:'Make slides from pictures, lists and tables',blocksH:'Pictures in a Word file, bulleted or numbered lists, and tables each become slides, where they are in your file. On by itself in Teacher mode.',
+ notesOn:'Keep the other text as speaker notes',notesH:'The rest of your text goes with each slide as notes. You see them under the preview while the slides are on the TV, and in the PowerPoint download. The audience doesn’t see them.',
+ listStep:'Show list points one at a time',notesT:'Notes',noNote:'No notes for this slide.',nextT:'Next: ',tmrGo:'Start',tmrStop:'Pause',pic:'Picture',capP:'Caption (optional)',
+ k_img:'Picture',k_list:'List',k_tbl:'Table',k_listN:n=>'List · '+n+' points',k_tblN:(r,c)=>'Table · '+r+' rows, '+c+' columns',foundB:n=>n+(n===1?' picture, list or table':' pictures, lists and tables'),
+ dropL:'Choose your lesson, or drop it here',pasteLL:'Or paste your lesson here',findL:'Make the slides',s2L:'Check the slides',noneL:'No slides yet. Upload or paste your lesson, then tap “Make the slides”.',picDrop:'The pictures were too big to send, so they were left out. Download the PowerPoint to show them.',
  pasteL:'Or paste your sermon here',find:'Find the verses',boldOn:'Make slides for words in bold (main points)',boldH:'Bold words and headings each get their own slide, in sermon order. Works with Word (.docx) and OpenDocument files, most PDFs, and text copied from Google Docs or Word. Bold Bible references are skipped.',
  mSermon:'Preacher',mSermonS:'For sermons and devotionals',mLec:'Teacher',mLecS:'For Bible studies, class lessons and lectures',findV:'Find Bible verses',findVH:'Turn this off for a class with no Bible verses, like science or history. Then only the headers and bold points become slides, and nothing is mistaken for a verse.',s1L:'Your lesson',nothingL:'No headers or bold points were found. Make the headers bold in a bigger font size (or use Word headings), and the main points bold.',
  lecH:'Headers are the bold text in a bigger font size (or Word headings) in your file. Each header gets its own slide, then stays at the top, smaller, while the points and verses under it show one by one. A new header replaces it.',
@@ -690,6 +714,11 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  tvH:'Nakakonekta ang laptop sa TV? I-tap ang “TV screen”, i-drag ang bagong window papunta sa TV at gawing full screen. Kontrolin ang slides dito o gamit ang clicker.',
  keys:'Habang nagpapakita: → o Space para sa susunod, ← para bumalik, B para sa itim na screen, Esc para huminto.',
  s1:'Ang sermon mo',drop:'Piliin ang sermon file mo, o i-drop dito',fileH:'Word (.docx), PDF, OpenDocument (.odt) o text file. Google Docs ang gamit mo? I-click ang File › Download › Microsoft Word (.docx), o kopyahin lahat at i-paste sa ibaba.',
+ blocksOn:'Gawing slides ang pictures, lists at tables',blocksH:'Ang pictures sa Word file, ang bulleted o numbered lists, at ang tables ay magiging slides, ayon sa puwesto nila sa file mo. Kusang naka-on sa Teacher mode.',
+ notesOn:'Gawing speaker notes ang ibang text',notesH:'Ang natitirang text mo ay magiging notes ng bawat slide. Makikita mo ito sa ilalim ng preview habang nasa TV ang slides, at sa PowerPoint na ida-download. Hindi ito makikita ng audience.',
+ listStep:'Isa-isang ipakita ang points ng list',notesT:'Notes',noNote:'Walang notes ang slide na ito.',nextT:'Susunod: ',tmrGo:'Simulan',tmrStop:'I-pause',pic:'Larawan',capP:'Caption (kung gusto)',
+ k_img:'Larawan',k_list:'List',k_tbl:'Table',k_listN:n=>'List · '+n+' points',k_tblN:(r,c)=>'Table · '+r+' rows, '+c+' columns',foundB:n=>n+(n===1?' picture, list o table':' pictures, lists at tables'),
+ dropL:'Piliin ang lesson mo, o i-drop dito',pasteLL:'O i-paste dito ang lesson mo',findL:'Gawin ang slides',s2L:'Tingnan ang slides',noneL:'Wala pang slide. I-upload o i-paste ang lesson mo, tapos i-tap ang “Gawin ang slides”.',picDrop:'Masyadong malaki ang pictures para maipadala, kaya hindi sila isinama. I-download ang PowerPoint para maipakita sila.',
  pasteL:'O i-paste dito ang sermon mo',find:'Hanapin ang verses',boldOn:'Gumawa ng slides para sa mga salitang naka-bold (main points)',boldH:'May sariling slide ang bawat bold na words at headings, ayon sa ayos ng sermon. Gumagana sa Word (.docx) at OpenDocument files, sa karamihan ng PDF, at sa text na kinopya mula sa Google Docs o Word. Hindi isasama ang Bible references na naka-bold.',
  mSermon:'Preacher',mSermonS:'Para sa sermon at devotion',mLec:'Teacher',mLecS:'Para sa Bible study, class lessons at lectures',findV:'Hanapin ang Bible verses',findVH:'I-off ito para sa class na walang Bible verses, gaya ng science o history. Headers at bold points lang ang magiging slides, at walang mapagkakamalang verse.',s1L:'Ang lesson mo',nothingL:'Walang nahanap na header o bold na point. Gawing bold at mas malaki ang font ng headers (o gamitin ang Word headings), at gawing bold ang main points.',
  lecH:'Ang header ay ang bold na text na mas malaki ang font size (o Word headings) sa file mo. May sariling slide ang bawat header, tapos mananatili ito sa itaas, mas maliit, habang isa-isang lumalabas ang points at verses sa ilalim nito. Papalitan ito ng susunod na header.',
@@ -778,6 +807,16 @@ const vtext=(id,b,c,v)=>{const B=LOADED[id];return B&&B[b]&&B[b][c-1]?(B[b][c-1]
 /* ---------- reading files ---------- */
 const LIBS={};
 const load=src=>LIBS[src]||(LIBS[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete LIBS[src];no(new Error('load'))};document.head.append(s)}));
+/* a picture from the file, at most mx pixels wide or high, as a JPEG (white behind see-through parts) or a small PNG */
+async function shrinkPic(blob,mx){
+  const url=URL.createObjectURL(blob);
+  try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const r=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r));
+    if(w<24||h<24)return null;
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+    return{src:c.toDataURL('image/jpeg',0.86),w,h}}
+  finally{URL.revokeObjectURL(url)}
+}
 async function readFile(f){
   const name=(f.name||'').toLowerCase();
   if(/\.doc$/.test(name))throw{u:'docOld'};
@@ -788,7 +827,7 @@ async function readFile(f){
     const odt=/\.odt$/.test(name);
     const xf=z.file(odt?'content.xml':'word/document.xml');if(!xf)throw{u:'noText'};
     const d=new DOMParser().parseFromString(await xf.async('string'),'application/xml');
-    const out=[],bold=[],ib=new BoldRuns(),sc={};
+    const out=[],bold=[],ib=new BoldRuns(),sc={},pics=[];
     const cnt=(x,z)=>{const n=x.replace(/\s/g,'').length;if(n&&z&&z!==Infinity)sc[z]=(sc[z]||0)+n};
     if(odt){const T='urn:oasis:names:tc:opendocument:xmlns:text:1.0',ST='urn:oasis:names:tc:opendocument:xmlns:style:1.0',FO='urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0';
       const bs=new Set(),is=new Set(),zs={};let defPt=12;
@@ -812,11 +851,35 @@ async function readFile(f){
       if(sf){const sd=new DOMParser().parseFromString(await sf.async('string'),'application/xml');
         const dd=sd.getElementsByTagNameNS(W,'rPrDefault')[0];const dz=dd&&dd.getElementsByTagNameNS(W,'sz')[0];if(dz)defSz=+dz.getAttributeNS(W,'val')||22;
         for(const st of sd.getElementsByTagNameNS(W,'style')){const rp=kid(st,'rPr'),bo=kid(st,'basedOn'),zz=kid(rp,'sz'),bb=kid(rp,'b');
-          SD[st.getAttributeNS(W,'styleId')]={sz:zz?+zz.getAttributeNS(W,'val'):0,b:bb?on(bb):null,base:bo?bo.getAttributeNS(W,'val'):''}}}
+          const snp=kid(kid(st,'pPr'),'numPr');const sni=kid(snp,'numId'),sil=kid(snp,'ilvl');
+          SD[st.getAttributeNS(W,'styleId')]={sz:zz?+zz.getAttributeNS(W,'val'):0,b:bb?on(bb):null,base:bo?bo.getAttributeNS(W,'val'):'',num:sni?{id:sni.getAttributeNS(W,'val'),lv:sil?+sil.getAttributeNS(W,'val')||0:0}:null}}}
       const sty=(id,k)=>{for(let n=0;id&&SD[id]&&n<12;n++){const v=SD[id][k];if(v!==null&&v!==0&&v!==undefined)return v;id=SD[id].base}return k==='sz'?0:null};
-      for(const p of d.getElementsByTagNameNS(W,'p')){let s='';const bb=new BoldRuns();
+      /* lists: which are numbered and which have bullets (word/numbering.xml) */
+      const NUM={},CNT={};const nf=z.file('word/numbering.xml');
+      if(nf){const nd=new DOMParser().parseFromString(await nf.async('string'),'application/xml');const abs={};
+        for(const a of nd.getElementsByTagNameNS(W,'abstractNum')){const lv={};for(const l of a.getElementsByTagNameNS(W,'lvl')){const f=kid(l,'numFmt');lv[l.getAttributeNS(W,'ilvl')]=f?f.getAttributeNS(W,'val'):'bullet'}abs[a.getAttributeNS(W,'abstractNumId')]=lv}
+        for(const n of nd.getElementsByTagNameNS(W,'num')){const a=kid(n,'abstractNumId');NUM[n.getAttributeNS(W,'numId')]=abs[a?a.getAttributeNS(W,'val'):'']||{}}}
+      const roman=n=>{let r='';[[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']].forEach(([v,c])=>{while(n>=v){r+=c;n-=v}});return r};
+      const mark=(numId,lv)=>{const f=(NUM[numId]||{})[lv]||'bullet';const k=numId+':';
+        for(let j=+lv+1;j<9;j++)delete CNT[k+j];const n=CNT[k+lv]=(CNT[k+lv]||0)+1;
+        if(f==='bullet'||f==='none')return ['• ','◦ ','▪ '][lv%3];
+        if(/lowerLetter/.test(f))return String.fromCharCode(96+((n-1)%26+1))+'. ';if(/upperLetter/.test(f))return String.fromCharCode(64+((n-1)%26+1))+'. ';
+        if(/lowerRoman/.test(f))return roman(n)+'. ';if(/upperRoman/.test(f))return roman(n).toUpperCase()+'. ';return n+'. '};
+      /* pictures: word/_rels/document.xml.rels says which file each picture is */
+      const RL={};const rf=z.file('word/_rels/document.xml.rels');
+      if(rf){const rd=new DOMParser().parseFromString(await rf.async('string'),'application/xml');for(const r of rd.getElementsByTagName('Relationship'))RL[r.getAttribute('Id')]=r.getAttribute('Target')}
+      const RN='http://schemas.openxmlformats.org/officeDocument/2006/relationships',AN='http://schemas.openxmlformats.org/drawingml/2006/main';
+      const picIds=p=>{const o=[];for(const b of p.getElementsByTagNameNS(AN,'blip')){const id=b.getAttributeNS(RN,'embed');if(id&&RL[id])o.push({target:RL[id],alt:''})}
+        for(const v of p.getElementsByTagName('v:imagedata')){const id=v.getAttributeNS(RN,'id');if(id&&RL[id])o.push({target:RL[id],alt:''})}
+        const dp=[...p.getElementsByTagName('*')].filter(e=>e.localName==='docPr');o.forEach((x,i)=>{const e=dp[i];if(e)x.alt=(e.getAttribute('descr')||'').trim()});return o};
+      const para=p=>{let s='';const bb=new BoldRuns();
         const pst=kid(kid(p,'pPr'),'pStyle');const pid=pst?pst.getAttributeNS(W,'val')||'':'';
         const head=/^(heading|title|subtitle|berschrift|titre)/i.test(pid);const quote=/quote/i.test(pid);
+        /* a caption under a picture goes with the picture */
+        if(/caption/i.test(pid)&&out.length&&/^\[Picture \d+\]$/.test(out[out.length-1])){const c=(p.textContent||'').replace(/\s+/g,' ').trim();if(c){out[out.length-1]=out[out.length-1].replace(/\]$/,': '+c.replace(/[\[\]]/g,'')+']');return}}
+        const np=kid(kid(p,'pPr'),'numPr');let pre='';
+        const sn=!np?sty(pid,'num'):null;
+        if((np||sn)&&!head){const ni=np&&kid(np,'numId'),il=np&&kid(np,'ilvl');const nid0=ni?ni.getAttributeNS(W,'val'):sn?sn.id:'0';const lv=il?+il.getAttributeNS(W,'val')||0:sn?sn.lv:0;if(nid0&&nid0!=='0'&&(p.textContent||'').trim())pre='   '.repeat(Math.min(lv,3))+mark(nid0,lv)}
         const pB=!!sty(pid,'b')||head;const pSz=sty(pid,'sz')||defSz;
         const add=(x,b,i,zz)=>{s+=x;bb.add(x,b,zz);ib.add(x,i);cnt(x,zz)};
         const walk=(n,b,i,zz)=>{for(const c of n.childNodes){if(c.nodeType!==1)continue;const l=c.localName;
@@ -824,10 +887,22 @@ async function readFile(f){
             const bo=rb?on(rb):(/strong|bold/i.test(rsv)||!!sty(rsv,'b')||pB);
             walk(c,bo,!!(on(kid(rp,'i'))||/emphasis|italic|quote/i.test(rsv))||quote,(rz?+rz.getAttributeNS(W,'val'):0)||sty(rsv,'sz')||pSz);continue}
           if(l==='t')add(c.textContent,b,i,zz);else if(l==='tab')add('\t',b,i,zz);else if(l==='br'||l==='cr')add('\n',b,i,zz);else if(l==='noBreakHyphen')add('-',b,i,zz);else if(l!=='p'&&l!=='delText'&&l!=='instrText'&&l!=='rPr'&&l!=='pPr')walk(c,b,i,zz)}};
-        walk(p,pB,quote,pSz);out.push(s);
+        walk(p,pB,quote,pSz);out.push(pre+s);
         /* a heading with no bigger size of its own still counts as a header */
-        bold.push(...bb.done().map(o=>head&&o.sz<=defSz?{...o,sz:Infinity}:o));ib.add('\n',undefined)}}
-    return{text:out.join('\n'),bold,ital:ib.done().map(o=>o.t),body:modeSize(sc)};
+        bold.push(...bb.done().map(o=>head&&o.sz<=defSz?{...o,sz:Infinity}:o));ib.add('\n',undefined);
+        picIds(p).forEach(x=>{pics.push(x);out.push('[Picture '+pics.length+(x.alt&&x.alt.length<120&&!/^(picture|image|graphic|larawan)\s*\d*$/i.test(x.alt)?': '+x.alt.replace(/[\[\]\n]/g,' '):'')+']')})};
+      /* a table: one line per row, cells split by tabs */
+      const table=tb=>{for(const tr of [...tb.childNodes].filter(e=>e.localName==='tr')){
+          const cells=[...tr.childNodes].filter(e=>e.localName==='tc').map(tc=>[...tc.getElementsByTagNameNS(W,'p')].map(q=>[...q.getElementsByTagNameNS(W,'t')].map(t=>t.textContent).join('')).join(' ').replace(/[\t\s]+/g,' ').trim());
+          if(cells.some(Boolean)){const ln=cells.join('\t');out.push(cells.length>1?ln:cells[0]);ib.add(ln+'\n',false)}}};
+      const body=d.getElementsByTagNameNS(W,'body')[0]||d.documentElement;
+      const walkBody=n=>{for(const c of n.childNodes){if(c.nodeType!==1)continue;if(c.localName==='p')para(c);else if(c.localName==='tbl')table(c);else if(c.localName!=='sectPr')walkBody(c)}};
+      walkBody(body);
+      /* the pictures themselves, made smaller for the slides */
+      for(let i=0;i<pics.length;i++){const x=pics[i];const pth=x.target.replace(/^\//,'').replace(/^(\.\.\/)+/,'');const f=z.file('word/'+pth)||z.file(pth);
+        x.data=null;if(f&&!/\.(emf|wmf|tiff?)$/i.test(pth)){try{x.data=await shrinkPic(await f.async('blob'),1600)}catch(e){}}}
+      for(let i=out.length-1;i>=0;i--){const m=/^\[Picture (\d+)/.exec(out[i]);if(m&&!(pics[m[1]-1]||{}).data)out.splice(i,1)}}
+    return{text:out.join('\n'),bold,ital:ib.done().map(o=>o.t),body:modeSize(sc),pics:pics.map((x,i)=>x.data?{n:i+1,...x.data}:null).filter(Boolean)};
   }
   if(/\.pdf$/.test(name)||f.type==='application/pdf'){
     await load('/sermon-slides/lib/pdf.min.js');
@@ -865,13 +940,17 @@ function stylesFromHtml(h){
   while((n=w.nextNode())){const el=n.parentElement;const b=blk(el);if(b!==last){out.push(...bb.done());ib.add('\n',undefined);last=b}
     const zz=szOf(el);const c=n.nodeValue.replace(/\s/g,'').length;if(c)sc[zz]=(sc[zz]||0)+c;
     bb.add(n.nodeValue,isB(el),zz);ib.add(n.nodeValue,isI(el))}
-  out.push(...bb.done());return{bold:out,ital:ib.done().map(o=>o.t),body:modeSize(sc)};
+  out.push(...bb.done());
+  /* list items (their own words, without the lists inside them) and how deep they are */
+  const lists=[...d.querySelectorAll('li')].map(li=>{const c=li.cloneNode(true);c.querySelectorAll('ul,ol').forEach(x=>x.remove());let lv=-1;for(let e=li;e&&e!==d.body;e=e.parentElement)if(/^(UL|OL)$/.test(e.tagName))lv++;
+    const ol=li.parentElement&&li.parentElement.tagName==='OL';return{t:c.textContent.replace(/\s+/g,' ').trim(),lvl:Math.max(0,Math.min(3,lv)),ord:ol}}).filter(o=>o.t);
+  return{bold:out,ital:ib.done().map(o=>o.t),body:modeSize(sc),lists};
 }
 
 /* ---------- finding the verses ---------- */
 function guessTitle(tx){
   const ls=tx.split(/\n/).map(x=>x.trim()).filter(x=>x.length>1);const l=ls[0];
-  if(!l||ls.length<2||l.length>80||/[.?!,;]$/.test(l)||l.split(/\s+/).length>12)return'';
+  if(!l||ls.length<2||l.length>80||/[.?!,;]$/.test(l)||l.split(/\s+/).length>12||PIC_RE.test(l)||/\t/.test(l)||LIST_RE.test(l))return'';
   if(parseRefs(l).length)return'';
   return l.replace(/^#{1,3}\s+/,'').replace(/^\*\*(.+)\*\*$|^__(.+)__$/,(m,a,b)=>a||b).replace(/^(title|pamagat|sermon)\s*:\s*/i,'');
 }
@@ -903,14 +982,22 @@ async function find(){
   });
   if(!nv&&S.italOn!==false&&(S.ital||[]).length)await attachItalics(tx,found);
   if(!S.tTitle){const g=guessTitle(tx);if(g){S.tTitle=g;S.titleOn=true;syncForm()}}
-  /* main points: words in bold, placed by where they are in the sermon */
+  /* main points: words in bold, placed by where they are in the sermon; pictures, lists and tables too */
+  const pos=new Map(found.map((r,i)=>[S.items[i],r.start]));
+  const bl=blocksOn()?findBlocks(tx):{items:[],used:[]};
+  bl.items.forEach(b=>pos.set(b,b.pos));
+  const inBlock=at=>bl.used.some(([a,z])=>at>=a&&at<z);
   if(S.boldOn){
-    const pos=new Map(found.map((r,i)=>[S.items[i],r.start]));
-    const pts=findPoints(tx);
+    /* a bold word inside a list or table stays in that list or table */
+    const pts=findPoints(tx).filter(p=>!(inBlock(p.pos)&&!p.head));
     pts.forEach(p=>pos.set(p,p.pos));
-    S.items=S.items.concat(pts).sort((a,b)=>pos.get(a)-pos.get(b));
-    pts.forEach(p=>delete p.pos);
+    S.items=S.items.concat(pts);
   }
+  S.items=S.items.filter(it=>!(it.kind===undefined&&inBlock(pos.get(it))&&bl.items.some(b=>b.kind==='tbl'&&pos.get(it)>=b.pos&&pos.get(it)<b.end)));
+  S.items=S.items.concat(bl.items).sort((a,b)=>pos.get(a)-pos.get(b));
+  S.introNote='';
+  if(notesOn())makeNotes(tx,pos,bl.used);
+  S.items.forEach(it=>{delete it.pos;delete it.end});
   idx=0;listOpen=null;save();vmUI();renderList();rebuild();
   if(!S.items.length&&tx.trim())msg(t(nv?'nothingL':'nothing'));else msg('');
 }
@@ -952,6 +1039,51 @@ async function attachItalics(tx,found){
   }
 }
 const VTAG=/\(?\b(NKJV|KJV|NIV|ESV|NLT|NASB|CSB|AMP|MSG|BSB|MBB|ADB|ASND|RTPV|NRSV|RSV|GNT|TLB|NCV|CEV|WEB|ASV)\b\)?/g;
+/* pictures ([Picture 1] lines), lists (lines that start with •, 1., a. …) and tables (lines with tabs between cells) */
+const LIST_RE=/^([ \t]*)([•◦▪●○■▸►✓✔\-–*]|\d{1,3}[.)]|[a-zA-Z][.)]|[ivxIVX]{1,5}[.)])\s+(\S.*)$/;
+const PIC_RE=/^\s*\[(?:Picture|Larawan) (\d+)(?::\s*([^\]]*))?\]\s*$/;
+function findBlocks(tx){
+  const out=[],used=[];const lines=[];let at=0;
+  tx.split('\n').forEach(l=>{lines.push({l,at});at+=l.length+1});
+  const norm=x=>x.replace(/\s+/g,' ').trim().toLowerCase();
+  const LT=new Map((S.listT||[]).map(o=>[norm(o.t),o]));
+  const HS=new Set((S.heads||[]).map(norm));
+  const listLine=l=>{const t=l.trim();if(!t||HS.has(norm(t))||HS.has(norm(t.replace(LIST_RE,'$3'))))return null;
+    const m=LIST_RE.exec(l);if(m){const ind=m[1].replace(/\t/g,'   ').length;const mk=m[2];let lv=Math.min(3,Math.floor(ind/3));if(!ind){if(mk==='◦')lv=1;else if(mk==='▪')lv=2}
+      return{t:m[3].trim(),lv,mk:/^[•◦▪●○■▸►✓✔\-–*]$/.test(mk)?'•':mk}}
+    const o=LT.get(norm(t));if(o)return{t,lv:o.lvl||0,mk:o.ord?'#':'•'};return null};
+  for(let i=0;i<lines.length;i++){const {l,at:a}=lines[i];
+    const pm=PIC_RE.exec(l);
+    if(pm){if(S.pics&&S.pics[pm[1]]){out.push({id:nid(),kind:'img',n:+pm[1],cap:(pm[2]||'').trim(),on:true,pos:a,end:a+l.length});used.push([a,a+l.length+1])}continue}
+    if(l.includes('\t')&&l.split('\t').filter(x=>x.trim()).length>=2){let j=i;const rows=[];
+      while(j<lines.length&&lines[j].l.includes('\t')){rows.push(lines[j].l.split('\t').map(x=>x.trim()));j++}
+      if(rows.length>=2){const nc=Math.max(...rows.map(r=>r.length));rows.forEach(r=>{while(r.length<nc)r.push('')});
+        const z=lines[j-1].at+lines[j-1].l.length;out.push({id:nid(),kind:'tbl',rows,on:true,pos:a,end:z});used.push([a,z+1]);i=j-1;continue}}
+    const f=listLine(l);
+    if(f){let j=i;const rows=[];
+      while(j<lines.length){const g=listLine(lines[j].l);if(g){rows.push(g);j++;continue}if(!lines[j].l.trim()&&j+1<lines.length&&listLine(lines[j+1].l)){j++;continue}break}
+      if(rows.length>=2){let n=0;const cnt={};rows.forEach(r=>{if(r.mk==='#'){for(const k in cnt)if(+k>r.lv)delete cnt[k];cnt[r.lv]=(cnt[r.lv]||0)+1;r.mk=cnt[r.lv]+'.'}});
+        const z=lines[j-1].at+lines[j-1].l.length;out.push({id:nid(),kind:'list',rows,on:true,pos:a,end:z});used.push([a,z+1]);i=j-1;continue}}
+  }
+  return{items:out,used};
+}
+/* speaker notes: the other text under a slide (not bold, not a list or table) */
+function makeNotes(tx,pos,used){
+  const its=S.items.map(it=>({it,p:pos.get(it)})).filter(x=>x.p!==undefined).sort((a,b)=>a.p-b.p);
+  its.forEach(x=>x.it.note='');
+  let at=0;const intro=[];
+  tx.split('\n').forEach(l=>{const a=at;at+=l.length+1;const t0=l.trim();if(!t0)return;
+    if(used.some(([u,z])=>a>=u&&a<z))return;
+    let own=null;for(const x of its){if(x.p<a+l.length)own=x;else break}
+    let t=t0;
+    its.forEach(x=>{if(x.p<a||x.p>=a+l.length+1)return;const it=x.it;
+      if(it.kind==='pt'&&it.text){const re=new RegExp(it.text.split(/\s+/).map(esc).join('[\\s*_]+'),'i');t=t.replace(re,' ')}
+      if(it.fromItal&&it.own){const o=it.own.replace(/\s+/g,' ').trim();if(o&&t.replace(/\s+/g,' ').includes(o))t=t.replace(/\s+/g,' ').replace(o,' ')}});
+    t=t.replace(/\s+/g,' ').replace(/^[\s:;,.–—-]+/,'').trim();
+    if(!/\p{L}{3,}/u.test(t)||(S.tTitle&&t.toLowerCase()===S.tTitle.trim().toLowerCase()))return;
+    if(own)own.it.note=(own.it.note?own.it.note+'\n':'')+t;else intro.push(t)});
+  S.introNote=intro.join('\n');
+}
 function findPoints(tx){
   const md=[],mdh=[];tx.replace(/\*\*([^*\n]{2,300})\*\*|__([^_\n]{2,300})__/g,(m,a,b)=>{md.push(a||b);return m});
   tx.replace(/^#{1,3}[ \t]+(.{2,200})$/gm,(m,a)=>{const v=a.replace(/[*_]+/g,'').trim();md.push(v);mdh.push(v);return m});
@@ -987,6 +1119,18 @@ function renderList(){
   ol.hidden=!listOpen;$('count').setAttribute('aria-expanded',listOpen);upCount();
   S.items.forEach((it,i)=>{
     const li=document.createElement('li');li.dataset.id=it.id||(it.id=nid());li.className='it'+(it.on?'':' off')+(it.kind==='pt'?' pt':'')+(S.mode==='lecture'&&it.kind==='pt'&&it.head?' hd':'')+(S.mode==='lecture'&&underHead(i)?' sub':'');
+    if(it.kind==='img'||it.kind==='list'||it.kind==='tbl'){
+      const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.on;cb.setAttribute('aria-label',t('k_'+it.kind));
+      cb.onchange=()=>{it.on=cb.checked;li.classList.toggle('off',!it.on);save();upCount();rebuild()};
+      const mid=document.createElement('div');
+      const tags=document.createElement('div');tags.className='tags';const tg=document.createElement('span');
+      tg.textContent=it.kind==='img'?t('k_img'):it.kind==='list'?t('k_listN')(it.rows.length):t('k_tblN')(it.rows.length,it.rows[0].length);tags.append(tg);
+      if(it.kind==='img'){const pc=PIC[it.n];if(pc){const im=document.createElement('img');im.src=pc.src;im.alt='';im.className='kimg';mid.append(im)}
+        const ci=document.createElement('input');ci.className='q';ci.value=it.cap||'';ci.placeholder=t('capP');ci.setAttribute('aria-label',t('capP'));ci.oninput=()=>{it.cap=ci.value;save();rebuild()};mid.append(ci)}
+      else if(it.kind==='list'){const ul=document.createElement('ul');ul.className='kl';it.rows.slice(0,4).forEach(r=>{const l2=document.createElement('li');l2.textContent=(r.mk==='•'?'':r.mk+' ')+r.t;l2.style.marginLeft=r.lv*14+'px';ul.append(l2)});if(it.rows.length>4){const l2=document.createElement('li');l2.textContent='…';ul.append(l2)}mid.append(ul)}
+      else{const p0=document.createElement('p');p0.className='ptx';p0.textContent=it.rows.slice(0,3).map(r=>r.join(' · ')).join(' / ')+(it.rows.length>3?' …':'');mid.append(p0)}
+      mid.prepend(tags);mid.append(noteBox(it),slideBadge(it),hideBtn());li.className+=' blk';li.append(cb,mid,moveBtns(i,n));ol.append(li);return;
+    }
     if(it.kind==='pt'){
       const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.on;cb.setAttribute('aria-label',t('point'));
       cb.onchange=()=>{it.on=cb.checked;li.classList.toggle('off',!it.on);save();upCount();rebuild()};
@@ -998,7 +1142,7 @@ function renderList(){
       mid.append(q,tags);
       if(lec){const hb=document.createElement('label');hb.className='chk';hb.style.marginTop='6px';const hc=document.createElement('input');hc.type='checkbox';hc.checked=!!it.head;const hs=document.createElement('span');hs.textContent=t('makeHead');hb.append(hc,hs);
         hc.onchange=()=>{it.head=hc.checked;if(it.head)it.on=true;save();renderList();rebuild()};mid.append(hb)}
-      mid.append(slideBadge(it),hideBtn());li.append(cb,mid,moveBtns(i,n));ol.append(li);return;
+      mid.append(noteBox(it),slideBadge(it),hideBtn());li.append(cb,mid,moveBtns(i,n));ol.append(li);return;
     }
     const cb=document.createElement('input');cb.type='checkbox';cb.checked=it.on;cb.setAttribute('aria-label',it.q);
     cb.onchange=()=>{it.on=cb.checked;li.classList.toggle('off',!it.on);save();upCount();rebuild()};
@@ -1035,11 +1179,15 @@ function renderList(){
     vi.oninput=()=>{it.ownVer=vi.value.trim();save();rebuild()};
     const gv=(it.ownVer||S.ownName||'NKJV').trim().replace(/\s+/g,'')||'NKJV';
     const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(it.q)+'&version='+encodeURIComponent(gv);a.textContent=t('gw')(gv);
-    det.append(oc,ta,h,vl,a);mid.append(det);
+    det.append(oc,ta,h,vl,a);mid.append(det,noteBox(it));
     mid.prepend(slideBadge(it));mid.append(hideBtn());li.append(cb,mid,moveBtns(i,n));ol.append(li);
   });
   markSlides();
 }
+/* speaker notes for an item, shown only when notes are on */
+function noteBox(it){const f=document.createDocumentFragment();if(!notesOn())return f;
+  const d=document.createElement('details');d.className='nb';const sm=document.createElement('summary');sm.textContent=t('notesT')+(it.note?' · '+it.note.replace(/\s+/g,' ').slice(0,48)+(it.note.length>48?'…':''):'');
+  const ta=document.createElement('textarea');ta.value=it.note||'';ta.rows=3;ta.setAttribute('aria-label',t('notesT'));ta.oninput=()=>{it.note=ta.value;save();rebuild()};d.append(sm,ta);f.append(d);return f}
 function underHead(i){if(S.items[i].kind==='pt'&&S.items[i].head)return false;for(let j=i-1;j>=0;j--){const x=S.items[j];if(x.kind==='pt'&&x.head&&x.on)return true}return false}
 /* which slide(s) each item is on; tap to see it in the preview */
 function slideBadge(it){const b=document.createElement('button');b.type='button';b.className='sb';b.dataset.sb=it.id;b.onclick=e=>{e.stopPropagation();goItem(it.id,true)};return b}
@@ -1067,9 +1215,9 @@ function hideBtn(){const b=document.createElement('button');b.type='button';b.cl
   b.onclick=e=>{e.stopPropagation();listOpen=false;$('items').hidden=true;$('count').setAttribute('aria-expanded',false);upCount();
     $('count').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});$('count').focus({preventScroll:true})};return b}
 function upCount(){
-  const vs=S.items.filter(i=>i.kind!=='pt'),ps=S.items.filter(i=>i.kind==='pt');
+  const vs=S.items.filter(i=>!i.kind),ps=S.items.filter(i=>i.kind==='pt'),bs=S.items.filter(i=>i.kind==='img'||i.kind==='list'||i.kind==='tbl');
   $('togTxt').textContent=listOpen?t('hideList'):t('showList');
-  $('countTxt').textContent=t('found')(vs.length,vs.filter(i=>i.on&&!i.badq).length)+(ps.length?' · '+t('foundP')(ps.length,ps.filter(i=>i.on).length):'');
+  $('countTxt').textContent=[noVerses()&&!vs.length?'':t('found')(vs.length,vs.filter(i=>i.on&&!i.badq).length),ps.length?t('foundP')(ps.length,ps.filter(i=>i.on).length):'',bs.length?t('foundB')(bs.length):''].filter(Boolean).join(' · ');
 }
 $('addBtn').onclick=async()=>{
   const v=$('addQ').value.trim();if(!v)return;
@@ -1088,7 +1236,9 @@ $('addP').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addPBtn').clic
 /* ---------- slides ---------- */
 const LIMIT={big:210,normal:350,more:540};
 const SD=SSDraw({S:()=>S,bg:()=>bgImg,t});
-const {THEMES,DARK_T,LIGHT_T,FONTS,PFONT,BW,BH,LH,col,paintBg,tokens,lay,fitBody,drawLines,fitText,drawSlide,fitPoint,headLay,fitTitle,HEAD_TOP}=SD;
+/* redraw when a picture has loaded */
+let imgT;addEventListener('ss-img',()=>{clearTimeout(imgT);imgT=setTimeout(()=>{if(TVMODE){if(stageOpen)drawStage()}else{thumbs();draw()}},80)});
+const {THEMES,DARK_T,LIGHT_T,FONTS,PFONT,BW,BH,LH,col,paintBg,tokens,lay,fitBody,drawLines,fitText,drawSlide,fitPoint,headLay,fitTitle,HEAD_TOP,picsReady,listLay,tableLay}=SD;
 let slides=[],idx=0;
 const KNOWN_CREDIT={NKJV:NKJV_CREDIT,
   NIV:'Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.',
@@ -1137,8 +1287,17 @@ function buildSlides(){
   const lim=LIMIT[S.size]||350;
   const sec=S.ver2&&S.ver2!==S.ver?S.ver2:'';
   const lec=S.mode==='lecture';let head='';
-  S.items.forEach(it=>{
+  const one=it=>{
     if(!it.on||it.badq)return;
+    const hd=lec?head:'';
+    if(it.kind==='img'){const pc=PIC[it.n];if(!pc)return;out.push({type:'im',src:pc.src,w:pc.w,h:pc.h,cap:(it.cap||'').trim(),head:hd,item:it.id});return}
+    if(it.kind==='list'){const per={big:5,normal:7,more:10}[S.size]||7;const rows=it.rows.filter(r=>r.t.trim());
+      for(let i=0;i<rows.length;i+=per){const ch=rows.slice(i,i+per);
+        if(S.listStep)for(let k=1;k<=ch.length;k++)out.push({type:'l',rows:ch,show:k,head:hd,item:it.id});
+        else out.push({type:'l',rows:ch,show:ch.length,head:hd,item:it.id})}return}
+    if(it.kind==='tbl'){const per={big:4,normal:6,more:9}[S.size]||6;const [h0,...bd]=it.rows;
+      if(!bd.length){out.push({type:'tb',rows:[h0],head:hd,item:it.id});return}
+      for(let i=0;i<bd.length;i+=per)out.push({type:'tb',rows:[h0,...bd.slice(i,i+per)],head:hd,item:it.id});return}
     if(it.kind==='pt'){const tx=it.text.replace(/\s+/g,' ').trim();if(!tx)return;
       if(lec&&it.head){head=tx;out.push({type:'h',text:tx,item:it.id});return}
       out.push(lec&&head?{type:'p',text:tx,head,item:it.id}:{type:'p',text:tx,item:it.id});return}
@@ -1163,7 +1322,11 @@ function buildSlides(){
       out.push({type:'v',item:it.id,head:lec?head:'',ref,vs:cur,ver:own?'':S.ver,ver2:sec2,own:!!own,ownVer:own?(it.ownVer||S.ownName||'').trim():'',label:(own?(it.ownVer||S.ownName||'').trim():VERS[S.ver].a)+(sec2?' · '+VERS[sec2].a:'')});cur=[];w=0};
     u2.forEach(u=>{const uw=u.t.length+(u.t2?u.t2.length*0.8:0);if(cur.length&&(w+uw>lim||u.part>0))flush();cur.push(u);w+=uw;if(u.part!==undefined)flush()});
     flush();
-  });
+  };
+  /* speaker notes go with the first slide of each item */
+  const nOn=notesOn();
+  S.items.forEach(it=>{const n0=out.length;one(it);if(nOn&&it.note&&out.length>n0)out[n0].note=it.note});
+  if(nOn&&S.introNote&&out[0]&&out[0].type==='t')out[0].note=S.introNote;
   slides=out;
   const cr=credits();if(cr.length)slides.push({type:'c',lines:cr});
   return slides;
@@ -1182,16 +1345,26 @@ function draw(){
   $('prev').disabled=idx<=0;$('next').disabled=idx>=slides.length-1;
   const tb=$('thumbs');[...tb.children].forEach((b,i)=>{b.setAttribute('aria-current',i===idx);if(i===idx&&(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth))tb.scrollLeft=b.offsetLeft-tb.clientWidth/2+b.offsetWidth/2});
   if(stageOpen)drawStage();
-  markSlides();
+  markSlides();notesUI();
   broadcast();
 }
+function slideName(s){return (s.ref||s.title||s.text||s.cap||(s.type==='l'?s.rows[0].t:s.type==='tb'?s.rows[0].join(' · '):s.type==='im'?t('pic'):'')||t('scrip'))+''}
+/* teacher view: the notes of the slide on the TV, what comes next, and a timer */
+let tmrAcc=0,tmrAt=0;
+function tmrShow(){const ms=tmrAcc+(tmrAt?Date.now()-tmrAt:0),m=Math.floor(ms/60000),sx=Math.floor(ms/1000)%60;$('tmr').textContent=m+':'+String(sx).padStart(2,'0');$('tmrGo').textContent=t(tmrAt?'tmrStop':'tmrGo')}
+function tmrStart(){if(!tmrAt){tmrAt=Date.now();tmrShow()}}
+$('tmrGo').onclick=()=>{if(tmrAt){tmrAcc+=Date.now()-tmrAt;tmrAt=0}else tmrAt=Date.now();tmrShow()};
+$('tmrR').onclick=()=>{tmrAcc=0;tmrAt=tmrAt?Date.now():0;tmrShow()};
+setInterval(()=>{if(tmrAt)tmrShow()},1000);
+function notesUI(){const on=notesOn()&&slides.some(s=>s.note);$('notesP').hidden=!on;if(!on)return;const s=slides[idx]||{};
+  $('noteTx').textContent=s.note||t('noNote');$('noteTx').classList.toggle('none',!s.note);const nx=slides[idx+1];$('nextTx').textContent=nx?t('nextT')+slideName(nx):'';tmrShow()}
 function thumbs(){
   const box=$('thumbs');box.textContent='';
-  slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(s.ref||s.title||s.text||t('scrip'))+'');if(s.type==='h')b.style.marginLeft='10px';
+  slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',slideName(s));if(s.type==='h')b.style.marginLeft='10px';
     const c=document.createElement('canvas');sizeCanvas(c,224);drawSlide(c.getContext('2d'),s,224/BW());b.append(c);b.onclick=()=>{idx=i;draw()};box.append(b)});
 }
 let rb;
-function rebuild(){clearTimeout(rb);rb=setTimeout(async()=>{if(S.items.some(i=>i.on))await ensureBibles();await fontsReady();buildSlides();thumbs();draw();upCount();awFollow()},60)}
+function rebuild(){clearTimeout(rb);rb=setTimeout(async()=>{if(S.items.some(i=>i.on&&!i.kind))await ensureBibles();await picLoad();await fontsReady();buildSlides();thumbs();draw();upCount();awFollow()},60)}
 async function fontsReady(){
   const F=FONTS[S.font]||FONTS.serif;
   try{await Promise.all([F.w,F.h,F.s].map(w=>document.fonts.load(w+' 40px "'+F.f+'"')).concat([document.fonts.load('500 28px "Outfit"'),document.fonts.load('600 40px "Outfit"')]))}catch(e){}
@@ -1212,7 +1385,7 @@ function drawStage(){
 }
 function present(){
   if(!slides.length)return msg(t('noSlides'));
-  stageOpen=true;$('stage').hidden=false;black=false;drawStage();
+  stageOpen=true;$('stage').hidden=false;black=false;drawStage();tmrStart();
   const el=$('stage');try{(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)}catch(e){}
 }
 function stopPresent(){stageOpen=false;$('stage').hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
@@ -1253,7 +1426,7 @@ $('tvBtn').onclick=()=>{
   if(!slides.length)return msg(t('noSlides'));
   tvWin=window.open(location.pathname+'#tv','sermon-slides-tv','popup,width=960,height=560');
   if(!tvWin)return msg(t('blocked'));
-  setTimeout(()=>{broadcast();liveUI()},600);
+  setTimeout(()=>{broadcast();liveUI()},600);tmrStart();
 };
 
 /* ---------- downloads ---------- */
@@ -1269,7 +1442,7 @@ let busy=false;
 $('pdf').onclick=async()=>{
   if(busy)return;if(!slides.length)return msg(t('noSlides'));busy=true;msg(t('making'));
   try{
-    await load('/sermon-slides/lib/jspdf.umd.min.js');await fontsReady();
+    await load('/sermon-slides/lib/jspdf.umd.min.js');await fontsReady();await picsReady(slides);
     const W=BW(),wi=W/144,hi=7.5;const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'in',format:[wi,hi],compress:true});
     const c=document.createElement('canvas');sizeCanvas(c,W);const x=c.getContext('2d');
     slides.forEach((s,i)=>{if(i)doc.addPage([wi,hi],'landscape');drawSlide(x,s,c.width/W);doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,wi,hi)});
@@ -1280,7 +1453,7 @@ const hex=s=>s.replace('#','').toUpperCase();
 $('pptx').onclick=async()=>{
   if(busy)return;if(!slides.length)return msg(t('noSlides'));busy=true;msg(t('making'));
   try{
-    await load('/sermon-slides/lib/pptxgen.bundle.js');await fontsReady();
+    await load('/sermon-slides/lib/pptxgen.bundle.js');await fontsReady();await picsReady(slides);
     const P=new PptxGenJS();const W=BW(),wi=W/144;P.layout=S.ratio==='4:3'?'LAYOUT_4x3':'LAYOUT_WIDE';P.title=fileBase();P.company='Made with Dunong Agapay';
     const c=col(),face=PFONT[S.font]||'Calibri',bold=S.font!=='sans';
     const meas=document.createElement('canvas');sizeCanvas(meas,W);const mx=meas.getContext('2d');
@@ -1289,7 +1462,7 @@ $('pptx').onclick=async()=>{
     const pin=v=>v/144,pt=v=>Math.max(10,Math.round(v*0.5*0.94));
     const pad=W*0.075,boxW=W-pad*2,al=S.align==='left'?'left':'center';
     slides.forEach(s=>{
-      const sl=P.addSlide();sl.background=bgPng?{data:bgPng}:{color:hex(c.bg)};
+      const sl=P.addSlide();sl.background=bgPng?{data:bgPng}:{color:hex(c.bg)};if(s.note)sl.addNotes(s.note);
       if(s.type==='t'){
         sl.addText([{text:s.title,options:{fontSize:pt(Math.min(118,fitTitle(mx,s.title,boxW))),bold:true,color:hex(c.ink),breakLine:true}}].concat(s.spk?[{text:s.spk,options:{fontSize:26,color:hex(c.ink),breakLine:true}}]:[]).concat(s.date?[{text:s.date,options:{fontSize:20,color:hex(c.soft)}}]:[]),
           {x:pin(pad),y:0.6,w:pin(boxW),h:6.3,align:'center',valign:'middle',fontFace:face,paraSpaceAfter:10});
@@ -1298,6 +1471,22 @@ $('pptx').onclick=async()=>{
       if(s.head){const HL=headLay(mx,s.head,boxW);hb=HEAD_TOP+HL.h;off=hb+40-70;
         sl.addText(s.head,{x:pin(pad),y:pin(HEAD_TOP-6),w:pin(boxW),h:pin(HL.h+12),fontFace:face,fontSize:pt(HL.size),bold:true,color:hex(c.ink),align:al,valign:'top',lineSpacingMultiple:1.05,fit:'shrink'});
         sl.addShape(P.ShapeType.rect,{x:pin(pad),y:pin(hb+16),w:pin(boxW),h:pin(3),fill:{color:hex(c.acc),transparency:55},line:{color:hex(c.acc),transparency:55}})}
+      /* pictures, lists and tables */
+      if(s.type==='im'||s.type==='l'||s.type==='tb'){
+        const aT=s.head?hb+50:80,aH=BH-aT-(s.type==='im'?50:70);const F=FONTS[S.font]||FONTS.serif;
+        if(s.type==='im'){const capH=s.cap?64:0,ih=aH-capH,r=Math.min(boxW/(s.w||16),ih/(s.h||9)),dw=(s.w||16)*r,dh=(s.h||9)*r;
+          if(s.src)sl.addImage({data:s.src,x:pin(pad+(boxW-dw)/2),y:pin(aT+(ih-dh)/2),w:pin(dw),h:pin(dh)});
+          if(s.cap)sl.addText(s.cap,{x:pin(pad),y:pin(aT+(ih+dh)/2+8),w:pin(boxW),h:pin(56),fontFace:face,fontSize:pt(36),color:hex(c.soft),align:'center',valign:'top',italic:/italic/.test(F.s)});
+          return}
+        if(s.type==='l'){const B=listLay(mx,s,boxW,aH,F);const sz=B?B.sz:60;
+          const runs=s.rows.slice(0,s.show===undefined?s.rows.length:s.show).map((r,i,a)=>({text:(r.mk==='•'?'':r.mk+' ')+r.t,options:{bullet:r.mk==='•'?{code:'2022'}:false,indentLevel:r.lv,color:hex(r.lv?c.soft:c.ink),bold:!r.lv&&bold,breakLine:i<a.length-1}}));
+          const lw=B?Math.min(boxW,B.wid+sz):boxW;
+          sl.addText(runs,{x:pin(S.align==='left'?pad:pad+(boxW-lw)/2),y:pin(aT),w:pin(lw),h:pin(aH),fontFace:face,fontSize:pt(sz),align:'left',valign:s.show!==undefined&&s.show<s.rows.length?'top':'middle',paraSpaceAfter:pt(sz)*0.4,lineSpacingMultiple:1.1,fit:'shrink'});
+          return}
+        const T=tableLay(mx,s,boxW,aH,F);const sz=T?T.sz:28;
+        const rows=s.rows.map((r,i)=>r.map(v=>({text:v||'',options:{bold:i===0,color:hex(c.ink),fill:i===0?{color:hex(c.acc),transparency:78}:undefined}})));
+        sl.addTable(rows,{x:pin(pad+(boxW-(T?T.tw:boxW))/2),y:pin(aT+Math.max(0,(aH-(T?T.tot:aH))/2)),w:pin(T?T.tw:boxW),colW:T?T.cw.map(pin):undefined,fontFace:face,fontSize:pt(sz),border:{type:'solid',pt:0.75,color:hex(c.soft)},valign:'middle',margin:0.06});
+        return}
       if(s.head&&(s.type==='p'||s.type==='h')){
         const areaT=hb+56,areaH=BH-areaT-70;const L=fitPoint(mx,s.text,boxW*0.92,areaH-40,128);
         sl.addText(s.text,{x:pin(pad+boxW*0.04),y:pin(areaT),w:pin(boxW*0.92),h:pin(areaH),fontFace:face,fontSize:pt(L.size),bold:true,color:hex(c.ink),align:al,valign:'middle',lineSpacingMultiple:1.1,fit:'shrink'});
@@ -1332,7 +1521,8 @@ dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)takeFile(f)}
 $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)takeFile(f)};
 async function takeFile(f){
   msg(t('reading'));
-  try{const r=await readFile(f);const tx=r.text;if(!tx||!tx.trim())throw{u:'noText'};S.bold=(r.bold||[]).map(o=>o.t);S.heads=headsOf(r.bold||[],r.body);S.ital=r.ital||[];
+  try{const r=await readFile(f);const tx=r.text;if(!tx||!tx.trim())throw{u:'noText'};S.bold=(r.bold||[]).map(o=>o.t);S.heads=headsOf(r.bold||[],r.body);S.ital=r.ital||[];S.listT=[];
+    S.pics={};for(const k in PIC)delete PIC[k];(r.pics||[]).forEach(x=>{PIC[x.n]=x;S.pics[x.n]={w:x.w,h:x.h}});await picStore(r.pics||[]);
     S.text=tx.replace(/\r\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();$('text').value=S.text;S.tTitle='';delete S.deckId;
     $('dropTxt').textContent=f.name;await find();if(S.items.length)msg('')}
   catch(e){msg(e&&e.u?t(e.u):t('err'))}
@@ -1341,15 +1531,15 @@ $('text').oninput=()=>{S.text=$('text').value;save()};
 $('text').addEventListener('paste',e=>{
   let h='';try{h=e.clipboardData.getData('text/html')}catch(_){}
   const ta=$('text'),whole=!ta.value.trim()||(ta.selectionStart===0&&ta.selectionEnd===ta.value.length);
-  const st=h?stylesFromHtml(h):{bold:[],ital:[],body:0};const hb=st.bold.map(o=>o.t),hh=headsOf(st.bold,st.body);
+  const st=h?stylesFromHtml(h):{bold:[],ital:[],body:0,lists:[]};const hb=st.bold.map(o=>o.t),hh=headsOf(st.bold,st.body);
   if(whole)delete S.deckId;
-  S.bold=whole?hb:(S.bold||[]).concat(hb);S.heads=whole?hh:(S.heads||[]).concat(hh);S.ital=whole?st.ital:(S.ital||[]).concat(st.ital);
+  S.bold=whole?hb:(S.bold||[]).concat(hb);S.heads=whole?hh:(S.heads||[]).concat(hh);S.ital=whole?st.ital:(S.ital||[]).concat(st.ital);S.listT=whole?st.lists:(S.listT||[]).concat(st.lists);if(whole)S.pics={};
 });
 $('text').addEventListener('paste',()=>setTimeout(()=>{S.text=$('text').value;if(S.text.trim().length>40){S.tTitle='';find()}},30));
 $('findBtn').onclick=()=>{S.text=$('text').value;find()};
-$('clearBtn').onclick=()=>{delete S.deckId;S.text='';S.bold=[];S.heads=[];S.ital=[];$('text').value='';$('dropTxt').textContent=t('drop');save();$('text').focus()};
-$('resetBtn').onclick=()=>{if(!confirm(t('resetQ')))return;const keep={mode:S.mode,findV:S.findV,boldOn:S.boldOn,italOn:S.italOn,ver:S.ver,ver2:S.ver2,vmode:S.vmode,enVer:S.enVer,size:S.size,theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,ownName:S.ownName,ownCredit:S.ownCredit};
-  S=Object.assign(def(),keep);save();syncForm();$('dropTxt').textContent=t('drop');renderList();rebuild()};
+$('clearBtn').onclick=()=>{delete S.deckId;S.text='';S.bold=[];S.heads=[];S.ital=[];S.listT=[];S.pics={};$('text').value='';$('dropTxt').textContent=t(S.mode==='lecture'?'dropL':'drop');save();$('text').focus()};
+$('resetBtn').onclick=()=>{if(!confirm(t('resetQ')))return;const keep={mode:S.mode,findV:S.findV,blocksOn:S.blocksOn,notesOn:S.notesOn,listStep:S.listStep,boldOn:S.boldOn,italOn:S.italOn,ver:S.ver,ver2:S.ver2,vmode:S.vmode,enVer:S.enVer,size:S.size,theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,ownName:S.ownName,ownCredit:S.ownCredit};
+  S=Object.assign(def(),keep);save();syncForm();$('dropTxt').textContent=t(S.mode==='lecture'?'dropL':'drop');renderList();rebuild()};
 
 /* ---------- step 3 ---------- */
 function opts(box,list,key,lab){const el=$(box);el.textContent='';list.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=lab[v];b.setAttribute('aria-pressed',S[key]===v);b.onclick=()=>{S[key]=v;save();buildOpts();rebuild()};el.append(b)})}
@@ -1377,11 +1567,14 @@ $('vm').addEventListener('change',e=>{if(e.target.name!=='vm')return;S.vmode=e.t
 async function renderAfterLoad(){await ensureBibles();renderList();rebuild()}
 $('boldOn').onchange=()=>{S.boldOn=$('boldOn').checked;if(!S.boldOn){S.items=S.items.filter(i=>i.kind!=='pt'||!i.bold)}save();if(S.boldOn&&S.text.trim())find();else{renderList();rebuild()}};
 $('nums').onchange=()=>{S.nums=$('nums').checked;save();rebuild()};
+$('listStep').onchange=()=>{S.listStep=$('listStep').checked;save();rebuild()};
+$('blocksOn').onchange=()=>{S.blocksOn=$('blocksOn').checked;save();modeUI();if(S.text.trim())find();else{renderList();rebuild()}};
+$('notesOn').onchange=()=>{S.notesOn=$('notesOn').checked;save();if(S.text.trim())find();else{renderList();rebuild()}};
 $('titleOn').onchange=()=>{S.titleOn=$('titleOn').checked;$('titleBox').hidden=!S.titleOn;save();rebuild()};
 ['tTitle','tSpk','tDate','ownName','ownCredit'].forEach(k=>$(k).oninput=()=>{S[k]=$(k).value;if(k==='ownName'&&/^\s*nkjv\s*$/i.test(S[k])&&!S.ownCredit.trim()){S.ownCredit=NKJV_CREDIT;$('ownCredit').value=S.ownCredit}save();rebuild()});
 $('ownName').onchange=()=>renderList();
 function syncForm(){
-  $('text').value=S.text;$('nums').checked=S.nums;$('boldOn').checked=S.boldOn!==false;$('titleOn').checked=S.titleOn;$('titleBox').hidden=!S.titleOn;
+  $('text').value=S.text;$('nums').checked=S.nums;$('listStep').checked=!!S.listStep;$('boldOn').checked=S.boldOn!==false;$('titleOn').checked=S.titleOn;$('titleBox').hidden=!S.titleOn;
   ['tTitle','tSpk','tDate','ownName','ownCredit'].forEach(k=>$(k).value=S[k]||'');
 }
 async function loadBg(){
@@ -1396,13 +1589,16 @@ $('bgRm').onclick=async()=>{bgData=null;try{localStorage.removeItem(BKEY)}catch(
 
 /* ---------- mode ---------- */
 function modeUI(){document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===(S.mode||'sermon')));const lec=S.mode==='lecture',nv=noVerses();
-  $('lecHint').hidden=!lec;$('findVBox').hidden=!lec;$('findV').checked=!nv;
+  $('lecHint').hidden=!lec;$('findVBox').hidden=!lec;$('findV').checked=!nv;$('blocksOn').checked=blocksOn();$('listStepL').hidden=!blocksOn();$('notesOn').checked=notesOn();
+  /* Teacher mode talks about a lesson */
+  [['pasteL','pasteLL'],['find','findL'],['s2','s2L'],['none','noneL']].forEach(([a,b])=>document.querySelectorAll('[data-t="'+a+'"]').forEach(e=>e.textContent=t(lec?b:a)));
+  const dt=$('dropTxt');if(dt&&(dt.textContent===t('drop')||dt.textContent===t('dropL')))dt.textContent=t(lec?'dropL':'drop');
   const lg=document.querySelector('fieldset legend span[data-t="s1"]');if(lg)lg.textContent=t(lec?'s1L':'s1');
   ['vmL','vm','enBox'].forEach(id=>{const e=$(id);if(e)e.style.display=nv?'none':''});const h=$('vmH');if(h&&nv)h.hidden=true}
 $('findV').onchange=()=>{S.findV=$('findV').checked;save();modeUI();if(S.text.trim())find();else{renderList();rebuild()}};
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{
-  const was=noVerses();S.mode=b.dataset.mode;modeUI();
-  if(was!==noVerses()&&S.text.trim()){if(S.mode==='lecture'&&!S.boldOn){S.boldOn=true;$('boldOn').checked=true}save();find();return}
+  const was=[noVerses(),blocksOn(),notesOn()].join();S.mode=b.dataset.mode;modeUI();
+  if(was!==[noVerses(),blocksOn(),notesOn()].join()&&S.text.trim()){if(S.mode==='lecture'&&!S.boldOn){S.boldOn=true;$('boldOn').checked=true}save();find();return}
   if(S.mode==='lecture'&&!S.boldOn){S.boldOn=true;$('boldOn').checked=true;save();if(S.text.trim()){find();return}}
   save();renderList();rebuild()});
 
@@ -1428,11 +1624,17 @@ function deckData(limit){
   const sl=JSON.parse(JSON.stringify(slides.map(({fs,fs2,...x})=>x)));
   const firstPt=slides.find(x=>x.type==='p'||x.type==='h');
   const d={v:1,id:deckId(),title:(S.tTitle||'').trim()||(firstPt?firstPt.text:'')||(slides.find(x=>x.type==='v')||{}).ref||'Sermon',spk:(S.tSpk||'').trim(),date:(S.tDate||'').trim(),
-    look:{theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,size:S.size},words:{scrip:t('scrip'),empty:'',emptySub:''},slides:sl,n:sl.length,bg:'',lang:LANG};
+    look:{theme:S.theme,font:S.font,align:S.align,ratio:S.ratio,nums:S.nums,size:S.size},words:{scrip:t('scrip'),empty:'',emptySub:'',pic:t('pic')},slides:sl,n:sl.length,bg:'',lang:LANG};
   let dropped=false;
   if(bgImg){for(const [w,q] of [[1280,0.72],[960,0.6],[720,0.5]]){d.bg=bgSmall(w,q);if(JSON.stringify(d).length<=limit)break}
     if(JSON.stringify(d).length>limit){d.bg='';dropped=true}}
-  return {d,dropped,size:JSON.stringify(d).length};
+  /* pictures are made smaller until the deck fits; if they still don't, they are left out */
+  let picDrop=false;const ims=d.slides.filter(x=>x.type==='im'&&x.src);
+  if(ims.length&&JSON.stringify(d).length>limit){const orig=ims.map(x=>x.src);
+    for(const [w,q] of [[1280,0.7],[960,0.6],[720,0.52],[520,0.45]]){ims.forEach((x,i)=>{const im=SD.pic(orig[i]);if(!im)return;const r=Math.min(1,w/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*r);c.height=Math.round(im.naturalHeight*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);x.src=c.toDataURL('image/jpeg',q)});
+      if(JSON.stringify(d).length<=limit)break}
+    if(JSON.stringify(d).length>limit){ims.forEach(x=>x.src='');picDrop=true}}
+  return {d,dropped,picDrop,size:JSON.stringify(d).length};
 }
 function localDecks(){try{return JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){return {}}}
 function putLocalDeck(d){const all=localDecks();all[d.id]={...d,updated:Date.now()};
@@ -1494,14 +1696,14 @@ $('awSend').onclick=async()=>{
   /* replacing sermon slides made on another device: take their place (and their id), so sending again from either device updates the same slides */
   const rp=$('awRep').hidden?null:document.querySelector('input[name=awr]:checked');
   if(rp&&rp.value){S.deckId=rp.value;save()}
-  const {d,dropped,size}=deckData(185000);if(size>195000){awMsg(t('awBig'));return}
+  const {d,dropped,picDrop,size}=deckData(185000);if(size>195000){awMsg(t('awBig'));return}
   $('awSend').disabled=true;awMsg(t('awSending'));
   if($('awSet').value===AW_LIB){
     try{const now=Date.now();
       const sr=await awApi(tm,'/api/t/'+tm.id+'/sync',{method:'POST',body:{since:9e15,changes:[{kind:'deck',id:d.id,data:{...d,updated:now},updated:now}]}});
       if((sr.rejected||[]).length){awMsg(t('awNoRight'));return}
       awPrefs.team=tm.id;awPrefs.set=AW_LIB;awSave();
-      awMsg(t('awLibDone')+(dropped?' '+t('awBgDrop'):''),true);
+      awMsg(t('awLibDone')+(dropped?' '+t('awBgDrop'):'')+(picDrop?' '+t('picDrop'):''),true);
     }catch(e){awMsg(e.status===404?t('awOld'):e.status===401?t('awBad'):t('awErr'))}
     finally{$('awSend').disabled=false}
     return}
@@ -1515,7 +1717,7 @@ $('awSend').onclick=async()=>{
     if((sr.rejected||[]).some(x=>x.kind==='set')){awMsg(t('awNoRight'));return}
     awPrefs.team=tm.id;awPrefs.set=st.id;awSave();
     const sv=awSets.find(x=>x.id===st.id);if(sv)sv.data=data;awRepUI();
-    awMsg((upd?t('awUpd'):t('awDone'))(fmtSet({data}).split(' · ')[0])+(dropped?' '+t('awBgDrop'):''),true);
+    awMsg((upd?t('awUpd'):t('awDone'))(fmtSet({data}).split(' · ')[0])+(dropped?' '+t('awBgDrop'):'')+(picDrop?' '+t('picDrop'):''),true);
   }catch(e){awMsg(e.status===404?t('awOld'):e.status===401?t('awBad'):t('awErr'))}
   finally{$('awSend').disabled=false}
 };
@@ -1540,7 +1742,7 @@ if(TVMODE){
   loadBg().then(()=>{stx.fillStyle='#000';send({type:'hello'})});
 }else{
   syncForm();
-  loadBg().then(async()=>{applyLang();if(S.items.length&&await ensureBibles()){renderList();rebuild()}});
+  loadBg().then(async()=>{applyLang();if(S.items.length&&(!S.items.some(i=>!i.kind)||await ensureBibles())){renderList();rebuild()}});
 }
 }
 

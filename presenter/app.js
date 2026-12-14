@@ -380,13 +380,14 @@ function deckToSlide(s,base){
   if(s.type==='p')return {...base,kind:'text',head:s.head||'',title:s.text||'',lines:[]};
   if(s.type==='t')return {...base,kind:'text',title:s.title||'',lines:[s.spk,s.date].filter(Boolean)};
   if(s.type==='c')return {...base,kind:'text',title:'',lines:s.lines||[],small:true};
+  if(s.type==='l')return {...base,kind:'text',head:s.head||'',title:'',lines:(s.rows||[]).slice(0,s.show===undefined?99:s.show).map(x=>(x.mk==='•'?'• ':x.mk+' ')+x.t)};
   return {...base,kind:'blank'};
 }
 function deckSlides(d){
   if(d.type==='ann')return textItem(d).slides;
   if(d.type==='cd')return [{kind:'countdown',label:d.label||T('cdLabelDef'),min:d.min,until:d.until,to:0}];
   if(d.type==='pic')return d.img?[{kind:'image',media:d.img,label:d.title||''}]:[];
-  const m=deckMatch();return (d.slides||[]).map(s=>{const base={s,label:A.deckLabel(s,LANG),fromDeck:true};return m?deckToSlide(s,base):{...base,kind:'deck',look:d.look||{},bg:d.bg||'',words:d.words||{}}})}
+  const m=deckMatch();return (d.slides||[]).map(s=>{const base={s,label:A.deckLabel(s,LANG),fromDeck:true};return m&&s.type!=='im'&&s.type!=='tb'?deckToSlide(s,base):{...base,kind:'deck',look:d.look||{},bg:d.bg||'',words:d.words||{}}})}
 function sortedSets(){const today=new Date().toLocaleDateString('en-CA');
   return liveSets().sort((a,b)=>{const da=a.date||'',db=b.date||'';
     /* today first, then the coming ones (nearest first), then the past ones (newest first) */
