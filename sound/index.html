@@ -216,7 +216,8 @@ summary{cursor:pointer;font-weight:600}
       <a href="/sound/mix/"><b data-tl="Mix (detalyado)">Mix (detailed)</b><span data-tl="Anim na band bars, EQ cheat sheet, soundcheck checklist">Six band bars, EQ cheat sheet, soundcheck checklist</span></a>
       <a href="/sound/speakers/"><b data-tl="Sapat ba ang speakers?">Are the speakers enough?</b><span data-tl="Calculator para sa hall, speakers at monitors">Calculator for the hall, speakers and monitors</span></a>
       <a href="/sound/mixer/"><b data-tl="Mixer mode (CQ)">Mixer mode (CQ)</b><span data-tl="Faders at levels diretso mula sa mixer">Faders and levels straight from the mixer</span></a>
-      <a href="/guides/worship-loudness-dba/" data-tl-href="/guides/worship-loudness-dba/"><b data-tl="Mga gabay">Guides</b><span data-tl="Lakas, calibration, mix, livestream, speakers">Loudness, calibration, mix, livestream, speakers</span></a>
+      <a href="/guides/en/tunog-complete-guide/" data-tl-href="/guides/tunog-complete-guide/"><b data-tl="Kumpletong Gabay">Complete Guide</b><span data-tl="Para sa bagong sound operator: bawat hakbang, may screenshots">For a new sound operator: every step, with screenshots</span></a>
+      <a href="/guides/en/worship-loudness-dba/" data-tl-href="/guides/worship-loudness-dba/"><b data-tl="Iba pang gabay">More guides</b><span data-tl="Lakas, calibration, mix, livestream, speakers">Loudness, calibration, mix, livestream, speakers</span></a>
     </div>
   </section>
 </main>
@@ -350,7 +351,7 @@ function pills(){var m=$('pillMic');m.className='pill'+(running?' on':'');m.text
 function totalDb(b){var s=0;for(var k=0;k<6;k++)s+=Math.pow(10,b[k]/10)*Math.log2(BANDS[k][1]/BANDS[k][0]);return 10*Math.log10(s)}
 function soloVerdict(n){var td=solo.today[n],rf=solo.ref[n];if(!td)return ['',t('noSolo'),''];if(!rf)return ['',t('noRefSolo'),''];
   var d=td.level-rf.level,a=Math.abs(d),r=Math.round(a);var k=a<=2?'ok':a<=4?'warn':'bad';
-  var s=a<=2?t('sOk'):a<=4?t(d>0?'sLoud':'sSoft'):t(d>0?'sLoud2':'sSoft2');return [k,fill(s,{d:r}),fill(t('tech'),{d:(d>=0?'+':'−')+a.toFixed(1)})]}
+  var s=a<=2?t('sOk'):a<=4?t(d>0?'sLoud':'sSoft'):t(d>0?'sLoud2':'sSoft2');return [k,fill(s,{d:r}),fill(t('tech'),{d:(a<0.05?'':d>=0?'+':'−')+a.toFixed(1)})]}
 function renderInst(){var ul=$('instList');ul.innerHTML='';
   solo.names.forEach(function(n,i){var li=document.createElement('li');var v=soloVerdict(n);
     li.innerHTML='<span><span class="nm"></span><span class="vd"><b></b><small></small></span></span><span style="display:flex;gap:4px"><button type="button" class="sb"></button><button type="button" class="x" title="">×</button></span>';
@@ -390,7 +391,7 @@ function renderHall(r){var num=$('hallNum'),z=$('hallZone'),u=$('hallUnit'),card
   if(demo&&demo.hall)r=demo.hall;
   if(!r){num.textContent='--';z.innerHTML='&nbsp;';u.textContent='';card.style.removeProperty('--zc');$('hallNeedle').style.setProperty('--x','0%');return}
   var mode=demo?(cal&&cal.mode==='abs'?'abs':'est'):hallMode(),v,k,c,lo,hi;
-  if(mode==='rel'){var d=r.avg-cal.ref.raw;v=(d>=0?'+':'−')+Math.abs(d).toFixed(1);u.textContent=t('hRel');k=d<-6?'hSoft':d<-3?'hBitSoft':d<=3?'hOk':d<=6?'hBitLoud':'hLoud';lo=-15;hi=15;var x=d}
+  if(mode==='rel'){var d=r.avg-cal.ref.raw;v=(Math.abs(d)<0.05?'':d>=0?'+':'−')+Math.abs(d).toFixed(1);u.textContent=t('hRel');k=d<-6?'hSoft':d<-3?'hBitSoft':d<=3?'hOk':d<=6?'hBitLoud':'hLoud';lo=-15;hi=15;var x=d}
   else{var off=mode==='abs'?cal.offset:DEFAULT_OFFSET;x=r.avg+off;v=Math.round(x);u.textContent=fill(t(mode==='abs'?'hAbs':'hEst'),{a:target.min,b:target.max});
     k=x<target.min-3?'hSoft':x<target.min?'hBitSoft':x<=target.max?'hOk':x<=target.max+3?'hBitLoud':'hLoud';lo=target.min-12;hi=target.max+18}
   c=(k==='hOk')?'var(--ok)':(k==='hBitSoft'||k==='hBitLoud')?'var(--warn)':'var(--bad)';

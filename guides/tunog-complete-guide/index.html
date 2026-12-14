@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Made by Dunong (https://dunong.org). Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tunog: Kumpletong Gabay para sa Bagong Sound Operator ng Church (hakbang-hakbang, may screenshots)</title>
+<meta name="description" content="Gabay mula simula hanggang dulo para sa worship team member na bagong hawak ng sound booth: ano ang gain, fader, low cut at EQ; paano gamitin ang Tunog tuwing Sunday (soundcheck, mix check, lakas sa hall, livestream); at paano gawing pare-pareho ang tunog linggo-linggo. May screenshots ng bawat button.">
+<link rel="canonical" href="https://agapay.dunong.org/guides/tunog-complete-guide/"><link rel="alternate" hreflang="fil" href="https://agapay.dunong.org/guides/tunog-complete-guide/"><link rel="alternate" hreflang="en" href="https://agapay.dunong.org/guides/en/tunog-complete-guide/"><link rel="alternate" hreflang="x-default" href="https://agapay.dunong.org/guides/tunog-complete-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Tunog: Kumpletong Gabay para sa bagong sound operator ng church"><meta property="og:description" content="Gabay mula simula hanggang dulo para sa worship team member na bagong hawak ng sound booth: ano ang gain, fader, low cut at EQ; paano gamitin ang Tunog tuwing Sunday (soundcheck, mix check, lakas sa hall, livestream); at paano gawing pare-pareho ang tunog linggo-linggo. May screenshots ng bawat button."><meta property="og:url" content="https://agapay.dunong.org/guides/tunog-complete-guide/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Tunog: Kumpletong Gabay para sa bagong sound operator ng church", "description": "Gabay mula simula hanggang dulo para sa worship team member na bagong hawak ng sound booth: ano ang gain, fader, low cut at EQ; paano gamitin ang Tunog tuwing Sunday (soundcheck, mix check, lakas sa hall, livestream); at paano gawing pare-pareho ang tunog linggo-linggo. May screenshots ng bawat button.", "url": "https://agapay.dunong.org/guides/tunog-complete-guide/", "inLanguage": "fil", "author": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}, "publisher": {"@type": "Organization", "name": "Dunong Agapay", "url": "https://agapay.dunong.org"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kailangan ba ng SPL meter para magsimula?", "acceptedAnswer": {"@type": "Answer", "text": "Hindi. Gumagana ang buong routine sa pagkukumpara sa na-remember na Sunday. Ang SPL meter ay optional na upgrade para maging tunay na dBA ang number sa hall."}}, {"@type": "Question", "name": "Paano kung ibang phone ang gamit sa susunod na Sunday?", "acceptedAnswer": {"@type": "Answer", "text": "Nasa phone ang na-remember na Sunday, kaya gamitin ang parehong phone sa parehong lugar. Kung kailangang lumipat, i-remember ulit sa bagong phone sa isang Sunday na maganda."}}, {"@type": "Question", "name": "Bakit iba ang naririnig ko sa booth kaysa sa sinasabi ng app?", "acceptedAnswer": {"@type": "Answer", "text": "Dahil nasa gitna ng congregation ang phone at nasa likod o gilid ka. Ang naririnig ng mga tao ang mahalaga. Lumakad sa gitna ng hall tuwing soundcheck para makumpirma."}}, {"@type": "Question", "name": "Ano ang gagawin kapag may feedback (sipol)?", "acceptedAnswer": {"@type": "Answer", "text": "Ibaba agad ang master, tapos hanapin ang channel: karaniwang vocal mic na nakaharap sa monitor o speaker. Bawasan ang High-Mid ng channel na iyon ng 3 dB at ilayo ang mic sa speaker. Ang Tunog ay hindi feedback detector; tenga at mabilis na kamay ang kailangan dito."}}, {"@type": "Question", "name": "Pwede bang dalawang phone, isa sa hall at isa sa booth?", "acceptedAnswer": {"@type": "Answer", "text": "Pwede, pero magkaiba ang lugar kaya magkaiba ang numbers. Ang phone sa hall ang tunay na sukat. Ang phone sa booth ay para lang makita ng operator ang number; i-remember lang ang Sunday sa parehong phone na nasa hall."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap"></noscript>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--mat:light-dark(#e3c786,#4a3b17);--acd:light-dark(#8a6516,#ecd59f);--red:light-dark(#a3202c,#f08a8f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acd)}
+.hero{background:var(--mat);padding:20px max(5vw,16px) clamp(36px,5vw,64px);position:relative}
+.hero .nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:clamp(20px,4vw,40px)}
+.hero .nav a{color:#2b2414;font-weight:600;text-decoration:none}.hero .nav a.made{font-weight:400;font-size:13px;opacity:.75}
+.hero small{font-weight:600;font-size:15px;color:#2b2414;opacity:.8}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;margin:6px 0 12px;font-weight:700;color:#2b2414;text-wrap:balance;max-width:20em}
+.hero p{margin:0;max-width:38em;color:#2b2414;font-size:18px}
+@media(prefers-color-scheme:dark){.hero .nav a,.hero small,.hero h1,.hero p{color:#f4eee0}}
+:root[data-theme=dark] .hero *{color:#f4eee0}
+main{padding:clamp(28px,4vw,48px) max(5vw,16px) 56px}
+.art{max-width:740px;margin:0 auto}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;margin:0 0 28px}
+.toc b{width:100%}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:40px 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 4px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:1.3em}li{margin:4px 0}
+.note{color:var(--soft);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:34px 0;padding:20px 22px;border-radius:16px;background:var(--mat);color:#2b2414}
+.cta p{margin:0;flex:1 1 260px;color:#2b2414;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#2b2414;color:#fbf3dc;font-weight:600;text-decoration:none}
+.chk{list-style:none;padding:0}.chk li{position:relative;padding-left:34px;margin:8px 0}.chk li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border:2px solid var(--acd);border-radius:5px}
+.ex{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin:12px 0}
+.ex .lb{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.ex p{margin:0 0 4px;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.5}
+.vs{border-left:4px solid var(--mat);padding:4px 0 4px 14px;margin:12px 0;font-style:italic}
+.vs cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:2px}
+.go{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;max-width:1000px;margin:0 auto}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit}
+.card h2{font-size:22px;margin:0 0 6px}.card p{margin:0;color:var(--soft);font-size:16px}.card span{display:inline-block;margin-top:12px;font-weight:600;color:var(--acd)}
+footer.lfoot a{color:var(--acd)}
+@media print{.hero .nav,.cta,.dfam,.lfoot{display:none!important}}
+.hero .lsw{font-size:14px;color:#2b2414}.hero .lsw b{font-weight:700}.hero .lsw a{font-weight:600}@media(prefers-color-scheme:dark){.hero .lsw{color:#f4eee0}}
+</style>
+<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('agapay-lang',a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}})</script><!--/lan-->
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
+<header class="hero">
+ <div class="nav"><a href="/guides/">‹ Mga gabay</a><span class="lsw"><b>Tagalog</b> · <a href="/guides/en/tunog-complete-guide/" hreflang="en" lang="en">English</a> · <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></span></div>
+ <small>Gabay · Tunog: sound para sa worship team</small>
+ <h1>Tunog: Kumpletong Gabay para sa bagong sound operator</h1>
+ <p>Para sa kapatid na bagong hawak ng sound booth at basic pa lang ang alam sa mixing. Pagkatapos nito, kaya mong gawing malinaw, tama ang lakas, at pare-pareho tuwing Sunday ang tunog ng worship team, gamit ang isang phone.</p>
+</header>
+<main>
+<article class="art">
+
+<nav class="toc" aria-label="Laman"><b>Laman ng gabay</b><a href="#intro">Bago magsimula</a><a href="#basics">Limang bagay sa mixer</a><a href="#setup">Araw 1: setup</a><a href="#story">Subukan ang kuwento</a><a href="#soundcheck">Unang Sunday: soundcheck</a><a href="#band">Buong banda</a><a href="#service">Habang service</a><a href="#stream">Livestream</a><a href="#remember">I-remember</a><a href="#next">Ikalawang Sunday at pasulong</a><a href="#levelup">Pag-level-up</a><a href="#checklist">Sunday checklist</a><a href="#faq">FAQ</a></nav>
+<style>.shot{margin:14px 0 22px;max-width:420px}.shot.wide{max-width:640px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -14px rgba(58,46,18,.45)}.shot figcaption{font-size:14px;color:var(--soft);margin-top:6px}.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 18px;margin:14px 0}.box b.h{display:block;margin-bottom:4px}table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--soft)}</style>
+<h2 id="intro">Bago magsimula</h2>
+<p>Ganito ang karaniwang kuwento sa maliit na church: may bagong tao sa sound booth, hawak ang mixer na puno ng knobs, at ang tanging gabay ay “hinaan mo,” “lakasan mo,” at “hindi marinig ang singer.” Bawat Sunday ay iba ang tunog, at laging may hindi masaya.</p>
+<p>Ang <b>Tunog</b> ay libreng tool na nagbibigay ng <b>numero at simpleng sagot</b> sa halip na hula. Isang phone lang ang kailangan. Hindi nito ginagawa ang mix para sa iyo; sinasabi nito kung saan ka tumingin: aling instrumento ang sobra, saan nagkakagulo ang tunog, kung tama ang lakas sa hall, at kung pareho ba ngayon sa Sunday na maganda.</p>
+<div class="box"><b class="h">Ang kailangan mo</b>
+<ul>
+<li><b>Isang phone</b> (Android o iPhone) na may Chrome o Safari. Walang i-install, walang account.</li>
+<li><b>Isang upuan o phone stand sa gitna ng hall</b>, kung saan nakaupo ang congregation. Dito lagi ilalagay ang phone.</li>
+<li>Optional: laptop para sa livestream, at isang murang SPL meter (₱500–1,500) kung gusto ninyo ng tunay na dBA. Hindi kailangan para magsimula.</li>
+</ul></div>
+<p>Buksan ang <a href="/sound/">agapay.dunong.org/sound/</a>. Ito ang <b>Sunday screen</b>: apat na hakbang at isang button na “I-remember.” Lahat ng gagawin mo tuwing Sunday ay nandito.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/01-sunday-header.webp" width="824" height="822" alt="Header ng Tunog Sunday screen na may Tagalog at English na toggle" loading="lazy"><figcaption>Ang Sunday screen. Pindutin ang <b>Tagalog</b> o <b>English</b> sa itaas; nananatili ang pinili mo sa lahat ng page.</figcaption></figure>
+
+<h2 id="basics">Limang bagay sa mixer na kailangan mong maintindihan</h2>
+<p>Hindi mo kailangang maging engineer. Limang konsepto lang ang gagamitin ng gabay na ito, kaya narito sila nang simple:</p>
+<table>
+<tr><th>Salita</th><th>Ano ito</th><th>Ang simpleng rule</th></tr>
+<tr><td><b>Gain</b> (o Trim, Preamp)</td><td>Ang knob sa itaas ng bawat channel. Nagtatakda kung gaano kalakas ang pumapasok na signal mula sa mic o instrumento.</td><td>Hayaang tumugtog nang malakas ang instrumento; itaas ang gain hanggang umabot sa dilaw ang meter ng channel, hindi pula. Isang beses lang sa soundcheck, tapos huwag nang galawin.</td></tr>
+<tr><td><b>Fader</b></td><td>Ang slider (o level knob) sa ibaba ng bawat channel. Nagtatakda kung gaano kalakas ang channel sa mix.</td><td>Ito ang ginagalaw mo habang service. Ang “hinaan ng 4” sa Tunog ay 4 dB sa fader na ito.</td></tr>
+<tr><td><b>Low cut</b> (o HPF, High-pass)</td><td>Isang button bawat channel na nag-aalis ng bass sa channel na iyon.</td><td>Naka-on sa <b>lahat</b> maliban sa kick at bass. Ito ang pinakamalaking ayos laban sa malabo at makapal na tunog.</td></tr>
+<tr><td><b>EQ</b></td><td>Mga knob (Low, Mid, High) na nagpapalakas o nagpapahina ng bahagi ng tunog ng channel.</td><td>Bawasan muna bago dagdagan. Maliit na bawas (2–4 dB) sa tamang lugar ang mas madalas tama.</td></tr>
+<tr><td><b>Master</b></td><td>Ang pangunahing fader para sa buong hall.</td><td>Ito ang ginagalaw kapag pula o dilaw ang <i>Lakas sa hall</i> sa Tunog, hindi ang mga indibidwal na fader.</td></tr>
+</table>
+<p>Isang prinsipyo sa likod ng lahat: <b>ang lead vocal ang pinakamalinaw sa lahat.</b> Ang bawat instrumento ay dapat may sariling espasyo at hindi nakatakip sa singer.</p>
+
+<h2 id="setup">Araw 1: setup (10 minuto, isang beses lang)</h2>
+<ol>
+<li><b>I-add sa home screen.</b> Sa Chrome (Android): menu ⋮ › Add to Home screen. Sa Safari (iPhone): Share › Add to Home Screen. Para parang app ito at hindi na hahanapin ang link.</li>
+<li><b>Piliin ang wika</b> sa itaas ng page.</li>
+<li><b>Ayusin ang listahan ng instrumento</b> sa Hakbang 1. Nakaayos na ayon sa kahalagahan: Lead vocal, BGVs, Piano, Synth / 2nd keys, Acoustic guitar, at ang iba pa. Pindutin ang <b>×</b> sa wala kayong instrumento, at i-type sa <i>hal. Cajon</i> at pindutin <b>+ Idagdag</b> para sa dagdag.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/03-step1-instruments.webp" width="760" height="1890" alt="Hakbang 1 na may listahan ng instrumento at Solo 10 s button bawat isa" loading="lazy"><figcaption>Hakbang 1. Bawat instrumento ay may sariling <b>Solo 10 s</b> button at <b>×</b> para alisin.</figcaption></figure>
+<li><b>Piliin ang pirming lugar ng phone.</b> Isang upuan o stand sa gitna ng hall, mic ng phone nakaharap sa stage, walang nakatakip, hindi hawak. Tandaan ang lugar; <b>dito lagi</b> tuwing Sunday, dahil ikukumpara ng app ang bawat linggo sa parehong lugar.</li>
+<li><b>Pindutin ang Makinig</b> nang isang beses para payagan ang microphone. Lalabas ang “Mic: nakikinig.”</li>
+</ol>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/09-listening-pills.webp" width="760" height="344" alt="Makinig na naka-on, Mic: nakikinig ang nakasulat" loading="lazy"><figcaption>Pagkatapos payagan ang mic: <b>Mic: nakikinig</b>. Isang Makinig lang ang kailangan para sa lahat ng hakbang.</figcaption></figure>
+<p>Walang nire-record. Sinusukat lang ng phone ang lakas at ang kulay ng tunog, at agad na itinatapon ang audio. Nananatili sa phone ang lahat.</p>
+
+<h2 id="story">Subukan muna ang kuwento (5 minuto, walang banda)</h2>
+<p>Bago ang unang soundcheck, pindutin ang <b>Subukan ang kuwento</b>. Susundan mo si Kuya Jun sa dalawang Sunday, at makikita mo ang bawat hakbang na may gawa-gawang numbers. Pinakamabilis na paraan para maintindihan ang buong app.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/08-story-button.webp" width="654" height="90" alt="Ang button na Subukan ang kuwento (walang banda)" loading="lazy"><figcaption>Walang kailangang banda o mic para dito.</figcaption></figure><figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/12-story-box.webp" width="784" height="522" alt="Ang kahon ng kuwento na may Balik at Susunod" loading="lazy"><figcaption>Pindutin ang <b>Susunod</b>; lumilipat ang highlight sa hakbang na pinag-uusapan at napupuno ito ng halimbawa.</figcaption></figure>
+<p>Pagkatapos ng kuwento, pindutin ang <b>Isara</b>. Babalik ang lahat sa dati; walang naiiwang demo data.</p>
+
+<h2 id="soundcheck">Unang Sunday · Hakbang 1: Soundcheck, isa-isa</h2>
+<p>Dumating nang 45 minuto bago ang service. Habang nagse-set up ang banda, gawin ang <b>gain</b> ng bawat channel (tingnan ang table sa itaas) at i-on ang <b>low cut</b> sa lahat maliban sa kick at bass. Pagkatapos, ang Tunog:</p>
+<ol>
+<li>Phone sa pirming lugar, <b>Makinig</b> naka-on.</li>
+<li>Sa mixer, i-<b>solo</b> ang lead vocal (o i-mute ang lahat maliban dito). Pakantahin ang singer sa normal na lakas.</li>
+<li>Pindutin ang <b>Solo 10 s</b> sa tabi ng <i>Lead vocal</i>. Magbibilang ang button mula 10 pababa; hayaang kumanta hanggang matapos.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/10-solo-countdown.webp" width="604" height="128" alt="Solo button na nagbibilang pababa" loading="lazy"><figcaption>Habang nagbibilang, patuloy ang pagtugtog. Huwag galawin ang phone.</figcaption></figure>
+<li>Ulitin para sa BGVs, Piano, Synth, Acoustic guitar, at ang iba pa. Mga 10 minuto para sa buong banda.</li>
+</ol>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/11-solo-checked.webp" width="604" height="212" alt="Instrumento na na-check, wala pang reference" loading="lazy"><figcaption>Sa unang Sunday, “Na-check” lang ang makikita: wala pang pagkukumparahan. Normal ito. Magbabago ito pagkatapos mong i-remember ang Sunday.</figcaption></figure>
+<p><b>Ano ang ginagawa nito?</b> Naitatala ng app kung gaano kalakas ang bawat instrumento at ang “kulay” ng tunog nito (solo fingerprint). Sa unang Sunday, pagtatala lang ito. Mula sa ikalawang Sunday, ito ang magsasabi kung sino ang sobra.</p>
+
+<h2 id="band">Unang Sunday · Hakbang 2: Buong banda</h2>
+<p>Patugtugin ang lahat nang sabay sa isang kanta na alam nila. Pagkatapos ng mga 5 segundo, lalabas sa Hakbang 2 ang sagot sa isa o dalawang pangungusap. Narito ang bawat posibleng sagot at ang gagawin sa mixer:</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/13-step2-muddy.webp" width="760" height="1144" alt="Hakbang 2 na nagsasabing Malabo o makapal ang tunog at Hindi maintindihan ang singer" loading="lazy"><figcaption>Halimbawa mula sa kuwento: dalawang problema, bawat isa may gagawin. Sa maliit na letra ang teknikal na dahilan.</figcaption></figure>
+<table>
+<tr><th>Sagot ng app</th><th>Ano ang nangyayari</th><th>Gawin sa mixer</th></tr>
+<tr><td><b>Malabo o makapal ang tunog</b> <i>(mud, 150–400 Hz)</i></td><td>Nagsisiksikan ang piano, acoustic, BGVs at bass sa iisang rehiyon.</td><td>Tiyaking naka-on ang low cut. Sa mga channel na pinangalanan ng app, bawasan ang <b>Low-Mid</b> (o Mid na nakatakda sa 250 Hz) ng 2–4 dB.</td></tr>
+<tr><td><b>Hindi maintindihan ang singer</b> <i>(presence 1.5–5 kHz)</i></td><td>May instrumento sa parehong rehiyon ng boses, karaniwang piano o electric.</td><td>Bawasan ang <b>High-Mid</b> (2–4 kHz) sa piano at guitars ng 2–3 dB. Tapos itaas ang fader ng lead vocal hanggang malinaw ang bawat salita sa likod ng hall.</td></tr>
+<tr><td><b>Matalim o nakakapagod sa tenga</b> <i>(harsh)</i></td><td>Sobra ang 3 kHz, karaniwang cymbals, electric, o masyadong malapit na vocal mic.</td><td>Bawasan ang High-Mid sa mga channel na pinangalanan; ilayo nang kaunti ang mic sa bibig.</td></tr>
+<tr><td><b>Sobra ang dagundong</b> <i>(sub)</i></td><td>May bass na pumapasok sa mga channel na hindi dapat.</td><td>I-on ang low cut sa lahat maliban sa kick at bass. Hinaan nang kaunti ang subwoofer kung meron.</td></tr>
+<tr><td><b>Manipis, walang katawan</b> <i>(kulang ang low)</i></td><td>Mahina ang bass at kick.</td><td>Itaas nang kaunti ang fader ng bass at kick.</td></tr>
+<tr><td><b>Mapurol o parang natatakpan</b> <i>(kulang ang air)</i></td><td>Kulang ang itaas na frequencies.</td><td>Dagdagan nang kaunti ang <b>High</b> sa lead vocal at overheads.</td></tr>
+<tr><td><b>Malinaw at balanse</b></td><td>Walang nagsisiksikan.</td><td>Wala. Tenga na ang gamitin para sa lasa.</td></tr>
+</table>
+<p>Gumawa ng isang pagbabago, maghintay ng 5 segundo, tingnan ulit. Huwag baguhin ang tatlong bagay nang sabay. Kapag “Malinaw at balanse” na, lumakad sa gitna at likod ng hall at pakinggan: ang tenga mo ang panghuling salita.</p>
+
+<h2 id="service">Unang Sunday · Hakbang 3: Habang service, ang lakas sa hall</h2>
+<p>Iwan ang phone sa pirming lugar na naka-Makinig; mananatiling bukas ang screen. Habang worship, tingnan ang malaking number sa Hakbang 3 tuwing pagitan ng kanta.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/14-step3-too-loud.webp" width="760" height="894" alt="Hakbang 3 na nagpapakita ng 96 at Sobrang lakas: hinaan ang master" loading="lazy"><figcaption>Pula: hinaan ang <b>master</b> fader, hindi ang mga indibidwal na channel, hanggang maging berde.</figcaption></figure><figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/15-step3-right.webp" width="760" height="828" alt="Hakbang 3 na nagpapakita ng 88 at Tama lang" loading="lazy"><figcaption>Berde: tama. Ang default na target ay 82–92 dBA sa gitna ng congregation.</figcaption></figure>
+<ul>
+<li><b>Berde:</b> tama. Walang gagawin.</li>
+<li><b>Dilaw:</b> bantayan. Kung dilaw nang mahigit isang kanta, ayusin ang master ng 2–3 dB.</li>
+<li><b>Pula:</b> ayusin ngayon. Master pababa (o pataas kung “sobrang hina”).</li>
+</ul>
+<p>Ang tinitingnan ng app ay ang <b>average ng 30 segundo</b>, hindi ang isang segundong peak, kaya normal ang pagbabago ng number habang lumalakas at humihina ang kanta. Ang kulay ang mahalaga. Kung lumabas ang number na may “tantiya,” ibig sabihin hindi pa naka-calibrate ang phone; ayos lang ito sa unang Sunday, dahil ang mahalaga ay ang pagkukumpara sa susunod na linggo (tingnan ang <i>Pag-level-up</i> kung gusto ng tunay na dBA).</p>
+<p>Magtalaga ng <b>isang tao</b> (hindi ang operator) na titingin sa phone at magte-text sa booth kung pula. Nasa likod kasi ang operator at iba ang naririnig doon.</p>
+
+<h2 id="stream">Hakbang 4: Livestream (sa laptop)</h2>
+<p>Ibang mundo ang livestream: ang nasa mixer lang ang naririnig ng viewers; hindi nila naririnig ang drums at ang congregation nang direkta. Kaya ibang meter ang gamit, sa laptop na nagsi-stream.</p>
+<ol>
+<li>Sa laptop, buksan ang <a href="/sound/stream/">stream meter</a> (nasa Hakbang 4 ang link).</li>
+<li>Sa input list, piliin ang USB mixer o interface na ginagamit din ng OBS. Pindutin ang <b>Start meter</b>.</li>
+<li>Sa <i>Target at settings</i>, piliin ang YouTube o Facebook.</li>
+<li>Bantayan ang isang number: berde kung tama. Pagkatapos ng service, tingnan ang <i>buong service (integrated)</i>: kung mas mababa sa target, lakasan ang stream bus sa susunod; kung mas mataas, hinaan.</li>
+</ol>
+<figure class="shot wide"><img src="/guides/tunog-complete-guide/img/tl/41-stream-running.webp" width="888" height="1560" alt="Stream meter na tumatakbo na may malaking number, buong service at true peak" loading="lazy"><figcaption>Ang stream meter sa laptop. Ang malaking number ang volume ngayon; ang <i>buong service</i> ang tinitingnan ng YouTube at Facebook.</figcaption></figure>
+<p>Kung wala pang hiwalay na stream mix sa mixer ninyo, basahin muna ang <a href="/guides/livestream-loudness-lufs/">gabay sa livestream</a>; doon nakasulat kung paano ito i-set up sa karamihan ng mixer.</p>
+
+<h2 id="remember">Unang Sunday · I-remember ang Sunday na ito</h2>
+<p>Ito ang pinakamahalagang button sa buong app. Kapag sang-ayon ang pastor, ang banda at ang congregation na <b>tama ang tunog</b> (malinaw, tamang lakas), habang tumutugtog ang buong banda at kumakanta ang mga tao, pindutin ang <b>★ I-remember ang Sunday na ito</b>. Dalawampung segundo.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/07-remember-card.webp" width="760" height="694" alt="Ang card na I-remember ang Sunday na ito" loading="lazy"><figcaption>Pindutin habang tumutugtog ang buong banda at kumakanta ang congregation.</figcaption></figure><figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/20-remember-done.webp" width="760" height="866" alt="Pagkatapos i-remember: Na-remember ang petsa" loading="lazy"><figcaption>Na-save: ang lakas sa hall, ang balanse ng banda, at ang bawat solo. Mula ngayon, lahat ay ikukumpara dito.</figcaption></figure>
+<p>Kung hindi pa perpekto sa unang Sunday, ayos lang: i-remember pa rin, at i-remember ulit sa Sunday na mas maganda. Ang pinakabagong “remember” ang gamit. Kapag may malaking pagbabago (bagong speakers, ibang hall, ibang lugar ng phone), mag-remember ulit.</p>
+
+<h2 id="next">Ikalawang Sunday at pasulong: ang 5-minutong routine</h2>
+<p>Dito nagbabago ang lahat. Pareho pa ring apat na hakbang, pero may sagot na ang bawat isa.</p>
+<ol>
+<li><b>Soundcheck, isa-isa.</b> Solo ang bawat instrumento. Ngayon may sagot na: “Tama lang,” “Medyo malakas: hinaan ng mga 3,” o “Sobrang lakas: hinaan ng mga 4.” Ang number ay dB sa fader ng channel na iyon. Galawin ang fader, i-solo ulit kung gusto mong makita na berde na.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/17-step1-sunday2.webp" width="760" height="2226" alt="Hakbang 1 sa ikalawang Sunday na may Tama lang, Sobrang lakas at Medyo mahina" loading="lazy"><figcaption>Ikalawang Sunday: may sagot na ang bawat instrumento. Walang away; kinukumpara lang sa Sunday na maganda.</figcaption></figure>
+<li><b>Buong banda.</b> Ang sagot ngayon ay “Pareho sa na-remember na Sunday” o “Mas malakas ang bass kaysa sa na-remember na Sunday.” Ayusin ang pinangalanan.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/18-step2-same.webp" width="760" height="666" alt="Hakbang 2 na nagsasabing Pareho sa na-remember na Sunday" loading="lazy"><figcaption>Ang layunin tuwing Sunday.</figcaption></figure>
+<li><b>Service.</b> Ang hall number ay “+2.4 dB vs na-remember na Sunday” (o tunay na dBA kung naka-calibrate). Berde sa loob ng 3 dB.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/22-step3-vs-remembered.webp" width="760" height="734" alt="Hakbang 3 na nagpapakita ng pagkakaiba sa na-remember na Sunday" loading="lazy"><figcaption>Kapag may na-remember na Sunday at hindi naka-calibrate, pagkakaiba ang ipinapakita: 0.0 ang perpekto.</figcaption></figure>
+<li><b>Livestream.</b> Pareho ng target tuwing linggo.</li>
+</ol>
+<p>Kapag nakasanayan na, mga limang minuto ang buong soundcheck sa halip na apatnapu, at pareho ang tunog kahit sino ang nasa booth o kahit ibang pianista ang tumugtog.</p>
+
+<h2 id="levelup">Pag-level-up (kapag handa na)</h2>
+<p>Lahat ng ito ay nasa <b>Setup at iba pa</b> sa ibaba ng Sunday screen at sa tab row sa itaas.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/23-subnav.webp" width="760" height="146" alt="Tab row ng Tunog: Sunday, Hall meter at calibration, Livestream, Mix, Speakers, Mixer mode" loading="lazy"><figcaption>Ang tab row. Ang Sunday ang gamit tuwing linggo; ang iba ay para sa setup at pag-aaral.</figcaption></figure>
+<h3>Tunay na dBA gamit ang SPL meter</h3>
+<p>Kapag may murang SPL meter na (₱500–1,500 online), buksan ang <a href="/sound/meter/">Hall meter at calibration</a> at sundan ang <b>1 · SPL meter</b>: pink noise sa PA, phone at meter magkatabi, Capture 5 s, i-type ang nabasa, i-save. Mula noon, tunay na dBA na ang number sa Hakbang 3, at masasabi mong “88 dBA kami” sa board o sa kahit sinong nagrereklamo. Kumpletong hakbang sa <a href="/guides/calibrate-phone-sound-meter/">gabay sa calibration</a>.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/tl/32-calibration-enter-reading.webp" width="684" height="1682" alt="Calibration screen na may Capture 5 s at box para sa nabasa sa SPL meter" loading="lazy"><figcaption>Calibration sa SPL meter: Capture 5 s, i-type ang nabasa sa meter, I-save ang point.</figcaption></figure>
+<h3>Sapat ba ang speakers?</h3>
+<p>Kung lagi kang nasa pula para lang marinig sa likod, o malakas sa unahan at mahina sa likod, i-type ang sukat ng hall at specs ng speakers sa <a href="/sound/speakers/">speaker calculator</a>. Sasabihin nito kung kulang ang power, kulang ang aim, o ang monitors sa stage ang problema. Basahin din ang <a href="/guides/church-speakers-enough/">gabay sa speakers</a>.</p>
+<figure class="shot wide"><img src="/guides/tunog-complete-guide/img/tl/60-speakers-verdict.webp" width="810" height="1006" alt="Verdict ng speaker calculator na may numbers sa unahan at likod" loading="lazy"><figcaption>Isang verdict at ang numbers sa likod nito.</figcaption></figure>
+<h3>Mas detalyadong mix</h3>
+<p>Ang <a href="/sound/mix/">Mix (detalyado)</a> ay nagpapakita ng anim na bars, may EQ cheat sheet bawat instrumento at soundcheck checklist. Para sa gustong matuto ng mas malalim. Basahin ang <a href="/guides/worship-mix-vocals-instruments/">gabay sa mixing</a>.</p>
+<h3>Mixer Mode (Allen &amp; Heath CQ at mixers na may USB)</h3>
+<p>Kung digital mixer na may USB multitrack ang inyo, kayang basahin ng Tunog ang tunay na level ng bawat channel diretso mula sa mixer, at sa Allen &amp; Heath CQ, pati ang posisyon ng bawat fader. Kailangan ng maliit na helper program sa laptop. Tingnan ang <a href="/guides/mixer-mode-allen-heath-cq/">gabay sa Mixer Mode</a>.</p>
+
+<h2 id="checklist">Ang Sunday checklist (i-print at idikit sa booth)</h2>
+<div class="box">
+<b class="h">Bago ang service (45 min)</b>
+<ul class="chk">
+<li>Phone sa pirming lugar, Makinig naka-on</li>
+<li>Gain ng bawat channel: dilaw, hindi pula. Low cut naka-on sa lahat maliban kick at bass</li>
+<li>Hakbang 1: Solo 10 s bawat instrumento; ayusin ang pula at dilaw sa fader</li>
+<li>Hakbang 2: buong banda, isang kanta; sundin ang sagot hanggang “Malinaw at balanse” o “Pareho”</li>
+<li>Lakad sa gitna at likod ng hall; pakinggan ang singer</li>
+<li>Laptop: stream meter naka-Start, platform napili</li>
+</ul>
+<b class="h">Habang service</b>
+<ul class="chk">
+<li>Hakbang 3 berde; kapag pula, master ang galawin</li>
+<li>Stream meter berde</li>
+</ul>
+<b class="h">Pagkatapos</b>
+<ul class="chk">
+<li>Kung tama ang tunog ngayon at mas maganda kaysa dati: ★ I-remember ang Sunday na ito</li>
+<li>Stream: tingnan ang buong service (integrated); itala kung lakasan o hinaan sa susunod</li>
+</ul>
+</div>
+<div class="cta"><p>Handa na. Buksan ang Sunday screen at subukan muna ang kuwento.</p><a class="btn" href="/sound/">Buksan ang Tunog ›</a></div>
+<h2 id="faq">Mga madalas itanong</h2><h3>Kailangan ba ng SPL meter para magsimula?</h3><p>Hindi. Gumagana ang buong routine sa pagkukumpara sa na-remember na Sunday. Ang SPL meter ay optional na upgrade para maging tunay na dBA ang number sa hall.</p><h3>Paano kung ibang phone ang gamit sa susunod na Sunday?</h3><p>Nasa phone ang na-remember na Sunday, kaya gamitin ang parehong phone sa parehong lugar. Kung kailangang lumipat, i-remember ulit sa bagong phone sa isang Sunday na maganda.</p><h3>Bakit iba ang naririnig ko sa booth kaysa sa sinasabi ng app?</h3><p>Dahil nasa gitna ng congregation ang phone at nasa likod o gilid ka. Ang naririnig ng mga tao ang mahalaga. Lumakad sa gitna ng hall tuwing soundcheck para makumpirma.</p><h3>Ano ang gagawin kapag may feedback (sipol)?</h3><p>Ibaba agad ang master, tapos hanapin ang channel: karaniwang vocal mic na nakaharap sa monitor o speaker. Bawasan ang High-Mid ng channel na iyon ng 3 dB at ilayo ang mic sa speaker. Ang Tunog ay hindi feedback detector; tenga at mabilis na kamay ang kailangan dito.</p><h3>Pwede bang dalawang phone, isa sa hall at isa sa booth?</h3><p>Pwede, pero magkaiba ang lugar kaya magkaiba ang numbers. Ang phone sa hall ang tunay na sukat. Ang phone sa booth ay para lang makita ng operator ang number; i-remember lang ang Sunday sa parehong phone na nasa hall.</p>
+
+</article>
+</main>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb">May mali o suggestion? <a href="https://dunong.org/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fguides%2Ftunog-complete-guide%2F">Sabihin sa amin ›</a></p></div></nav><!-- /dunong-family -->
+</body>
+</html>

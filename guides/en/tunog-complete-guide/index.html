@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Made by Dunong (https://dunong.org). Free to use and share. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tunog: The Complete Guide for a New Church Sound Operator (step by step, with screenshots)</title>
+<meta name="description" content="A start-to-finish guide for the worship team member who just took over the sound booth with only basic mixing knowledge: what gain, fader, low cut and EQ are; how to use Tunog every Sunday (soundcheck, mix check, hall loudness, livestream); and how to make the sound consistent week after week. With screenshots of every button.">
+<link rel="canonical" href="https://agapay.dunong.org/guides/en/tunog-complete-guide/"><link rel="alternate" hreflang="fil" href="https://agapay.dunong.org/guides/tunog-complete-guide/"><link rel="alternate" hreflang="en" href="https://agapay.dunong.org/guides/en/tunog-complete-guide/"><link rel="alternate" hreflang="x-default" href="https://agapay.dunong.org/guides/tunog-complete-guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Tunog: the complete guide for a new church sound operator"><meta property="og:description" content="A start-to-finish guide for the worship team member who just took over the sound booth with only basic mixing knowledge: what gain, fader, low cut and EQ are; how to use Tunog every Sunday (soundcheck, mix check, hall loudness, livestream); and how to make the sound consistent week after week. With screenshots of every button."><meta property="og:url" content="https://agapay.dunong.org/guides/en/tunog-complete-guide/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Tunog: the complete guide for a new church sound operator", "description": "A start-to-finish guide for the worship team member who just took over the sound booth with only basic mixing knowledge: what gain, fader, low cut and EQ are; how to use Tunog every Sunday (soundcheck, mix check, hall loudness, livestream); and how to make the sound consistent week after week. With screenshots of every button.", "url": "https://agapay.dunong.org/guides/en/tunog-complete-guide/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}, "publisher": {"@type": "Organization", "name": "Dunong Agapay", "url": "https://agapay.dunong.org"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do we need an SPL meter to start?", "acceptedAnswer": {"@type": "Answer", "text": "No. The whole routine works by comparing with the remembered Sunday. The SPL meter is an optional upgrade that makes the hall number real dBA."}}, {"@type": "Question", "name": "What if a different phone is used next Sunday?", "acceptedAnswer": {"@type": "Answer", "text": "The remembered Sunday lives on the phone, so use the same phone in the same spot. If you must switch, remember again on the new phone on a Sunday that sounds good."}}, {"@type": "Question", "name": "Why does the booth sound different from what the app says?", "acceptedAnswer": {"@type": "Answer", "text": "Because the phone is in the middle of the congregation and you are at the back or the side. What the people hear is what matters. Walk to the middle of the hall at every soundcheck to confirm."}}, {"@type": "Question", "name": "What do I do when there is feedback (squeal)?", "acceptedAnswer": {"@type": "Answer", "text": "Master down at once, then find the channel: usually a vocal mic pointed at a monitor or speaker. Cut that channel's High-Mid by 3 dB and move the mic away from the speaker. Tunog is not a feedback detector; this one needs ears and a quick hand."}}, {"@type": "Question", "name": "Can we use two phones, one in the hall and one in the booth?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but they are in different places, so the numbers differ. The hall phone is the real measurement. The booth phone is only so the operator can see a number; remember the Sunday only on the phone that is in the hall."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap"></noscript>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--mat:light-dark(#e3c786,#4a3b17);--acd:light-dark(#8a6516,#ecd59f);--red:light-dark(#a3202c,#f08a8f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acd)}
+.hero{background:var(--mat);padding:20px max(5vw,16px) clamp(36px,5vw,64px);position:relative}
+.hero .nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:clamp(20px,4vw,40px)}
+.hero .nav a{color:#2b2414;font-weight:600;text-decoration:none}.hero .nav a.made{font-weight:400;font-size:13px;opacity:.75}
+.hero small{font-weight:600;font-size:15px;color:#2b2414;opacity:.8}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;margin:6px 0 12px;font-weight:700;color:#2b2414;text-wrap:balance;max-width:20em}
+.hero p{margin:0;max-width:38em;color:#2b2414;font-size:18px}
+@media(prefers-color-scheme:dark){.hero .nav a,.hero small,.hero h1,.hero p{color:#f4eee0}}
+:root[data-theme=dark] .hero *{color:#f4eee0}
+main{padding:clamp(28px,4vw,48px) max(5vw,16px) 56px}
+.art{max-width:740px;margin:0 auto}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;margin:0 0 28px}
+.toc b{width:100%}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:40px 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 4px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:1.3em}li{margin:4px 0}
+.note{color:var(--soft);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:34px 0;padding:20px 22px;border-radius:16px;background:var(--mat);color:#2b2414}
+.cta p{margin:0;flex:1 1 260px;color:#2b2414;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#2b2414;color:#fbf3dc;font-weight:600;text-decoration:none}
+.chk{list-style:none;padding:0}.chk li{position:relative;padding-left:34px;margin:8px 0}.chk li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border:2px solid var(--acd);border-radius:5px}
+.ex{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin:12px 0}
+.ex .lb{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.ex p{margin:0 0 4px;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.5}
+.vs{border-left:4px solid var(--mat);padding:4px 0 4px 14px;margin:12px 0;font-style:italic}
+.vs cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:2px}
+.go{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;max-width:1000px;margin:0 auto}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit}
+.card h2{font-size:22px;margin:0 0 6px}.card p{margin:0;color:var(--soft);font-size:16px}.card span{display:inline-block;margin-top:12px;font-weight:600;color:var(--acd)}
+footer.lfoot a{color:var(--acd)}
+@media print{.hero .nav,.cta,.dfam,.lfoot{display:none!important}}
+.hero .lsw{font-size:14px;color:#2b2414}.hero .lsw b{font-weight:700}.hero .lsw a{font-weight:600}@media(prefers-color-scheme:dark){.hero .lsw{color:#f4eee0}}
+</style>
+<!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('agapay-lang',a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}})</script><!--/lan-->
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
+<header class="hero">
+ <div class="nav"><a href="/guides/">‹ Guides</a><span class="lsw"><a href="/guides/tunog-complete-guide/" hreflang="fil" lang="fil">Tagalog</a> · <b>English</b> · <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></span></div>
+ <small>Guide · Tunog: sound for the worship team</small>
+ <h1>Tunog: the complete guide for a new sound operator</h1>
+ <p>For the brother or sister who just took over the sound booth with only basic mixing knowledge. After this, you can make the worship team clear, at the right loudness, and the same every Sunday, with one phone.</p>
+</header>
+<main>
+<article class="art">
+
+<nav class="toc" aria-label="Contents"><b>Contents</b><a href="#intro">Before you start</a><a href="#basics">Five things on the mixer</a><a href="#setup">Day 1: setup</a><a href="#story">Try the story</a><a href="#soundcheck">First Sunday: soundcheck</a><a href="#band">Whole band</a><a href="#service">During the service</a><a href="#stream">Livestream</a><a href="#remember">Remember</a><a href="#next">Second Sunday and onward</a><a href="#levelup">Levelling up</a><a href="#checklist">Sunday checklist</a><a href="#faq">FAQ</a></nav>
+<style>.shot{margin:14px 0 22px;max-width:420px}.shot.wide{max-width:640px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -14px rgba(58,46,18,.45)}.shot figcaption{font-size:14px;color:var(--soft);margin-top:6px}.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 18px;margin:14px 0}.box b.h{display:block;margin-bottom:4px}table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--soft)}</style>
+<h2 id="intro">Before you start</h2>
+<p>Here is the usual story in a small church: a new person in the sound booth, a mixer full of knobs, and the only guidance is “turn it down,” “turn it up,” and “we can't hear the singer.” Every Sunday sounds different, and someone is always unhappy.</p>
+<p><b>Tunog</b> is a free tool that gives <b>numbers and plain answers</b> instead of guesses. One phone is all it needs. It does not mix for you; it tells you where to look: which instrument is too loud, where the sound is crowded, whether the hall is at the right loudness, and whether today matches the Sunday that sounded good.</p>
+<div class="box"><b class="h">What you need</b>
+<ul>
+<li><b>One phone</b> (Android or iPhone) with Chrome or Safari. Nothing to install, no account.</li>
+<li><b>A seat or phone stand in the middle of the hall</b>, where the congregation sits. The phone always goes there.</li>
+<li>Optional: a laptop for the livestream, and a cheap SPL meter (₱500–1,500) if you want real dBA. Not needed to start.</li>
+</ul></div>
+<p>Open <a href="/sound/">agapay.dunong.org/sound/</a>. This is the <b>Sunday screen</b>: four steps and one “Remember” button. Everything you do on a Sunday is here.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/01-sunday-header.webp" width="824" height="852" alt="Header of the Tunog Sunday screen with the Tagalog and English toggle" loading="lazy"><figcaption>The Sunday screen. Press <b>Tagalog</b> or <b>English</b> at the top; your choice sticks on every page.</figcaption></figure>
+
+<h2 id="basics">Five things on the mixer you need to understand</h2>
+<p>You don't need to be an engineer. This guide uses only five concepts, so here they are in plain words:</p>
+<table>
+<tr><th>Word</th><th>What it is</th><th>The simple rule</th></tr>
+<tr><td><b>Gain</b> (or Trim, Preamp)</td><td>The knob at the top of each channel. Sets how strong the signal from the mic or instrument comes in.</td><td>Have the instrument play loud; raise the gain until the channel meter reaches yellow, never red. Once at soundcheck, then leave it alone.</td></tr>
+<tr><td><b>Fader</b></td><td>The slider (or level knob) at the bottom of each channel. Sets how loud the channel is in the mix.</td><td>This is what you move during the service. “Turn down about 4” in Tunog means 4 dB on this fader.</td></tr>
+<tr><td><b>Low cut</b> (or HPF, High-pass)</td><td>A button per channel that removes bass from that channel.</td><td>On for <b>everything</b> except kick and bass. The single biggest fix for muddy, thick sound.</td></tr>
+<tr><td><b>EQ</b></td><td>Knobs (Low, Mid, High) that boost or cut part of a channel's sound.</td><td>Cut before you boost. A small cut (2–4 dB) in the right place is right more often.</td></tr>
+<tr><td><b>Master</b></td><td>The main fader for the whole hall.</td><td>This is what you move when <i>Hall loudness</i> in Tunog is red or yellow, not the individual faders.</td></tr>
+</table>
+<p>One principle behind everything: <b>the lead vocal is the clearest thing in the room.</b> Every instrument gets its own space and must not cover the singer.</p>
+
+<h2 id="setup">Day 1: setup (10 minutes, once)</h2>
+<ol>
+<li><b>Add to the home screen.</b> Chrome (Android): menu ⋮ › Add to Home screen. Safari (iPhone): Share › Add to Home Screen. It then behaves like an app and nobody hunts for the link.</li>
+<li><b>Pick the language</b> at the top of the page.</li>
+<li><b>Adjust the instrument list</b> in Step 1. It is ordered by importance: Lead vocal, BGVs, Piano, Synth / 2nd keys, Acoustic guitar, then the rest. Press <b>×</b> on instruments you don't have, and type into <i>e.g. Cajon</i> and press <b>+ Add</b> for extras.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/03-step1-instruments.webp" width="760" height="1878" alt="Step 1 with the instrument list and a Solo 10 s button for each" loading="lazy"><figcaption>Step 1. Each instrument has its own <b>Solo 10 s</b> button and an <b>×</b> to remove it.</figcaption></figure>
+<li><b>Choose the phone's fixed spot.</b> A seat or stand in the middle of the hall, the phone's mic facing the stage, nothing covering it, not held. Remember the spot; <b>always there</b> every Sunday, because the app compares each week in the same place.</li>
+<li><b>Press Listen</b> once to allow the microphone. “Mic: listening” appears.</li>
+</ol>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/09-listening-pills.webp" width="760" height="344" alt="Listen turned on, showing Mic: listening" loading="lazy"><figcaption>After allowing the mic: <b>Mic: listening</b>. One Listen is all that is needed for every step.</figcaption></figure>
+<p>Nothing is recorded. The phone only measures loudness and the colour of the sound, and discards the audio at once. Everything stays on the phone.</p>
+
+<h2 id="story">Try the story first (5 minutes, no band)</h2>
+<p>Before the first soundcheck, press <b>Try the story</b>. You follow Kuya Jun through two Sundays and see every step with made-up numbers. It is the fastest way to understand the whole app.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/08-story-button.webp" width="552" height="90" alt="The Try the story (no band needed) button" loading="lazy"><figcaption>No band or mic needed for this.</figcaption></figure><figure class="shot"><img src="/guides/tunog-complete-guide/img/en/12-story-box.webp" width="784" height="522" alt="The story box with Back and Next" loading="lazy"><figcaption>Press <b>Next</b>; the highlight moves to the step being discussed and fills it with an example.</figcaption></figure>
+<p>After the story, press <b>Close</b>. Everything returns to how it was; no demo data is left behind.</p>
+
+<h2 id="soundcheck">First Sunday · Step 1: Soundcheck, one at a time</h2>
+<p>Arrive 45 minutes before the service. While the band sets up, set each channel's <b>gain</b> (see the table above) and switch the <b>low cut</b> on for everything except kick and bass. Then Tunog:</p>
+<ol>
+<li>Phone in its fixed spot, <b>Listen</b> on.</li>
+<li>On the mixer, <b>solo</b> the lead vocal (or mute everything else). Have the singer sing at normal level.</li>
+<li>Press <b>Solo 10 s</b> next to <i>Lead vocal</i>. The button counts down from 10; keep singing until it finishes.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/10-solo-countdown.webp" width="604" height="128" alt="Solo button counting down" loading="lazy"><figcaption>While it counts, keep playing. Don't touch the phone.</figcaption></figure>
+<li>Repeat for BGVs, Piano, Synth, Acoustic guitar and the rest. About 10 minutes for the whole band.</li>
+</ol>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/11-solo-checked.webp" width="604" height="212" alt="An instrument that is checked, with no reference yet" loading="lazy"><figcaption>On the first Sunday you only see “Checked”: there is nothing to compare with yet. That is normal. It changes once you remember the Sunday.</figcaption></figure>
+<p><b>What is it doing?</b> The app records how loud each instrument is and the “colour” of its sound (a solo fingerprint). On the first Sunday this is only a record. From the second Sunday on, it is what tells you who is too loud.</p>
+
+<h2 id="band">First Sunday · Step 2: Whole band</h2>
+<p>Have everyone play one song they know. After about 5 seconds, Step 2 shows the answer in one or two sentences. Here is every possible answer and what to do on the mixer:</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/13-step2-muddy.webp" width="760" height="1026" alt="Step 2 saying Sounds muddy or thick and The singer is hard to understand" loading="lazy"><figcaption>Example from the story: two problems, each with something to do. The technical reason is in small print.</figcaption></figure>
+<table>
+<tr><th>The app says</th><th>What is happening</th><th>Do on the mixer</th></tr>
+<tr><td><b>Sounds muddy or thick</b> <i>(mud, 150–400 Hz)</i></td><td>Piano, acoustic, BGVs and bass are piling up in one region.</td><td>Make sure the low cut is on. On the channels the app names, cut the <b>Low-Mid</b> (or a Mid set to 250 Hz) by 2–4 dB.</td></tr>
+<tr><td><b>The singer is hard to understand</b> <i>(presence 1.5–5 kHz)</i></td><td>An instrument sits in the same region as the voice, usually piano or electric.</td><td>Cut the <b>High-Mid</b> (2–4 kHz) on piano and guitars by 2–3 dB. Then raise the lead vocal fader until every word is clear at the back of the hall.</td></tr>
+<tr><td><b>Sharp or tiring to the ears</b> <i>(harsh)</i></td><td>Too much 3 kHz, usually cymbals, electric, or a vocal mic held too close.</td><td>Cut the High-Mid on the named channels; move the mic a little further from the mouth.</td></tr>
+<tr><td><b>Too much rumble</b> <i>(sub)</i></td><td>Bass is coming through channels that should not carry it.</td><td>Low cut on everything except kick and bass. Lower the subwoofer a little if there is one.</td></tr>
+<tr><td><b>Sounds thin, no body</b> <i>(low band weak)</i></td><td>Bass and kick are weak.</td><td>Raise the bass and kick faders a little.</td></tr>
+<tr><td><b>Sounds dull or covered</b> <i>(air weak)</i></td><td>The top frequencies are missing.</td><td>Add a little <b>High</b> on the lead vocal and overheads.</td></tr>
+<tr><td><b>Clear and balanced</b></td><td>Nothing is crowding anything.</td><td>Nothing. Use your ears for taste.</td></tr>
+</table>
+<p>Make one change, wait 5 seconds, look again. Don't change three things at once. When it says “Clear and balanced,” walk to the middle and the back of the hall and listen: your ears have the last word.</p>
+
+<h2 id="service">First Sunday · Step 3: During the service, the hall loudness</h2>
+<p>Leave the phone in its spot with Listen on; the screen stays awake. During worship, glance at the big number in Step 3 between songs.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/14-step3-too-loud.webp" width="760" height="806" alt="Step 3 showing 96 and Too loud: turn the master down" loading="lazy"><figcaption>Red: bring the <b>master</b> fader down, not the individual channels, until it is green.</figcaption></figure><figure class="shot"><img src="/guides/tunog-complete-guide/img/en/15-step3-right.webp" width="760" height="740" alt="Step 3 showing 88 and Just right" loading="lazy"><figcaption>Green: right. The default target is 82–92 dBA in the middle of the congregation.</figcaption></figure>
+<ul>
+<li><b>Green:</b> right. Do nothing.</li>
+<li><b>Yellow:</b> watch it. If it stays yellow for more than a song, adjust the master by 2–3 dB.</li>
+<li><b>Red:</b> fix it now. Master down (or up if “too soft”).</li>
+</ul>
+<p>The app watches the <b>30-second average</b>, not a one-second peak, so the number moving as the song rises and falls is normal. The colour is what matters. If the number says “estimate,” the phone is not calibrated yet; that is fine on the first Sunday, because what matters is the comparison next week (see <i>Levelling up</i> if you want real dBA).</p>
+<p>Assign <b>one person</b> (not the operator) to glance at the phone and text the booth when it is red. The operator is at the back, and the back sounds different.</p>
+
+<h2 id="stream">Step 4: Livestream (on the laptop)</h2>
+<p>The livestream is a different world: viewers hear only what is in the mixer; they don't hear the drums and the congregation directly. So it uses a different meter, on the laptop that streams.</p>
+<ol>
+<li>On the laptop, open the <a href="/sound/stream/">stream meter</a> (the link is in Step 4).</li>
+<li>In the input list, pick the USB mixer or interface that OBS also uses. Press <b>Start meter</b>.</li>
+<li>Under <i>Target and settings</i>, choose YouTube or Facebook.</li>
+<li>Watch one number: green is right. After the service, look at <i>whole service (integrated)</i>: below the target, raise the stream bus next time; above it, lower it.</li>
+</ol>
+<figure class="shot wide"><img src="/guides/tunog-complete-guide/img/en/41-stream-running.webp" width="888" height="1560" alt="Stream meter running with the big number, whole service and true peak" loading="lazy"><figcaption>The stream meter on the laptop. The big number is the volume now; <i>whole service</i> is what YouTube and Facebook look at.</figcaption></figure>
+<p>If your mixer has no separate stream mix yet, read the <a href="/guides/en/livestream-loudness-lufs/">livestream guide</a> first; it explains how to set one up on most mixers.</p>
+
+<h2 id="remember">First Sunday · Remember this Sunday</h2>
+<p>This is the most important button in the app. When the pastor, the band and the congregation agree that <b>it sounds right</b> (clear, right loudness), press <b>★ Remember this Sunday</b> while the whole band plays and people sing. Twenty seconds.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/07-remember-card.webp" width="760" height="586" alt="The Remember this Sunday card" loading="lazy"><figcaption>Press while the whole band plays and the congregation sings.</figcaption></figure><figure class="shot"><img src="/guides/tunog-complete-guide/img/en/20-remember-done.webp" width="760" height="776" alt="After remembering: Remembered with the date" loading="lazy"><figcaption>Saved: the hall level, the band balance and every solo. From now on everything is compared with this.</figcaption></figure>
+<p>If the first Sunday is not perfect, that is fine: remember it anyway, and remember again on a better Sunday. The latest “remember” is the one used. After a big change (new speakers, a different hall, a different phone spot), remember again.</p>
+
+<h2 id="next">Second Sunday and onward: the 5-minute routine</h2>
+<p>This is where everything changes. The same four steps, but now each one has an answer.</p>
+<ol>
+<li><b>Soundcheck, one at a time.</b> Solo each instrument. Now there is an answer: “Just right,” “A bit loud: turn down about 3,” or “Too loud: turn down about 4.” The number is dB on that channel's fader. Move the fader, solo again if you want to see it turn green.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/17-step1-sunday2.webp" width="760" height="2130" alt="Step 1 on the second Sunday with Just right, Too loud and A bit soft" loading="lazy"><figcaption>Second Sunday: every instrument has an answer. No arguing; it just compares with the good Sunday.</figcaption></figure>
+<li><b>Whole band.</b> The answer is now “Same as the remembered Sunday” or “Bass (low) is stronger than the remembered Sunday.” Fix what it names.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/18-step2-same.webp" width="760" height="588" alt="Step 2 saying Same as the remembered Sunday" loading="lazy"><figcaption>The goal every Sunday.</figcaption></figure>
+<li><b>Service.</b> The hall number reads “+2.4 dB vs remembered Sunday” (or real dBA if calibrated). Green within 3 dB.</li>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/22-step3-vs-remembered.webp" width="760" height="740" alt="Step 3 showing the difference from the remembered Sunday" loading="lazy"><figcaption>With a remembered Sunday and no calibration, it shows the difference: 0.0 is perfect.</figcaption></figure>
+<li><b>Livestream.</b> Same target every week.</li>
+</ol>
+<p>Once it is routine, the whole soundcheck takes about five minutes instead of forty, and the sound is the same whoever is in the booth or whichever pianist plays.</p>
+
+<h2 id="levelup">Levelling up (when you are ready)</h2>
+<p>All of this lives under <b>Setup and more</b> at the bottom of the Sunday screen and in the tab row at the top.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/23-subnav.webp" width="760" height="224" alt="Tunog tab row: Sunday, Hall meter and calibration, Livestream, Mix, Speakers, Mixer mode" loading="lazy"><figcaption>The tab row. Sunday is for every week; the rest is for setup and learning.</figcaption></figure>
+<h3>Real dBA with an SPL meter</h3>
+<p>Once you have a cheap SPL meter (₱500–1,500 online), open <a href="/sound/meter/">Hall meter and calibration</a> and follow <b>1 · SPL meter</b>: pink noise through the PA, phone and meter side by side, Capture 5 s, type the reading, save. From then on the number in Step 3 is real dBA, and you can tell the board or anyone who complains “we run at 88 dBA.” Full steps in the <a href="/guides/en/calibrate-phone-sound-meter/">calibration guide</a>.</p>
+<figure class="shot"><img src="/guides/tunog-complete-guide/img/en/32-calibration-enter-reading.webp" width="684" height="1656" alt="Calibration screen with Capture 5 s and the box for the SPL meter reading" loading="lazy"><figcaption>Calibrating against an SPL meter: Capture 5 s, type what the meter read, Save point.</figcaption></figure>
+<h3>Are the speakers enough?</h3>
+<p>If you are always in the red just to be heard at the back, or loud at the front and weak at the back, type the hall size and the speaker specs into the <a href="/sound/speakers/">speaker calculator</a>. It tells you whether power, aiming, or the stage monitors are the problem. Also read the <a href="/guides/en/church-speakers-enough/">speakers guide</a>.</p>
+<figure class="shot wide"><img src="/guides/tunog-complete-guide/img/en/60-speakers-verdict.webp" width="810" height="1006" alt="Speaker calculator verdict with the numbers at the front and back" loading="lazy"><figcaption>One verdict and the numbers behind it.</figcaption></figure>
+<h3>The detailed mix page</h3>
+<p><a href="/sound/mix/">Mix (detailed)</a> shows six bars, with an EQ cheat sheet per instrument and a soundcheck checklist. For those who want to go deeper. Read the <a href="/guides/en/worship-mix-vocals-instruments/">mixing guide</a>.</p>
+<h3>Mixer Mode (Allen &amp; Heath CQ and mixers with USB)</h3>
+<p>If you have a digital mixer with USB multitrack, Tunog can read each channel's real level straight from the mixer, and on an Allen &amp; Heath CQ, every fader position too. It needs a small helper program on the laptop. See the <a href="/guides/en/mixer-mode-allen-heath-cq/">Mixer Mode guide</a>.</p>
+
+<h2 id="checklist">The Sunday checklist (print it and stick it in the booth)</h2>
+<div class="box">
+<b class="h">Before the service (45 min)</b>
+<ul class="chk">
+<li>Phone in its fixed spot, Listen on</li>
+<li>Gain on every channel: yellow, not red. Low cut on everything except kick and bass</li>
+<li>Step 1: Solo 10 s per instrument; fix the reds and yellows on the fader</li>
+<li>Step 2: whole band, one song; follow the answer until “Clear and balanced” or “Same”</li>
+<li>Walk to the middle and back of the hall; listen for the singer</li>
+<li>Laptop: stream meter started, platform chosen</li>
+</ul>
+<b class="h">During the service</b>
+<ul class="chk">
+<li>Step 3 green; if red, move the master</li>
+<li>Stream meter green</li>
+</ul>
+<b class="h">After</b>
+<ul class="chk">
+<li>If today sounded right and better than before: ★ Remember this Sunday</li>
+<li>Stream: check whole service (integrated); note whether to raise or lower next time</li>
+</ul>
+</div>
+<div class="cta"><p>Ready. Open the Sunday screen and try the story first.</p><a class="btn" href="/sound/">Open Tunog ›</a></div>
+<h2 id="faq">FAQ</h2><h3>Do we need an SPL meter to start?</h3><p>No. The whole routine works by comparing with the remembered Sunday. The SPL meter is an optional upgrade that makes the hall number real dBA.</p><h3>What if a different phone is used next Sunday?</h3><p>The remembered Sunday lives on the phone, so use the same phone in the same spot. If you must switch, remember again on the new phone on a Sunday that sounds good.</p><h3>Why does the booth sound different from what the app says?</h3><p>Because the phone is in the middle of the congregation and you are at the back or the side. What the people hear is what matters. Walk to the middle of the hall at every soundcheck to confirm.</p><h3>What do I do when there is feedback (squeal)?</h3><p>Master down at once, then find the channel: usually a vocal mic pointed at a monitor or speaker. Cut that channel's High-Mid by 3 dB and move the mic away from the speaker. Tunog is not a feedback detector; this one needs ears and a quick hand.</p><h3>Can we use two phones, one in the hall and one in the booth?</h3><p>Yes, but they are in different places, so the numbers differ. The hall phone is the real measurement. The booth phone is only so the operator can see a number; remember the Sunday only on the phone that is in the hall.</p>
+
+</article>
+</main>
+<!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fguides%2Fen%2Ftunog-complete-guide%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
+</body>
+</html>
