@@ -117,6 +117,13 @@ table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 14px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--soft)}
 td:first-child{font-weight:600;white-space:nowrap}
+.inst{list-style:none;margin:8px 0;padding:0}
+.inst li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.inst .nm{font-weight:600}.inst .lv{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;white-space:nowrap}
+.inst .dl{font-weight:700;font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right}
+.inst .dl.ok{color:var(--ok)}.inst .dl.warn{color:light-dark(#8a6400,#f2c94c)}.inst .dl.bad{color:var(--bad)}
+.inst button{min-height:36px;padding:4px 10px;font-size:13.5px}
+.inst .x{min-height:32px;padding:2px 8px;font-size:13px;opacity:.7}
 .chk{list-style:none;padding:0;margin:0}.chk li{position:relative;padding-left:30px;margin:6px 0}.chk li::before{content:"";position:absolute;left:0;top:.25em;width:18px;height:18px;border:2px solid var(--acd);border-radius:5px}
 </style>
 </head>
@@ -151,6 +158,22 @@ td:first-child{font-weight:600;white-space:nowrap}
       <button type="button" id="refClear" hidden data-tl="Alisin ang reference">Remove reference</button>
     </div>
     <p class="small" id="refNote" style="margin-top:6px"></p>
+  </section>
+
+  <section class="card" id="soloCard">
+    <h2 data-tl="Solo check: aling instrumento ang sobra?">Solo check: which instrument is too loud?</h2>
+    <p class="muted" data-tl="Sa soundcheck, i-solo ang bawat instrumento nang 10 segundo habang nakikinig ang phone. Sa Sunday na tama ang mix, i-save ang lahat bilang reference. Sa susunod na soundcheck, i-solo ulit at makikita agad kung sino ang +4 dB. Parehong phone, parehong lugar.">At soundcheck, solo each instrument for 10 seconds while the phone listens. On a Sunday the mix is right, save them all as the reference. At the next soundcheck, solo again and you see at once who is +4 dB. Same phone, same spot.</p>
+    <ul class="inst" id="instList"></ul>
+    <div class="row" style="margin-top:6px">
+      <input type="text" id="instNew" placeholder="e.g. Cajon" style="flex:1 1 160px;font-size:15px;min-height:40px" data-tl-ph="hal. Cajon">
+      <button type="button" id="instAdd" data-tl="+ Idagdag">+ Add</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="pri" id="soloRef" data-tl="I-save ang lahat bilang reference">Save all as reference</button>
+      <button type="button" id="soloClear" data-tl="Burahin ang solo data">Clear solo data</button>
+    </div>
+    <p class="small" id="soloNote" style="margin-top:8px"></p>
+    <p class="small" data-tl="Kapag may solo data, ang mga flag sa itaas ay magsasabi rin kung aling instrumento ang pinakamalamang na sanhi (tantiya mula sa fingerprint ng bawat solo).">Once there is solo data, the flags above also say which instrument is the most likely cause (an estimate from each solo's fingerprint).</p>
   </section>
 
   <section class="card">
@@ -213,7 +236,8 @@ var T={en:{
   okAll:['Balanced','No band is crowding the others. Now use your ears for the vocal level.'],
   refUp:' is louder than the reference by ',refDown:' is softer than the reference by ',
   refOk:['Matches the reference','All six bands are within 3 dB of the reference Sunday.'],
-  refNote:'Reference saved on ',startFirst:'Start the analyzer first.',capturing:'Keep the band playing…',refDone:'Reference saved.'},
+  refNote:'Reference saved on ',startFirst:'Start the analyzer first.',capturing:'Keep the band playing…',refDone:'Reference saved.',
+  solo:'Solo 10 s',remove:'remove',today:'today',refd:'ref',noSolo:'not yet',soloRefDone:'Solo reference saved: ',soloNeed:'Solo at least one instrument first.',mostly:'Mostly: ',soloClearQ:'Clear all solo data on this phone?',dflt:['Kick','Snare','Overheads','Bass','Keys','Acoustic guitar','Electric guitar','Lead vocal','BGVs']},
  tl:{
   noSig:'Naghihintay ng tunog…',
   mud:['Mud sa low-mids (150–400 Hz)','Cut ng 2–4 dB sa paligid ng 250 Hz sa keys, acoustic guitar at BGVs, at high-pass ang lahat maliban sa kick at bass.'],
@@ -225,7 +249,8 @@ var T={en:{
   okAll:['Balanse','Walang band na sumisiksik sa iba. Ngayon, tenga na ang gamitin para sa level ng vocal.'],
   refUp:' ay mas malakas kaysa reference ng ',refDown:' ay mas mahina kaysa reference ng ',
   refOk:['Tugma sa reference','Lahat ng anim na band ay nasa loob ng 3 dB ng reference Sunday.'],
-  refNote:'Na-save ang reference noong ',startFirst:'I-start muna ang analyzer.',capturing:'Patuloy na patugtugin ang banda…',refDone:'Na-save ang reference.'}};
+  refNote:'Na-save ang reference noong ',startFirst:'I-start muna ang analyzer.',capturing:'Patuloy na patugtugin ang banda…',refDone:'Na-save ang reference.',
+  solo:'Solo 10 s',remove:'alisin',today:'ngayon',refd:'ref',noSolo:'wala pa',soloRefDone:'Na-save ang solo reference: ',soloNeed:'I-solo muna kahit isang instrumento.',mostly:'Pinakamalamang: ',soloClearQ:'Burahin ang lahat ng solo data sa phone na ito?',dflt:['Kick','Snare','Overheads','Bass','Keys','Acoustic guitar','Electric guitar','Lead vocal','BGVs']}};
 function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -272,15 +297,15 @@ function loop(){
   if(now-lastFlagT>1000){lastFlagT=now;flags(cur,mx)}
 }
 function flags(v,mx){var out=[];
-  if(ref){var dev=[];for(var k=0;k<6;k++){var d=(v[k]-mx)-(ref.v[k]-ref.max);if(Math.abs(d)>3)dev.push([Math.abs(d)>6?'bad':'warn',NAMES[k]+(d>0?t('refUp'):t('refDown'))+Math.abs(d).toFixed(0)+' dB',hint(k,d)])}
+  if(ref){var dev=[];for(var k=0;k<6;k++){var d=(v[k]-mx)-(ref.v[k]-ref.max);if(Math.abs(d)>3)dev.push([Math.abs(d)>6?'bad':'warn',NAMES[k]+(d>0?t('refUp'):t('refDown'))+Math.abs(d).toFixed(0)+' dB',hint(k,d)+(d>0?attribute(v,k):'')])}
     if(!dev.length)out.push(['ok',t('refOk')[0],t('refOk')[1]]);else out=dev}
   else{
     var S=v[0],L=v[1],LM=v[2],M=v[3],P=v[4],A=v[5];
-    if(LM>L+2)out.push(['warn',t('mud')[0],t('mud')[1]]);
-    if(S>L+1)out.push(['warn',t('boom')[0],t('boom')[1]]);
+    if(LM>L+2)out.push(['warn',t('mud')[0],t('mud')[1]+attribute(v,2)]);
+    if(S>L+1)out.push(['warn',t('boom')[0],t('boom')[1]+attribute(v,0)]);
     if(L<M-4)out.push(['warn',t('thin')[0],t('thin')[1]]);
     if(P<M-10)out.push(['bad',t('buried')[0],t('buried')[1]]);
-    if(P>M-2)out.push(['warn',t('harsh')[0],t('harsh')[1]]);
+    if(P>M-2)out.push(['warn',t('harsh')[0],t('harsh')[1]+attribute(v,4)]);
     if(A<P-12)out.push(['warn',t('dull')[0],t('dull')[1]]);
     if(!out.length)out.push(['ok',t('okAll')[0],t('okAll')[1]]);
   }
@@ -291,14 +316,52 @@ function hint(k,d){var up=d>0;var keys=[['boom','boom'],['thin','boom'],['mud','
 function flagsHtml(list){var h='';list.forEach(function(f){h+='<div class="flag '+f[0]+'"><b></b><span></span></div>'});var el=$('flags');
   if(el.dataset.sig!==JSON.stringify(list)){el.dataset.sig=JSON.stringify(list);el.innerHTML=h;var ch=el.children;list.forEach(function(f,i){ch[i].querySelector('b').textContent=f[1];ch[i].querySelector('span').textContent=f[2]})}}
 function refUI(){$('refClear').hidden=!ref;$('refNote').textContent=ref?t('refNote')+ref.date:''}
+
+/* ---------- solo check ---------- */
+var SKEY='tunog-mixsolo';
+var solo=load(SKEY,null)||{names:null,today:{},ref:{},refDate:''};
+if(!solo.names)solo.names=T.en.dflt.slice();
+function soloSave(){save(SKEY,solo)}
+function totalDb(bands){var s=0;for(var k=0;k<6;k++)s+=Math.pow(10,bands[k]/10)*Math.log2(BANDS[k][1]/BANDS[k][0]);return 10*Math.log10(s)}
+function renderInst(){var ul=$('instList');ul.innerHTML='';
+  solo.names.forEach(function(n,i){var li=document.createElement('li');var td=solo.today[n],rf=solo.ref[n];
+    var nm=document.createElement('span');nm.className='nm';nm.textContent=n;
+    var lv=document.createElement('span');lv.className='lv';lv.textContent=(td?t('today')+' '+td.level.toFixed(1):t('noSolo'))+(rf?' · '+t('refd')+' '+rf.level.toFixed(1):'');
+    var dl=document.createElement('span');dl.className='dl';if(td&&rf){var d=td.level-rf.level;dl.textContent=(d>=0?'+':'−')+Math.abs(d).toFixed(1);dl.className='dl '+(Math.abs(d)<=2?'ok':Math.abs(d)<=4?'warn':'bad')}else dl.textContent='';
+    var b=document.createElement('button');b.type='button';b.textContent=t('solo');b.onclick=function(){soloCapture(n,b)};
+    var x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.title=t('remove');x.onclick=function(){solo.names.splice(i,1);delete solo.today[n];delete solo.ref[n];soloSave();renderInst()};
+    var wrap=document.createElement('span');wrap.style.display='flex';wrap.style.gap='4px';wrap.appendChild(b);wrap.appendChild(x);
+    li.appendChild(nm);li.appendChild(lv);li.appendChild(dl);li.appendChild(wrap);ul.appendChild(li)});
+  $('soloNote').textContent=solo.refDate?t('soloRefDone')+solo.refDate:'';
+  var ph=$('instNew');ph.placeholder=(window.AgapayLang&&AgapayLang.now()==='tl')?ph.getAttribute('data-tl-ph'):'e.g. Cajon';
+}
+function soloCapture(name,btn){if(!running){alert(t('startFirst'));return}if(cap.active)return;cap={active:true,sum:[0,0,0,0,0,0],n:0};var left=10;btn.disabled=true;btn.textContent=left;
+  var iv=setInterval(function(){left--;btn.textContent=left>0?left:t('solo');if(left<=0){clearInterval(iv);cap.active=false;btn.disabled=false;if(!cap.n)return;
+    var v=cap.sum.map(function(x){return 10*Math.log10(x/cap.n)});solo.today[name]={bands:v,level:totalDb(v)};soloSave();renderInst()}},1000)}
+$('instAdd').onclick=function(){var n=$('instNew').value.trim();if(!n||solo.names.indexOf(n)>=0)return;solo.names.push(n);$('instNew').value='';soloSave();renderInst()};
+$('instNew').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('instAdd').click()}};
+$('soloRef').onclick=function(){var any=false;solo.names.forEach(function(n){if(solo.today[n]){solo.ref[n]=solo.today[n];any=true}});if(!any){alert(t('soloNeed'));return}var d=new Date();solo.refDate=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);soloSave();renderInst()};
+$('soloClear').onclick=function(){if(confirm(t('soloClearQ'))){solo={names:T.en.dflt.slice(),today:{},ref:{},refDate:''};soloSave();renderInst()}};
+/* attribution: non-negative least squares of live band powers against the solo fingerprints (today's if present, else reference) */
+function attribute(liveDb,band){var names=[],P=[];
+  solo.names.forEach(function(n){var f=solo.today[n]||solo.ref[n];if(f){names.push(n);P.push(f.bands.map(function(d){return Math.pow(10,d/10)}))}});
+  if(names.length<2)return '';
+  var y=liveDb.map(function(d){return Math.pow(10,d/10)}),m=names.length,g=[];for(var i=0;i<m;i++)g.push(1);
+  var norm=P.map(function(p){return Math.sqrt(p.reduce(function(s,x){return s+x*x},0))||1});
+  for(var it=0;it<300;it++){for(i=0;i<m;i++){var grad=0;for(var k=0;k<6;k++){var pred=0;for(var j=0;j<m;j++)pred+=g[j]*P[j][k];grad+=(pred-y[k])*P[i][k]}g[i]=Math.max(0,g[i]-grad*0.5/(norm[i]*norm[i]))}}
+  var contrib=[],tot=0;for(i=0;i<m;i++){var c=g[i]*P[i][band];contrib.push([names[i],c]);tot+=c}
+  if(tot<=0)return '';contrib.sort(function(a,b){return b[1]-a[1]});var out=[];
+  for(i=0;i<Math.min(2,contrib.length);i++){var pc=contrib[i][1]/tot*100;if(pc>=20)out.push(contrib[i][0]+' '+pc.toFixed(0)+'%')}
+  return out.length?' '+t('mostly')+out.join(', ')+'.':'';
+}
 $('refBtn').onclick=function(){if(!running){alert(t('startFirst'));return}if(cap.active)return;cap={active:true,sum:[0,0,0,0,0,0],n:0};var left=10,cd=$('cdRef');cd.textContent=left;$('refNote').textContent=t('capturing');
   var iv=setInterval(function(){left--;cd.textContent=left>0?left:'';if(left<=0){clearInterval(iv);cap.active=false;if(!cap.n)return;var v=cap.sum.map(function(s){return 10*Math.log10(s/cap.n)});var d=new Date();
     ref={v:v,max:Math.max.apply(null,v),date:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};save(KEY,ref);refUI();$('refNote').textContent=t('refDone')+' '+t('refNote')+ref.date}},1000)};
 $('refClear').onclick=function(){ref=null;try{localStorage.removeItem(KEY)}catch(e){}refUI()};
 $('startBtn').onclick=start;$('stopBtn').onclick=stop;
-document.addEventListener('agapaylang',function(){refUI();$('flags').dataset.sig='';lastFlagT=0});
+document.addEventListener('agapaylang',function(){refUI();renderInst();$('flags').dataset.sig='';lastFlagT=0});
 if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices){listDevices();navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',listDevices)}
-refUI();
+refUI();renderInst();
 })();
 </script>
 </body>
