@@ -1,0 +1,16 @@
+{
+ "name": "Tunog: Sound for the Worship Team",
+ "short_name": "Tunog",
+ "description": "Soundcheck, mix check, hall loudness and livestream loudness for church worship teams.",
+ "start_url": "/sound/",
+ "scope": "/sound/",
+ "display": "standalone",
+ "background_color": "#fffdf8",
+ "theme_color": "#14504a",
+ "lang": "en",
+ "icons": [
+  {"src": "/sound/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "/sound/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "/sound/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
