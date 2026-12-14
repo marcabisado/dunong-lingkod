@@ -134,6 +134,13 @@ summary{cursor:pointer;font-weight:600}
 .inst li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .inst .nm{font-weight:600;display:block}.inst .vd{font-size:14px;display:block;margin-top:1px}.inst .vd b{display:block}.inst .vd:not(.ok):not(.warn):not(.bad) b{font-weight:500;color:var(--soft)}.inst .vd.ok b{color:var(--ok)}.inst .vd.warn b{color:light-dark(#8a6400,#f2c94c)}.inst .vd.bad b{color:var(--bad)}.inst .vd small{color:var(--soft)}
 .inst button{min-height:38px;padding:4px 12px;font-size:14px}
+.s1sum{margin:10px 0 8px;font-size:15px}
+.s1sum .lst{display:grid;gap:4px;margin-top:6px}
+.s1sum .it{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.s1sum .it b.ok{color:var(--ok)}.s1sum .it b.warn{color:light-dark(#8a6400,#f2c94c)}.s1sum .it b.bad{color:var(--bad)}
+.s1tog{width:100%;min-height:50px;font-size:16px;font-weight:600;border:2px solid var(--ac);background:light-dark(#fffaf0,#1f1a10);border-radius:12px;display:flex;justify-content:center;align-items:center;gap:8px}
+.s1tog[aria-expanded=true]{border-color:var(--line);background:var(--bg);font-weight:500}
+#s1body{margin-top:12px}
 body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
 .inst .x{min-height:30px;padding:2px 8px;font-size:13px;opacity:.6}
 .bignum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -243,6 +250,9 @@ body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
     <div class="when" data-tl="Soundcheck · bago ang service">Soundcheck · before the service</div>
     <h2 data-tl="Isa-isang i-check ang instrumento <small>Solo check: level at tone fingerprint ng bawat channel, kumpara sa na-remember na Sunday</small>">Check each instrument one at a time <small>Solo check: level and tone fingerprint per channel, compared with the remembered Sunday</small></h2>
     <p class="muted" data-tl="<b>Isang musikero lang ang tutugtog</b>; tahimik muna ang iba. Pindutin ang button ng instrumento niya at patugtugin nang 10 segundo. Sasabihin ng app kung mas malakas o mas mahina kaysa sa Sunday na tama. <i>Huwag gamitin ang Solo/PFL button ng mixer: sa headphones lang iyon, hindi sa speakers.</i>"><b>Only one musician plays</b>; everyone else stays quiet. Press that instrument's button and let them play for 10 seconds. The app says whether it is louder or softer than the Sunday that was right. <i>Don't use the mixer's Solo/PFL button: that only changes the headphones, not the speakers.</i></p>
+    <div class="s1sum" id="s1sum" aria-live="polite"></div>
+    <button type="button" class="s1tog" id="s1tog" aria-expanded="false" aria-controls="s1body"></button>
+    <div id="s1body" hidden>
     <div class="row" style="margin:4px 0 8px"><label for="lineup" style="font-weight:600;font-size:14.5px" data-tl="Line-up ng banda">Band lineup</label><select id="lineup" style="flex:1 1 200px;font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
       <option value="" data-tl="Sariling listahan (walang preset)">My own list (no preset)</option>
       <option value="acoustic" data-tl="Acoustic set: vocal, BGVs, acoustic, piano, cajon">Acoustic set: vocal, BGVs, acoustic, piano, cajon</option>
@@ -253,6 +263,7 @@ body.capturing .inst .sb,body.capturing #remBtn{opacity:.5;pointer-events:none}
     <p class="small" id="lineupNote" style="margin:-2px 0 6px"></p>
     <ul class="inst" id="instList"></ul>
     <div class="row"><input type="text" id="instNew" placeholder="e.g. Cajon" style="flex:1 1 140px;font-size:15px;min-height:40px"><button type="button" id="instAdd" data-tl="+ Idagdag">+ Add</button></div>
+    </div>
   </section>
 
   <!-- STEP 2 -->
@@ -356,6 +367,7 @@ var BANDS=[[20,60],[60,150],[150,400],[400,1500],[1500,5000],[5000,16000]],NAMES
 var DEFAULT_OFFSET=105;
 var T={en:{
   micOn:'Mic: listening',micOff:'Mic: off',refOn:'Remembered Sunday: ',refOff:'No remembered Sunday yet',
+  s1Show:'▾ Show the instruments ({n})',s1Hide:'▴ Hide the instruments',s1None:'{n} instruments, none checked yet. Open the list to start the soundcheck.',s1Some:'{c} of {n} checked.',s1All:'All {n} checked.',s1Ok:' Everything checked is just right.',
   solo:'Solo 10 s',remove:'remove',noSolo:'Not checked yet',noRefSolo:'Checked. No remembered Sunday to compare with yet.',anchor:'Checked. The lead vocal is the anchor; the others are compared to it.',needVocal:'Checked. Solo the lead vocal first to compare.',
   techP:'{d} dB vs typical for this lineup, relative to the lead vocal',lineupNote:'Starter balance for this lineup (typical levels relative to the lead vocal). A remembered Sunday takes over once you have one.',lineupOff:'No preset. Verdicts appear once a Sunday is remembered.',refPreset:'Reference: typical balance for your lineup',
   pUp:['{band} is stronger than typical for this lineup','Turn down {who} a little.','{band}: +{d} dB vs lineup preset'],pDown:['{band} is weaker than typical for this lineup','Bring it up a little.','{band}: −{d} dB vs lineup preset'],pOk:['Close to the typical balance for this lineup','All six bands within 3 dB of the starter balance. Remember this Sunday when it sounds right.'],
@@ -391,6 +403,7 @@ var T={en:{
       ['That is the whole app','Four steps, one button to remember. Everything else is under Setup and more: real dBA with an SPL meter, the detailed mix page, the speaker calculator, and Mixer Mode for a CQ. Ready to try it with your own band?']]},
  tl:{
   micOn:'Mic: nakikinig',micOff:'Mic: naka-off',refOn:'Na-remember na Sunday: ',refOff:'Wala pang na-remember na Sunday',
+  s1Show:'▾ Ipakita ang mga instrumento ({n})',s1Hide:'▴ Itago ang mga instrumento',s1None:'{n} instrumento, wala pang na-check. Buksan ang listahan para simulan ang soundcheck.',s1Some:'{c} sa {n} ang na-check.',s1All:'Na-check ang lahat ng {n}.',s1Ok:' Tama lang ang lahat ng na-check.',
   solo:'Solo 10 s',remove:'alisin',noSolo:'Hindi pa na-check',noRefSolo:'Na-check. Wala pang na-remember na Sunday na pagkukumparahan.',anchor:'Na-check. Ang lead vocal ang batayan; dito ikukumpara ang iba.',needVocal:'Na-check. I-solo muna ang lead vocal para makumpara.',
   techP:'{d} dB vs karaniwan para sa lineup na ito, kumpara sa lead vocal',lineupNote:'Panimulang balanse para sa lineup na ito (karaniwang level kumpara sa lead vocal). Papalitan ito ng na-remember na Sunday kapag meron na.',lineupOff:'Walang preset. Lalabas ang sagot kapag may na-remember na Sunday.',refPreset:'Reference: karaniwang balanse para sa lineup ninyo',
   pUp:['Mas malakas ang {band} kaysa karaniwan para sa lineup na ito','Hinaan nang kaunti ang {who}.','{band}: +{d} dB vs lineup preset'],pDown:['Mas mahina ang {band} kaysa karaniwan para sa lineup na ito','Lakasan nang kaunti.','{band}: −{d} dB vs lineup preset'],pOk:['Malapit sa karaniwang balanse para sa lineup na ito','Lahat ng anim na band ay nasa loob ng 3 dB ng panimulang balanse. I-remember ang Sunday kapag tama na ang tunog.'],
@@ -501,7 +514,16 @@ function soloVerdict(n){var td=solo.today[n],rf=solo.ref[n];if(!td)return ['',t(
     if(typ===0)return ['ok',t('anchor'),''];if(typ==null)return ['',t('noRefSolo'),''];if(!lv)return ['',t('needVocal'),''];
     return verdictFrom(td.level-(lv.level+typ),'techP')}
   return ['',t('noRefSolo'),'']}
-function renderInst(){var ul=$('instList');ul.innerHTML='';
+var s1open=!!load('tunog-s1open',false);
+function s1summaryLater(){setTimeout(s1summary,0)}
+function s1set(o){s1open=o;save('tunog-s1open',o);$('s1body').hidden=!o;var b=$('s1tog');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?t('s1Hide'):fill(t('s1Show'),{n:solo.names.length})}
+function s1summary(){var n=solo.names.length,c=0,flag=[];solo.names.forEach(function(nm){if(solo.today[nm]){c++;var v=soloVerdict(nm);if(v[0]==='warn'||v[0]==='bad')flag.push([nm,v])}});
+  var el=$('s1sum');el.innerHTML='';var p=document.createElement('div');
+  p.textContent=!c?fill(t('s1None'),{n:n}):(c===n?fill(t('s1All'),{n:n}):fill(t('s1Some'),{c:c,n:n}))+((c&&!flag.length&&(remembered()||preset()))?t('s1Ok'):'');el.appendChild(p);
+  if(flag.length){var l=document.createElement('div');l.className='lst';flag.forEach(function(f){var d=document.createElement('div');d.className='it';var a=document.createElement('span');a.textContent=f[0];var b=document.createElement('b');b.className=f[1][0];b.textContent=f[1][1];d.appendChild(a);d.appendChild(b);l.appendChild(d)});el.appendChild(l)}
+  s1set(s1open)}
+$('s1tog').onclick=function(){s1set(!s1open)};
+function renderInst(){s1summaryLater();var ul=$('instList');ul.innerHTML='';
   solo.names.forEach(function(n,i){var li=document.createElement('li');var v=soloVerdict(n);
     li.innerHTML='<span><span class="nm"></span><span class="vd"><b></b><small></small></span></span><span style="display:flex;gap:4px"><button type="button" class="sb"></button><button type="button" class="x" title="">×</button></span>';
     li.querySelector('.nm').textContent=n;li.querySelector('.vd').className='vd '+v[0];li.querySelector('.vd b').textContent=v[1];li.querySelector('.vd small').textContent=v[2];
@@ -668,7 +690,7 @@ var SCENES=[
   function(){demo={};solo.today={'Piano':{bands:[-36,-16,-1,-4,-16,-26],level:-7.8},'Bass':{bands:[-10,-5,-20,-32,-42,-52],level:-12.3},'Lead vocal':solo.ref['Lead vocal']};hl('s1')},
   function(){demo={mix:[['ok',t('rOk')[0],t('rOk')[1],'']],hall:hallDemo(87)};hl('s3')},
   function(){demo={};hl(null)}];
-function hl(id){document.querySelectorAll('.hl').forEach(function(e){e.classList.remove('hl')});if(id){var e=$(id);e.classList.add('hl');e.scrollIntoView({behavior:'smooth',block:'center'})}}
+function hl(id){if(id==='s1'&&!s1open)s1set(true);document.querySelectorAll('.hl').forEach(function(e){e.classList.remove('hl')});if(id){var e=$(id);e.classList.add('hl');e.scrollIntoView({behavior:'smooth',block:'center'})}}
 function storyOpen(){saved={solo:JSON.parse(JSON.stringify(solo)),cal:cal,mixref:mixref,prof:JSON.parse(JSON.stringify(prof))};stepI=0;$('story').hidden=false;document.querySelectorAll('.step h2').forEach(function(h){if(!h.querySelector('.demo-tag')){var s=document.createElement('span');s.className='demo-tag';s.textContent='DEMO';h.insertBefore(s,h.querySelector('small'))}});storyStep()}
 function storyStep(){var st=t('st')[stepI];$('stWho').textContent=st[0];$('stText').textContent=st[1];SCENES[stepI]();renderInst();$('mixV').dataset.sig='';renderMix(bandCur);renderHall(running?{avg:10*Math.log10(slowP||1e-12)}:null);
   var d=$('stDots');d.innerHTML='';for(var i=0;i<SCENES.length;i++){var o=document.createElement('i');if(i===stepI)o.className='on';d.appendChild(o)}
