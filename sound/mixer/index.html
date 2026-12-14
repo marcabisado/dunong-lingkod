@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!-- Tunog: Mixer Mode for Allen & Heath CQ · Made by Dunong (https://dunong.org) · https://agapay.dunong.org/sound/mixer/
+     Free to use, copy, host and embed. Keep the visible "Made by Dunong" credit and do not sell it. -->
+<html lang="en" data-ag-doclang>
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mixer Mode: Per-Channel Levels, Faders and Recommendations for Allen &amp; Heath CQ | Tunog · Dunong Agapay</title>
+<meta name="description" content="Connect the Allen & Heath CQ (or SQ, Qu) by USB and Wi-Fi and see every channel's real level, fader position and tone balance, compare with a reference Sunday, and get plain-language recommendations: which channel is too loud, which fader moved, where the mud comes from. Free, read-only.">
+<link rel="canonical" href="https://agapay.dunong.org/sound/mixer/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Agapay">
+<meta property="og:title" content="Tunog Mixer Mode: which channel is too loud, straight from the Allen &amp; Heath CQ">
+<meta property="og:description" content="Per-channel levels from the USB interface, fader positions over Wi-Fi, a reference Sunday, and recommendations in plain words. Free, read-only.">
+<meta property="og:url" content="https://agapay.dunong.org/sound/mixer/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Tunog: Mixer Mode","url":"https://agapay.dunong.org/sound/mixer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser) with a small helper on macOS or Windows","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Per-channel level, fader and tone-balance monitoring for Allen & Heath CQ mixers with a reference Sunday and plain-language recommendations.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which mixers work with Mixer Mode?","acceptedAnswer":{"@type":"Answer","text":"Any mixer that appears on the laptop as a multichannel USB audio interface gives per-channel levels and tone balance; the Allen & Heath CQ series was tested first. Fader positions and mutes come over the network using Allen & Heath's MIDI over TCP protocol (CQ; SQ and Qu use the same idea with different addresses)."}},{"@type":"Question","name":"Can it change my mix?","acceptedAnswer":{"@type":"Answer","text":"No. The helper only reads. It never sends a fader, mute or EQ change to the mixer. The tablet stays in control."}},{"@type":"Question","name":"Does the audio go anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The helper runs on the laptop and talks to this page on the same laptop only. It sends level numbers, not audio, and nothing is uploaded."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
+<style>
+/* VOICE: a sound desk at night. One big number the whole team can read from across the hall, and a calm calibration bench under it. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120b);--ink:light-dark(#2b2414,#f4eee0);--soft:light-dark(#6f6450,#bfb39a);--line:light-dark(#ece2c9,#3d3422);--card:light-dark(#fffcf4,#1f1a10);--ac:#e3c786;--acd:light-dark(#8a6516,#ecd59f);--mat:light-dark(#e3c786,#4a3b17);--red:light-dark(#a3202c,#f08a8f);
+--ok:#2e9e5b;--warn:#e0a81c;--bad:#d2423a;--soft2:#5f8fd8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:22px;margin:0 0 6px;line-height:1.15}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px}
+a{color:var(--acd)}
+.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;max-width:1100px;margin:0 auto}
+.top p{margin:0;color:var(--soft);flex:1 1 320px}
+.back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+.made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}.made:hover{color:var(--acd)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center}
+.lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}.nosign li::before{content:'\2713';font-weight:800}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+button.pri{background:#3a2e12;color:#fff;border-color:#3a2e12;font-weight:600}
+button.big{font-size:18px;min-height:54px;padding:10px 24px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=number],input[type=text]{font:inherit;font-size:18px;min-height:46px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:10px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--soft);font-size:14.5px}
+.small{font-size:13.5px;color:var(--soft)}
+/* meter */
+.meter{text-align:center;padding:22px 18px 18px;position:relative}
+.meter .big{font-size:clamp(72px,18vw,150px);font-weight:700;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--zc,var(--ink));transition:color .3s}
+.meter .unit{font-size:clamp(16px,3vw,22px);font-weight:600;color:var(--soft);margin-top:2px}
+.meter .zone{font-size:clamp(20px,4vw,28px);font-weight:700;margin:8px 0 2px;color:var(--zc,var(--ink))}
+.meter .sub{color:var(--soft);font-size:15px;min-height:22px}
+.gauge{position:relative;height:18px;border-radius:999px;margin:16px 4px 6px;background:linear-gradient(90deg,var(--bad) 0 var(--g1),var(--warn) var(--g1) var(--g2),var(--ok) var(--g2) var(--g3),var(--warn) var(--g3) var(--g4),var(--bad) var(--g4) 100%);opacity:.9}
+.gauge i{position:absolute;top:-6px;width:6px;height:30px;background:var(--ink);border-radius:3px;left:var(--x,0%);transform:translateX(-50%);box-shadow:0 0 0 2px var(--card);transition:left .12s linear}
+.gauge-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);padding:0 2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 6px}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.warn{border-color:var(--warn);color:light-dark(#8a6400,#f2c94c)}.chip.bad{border-color:var(--bad);color:var(--bad)}
+.chip::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.clip{display:inline-block;margin-bottom:8px;background:var(--bad);color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;font-size:13px;animation:bl .5s steps(2) infinite}
+@keyframes bl{to{opacity:.4}}
+.startbox{padding:10px 0 4px}
+.alert{border-left:4px solid var(--warn);background:light-dark(#fff7df,#3a2f10);padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14.5px}
+.alert.bad{border-color:var(--bad);background:light-dark(#fde9e7,#3a1a18)}
+.alert.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#15301d)}
+/* calibration */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tabs button{min-height:40px;padding:4px 12px;font-size:14px;border-radius:999px}
+.tabs button[aria-selected=true]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+.steps{margin:0 0 10px;padding-left:22px}.steps li{margin:0 0 6px}
+.raw{display:flex;align-items:baseline;justify-content:center;gap:8px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.raw b{font-size:40px;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.raw span{color:var(--soft);font-size:14px}
+.pts{list-style:none;margin:8px 0;padding:0;font-size:14.5px}.pts li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.ref-big{font-size:clamp(56px,16vw,120px);font-weight:700;text-align:center;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.prof{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.prof b{font-size:16px}
+.cd{font-size:48px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.guide{max-width:1100px;margin:0 auto;padding:10px max(4vw,16px) 30px}
+.guide .card{margin-bottom:14px}
+.noise{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.noise input[type=range]{flex:1 1 140px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:480px){.stats b{font-size:18px}}
+
+.wrap{grid-template-columns:minmax(0,1fr);max-width:1180px}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:6px}
+.subnav a{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.subnav a[aria-current]{background:#3a2e12;color:#fff;border-color:#3a2e12}
+select{font:inherit;font-size:14px;min-height:34px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chtable{width:100%;border-collapse:collapse;font-size:14px}
+.chtable th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--soft);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.chtable td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.chtable input[type=text]{font:inherit;font-size:14px;min-height:34px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-width:90px}
+.lvl{position:relative;height:16px;background:light-dark(#efe8d6,#2a2314);border-radius:8px;min-width:120px;overflow:hidden}
+.lvl i{position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--lc,var(--ok));border-radius:8px;transition:width .1s linear}
+.lvl b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:var(--p,0%);opacity:.6}
+.lvl.ref::after{content:'';position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acd);left:var(--r,0%)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.d{font-weight:700;font-variant-numeric:tabular-nums}.d.ok{color:var(--ok)}.d.warn{color:light-dark(#8a6400,#f2c94c)}.d.bad{color:var(--bad)}
+.mini{display:inline-flex;gap:2px;align-items:flex-end;height:22px}
+.mini i{display:block;width:6px;background:var(--acd);height:var(--h,10%);border-radius:2px 2px 0 0;opacity:.8}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--bad);color:#fff}
+.badge.clip{background:var(--bad)}.badge.mute{background:var(--soft)}
+.recs{display:grid;gap:8px;margin-top:8px}
+.rec{border-left:4px solid var(--warn);background:light-dark(#fff7df,#3a2f10);padding:10px 12px;border-radius:10px;font-size:15px}
+.rec.bad{border-color:var(--bad);background:light-dark(#fde9e7,#3a1a18)}.rec.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#15301d)}.rec.info{border-color:var(--soft2);background:light-dark(#eaf1fb,#162236)}
+.rec b{display:block}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:light-dark(#f3ede0,#2a2314);padding:1px 6px;border-radius:6px}
+pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:light-dark(#f3ede0,#2a2314);padding:10px 12px;border-radius:10px;overflow:auto;margin:6px 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+@media(max-width:700px){.chtable .hide-s{display:none}}
+</style>
+</head>
+<body>
+<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
+
+<header class="top">
+  <a class="back" href="/sound/">‹ Tunog</a>
+  <h1 data-tl="Mixer Mode: alin ang sobra, diretso mula sa mixer">Mixer Mode: which channel is too loud, straight from the mixer</h1>
+  <p data-tl="Para sa Allen &amp; Heath CQ (at iba pang mixer na may USB multitrack). Bawat channel ay may tunay na level, fader position at tone balance, kumpara sa isang reference Sunday, at may rekomendasyon sa simpleng salita. Read-only: hindi nito ginagalaw ang mix.">For the Allen &amp; Heath CQ (and other mixers with USB multitrack). Every channel shows its real level, fader position and tone balance, compared with a reference Sunday, with recommendations in plain words. Read-only: it never touches the mix.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="tl">Tagalog</button><button type="button" data-ag-lang="en">English</button></div>
+  <nav class="subnav" aria-label="Tunog tools"><a href="/sound/" data-tl="Hall meter at calibration">Hall meter and calibration</a><a href="/sound/stream/" data-tl="Livestream LUFS">Livestream LUFS</a><a href="/sound/mix/" data-tl="Mix balance">Mix balance</a><a href="/sound/speakers/" data-tl="Sapat ba ang speakers?">Are the speakers enough?</a><a href="/sound/mixer/" aria-current="page" data-tl="Mixer mode (CQ)">Mixer mode (CQ)</a></nav>
+  <a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a>
+</header>
+
+<main class="wrap">
+  <section class="card" id="setup">
+    <div class="status"><span class="chip warn" id="chipLink" data-tl="Hindi nakakonekta sa Tunog Bridge">Not connected to Tunog Bridge</span><span class="chip" id="chipCq" hidden></span><span class="chip" id="chipDev" hidden></span></div>
+    <div id="setupBody">
+      <h2 data-tl="Setup (isang beses lang, 5 minuto)">Setup (once, 5 minutes)</h2>
+      <p class="muted" data-tl="Kailangan ng maliit na helper program sa laptop na nakakabit sa USB ng mixer, dahil hindi kayang basahin ng browser ang 24 channels nang direkta. Read-only ito at nananatili sa laptop ang lahat.">A small helper program is needed on the laptop connected to the mixer's USB, because a browser cannot read 24 channels directly. It is read-only and everything stays on the laptop.</p>
+      <div class="two">
+        <div>
+          <h3>Mac</h3>
+          <ol class="steps">
+            <li data-tl="I-download ang <a href='/sound/mixer/tunog_bridge.py' download>tunog_bridge.py</a> at ilagay sa Downloads.">Download <a href="/sound/mixer/tunog_bridge.py" download>tunog_bridge.py</a> into Downloads.</li>
+            <li data-tl="Buksan ang <b>Terminal</b> (Spotlight › “Terminal”). Kung wala pang Python, i-install ang <a href='https://www.python.org/downloads/' target='_blank' rel='noopener'>Python 3</a> muna.">Open <b>Terminal</b> (Spotlight › “Terminal”). If Python is not installed yet, install <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3</a> first.</li>
+            <li data-tl="Isang beses lang:">Once only:<pre>python3 -m pip install sounddevice numpy websockets</pre></li>
+            <li data-tl="Tuwing Sunday (USB ng mixer nakakabit, laptop nasa Wi-Fi ng CQ):">Every Sunday (mixer USB connected, laptop on the CQ's Wi-Fi):<pre>cd ~/Downloads
+python3 tunog_bridge.py --cq 192.168.1.1</pre><span class="small" data-tl="Palitan ang 192.168.1.1 ng IP ng CQ (CQ-MixPad › Settings › Network). Kung walang --cq, levels lang ang makikita, walang faders.">Replace 192.168.1.1 with the CQ's IP (CQ-MixPad › Settings › Network). Without --cq you get levels only, no faders.</span></li>
+            <li data-tl="Buksan ang page na ito sa <b>Chrome</b> sa parehong laptop. Kusang kokonekta.">Open this page in <b>Chrome</b> on the same laptop. It connects by itself.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Windows</h3>
+          <ol class="steps">
+            <li data-tl="I-install ang <a href='https://www.python.org/downloads/' target='_blank' rel='noopener'>Python 3</a> (i-check ang “Add python.exe to PATH”) at ang <a href='https://www.allen-heath.com/hardware/cq/' target='_blank' rel='noopener'>Allen &amp; Heath CQ USB driver</a>.">Install <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3</a> (tick “Add python.exe to PATH”) and the <a href="https://www.allen-heath.com/hardware/cq/" target="_blank" rel="noopener">Allen &amp; Heath CQ USB driver</a>.</li>
+            <li data-tl="I-download ang <a href='/sound/mixer/tunog_bridge.py' download>tunog_bridge.py</a> sa Downloads.">Download <a href="/sound/mixer/tunog_bridge.py" download>tunog_bridge.py</a> into Downloads.</li>
+            <li data-tl="Buksan ang <b>PowerShell</b>. Isang beses lang:">Open <b>PowerShell</b>. Once only:<pre>py -m pip install sounddevice numpy websockets</pre></li>
+            <li data-tl="Tuwing Sunday:">Every Sunday:<pre>cd ~\Downloads
+py tunog_bridge.py --cq 192.168.1.1</pre></li>
+            <li data-tl="Buksan ang page na ito sa Chrome sa parehong PC.">Open this page in Chrome on the same PC.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="small" data-tl="Subukan nang walang mixer: <code>python3 tunog_bridge.py --demo</code>. Tingnan ang listahan ng devices: <code>--list</code>. Kung ibang pangalan ang device: <code>--device &quot;pangalan&quot;</code>. Isang MIDI/TCP connection lang ang tinatanggap ng CQ; kung may ibang program na nakakonekta roon, isara muna.">Try it without a mixer: <code>python3 tunog_bridge.py --demo</code>. List devices: <code>--list</code>. Different device name: <code>--device "name"</code>. The CQ accepts only one MIDI/TCP connection; if another program is using it, close that first.</p>
+    </div>
+  </section>
+
+  <section class="card" id="chCard" hidden>
+    <h2 data-tl="Mga channel">Channels</h2>
+    <div class="row" style="margin-bottom:8px">
+      <button type="button" class="pri" id="refBtn" data-tl="I-save bilang reference Sunday (30 s)">Save as reference Sunday (30 s)</button><span class="cd" id="cdRef" style="font-size:26px"></span>
+      <button type="button" id="refClear" hidden data-tl="Alisin ang reference">Remove reference</button>
+      <span class="small" id="refNote"></span>
+    </div>
+    <div style="overflow:auto">
+    <table class="chtable"><thead><tr>
+      <th>#</th><th data-tl="Pangalan">Name</th><th data-tl="Level (dBFS, 1 s)">Level (dBFS, 1 s)</th><th class="hide-s">Peak</th><th data-tl="vs ref">vs ref</th><th>Fader</th><th class="hide-s" data-tl="Fader vs ref">Fader vs ref</th><th class="hide-s" data-tl="Tone">Tone</th>
+    </tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <p class="small" data-tl="Level = ang tunog na pumapasok sa channel (pre-fader sa karamihan ng USB setup). Fader = posisyon mula sa mixer. Ang linya na ginto sa meter ay ang reference. I-type ang pangalan ng instrumento sa bawat channel (naka-save sa browser).">Level = the signal entering the channel (pre-fader in most USB setups). Fader = position from the mixer. The gold line on the meter is the reference. Type the instrument name for each channel (saved in the browser).</p>
+  </section>
+
+  <section class="card" id="recCard" hidden>
+    <h2 data-tl="Rekomendasyon">Recommendations</h2>
+    <div class="recs" id="recs"></div>
+    <p class="small" style="margin-top:10px" data-tl="Mula sa tunay na level ng bawat channel at sa fader positions. Hindi nababasa ang EQ ng mixer, kaya ang EQ advice ay panimulang hakbang, hindi ang kasalukuyang setting. Walang ginagalaw ang app sa mixer.">Based on the real level of each channel and the fader positions. The mixer's EQ cannot be read, so EQ advice is a starting move, not the current setting. The app changes nothing on the mixer.</p>
+  </section>
+</main>
+
+<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li></ul><p class="dfam-fb" data-tl="May mali o suggestion? &lt;a href=&quot;https://dunong.org/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2Fmixer%2F&quot;&gt;Sabihin sa amin ›&lt;/a&gt;">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fsound%2Fmixer%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
+<footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
+
+<script src="/assets/agapay-lang.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='tunog-mixer';
+var FADER_KEYS=['','ip1','ip2','ip3','ip4','ip5','ip6','ip7','ip8','ip9','ip10','ip11','ip12','ip13','ip14','ip15','ip16','st1','st2','usb','bt','fx1','fx2','fx3','fx4','lr','out1','out2','out3','out4','out5','out6'];
+var NAMES=['Sub','Low','Low-mid','Mid','Presence','Air'];
+var T={en:{linked:'Connected to Tunog Bridge',unlinked:'Not connected to Tunog Bridge',cqOn:'CQ faders: connected',cqOff:'CQ faders: not connected (run with --cq IP)',
+  refNote:'Reference saved on ',refDone:'Reference saved.',capturing:'Keep the band playing…',
+  louder:' is {d} dB louder than the reference',softer:' is {d} dB softer than the reference',faderUp:'; the fader is up {f} dB since then → bring the fader back down.',faderDown:'; the fader is down {f} dB since then → bring the fader back up.',
+  faderSame:'; the fader has not moved → the source itself is louder (player, preamp gain, or mic distance). Check gain before touching the fader.',faderSameSoft:'; the fader has not moved → the source itself is softer (player, mic distance, or a cable). Check the source before raising the fader.',
+  clip:' is clipping at the preamp → lower the gain on that channel, not the fader.',mutedSig:' has signal but is muted → was it meant to be on?',
+  nosig:' had signal on the reference Sunday but has none now → unplugged, muted at source, or wrong input.',
+  mud:'Mud in the low-mids (150–400 Hz). Mostly from: ',boom:'Too much sub (20–60 Hz). Mostly from: ',harsh:'Harsh presence (1.5–5 kHz). Mostly from: ',
+  mudFix:' → cut 2–4 dB around 250 Hz on those channels, and high-pass everything except kick and bass.',boomFix:' → high-pass those channels (80–120 Hz).',harshFix:' → pull 3 kHz down on those channels so the lead vocal owns it.',
+  ok:'Everything within 3 dB of the reference. Use your ears for taste.',noRef:'No reference yet. On a Sunday the mix is right, press “Save as reference Sunday” while the whole band plays.',
+  waiting:'Waiting for signal…'},
+ tl:{linked:'Nakakonekta sa Tunog Bridge',unlinked:'Hindi nakakonekta sa Tunog Bridge',cqOn:'CQ faders: nakakonekta',cqOff:'CQ faders: hindi nakakonekta (i-run na may --cq IP)',
+  refNote:'Na-save ang reference noong ',refDone:'Na-save ang reference.',capturing:'Patuloy na patugtugin ang banda…',
+  louder:' ay {d} dB mas malakas kaysa sa reference',softer:' ay {d} dB mas mahina kaysa sa reference',faderUp:'; tumaas ang fader ng {f} dB mula noon → ibalik pababa ang fader.',faderDown:'; bumaba ang fader ng {f} dB mula noon → ibalik pataas ang fader.',
+  faderSame:'; hindi gumalaw ang fader → ang source mismo ang mas malakas (player, preamp gain, o layo ng mic). Tingnan muna ang gain bago galawin ang fader.',faderSameSoft:'; hindi gumalaw ang fader → ang source mismo ang mas mahina (player, layo ng mic, o cable). Tingnan muna ang source bago itaas ang fader.',
+  clip:' ay nagki-clip sa preamp → ibaba ang gain ng channel na iyon, hindi ang fader.',mutedSig:' ay may signal pero naka-mute → dapat ba itong bukas?',
+  nosig:' ay may signal noong reference Sunday pero wala ngayon → natanggal, naka-mute sa source, o maling input.',
+  mud:'Mud sa low-mids (150–400 Hz). Pinakamalaking sanhi: ',boom:'Sobrang sub (20–60 Hz). Pinakamalaking sanhi: ',harsh:'Harsh ang presence (1.5–5 kHz). Pinakamalaking sanhi: ',
+  mudFix:' → cut ng 2–4 dB sa paligid ng 250 Hz sa mga channel na iyon, at high-pass ang lahat maliban sa kick at bass.',boomFix:' → high-pass ang mga channel na iyon (80–120 Hz).',harshFix:' → ibaba ang 3 kHz sa mga channel na iyon para ang lead vocal ang may-ari nito.',
+  ok:'Lahat ay nasa loob ng 3 dB ng reference. Tenga na ang gamitin para sa lasa.',noRef:'Wala pang reference. Sa Sunday na tama ang mix, pindutin ang “I-save bilang reference Sunday” habang tumutugtog ang buong banda.',
+  waiting:'Naghihintay ng signal…'}};
+function t(k){var l=(window.AgapayLang&&AgapayLang.now())||'en';return (T[l]||T.en)[k]||T.en[k]||k}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var st=load(KEY,{names:{},fk:{},ref:null});
+var ws=null,linked=false,frame=null,smooth={},lastRecT=0,cap=null,rowsBuilt=0;
+
+function defaultFk(i){return i<=16?'ip'+i:i<=18?'st1':i<=20?'st2':''}
+function nameOf(i){return st.names[i]||('Ch '+i)}
+function fkOf(i){return st.fk[i]!=null?st.fk[i]:defaultFk(i)}
+
+function connect(){
+  try{ws=new WebSocket('ws://127.0.0.1:51330')}catch(e){setTimeout(connect,3000);return}
+  ws.onopen=function(){linked=true;ui()};
+  ws.onclose=function(){linked=false;frame=null;ui();setTimeout(connect,3000)};
+  ws.onerror=function(){};
+  ws.onmessage=function(ev){try{frame=JSON.parse(ev.data)}catch(e){return}onFrame()};
+}
+function ui(){
+  var c=$('chipLink');c.className='chip '+(linked?'ok':'warn');c.textContent=t(linked?'linked':'unlinked');
+  $('setupBody').hidden=linked;$('chCard').hidden=!linked;$('recCard').hidden=!linked;
+  var q=$('chipCq');q.hidden=!linked;if(linked&&frame){q.className='chip '+(frame.cq?'ok':'warn');q.textContent=t(frame.cq?'cqOn':'cqOff')}
+  var d=$('chipDev');d.hidden=!(linked&&frame);if(frame){d.className='chip';d.textContent=frame.device+' · '+frame.ch.length+' ch'}
+  $('refClear').hidden=!st.ref;$('refNote').textContent=st.ref?t('refNote')+st.ref.date:'';
+}
+function buildRows(n){var tb=$('rows');tb.innerHTML='';
+  for(var i=1;i<=n;i++){var tr=document.createElement('tr');tr.innerHTML='<td class="num">'+i+'</td><td><input type="text" data-i="'+i+'" value=""></td><td><div class="lvl"><i></i><b></b></div></td><td class="num hide-s"></td><td class="d"></td><td class="num"></td><td class="d hide-s"></td><td class="hide-s"><span class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></span></td>';
+    var inp=tr.querySelector('input');inp.value=st.names[i]||'';inp.placeholder='Ch '+i;inp.onchange=function(){var k=this.getAttribute('data-i');if(this.value.trim())st.names[k]=this.value.trim();else delete st.names[k];save(KEY,st)};
+    var sel=document.createElement('select');FADER_KEYS.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k||'—';sel.appendChild(o)});sel.value=fkOf(i);sel.setAttribute('data-i',i);sel.title='Fader';
+    sel.onchange=function(){st.fk[this.getAttribute('data-i')]=this.value;save(KEY,st)};
+    var fcell=tr.children[5];fcell.innerHTML='<span class="num fv"></span> ';fcell.appendChild(sel);
+    tb.appendChild(tr)}
+  rowsBuilt=n}
+function onFrame(){
+  if(!linked)return;var chs=frame.ch;if(chs.length!==rowsBuilt)buildRows(chs.length);
+  ui();
+  var rows=$('rows').children;
+  chs.forEach(function(c,idx){var i=c.i;var p=Math.pow(10,c.rms/10);smooth[i]=smooth[i]?smooth[i]+(p-smooth[i])*0.1:p;var lv=10*Math.log10(smooth[i]);
+    if(cap){cap.sum[i]=(cap.sum[i]||0)+p;cap.bands[i]=cap.bands[i]||[0,0,0,0,0,0];for(var k=0;k<6;k++)cap.bands[i][k]+=Math.pow(10,c.bands[k]/10);cap.n[i]=(cap.n[i]||0)+1;var fkc=fkOf(i);if(fkc&&frame.faders[fkc]!==undefined)cap.f[i]=frame.faders[fkc]}
+    var tr=rows[idx];if(!tr)return;var fk=fkOf(i),fader=fk?frame.faders[fk]:undefined,muted=fk?frame.mutes[fk]:undefined;
+    var m=tr.children[2].firstChild;var w=Math.max(0,Math.min(100,(lv+60)/60*100));m.firstChild.style.setProperty('--w',w+'%');m.firstChild.style.setProperty('--lc',c.peak>-1?'var(--bad)':lv>-6?'var(--warn)':'var(--ok)');
+    m.lastChild.style.setProperty('--p',Math.max(0,Math.min(100,(c.peak+60)/60*100))+'%');
+    if(st.ref&&st.ref.ch[i]){m.classList.add('ref');m.style.setProperty('--r',Math.max(0,Math.min(100,(st.ref.ch[i].lv+60)/60*100))+'%')}else m.classList.remove('ref');
+    tr.children[3].textContent=c.peak.toFixed(0)+(c.peak>-1?' ':'');tr.children[3].innerHTML=c.peak.toFixed(0)+(c.peak>-1?' <span class="badge clip">CLIP</span>':'');
+    var d=tr.children[4];if(st.ref&&st.ref.ch[i]&&lv>-60){var dd=lv-st.ref.ch[i].lv;d.textContent=(dd>=0?'+':'−')+Math.abs(dd).toFixed(1);d.className='d '+(Math.abs(dd)<=3?'ok':Math.abs(dd)<=6?'warn':'bad')}else{d.textContent='';d.className='d'}
+    var fv=tr.children[5].querySelector('.fv');fv.innerHTML=(fader===undefined?'—':fader===null?'−∞':(fader>0?'+':'')+fader.toFixed(0)+' dB')+(muted?' <span class="badge mute">MUTE</span>':'');
+    var fd=tr.children[6];if(st.ref&&st.ref.ch[i]&&st.ref.ch[i].f!=null&&fader!=null){var df=fader-st.ref.ch[i].f;fd.textContent=(df>=0?'+':'−')+Math.abs(df).toFixed(0);fd.className='d hide-s '+(Math.abs(df)<=1?'ok':Math.abs(df)<=3?'warn':'bad')}else{fd.textContent='';fd.className='d hide-s'}
+    var mini=tr.children[7].firstChild.children;var mx=Math.max.apply(null,c.bands);for(k=0;k<6;k++)mini[k].style.setProperty('--h',Math.max(8,Math.min(100,(c.bands[k]-mx+30)/30*100))+'%');
+  });
+  var now=Date.now();if(now-lastRecT>2000){lastRecT=now;recommend(chs)}
+}
+function fmtD(s,o){return s.replace('{d}',o.d).replace('{f}',o.f)}
+function recommend(chs){var out=[];var anySig=false;
+  chs.forEach(function(c){var i=c.i,lv=10*Math.log10(smooth[i]||1e-12),fk=fkOf(i),fader=fk?frame.faders[fk]:undefined,muted=fk?frame.mutes[fk]:undefined,nm=nameOf(i);
+    if(lv>-50)anySig=true;
+    if(c.peak>-1)out.push(['bad',nm+t('clip')]);
+    if(muted&&lv>-40)out.push(['warn',nm+t('mutedSig')]);
+    if(st.ref&&st.ref.ch[i]){var r=st.ref.ch[i];
+      if(r.lv>-45&&lv<-55){out.push(['bad',nm+t('nosig')]);return}
+      if(lv>-55){var dd=lv-r.lv;if(Math.abs(dd)>3){var df=(fader!=null&&r.f!=null)?fader-r.f:null;var s=nm+fmtD(t(dd>0?'louder':'softer'),{d:Math.abs(dd).toFixed(0)});
+        if(df!=null&&Math.abs(df)>=2&&(df>0)===(dd>0))s+=fmtD(t(df>0?'faderUp':'faderDown'),{f:Math.abs(df).toFixed(0)});else if(df!=null)s+=t(dd>0?'faderSame':'faderSameSoft');
+        out.push([Math.abs(dd)>6?'bad':'warn',s])}}}
+  });
+  // tone: estimate the post-fader mix per band from channel bands + fader gain, find the loudest contributors
+  var bandSum=[0,0,0,0,0,0],contrib=[];
+  chs.forEach(function(c){var i=c.i,fk=fkOf(i),fader=fk?frame.faders[fk]:undefined,muted=fk?frame.mutes[fk]:undefined;if(muted||fader===null)return;var g=Math.pow(10,(fader||0)/10);var v=[];
+    for(var k=0;k<6;k++){var p=Math.pow(10,c.bands[k]/10)*g;v.push(p);bandSum[k]+=p}contrib.push({i:i,v:v})});
+  function top(k){var l=contrib.map(function(c){return [nameOf(c.i),c.v[k]/(bandSum[k]||1)]}).sort(function(a,b){return b[1]-a[1]}).filter(function(x){return x[1]>=0.2}).slice(0,3);return l.map(function(x){return x[0]+' '+(x[1]*100).toFixed(0)+'%'}).join(', ')}
+  if(anySig&&bandSum[1]>0){var db=bandSum.map(function(p){return 10*Math.log10(p+1e-20)});
+    if(db[2]>db[1]+2)out.push(['warn',t('mud')+top(2)+t('mudFix')]);
+    if(db[0]>db[1]+1)out.push(['warn',t('boom')+top(0)+t('boomFix')]);
+    if(db[4]>db[3]-2)out.push(['warn',t('harsh')+top(4)+t('harshFix')])}
+  if(!anySig)out=[['info',t('waiting')]];else if(!st.ref)out.push(['info',t('noRef')]);else if(!out.length)out.push(['ok',t('ok')]);
+  var el=$('recs'),sig=JSON.stringify(out);if(el.dataset.sig===sig)return;el.dataset.sig=sig;el.innerHTML='';
+  out.forEach(function(r){var d=document.createElement('div');d.className='rec '+r[0];d.textContent=r[1];el.appendChild(d)});
+}
+$('refBtn').onclick=function(){if(!linked||cap)return;cap={sum:{},bands:{},n:{},f:{}};var left=30,cd=$('cdRef');cd.textContent=left;$('refNote').textContent=t('capturing');
+  var iv=setInterval(function(){left--;cd.textContent=left>0?left:'';if(left<=0){clearInterval(iv);var ref={date:new Date().toISOString().slice(0,10),ch:{}};
+    Object.keys(cap.n).forEach(function(i){ref.ch[i]={lv:+(10*Math.log10(cap.sum[i]/cap.n[i])).toFixed(1),bands:cap.bands[i].map(function(p){return +(10*Math.log10(p/cap.n[i])).toFixed(1)}),f:cap.f[i]!==undefined?cap.f[i]:null}});
+    cap=null;st.ref=ref;save(KEY,st);ui();$('refNote').textContent=t('refDone')+' '+t('refNote')+ref.date;$('recs').dataset.sig=''}},1000)};
+$('refClear').onclick=function(){st.ref=null;save(KEY,st);ui();$('recs').dataset.sig=''};
+document.addEventListener('agapaylang',function(){ui();$('recs').dataset.sig='';lastRecT=0});
+ui();connect();
+})();
+</script>
+</body>
+</html>
