@@ -172,6 +172,14 @@ summary{cursor:pointer;font-weight:600}
     <div class="when" data-tl="Soundcheck · bago ang service">Soundcheck · before the service</div>
     <h2 data-tl="Isa-isang i-check ang instrumento <small>Solo check: level at tone fingerprint ng bawat channel, kumpara sa na-remember na Sunday</small>">Check each instrument one at a time <small>Solo check: level and tone fingerprint per channel, compared with the remembered Sunday</small></h2>
     <p class="muted" data-tl="I-solo ang instrumento sa mixer, pindutin ang button nito, at tumugtog nang 10 segundo. Sasabihin ng app kung mas malakas o mas mahina kaysa sa Sunday na tama.">Solo the instrument on the mixer, press its button, and play for 10 seconds. The app says whether it is louder or softer than the Sunday that was right.</p>
+    <div class="row" style="margin:4px 0 8px"><label for="lineup" style="font-weight:600;font-size:14.5px" data-tl="Line-up ng banda">Band lineup</label><select id="lineup" style="flex:1 1 200px;font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+      <option value="" data-tl="Sariling listahan (walang preset)">My own list (no preset)</option>
+      <option value="acoustic" data-tl="Acoustic set: vocal, BGVs, acoustic, piano, cajon">Acoustic set: vocal, BGVs, acoustic, piano, cajon</option>
+      <option value="keys" data-tl="Keys-led: vocal, BGVs, piano, synth, bass, drums">Keys-led: vocal, BGVs, piano, synth, bass, drums</option>
+      <option value="full" data-tl="Full band: may electric guitars">Full band: with electric guitars</option>
+      <option value="small" data-tl="Small group / outreach: vocal at isang guitar o keys">Small group / outreach: vocal and one guitar or keys</option>
+    </select></div>
+    <p class="small" id="lineupNote" style="margin:-2px 0 6px"></p>
     <ul class="inst" id="instList"></ul>
     <div class="row"><input type="text" id="instNew" placeholder="e.g. Cajon" style="flex:1 1 140px;font-size:15px;min-height:40px"><button type="button" id="instAdd" data-tl="+ Idagdag">+ Add</button></div>
   </section>
@@ -241,7 +249,9 @@ var BANDS=[[20,60],[60,150],[150,400],[400,1500],[1500,5000],[5000,16000]],NAMES
 var DEFAULT_OFFSET=105;
 var T={en:{
   micOn:'Mic: listening',micOff:'Mic: off',refOn:'Remembered Sunday: ',refOff:'No remembered Sunday yet',
-  solo:'Solo 10 s',remove:'remove',noSolo:'Not checked yet',noRefSolo:'Checked. No remembered Sunday to compare with yet.',
+  solo:'Solo 10 s',remove:'remove',noSolo:'Not checked yet',noRefSolo:'Checked. No remembered Sunday to compare with yet.',anchor:'Checked. The lead vocal is the anchor; the others are compared to it.',needVocal:'Checked. Solo the lead vocal first to compare.',
+  techP:'{d} dB vs typical for this lineup, relative to the lead vocal',lineupNote:'Starter balance for this lineup (typical levels relative to the lead vocal). A remembered Sunday takes over once you have one.',lineupOff:'No preset. Verdicts appear once a Sunday is remembered.',refPreset:'Reference: typical balance for your lineup',
+  pUp:['{band} is stronger than typical for this lineup','Turn down {who} a little.','{band}: +{d} dB vs lineup preset'],pDown:['{band} is weaker than typical for this lineup','Bring it up a little.','{band}: −{d} dB vs lineup preset'],pOk:['Close to the typical balance for this lineup','All six bands within 3 dB of the starter balance. Remember this Sunday when it sounds right.'],
   sOk:'Just right',sLoud:'A bit loud: turn down about {d}',sSoft:'A bit soft: turn up about {d}',sLoud2:'Too loud: turn down about {d}',sSoft2:'Too soft: turn up about {d}',
   tech:'{d} dB vs remembered Sunday',
   startFirst:'Press Listen first.',waiting:'Waiting for the band…',listenFirst:'Press Listen, then have the band play.',
@@ -270,7 +280,9 @@ var T={en:{
       ['That is the whole app','Four steps, one button to remember. Everything else is under Setup and more: real dBA with an SPL meter, the detailed mix page, the speaker calculator, and Mixer Mode for a CQ. Ready to try it with your own band?']]},
  tl:{
   micOn:'Mic: nakikinig',micOff:'Mic: naka-off',refOn:'Na-remember na Sunday: ',refOff:'Wala pang na-remember na Sunday',
-  solo:'Solo 10 s',remove:'alisin',noSolo:'Hindi pa na-check',noRefSolo:'Na-check. Wala pang na-remember na Sunday na pagkukumparahan.',
+  solo:'Solo 10 s',remove:'alisin',noSolo:'Hindi pa na-check',noRefSolo:'Na-check. Wala pang na-remember na Sunday na pagkukumparahan.',anchor:'Na-check. Ang lead vocal ang batayan; dito ikukumpara ang iba.',needVocal:'Na-check. I-solo muna ang lead vocal para makumpara.',
+  techP:'{d} dB vs karaniwan para sa lineup na ito, kumpara sa lead vocal',lineupNote:'Panimulang balanse para sa lineup na ito (karaniwang level kumpara sa lead vocal). Papalitan ito ng na-remember na Sunday kapag meron na.',lineupOff:'Walang preset. Lalabas ang sagot kapag may na-remember na Sunday.',refPreset:'Reference: karaniwang balanse para sa lineup ninyo',
+  pUp:['Mas malakas ang {band} kaysa karaniwan para sa lineup na ito','Hinaan nang kaunti ang {who}.','{band}: +{d} dB vs lineup preset'],pDown:['Mas mahina ang {band} kaysa karaniwan para sa lineup na ito','Lakasan nang kaunti.','{band}: −{d} dB vs lineup preset'],pOk:['Malapit sa karaniwang balanse para sa lineup na ito','Lahat ng anim na band ay nasa loob ng 3 dB ng panimulang balanse. I-remember ang Sunday kapag tama na ang tunog.'],
   sOk:'Tama lang',sLoud:'Medyo malakas: hinaan ng mga {d}',sSoft:'Medyo mahina: lakasan ng mga {d}',sLoud2:'Sobrang lakas: hinaan ng mga {d}',sSoft2:'Sobrang hina: lakasan ng mga {d}',
   tech:'{d} dB vs na-remember na Sunday',
   startFirst:'Pindutin muna ang Makinig.',waiting:'Naghihintay sa banda…',listenFirst:'Pindutin ang Makinig, tapos patugtugin ang banda.',
@@ -344,14 +356,31 @@ function loop(){if(!running)return;raf=requestAnimationFrame(loop);var now=perfo
 
 /* ---------- pills ---------- */
 function pills(){var m=$('pillMic');m.className='pill'+(running?' on':'');m.textContent=t(running?'micOn':'micOff');
-  var r=$('pillRef');r.className='pill'+(remembered()?' on':'');r.textContent=remembered()?t('refOn')+remDate():t('refOff');
+  var r=$('pillRef');r.className='pill'+(remembered()||preset()?' on':'');r.textContent=remembered()?t('refOn')+remDate():preset()?t('refPreset'):t('refOff');if(typeof lineupUI==='function')lineupUI();
   $('remClear').hidden=!remembered();$('remSt').textContent=remembered()?fill(t('remDone'),{date:remDate()}):''}
+
+/* ---------- lineup presets: typical level vs lead vocal (dB, as heard in the room) and band balance ---------- */
+var TYP={'Lead vocal':0,'BGVs':-5,'Piano':-6,'Synth / 2nd keys':-9,'Acoustic guitar':-8,'Electric guitar':-8,'Bass':-5,'Kick':-4,'Snare':-5,'Overheads':-9,'Cajon':-7,'Drums':-4,'Violin':-8,'Flute':-9,'Ukulele':-9,'Guitar':-8,'Keys':-6};
+var LINEUPS={
+  acoustic:{names:['Lead vocal','BGVs','Acoustic guitar','Piano','Cajon'],bands:[-14,-6,-2,0,-5,-12]},
+  keys:{names:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Bass','Kick','Snare','Overheads'],bands:[-8,-3,-2,0,-6,-13]},
+  full:{names:['Lead vocal','BGVs','Piano','Synth / 2nd keys','Acoustic guitar','Electric guitar','Bass','Kick','Snare','Overheads'],bands:[-6,-2,-2,0,-6,-12]},
+  small:{names:['Lead vocal','Acoustic guitar','Keys'],bands:[-18,-8,-3,0,-5,-12]}};
+function preset(){return solo.lineup&&LINEUPS[solo.lineup]||null}
+function typOf(n){if(TYP[n]!=null)return TYP[n];var k=n.toLowerCase();if(/vocal|singer/.test(k))return k.indexOf('lead')>=0?0:-5;if(/bgv|backup|choir/.test(k))return -5;if(/piano|keys|keyboard/.test(k))return -6;if(/synth|pad/.test(k))return -9;if(/acoustic/.test(k))return -8;if(/electric|lead gtr/.test(k))return -8;if(/bass/.test(k))return -5;if(/kick/.test(k))return -4;if(/snare|drum/.test(k))return -5;if(/overhead|cymbal|hat/.test(k))return -9;if(/cajon|perc/.test(k))return -7;return null}
+$('lineup').onchange=function(){var v=this.value;solo.lineup=v;if(v&&LINEUPS[v]){var keep=solo.today;solo.names=LINEUPS[v].names.slice();solo.today={};solo.names.forEach(function(n){if(keep[n])solo.today[n]=keep[n]})}save(KSOLO,solo);renderInst();pills();$('mixV').dataset.sig='';renderMix(running?bandCur:null)};
+function lineupUI(){$('lineup').value=solo.lineup||'';$('lineupNote').textContent=preset()?t('lineupNote'):(remembered()?'':t('lineupOff'))}
 
 /* ---------- step 1: solo ---------- */
 function totalDb(b){var s=0;for(var k=0;k<6;k++)s+=Math.pow(10,b[k]/10)*Math.log2(BANDS[k][1]/BANDS[k][0]);return 10*Math.log10(s)}
-function soloVerdict(n){var td=solo.today[n],rf=solo.ref[n];if(!td)return ['',t('noSolo'),''];if(!rf)return ['',t('noRefSolo'),''];
-  var d=td.level-rf.level,a=Math.abs(d),r=Math.round(a);var k=a<=2?'ok':a<=4?'warn':'bad';
-  var s=a<=2?t('sOk'):a<=4?t(d>0?'sLoud':'sSoft'):t(d>0?'sLoud2':'sSoft2');return [k,fill(s,{d:r}),fill(t('tech'),{d:(a<0.05?'':d>=0?'+':'−')+a.toFixed(1)})]}
+function verdictFrom(d,techKey){var a=Math.abs(d),r=Math.round(a);var k=a<=2?'ok':a<=4?'warn':'bad';
+  var s=a<=2?t('sOk'):a<=4?t(d>0?'sLoud':'sSoft'):t(d>0?'sLoud2':'sSoft2');return [k,fill(s,{d:r}),fill(t(techKey),{d:(a<0.05?'':d>=0?'+':'−')+a.toFixed(1)})]}
+function soloVerdict(n){var td=solo.today[n],rf=solo.ref[n];if(!td)return ['',t('noSolo'),''];
+  if(rf)return verdictFrom(td.level-rf.level,'tech');
+  if(preset()){var typ=typOf(n);var lv=solo.today['Lead vocal'];
+    if(typ===0)return ['ok',t('anchor'),''];if(typ==null)return ['',t('noRefSolo'),''];if(!lv)return ['',t('needVocal'),''];
+    return verdictFrom(td.level-(lv.level+typ),'techP')}
+  return ['',t('noRefSolo'),'']}
 function renderInst(){var ul=$('instList');ul.innerHTML='';
   solo.names.forEach(function(n,i){var li=document.createElement('li');var v=soloVerdict(n);
     li.innerHTML='<span><span class="nm"></span><span class="vd"><b></b><small></small></span></span><span style="display:flex;gap:4px"><button type="button" class="sb"></button><button type="button" class="x" title="">×</button></span>';
@@ -375,6 +404,8 @@ function who(v,band){var a=attribute(v,band);return a?t('mostly')+a:t('theBand')
 function mixVerdicts(v){var out=[];var mx=Math.max.apply(null,v);
   if(mixref){var dev=[];for(var k=0;k<6;k++){var d=(v[k]-mx)-(mixref.v[k]-mixref.max);if(Math.abs(d)>3){var s=t(d>0?'rUp':'rDown');dev.push([Math.abs(d)>6?'bad':'warn',fill(s[0],{band:t('bands')[k]}),fill(s[1],{who:who(v,k)}),fill(s[2],{band:NAMES[k],d:Math.abs(d).toFixed(0)})])}}
     if(!dev.length)out.push(['ok',t('rOk')[0],t('rOk')[1],'']);else out=dev.slice(0,2)}
+  else if(preset()){var pb=preset().bands,pm=Math.max.apply(null,pb),dev2=[];for(k=0;k<6;k++){var d2=(v[k]-mx)-(pb[k]-pm);if(Math.abs(d2)>3){var s2=t(d2>0?'pUp':'pDown');dev2.push([Math.abs(d2)>6?'bad':'warn',fill(s2[0],{band:t('bands')[k]}),fill(s2[1],{who:who(v,k)}),fill(s2[2],{band:NAMES[k],d:Math.abs(d2).toFixed(0)})])}}
+    if(!dev2.length)out.push(['ok',t('pOk')[0],t('pOk')[1],'']);else out=dev2.slice(0,2)}
   else{var S=v[0],L=v[1],LM=v[2],M=v[3],P=v[4],A=v[5];
     function add(k,key,band){var s=t(key);out.push([k,s[0],fill(s[1],{who:who(v,band)}),s[2]])}
     if(LM>L+2)add('warn','mud',2);if(S>L+1)add('warn','boom',0);if(P<M-10)add('bad','buried',4);if(P>M-2)add('warn','harsh',4);if(L<M-4)add('warn','thin',1);if(A<P-12)add('warn','dull',5);
