@@ -181,7 +181,7 @@ TL = f'''
 <table class="rq"><tr><th></th><th>Civil wedding</th><th>Church wedding</th></tr>
 <tr><td>Nagkakasal</td><td>Judge (sa loob ng jurisdiction ng court), o mayor ng city/municipality{{R:fc}}{{R:lgc}}</td><td>Pari, pastor, minister, imam o rabbi na rehistrado sa PSA (may CRASM), sa loob ng awtoridad ng kanyang church, at kahit isa sa inyo ay kabilang sa church niya{{R:fc}}</td></tr>
 <tr><td>Dagdag na requirements</td><td>Karaniwang wala, maliban sa hinihingi ng LGU</td><td>Itinatakda ng church: hal. baptismal at confirmation certificate, canonical interview, Pre-Cana, banns para sa Catholic{{R:cathedral}}; pre-marital counseling at membership para sa maraming evangelical church</td></tr>
-<tr><td>Saan</td><td>Office ng judge o mayor; sa ibang lugar kung may written request{{R:fc}}</td><td>Church, chapel o temple; sa ibang lugar kung may written request{{R:fc}}</td></tr></table>
+<tr><td>Saan</td><td>Office ng judge o mayor; sa ibang venue kung may notarized Affidavit of Request for Change of Venue{{R:fc}}</td><td>Church, chapel o temple; sa ibang venue kung may notarized Affidavit of Request for Change of Venue{{R:fc}}</td></tr></table>
 <p>Detalye sa <a href="{g('civil-wedding-philippines','fil')}">Civil wedding</a> at <a href="{g('church-wedding-requirements','fil')}">Church wedding</a>.</p>
 <h2 id="gastos">4. Magkano ang babayaran sa gobyerno</h2>
 <ul>
@@ -221,7 +221,7 @@ EN = f'''
 <table class="rq"><tr><th></th><th>Civil wedding</th><th>Church wedding</th></tr>
 <tr><td>Officiant</td><td>A judge (within the court’s jurisdiction) or the city or municipal mayor{{R:fc}}{{R:lgc}}</td><td>A priest, pastor, minister, imam or rabbi registered with the PSA (holding a CRASM), acting within the authority of his church, where at least one of you belongs to that church{{R:fc}}</td></tr>
 <tr><td>Extra requirements</td><td>Usually none beyond what the LGU asks</td><td>Set by the church: e.g. baptismal and confirmation certificates, canonical interview, Pre-Cana and banns for Catholics{{R:cathedral}}; pre-marital counseling and membership in many evangelical churches</td></tr>
-<tr><td>Where</td><td>The judge’s or mayor’s office; elsewhere on written request{{R:fc}}</td><td>Church, chapel or temple; elsewhere on written request{{R:fc}}</td></tr></table>
+<tr><td>Where</td><td>The judge’s or mayor’s office; another venue with a notarized Affidavit of Request for Change of Venue{{R:fc}}</td><td>Church, chapel or temple; another venue with a notarized Affidavit of Request for Change of Venue{{R:fc}}</td></tr></table>
 <p>Details in <a href="{g('civil-wedding-philippines','en')}">Civil wedding</a> and <a href="{g('church-wedding-requirements','en')}">Church wedding</a>.</p>
 <h2 id="cost">4. What you pay the government</h2>
 <ul>
@@ -295,7 +295,7 @@ TL = f'''
 <li>Kunin ang marriage license sa ika-11 araw o pagkatapos. Tingnan ang expiry na nakatatak dito.{{R:fc}}{{R:qc}}</li>
 <li>Ibigay ang license sa judge, mayor o pastor/pari na magkakasal, kasama ang ibang papeles na hinihingi niya.</li>
 <li>Pumili ng dalawang witness na nasa legal na edad (18 pataas).{{R:fc}}</li>
-<li>Kung sa labas ng court, office ng mayor o church ang kasal: gumawa ng written request sa nagkakasal.{{R:fc}}</li>
+<li>Kung sa labas ng court, office ng mayor o church ang kasal (garden, hotel, bahay, venue): gumawa at pa-notaryo ang <b>Affidavit of Request for Change of Venue</b> na pirmado ninyong dalawa, at ibigay sa nagkakasal. Hihingin din ito ng LCR sa registration.{{R:fc}}{{R:qc}} Detalye sa <a href="{g('marriage-license-requirements','fil')}#venue">requirements</a>; may <a href="/change-of-venue/">libreng maker</a>.</li>
 </ul>
 <h2 id="araw">Araw ng kasal</h2>
 <ul class="chk">
@@ -349,7 +349,7 @@ EN = f'''
 <li>Claim the marriage license on or after the 11th day. Check the expiry stamped on it.{{R:fc}}{{R:qc}}</li>
 <li>Give the license to the judge, mayor or pastor/priest who will officiate, with any other papers they ask for.</li>
 <li>Choose two witnesses of legal age (18 and above).{{R:fc}}</li>
-<li>If the wedding is outside the court, the mayor’s office or the church: write the request to the officiant.{{R:fc}}</li>
+<li>If the wedding is outside the court, the mayor’s office or the church (garden, hotel, home, venue): prepare and notarize the <b>Affidavit of Request for Change of Venue</b> signed by both of you, and give it to the officiant. The LCR asks for it at registration too.{{R:fc}}{{R:qc}} Details in the <a href="{g('marriage-license-requirements','en')}#venue">requirements</a>; there is a <a href="/change-of-venue/">free maker</a>.</li>
 </ul>
 <h2 id="day">Wedding day</h2>
 <ul class="chk">
@@ -379,7 +379,7 @@ write('wedding-timeline',
 # 3. MARRIAGE LICENSE REQUIREMENTS
 # =====================================================================================
 TL = f'''
-<nav class="toc" aria-label="Laman"><b>Laman ng gabay</b><a href="#saan">Saan mag-apply</a><a href="#lahat">Para sa lahat</a><a href="#edad">18–25</a><a href="#kaso">Espesyal na kaso</a><a href="#psa">Paano kumuha ng PSA papers</a><a href="#proseso">Proseso at bayad</a><a href="#exempt">Walang license?</a></nav>
+<nav class="toc" aria-label="Laman"><b>Laman ng gabay</b><a href="#saan">Saan mag-apply</a><a href="#lahat">Para sa lahat</a><a href="#edad">18–25</a><a href="#kaso">Espesyal na kaso</a><a href="#psa">Paano kumuha ng PSA papers</a><a href="#proseso">Proseso at bayad</a><a href="#exempt">Walang license?</a><a href="#venue">Affidavit of Change of Venue</a></nav>
 <p>Ang marriage license ang papeles na nagsasabing malaya kayong magpakasal. Ang Local Civil Registrar (LCR) ang naglalabas nito, at ang Family Code ang nagtatakda ng pangunahing requirements; ang LGU ang nagdadagdag ng forms at bayad.{{R:fc}} Nasa ibaba ang kumpletong listahan, na may halimbawa mula sa Quezon City.{{R:qc}}</p>
 <h2 id="saan">1. Saan mag-apply</h2>
 <p>Sa LCR ng city o municipality kung saan <b>karaniwang nakatira</b> ang kahit isa sa inyo.{{R:fc}} Magkahiwalay na sworn application ang pipirmahan ng bawat isa, kaya parehong personal na pupunta.{{R:fc}} Kahit saan sa Pilipinas puwedeng gamitin ang license kapag nailabas na.{{R:fc}}</p>
@@ -420,10 +420,19 @@ TL = f'''
 </ol>
 <h2 id="exempt">7. Kailan hindi kailangan ng license</h2>
 <p>Iilan lang ang exemption sa Family Code: kasal kapag nasa bingit ng kamatayan ang isa (articulo mortis); kapag walang transportasyon papunta sa LCR mula sa tinitirhan; kasal ng mga Muslim at katutubo ayon sa kanilang kaugalian; at ang mag-asawang <b>limang taon nang nagsasama</b> bilang mag-asawa nang walang legal impediment, na pipirma ng affidavit at ang nagkasal ay magpapatunay na walang impediment.{{R:fc}} Sa lahat ng iba pang kaso, void ang kasal na walang license.{{R:fc}}</p>
+<h2 id="venue">8. Affidavit of Request for Change of Venue: kung sa labas ng church o court ang kasal</h2>
+<p>Ayon sa Article 8 ng Family Code, ang kasal ay isinasagawa nang pampubliko sa chambers ng judge o sa open court, sa church, chapel o temple, o sa office ng consul-general, <b>at hindi sa ibang lugar</b>. Tatlo lang ang exception: kasal sa bingit ng kamatayan, kasal sa liblib na lugar, at <b>kapag parehong hiniling ng ikakasal sa nagkakasal, nang nakasulat</b>, na sa bahay o sa lugar na itinalaga nila ang kasal, na nakasaad sa isang <b>sworn statement</b>.{{R:fc}} Ang sworn statement na ito ang karaniwang tinatawag na <b>Affidavit of Request for Change of Venue</b> (o “Request for the Celebration of Marriage in a place other than those authorized by law”).</p>
+<ul>
+<li><b>Kailan kailangan:</b> garden wedding, hotel, resort, beach, reception venue, bahay, o kahit event hall na hindi church, chapel o temple, at hindi court o office ng mayor. Kahit pastor ang magkakasal, kailangan ito kapag sa labas ng lugar ng sambahan ang kasal.{{R:fc}}</li>
+<li><b>Sino ang gagawa:</b> kayong dalawa ang affiant; nakasaad ang buong pangalan ninyo, ang eksaktong address ng venue, ang petsa, at ang pangalan ng solemnizing officer na hinihilingan. <b>Pa-notaryo.</b>{{R:fc}}</li>
+<li><b>Kailan ibibigay:</b> bago ang kasal, sa nagkakasal. Hinihingi rin ito ng LCR sa registration ng Certificate of Marriage kapag hindi sa church, court o office ng mayor ang kasal; sa Quezon City nakalista ito bilang “notarized request for celebration of marriage in a place other than those authorized by law.”{{R:qc}}</li>
+<li><b>Tandaan:</b> hindi ito pumapalit sa marriage license, at hindi nito pinapalawak ang territorial jurisdiction ng nagkakasal: dapat nasa loob pa rin ng jurisdiction ng judge, ng city o municipality ng mayor, o ng CRASM ng pastor ang venue.{{R:fc}}{{R:lgc}}</li>
+</ul>
+<div class="cta"><p>Gawin ang affidavit sa isang form: punan ang ikakasal, ang magkakasal at ang venue, i-print, pa-notaryo. May blangkong Word template din.</p><a class="btn" href="/change-of-venue/">Buksan ang Affidavit Maker ›</a></div>
 <div class="cta"><p>I-print ang lahat ng ito bilang checklist.</p><a class="btn" href="{g('wedding-checklist','fil')}">Buksan ang checklist ›</a></div>
 '''
 EN = f'''
-<nav class="toc" aria-label="Contents"><b>In this guide</b><a href="#where">Where to apply</a><a href="#all">For everyone</a><a href="#age">Ages 18–25</a><a href="#cases">Special cases</a><a href="#psa">Getting PSA papers</a><a href="#process">Process and fees</a><a href="#exempt">No license?</a></nav>
+<nav class="toc" aria-label="Contents"><b>In this guide</b><a href="#where">Where to apply</a><a href="#all">For everyone</a><a href="#age">Ages 18–25</a><a href="#cases">Special cases</a><a href="#psa">Getting PSA papers</a><a href="#process">Process and fees</a><a href="#exempt">No license?</a><a href="#venue">Affidavit of Change of Venue</a></nav>
 <p>The marriage license is the paper that says you are free to marry. The Local Civil Registrar (LCR) issues it, the Family Code sets the core requirements, and the LGU adds its own forms and fees.{{R:fc}} Below is the complete list, with Quezon City as a worked example.{{R:qc}}</p>
 <h2 id="where">1. Where to apply</h2>
 <p>At the LCR of the city or municipality where either of you <b>habitually resides</b>.{{R:fc}} Each of you signs a separate sworn application, so both appear in person.{{R:fc}} Once issued, the license can be used anywhere in the Philippines.{{R:fc}}</p>
@@ -464,17 +473,26 @@ EN = f'''
 </ol>
 <h2 id="exempt">7. When no license is needed</h2>
 <p>The Family Code has only a few exemptions: a marriage when one party is at the point of death (articulo mortis); when there is no means of transportation from the residence to the LCR; marriages of Muslims and indigenous peoples under their customs; and a couple who have <b>lived together for at least five years</b> as husband and wife without legal impediment, who sign an affidavit while the officiant certifies that no impediment exists.{{R:fc}} In every other case, a marriage without a license is void.{{R:fc}}</p>
+<h2 id="venue">8. Affidavit of Request for Change of Venue: when the wedding is outside a church or court</h2>
+<p>Under Article 8 of the Family Code, a marriage is solemnized publicly in the judge’s chambers or in open court, in a church, chapel or temple, or at the consul-general’s office, <b>and not elsewhere</b>. There are only three exceptions: a marriage at the point of death, a marriage in a remote place, and <b>when both parties ask the officiant in writing</b> that the marriage be held at a house or place they designate, stated in a <b>sworn statement</b>.{{R:fc}} That sworn statement is what is commonly called the <b>Affidavit of Request for Change of Venue</b> (or “Request for the Celebration of Marriage in a place other than those authorized by law”).</p>
+<ul>
+<li><b>When it is needed:</b> a garden wedding, hotel, resort, beach, reception venue, a home, or any event hall that is not a church, chapel or temple and not a court or the mayor’s office. Even when a pastor officiates, it is needed whenever the wedding is outside the place of worship.{{R:fc}}</li>
+<li><b>Who makes it:</b> both of you are the affiants; it states your full names, the exact address of the venue, the date, and the name of the solemnizing officer being asked. <b>Have it notarized.</b>{{R:fc}}</li>
+<li><b>When to give it:</b> before the wedding, to the officiant. The LCR also asks for it when registering the Certificate of Marriage for a wedding held outside a church, court or mayor’s office; Quezon City lists it as a “notarized request for celebration of marriage in a place other than those authorized by law.”{{R:qc}}</li>
+<li><b>Remember:</b> it does not replace the marriage license, and it does not widen the officiant’s territorial jurisdiction: the venue must still be within the judge’s jurisdiction, the mayor’s city or municipality, or the pastor’s CRASM.{{R:fc}}{{R:lgc}}</li>
+</ul>
+<div class="cta"><p>Make the affidavit from one form: fill in the couple, the officiant and the venue, print, notarize. A blank Word template is included.</p><a class="btn" href="/change-of-venue/">Open the Affidavit Maker ›</a></div>
 <div class="cta"><p>Print all of this as a checklist.</p><a class="btn" href="{g('wedding-checklist','en')}">Open the checklist ›</a></div>
 '''
 write('marriage-license-requirements',
  ('Requirements sa marriage license sa Pilipinas: kumpletong listahan (2026) · Gabay',
   'PSA birth certificate, CENOMAR, PMOC certificate, parental consent o advice para sa 18–25, at ang dagdag para sa balo, annulled, foreigner at OFW.',
   'Requirements ng marriage license sa Pilipinas: ang kumpletong listahan',
-  'Saan mag-apply, ano ang dadalhin, ano ang dagdag kung 18–25, balo, annulled, foreigner o OFW, magkano, at kailan hindi kailangan ng license. Batay sa Family Code at sa mga opisyal na page.', TL),
+  'Saan mag-apply, ano ang dadalhin, ano ang dagdag kung 18–25, balo, annulled, foreigner o OFW, magkano, kailan hindi kailangan ng license, at ang Affidavit of Change of Venue. Batay sa Family Code at sa mga opisyal na page.', TL),
  ('Marriage license requirements in the Philippines: the complete list (2026) · Guide',
   'PSA birth certificate, CENOMAR, PMOC certificate, parental consent or advice for ages 18–25, and the extras for widowed, annulled, foreign and OFW applicants.',
   'Marriage license requirements in the Philippines: the complete list',
-  'Where to apply, what to bring, what is added for ages 18–25, widowed, annulled, foreigners or OFWs, what it costs, and when no license is needed. Based on the Family Code and official pages.', EN))
+  'Where to apply, what to bring, what is added for ages 18–25, widowed, annulled, foreigners or OFWs, what it costs, when no license is needed, and the Affidavit of Change of Venue. Based on the Family Code and official pages.', EN))
 
 # =====================================================================================
 # 4. CHECKLIST
@@ -515,7 +533,7 @@ TL = f'''
 <li>Catholic, kung balo/annulled/foreigner: Chancery clearance at dagdag na papeles{{R:cathedral}}</li>
 <li>Evangelical/Protestant: natapos ang pre-marital counseling at requirements ng church</li>
 <li>May valid na CRASM ang pastor o pari, at kahit isa sa inyo ay kabilang sa church niya{{R:fc}}{{R:crasm}}</li>
-<li>Kung sa labas ng church/court/office ng mayor ang kasal: written request sa nagkakasal{{R:fc}}</li>
+<li>Kung sa labas ng church/court/office ng mayor ang kasal (garden, hotel, bahay, venue): notarized <b>Affidavit of Request for Change of Venue</b>, pirmado ninyong dalawa, ibinigay sa nagkakasal bago ang kasal (<a href="/change-of-venue/">libreng maker</a>){{R:fc}}{{R:qc}}</li>
 </ul>
 <h2 id="araw">E. Araw ng kasal</h2>
 <ul class="chk">
@@ -526,7 +544,7 @@ TL = f'''
 </ul>
 <h2 id="after">F. Pagkatapos ng kasal</h2>
 <ul class="chk">
-<li>Naisumite ng nagkasal ang certificate sa LCR sa loob ng 15 araw (30 araw kung Article 34){{R:fc}}{{R:qc}}</li>
+<li>Naisumite ng nagkasal ang certificate sa LCR sa loob ng 15 araw (30 araw kung Article 34), kasama ang Affidavit of Change of Venue kung sa labas ng church o court ang kasal{{R:fc}}{{R:qc}}</li>
 <li>Certified copy mula sa LCR, nakuha{{R:qc}}</li>
 <li>PSA marriage certificate, ni-request pagkalipas ng 2–4 na buwan (Metro Manila) o 6+ buwan (probinsya){{R:psa-wait}}</li>
 <li>Napagdesisyunan ang apelyido ng babae (puwedeng manatili ang maiden name){{R:civ}}</li>
@@ -571,7 +589,7 @@ EN = f'''
 <li>Catholic, if widowed/annulled/foreigner: Chancery clearance and extra papers{{R:cathedral}}</li>
 <li>Evangelical/Protestant: pre-marital counseling and church requirements completed</li>
 <li>The pastor or priest holds a valid CRASM, and at least one of you belongs to his church{{R:fc}}{{R:crasm}}</li>
-<li>If marrying outside the church/court/mayor’s office: written request to the officiant{{R:fc}}</li>
+<li>If marrying outside the church/court/mayor’s office (garden, hotel, home, venue): notarized <b>Affidavit of Request for Change of Venue</b>, signed by both of you, given to the officiant before the wedding (<a href="/change-of-venue/">free maker</a>){{R:fc}}{{R:qc}}</li>
 </ul>
 <h2 id="day">E. Wedding day</h2>
 <ul class="chk">
@@ -582,7 +600,7 @@ EN = f'''
 </ul>
 <h2 id="after">F. After the wedding</h2>
 <ul class="chk">
-<li>Officiant filed the certificate with the LCR within 15 days (30 days under Article 34){{R:fc}}{{R:qc}}</li>
+<li>Officiant filed the certificate with the LCR within 15 days (30 days under Article 34), with the Affidavit of Change of Venue if the wedding was outside a church or court{{R:fc}}{{R:qc}}</li>
 <li>Certified copy from the LCR received{{R:qc}}</li>
 <li>PSA marriage certificate requested after 2–4 months (Metro Manila) or 6+ months (provinces){{R:psa-wait}}</li>
 <li>Wife’s surname decided (keeping the maiden name is allowed){{R:civ}}</li>
@@ -606,13 +624,13 @@ write('wedding-checklist',
 # =====================================================================================
 FAQ_C_TL = [
  ("Kailangan pa ba ng seminar kung civil wedding lang?", "Oo. Ang PMOC at ang Certificate of Compliance ay requirement ng marriage license, hindi ng simbahan, kaya kailangan ito sa civil at church wedding."),
- ("Puwede bang sa bahay o sa venue ang civil wedding?", "Ayon sa Family Code, sa office ng judge o ng mayor ang kasal, pero puwede sa ibang lugar kung parehong hihiling ang ikakasal sa pamamagitan ng written request sa nagkakasal."),
+ ("Puwede bang sa bahay o sa venue ang civil wedding?", "Ayon sa Family Code, sa office ng judge o ng mayor ang kasal, pero puwede sa ibang lugar kung parehong hihiling ang ikakasal sa pamamagitan ng notarized Affidavit of Request for Change of Venue na ibibigay sa nagkakasal bago ang kasal."),
  ("Magkano ang civil wedding?", "Ang marriage license ang pangunahing bayad sa gobyerno (hal. ₱250 sa Quezon City) at maliit na registration fee pagkatapos. Ang bayad para sa mismong seremonya, kung mayroon, ay itinatakda ng LGU o ng korte; itanong sa office ng mayor o sa court."),
  ("Puwede bang magpakasal sa mayor ng ibang city?", "Ang mayor ay nagkakasal sa loob ng teritoryo ng city o municipality niya. Ang license naman ay puwedeng gamitin kahit saan sa Pilipinas, kaya puwede kayong mag-apply ng license sa tinitirhan ninyo at magpakasal sa ibang LGU."),
 ]
 FAQ_C_EN = [
  ("Do we still need the seminar for a civil wedding?", "Yes. The PMOC and the Certificate of Compliance are requirements of the marriage license, not of the church, so they apply to civil and church weddings alike."),
- ("Can a civil wedding be held at home or at a venue?", "Under the Family Code the wedding is held at the judge’s or mayor’s office, but it may be held elsewhere if both parties ask for it in a written request to the officiant."),
+ ("Can a civil wedding be held at home or at a venue?", "Under the Family Code the wedding is held at the judge’s or mayor’s office, but it may be held elsewhere if both parties ask for it through a notarized Affidavit of Request for Change of Venue given to the officiant before the wedding."),
  ("How much does a civil wedding cost?", "The marriage license is the main government fee (e.g. ₱250 in Quezon City) plus a small registration fee afterwards. Any fee for the ceremony itself is set by the LGU or the court; ask the mayor’s office or the court."),
  ("Can we be married by the mayor of another city?", "A mayor solemnizes marriages within his or her own city or municipality. The license, however, is valid anywhere in the Philippines, so you can apply where you live and marry in another LGU."),
 ]
@@ -635,7 +653,7 @@ TL = f'''
 <li><b>Pagkatapos:</b> ipapasa ng nagkasal ang certificate sa LCR sa loob ng 15 araw; kayo ang may hawak ng original.{{R:fc}} Mag-request ng PSA copy pagkalipas ng ilang buwan.{{R:psa-wait}}</li>
 </ol>
 <h2 id="saan">4. Saan puwedeng ganapin</h2>
-<p>Sa chambers ng judge o sa open court, o sa office ng mayor. Puwede sa ibang lugar kung may kasal na nasa bingit ng kamatayan o sa liblib na lugar, o <b>kung parehong hihiling ang ikakasal sa pamamagitan ng written request</b> sa nagkakasal.{{R:fc}} Kaya posible ang garden o reception venue, basta may written request at pumayag ang judge o mayor.</p>
+<p>Sa chambers ng judge o sa open court, o sa office ng mayor. Puwede sa ibang lugar kung may kasal na nasa bingit ng kamatayan o sa liblib na lugar, o <b>kung parehong hihiling ang ikakasal sa pamamagitan ng written request</b> sa nagkakasal.{{R:fc}} Kaya posible ang garden o reception venue, basta may notarized <b>Affidavit of Request for Change of Venue</b> na pirmado ninyong dalawa, pumayag ang judge o mayor, at nasa loob pa rin ng jurisdiction niya ang venue. Ibinibigay ito sa nagkakasal bago ang kasal at isinasama sa registration sa LCR.{{R:qc}} Detalye sa <a href="{g('marriage-license-requirements','fil')}#venue">requirements</a>; may <a href="/change-of-venue/">libreng maker</a>.</p>
 <div class="tip">Walang mas “mababa” ang civil wedding sa mata ng batas. Maraming couple ang nagpapakasal muna sa civil at nagpapa-church wedding sa ibang petsa; dalhin lang sa church ang PSA copy ng marriage certificate.{{R:cathedral}}</div>
 <h2 id="faq">5. Mga madalas itanong</h2>
 {faq_html(FAQ_C_TL)}
@@ -659,7 +677,7 @@ EN = f'''
 <li><b>After:</b> the officiant sends the certificate to the LCR within 15 days; you keep the original.{{R:fc}} Request the PSA copy after a few months.{{R:psa-wait}}</li>
 </ol>
 <h2 id="where">4. Where it can be held</h2>
-<p>In the judge’s chambers or in open court, or at the mayor’s office. It may be held elsewhere for a marriage at the point of death or in a remote place, or <b>when both parties ask for it in a written request</b> to the officiant.{{R:fc}} So a garden or reception venue is possible, as long as there is a written request and the judge or mayor agrees.</p>
+<p>In the judge’s chambers or in open court, or at the mayor’s office. It may be held elsewhere for a marriage at the point of death or in a remote place, or <b>when both parties ask for it in a written request</b> to the officiant.{{R:fc}} So a garden or reception venue is possible, as long as there is a notarized <b>Affidavit of Request for Change of Venue</b> signed by both of you, the judge or mayor agrees, and the venue is still within his or her jurisdiction. It is given to the officiant before the wedding and filed with the registration at the LCR.{{R:qc}} Details in the <a href="{g('marriage-license-requirements','en')}#venue">requirements</a>; there is a <a href="/change-of-venue/">free maker</a>.</p>
 <div class="tip">A civil wedding is in no way “lesser” in the eyes of the law. Many couples marry civilly first and hold a church wedding on another date; the church then simply asks for the PSA copy of the marriage certificate.{{R:cathedral}}</div>
 <h2 id="faq">5. Frequently asked questions</h2>
 {faq_html(FAQ_C_EN)}
@@ -697,7 +715,7 @@ TL = f'''
 <li><b>Valid na marriage license</b> mula sa LCR, tulad ng sa civil wedding.{{R:fc}} Nasa <a href="{g('marriage-license-requirements','fil')}">Requirements ng marriage license</a> ang listahan.</li>
 <li><b>Awtoridad ng nagkakasal.</b> Ang pari, pastor, minister, imam o rabbi ay dapat (1) awtorisado ng kanyang church, (2) rehistrado sa Civil Registrar General (ang CRASM mula sa PSA), (3) kumikilos sa loob ng written authority ng church, at (4) kahit isa sa ikakasal ay kabilang sa church niya.{{R:fc}}</li>
 <li><b>Dalawang witness</b> na nasa legal na edad, at ang personal ninyong pagsasabing tinatanggap ninyo ang isa’t isa bilang mag-asawa.{{R:fc}}</li>
-<li><b>Lugar:</b> church, chapel o temple; sa ibang lugar kung parehong hihiling kayo sa pamamagitan ng written request.{{R:fc}}</li>
+<li><b>Lugar:</b> church, chapel o temple. Kung sa garden, hotel, resort, bahay o ibang venue ang kasal, kailangan ng notarized <b>Affidavit of Request for Change of Venue</b> na pirmado ninyong dalawa, na ibibigay sa pari o pastor bago ang kasal at isasama sa registration sa LCR.{{R:fc}}{{R:qc}} Detalye sa <a href="{g('marriage-license-requirements','fil')}#venue">requirements</a>; may <a href="/change-of-venue/">libreng maker</a>.</li>
 <li><b>Pagkatapos:</b> ipapasa ng nagkasal ang Certificate of Marriage sa LCR sa loob ng 15 araw.{{R:fc}}</li>
 </ul>
 <h2 id="catholic">2. Catholic church wedding</h2>
@@ -735,7 +753,7 @@ EN = f'''
 <li>A <b>valid marriage license</b> from the LCR, just as for a civil wedding.{{R:fc}} The list is in <a href="{g('marriage-license-requirements','en')}">Marriage license requirements</a>.</li>
 <li><b>The officiant’s authority.</b> The priest, pastor, minister, imam or rabbi must be (1) authorized by his church, (2) registered with the Civil Registrar General (the CRASM from the PSA), (3) acting within the written authority of the church, and (4) at least one of the couple must belong to his church.{{R:fc}}</li>
 <li><b>Two witnesses</b> of legal age, and your personal declaration that you take each other as husband and wife.{{R:fc}}</li>
-<li><b>Place:</b> a church, chapel or temple; elsewhere if you both ask in a written request.{{R:fc}}</li>
+<li><b>Place:</b> a church, chapel or temple. For a garden, hotel, resort, home or other venue, you need a notarized <b>Affidavit of Request for Change of Venue</b> signed by both of you, given to the priest or pastor before the wedding and filed with the registration at the LCR.{{R:fc}}{{R:qc}} Details in the <a href="{g('marriage-license-requirements','en')}#venue">requirements</a>; there is a <a href="/change-of-venue/">free maker</a>.</li>
 <li><b>Afterwards:</b> the officiant sends the Certificate of Marriage to the LCR within 15 days.{{R:fc}}</li>
 </ul>
 <h2 id="catholic">2. Catholic church wedding</h2>
@@ -866,7 +884,7 @@ FAQ_TL = [
  ("Paano ko malalaman kung awtorisadong magkasal ang pastor o pari?", "Hingin ang kopya ng kanyang CRASM mula sa PSA at tingnan ang validity at territorial jurisdiction. Kailangan ding kahit isa sa inyo ay kabilang sa church niya. Void ang kasal kung walang awtoridad ang nagkasal, maliban kung good faith na naniwala ang isa sa inyo na mayroon.{{R:fc}}{{R:crasm}}"),
  ("Kailan namin makukuha ang PSA marriage certificate?", "Hindi bababa sa 2–4 na buwan pagkatapos ng kasal kung sa Metro Manila, at hindi bababa sa 6 na buwan kung sa probinsya, dahil ipapadala pa ng LCR sa PSA at ide-digitize. Habang wala pa, kumuha ng certified copy sa LCR.{{R:psa-wait}}"),
  ("Obligado bang gamitin ng babae ang apelyido ng asawa?", "Hindi. Opsyon ito ayon sa Civil Code, at puwedeng manatili ang maiden name; sinasabi rin ng DFA na hindi kailangan ng marriage certificate sa passport kung mananatili sa maiden name. Kapag nagpalit na, isang beses lang puwedeng bumalik sa maiden name sa passport.{{R:civ}}{{R:dfa}}"),
- ("Puwede bang sa reception venue o sa bahay ang kasal?", "Oo, kung parehong hihiling ang ikakasal sa nagkakasal sa pamamagitan ng written request. Kung wala, sa court o office ng mayor, o sa church, chapel o temple ang kasal.{{R:fc}}"),
+ ("Puwede bang sa reception venue o sa bahay ang kasal?", "Oo, kung parehong hihiling ang ikakasal sa nagkakasal sa pamamagitan ng notarized Affidavit of Request for Change of Venue (sworn statement na nagtatalaga ng lugar). Kung wala, sa court o office ng mayor, o sa church, chapel o temple ang kasal. Hinihingi rin ng LCR ang affidavit sa registration. May libreng maker sa agapay.dunong.org/change-of-venue/.{{R:fc}}{{R:qc}}"),
  ("Kailangan ba ng wedding coordinator o fixer para sa papeles?", "Hindi. Lahat ng hakbang sa seryeng ito ay puwedeng gawin ninyo mismo sa PSA, LCR at church. Huwag magbayad sa mga nag-aalok ng “express” na license o PSA papers; libre ang PSA appointment at itinatakda ng LGU ang bayad sa license.{{R:psa-appt}}{{R:fc}}"),
 ]
 FAQ_EN = [
@@ -884,7 +902,7 @@ FAQ_EN = [
  ("How do I know the pastor or priest is authorized to marry us?", "Ask for a copy of his CRASM from the PSA and check its validity and territorial jurisdiction. At least one of you must also belong to his church. A marriage is void when the officiant lacked authority, unless either of you believed in good faith that he had it.{{R:fc}}{{R:crasm}}"),
  ("When will we get the PSA marriage certificate?", "At least 2–4 months after the wedding in Metro Manila, and at least 6 months in the provinces, because the LCR still transmits the record to the PSA for digitizing. Meanwhile, get a certified copy from the LCR.{{R:psa-wait}}"),
  ("Must the wife take her husband’s surname?", "No. Under the Civil Code it is an option, and she may keep her maiden name; the DFA also says no marriage certificate is needed for the passport if she keeps it. Once changed, reverting to the maiden name on the passport is allowed only once.{{R:civ}}{{R:dfa}}"),
- ("Can the wedding be held at the reception venue or at home?", "Yes, if both of you ask the officiant in a written request. Otherwise the wedding is held in court or at the mayor’s office, or in a church, chapel or temple.{{R:fc}}"),
+ ("Can the wedding be held at the reception venue or at home?", "Yes, if both of you ask the officiant through a notarized Affidavit of Request for Change of Venue (a sworn statement designating the place). Otherwise the wedding is held in court or at the mayor’s office, or in a church, chapel or temple. The LCR asks for the affidavit at registration too. There is a free maker at agapay.dunong.org/change-of-venue/.{{R:fc}}{{R:qc}}"),
  ("Do we need a wedding coordinator or a fixer for the papers?", "No. Every step in this series can be done by you at the PSA, the LCR and the church. Do not pay anyone offering “express” licenses or PSA papers; PSA appointments are free and the license fee is set by the LGU.{{R:psa-appt}}{{R:fc}}"),
 ]
 TL = f'''
