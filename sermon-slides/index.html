@@ -319,9 +319,11 @@ body.tv #stage .hud{display:none}
       <legend><b>4</b><span data-t="offT">Use it without internet</span></legend>
       <p class="hint" data-t="offP">Once this page has been opened with internet, it keeps working offline on this device: open it, make slides, present and download. Save the Bibles too so they are ready.</p>
       <p class="count" id="offState"></p>
-      <div class="row"><button type="button" id="offSave" data-t="offSave">Save all 3 Bibles for offline (about 4 MB)</button><button type="button" class="pri" id="installBtn" data-t="offInstall" hidden>Install as an app</button></div>
+      <div class="row"><button type="button" id="offSave" data-t="offSave">Save all 3 Bibles for offline (about 4 MB)</button><button type="button" class="pri" id="installBtn" data-t="offInstall" hidden>📲 Install on home screen</button></div>
       <p class="hint" id="iosHint" data-t="offIos" hidden>On iPhone or iPad: tap Share, then “Add to Home Screen”.</p>
       <p class="hint" id="instHow" data-t="offHow" hidden>In Chrome: tap ⋮ at the top right, then “Install app” or “Add to Home screen”. In Samsung Internet: tap ☰, then “Add page to”, then “Home screen”.</p>
+      <p class="hint" id="pcHow" data-t="offPc" hidden>On a computer: in Chrome, click the install icon at the right end of the address bar, or ⋮ › “Cast, save, and share” › “Install page as app”. In Edge: ⋯ › “Apps” › “Install this site as an app”.</p>
+      <p class="hint" id="noneHow" data-t="offNone" hidden>No Install option? Pangaral may already be installed: look for its icon. Private or incognito tabs cannot install.</p>
       <p class="hint"><a href="/guides/en/install-apps/" data-tl-href="/guides/install-apps/" data-t="offGuide">Install help and fixes ›</a></p>
     </fieldset>
   </form>
@@ -651,7 +653,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  awFam:'Part of the Worship Service Suite (version 1.1): Awitan (lyrics and chords), Awitan Presenter and Pangaral (sermon slides). Each works on its own, and they are more powerful together.',awGuide:'How it works',
  awRepQ:'This lineup already has sermon slides. Did you start them on another phone or computer?',awRep:n=>'Replace “'+n+'” with these slides',awAdd:'Add these as another sermon',
  offT:'Use it without internet',offP:'Once this page has been opened with internet, it keeps working offline on this device: open it, make slides, present and download. Save the Bibles too so they are ready.',
- offSave:'Save all 3 Bibles for offline (about 4 MB)',offInstall:'Install as an app',offGuide:'Install help and fixes ›',offIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”.',offHow:'In Chrome: tap ⋮ at the top right, then “Install app” or “Add to Home screen”. In Samsung Internet: tap ☰, then “Add page to”, then “Home screen”.',offInstalled:'Installed: open it from your home screen.',
+ offSave:'Save all 3 Bibles for offline (about 4 MB)',offInstall:'📲 Install on home screen',offPc:'On a computer: in Chrome, click the install icon at the right end of the address bar, or ⋮ › “Cast, save, and share” › “Install page as app”. In Edge: ⋯ › “Apps” › “Install this site as an app”.',offNone:'No Install option? Pangaral may already be installed: look for its icon. Private or incognito tabs cannot install.',offGuide:'Install help and fixes ›',offIos:'On iPhone or iPad: tap Share, then “Add to Home Screen”.',offHow:'In Chrome: tap ⋮ at the top right, then “Install app” or “Add to Home screen”. In Samsung Internet: tap ☰, then “Add page to”, then “Home screen”.',offInstalled:'Installed: open it from your home screen.',
  offState:l=>'Ready offline: the app'+(l.length?', '+l.join(', '):'. No Bible saved yet; the one you use is saved when you make slides.'),offNotYet:'Getting ready for offline use…',
  offSaving:'Saving the Bibles…',offDone:'All 3 Bibles are saved. You can use this without internet.',offNo:'This browser can’t keep the app for offline use. Try Chrome, Edge or Safari.',offErr:'Couldn’t save the Bibles. Check your internet and try again.',
  present:'Present',tv:'TV screen',pptx:'Download PowerPoint',pdf:'Download PDF',
@@ -707,7 +709,7 @@ const TX={en:{h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'A free slide maker fo
  h1:'Pangaral',h1s:'Sermon Verse Slides',tag:'Libreng slide maker para sa sermon at Bible class',intro:'I-upload ang sermon mo at may slide na ang bawat Bible verse na nasa sermon, ayon sa pagkakasunod. Kusa nitong hahanapin ang verses. Ipakita sa church TV o projector, o i-download bilang PowerPoint o PDF.',
  ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan',
  offT:'Gamitin kahit walang internet',offP:'Kapag nabuksan na ang page na ito nang may internet, gagana na ito offline sa device na ito: buksan, gumawa ng slides, ipakita at i-download. I-save din ang Bibles para handa sila.',
- offSave:'I-save ang 3 Bible para sa offline (mga 4 MB)',offInstall:'I-install bilang app',offGuide:'Tulong sa pag-install at mga ayos ›',offIos:'Sa iPhone o iPad: i-tap ang Share, tapos “Add to Home Screen”.',offHow:'Sa Chrome: i-tap ang ⋮ sa kanang itaas, tapos “Install app” o “Add to Home screen”. Sa Samsung Internet: i-tap ang ☰, tapos “Add page to”, tapos “Home screen”.',offInstalled:'Naka-install na: buksan ito mula sa home screen mo.',
+ offSave:'I-save ang 3 Bible para sa offline (mga 4 MB)',offInstall:'📲 Ilagay sa home screen',offPc:'Sa computer: sa Chrome, i-click ang install icon sa dulo ng address bar, o ⋮ › “Cast, save, and share” › “Install page as app”. Sa Edge: ⋯ › “Apps” › “Install this site as an app”.',offNone:'Walang Install? Baka naka-install na ang Pangaral: hanapin ang icon. Hindi rin makaka-install sa private o incognito tab.',offGuide:'Tulong sa pag-install at mga ayos ›',offIos:'Sa iPhone o iPad: i-tap ang Share, tapos “Add to Home Screen”.',offHow:'Sa Chrome: i-tap ang ⋮ sa kanang itaas, tapos “Install app” o “Add to Home screen”. Sa Samsung Internet: i-tap ang ☰, tapos “Add page to”, tapos “Home screen”.',offInstalled:'Naka-install na: buksan ito mula sa home screen mo.',
  offState:l=>'Handa offline: ang app'+(l.length?', '+l.join(', '):'. Wala pang naka-save na Bible; mase-save ang ginagamit mo kapag gumawa ka ng slides.'),offNotYet:'Inihahanda para magamit offline…',
  offSaving:'Sine-save ang Bibles…',offDone:'Naka-save na ang 3 Bible. Magagamit mo na ito kahit walang internet.',offNo:'Hindi kayang itago ng browser na ito ang app para sa offline. Subukan ang Chrome, Edge o Safari.',offErr:'Hindi na-save ang Bibles. Tingnan ang internet mo at subukan ulit.',
  present:'Ipakita',tv:'TV screen',pptx:'I-download ang PowerPoint',pdf:'I-download ang PDF',
@@ -779,11 +781,13 @@ const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform===
 /* the button always shows outside the installed app: with the browser's own prompt when it offers one, else the steps for this phone */
 if(!isStandalone())$('installBtn').hidden=false;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('installBtn').hidden=false});
-addEventListener('appinstalled',()=>{instEv=null;$('installBtn').hidden=true;$('instHow').hidden=true;msg(t('offInstalled'))});
+addEventListener('appinstalled',()=>{instEv=null;['installBtn','instHow','pcHow','noneHow','iosHint'].forEach(k=>$(k).hidden=true);msg(t('offInstalled'))});
 $('installBtn').onclick=async()=>{
   if(instEv){instEv.prompt();try{const c=await instEv.userChoice;if(c&&c.outcome==='accepted')$('installBtn').hidden=true}catch(e){}instEv=null;return}
   if(typeof INAPP!=='undefined'&&INAPP){$('iab').hidden=false;$('iab').scrollIntoView({block:'center',behavior:'smooth'});return}
-  const h=isIOS?$('iosHint'):$('instHow');h.hidden=false;h.scrollIntoView({block:'center',behavior:'smooth'})};
+  /* no prompt from the browser: show the steps for this device, like Tinda and Awitan */
+  const mob=isIOS||/Android|Mobile/i.test(navigator.userAgent);
+  const h=isIOS?$('iosHint'):mob?$('instHow'):$('pcHow');h.hidden=false;$('noneHow').hidden=false;h.scrollIntoView({block:'center',behavior:'smooth'})};
 $('offSave').onclick=async()=>{
   msg(t('offSaving'));$('offSave').disabled=true;
   try{const c=await caches.open(BIBC);for(const k of Object.keys(VERS)){if(!(await c.match(bibleUrl(k))))await c.add(bibleUrl(k))}msg(t('offDone'))}

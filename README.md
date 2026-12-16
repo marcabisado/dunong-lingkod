@@ -17,6 +17,15 @@ After changing either file, run `python3 tools/build.py` from this folder. It re
 
 TV screen: the "TV screen" button opens the same page with `#tv` in a second window. The two windows talk through a BroadcastChannel (`raffle-draw-sync`): the control window picks each winner and sends it, the TV window only shows it and plays the sounds.
 
+## Install on home screen (Worship Service Suite)
+
+Awitan, Awitan Presenter and Pangaral each have a "📲 Install on home screen" option, working like Tinda's: when the browser offers its own Install prompt (`beforeinstallprompt`, kept in `INSTEV`/`instEv`), the option opens it; otherwise it shows the steps for this device (iPhone/iPad first on iOS, Android first on phones, Computer first on laptops), or a Messenger/Facebook note, or "already installed" when opened as the app.
+
+- Awitan: ⋯ menu (`data-g="install"`) and ⋯ › Settings (`installApp()` / `installDialog()` in `songs/app.js`).
+- Awitan Presenter: More tab › Settings and help, and the Help (?) dialog (`installApp()` / `installDlg()` in `presenter/app.js`).
+- Pangaral: step 4, Use it without internet (`#installBtn`, hints `#iosHint`, `#instHow`, `#pcHow`, `#noneHow`).
+- The install guide (`tools/suite_guides.py`, Install the apps) points to these.
+
 ## Takda (worship team schedule)
 
 `scheduler/index.html` (Takda, first called Free Scheduler; the URL stays /scheduler/ and backups from either name open) is one hand-written page (no build step for its content), a supplementary tool (not part of the Worship Service Suite). Pastors make lists (speakers, worship leaders, emcees, musicians), schedules (Main Church, Outreach…) with columns that take names from a list (`n` slots each), and rows: dates (added every week, every 2 weeks, nth weekday of the month, or one at a time) or text-only events (`text:true`, e.g. Christmas Party).

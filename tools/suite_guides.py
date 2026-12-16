@@ -630,6 +630,7 @@ INST_EN=f'''<p>Awitan, Awitan Presenter and Pangaral are web apps. You install t
 <div class="tip"><b>Before you start:</b> open the app in <b>Chrome</b> (Android, Windows, Mac) or <b>Safari</b> (iPhone, iPad), with internet, and wait for the page to finish loading. Not inside Messenger or Facebook: <a href="#messenger">see why</a>.</div>
 <p>Each app installs on its own, so you can have one, two or all three icons:</p>
 {APPL}
+<div class="tip"><b>Easiest way:</b> each app has <span class="ui">📲 Install on home screen</span>. In <b>Awitan</b>, it is in the <span class="ui">⋯</span> menu at the top right (and in <span class="ui">⋯</span> › <span class="ui">Settings</span>). In <b>Awitan Presenter</b>, open the <span class="ui">More</span> tab › <span class="ui">Settings and help</span>. In <b>Pangaral</b>, it is in step 4, <span class="ui">Use it without internet</span>. It opens the browser’s own Install box when the browser offers one, or shows the steps for your phone or computer.</div>
 <h2 id="android">Android phone or tablet</h2>
 <ol class="steps">
 <li>Open the app’s link in <b>Chrome</b>.</li>
@@ -682,6 +683,7 @@ INST_FIL=f'''<p>Web apps ang Awitan, Awitan Presenter at Pangaral. Diretso silan
 <div class="tip"><b>Bago magsimula:</b> buksan ang app sa <b>Chrome</b> (Android, Windows, Mac) o <b>Safari</b> (iPhone, iPad), habang may internet, at hintaying matapos mag-load ang page. Hindi sa loob ng Messenger o Facebook: <a href="#messenger">alamin kung bakit</a>.</div>
 <p>Hiwalay na ini-install ang bawat app, kaya puwedeng isa, dalawa o tatlong icon ang ilagay:</p>
 {APPL}
+<div class="tip"><b>Pinakamadaling paraan:</b> may <span class="ui">📲 Ilagay sa home screen</span> ang bawat app. Sa <b>Awitan</b>, nasa <span class="ui">⋯</span> menu ito sa kanang itaas (at sa <span class="ui">⋯</span> › <span class="ui">Settings</span>). Sa <b>Awitan Presenter</b>, buksan ang <span class="ui">Iba pa</span> tab › <span class="ui">Settings at tulong</span>. Sa <b>Pangaral</b>, nasa step 4 ito, <span class="ui">Gamitin kahit walang internet</span>. Bubuksan nito ang sariling Install box ng browser kung mayroon, o ipapakita ang steps para sa phone o computer mo.</div>
 <h2 id="android">Android phone o tablet</h2>
 <ol class="steps">
 <li>Buksan ang link ng app sa <b>Chrome</b>.</li>

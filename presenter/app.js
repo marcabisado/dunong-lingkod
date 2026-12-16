@@ -70,6 +70,15 @@ const TX={en:{
   logoT:'Logo and church name',logoUp:'Upload logo',logoRm:'Remove logo',church:'Church name (shown on the logo screen)',done:'Done',
   joinT:'Add a team library',joinP:'Paste the team link from Awitan (Team and sharing page, "Team link"). It starts with agapay.dunong.org/songs/#join=',joinBtn:'Add',
   helpT:'How to use Awitan Presenter',
+  instT:'Install on home screen',instS:'Opens like an app in its own window, even offline',setHelp:'Settings and help',helpS:'Steps, keys and the clicker',
+  instAnd:'In Chrome, tap ⋮ at the top right, then “Add to home screen” › “Install”. In Samsung Internet: ☰ › “Add page to” › “Home screen”.',
+  instIos:'In Safari, tap Share ⬆ (on iOS 26 it may be inside the ⋯ menu), then “Add to Home Screen” › “Add”.',
+  instPcL:'Computer',instPc:'In Chrome, click the install icon at the right end of the address bar, or ⋮ › “Cast, save, and share” › “Install page as app”. In Edge: ⋯ › “Apps” › “Install this site as an app”.',
+  instAfter:'After that, Awitan Presenter opens from its own icon in its own window, and the TV screen still opens as a second window. It keeps working without internet.',
+  instIosNote:'On iPhone and iPad the installed app keeps its own storage, separate from Safari. Open it from the icon and add your team library again with the team link.',
+  instNone:'No Install option? The app may already be installed: look for its icon. Private or incognito windows cannot install.',
+  instInApp:'You are inside Messenger or Facebook, where apps cannot be installed. Tap ⋮ or ⋯, choose “Open in browser” (Chrome or Safari), then try again.',
+  instHave:'Awitan Presenter is already installed, and this is the app.',instDone:'Installed. Find the icon in your Start menu, Applications, home screen or app list.',instHelp:'Install help and fixes ›',
   tvBlocked:'The browser blocked the new window. Allow pop-ups for this site, then click again.',tvOpen:'TV screen is open',
   keysT:'Keys and clicker',
   setupDone:'Got it',
@@ -132,6 +141,15 @@ const TX={en:{
   logoT:'Logo at pangalan ng church',logoUp:'I-upload ang logo',logoRm:'Alisin ang logo',church:'Pangalan ng church (nasa logo screen)',done:'Tapos',
   joinT:'Magdagdag ng team library',joinP:'I-paste ang team link mula sa Awitan (Team and sharing page, "Team link"). Nagsisimula ito sa agapay.dunong.org/songs/#join=',joinBtn:'Idagdag',
   helpT:'Paano gamitin ang Awitan Presenter',
+  instT:'Ilagay sa home screen',instS:'Bubukas na parang app sa sarili nitong window, kahit offline',setHelp:'Settings at tulong',helpS:'Steps, keys at clicker',
+  instAnd:'Sa Chrome, pindutin ang ⋮ sa kanang itaas, tapos “Add to home screen” › “Install”. Sa Samsung Internet: ☰ › “Add page to” › “Home screen”.',
+  instIos:'Sa Safari, pindutin ang Share ⬆ (sa iOS 26, puwedeng nasa ⋯ menu ito), tapos “Add to Home Screen” › “Add”.',
+  instPcL:'Computer',instPc:'Sa Chrome, i-click ang install icon sa dulo ng address bar, o ⋮ › “Cast, save, and share” › “Install page as app”. Sa Edge: ⋯ › “Apps” › “Install this site as an app”.',
+  instAfter:'Pagkatapos, bubukas ang Awitan Presenter mula sa sarili nitong icon at sariling window, at magbubukas pa rin ang TV screen bilang pangalawang window. Gagana ito kahit walang internet.',
+  instIosNote:'Sa iPhone at iPad, may sariling storage ang naka-install na app, hiwalay sa Safari. Buksan ito mula sa icon at idagdag ulit ang team library gamit ang team link.',
+  instNone:'Walang Install? Baka naka-install na ito: hanapin ang icon. Hindi rin makaka-install sa private o incognito window.',
+  instInApp:'Nasa loob ka ng Messenger o Facebook, kaya hindi ito ma-install dito. Pindutin ang ⋮ o ⋯, piliin ang “Open in browser” (Chrome o Safari), tapos subukan ulit.',
+  instHave:'Naka-install na ang Awitan Presenter, at ito na ang app.',instDone:'Na-install na. Hanapin ang icon sa Start menu, Applications, home screen o listahan ng apps.',instHelp:'Tulong sa pag-install ›',
   tvBlocked:'Hinarangan ng browser ang bagong window. I-allow ang pop-ups para sa site na ito, saka i-click ulit.',tvOpen:'Bukas na ang TV screen',
   keysT:'Keys at clicker',
   setupDone:'Sige',
@@ -876,7 +894,8 @@ function drawMore(box){
   <div class="card"><h3>⏱ ${T('cd')}</h3><div class="g2"><label>${T('cdMin')}<input id="cdM" type="number" min="1" max="180" value="${+P.cdMin||5}"></label><label>${T('cdUntil')}<input id="cdU" type="time" value="${esc(P.cdUntil||'')}"></label></div>
     <label style="margin-top:6px">${T('cdLabel')}<input id="cdL" value="${esc(P.cdLabel||T('cdLabelDef'))}"></label><div class="row" style="margin-top:8px"><button class="btn sm gold" id="cdGo">▶ ${T('cdShow')}</button>${team?`<button class="btn sm" id="cdLn" title="${esc(T('addLnT'))}">${T('cdAdd')}</button>`:''}</div></div>
   <div class="card"><h3>📜 ${T('notice')}</h3><input id="ntx" placeholder="${esc(T('noticePh'))}" value="${esc(NOTICE.text||'')}"><div class="row" style="margin-top:8px"><button class="btn sm ${NOTICE.on?'red':'gold'}" id="ntGo">${NOTICE.on?T('noticeOff'):T('noticeOn')}</button></div></div>
-  <div class="card"><ul class="list"><li data-blank="1"><span class="t"><b>${T('blank')}</b></span><button class="btn sm go" data-go="1">▶</button></li><li data-logo="1"><span class="t"><b>${T('logoS')}</b><small>L</small></span><button class="btn sm go" data-go="1">▶</button></li></ul></div>`;
+  <div class="card"><ul class="list"><li data-blank="1"><span class="t"><b>${T('blank')}</b></span><button class="btn sm go" data-go="1">▶</button></li><li data-logo="1"><span class="t"><b>${T('logoS')}</b><small>L</small></span><button class="btn sm go" data-go="1">▶</button></li></ul></div>
+  <div class="card"><h3>⚙️ ${T('setHelp')}</h3><ul class="list"><li data-inst="1"><span class="t"><b>📲 ${T('instT')}</b><small>${T('instS')}</small></span><button class="btn sm" type="button" tabindex="-1" aria-hidden="true">›</button></li><li data-help="1"><span class="t"><b>❓ ${T('helpT')}</b><small>${T('helpS')}</small></span><button class="btn sm" type="button" tabindex="-1" aria-hidden="true">›</button></li></ul></div>`;
   const drawDl=()=>{const ul=$('#dkl',box);if(!ul)return;const q=DQ.trim().toLowerCase();
     const L=dl.filter(d=>!q||[d.title,d.spk,d.date].join(' ').toLowerCase().includes(q));
     ul.innerHTML=L.length?L.map(d=>{const n=d.team?setsUsing(d.id).length:0;return `<li data-deck="${esc(d.id)}"><span class="t"><b>${esc(d.title||T('deck'))}</b><small>${esc([d.spk,d.date?fmtDate(d.date):'',T('deckSub',d.slides.length),n?T('inSets',n):''].filter(Boolean).join(' · '))}</small></span>${team?`<button class="ib" data-add="1" title="${esc(T('addLnT'))}" aria-label="${esc(T('addLnT'))}">＋</button>`:''}${delB('deck')}<button class="btn sm go" data-go="1">▶</button></li>`}).join(''):`<li class="empty" style="cursor:default">${esc(T('noDq'))}</li>`};
@@ -884,6 +903,8 @@ function drawMore(box){
   const cdRead=()=>{P.cdMin=+$('#cdM').value||5;P.cdUntil=$('#cdU').value;P.cdLabel=$('#cdL').value;saveP()};
   const annOf=li=>li.dataset.team?D.decks[li.dataset.x]:ex.find(y=>y.id===li.dataset.x);
   box.onclick=async e=>{
+    if(e.target.closest('[data-inst]')){installApp();return}
+    if(e.target.closest('[data-help]')){helpDlg();return}
     const li=e.target.closest('li[data-x]');
     if(li){const x=annOf(li);if(!x)return;
       if(e.target.closest('[data-edit]')){$('#annId').value=x.id;$('#annT').value=x.title||'';$('#annB').value=x.body||'';$('#annNew').hidden=false;$('#annT').focus();return}
@@ -1394,6 +1415,23 @@ function lookDlg(){
   /* show the bg thumbnails of uploaded pictures */
   $$('#dlgIn [data-bg=media]').forEach(b=>{const m=(P.media||[]).find(x=>x.id===b.dataset.v);if(m&&!m.video)A.mediaURL(m.id).then(u=>{if(u)b.style.backgroundImage=`url(${u})`});else b.style.background='#333'});
 }
+/* ---------------- install on home screen ----------------
+   Like Tinda: the browser's own Install prompt when it offers one, else the steps for this computer or phone. */
+let INSTEV=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTEV=e});
+addEventListener('appinstalled',()=>{INSTEV=null;toast(T('instDone'),5000)});
+const isInstalled=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+async function installApp(){
+  if(INSTEV&&!isInstalled()){const ev=INSTEV;INSTEV=null;ev.prompt();try{const c=await ev.userChoice;if(c&&c.outcome==='accepted')toast(T('instDone'),5000)}catch(e){}return}
+  installDlg()}
+function installDlg(){
+  const ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mob=ios||/Android|Mobile/i.test(ua);
+  const inApp=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(ua);
+  const and=`<p><b>Android:</b> ${T('instAnd')}</p>`,io=`<p><b>iPhone / iPad:</b> ${T('instIos')}</p>`,pc=`<p><b>${T('instPcL')}:</b> ${T('instPc')}</p>`;
+  const body=isInstalled()?`<p>${T('instHave')}</p>`:inApp?`<p>${T('instInApp')}</p>`
+    :(ios?io+and+pc:mob?and+io+pc:pc+and+io)+`<p class="hint">${T('instAfter')}</p><p class="hint">${T('instIosNote')}</p><p class="hint">${T('instNone')}</p>`;
+  openDlg(`<h2>📲 ${T('instT')}</h2>${body}<p><a href="${LANG==='tl'?'/guides/install-apps/':'/guides/en/install-apps/'}" target="_blank" rel="noopener">${T('instHelp')}</a></p><div class="row" style="justify-content:flex-end"><button class="btn gold" id="iOk">${T('done')}</button></div>`);
+  $('#iOk').onclick=closeDlg}
 function helpDlg(first){
   const en=LANG!=='tl';
   openDlg(`<h2>${T('helpT')}</h2>
@@ -1424,8 +1462,9 @@ function helpDlg(first){
   <p class="hint">${en?'The keys also work when the TV window is the one in front. To get the mouse back from a full-screen TV window, press Esc.':'Gumagana rin ang keys kahit ang TV window ang nasa harap. Para makuha ulit ang mouse mula sa full-screen na TV window, pindutin ang Esc.'}</p>
   <p><a href="/">‹ Dunong Agapay</a> · <a href="/songs/" target="_blank" rel="noopener">Awitan ↗</a> · <a href="/sunday-test/" target="_blank" rel="noopener">✅ ${en?'Sunday test (30 seconds before the service)':'Sunday test (30 segundo bago ang service)'} ↗</a> · <a href="/guides/${en?'en/':''}church-tv-lyrics/" target="_blank" rel="noopener">${en?'Setup guide':'Gabay sa setup'} ↗</a> · <a href="/guides/${en?'en/':''}awitan-presenter/" target="_blank" rel="noopener">${en?'Using it with Awitan':'Kasama ang Awitan'} ↗</a> · <a href="/songs/terms/" target="_blank" rel="noopener">Terms of Use ↗</a></p>
   <p class="hint">📦 Worship Service Suite · Version 1.1.1 · <a href="/guides/${en?'en/':''}awitan-presenter-faq/" target="_blank" rel="noopener">FAQ ↗</a> · <a href="/guides/${en?'en/':''}whats-new/" target="_blank" rel="noopener">${en?'What’s new':'Ano ang bago'} ↗</a> · <a href="https://www.facebook.com/share/193kXb8V5a/" target="_blank" rel="noopener">${en?'Report a problem':'Mag-report ng problema'} ↗</a> · <a href="mailto:dunong.org@gmail.com?subject=Worship%20Service%20Suite%20feedback">dunong.org@gmail.com</a> · <a href="#" data-ag-reload>🔄 ${en?'Reload the app':'I-reload ang app'}</a></p>
-  <div class="row" style="justify-content:flex-end"><button class="btn gold" id="hOk">${T('setupDone')}</button></div>`,true);
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="hInst">📲 ${T('instT')}</button><button class="btn gold" id="hOk">${T('setupDone')}</button></div>`,true);
   $('#hOk').onclick=()=>{P.helpSeen=true;saveP();closeDlg()};
+  $('#hInst').onclick=()=>{P.helpSeen=true;saveP();closeDlg();installApp()};
 }
 
 /* ---------------- light, dark or follow the computer ---------------- */
