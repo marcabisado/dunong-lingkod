@@ -25,6 +25,7 @@ a.ref{font-size:.72em;vertical-align:super;text-decoration:none;font-weight:700;
 .tl{border-left:4px solid var(--mat);padding:2px 0 2px 16px;margin:18px 0}.tl h3{margin:0 0 2px;font-size:18px}.tl p{margin:0 0 6px}
 table.rq{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0}table.rq th,table.rq td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}table.rq th{background:var(--card)}
 .warn{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 16px;margin:16px 0;background:var(--card)}
+.dlbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 18px;background:var(--card)}.dlbox b{flex:1 1 220px}.dlbox a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--mat);color:#2b2414;text-decoration:none;font-weight:600;font-size:14.5px}
 .tip{border:1px solid var(--line);border-left:4px solid var(--acd);border-radius:12px;padding:12px 16px;margin:16px 0;background:var(--card)}
 </style>'''
 
@@ -193,6 +194,7 @@ TL = f'''
 </ul>
 <p>Hiwalay ang bayad ng church, reception at iba pang gastusin ng kasal mismo.</p>
 <h2 id="gabay">5. Ang mga gabay sa serye</h2>
+<div class="dlbox"><b>Printable (PDF, Letter):</b><a href="/guides/downloads/kasal-timeline-tl.pdf">Timeline · Tagalog</a><a href="/guides/downloads/kasal-timeline-en.pdf">Timeline · English</a><a href="/guides/downloads/kasal-requirements-tl.pdf">Requirements · Tagalog</a><a href="/guides/downloads/kasal-requirements-en.pdf">Requirements · English</a></div>
 <ul>
 <li><a href="{g('wedding-timeline','fil')}"><b>Timeline ng paghahanda</b></a>: 12 buwan hanggang sa araw ng kasal, kasama kung kailan dapat mag-apply ng license para hindi mag-expire.</li>
 <li><a href="{g('marriage-license-requirements','fil')}"><b>Requirements ng marriage license</b></a>: lahat ng papeles, kasama ang mga espesyal na kaso (18–25, balo, annulled, foreigner, OFW).</li>
@@ -233,6 +235,7 @@ EN = f'''
 </ul>
 <p>Church fees, the reception and the other costs of the wedding itself are separate.</p>
 <h2 id="guides">5. The guides in this series</h2>
+<div class="dlbox"><b>Printables (PDF, Letter):</b><a href="/guides/downloads/kasal-timeline-en.pdf">Timeline · English</a><a href="/guides/downloads/kasal-timeline-tl.pdf">Timeline · Tagalog</a><a href="/guides/downloads/kasal-requirements-en.pdf">Requirements · English</a><a href="/guides/downloads/kasal-requirements-tl.pdf">Requirements · Tagalog</a></div>
 <ul>
 <li><a href="{g('wedding-timeline','en')}"><b>Preparation timeline</b></a>: 12 months down to the wedding day, including when to apply for the license so it does not expire.</li>
 <li><a href="{g('marriage-license-requirements','en')}"><b>Marriage license requirements</b></a>: every document, with the special cases (ages 18–25, widowed, annulled, foreigners, OFWs).</li>
@@ -260,6 +263,7 @@ write('wedding-philippines-guide',
 TL = f'''
 <nav class="toc" aria-label="Laman"><b>Laman ng gabay</b><a href="#bakit">Bakit may timeline</a><a href="#12">9–12 buwan</a><a href="#6">4–6 buwan</a><a href="#3">2–3 buwan</a><a href="#1">1 buwan</a><a href="#araw">Araw ng kasal</a><a href="#after">Pagkatapos</a></nav>
 <p>Tatlong petsa ang nagdidikta ng timeline ng kasal sa Pilipinas: <b>120 araw</b> lang ang validity ng marriage license{{R:fc}}, <b>10 araw</b> ang posting bago ito ilabas{{R:fc}}, at <b>6 na buwan</b> ang karaniwang hinihinging “freshness” ng CENOMAR sa maraming LCR{{R:pasig}}. Kaya ang license ang huli mong kukunin, hindi ang una. Narito ang timeline na umaayon sa mga petsang ito.</p>
+<div class="dlbox"><b>I-print o i-download ang timeline (isang pahina, Letter):</b><a href="/guides/downloads/kasal-timeline-tl.pdf">PDF · Tagalog</a><a href="/guides/downloads/kasal-timeline-en.pdf">PDF · English</a></div>
 <h2 id="bakit">Ang tatlong petsa na dapat tandaan</h2>
 <ul>
 <li><b>Huwag mag-apply ng license nang mas maaga sa 120 araw bago ang kasal.</b> Kapag lumipas ang 120 araw na hindi nagamit, automatic na kanselado ang license at uulitin ang lahat, kasama ang bayad.{{R:fc}}</li>
@@ -314,6 +318,7 @@ TL = f'''
 EN = f'''
 <nav class="toc" aria-label="Contents"><b>In this guide</b><a href="#why">Why a timeline</a><a href="#12">9–12 months</a><a href="#6">4–6 months</a><a href="#3">2–3 months</a><a href="#1">1 month</a><a href="#day">Wedding day</a><a href="#after">After</a></nav>
 <p>Three dates shape a Philippine wedding timeline: the marriage license is valid for only <b>120 days</b>{{R:fc}}, it is posted for <b>10 days</b> before release{{R:fc}}, and many Local Civil Registrars want a CENOMAR issued within the last <b>6 months</b>{{R:pasig}}. So the license is the last thing you get, not the first. Here is a timeline built around those dates.</p>
+<div class="dlbox"><b>Print or download the timeline (one page, Letter):</b><a href="/guides/downloads/kasal-timeline-en.pdf">PDF · English</a><a href="/guides/downloads/kasal-timeline-tl.pdf">PDF · Tagalog</a></div>
 <h2 id="why">The three dates to remember</h2>
 <ul>
 <li><b>Do not apply for the license earlier than 120 days before the wedding.</b> An unused license is automatically cancelled after 120 days and you start over, fees included.{{R:fc}}</li>
@@ -381,6 +386,7 @@ write('wedding-timeline',
 TL = f'''
 <nav class="toc" aria-label="Laman"><b>Laman ng gabay</b><a href="#saan">Saan mag-apply</a><a href="#lahat">Para sa lahat</a><a href="#edad">18–25</a><a href="#kaso">Espesyal na kaso</a><a href="#psa">Paano kumuha ng PSA papers</a><a href="#proseso">Proseso at bayad</a><a href="#exempt">Walang license?</a><a href="#venue">Affidavit of Change of Venue</a></nav>
 <p>Ang marriage license ang papeles na nagsasabing malaya kayong magpakasal. Ang Local Civil Registrar (LCR) ang naglalabas nito, at ang Family Code ang nagtatakda ng pangunahing requirements; ang LGU ang nagdadagdag ng forms at bayad.{{R:fc}} Nasa ibaba ang kumpletong listahan, na may halimbawa mula sa Quezon City.{{R:qc}}</p>
+<div class="dlbox"><b>I-print o i-download ang requirements (2 pahina, Letter):</b><a href="/guides/downloads/kasal-requirements-tl.pdf">PDF · Tagalog</a><a href="/guides/downloads/kasal-requirements-en.pdf">PDF · English</a></div>
 <h2 id="saan">1. Saan mag-apply</h2>
 <p>Sa LCR ng city o municipality kung saan <b>karaniwang nakatira</b> ang kahit isa sa inyo.{{R:fc}} Magkahiwalay na sworn application ang pipirmahan ng bawat isa, kaya parehong personal na pupunta.{{R:fc}} Kahit saan sa Pilipinas puwedeng gamitin ang license kapag nailabas na.{{R:fc}}</p>
 <h2 id="lahat">2. Requirements para sa lahat</h2>
@@ -434,6 +440,7 @@ TL = f'''
 EN = f'''
 <nav class="toc" aria-label="Contents"><b>In this guide</b><a href="#where">Where to apply</a><a href="#all">For everyone</a><a href="#age">Ages 18–25</a><a href="#cases">Special cases</a><a href="#psa">Getting PSA papers</a><a href="#process">Process and fees</a><a href="#exempt">No license?</a><a href="#venue">Affidavit of Change of Venue</a></nav>
 <p>The marriage license is the paper that says you are free to marry. The Local Civil Registrar (LCR) issues it, the Family Code sets the core requirements, and the LGU adds its own forms and fees.{{R:fc}} Below is the complete list, with Quezon City as a worked example.{{R:qc}}</p>
+<div class="dlbox"><b>Print or download the requirements (2 pages, Letter):</b><a href="/guides/downloads/kasal-requirements-en.pdf">PDF · English</a><a href="/guides/downloads/kasal-requirements-tl.pdf">PDF · Tagalog</a></div>
 <h2 id="where">1. Where to apply</h2>
 <p>At the LCR of the city or municipality where either of you <b>habitually resides</b>.{{R:fc}} Each of you signs a separate sworn application, so both appear in person.{{R:fc}} Once issued, the license can be used anywhere in the Philippines.{{R:fc}}</p>
 <h2 id="all">2. Requirements for everyone</h2>
