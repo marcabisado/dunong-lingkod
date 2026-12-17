@@ -56,7 +56,25 @@ footer.lfoot a{color:var(--acd)}
 <style>.ghead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.glang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}.glang button{font:600 15px/1 Outfit,system-ui,sans-serif;border:0;background:none;color:inherit;min-height:38px;padding:0 16px;border-radius:999px;cursor:pointer}.glang button[aria-pressed=true]{background:var(--mat);color:#2b2414}[data-glist][hidden]{display:none!important}</style>
 <style>.ggroup{max-width:1000px;margin:0 auto 30px}.ggroup:last-child{margin-bottom:0}.ghd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 14px}.ghd h3{margin:0;font-size:20px;line-height:1.2}.ghd a{font-weight:600;font-size:15px;color:var(--acd);text-decoration:none}.ghd a:hover{text-decoration:underline}.gall{display:inline-block;margin-top:18px;font-weight:600;color:var(--acd)}</style>
 <script src="/assets/agapay-lang.js"></script>
-<style>.howto ul{margin:6px 0 10px;padding-left:18px}.howto li{margin:4px 0;line-height:1.35}.howto b{display:block;margin-top:6px}</style></head>
+<style>.howto ul{margin:6px 0 10px;padding-left:18px}.howto li{margin:4px 0;line-height:1.35}.howto b{display:block;margin-top:6px}</style><style>
+.gtop{max-width:1000px;margin:0 auto 22px}
+.gsearch{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:4px 6px 4px 16px;margin:0 0 16px}
+.gsearch input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;min-height:42px;color:inherit;outline:none}
+.gsearch button{border:0;background:var(--mat);color:#2b2414;font:600 14px Outfit,system-ui,sans-serif;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+.gcat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.gcat button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 12px 10px;font:inherit;color:inherit;cursor:pointer;min-height:92px}
+.gcat button:hover{border-color:var(--acd)}
+.gcat button[aria-pressed=true]{border:2px solid var(--ink);background:var(--mat);color:#2b2414}
+.gcat .i{font-size:22px;line-height:1}.gcat b{font-size:15px;line-height:1.2}.gcat small{font-size:12.5px;opacity:.75}
+.gcat .n{margin-top:auto;font-size:12px;font-weight:700;opacity:.7}
+.gback{display:none;margin:14px 0 0;font-size:15px}.gback a{font-weight:600;color:var(--acd);cursor:pointer}
+.ggroup.gcol .cards>.card:nth-child(n+4){display:none}
+.ggroup.gcol .howto li:nth-child(n+5){display:none}
+.gmore{display:inline-block;margin:10px 0 0;border:1px solid var(--line);background:var(--card);border-radius:999px;font:600 14px Outfit,system-ui,sans-serif;min-height:38px;padding:0 16px;color:var(--acd);cursor:pointer}
+.ggroup[hidden]{display:none!important}
+.gnone{display:none;padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--soft);max-width:1000px;margin:0 auto}
+</style>
+</head>
 <body>
 <!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
 <header class="hero">
@@ -235,5 +253,53 @@ footer.lfoot a{color:var(--acd)}
 <script>(function(){function g(l){document.querySelectorAll('[data-glist]').forEach(function(x){x.hidden=x.getAttribute('data-glist')!==l})}document.addEventListener('agapaylang',function(e){g(e.detail)});g(window.AgapayLang?AgapayLang.now():'en');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lsw a[hreflang]');if(a){try{localStorage.setItem('agapay-lang',a.getAttribute('hreflang')==='en'?'en':'tl')}catch(x){}}})})();</script>
 <!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
 <!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#2f7fd0"><a class="dfam-c" href="https://presyo.dunong.org/"><b><img src="https://dunong.org/assets/strands/presyo-128.png" alt="" width="20" height="20">Dunong Presyo</b><span>Libreng tools sa presyo. Krudo: saan pinakamura ang gas ngayon</span></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span></a></li><li style="--dfc:#1b6b3a"><a class="dfam-c" href="https://asenso.dunong.org/"><b><img src="https://dunong.org/assets/strands/asenso-128.png" alt="" width="20" height="20">Dunong Asenso</b><span>Libreng tools para sa negosyo, ipon at pera</span></a></li></ul><p class="dfam-fb" data-tl="May mali o suggestion? &lt;a href=&quot;https://dunong.org/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fguides%2F&quot;&gt;Sabihin sa amin ›&lt;/a&gt;">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fagapay.dunong.org%2Fguides%2F">Tell us ›</a></p></div></nav><!-- /dunong-family -->
+<script>
+(function(){
+var CAT=[
+ {id:'suite',i:'🎵',apps:['suite','songs','presenter','sermon','howto'],en:['Worship Service Suite','Awitan, Presenter, Pangaral, how-to'],tl:['Worship Service Suite','Awitan, Presenter, Pangaral, how-to']},
+ {id:'office',i:'🗂️',apps:['pagbati','certificate','register'],en:['Church Office','Pagbati, certificates, registration'],tl:['Church Office','Pagbati, certificates, registration']},
+ {id:'takda',i:'📅',apps:['scheduler'],en:['Takda','Worship team schedule'],tl:['Takda','Schedule ng worship team']},
+ {id:'tunog',i:'🔊',apps:['sound'],en:['Tunog','Sound for the worship team'],tl:['Tunog','Tunog ng worship team']},
+ {id:'events',i:'🎉',apps:['raffle'],en:['Events','Raffle draw'],tl:['Events','Raffle draw']},
+ {id:'kasal',i:'💍',apps:['kasal','crasm'],en:['Weddings & Legal','Couples, CRASM, affidavits'],tl:['Kasal at Legal','Ikakasal, CRASM, affidavit']}];
+var T={en:{search:'Search the guides…',clear:'Clear',all:'All (%n guides)',show:'Show all %n ›',less:'Show fewer',back:'‹ All categories',none:'No guide matches. Try another word, or message the Dunong Facebook page.'},
+       tl:{search:'Maghanap sa mga gabay…',clear:'Burahin',all:'Lahat (%n gabay)',show:'Ipakita lahat ng %n ›',less:'Ipakita nang mas kaunti',back:'‹ Lahat ng kategorya',none:'Walang tumugmang gabay. Subukan ang ibang salita, o mag-message sa Dunong Facebook page.'}};
+document.querySelectorAll('div[data-glist]').forEach(function(wrap){
+ var lang=wrap.getAttribute('data-glist')==='tl'?'tl':'en',L=T[lang];
+ var groups=[].slice.call(wrap.querySelectorAll('.ggroup'));
+ var byApp={};groups.forEach(function(g){byApp[g.getAttribute('data-app')]=g});
+ function count(g){return g.querySelectorAll('.card, .howto li').length}
+ var total=0;groups.forEach(function(g){total+=count(g)});
+ /* top: search + categories */
+ var top=document.createElement('div');top.className='gtop';
+ top.innerHTML='<div class="gsearch" role="search"><span aria-hidden="true">🔍</span><input type="search" placeholder="'+L.search+'" aria-label="'+L.search+'"><button type="button" hidden>'+L.clear+'</button></div><ul class="gcat" role="group"></ul><p class="gback"><a role="button" tabindex="0">'+L.back+'</a></p>';
+ var ul=top.querySelector('.gcat'),inp=top.querySelector('input'),clr=top.querySelector('.gsearch button'),back=top.querySelector('.gback');
+ var none=document.createElement('p');none.className='gnone';none.textContent=L.none;
+ CAT.forEach(function(c){var n=0;c.apps.forEach(function(a){if(byApp[a])n+=count(byApp[a])});if(!n)return;
+  var li=document.createElement('li');li.innerHTML='<button type="button" aria-pressed="false" data-cat="'+c.id+'"><span class="i">'+c.i+'</span><b>'+c[lang][0]+'</b><small>'+c[lang][1]+'</small><span class="n">'+n+'</span></button>';ul.appendChild(li)});
+ wrap.insertBefore(top,wrap.firstChild);wrap.insertBefore(none,top.nextSibling);
+ /* collapse groups */
+ groups.forEach(function(g){var n=count(g),k=g.querySelector('.howto')?0:3;var lim=g.querySelector('.howto')?999:3;
+  if(g.querySelector('.howto')){var cols=g.querySelectorAll('.howto ul');var hid=0;cols.forEach(function(u){hid+=Math.max(0,u.children.length-4)});if(!hid)return;n=hid}
+  else{if(n<=3)return;n=n-3}
+  g.classList.add('gcol');var b=document.createElement('button');b.type='button';b.className='gmore';b.textContent=L.show.replace('%n',count(g));
+  b.onclick=function(){var open=g.classList.toggle('gcol');b.textContent=open?L.show.replace('%n',count(g)):L.less};g.appendChild(b)});
+ var cur='';
+ function apply(){var q=inp.value.trim().toLowerCase();clr.hidden=!q;var any=false;
+  ul.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cat')===cur&&!q?'true':'false')});
+  back.style.display=cur&&!q?'block':'none';ul.style.display=q?'none':'grid';
+  groups.forEach(function(g){var app=g.getAttribute('data-app');var inCat=!cur||CAT.some(function(c){return c.id===cur&&c.apps.indexOf(app)>=0});
+   if(q){var hit=0;g.querySelectorAll('.card, .howto li').forEach(function(el){var ok=el.textContent.toLowerCase().indexOf(q)>=0;el.style.display=ok?'':'none';if(ok)hit++});
+     g.hidden=!hit;g.classList.remove('gcol');var m=g.querySelector('.gmore');if(m)m.style.display='none';if(hit)any=true}
+   else{g.querySelectorAll('.card, .howto li').forEach(function(el){el.style.display=''});g.hidden=!inCat;var m2=g.querySelector('.gmore');if(m2){m2.style.display='';if(!m2.classList.contains('gopen')){}}
+     if(inCat)any=true;if(cur&&inCat){g.classList.remove('gcol');var m3=g.querySelector('.gmore');if(m3)m3.textContent=L.less}else if(!cur&&g.querySelector('.gmore')){g.classList.add('gcol');g.querySelector('.gmore').textContent=L.show.replace('%n',count(g))}}});
+  none.style.display=any?'none':'block'}
+ ul.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=cur===b.getAttribute('data-cat')?'':b.getAttribute('data-cat');inp.value='';apply();if(cur){var first=groups.filter(function(g){return !g.hidden})[0];if(first)first.scrollIntoView({behavior:'smooth',block:'start'})}});
+ back.addEventListener('click',function(){cur='';apply();top.scrollIntoView({behavior:'smooth'})});
+ inp.addEventListener('input',apply);clr.onclick=function(){inp.value='';apply();inp.focus()};
+ apply();
+});
+})();
+</script>
 </body>
 </html>
