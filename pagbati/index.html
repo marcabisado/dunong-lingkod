@@ -114,6 +114,7 @@ details .in{padding:8px 0 14px}
 <!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
 <script src="/assets/agapay-lang.js"></script>
 <style>html.embed .dbar,html.embed .dfol,html.embed header.top,html.embed .lfoot,html.embed #iab{display:none!important}html.embed body{padding-top:6px}</style>
+<style>.bxchips{flex-wrap:wrap;gap:6px}.bxchips button[aria-pressed=true],.bxs button[aria-pressed=true]{outline:3px solid var(--acc,#8a6516)}.bxs button span.e{font-size:20px}</style>
 </head>
 <body>
 <!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
@@ -147,11 +148,25 @@ details .in{padding:8px 0 14px}
   </section>
 
   <form class="form" onsubmit="return false">
+    <fieldset id="bxset" hidden>
+      <legend><b>🎓</b><span data-t="bxT">Board exam card</span></legend>
+      <label class="f" data-t="bxStyleL">Style</label>
+      <div class="opts bxs" id="bxStyles" role="group"></div>
+      <label class="f" data-t="bxLabL">Heading</label>
+      <div class="row bxchips" id="bxLabs" role="group"></div>
+      <label class="f" data-t="bxTitleL">Title with the name</label>
+      <div class="row bxchips" id="bxTitles" role="group"></div>
+      <p class="hint" data-t="bxH">Pick a style to change the message, Bible verse, colors and letters all at once. You can still edit everything below.</p>
+      <div class="row" style="margin-top:8px"><button type="button" id="bxRand" data-t="bxRand">🎲 Ibang style</button></div>
+    </fieldset>
+
     <fieldset>
       <legend><b>1</b><span data-t="s1">Occasion</span></legend>
       <div class="occ" id="occ" role="group" aria-label="Occasion"></div>
       <p class="hint" data-t="occH">Each occasion loads a greeting and a Bible verse. You can change any of them below.</p>
     </fieldset>
+
+
 
     <fieldset>
       <legend><b>2</b><span data-t="s2">Who and what</span></legend>
@@ -356,7 +371,38 @@ const OCC=[
   g:{tl:'Congratulations, {name}! Kasama mong nagagalak ang buong church family. Sa Diyos ang papuri!',en:'Congratulations, {name}! Your whole church family rejoices with you. To God be the glory!'},
   v:{en:['Grant thee according to thine own heart, and fulfil all thy counsel.','Psalm 20:4'],tl:['Pagkalooban ka nawa ng nasa ng iyong puso, at tuparin ang lahat ng iyong payo.','Awit 20:4']}}
 ];
-const occ=id=>OCC.find(o=>o.id===id)||OCC[0];
+/* ---------- board exam styles (shown when opened from balita.dunong.org board exam pages: ?occ=board&bx=1) ---------- */
+const BXS=[
+ {id:'classic',i:'🎓',tl:'Klasik',en:'Classic',lab:{en:'Congratulations',tl:'Congratulations'},bg:'rays',c:['#1f3b57','#e3c786'],font:0,
+  g:{tl:'Congratulations, {name}! Pumasa ka sa board exam. Lahat ng puyat at panalangin, sinagot ng Panginoon. Proud kami sa \u2019yo!',en:'Congratulations, {name}! You passed the board exam. Every late night and every prayer, the Lord answered. We are proud of you!'},
+  v:{en:['I can do all things through Christ which strengtheneth me.','Philippians 4:13'],tl:['Lahat ng mga bagay ay aking magagawa doon sa nagpapalakas sa akin.','Filipos 4:13']}},
+ {id:'licensed',i:'🪪',tl:'Licensed na!',en:'Licensed na!',lab:{en:'Licensed na!',tl:'Licensed na!'},bg:'confetti',c:['#b3202c','#f9e1c6'],font:6,
+  g:{tl:'Licensed na, {name}! Ang dating pangarap, may lisensya na ngayon. Salamat sa Diyos sa bawat hakbang. Congrats!',en:'Licensed na, {name}! The dream now has a license. Thank God for every step. Congratulations!'},
+  v:{en:['The LORD hath done great things for us; whereof we are glad.','Psalm 126:3'],tl:['Ginawan tayo ng Panginoon ng mga dakilang bagay; na ikinagagalak natin.','Awit 126:3']}},
+ {id:'top',i:'🏆',tl:'Topnotcher',en:'Topnotcher',lab:{en:'Congratulations, Topnotcher!',tl:'Congratulations, Topnotcher!'},bg:'stars',c:['#2b2414','#e3c786'],font:2,
+  g:{tl:'Congratulations, {name}! Hindi lang pumasa, nanguna pa! Lahat ng ito ay para sa kaluwalhatian ng Diyos.',en:'Congratulations, {name}! You did not just pass, you topped the exam! All for the glory of God.'},
+  v:{en:['Not unto us, O LORD, not unto us, but unto thy name give glory.','Psalm 115:1'],tl:['Huwag sa amin, Oh Panginoon, huwag sa amin, kundi sa iyong pangalan ay magbigay ka ng kaluwalhatian.','Awit 115:1']}},
+ {id:'family',i:'👨‍👩‍👧',tl:'Mula sa pamilya',en:'From family',lab:{en:'Congratulations',tl:'Congratulations'},bg:'bokeh',c:['#5e1a3e','#f0c6d8'],font:7,
+  g:{tl:'Congratulations, {name}! Sobrang proud namin sa \u2019yo. Lahat ng sakripisyo at puyat, sulit na. Mahal ka namin!',en:'Congratulations, {name}! We are so proud of you. Every sacrifice and sleepless night was worth it. We love you!'},
+  v:{en:['For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.','Jeremiah 29:11'],tl:['Sapagka\u2019t nalalaman ko ang mga pagiisip na aking iniisip sa inyo, sabi ng Panginoon, mga pagiisip tungkol sa kapayapaan, at hindi tungkol sa kasamaan, upang bigyan kayo ng pagasa sa inyong huling wakas.','Jeremias 29:11']}},
+ {id:'church',i:'⛪',tl:'Mula sa church',en:'From the church',lab:{en:'God bless you',tl:'Pagpalain ka ng Diyos'},bg:'paper',c:['#14563c','#f2e3b5'],font:0,
+  g:{tl:'Congratulations, {name}! Kasama mo kaming nanalangin, kasama mo rin kaming nagpapasalamat. Gamitin ka nawa ng Panginoon sa iyong propesyon.',en:'Congratulations, {name}! We prayed with you, and now we give thanks with you. May the Lord use you in your profession.'},
+  v:{en:['And whatsoever ye do, do it heartily, as to the Lord, and not unto men.','Colossians 3:23'],tl:['Anomang inyong gawin, ay gawin ninyo ng buong puso, na gaya ng sa Panginoon, at hindi sa mga tao.','Colosas 3:23']}},
+ {id:'retake',i:'💪',tl:'Hindi sumuko',en:'Never gave up',lab:{en:'Pasado!',tl:'Pasado!'},bg:'grad',c:['#1f7a7a','#dff6f2'],font:1,
+  g:{tl:'Congratulations, {name}! Hindi ka sumuko, at sa tamang panahon, ibinigay ng Panginoon. Pasado ka na!',en:'Congratulations, {name}! You never gave up, and in God\u2019s perfect time, you passed!'},
+  v:{en:['And let us not be weary in well doing: for in due season we shall reap, if we faint not.','Galatians 6:9'],tl:['At huwag tayong mangagsawa sa paggawa ng mabuti: sapagka\u2019t sa kapanahunan ay magsisiani tayo, kung hindi tayo manghihimagod.','Galacia 6:9']}},
+ {id:'self',i:'🙌',tl:'Para sa sarili kong post',en:'For my own post',lab:{en:'I\u2019m licensed!',tl:'Licensed na ako!'},bg:'rays',c:['#8a6516','#fff6dc'],font:0,
+  g:{tl:'Salamat, Panginoon! Licensed na ako. Salamat sa pamilya, mga kaibigan at church na nanalangin para sa akin. To God be the glory!',en:'Thank You, Lord! I am now licensed. Thank you to my family, friends and church who prayed for me. To God be the glory!'},
+  v:{en:['Hitherto hath the LORD helped us.','1 Samuel 7:12'],tl:['Hanggang dito ay tinulungan tayo ng Panginoon.','1 Samuel 7:12']}}
+];
+const BX_LABS=['Congratulations','Licensed na!','Pasado!','Welcome to the profession','Congratulations, Topnotcher!'];
+const BX_TITLES=[['',''],['Engr.',''],['Atty.',''],['Dr.',''],['Ar.',''],['',', RN'],['',', LPT'],['',', CPA'],['',', RMT'],['',', RPh'],['',', RCrim'],['',', PTRP'],['',', OTRP'],['',', RRT'],['',', RM']];
+const BX_PROF={nursing:['',', RN'],let:['',', LPT'],cpa:['',', CPA'],criminology:['',', RCrim'],physicians:['Dr.',''],dentistry:['Dr.',''],veterinary:['Dr.',''],optometry:['Dr.',''],bar:['Atty.',''],
+ medtech:['',', RMT'],pharmacy:['',', RPh'],midwifery:['',', RM'],'physical-therapy':['',', PTRP'],'occupational-therapy':['',', OTRP'],'radiologic-technology':['',', RRT'],architecture:['Ar.','']};
+const bxProf=slug=>BX_PROF[slug]||(/engineer/.test(slug||'')?['Engr.','']:['','']);
+const occ=id=>{const o=OCC.find(o=>o.id===id)||OCC[0];if(o.id!=='board'||typeof S==='undefined'||!S.bxOn||!S.bxStyle)return o;
+  const b=BXS.find(x=>x.id===S.bxStyle);if(!b)return o;return Object.assign({},o,{g:b.g,v:b.v,lab:S.bxLab?{en:S.bxLab,tl:S.bxLab}:b.lab})};
+const boardName=n=>S.occ==='board'&&S.bxOn&&n?((S.pre?S.pre+' ':'')+n+(S.suf||'')):n;
 
 /* ---------- design options ---------- */
 const BGS=['solid','grad','rays','dots','confetti','floral','stars','bokeh','paper','band'];
@@ -371,7 +417,10 @@ S=Object.assign(sample(),S||{});
 const QP=new URLSearchParams(location.search);const EMBED=QP.get('embed')==='1';
 if(EMBED)document.documentElement.classList.add('embed');
 if(QP.get('occ')&&OCC.some(o=>o.id===QP.get('occ'))){S.occ=QP.get('occ');S.greet='';S.verse='';S.ref='';S.mode='one';S.credit=true;S.org=(QP.get('from')||'').slice(0,80);
-  ['name','sub'].forEach(k=>{S[k]=(QP.get(k)||'').slice(0,80)})}
+  ['name','sub'].forEach(k=>{S[k]=(QP.get(k)||'').slice(0,80)});
+  if(S.occ==='board'){const t2=bxProf(QP.get('prof'));S.pre=t2[0];S.suf=t2[1];S.bxLab='';S.bxStyle=QP.get('style')&&BXS.some(b=>b.id===QP.get('style'))?QP.get('style'):'classic';
+    const b=BXS.find(x=>x.id===S.bxStyle);S.bg=b.bg;S.c1=b.c[0];S.c2=b.c[1];S.font=b.font}}
+const BX=QP.get('bx')==='1';S.bxOn=BX;
 let IM={p1:null,p2:null,logo:null};  /* Image objects */
 let ID={p1:null,p2:null,logo:null};  /* data URLs */
 let batch=[],bi=0,tm,LANG;
@@ -381,7 +430,7 @@ const msg=s=>{$('msg').textContent=s};
 
 /* ---------- interface text ---------- */
 const TX={en:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome and sympathy cards for your church members, with a photo, a Bible verse and your logo. Download and post on Facebook, Messenger or the church TV.',ns1:'No sign-up',ns2:'No account',ns3:'Photos stay on your device',
- szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'Drag the photo on the card to move it. Use the Zoom slider to resize it.',dl:'Download this card',share:'Share',dlAll:'All 3 sizes (ZIP)',print:'Print',printing:'Opening print…',
+ szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'Drag the photo on the card to move it. Use the Zoom slider to resize it.',dl:'Download this card',share:'Share',dlAll:'All 3 sizes (ZIP)',print:'Print',printing:'Opening print…',bxT:'Board exam card',bxStyleL:'Style',bxLabL:'Heading',bxTitleL:'Title with the name',bxNone:'None',bxAuto:'From style',bxH:'Pick a style to change the message, Bible verse, colors and letters all at once. You can still edit everything below.',bxRand:'🎲 Another style',
  s1:'Occasion',occH:'Each occasion loads a greeting and a Bible verse. You can change any of them below.',
  s2:'Who and what',tabOne:'One card',tabMany:'Many cards from a list',nameL:'Name (or names)',nameP:'e.g. Ana Reyes · Juan and Maria Santos',subL:'Small line under the name (optional)',subP:'e.g. December 17 · 25 years · RN · Grade 6',greetL:'Greeting',greetH:'{name} becomes the name above; {years} becomes “25th ” on anniversaries when the list has the wedding year.',greetTl:'Taglish greeting',greetEn:'English greeting',verseL:'Bible verse',refL:'Verse reference',verseEn:'KJV',verseTl:'Ang Biblia 1905',verseNo:'No verse',
  listL:'List: one person per line',listH:'Write “Name | date”, for example “Ana Reyes | Mar 14” or “Juan and Maria Santos | 2010-06-21”. For anniversaries, write the wedding year to show the number of years. You can also paste the whole table from the Members list in Google Sheets.',imp:'Import from Google Sheets or Excel',tpl:'Get the Members list template ›',impH:'In Google Sheets: File › Download › Microsoft Excel, then choose that file. Columns named Name, Nickname, Birthday, Anniversary and Spouse are found by themselves.',whichL:'Make cards for',wAll:'Everyone on the list',wMonth:'This month',wNext:'The next 7 days',wNextM:'Next month',zipAll:'Download all cards (ZIP)',upcoming:'Upcoming',upcH:'Sorted by the next date. The list stays on this device; the Google Sheet is your real record.',
@@ -392,7 +441,7 @@ const TX={en:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, bo
  saved:'Downloaded.',shared:'Shared.',noShare:'Sharing is not available in this browser. Download the card instead.',zipping:n=>'Making '+n+' cards…',zipped:n=>n+' cards in the ZIP.',none:'No one matches. Check the list or choose “Everyone on the list”.',of:(a,b)=>a+' of '+b,count:(n,m)=>n+(n===1?' card':' cards')+' from '+m+(m===1?' person':' people'),imported:(n,src)=>n+' names imported from '+src+'.',impNone:'No Name column was found. Add a header row with “Name”, and “Birthday” or “Anniversary”.',imgBig:'The photo is big, so it may not be kept for next time. Everything still works.',noDate:'no date',today:'Today!',days:n=>n===1?'tomorrow':'in '+n+' days',years:n=>n+(n===1?' year':' years'),th:n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])},
  fallback:{bday:'Happy birthday!',anniv:'Happy anniversary!'}},
 tl:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome at sympathy cards para sa church members, may photo, Bible verse at logo ninyo. I-download at i-post sa Facebook, Messenger o sa TV ng church.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Nasa device mo lang ang photos',
- szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'I-drag ang photo sa card para ilipat. Gamitin ang Zoom para lakihan o liitan.',dl:'I-download ang card',share:'I-share',dlAll:'Lahat ng 3 sizes (ZIP)',print:'I-print',printing:'Binubuksan ang print…',
+ szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'I-drag ang photo sa card para ilipat. Gamitin ang Zoom para lakihan o liitan.',dl:'I-download ang card',share:'I-share',dlAll:'Lahat ng 3 sizes (ZIP)',print:'I-print',printing:'Binubuksan ang print…',bxT:'Card para sa pumasa sa board exam',bxStyleL:'Estilo',bxLabL:'Pamagat sa itaas',bxTitleL:'Titulo kasama ng pangalan',bxNone:'Wala',bxAuto:'Ayon sa estilo',bxH:'Pumili ng estilo para mapalitan nang sabay ang mensahe, Bible verse, kulay at letra. Puwede mo pa ring baguhin lahat sa ibaba.',bxRand:'🎲 Ibang estilo',
  s1:'Okasyon',occH:'May kasamang greeting at Bible verse ang bawat okasyon. Puwede mong baguhin ang alinman sa ibaba.',
  s2:'Kanino at ano',tabOne:'Isang card',tabMany:'Maraming cards mula sa listahan',nameL:'Pangalan (o mga pangalan)',nameP:'hal. Ana Reyes · Juan at Maria Santos',subL:'Maliit na linya sa ilalim ng pangalan (optional)',subP:'hal. December 17 · 25 taon · RN · Grade 6',greetL:'Greeting',greetH:'Ang {name} ay magiging pangalan sa itaas; ang {years} ay magiging “25th ” sa anniversary kapag may taon ng kasal sa listahan.',greetTl:'Taglish na greeting',greetEn:'English na greeting',verseL:'Bible verse',refL:'Reference ng verse',verseEn:'KJV',verseTl:'Ang Biblia 1905',verseNo:'Walang verse',
  listL:'Listahan: isang tao bawat linya',listH:'Isulat ang “Pangalan | petsa”, halimbawa “Ana Reyes | Mar 14” o “Juan at Maria Santos | 2010-06-21”. Para sa anniversary, isama ang taon ng kasal para lumabas ang bilang ng taon. Puwede ring i-paste ang buong table mula sa Members list sa Google Sheets.',imp:'Mag-import mula sa Google Sheets o Excel',tpl:'Kunin ang Members list template ›',impH:'Sa Google Sheets: File › Download › Microsoft Excel, tapos piliin ang file na iyon. Kusang mahahanap ang columns na Name, Nickname, Birthday, Anniversary at Spouse.',whichL:'Gumawa ng cards para sa',wAll:'Lahat ng nasa listahan',wMonth:'Ngayong buwan',wNext:'Susunod na 7 araw',wNextM:'Susunod na buwan',zipAll:'I-download lahat ng cards (ZIP)',upcoming:'Paparating',upcH:'Nakaayos ayon sa susunod na petsa. Nasa device na ito lang ang listahan; ang Google Sheet ang totoong record.',
@@ -418,7 +467,22 @@ if(LANG!=='en'&&LANG!=='tl')LANG='tl';
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('pagbati-lang',LANG);localStorage.setItem('agapay-lang',LANG);window.AgapayLang&&AgapayLang.show(LANG)}catch(e){}applyLang()});
 
 /* ---------- builders ---------- */
+function buildBx(){
+  const on=S.bxOn&&S.occ==='board';$('bxset').hidden=!on;if(!on)return;
+  const w=$('bxStyles');w.innerHTML='';
+  BXS.forEach(b=>{const bt=document.createElement('button');bt.type='button';const c=document.createElement('canvas');c.width=128;c.height=88;c.className='bgs';drawBG(c.getContext('2d'),128,88,b.bg,b.c[0],b.c[1],true);
+    bt.appendChild(c);const sp=document.createElement('span');sp.innerHTML='<span class="e">'+b.i+'</span> '+b[LANG];bt.appendChild(sp);bt.setAttribute('aria-pressed',S.bxStyle===b.id);
+    bt.onclick=()=>setBx(b.id);w.appendChild(bt)});
+  const l=$('bxLabs');l.innerHTML='';[''].concat(BX_LABS).forEach(v=>{const bt=document.createElement('button');bt.type='button';bt.textContent=v||t('bxAuto');bt.setAttribute('aria-pressed',(S.bxLab||'')===v);
+    bt.onclick=()=>{S.bxLab=v;buildBx();save();schedule()};l.appendChild(bt)});
+  const ti=$('bxTitles');ti.innerHTML='';BX_TITLES.forEach(([a,b])=>{const bt=document.createElement('button');bt.type='button';bt.textContent=a||b?((a?a+' ':'')+'Name'+(b||'')):t('bxNone');
+    bt.setAttribute('aria-pressed',(S.pre||'')===a&&(S.suf||'')===b);bt.onclick=()=>{S.pre=a;S.suf=b;buildBx();save();schedule()};ti.appendChild(bt)});
+}
+function setBx(id){const b=BXS.find(x=>x.id===id);if(!b)return;S.bxStyle=id;S.bxLab='';S.greet='';S.verse='';S.ref='';if(S.vmode==='none')S.vmode='tl';
+  S.bg=b.bg;S.c1=b.c[0];S.c2=b.c[1];S.font=b.font;try{$('c1').value=b.c[0];$('c2').value=b.c[1]}catch(e){}fillTexts();buildOpts();buildBx();save();schedule()}
+
 function buildOcc(){
+  try{buildBx()}catch(e){}
   const w=$('occ');w.innerHTML='';
   OCC.forEach(o=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+o.i+'</span><span>'+o[LANG]+'</span>';b.setAttribute('aria-pressed',S.occ===o.id);
     b.onclick=()=>{S.occ=o.id;S.greet='';S.verse='';S.ref='';fillTexts();buildOcc();updCount();save();schedule()};w.appendChild(b)});
@@ -611,7 +675,7 @@ function render(c,size,p){
   const ink=dark?'#2b2414':'#ffffff',sub=dark?alpha('#2b2414',.72):alpha('#ffffff',.85);
   const acc=S.bg==='paper'?S.c1:(lum(S.c2)>.5||!dark?S.c2:S.c1);
   const[F1,F2]=FONTS[S.font];const sc=S.scale;
-  const name=p?(p.name):S.name;const subLine=p?subFor(p):S.sub;const greet=greetFor(p);
+  const name=p?(p.name):boardName(S.name);const subLine=p?subFor(p):S.sub;const greet=greetFor(p);
   const verse=S.vmode==='none'?(S.verse||''):(S.verse||o.v[S.vmode==='en'?'en':'tl'][0]);const ref=S.vmode==='none'?(S.ref||''):(S.ref||o.v[S.vmode==='en'?'en':'tl'][1]);
   const lab=o.lab[LANG];
   const pad=m*.07;
@@ -680,6 +744,7 @@ $('print').onclick=async()=>{await fontsReady();msg(t('printing'));const b=await
   const d=f.contentDocument;d.open();d.write('<!doctype html><title>Pagbati</title><style>@page{margin:10mm}html,body{margin:0;height:100%}body{display:flex;align-items:center;justify-content:center}img{max-width:100%;max-height:100vh}</style><img alt="">');d.close();
   const im=d.querySelector('img');im.onload=()=>{setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){window.open(u,'_blank')}msg('');setTimeout(()=>f.remove(),60000)},50)};im.src=u};
 let zipLib=null;function loadZip(){if(window.JSZip)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+$('bxRand').onclick=()=>{const rest=BXS.filter(b=>b.id!==S.bxStyle);setBx(rest[Math.floor(Math.random()*rest.length)].id)};
 $('dlAll').onclick=async()=>{await fontsReady();await loadZip();const z=new JSZip();const p=curP();for(const s of Object.keys(SIZES))z.file(fname(p,s),await blobOf(s,p));dlBlob(await z.generateAsync({type:'blob'}),'pagbati-'+slug(p?p.name:S.name)+'.zip');msg(t('saved'))};
 $('zipAll').onclick=async()=>{if(!batch.length)return msg(t('none'));await fontsReady();await loadZip();const z=new JSZip();const pr=$('prog');pr.hidden=false;
   for(let i=0;i<batch.length;i++){z.file(fname(batch[i],S.size),await blobOf(S.size,batch[i]));pr.firstElementChild.style.width=((i+1)/batch.length*100)+'%';msg(t('zipping')(batch.length));await new Promise(r=>setTimeout(r,0))}
