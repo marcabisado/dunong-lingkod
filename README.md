@@ -194,3 +194,9 @@ The templates have their own page, `templates/index.html` (hand-written), a card
 - Guides: `python3 tools/crasm_guides.py` writes `guides/crasm-solemnizing-officer/` (Taglish) and `guides/en/crasm-solemnizing-officer/`; then `python3 tools/build.py`.
 - Share image: `ONLY=crasm python3 tools/og_images.py`.
 - Requirements come from the PSA Regional Offices' Citizen's Charters (RSSO III, IV-A, MIMAROPA); the page says offices differ and that it is not legal advice.
+
+## Pagbati link prefill and embed
+
+`/pagbati/` accepts link settings so other Dunong sites can open it ready to use, e.g.
+`/pagbati/?occ=board&name=Maria%20Santos&sub=Licensed%20Dentist&from=Pamilya%20Santos&lang=tl&embed=1`.
+`occ` is an occasion id (board, grad, bday, …); `name`, `sub` and `from` (the sender line) are up to 80 characters; `lang` is `tl` or `en`; `embed=1` hides the site header, bars and footer so the maker fits inside another page (used by balita.dunong.org's board exam pages). The card keeps its "Made with Pagbati · dunong.org" credit. The Print button prints the current card.

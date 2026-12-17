@@ -113,6 +113,7 @@ details .in{padding:8px 0 14px}
 </style>
 <!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
 <script src="/assets/agapay-lang.js"></script>
+<style>html.embed .dbar,html.embed .dfol,html.embed header.top,html.embed .lfoot,html.embed #iab{display:none!important}html.embed body{padding-top:6px}</style>
 </head>
 <body>
 <!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://agapay.dunong.org/" style="--dbc:#e3c786">Agapay</a></div></nav><!-- /dunong-bar -->
@@ -140,6 +141,7 @@ details .in{padding:8px 0 14px}
       <button type="button" class="pri" id="dl" data-t="dl">Download this card</button>
       <button type="button" id="share" data-t="share">Share</button>
       <button type="button" id="dlAll" data-t="dlAll">All 3 sizes (ZIP)</button>
+      <button type="button" id="print" data-t="print">Print</button>
     </div>
     <p class="msg" id="msg" aria-live="polite"></p>
   </section>
@@ -365,6 +367,11 @@ const FRAMES=['circle','round','square','full','none'];
 const sample=()=>({occ:'bday',size:'sq',name:'Ana Reyes',sub:'',greet:'',verse:'',ref:'',vmode:'tl',gmode:'tl',bg:'grad',c1:'#1f3b57',c2:'#e3c786',ink:'auto',font:0,scale:1,frame:'circle',zoom:1,px:0,py:0,org:'Born in Zion Community Church',credit:true,list:'',which:'month',mode:'one'});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign(sample(),S||{});
+/* Link prefill (e.g. from balita.dunong.org board exam pages): ?occ=board&name=..&sub=..&from=..&lang=tl&embed=1 */
+const QP=new URLSearchParams(location.search);const EMBED=QP.get('embed')==='1';
+if(EMBED)document.documentElement.classList.add('embed');
+if(QP.get('occ')&&OCC.some(o=>o.id===QP.get('occ'))){S.occ=QP.get('occ');S.greet='';S.verse='';S.ref='';S.mode='one';S.credit=true;S.org=(QP.get('from')||'').slice(0,80);
+  ['name','sub'].forEach(k=>{S[k]=(QP.get(k)||'').slice(0,80)})}
 let IM={p1:null,p2:null,logo:null};  /* Image objects */
 let ID={p1:null,p2:null,logo:null};  /* data URLs */
 let batch=[],bi=0,tm,LANG;
@@ -374,7 +381,7 @@ const msg=s=>{$('msg').textContent=s};
 
 /* ---------- interface text ---------- */
 const TX={en:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome and sympathy cards for your church members, with a photo, a Bible verse and your logo. Download and post on Facebook, Messenger or the church TV.',ns1:'No sign-up',ns2:'No account',ns3:'Photos stay on your device',
- szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'Drag the photo on the card to move it. Use the Zoom slider to resize it.',dl:'Download this card',share:'Share',dlAll:'All 3 sizes (ZIP)',
+ szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'Drag the photo on the card to move it. Use the Zoom slider to resize it.',dl:'Download this card',share:'Share',dlAll:'All 3 sizes (ZIP)',print:'Print',printing:'Opening print…',
  s1:'Occasion',occH:'Each occasion loads a greeting and a Bible verse. You can change any of them below.',
  s2:'Who and what',tabOne:'One card',tabMany:'Many cards from a list',nameL:'Name (or names)',nameP:'e.g. Ana Reyes · Juan and Maria Santos',subL:'Small line under the name (optional)',subP:'e.g. December 17 · 25 years · RN · Grade 6',greetL:'Greeting',greetH:'{name} becomes the name above; {years} becomes “25th ” on anniversaries when the list has the wedding year.',greetTl:'Taglish greeting',greetEn:'English greeting',verseL:'Bible verse',refL:'Verse reference',verseEn:'KJV',verseTl:'Ang Biblia 1905',verseNo:'No verse',
  listL:'List: one person per line',listH:'Write “Name | date”, for example “Ana Reyes | Mar 14” or “Juan and Maria Santos | 2010-06-21”. For anniversaries, write the wedding year to show the number of years. You can also paste the whole table from the Members list in Google Sheets.',imp:'Import from Google Sheets or Excel',tpl:'Get the Members list template ›',impH:'In Google Sheets: File › Download › Microsoft Excel, then choose that file. Columns named Name, Nickname, Birthday, Anniversary and Spouse are found by themselves.',whichL:'Make cards for',wAll:'Everyone on the list',wMonth:'This month',wNext:'The next 7 days',wNextM:'Next month',zipAll:'Download all cards (ZIP)',upcoming:'Upcoming',upcH:'Sorted by the next date. The list stays on this device; the Google Sheet is your real record.',
@@ -385,7 +392,7 @@ const TX={en:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, bo
  saved:'Downloaded.',shared:'Shared.',noShare:'Sharing is not available in this browser. Download the card instead.',zipping:n=>'Making '+n+' cards…',zipped:n=>n+' cards in the ZIP.',none:'No one matches. Check the list or choose “Everyone on the list”.',of:(a,b)=>a+' of '+b,count:(n,m)=>n+(n===1?' card':' cards')+' from '+m+(m===1?' person':' people'),imported:(n,src)=>n+' names imported from '+src+'.',impNone:'No Name column was found. Add a header row with “Name”, and “Birthday” or “Anniversary”.',imgBig:'The photo is big, so it may not be kept for next time. Everything still works.',noDate:'no date',today:'Today!',days:n=>n===1?'tomorrow':'in '+n+' days',years:n=>n+(n===1?' year':' years'),th:n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])},
  fallback:{bday:'Happy birthday!',anniv:'Happy anniversary!'}},
 tl:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome at sympathy cards para sa church members, may photo, Bible verse at logo ninyo. I-download at i-post sa Facebook, Messenger o sa TV ng church.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Nasa device mo lang ang photos',
- szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'I-drag ang photo sa card para ilipat. Gamitin ang Zoom para lakihan o liitan.',dl:'I-download ang card',share:'I-share',dlAll:'Lahat ng 3 sizes (ZIP)',
+ szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'I-drag ang photo sa card para ilipat. Gamitin ang Zoom para lakihan o liitan.',dl:'I-download ang card',share:'I-share',dlAll:'Lahat ng 3 sizes (ZIP)',print:'I-print',printing:'Binubuksan ang print…',
  s1:'Okasyon',occH:'May kasamang greeting at Bible verse ang bawat okasyon. Puwede mong baguhin ang alinman sa ibaba.',
  s2:'Kanino at ano',tabOne:'Isang card',tabMany:'Maraming cards mula sa listahan',nameL:'Pangalan (o mga pangalan)',nameP:'hal. Ana Reyes · Juan at Maria Santos',subL:'Maliit na linya sa ilalim ng pangalan (optional)',subP:'hal. December 17 · 25 taon · RN · Grade 6',greetL:'Greeting',greetH:'Ang {name} ay magiging pangalan sa itaas; ang {years} ay magiging “25th ” sa anniversary kapag may taon ng kasal sa listahan.',greetTl:'Taglish na greeting',greetEn:'English na greeting',verseL:'Bible verse',refL:'Reference ng verse',verseEn:'KJV',verseTl:'Ang Biblia 1905',verseNo:'Walang verse',
  listL:'Listahan: isang tao bawat linya',listH:'Isulat ang “Pangalan | petsa”, halimbawa “Ana Reyes | Mar 14” o “Juan at Maria Santos | 2010-06-21”. Para sa anniversary, isama ang taon ng kasal para lumabas ang bilang ng taon. Puwede ring i-paste ang buong table mula sa Members list sa Google Sheets.',imp:'Mag-import mula sa Google Sheets o Excel',tpl:'Kunin ang Members list template ›',impH:'Sa Google Sheets: File › Download › Microsoft Excel, tapos piliin ang file na iyon. Kusang mahahanap ang columns na Name, Nickname, Birthday, Anniversary at Spouse.',whichL:'Gumawa ng cards para sa',wAll:'Lahat ng nasa listahan',wMonth:'Ngayong buwan',wNext:'Susunod na 7 araw',wNextM:'Susunod na buwan',zipAll:'I-download lahat ng cards (ZIP)',upcoming:'Paparating',upcH:'Nakaayos ayon sa susunod na petsa. Nasa device na ito lang ang listahan; ang Google Sheet ang totoong record.',
@@ -406,6 +413,7 @@ function applyLang(){
   renderUpcoming();updCount();schedule();
 }
 try{LANG=localStorage.getItem('pagbati-lang')||localStorage.getItem('agapay-lang')}catch(e){}
+if(QP.get('lang')==='en'||QP.get('lang')==='tl')LANG=QP.get('lang');
 if(LANG!=='en'&&LANG!=='tl')LANG='tl';
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('pagbati-lang',LANG);localStorage.setItem('agapay-lang',LANG);window.AgapayLang&&AgapayLang.show(LANG)}catch(e){}applyLang()});
 
@@ -667,6 +675,10 @@ const fname=(p,size)=>'pagbati-'+S.occ+'-'+slug(p?p.name:S.name)+'-'+size+'.png'
 $('dl').onclick=async()=>{await fontsReady();const b=await blobOf(S.size,curP());dlBlob(b,fname(curP(),S.size));msg(t('saved'))};
 $('share').onclick=async()=>{await fontsReady();const b=await blobOf(S.size,curP());const f=new File([b],fname(curP(),S.size),{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Pagbati'});msg(t('shared'))}catch(e){}}else{dlBlob(b,f.name);msg(t('noShare'))}};
+$('print').onclick=async()=>{await fontsReady();msg(t('printing'));const b=await blobOf(S.size,curP());const u=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
+  const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+  const d=f.contentDocument;d.open();d.write('<!doctype html><title>Pagbati</title><style>@page{margin:10mm}html,body{margin:0;height:100%}body{display:flex;align-items:center;justify-content:center}img{max-width:100%;max-height:100vh}</style><img alt="">');d.close();
+  const im=d.querySelector('img');im.onload=()=>{setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){window.open(u,'_blank')}msg('');setTimeout(()=>f.remove(),60000)},50)};im.src=u};
 let zipLib=null;function loadZip(){if(window.JSZip)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 $('dlAll').onclick=async()=>{await fontsReady();await loadZip();const z=new JSZip();const p=curP();for(const s of Object.keys(SIZES))z.file(fname(p,s),await blobOf(s,p));dlBlob(await z.generateAsync({type:'blob'}),'pagbati-'+slug(p?p.name:S.name)+'.zip');msg(t('saved'))};
 $('zipAll').onclick=async()=>{if(!batch.length)return msg(t('none'));await fontsReady();await loadZip();const z=new JSZip();const pr=$('prog');pr.hidden=false;
