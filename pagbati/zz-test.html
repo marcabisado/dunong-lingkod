@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&family=Montserrat:wght@600;800&family=Lora:ital,wght@0,500;1,500&family=Cinzel:wght@700&family=Fredoka:wght@500;600;700&family=Poppins:wght@500;700&family=Great+Vibes&family=Pacifico&family=Bebas+Neue&family=Dancing+Script:wght@700&family=Bangers&family=Baloo+2:wght@700;800&family=Caveat:wght@500;600;700&family=Anton&family=Archivo+Black&family=Shrikhand&family=DM+Serif+Display&family=Space+Grotesk:wght@500;700&family=Permanent+Marker&family=Instrument+Serif:ital@0;1&family=Syne:wght@700&display=swap">
+<style>body{margin:0;background:#888;font:12px sans-serif}div{display:flex;flex-wrap:wrap;gap:4px;padding:4px}canvas{background:#fff}</style>
+<div id="o"></div>
+<script src="data.js"></script><script src="render.js"></script>
+<script>
+const R=PBR,q=new URLSearchParams(location.search),size=q.get('s')||'sq',photo=q.get('p')!=='0';
+const S={sq:[1080,1080],st:[1080,1920],wd:[1920,1080]}[size];const sc=+(q.get('z')||0.22);
+const mk=(a,b)=>{const c=document.createElement('canvas');c.width=800;c.height=1000;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,800,1000);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,800,1000);x.fillStyle='#f1c9a5';x.beginPath();x.ellipse(400,380,150,190,0,0,7);x.fill();x.fillStyle='#333';x.fillRect(250,600,300,400);return c};
+const IMG=photo?{p1:mk('#7aa','#246'),p2:mk('#a77','#624'),logo:(()=>{const c=document.createElement('canvas');c.width=c.height=200;const x=c.getContext('2d');x.fillStyle='#c33';x.beginPath();x.arc(100,100,90,0,7);x.fill();return c})()}:{};
+IMG._meta={};
+const D={label:'Maligayang Kaarawan',labelLow:'maligayang kaarawan',name:'Ana Reyes',sub:q.get('sub')||'',msg:'Happy birthday, Ana Reyes! Nawa’y patuloy kang pagpalain, ingatan at gamitin ng Panginoon ngayong bagong taon ng buhay mo.',body:'Nawa’y patuloy kang pagpalain, ingatan at gamitin ng Panginoon ngayong bagong taon ng buhay mo.',short:'Nawa’y patuloy kang pagpalain, ingatan at gamitin ng Panginoon ngayong bagong taon ng buhay mo.',ps:'',verse:'Ito ang araw na ginawa ng Panginoon; tayo’y mangagagalak at ating katutuwaan.',ref:'Awit 118:24',from:'Ang inyong church family',fromby:'— Ang inyong church family',org:'Born in Zion Community Church',issue:'DECEMBER 2026',emoji:['🎂','🎈','🎉'],n:photo?2:1,hasVerse:true,hasFrom:true,hasOrg:true,hasLogo:photo,credit:true};
+document.fonts.ready.then(()=>setTimeout(()=>{R.TPL.forEach(T=>{const c=document.createElement('canvas');c.width=S[0];c.height=S[1];c.style.width=S[0]*sc+'px';c.title=T.id;const d=R.build(T.id,S[0],S[1],D,T.pals[+(q.get('pal')||0)]);R.renderDoc(c.getContext('2d'),d,S[0],S[1],D,IMG,{preview:false});o.appendChild(c)})},1500));
+</script>

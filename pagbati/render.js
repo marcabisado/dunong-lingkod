@@ -365,6 +365,11 @@ function build(id,W,H,D,pal){const t=TPL.find(t=>t.id===id)||TPL[0];const c=pal|
   if(D.sub&&!doc.layers.some(l=>l.type==='text'&&/\{sub\}/.test(l.text))){const N=doc.layers.find(l=>l.id==='name');if(N){const u=Math.min(W,H);N.h*=.86;N.y-=u*.022;
     const sl=T({id:'sub',text:'{sub}',x:N.x,y:N.y+N.h/2+u*.018,w:N.w,h:u*.04,fs:u*.026,font:'Space Grotesk',fw:700,up:1,ls:.1,al:N.al,col:N.st?N.sc:N.col,glow:N.glow||null,rot:N.rot||0,op:.9});
     if(N.bgc&&N.bgm==='line')Object.assign(sl,{bgc:N.bgc,bgm:'line'});doc.layers.splice(doc.layers.indexOf(N)+1,0,sl)}}
+  /* keep the words above the signature from running into it: shrink their box (the text shrinks to fit) or lift them */
+  const F=doc.layers.filter(l=>l.id==='from'||l.id==='org');
+  if(F.length){const u=Math.min(W,H),top=Math.min(...F.map(l=>l.y-l.h/2)),lf=Math.min(...F.map(l=>l.x-l.w/2)),rt=Math.max(...F.map(l=>l.x+l.w/2)),nb=top-u*.006;
+    doc.layers.forEach(l=>{if(l.type!=='text'||F.indexOf(l)>=0||Math.abs(l.rot||0)>8)return;const t0=l.y-l.h/2,b0=l.y+l.h/2;if(l.y>=top||b0<=nb||l.x+l.w/2<lf||l.x-l.w/2>rt)return;
+      const nh=nb-t0;if(nh>=l.h*.5){l.h=nh;l.y=t0+nh/2}else l.y-=b0-nb})}
   return doc}
 const FONTS=['Outfit','Poppins','Montserrat','Space Grotesk','Syne','Archivo Black','Anton','Bebas Neue','Playfair Display','DM Serif Display','Instrument Serif','Lora','Cinzel','Caveat','Permanent Marker','Dancing Script','Great Vibes','Pacifico','Shrikhand','Fredoka','Baloo 2','Bangers'];
 return{TPL,ORDER,orderFor,build,renderDoc,drawBG,drawLayer,layoutText,resolve,ICON,ICON_GROUPS,EMOJI,PATS,FONTS,FILTERS,cropFor,lum,alpha,mixHex,inkOn,hex2rgb,framePath,initials};
