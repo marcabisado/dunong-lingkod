@@ -96,7 +96,7 @@ textarea{min-height:84px;resize:vertical;line-height:1.45}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--acd)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;scroll-snap-type:x proximity}
-.chips button{min-height:40px;padding:6px 14px;border-radius:999px;font-size:14.5px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;scroll-snap-align:start}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;font-size:14.5px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;scroll-snap-align:start;flex:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .tabs{display:flex;gap:6px;margin:4px 0 4px}.tabs button{flex:1;border-radius:999px;min-height:40px;font-size:14.5px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
@@ -192,8 +192,8 @@ h3.sub{font-size:15px;margin:16px 0 6px}
     </div>
     <div class="stage" id="stage">
       <div class="cw" id="cw">
-        <canvas id="card" width="1080" height="1080" aria-label="Preview of the greeting card"></canvas>
-        <div class="ov" id="ov">
+        <canvas id="card" width="1080" height="1080" aria-hidden="true"></canvas>
+        <div class="ov" id="ov" tabindex="0" role="application" aria-label="Card editor: tap a part of the card to move, resize or turn it">
           <i class="guide gv" id="gv" hidden></i><i class="guide gh" id="gh" hidden></i>
           <div class="sel" id="sel" hidden>
             <i class="h nw" data-h="nw"></i><i class="h ne" data-h="ne"></i><i class="h sw" data-h="sw"></i><i class="h se" data-h="se"></i>

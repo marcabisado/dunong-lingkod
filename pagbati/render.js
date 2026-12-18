@@ -164,7 +164,7 @@ function drawLayer(x,L,D,IMG,opt){if(L.hidden)return;x.save();x.translate(L.x,L.
         x.drawImage(im,-c.cx*c.dw,-c.cy*c.dh,c.dw,c.dh);x.filter='none'}}
     else{/* empty frame: a monogram so the card still looks finished */const g=x.createLinearGradient(-iw/2,-ih/2,iw/2,ih/2);g.addColorStop(0,L.mc1||'#e9dcc0');g.addColorStop(1,L.mc2||'#c9b07a');x.fillStyle=g;x.fillRect(-iw/2,-ih/2,iw,ih);
       x.fillStyle=inkOn(L.mc1||'#e9dcc0');x.globalAlpha*=.85;x.textAlign='center';x.textBaseline='middle';const fs=Math.min(iw,ih)*.34;x.font='700 '+fs+'px "Playfair Display",serif';x.fillText(initials(D.name),0,fs*.04);
-      if(opt.preview){x.globalAlpha=1;const bs=Math.max(18,Math.min(iw,ih)*.14);x.fillStyle='rgba(0,0,0,.55)';x.beginPath();x.roundRect(-bs*2.1,ih/2-bs*1.45,bs*4.2,bs*1.1,bs*.55);x.fill();x.fillStyle='#fff';x.font='600 '+bs*.5+'px Outfit,sans-serif';x.fillText(opt.addPhoto||'+ Photo',0,ih/2-bs*.9)}}
+      if(opt.preview){x.globalAlpha=1;const bs=Math.max(18,Math.min(iw,ih)*.14);let fz=bs*.5;const lab=opt.addPhoto||'+ Photo';x.font='600 '+fz+'px Outfit,sans-serif';let tw=x.measureText(lab).width;const mx=iw*.9-bs*.8;if(tw>mx){fz*=mx/tw;tw=mx;x.font='600 '+fz+'px Outfit,sans-serif'}const bw=tw+bs*.8;x.fillStyle='rgba(0,0,0,.55)';x.beginPath();x.roundRect(-bw/2,ih/2-bs*1.45,bw,bs*1.1,bs*.55);x.fill();x.fillStyle='#fff';x.fillText(lab,0,ih/2-bs*.9)}}
     x.restore();
     if(L.bw&&L.ring){x.save();x.translate(0,oy);x.lineWidth=L.ring;x.strokeStyle=L.rc||L.bc;strokeFrame(x,shape,iw+L.bw*2+L.ring*2.2,ih+L.bw*2+L.ring*2.2,L.r);x.restore()}
     if(L.tape){x.save();x.translate(0,-h/2);x.rotate((L.tapeRot||3)*Math.PI/180);x.fillStyle=L.tape;const tw=w*.36,th=Math.min(w,h)*.09;x.fillRect(-tw/2,-th/2,tw,th);x.restore()}}
@@ -201,10 +201,11 @@ const I=o=>Object.assign({type:'icon',rot:0},o);
 const S=o=>Object.assign({type:'shape',rot:0},o);
 function geo(W,H){const u=Math.min(W,H),o=W>H*1.2?'wd':H>W*1.3?'st':'sq';return{u,o,pk:(a,b,c)=>o==='sq'?a:o==='st'?b:c}}
 /* signature + church line + logo, stacked from the bottom */
-function foot(W,H,D,g,o){const L=[];const{u}=g;const y=o.y,col=o.col,cx=o.x==null?W/2:o.x,w=o.w||W*.8,al=o.al||'center';
+function foot(W,H,D,g,o){const L=[];const{u}=g;let y=o.y;const col=o.col,cx=o.x==null?W/2:o.x,w=o.w||W*.8,al=o.al||'center';
+  const bottom=D.hasOrg?y+(D.hasFrom?u*.052:0)+u*.02:y+u*.035,lim=H-u*(D.credit===false?.025:.048);if(bottom>lim)y-=bottom-lim;
   if(D.hasFrom)L.push(T({id:'from',text:'{from}',x:cx,y:y,w:w,h:u*.07,fs:u*(o.fromFs||.046),font:o.fromFont||'Caveat',fw:700,col:o.fromCol||col,al}));
-  if(D.hasOrg||D.hasLogo){const yy=y+(D.hasFrom?u*.052:0);if(D.hasLogo)L.push(P({id:'logo',img:'logo',fit:'contain',shape:'rect',x:al==='left'?cx-w/2+u*.03:cx-u*.0,y:D.hasOrg?yy-u*.045:yy,w:u*.07,h:u*.07}));
-    if(D.hasOrg)L.push(T({id:'org',text:'{org}',x:cx,y:yy,w:w,h:u*.04,fs:u*.024,font:'Outfit',fw:600,col:o.orgCol||col,op:.85,al}))}
+  if(D.hasOrg)L.push(T({id:'org',text:'{org}',x:cx,y:y+(D.hasFrom?u*.052:0),w:w,h:u*.04,fs:u*.024,font:'Outfit',fw:600,col:o.orgCol||col,op:.85,al}));
+  if(D.hasLogo){const s=u*.1;L.push(P({id:'logo',img:'logo',fit:'contain',shape:'rect',x:W-s*.5-u*.03,y:H-s*.5-u*.03,w:s,h:s}))}
   return L}
 const EMO=D=>Array.isArray(D.emoji)?D.emoji.slice():Array.from(D.emoji||'').filter(c=>/\p{Extended_Pictographic}/u.test(c));
 
