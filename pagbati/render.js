@@ -202,9 +202,8 @@ const S=o=>Object.assign({type:'shape',rot:0},o);
 function geo(W,H){const u=Math.min(W,H),o=W>H*1.2?'wd':H>W*1.3?'st':'sq';return{u,o,pk:(a,b,c)=>o==='sq'?a:o==='st'?b:c}}
 /* signature + church line + logo, stacked from the bottom */
 function foot(W,H,D,g,o){const L=[];const{u}=g;let y=o.y;const col=o.col,cx=o.x==null?W/2:o.x,w=o.w||W*.8,al=o.al||'center';
-  const bottom=D.hasOrg?y+(D.hasFrom?u*.052:0)+u*.02:y+u*.035,lim=H-u*(D.credit===false?.025:.048);if(bottom>lim)y-=bottom-lim;
-  if(D.hasFrom)L.push(T({id:'from',text:'{from}',x:cx,y:y,w:w,h:u*.07,fs:u*(o.fromFs||.046),font:o.fromFont||'Caveat',fw:700,col:o.fromCol||col,al}));
-  if(D.hasOrg)L.push(T({id:'org',text:'{org}',x:cx,y:y+(D.hasFrom?u*.052:0),w:w,h:u*.04,fs:u*.024,font:'Outfit',fw:600,col:o.orgCol||col,op:.85,al}));
+  if(D.hasFrom)L.push(T({id:'from',text:'{from}',x:cx,y:y,w:w,h:u*.06,fs:u*(o.fromFs||.046),font:o.fromFont||'Caveat',fw:700,col:o.fromCol||col,al}));
+  if(D.hasOrg)L.push(T({id:'org',text:'{org}',x:cx,y:y+(D.hasFrom?u*.047:0),w:w,h:u*.034,fs:u*.022,font:'Outfit',fw:600,col:o.orgCol||col,op:.85,al}));
   if(D.hasLogo){const s=u*.1;L.push(P({id:'logo',img:'logo',fit:'contain',shape:'rect',x:W-s*.5-u*.03,y:H-s*.5-u*.03,w:s,h:s}))}
   return L}
 const EMO=D=>Array.isArray(D.emoji)?D.emoji.slice():Array.from(D.emoji||'').filter(c=>/\p{Extended_Pictographic}/u.test(c));
@@ -366,10 +365,14 @@ function build(id,W,H,D,pal){const t=TPL.find(t=>t.id===id)||TPL[0];const c=pal|
     const sl=T({id:'sub',text:'{sub}',x:N.x,y:N.y+N.h/2+u*.018,w:N.w,h:u*.04,fs:u*.026,font:'Space Grotesk',fw:700,up:1,ls:.1,al:N.al,col:N.st?N.sc:N.col,glow:N.glow||null,rot:N.rot||0,op:.9});
     if(N.bgc&&N.bgm==='line')Object.assign(sl,{bgc:N.bgc,bgm:'line'});doc.layers.splice(doc.layers.indexOf(N)+1,0,sl)}}
   /* keep the words above the signature from running into it: shrink their box (the text shrinks to fit) or lift them */
-  const F=doc.layers.filter(l=>l.id==='from'||l.id==='org');
-  if(F.length){const u=Math.min(W,H),top=Math.min(...F.map(l=>l.y-l.h/2)),lf=Math.min(...F.map(l=>l.x-l.w/2)),rt=Math.max(...F.map(l=>l.x+l.w/2)),nb=top-u*.006;
-    doc.layers.forEach(l=>{if(l.type!=='text'||F.indexOf(l)>=0||Math.abs(l.rot||0)>8)return;const t0=l.y-l.h/2,b0=l.y+l.h/2;if(l.y>=top||b0<=nb||l.x+l.w/2<lf||l.x-l.w/2>rt)return;
-      const nh=nb-t0;if(nh>=l.h*.5){l.h=nh;l.y=t0+nh/2}else l.y-=b0-nb})}
+  const u=Math.min(W,H);const F=doc.layers.filter(l=>l.id==='from'||l.id==='org');
+  if(F.length){const top=Math.min(...F.map(l=>l.y-l.h/2)),fy=Math.min(...F.map(l=>l.y)),lf=Math.min(...F.map(l=>l.x-l.w/2)),rt=Math.max(...F.map(l=>l.x+l.w/2)),nb=top-u*.004;
+    doc.layers.forEach(l=>{if(l.type!=='text'||F.indexOf(l)>=0||Math.abs(l.rot||0)>8)return;const t0=l.y-l.h/2,b0=l.y+l.h/2;if(l.y>=fy||b0<=nb||l.x+l.w/2<lf||l.x-l.w/2>rt)return;
+      const nh=nb-t0;if(nh>=l.h*.55){l.h=nh;l.y=t0+nh/2}else l.y-=b0-nb})}
+  /* leave the bottom strip free for the small credit line: press the lower words together if they reach it */
+  const lim=H-u*(D.credit===false?.02:.042);const lowT=doc.layers.filter(l=>l.type==='text'&&l.y>H*.45&&Math.abs(l.rot||0)<=8&&!l.hidden);
+  if(lowT.length){const bot=Math.max(...lowT.map(l=>l.y+l.h/2));if(bot>lim){const tp=Math.min(...lowT.map(l=>l.y-l.h/2));const k=(lim-tp)/(bot-tp);
+    if(k>.5)lowT.forEach(l=>{const t0=tp+(l.y-l.h/2-tp)*k;l.h*=k;if(l.fs&&l.h<l.fs*1.15)l.fs=l.h/1.15;l.y=t0+l.h/2})}}
   return doc}
 const FONTS=['Outfit','Poppins','Montserrat','Space Grotesk','Syne','Archivo Black','Anton','Bebas Neue','Playfair Display','DM Serif Display','Instrument Serif','Lora','Cinzel','Caveat','Permanent Marker','Dancing Script','Great Vibes','Pacifico','Shrikhand','Fredoka','Baloo 2','Bangers'];
 return{TPL,ORDER,orderFor,build,renderDoc,drawBG,drawLayer,layoutText,resolve,ICON,ICON_GROUPS,EMOJI,PATS,FONTS,FILTERS,cropFor,lum,alpha,mixHex,inkOn,hex2rgb,framePath,initials};
