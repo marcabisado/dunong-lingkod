@@ -43,7 +43,7 @@ const TX={en:{
  h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome and sympathy cards for your church members, with a photo, a Bible verse and your logo. Download and post on Facebook, Messenger or the church TV.',ns1:'No sign-up',ns2:'No account',ns3:'Photos stay on your device',
  mSimple:'Simple',mCreative:'Creative',szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',dl:'Download this card',share:'Share',dlAll:'All 3 sizes (ZIP)',print:'Print',printing:'Opening print…',
  bxT:'Board exam card',bxStyleL:'Style',bxLabL:'Heading',bxTitleL:'Title with the name',bxRand:'🎲 Another style',bxAuto:'Automatic',bxNone:'Name only',
- s1:'Occasion',sTpl:'Pick a look',surprise:'🎲 Surprise me',palL:'Colors',stickL:'Stickers',stickAuto:'Automatic',stickNone:'None',stickOwn:'My own',resetLay:'Reset this layout',toCreative:'✨ Edit freely in Creative',
+ s1:'Occasion',sTpl:'Pick a look',catBest:'⭐ Best for this',catAll:'All',catL:'Look categories',surprise:'🎲 Surprise me',palL:'Colors',stickL:'Stickers',stickAuto:'Automatic',stickNone:'None',stickOwn:'My own',resetLay:'Reset this layout',toCreative:'✨ Edit freely in Creative',
  sAdd:'Add to the card',aText:'Text',aPhoto:'Photo',aIcon:'Icons',aShape:'Shapes',aBg:'Background',aFx:'Effects',layersL:'Layers (top first)',crReset:'Start over from the template',
  s3:'Photos',phH:'Photos stay on your device. Tap a photo on the card to move it, then use Bigger, Smaller or As big as fits to resize it with its frame. Double-tap it to choose which part shows.',slotMain:'Main photo',slot2:'2nd photo',slot3:'3rd photo',slotLogo:'Add logo',slotMore:'Photo',addPhoto:'+ Add photo',rmPhoto:'Remove photo',
  s2:'Words',tabOne:'One card',tabMany:'Many cards from a list',nameL:'Name (or names)',nameP:'e.g. Ana Reyes · Juan and Maria Santos',subL:'Small line under the name (optional)',subP:'e.g. December 17 · 25 years · RN · Grade 6',
@@ -82,7 +82,7 @@ tl:{
  h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome at sympathy cards para sa church members, may photo, Bible verse at logo ninyo. I-download at i-post sa Facebook, Messenger o sa TV ng church.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Nasa device mo lang ang photos',
  mSimple:'Simple',mCreative:'Creative',szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',dl:'I-download ang card',share:'I-share',dlAll:'Lahat ng 3 sizes (ZIP)',print:'I-print',printing:'Binubuksan ang print…',
  bxT:'Card para sa pumasa sa board exam',bxStyleL:'Estilo',bxLabL:'Heading',bxTitleL:'Titulo kasama ng pangalan',bxRand:'🎲 Ibang style',bxAuto:'Automatic',bxNone:'Pangalan lang',
- s1:'Okasyon',sTpl:'Pumili ng itsura',surprise:'🎲 Surprise me',palL:'Colors',stickL:'Stickers',stickAuto:'Automatic',stickNone:'Wala',stickOwn:'Sarili kong pili',resetLay:'Ibalik ang layout',toCreative:'✨ Malayang i-edit sa Creative',
+ s1:'Okasyon',sTpl:'Pumili ng itsura',catBest:'⭐ Bagay dito',catAll:'Lahat',catL:'Mga uri ng itsura',surprise:'🎲 Surprise me',palL:'Colors',stickL:'Stickers',stickAuto:'Automatic',stickNone:'Wala',stickOwn:'Sarili kong pili',resetLay:'Ibalik ang layout',toCreative:'✨ Malayang i-edit sa Creative',
  sAdd:'Magdagdag sa card',aText:'Text',aPhoto:'Photo',aIcon:'Icons',aShape:'Shapes',aBg:'Background',aFx:'Effects',layersL:'Layers (pinakaitaas muna)',crReset:'Magsimula ulit mula sa template',
  s3:'Photos',phH:'Nananatili sa device mo ang photos. I-tap ang photo sa card para ilipat, tapos gamitin ang Palakihin, Paliitin o Pinakamalaki para baguhin ang laki nito kasama ang frame. I-double-tap para piliin kung aling bahagi ang lalabas.',slotMain:'Pangunahing photo',slot2:'Ika-2 photo',slot3:'Ika-3 photo',slotLogo:'Maglagay ng logo',slotMore:'Photo',addPhoto:'+ Maglagay ng photo',rmPhoto:'Alisin ang photo',
  s2:'Mga salita',tabOne:'Isang card',tabMany:'Maraming cards mula sa listahan',nameL:'Pangalan (o mga pangalan)',nameP:'hal. Ana Reyes · Juan at Maria Santos',subL:'Maliit na linya sa ilalim ng pangalan (optional)',subP:'hal. December 17 · 25 taon · RN · Grade 6',
@@ -672,8 +672,16 @@ function buildSlots(){const w=$('slots');w.innerHTML='';w.appendChild(slotEl('p1
 /* ---------- template gallery ---------- */
 let thumbT=0;function thumbsSoon(){clearTimeout(thumbT);thumbT=setTimeout(renderThumbs,280)}
 const TH={sq:[220,220],st:[180,320],wd:[320,180]};
-function buildTpls(){const w=$('tpls');w.innerHTML='';const cur=tplId();
-  tplList().forEach(T=>{const b=document.createElement('button');b.type='button';b.dataset.tpl=T.id;b.setAttribute('aria-pressed',String(T.id===cur));const c=document.createElement('canvas');[c.width,c.height]=TH[S.size];b.appendChild(c);
+/* look categories: Best for this, All, then each vibe (only the ones this occasion has) */
+function tcatsFor(){const l=tplList(),out=[{id:'best',lab:t('catBest'),list:l.slice(0,8)},{id:'all',lab:t('catAll'),list:l}];
+  (R.CATS||[]).forEach(c=>{const m=l.filter(x=>(x.cats||[]).indexOf(c.id)>=0);if(m.length)out.push({id:c.id,lab:c.i+' '+(c[LANG]||c.en),list:m})});return out}
+function shownTpls(){const cs=tcatsFor();let c=cs.find(x=>x.id===S.tcat);if(!c){c=cs[0];S.tcat='best'}return c.list}
+function buildTcats(){const w=$('tcats');if(!w)return;const sx=w.scrollLeft;w.innerHTML='';const cs=tcatsFor();if(!cs.some(x=>x.id===S.tcat))S.tcat='best';
+  cs.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.lab;b.setAttribute('aria-pressed',String(S.tcat===c.id));
+    b.onclick=()=>{S.tcat=c.id;save();buildTpls()};w.appendChild(b)});
+  const k=cs.map(x=>x.id).join();if(w.dataset.k===k){w.scrollLeft=sx;return}w.dataset.k=k;w.scrollLeft=0;const on=w.querySelector('[aria-pressed=true]');if(on){const x=on.getBoundingClientRect().left-w.getBoundingClientRect().left;if(x+on.offsetWidth>w.clientWidth)w.scrollLeft=x-12}}
+function buildTpls(){const w=$('tpls');w.innerHTML='';const cur=tplId();buildTcats();
+  shownTpls().forEach(T=>{const b=document.createElement('button');b.type='button';b.dataset.tpl=T.id;b.setAttribute('aria-pressed',String(T.id===cur));const c=document.createElement('canvas');[c.width,c.height]=TH[S.size];b.appendChild(c);
     const s=document.createElement('span');s.textContent=T[LANG]||T.en;b.appendChild(s);b.onclick=()=>chooseTpl(T.id,T.id===cur?S.pal:0);w.appendChild(b)});
   buildPals();renderThumbs()}
 function renderThumbs(){if(S.mode!=='simple')return;const Dd=Object.assign(dataFor(curP()),{credit:false});const cur=tplId();const btns=[...$('tpls').querySelectorAll('button')];let i=0;
@@ -683,7 +691,7 @@ function renderThumbs(){if(S.mode!=='simple')return;const Dd=Object.assign(dataF
 function buildPals(){const w=$('pals');w.innerHTML='';const T=tplObj();T.pals.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Colors '+(i+1));b.setAttribute('aria-pressed',String(S.pal%T.pals.length===i));
   p.forEach(c=>{const s=document.createElement('i');s.style.background=c;b.appendChild(s)});b.onclick=()=>chooseTpl(T.id,i);w.appendChild(b)})}
 function chooseTpl(id,pal){act(()=>{S.tpl=id;S.pal=pal});setSel(null);$('tpls').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tpl===id)));buildPals();thumbsSoon()}
-$('surprise').onclick=()=>{const l=tplList().slice(0,Math.max(3,Math.min(9,tplList().length)));let T,p;do{T=l[Math.floor(Math.random()*l.length)];p=Math.floor(Math.random()*T.pals.length)}while(l.length>1&&T.id===tplId()&&p===S.pal);chooseTpl(T.id,p);buildTpls()};
+$('surprise').onclick=()=>{const v=S.tcat==='best'?tplList().slice(0,9):shownTpls();const l=v.length?v:tplList();let T,p;do{T=l[Math.floor(Math.random()*l.length)];p=Math.floor(Math.random()*T.pals.length)}while(l.length>1&&T.id===tplId()&&p===S.pal);chooseTpl(T.id,p);buildTpls()};
 $('resetLay').onclick=()=>{act(()=>{const a=S.ov[S.size];if(a)delete a[tplId()]});setSel(null)};
 function buildSticks(){const w=$('sticks');w.innerHTML='';[['auto',t('stickAuto')+' '+(STICK[S.occ]||'')],['none',t('stickNone')],['own',t('stickOwn')]].forEach(([id,lab])=>{const b=document.createElement('button');b.type='button';b.textContent=lab.trim();b.setAttribute('aria-pressed',String((S.stick||'auto')===id));
   b.onclick=()=>{S.stick=id;buildSticks();save();draw();thumbsSoon()};w.appendChild(b)});$('stickTxt').hidden=(S.stick||'auto')!=='own';$('stickTxt').value=S.stickTxt||''}
@@ -800,7 +808,7 @@ $('list').addEventListener('paste',e=>{const txt=(e.clipboardData||{}).getData?e
 
 /* ---------- language ---------- */
 function applyLang(){
-  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
   [['name','nameP'],['sub','subP'],['org','orgP'],['ps','psP'],['from','fromP'],['ref','refP']].forEach(([id,k])=>{$(id).placeholder=t(k)});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
   document.documentElement.lang=LANG==='tl'?'fil':'en';
@@ -810,7 +818,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.datas
 
 /* ---------- export ---------- */
 const FONT_LOADS=()=>{const a=[];R.FONTS.forEach(f=>{a.push('400 40px "'+f+'"','700 40px "'+f+'"')});a.push('800 40px Outfit','800 40px Montserrat','italic 400 40px "Instrument Serif"','italic 500 40px Lora','500 40px Lora','500 40px Fredoka','500 40px Caveat','600 40px Caveat','500 40px "Space Grotesk"');return a};
-let fontsP=null;const fontsReady=()=>Promise.all([fontsP||(fontsP=Promise.all(FONT_LOADS().map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>document.fonts.ready).catch(()=>{})),PBX.ready(S)]);
+let fontsP=null;const fontsReady=()=>Promise.all([fontsP||(fontsP=Promise.all(FONT_LOADS().map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>document.fonts.ready).catch(()=>{})),PBX.ready(S),PBX.ready({d:docFor(S.size,dataFor(curP()),true)})]);
 const slug=s=>String(s||'card').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'card';
 function blobOf(size,p){return new Promise(res=>{const[W,H]=SIZES[size];const c=document.createElement('canvas');c.width=W;c.height=H;const Dd=dataFor(p);R.renderDoc(c.getContext('2d'),docFor(size,Dd,true),W,H,Dd,IMG,{preview:false});c.toBlob(res,'image/png')})}
 function dlBlob(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
@@ -833,6 +841,6 @@ updHist();applyLang();
 loadStoredImages().then(()=>{buildSlots();draw();thumbsSoon()});
 fontsReady().then(()=>{draw();thumbsSoon()});
 if('ResizeObserver' in window)new ResizeObserver(placeSel).observe(cv);
-PBX.onAsset=()=>draw();
+PBX.onAsset=()=>{draw();thumbsSoon()};
 window.Pagbati={state:()=>S,doc:()=>doc,select:setSel};
 })();

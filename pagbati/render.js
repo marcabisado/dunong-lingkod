@@ -462,8 +462,13 @@ const ORDER={bday:'pop story y2k mag dump bold kawaii neon retro scrap clean ele
   well:'clean verse kawaii pop scrap elegant story y2k retro dump bold mag neon',symp:'verse elegant clean',thanks:'pop clean story scrap bold elegant verse kawaii y2k dump retro mag neon',
   congrats:'mag pop story bold y2k dump neon retro elegant clean scrap kawaii verse'};
 const CUTS=['popc','stack','wave','sticker'];
-function orderFor(occ){let s=(ORDER[occ]||(window.PB&&PB.ORDERX&&PB.ORDERX[occ])||ORDER.bday).split(' ').filter(id=>CUTS.indexOf(id)<0);
-  if(occ==='bday')s=CUTS.concat(s);else if(occ!=='symp'&&occ!=='sympathy')s.splice(Math.min(3,s.length),0,...CUTS);return s.map(id=>TPL.find(t=>t.id===id)).filter(Boolean)}
+function orderFor(occ){const sy=occ==='symp'||occ==='sympathy';let s=(ORDER[occ]||(window.PB&&PB.ORDERX&&PB.ORDERX[occ])||ORDER.bday).split(' ').filter(id=>CUTS.indexOf(id)<0);
+  if(occ==='bday')s=CUTS.concat(s);else if(!sy)s.splice(Math.min(3,s.length),0,...CUTS);
+  /* newer looks: the ones made for this occasion are mixed in near the top, the rest go last */
+  const extra=TPL.filter(t=>s.indexOf(t.id)<0&&CUTS.indexOf(t.id)<0),fits=t=>(t.fit||'').split(' ').indexOf(occ)>=0;
+  const fit=extra.filter(fits).map(t=>t.id),rest=extra.filter(t=>!fits(t)&&!t.only).map(t=>t.id);
+  const out=[];let i=0,j=0;while(i<s.length||j<fit.length){if(i<s.length)out.push(s[i++]);if(j<fit.length)out.push(fit[j++])}
+  return(sy?out:out.concat(rest)).map(id=>TPL.find(t=>t.id===id)).filter(Boolean)}
 function build(id,W,H,D,pal){const t=TPL.find(t=>t.id===id)||TPL[0];const c=pal||t.pals[0];const doc=t.build(W,H,D,c);
   /* a small line under the name (date, years, title) for templates that have no place for it */
   if(D.sub&&!doc.layers.some(l=>l.type==='text'&&/\{sub\}/.test(l.text))){const N=doc.layers.find(l=>l.id==='name');if(N){const u=Math.min(W,H);N.h*=.86;N.y-=u*.022;
@@ -480,5 +485,5 @@ function build(id,W,H,D,pal){const t=TPL.find(t=>t.id===id)||TPL[0];const c=pal|
     if(k>.5)lowT.forEach(l=>{const t0=tp+(l.y-l.h/2-tp)*k;l.h*=k;if(l.fs&&l.h<l.fs*1.15)l.fs=l.h/1.15;l.y=t0+l.h/2})}}
   return doc}
 const FONTS=['Outfit','Poppins','Montserrat','Space Grotesk','Syne','Archivo Black','Anton','Bebas Neue','Playfair Display','DM Serif Display','Instrument Serif','Lora','Cinzel','Caveat','Permanent Marker','Dancing Script','Great Vibes','Pacifico','Shrikhand','Fredoka','Baloo 2','Bangers'];
-return{POPX,cutOf,TPL,ORDER,orderFor,build,renderDoc,drawBG,drawFX,drawLayer,layoutText,resolve,ICON,ICON_GROUPS,EMOJI,PATS,FONTS,FILTERS,cropFor,lum,alpha,mixHex,inkOn,hex2rgb,framePath,initials};
+return{K:{T,P,I,S,geo,foot,EMO},POPX,cutOf,TPL,ORDER,orderFor,build,renderDoc,drawBG,drawFX,drawLayer,layoutText,resolve,ICON,ICON_GROUPS,EMOJI,PATS,FONTS,FILTERS,cropFor,lum,alpha,mixHex,inkOn,hex2rgb,framePath,initials};
 })();

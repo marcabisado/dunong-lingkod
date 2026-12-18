@@ -178,6 +178,8 @@ h3.sub{font-size:15px;margin:16px 0 6px}
 .occg{display:flex;flex-direction:column;gap:2px;margin-top:4px}
 .occg h4{margin:6px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
 .occg .chips{margin-top:4px}
+.tcats{margin:2px 0 6px}
+.tcats button{min-height:36px;font-size:14px;padding:5px 12px}
 /* message picker */
 .pickbtn{margin-top:10px}
 .msgpick{margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 10px 10px;max-height:420px;overflow:auto}
@@ -270,7 +272,8 @@ h3.sub{font-size:15px;margin:16px 0 6px}
 
     <fieldset data-m="simple" id="tplSet">
       <legend><span data-t="sTpl">Pick a look</span><button type="button" class="mini" id="surprise" data-t="surprise">🎲 Surprise me</button></legend>
-      <div class="tpls" id="tpls" role="group" aria-label="Templates"></div>
+      <div class="chips scroll tcats" id="tcats" role="group" aria-label="Look categories" data-ta="catL"></div>
+        <div class="tpls" id="tpls" role="group" aria-label="Templates"></div>
       <label class="f" data-t="palL">Colors</label>
       <div class="pals" id="pals" role="group"></div>
       <label class="f" data-t="stickL">Stickers</label>
@@ -429,9 +432,9 @@ h3.sub{font-size:15px;margin:16px 0 6px}
 <script src="/assets/import.js"></script>
 <script src="data.js?v=3"></script>
 <script src="messages.js?v=1"></script>
-<script src="render.js?v=7"></script>
+<script src="render.js?v=8"></script><script src="looks.js?v=1"></script>
 <script src="lib/catalog.js?v=3"></script>
 <script src="more.js?v=4"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
