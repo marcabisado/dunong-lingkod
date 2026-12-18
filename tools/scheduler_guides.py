@@ -6,6 +6,11 @@ import json, os, re
 B = 'https://agapay.dunong.org'
 SRC = open('guides/en/church-christmas-raffle/index.html', encoding='utf-8').read()
 CSS = re.search(r'<style>.*?</style>', SRC, re.S).group(0)
+
+# Wide tables scroll sideways on phones instead of running off the screen (tools/parts/table-scroll.txt).
+TSCROLL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parts', 'table-scroll.txt'), encoding='utf-8').read().strip()
+def tscroll(html):
+    return html.replace('<!--lan-->', TSCROLL + '\n<!--lan-->', 1) if '<table' in html and TSCROLL not in html else html
 FAM = re.search(r'<!-- dunong-family -->.*?<!-- /dunong-family -->', SRC, re.S).group(0)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lora:ital@0;1&display=swap"></noscript>')
@@ -355,5 +360,5 @@ for g in GUIDES:
         d = g[lang]
         path = f'guides/{g["slug"]}/index.html' if lang == 'tl' else f'guides/en/{g["slug"]}/index.html'
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, 'w', encoding='utf-8').write(page(lang, g['slug'], d['title'], d['desc'], d['small'], d['h1'], d['lead'], d['toc'], d['body'], d['faq'], cta(lang == 'tl')))
+        open(path, 'w', encoding='utf-8').write(tscroll(page(lang, g['slug'], d['title'], d['desc'], d['small'], d['h1'], d['lead'], d['toc'], d['body'], d['faq'], cta(lang == 'tl'))))
         print('wrote', path)

@@ -15,6 +15,11 @@ CSS = _src[_src.index('<style>'):_src.index('</style>') + 8]
 LFOOT = re.search(r'<!--lfoot-->.*?<!--/lfoot-->', _src, re.S).group(0)
 LAN = re.search(r'<!--lan-->.*?<!--/lan-->', _src, re.S).group(0)
 
+# Wide tables scroll sideways on phones instead of running off the screen (tools/parts/table-scroll.txt).
+TSCROLL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parts', 'table-scroll.txt'), encoding='utf-8').read().strip()
+def tscroll(html):
+    return html.replace('<!--lan-->', TSCROLL + '\n<!--lan-->', 1) if '<table' in html and TSCROLL not in html else html
+
 EXTRA_CSS = '''<style>
 .wnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
 .wnav li a,.wnav li b{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:600;text-decoration:none;color:var(--ink)}
@@ -149,9 +154,9 @@ def page(slug, lang, title, desc, h1, lead, body, faq=None):
            else f'<a href="/guides/{slug}/" hreflang="fil" lang="fil">Tagalog</a> · <b>English</b>')
     checked = (f'Huling na-check sa mga opisyal na source: {CHECKED_TL}. General na gabay ito, hindi legal advice. Magkaiba-iba ang bayad at forms ng bawat city o municipality, kaya kumpirmahin sa inyong Local Civil Registrar.' if lang == 'fil'
                else f'Last checked against the official sources: {CHECKED_EN}. This is a general guide, not legal advice. Fees and forms differ per city or municipality, so confirm with your Local Civil Registrar.')
-    return HEAD.format(lang=lang, title=title, desc=desc, url=url, B=B, SLUG=slug, h1=h1, ld=json.dumps(ld, ensure_ascii=False), css=CSS, extra=EXTRA_CSS, lan=LAN,
+    return tscroll(HEAD.format(lang=lang, title=title, desc=desc, url=url, B=B, SLUG=slug, h1=h1, ld=json.dumps(ld, ensure_ascii=False), css=CSS, extra=EXTRA_CSS, lan=LAN,
                        guides='Mga gabay' if lang == 'fil' else 'Guides', lsw=lsw, kicker='Gabay · Kasal sa Pilipinas' if lang == 'fil' else 'Guide · Weddings in the Philippines',
-                       lead=lead, wnav=wnav(slug, lang), body=refs(body, lang), checked=checked, lfoot=LFOOT, fam=FAM)
+                       lead=lead, wnav=wnav(slug, lang), body=refs(body, lang), checked=checked, lfoot=LFOOT, fam=FAM))
 
 def faq_html(faq):
     return ''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in faq)

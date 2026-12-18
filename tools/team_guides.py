@@ -2,6 +2,11 @@
 import json,os,html
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Wide tables scroll sideways on phones instead of running off the screen (tools/parts/table-scroll.txt).
+TSCROLL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parts', 'table-scroll.txt'), encoding='utf-8').read().strip()
+def tscroll(html):
+    return html.replace('<!--lan-->', TSCROLL + '\n<!--lan-->', 1) if '<table' in html and TSCROLL not in html else html
 CSS=(open(ROOT+'/tools/parts/guide-css.txt').read().rstrip('\n')+'\n</style>').replace('</style>','''.shot{margin:20px auto 22px;text-align:center}.shot img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 22px rgba(43,36,20,.10);background:#fff}.shot.phone img{max-width:330px}.shot figcaption{font-size:14px;color:var(--mut,#6b5f45);margin-top:8px}.howto-list{columns:2 260px;column-gap:28px;padding-left:20px}.howto-list li{margin:5px 0;break-inside:avoid}.series{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 18px;margin:30px 0;font-size:16px}.series ol{margin:6px 0 0}.series li{margin:3px 0}.series .now{font-weight:700}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0}.feat>div{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}.feat .i{font-size:26px;display:block;line-height:1.2}.feat b{display:block;font-size:17px;margin:4px 0 2px}.feat p{margin:0;font-size:15.5px;color:var(--soft)}
 .scn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0}.scn a,.scn>div{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}.scn h3{margin:0 0 4px;font-size:18px}.scn p{margin:0;font-size:15.5px;color:var(--soft)}.scn span{display:inline-block;margin-top:8px;font-weight:600;color:var(--acd)}
@@ -79,7 +84,7 @@ def page(slug,title,desc,h1,lead,small,toc,body,faq,lang='fil',ser=None,og=None)
 </html>
 '''
     d=f'{ROOT}/guides/{"en/" if EN else ""}{slug}'
-    os.makedirs(d,exist_ok=True);open(d+'/index.html','w').write(out)
+    os.makedirs(d,exist_ok=True);open(d+'/index.html','w').write(tscroll(out))
 
 CTA='<div class="cta"><p>{}</p><a class="btn" href="/songs/">Buksan ang Awitan ›</a></div>'
 
