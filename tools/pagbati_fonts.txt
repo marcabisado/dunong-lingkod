@@ -1,0 +1,138 @@
+# category|Family  (category ending in * = already loaded from Google Fonts by pagbati/index.html)
+sans*|Outfit
+sans*|Poppins
+sans*|Montserrat
+sans*|Space Grotesk
+sans*|Syne
+sans|Inter
+sans|DM Sans
+sans|Nunito
+sans|Raleway
+sans|Work Sans
+sans|Rubik
+sans|Manrope
+sans|Plus Jakarta Sans
+sans|Lexend
+sans|Josefin Sans
+sans|Quicksand
+sans|Figtree
+sans|Urbanist
+display*|Archivo Black
+display*|Anton
+display*|Bebas Neue
+display*|Bangers
+display|Oswald
+display|Barlow Condensed
+display|League Spartan
+display|Bungee
+display|Righteous
+display|Alfa Slab One
+display|Russo One
+display|Titan One
+display|Luckiest Guy
+display|Rubik Mono One
+display|Abril Fatface
+display|Passion One
+display|Lilita One
+display|Bowlby One SC
+display|Ultra
+display|Bevan
+display|Staatliches
+display|Teko
+display|Dela Gothic One
+serif*|Playfair Display
+serif*|DM Serif Display
+serif*|Instrument Serif
+serif*|Lora
+serif*|Cinzel
+serif|Cormorant Garamond
+serif|Libre Baskerville
+serif|Merriweather
+serif|EB Garamond
+serif|Prata
+serif|Marcellus
+serif|Cinzel Decorative
+serif|Bodoni Moda
+serif|Yeseva One
+serif|Gloock
+serif|Fraunces
+serif|Crimson Text
+serif|Spectral
+script*|Great Vibes
+script*|Dancing Script
+script*|Pacifico
+script|Allura
+script|Parisienne
+script|Sacramento
+script|Alex Brush
+script|Satisfy
+script|Tangerine
+script|Pinyon Script
+script|Kaushan Script
+script|Lobster
+script|Lobster Two
+script|Cookie
+script|Yellowtail
+script|Italianno
+script|Mr Dafoe
+script|Rouge Script
+script|Courgette
+script|Marck Script
+script|Herr Von Muellerhoff
+script|Monsieur La Doulaise
+hand*|Caveat
+hand*|Permanent Marker
+hand|Shadows Into Light
+hand|Amatic SC
+hand|Indie Flower
+hand|Patrick Hand
+hand|Gloria Hallelujah
+hand|Kalam
+hand|Rock Salt
+hand|Reenie Beanie
+hand|Covered By Your Grace
+hand|Architects Daughter
+hand|Gochi Hand
+hand|Nanum Pen Script
+hand|Homemade Apple
+hand|Just Another Hand
+hand|Sue Ellen Francisco
+hand|Delius
+cute*|Fredoka
+cute*|Baloo 2
+cute*|Shrikhand
+cute|Chewy
+cute|Sniglet
+cute|Comfortaa
+cute|Varela Round
+cute|Grandstander
+cute|Bubblegum Sans
+cute|Coiny
+cute|Mochiy Pop One
+cute|Love Ya Like A Sister
+cute|Sour Gummy
+cute|Cherry Bomb One
+cute|Modak
+cute|Gluten
+retro|Monoton
+retro|Bungee Shade
+retro|Bungee Inline
+retro|Faster One
+retro|Fascinate
+retro|Rye
+retro|Sancreek
+retro|Press Start 2P
+retro|VT323
+retro|Silkscreen
+retro|Audiowide
+retro|Orbitron
+retro|Fredericka the Great
+retro|UnifrakturMaguntia
+retro|Pirata One
+retro|Limelight
+retro|Poiret One
+retro|Six Caps
+season|Mountains of Christmas
+season|Berkshire Swash
+season|Henny Penny
+season|Emilys Candy
