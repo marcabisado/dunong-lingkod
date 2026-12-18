@@ -373,7 +373,7 @@ def book_page(bk):
 
     url = f'{B}/{d}/'
     n, total = len(have), len(bk['scenes'])
-    title = f'Free Bible Illustrations for Kids: {bk["name"]} · Sunday School Pictures · Dunong Agapay'
+    title = f'Free Bible Illustrations for Kids: {bk["name"]}'
     desc = (f'Free {bk["name"]} Bible illustrations for Sunday School, VBS and Bible class: {n} colorful cartoon pictures, '
             'each with its Bible verse and a short story in English and Tagalog. Download, print or show on TV. No sign-up.')
     imgs = [{"@type": "ImageObject", "contentUrl": f'{B}/{img}/{fname(slug, s)}.jpg', "thumbnailUrl": f'{B}/{img}/{fname(slug, s)}.webp',
@@ -443,7 +443,7 @@ def book_page(bk):
 
 def hub(info):
     url = B + '/bible-illustrations/'
-    title = 'Free Bible Illustrations for Kids · Sunday School Pictures · Dunong Agapay'
+    title = 'Free Bible Illustrations for Kids | Sunday School Pictures'
     desc = ('Free Bible illustrations for Sunday School, VBS and Bible class: colorful cartoon pictures of Bible stories, '
             'each with its Bible verse and a short story in English and Tagalog. Download, print or show on TV. No sign-up.')
     ld = json.dumps([{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free Bible Illustrations for Kids", "description": desc,
