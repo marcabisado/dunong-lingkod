@@ -44,7 +44,7 @@ tl=dict(
  h1='Certificate para sa resource speaker: wording, sample at libreng maker',
  lead='Para sa school, opisina, LGU at church na may seminar o training. I-type ang speaker at ang topic niya, tapos i-download ang certificate dito mismo sa page na ito.',
  maker='Certificate Maker: resource speaker',
- srcnote=SRCNOTE['tl'], foot=FOOT['tl'],
+ srcnote='Ang Biblia (King James Version) ang pinagbasehan ng mga verse sa gabay na ito.', foot=FOOT['tl'],
  toc=[('gawin', 'Gumawa ngayon'), ('laman', 'Ano ang isusulat'), ('wording', 'Wording'), ('kailan', 'Kailan ibibigay'), ('faq', 'FAQ'), ('sources', 'Sanggunian')],
  body=f'''<p>Halos lahat ng seminar, in-service training, LAC session at church training ay nagtatapos sa pagbibigay ng certificate of appreciation sa resource speaker. Simple lang ito, pero ito ang madalas na makalimutan hanggang sa huling oras. Nandito ang wording na puwedeng kopyahin at ang Certificate Maker mismo.</p>
 
@@ -95,7 +95,7 @@ en=dict(
  h1='Certificate for a resource speaker: wording, sample and free maker',
  lead='For schools, offices, LGUs and churches that hold seminars and trainings. Type the speaker and the topic, then download the certificate right here on this page.',
  maker='Certificate Maker: resource speaker',
- srcnote=SRCNOTE['en'], foot=FOOT['en'],
+ srcnote='The verses in this guide are from the Bible (King James Version).', foot=FOOT['en'],
  toc=[('make', 'Make it now'), ('include', 'What to include'), ('wording', 'Wording'), ('when', 'When to give it'), ('faq', 'FAQ'), ('sources', 'Sources')],
  body=f'''<p>Almost every seminar, in-service training, LAC session and church training ends with a certificate of appreciation for the resource speaker. It is simple, but it is often left until the last minute. Here is wording you can copy, and the Certificate Maker itself.</p>
 
