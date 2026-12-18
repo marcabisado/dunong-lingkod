@@ -104,7 +104,7 @@ def page(lang, g):
 {body}
 {faqh}
 {srch}
-<p class="note" style="margin-top:32px">{"Gabay mula sa Dunong Agapay, libreng tools para sa church at ministry." if tl else "A guide from Dunong Agapay, free tools for church and ministry."}</p>
+<p class="note" style="margin-top:32px">{d.get("foot") or ("Gabay mula sa Dunong Agapay, libreng tools para sa church at ministry." if tl else "A guide from Dunong Agapay, free tools for church and ministry.")}</p>
 </article>
 </main>
 {FRAME_JS}
@@ -308,6 +308,9 @@ en=dict(
       ('Can I use it for an office or school Christmas party?', 'Yes. Swap the Bible verse for a greeting such as “Merry Christmas and a blessed New Year!” and add your company or school name.'),
       ('Are the names uploaded anywhere?', 'No. The certificates are made in your browser, and the names are saved only on your device.')])),
 ]
+
+from cert_guides_more import MORE  # resource speakers, offices, schools and nonprofits
+GUIDES += MORE
 
 if __name__ == '__main__':
     for g in GUIDES:

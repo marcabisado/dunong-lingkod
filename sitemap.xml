@@ -1,35 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://agapay.dunong.org/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://agapay.dunong.org/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/privacy/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/raffle/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/scheduler/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/id/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/pagbati/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://agapay.dunong.org/crasm/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/change-of-venue/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/sound/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/sound/meter/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/tunog-quick-start/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/tunog-quick-start/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/tunog-complete-guide/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/tunog-complete-guide/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/sound/stream/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/sound/mix/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/sound/speakers/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/sound/mixer/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/mixer-mode-allen-heath-cq/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/mixer-mode-allen-heath-cq/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/worship-loudness-dba/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/worship-loudness-dba/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/calibrate-phone-sound-meter/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/calibrate-phone-sound-meter/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/worship-mix-vocals-instruments/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/worship-mix-vocals-instruments/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/livestream-loudness-lufs/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/livestream-loudness-lufs/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/church-speakers-enough/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/church-speakers-enough/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://agapay.dunong.org/change-of-venue/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/sermon-slides/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/songs/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/songs/terms/</loc><lastmod>2026-12-08</lastmod></url>
@@ -37,33 +14,31 @@
   <url><loc>https://agapay.dunong.org/presenter/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/sunday-test/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/register/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/templates/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://agapay.dunong.org/templates/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/bible-illustrations/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/bible-illustrations/genesis/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/crasm-solemnizing-officer/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/en/crasm-solemnizing-officer/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/wedding-philippines-guide/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/wedding-philippines-guide/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/wedding-timeline/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/wedding-timeline/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/marriage-license-requirements/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/marriage-license-requirements/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/wedding-checklist/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/wedding-checklist/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/civil-wedding-philippines/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/civil-wedding-philippines/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/church-wedding-requirements/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/church-wedding-requirements/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/after-the-wedding/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/after-the-wedding/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/wedding-faq-philippines/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/wedding-faq-philippines/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/wedding-philippines-guide/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/wedding-philippines-guide/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/wedding-timeline/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/wedding-timeline/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/marriage-license-requirements/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/marriage-license-requirements/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/wedding-checklist/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/wedding-checklist/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/civil-wedding-philippines/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/civil-wedding-philippines/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/church-wedding-requirements/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/church-wedding-requirements/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/after-the-wedding/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/after-the-wedding/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/wedding-faq-philippines/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/wedding-faq-philippines/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/en/lyrics-and-chords-app/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/en/church-christmas-raffle/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/id-maker/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/en/how-to-transpose-chords/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/en/certificate-wording/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/christmas-party-awards-certificate/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/en/online-registration/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/en/sermon-verse-slides/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/outage-notice/</loc><lastmod>2026-12-08</lastmod></url>
@@ -204,11 +179,23 @@
   <url><loc>https://agapay.dunong.org/guides/en/worship-team-schedule/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/volunteer-burnout/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/en/volunteer-burnout/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/church-christmas-raffle/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/id-maker/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/certificate-wording/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/christmas-party-awards-certificate/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/christmas-party-awards-certificate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/christmas-party-awards-certificate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/resource-speaker-certificate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/resource-speaker-certificate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/employee-of-the-month-certificate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/employee-of-the-month-certificate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/company-training-certificate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/company-training-certificate/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/teachers-day-certificate-of-appreciation/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/teachers-day-certificate-of-appreciation/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/volunteer-certificate-of-appreciation/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/volunteer-certificate-of-appreciation/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/sponsor-donor-certificate-of-appreciation/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agapay.dunong.org/guides/en/sponsor-donor-certificate-of-appreciation/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/online-registration/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/sermon-verse-slides/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/guides/lyrics-and-chords-app/</loc><lastmod>2026-12-08</lastmod></url>
@@ -245,18 +232,4 @@
   <url><loc>https://agapay.dunong.org/certificate/certificate-of-recognition/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/certificate/perfect-attendance-certificate/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://agapay.dunong.org/certificate/church-wedding-certificate/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/pagbati-quick-start/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/pagbati-quick-start/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/birthday-greetings-taglish/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/birthday-greetings-taglish/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/anniversary-greetings-bible-verses/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/anniversary-greetings-bible-verses/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/congratulations-messages-board-exam-graduation/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/congratulations-messages-board-exam-graduation/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/pakikiramay-sympathy-messages/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/pakikiramay-sympathy-messages/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/schedule-birthday-posts-facebook/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/schedule-birthday-posts-facebook/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/pagbati-faq/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://agapay.dunong.org/guides/en/pagbati-faq/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
