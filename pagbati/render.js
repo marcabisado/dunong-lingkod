@@ -438,7 +438,7 @@ const TPL=[
    S({id:'cake',k:'cake',x:pk(.56*W,.55*W,.55*W),y:pk(.62*H,.6*H,.56*H),w:pk(u*.44,u*.6,u*.5),h:pk(u*.62,u*.8,u*.72),fill:ink,fill2:c[1],op:.75}),
    T({id:'stk',text:'{lab1}\n{lab1}\n{lab1}',x:sx,y:pk(.39*H,.33*H,.36*H),w:sw,h:pk(.39*H,.25*H,.42*H),fs:u*.17,font:'Archivo Black',up:1,col:c[1],st:.06,sc:ink,tsh:{c:ink,x:.045,y:.045},lh:.88,al:'left'}),
    P({id:'ph1',img:'p1',shape:'cut',x:pk(.73*W,.62*W,.75*W),y:pk(.68*H,.83*H,.64*H),w:pk(u*.56,u*.7,u*.6),h:pk(u*.68,u*.72,u*.75),ol:.035,oc:c[1],sh:1,mc1:c[1],mc2:c[2]}),
-   T({id:'lab',text:'{lab1}\n{lab2}',x:sx,y:pk(.72*H,.56*H,.74*H),w:sw,h:pk(.28*H,.17*H,.32*H),fs:u*.17,font:'Archivo Black',up:1,col:c[2],st:.06,sc:ink,tsh:{c:ink,x:.045,y:.045},lh:.88,al:'left'}),
+   T({id:'lab',text:'{lab1}\n{lab2}',x:pk(.28*W,.4*W,.24*W),y:pk(.72*H,.56*H,.74*H),w:pk(.56*W,.8*W,.48*W),h:pk(.28*H,.17*H,.32*H),fs:u*.17,font:'Archivo Black',up:1,col:c[2],st:.06,sc:ink,tsh:{c:ink,x:.045,y:.045},lh:.88,al:'left'}),
    T({id:'name',text:'{name}',x:pk(.76*W,.5*W,.75*W),y:pk(.095*H,.07*H,.12*H),w:pk(.46*W,.86*W,.44*W),h:pk(u*.11,u*.1,u*.12),fs:u*.1,font:'League Spartan',fw:700,up:1,col:ink,lh:1}),
    T({id:'sub',text:'{sub}',x:pk(.76*W,.5*W,.75*W),y:pk(.175*H,.12*H,.22*H),w:pk(.46*W,.86*W,.44*W),h:u*.05,fs:u*.032,font:'League Spartan',fw:700,up:1,ls:.08,col:c[2]==='#5fd35a'?ink:c[2]})];
   return{bg:{k:'solid',c1:c[0],img:'p1',ia:.12,iflt:'bw'},layers:L.concat(foot(W,H,D,g,{y:pk(.06*H,.05*H,.07*H),x:pk(.2*W,.5*W,.16*W),w:pk(.36*W,.8*W,.28*W),al:pk('left','center','left'),col:ink}).map(l=>l.id==='from'?Object.assign(l,{y:pk(.255*H,.165*H,.3*H),x:pk(.76*W,.5*W,.75*W),w:pk(.46*W,.86*W,.44*W),al:'center'}):l))}}},
