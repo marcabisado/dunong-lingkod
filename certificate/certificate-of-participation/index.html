@@ -619,7 +619,7 @@ const sample0=()=>({names:'Juan Dela Cruz\nMaria Clara Santos\nJose Miguel Reyes
 const sample=()=>Object.assign(sample0(),clone(P0),{st:clone(DEF)});
 
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.st){S=sample();S.names='';S.org='';S.place='';S.signers=S.signers.map(g=>({n:'',t:g.t}))}
+if(!S||!S.st){S=sample();S.names='';S.org='';S.place='';S.signers=S.signers.map(g=>({n:'',t:P0.signers?g.t:''}))}
 for(const k in DEF)if(!S.st[k])S.st[k]=clone(DEF[k]);for(const k in S.st)norm(S.st[k]);
 if(S.extra==null)S.extra=P0.extra||'';if(!S.num)S.num={on:false,prefix:'',start:1,digits:3};if(S.twoUp==null)S.twoUp=true;
 let logoImg=null,logoData=null,idx=0,tm,PV=false;
