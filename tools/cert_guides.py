@@ -311,6 +311,8 @@ en=dict(
 
 from cert_guides_more import MORE  # resource speakers, offices, schools and nonprofits
 GUIDES += MORE
+from cert_guides_church import CHURCH  # church occasions, Tagalog wording and ordination
+GUIDES += CHURCH
 
 if __name__ == '__main__':
     for g in GUIDES:

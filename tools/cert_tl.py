@@ -47,6 +47,11 @@ TL = {
   intro='Gumawa ng keepsake na Certificate of Holy Matrimony para sa mag-asawa, pirmado ng solemnizing officer at mga saksi.',
   about='Magandang keepsake na ifa-frame ng mag-asawa. I-type ang mag-asawa sa isang linya, gaya ng “Juan Dela Cruz and Maria Santos”, magdagdag ng verse gaya ng Mark 10:9, at isama ang solemnizing officer at hanggang tatlong saksi. Para sa ilang kasal, ilagay ang bawat mag-asawa sa sariling linya.',
   faq=[('Ito ba ang opisyal na marriage certificate?','Hindi. Keepsake ito mula sa church. Ang opisyal na marriage certificate ay ang nakarehistro sa Local Civil Registrar.')]),
+'ordination-certificate': dict(link='Certificate ng Ordination', h1='Ordination Certificate Maker',
+  intro='Gumawa ng Certificate of Ordination para sa pastor o deacon, pirmado ng ordaining council at ng senior pastor.',
+  about='Bigyan ng certificate na ifa-frame ang bagong ordained na ministro sa araw mismo ng ordination service. Sinasabi ng wording na siya ay sinuri, napatunayang karapat-dapat, at itinalaga sa Gospel Ministry sa pamamagitan ng panalangin at pagpapatong ng mga kamay, may verse gaya ng 1 Timothy 4:14 at hanggang apat na pipirma. Palitan ang wording ayon sa church o fellowship ninyo, at gamitin ang linya para sa deacon kung deacon ang inoordenahan.',
+  faq=[('Ito rin ba ang papeles para sa PSA (CRASM)?','Hindi. Ito ang certificate na ibinibigay sa ordination service. Para sa pagpaparehistro ng pastor bilang solemnizing officer, ibang papeles mula sa church ang hinihingi ng PSA, at inihahanda ito ng libreng CRASM Document Maker sa site na ito.'),
+       ('Puwede ba ito sa deacon?','Oo. Piliin ang linya para sa deacon sa listahan ng wording, o i-type ang sarili ninyo.')]),
 }
 COMMON_FAQ_TL = [
  ('Kailangan ko bang mag-sign up o gumawa ng account?','Hindi. Walang sign-up, walang account at walang password na kailangang tandaan. Buksan lang ang page at magsimula. Naka-save ang gawa mo sa device na gamit mo. Para ituloy sa ibang phone o computer, buksan ang certificate PDF na na-download mo rito.'),
