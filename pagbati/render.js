@@ -235,23 +235,23 @@ const TPL=[
   return{bg:{k:'solid',c1:'#222222'},layers:L}}},
 {id:'y2k',tl:'Y2K Glow',en:'Y2K Glow',pals:[['#c7b8ff','#9ee6ff','#ff8fd8'],['#ffb3e6','#b8f2ff','#7b61ff'],['#b6ffcb','#d8b4ff','#00a2ff'],['#ffd1a8','#ff9ed8','#6b5bff']],
  build(W,H,D,c){const g=geo(W,H),{u,pk}=g;const deep=mixHex(c[2],'#1a0b3d',.45);const wd=g.o==='wd';const em=EMO(D);
-  const d=pk(u*.5,u*.66,u*.6);const tx=wd?.66*W:W/2,tw=wd?.6*W:.9*W;
-  const L=[P({id:'ph1',img:'p1',shape:'circle',x:wd?.25*W:W/2,y:pk(.43*H,.4*H,.52*H),w:d,h:d,bw:u*.016,bc:'#ffffff',glow:alpha(c[2],.9),mc1:c[1],mc2:c[2]}),
+  const d=pk(u*.46,u*.66,u*.6);const tx=wd?.66*W:W/2,tw=wd?.6*W:.9*W;
+  const L=[P({id:'ph1',img:'p1',shape:'circle',x:wd?.25*W:W/2,y:pk(.41*H,.4*H,.52*H),w:d,h:d,bw:u*.016,bc:'#ffffff',glow:alpha(c[2],.9),mc1:c[1],mc2:c[2]}),
    T({id:'lab',text:'{label}',x:tx,y:pk(.1*H,.1*H,.2*H),w:tw,h:u*.13,fs:u*.085,font:'Shrikhand',col:'#ffffff',st:.16,sc:deep,lh:1}),
-   T({id:'name',text:'{name}',x:tx,y:pk(.77*H,.7*H,.44*H),w:tw,h:pk(u*.13,u*.17,u*.2),fs:u*.1,font:'Fredoka',fw:700,col:'#ffffff',st:.14,sc:deep}),
-   T({id:'short',text:'{short}',x:tx,y:pk(.865*H,.78*H,.62*H),w:tw*.9,h:pk(u*.08,u*.12,u*.14),fs:u*.032,font:'Outfit',fw:600,col:deep,lh:1.3}),
+   T({id:'name',text:'{name}',x:tx,y:pk(.72*H,.7*H,.44*H),w:tw,h:pk(u*.12,u*.17,u*.2),fs:u*.1,font:'Fredoka',fw:700,col:'#ffffff',st:.14,sc:deep}),
+   T({id:'short',text:'{short}',x:tx,y:pk(.815*H,.78*H,.62*H),w:tw*.9,h:pk(u*.09,u*.12,u*.14),fs:u*.032,font:'Outfit',fw:600,col:deep,lh:1.3}),
    I({id:'d1',ic:'sparkle',x:pk(.18*W,.16*W,.08*W),y:pk(.24*H,.24*H,.14*H),w:u*.1,h:u*.1,col:'#ffffff',glow:'#ffffff'}),I({id:'d2',ic:'sparkle',x:pk(.82*W,.86*W,.42*W),y:pk(.58*H,.52*H,.82*H),w:u*.07,h:u*.07,col:'#ffffff'}),
    I({id:'d3',ic:'star',x:pk(.84*W,.84*W,.94*W),y:pk(.22*H,.27*H,.12*H),w:u*.06,h:u*.06,col:c[2]})];
   if(em[0])L.push(I({id:'e1',emo:em[0],x:pk(.17*W,.15*W,.4*W),y:pk(.6*H,.55*H,.2*H),w:u*.1,h:u*.1,rot:-10}));
   if(g.o==='st'&&D.hasVerse)L.push(T({id:'verse',text:'\u201c{verse}\u201d \u2014 {ref}',x:W/2,y:.855*H,w:.82*W,h:u*.13,fs:u*.03,font:'Lora',it:1,col:deep,lh:1.35}));
-  return{bg:{k:'chrome',c1:c[0],c2:c[1],c3:c[2]},layers:L.concat(foot(W,H,D,g,{y:pk(.935*H,.925*H,.84*H),x:tx,w:tw,col:deep,fromFont:'Space Grotesk',fromFs:.032}))}}},
+  return{bg:{k:'chrome',c1:c[0],c2:c[1],c3:c[2]},layers:L.concat(foot(W,H,D,g,{y:pk(.91*H,.925*H,.84*H),x:tx,w:tw,col:deep,fromFont:'Space Grotesk',fromFs:.032}))}}},
 {id:'mag',tl:'Magazine Cover',en:'Magazine Cover',pals:[['#ff2e4d','#ffffff','#111111'],['#ffd60a','#ffffff','#111111'],['#00e0c6','#ffffff','#111111'],['#ffffff','#ffd60a','#111111']],
  build(W,H,D,c){const g=geo(W,H),{u,pk}=g;const wd=g.o==='wd';
   const L=[P({id:'ph1',img:'p1',x:W/2,y:H/2,w:W,h:H,mc1:'#3a3a3a',mc2:'#111111'}),S({id:'scrimT',k:'scrim',x:W/2,y:H*.12,w:W,h:H*.24,fill:'#000000',a0:.45,a1:0}),S({id:'scrim',k:'scrim',x:W/2,y:H*.78,w:W,h:H*.44,fill:'#000000',a1:.75}),
    T({id:'lab',text:'{label}',x:wd?.36*W:W/2,y:pk(.1*H,.08*H,.14*H),w:wd?.66*W:.94*W,h:pk(u*.17,u*.15,u*.2),fs:u*.2,font:'Anton',col:c[0],up:1,lh:.95,al:wd?'left':'center'}),
    T({id:'sub',text:'{sub}',x:wd?.21*W:.27*W,y:pk(.3*H,.22*H,.36*H),w:pk(.42*W,.5*W,.36*W),h:u*.12,fs:u*.034,font:'Space Grotesk',fw:700,col:'#ffffff',up:1,al:'left',bgc:alpha(c[0]==='#ffffff'?'#111111':c[0],.0)}),
-   T({id:'name',text:'{name}',x:wd?.36*W:W/2,y:pk(.8*H,.8*H,.74*H),w:wd?.66*W:.92*W,h:pk(u*.16,u*.2,u*.24),fs:u*.16,font:'Anton',col:'#ffffff',up:1,lh:.95,al:wd?'left':'center'}),
-   T({id:'short',text:'{short}',x:wd?.36*W:W/2,y:pk(.9*H,.885*H,.88*H),w:wd?.66*W:.86*W,h:pk(u*.07,u*.11,u*.09),fs:u*.03,font:'Outfit',fw:500,col:'#ffffff',lh:1.3,al:wd?'left':'center'}),
+   T({id:'name',text:'{name}',x:wd?.36*W:W/2,y:pk(.77*H,.8*H,.74*H),w:wd?.66*W:.92*W,h:pk(u*.16,u*.2,u*.24),fs:u*.16,font:'Anton',col:'#ffffff',up:1,lh:.95,al:wd?'left':'center'}),
+   T({id:'short',text:'{short}',x:wd?.36*W:W/2,y:pk(.87*H,.885*H,.88*H),w:wd?.66*W:.86*W,h:pk(u*.09,u*.11,u*.09),fs:u*.03,font:'Outfit',fw:500,col:'#ffffff',lh:1.3,al:wd?'left':'center'}),
    T({id:'issue',text:'{issue}',x:pk(.82*W,.8*W,.9*W),y:pk(.27*H,.2*H,.32*H),w:u*.3,h:u*.05,fs:u*.022,font:'Space Grotesk',fw:700,col:'#ffffff',up:1,ls:.12,al:'right'}),
    S({id:'bar',k:'barcode',x:pk(.1*W,.12*W,.82*W),y:pk(.95*H,.96*H,.93*H),w:u*.12,h:u*.05,fill:'#ffffff',op:.9})];
   return{bg:{k:'solid',c1:'#111111'},fx:{vig:.5},layers:L.concat(foot(W,H,D,g,{y:pk(.955*H,.95*H,.955*H),x:wd?.36*W:W/2,w:wd?.66*W:.6*W,al:wd?'left':'center',col:'#ffffff',fromFont:'Space Grotesk',fromFs:.026}).map(l=>Object.assign(l,l.id==='from'?{text:'{fromby}'}:{})))}}},
@@ -283,7 +283,7 @@ const TPL=[
   return{bg:{k:'paper',c1:c[0]},layers:L.concat(foot(W,H,D,g,{y:pk(.91*H,.92*H,.8*H),x:tx,w:tw,col:c[1],fromFont:'Instrument Serif',fromFs:.036,orgCol:c[2]}).map(l=>l.id==='from'?Object.assign(l,{it:1,fw:400}):l))}}},
 {id:'bold',tl:'Bold Type',en:'Bold Type',pals:[['#ff5a1f','#fff1e6','#1a1a1a'],['#2541b2','#f5f5f5','#ffd23f'],['#0f7b5f','#f4f1de','#ffd6a5'],['#ffd23f','#111111','#ff4d6d']],
  build(W,H,D,c){const g=geo(W,H),{u,pk}=g;const em=EMO(D);const wd=g.o==='wd';const d=pk(u*.3,u*.36,u*.36);
-  const L=[T({id:'lab',text:'{label}',x:wd?.33*W:W/2,y:pk(.12*H,.1*H,.14*H),w:wd?.58*W:.84*W,h:u*.07,fs:u*.04,font:'Space Grotesk',fw:700,col:c[2],up:1,ls:.1,al:wd?'left':'center'}),
+  const L=[T({id:'lab',text:'{label}',x:wd?.33*W:.36*W,y:pk(.1*H,.08*H,.14*H),w:wd?.58*W:.6*W,h:u*.07,fs:u*.04,font:'Space Grotesk',fw:700,col:c[2],up:1,ls:.1,al:'left'}),
    T({id:'name',text:'{name}',x:wd?.33*W:W/2,y:pk(.52*H,.48*H,.5*H),w:wd?.6*W:.9*W,h:pk(.46*H,.38*H,.56*H),fs:u*.24,font:'Archivo Black',col:c[1],up:1,lh:.92,al:wd?'left':'center'}),
    P({id:'ph1',img:'p1',shape:'circle',x:pk(.8*W,.76*W,.8*W),y:pk(.22*H,.2*H,.5*H),w:d,h:d,bw:u*.012,bc:c[1],rot:0,mc1:c[2],mc2:mixHex(c[2],c[0],.5)}),
    S({id:'burst',k:'burst',x:pk(.17*W,.2*W,.62*W),y:pk(.24*H,.22*H,.2*H),w:u*.2,h:u*.2,fill:c[2],rot:-8}),
@@ -304,6 +304,7 @@ const TPL=[
  build(W,H,D,c){const g=geo(W,H),{u,pk}=g;const wd=g.o==='wd';const d=pk(u*.4,u*.56,u*.5);const tx=wd?.68*W:W/2,tw=wd?.56*W:.9*W;const py=pk(.36,.37,.5);
   const L=[P({id:'ph1',img:'p1',shape:'circle',x:wd?.27*W:W/2,y:py*H,w:d,h:d,bw:u*.018,bc:c[0],mc1:c[1],mc2:c[2]}),
    T({id:'lab',text:'{label}',x:tx,y:pk(.075*H,.075*H,.2*H),w:tw,h:u*.11,fs:u*.075,font:'Shrikhand',col:c[2],tsh:{c:c[1],x:.05,y:.05},lh:1}),
+   ...(g.o==='sq'?[S({id:'panel',k:'round',x:tx,y:.85*H,w:tw*.96,h:.24*H,fill:c[0],r:.22})]:[]),
    S({id:'band',k:'round',x:tx,y:pk(.68*H,.71*H,.42*H),w:tw,h:pk(u*.13,u*.15,u*.18),fill:c[2],r:.5}),
    T({id:'name',text:'{name}',x:tx,y:pk(.68*H,.71*H,.42*H),w:tw*.9,h:pk(u*.11,u*.13,u*.16),fs:u*.085,font:'Shrikhand',col:c[0]}),
    T({id:'short',text:'{short}',x:tx,y:pk(.795*H,.795*H,.6*H),w:tw*.92,h:pk(u*.085,u*.11,u*.14),fs:u*.03,font:'Outfit',fw:600,col:c[2],lh:1.3})];
