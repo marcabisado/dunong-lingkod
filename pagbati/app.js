@@ -188,7 +188,20 @@ function tplId(){const l=tplList();return S.tpl&&l.some(x=>x.id===S.tpl)?S.tpl:l
 function tplObj(){return R.TPL.find(x=>x.id===tplId())}
 function simpleDoc(size,D,tid,pal){const[W,H]=SIZES[size];const T=R.TPL.find(x=>x.id===(tid||tplId()));const pals=T.pals;const doc=R.build(T.id,W,H,D,pals[(pal==null?S.pal:pal)%pals.length]);
   if(!tid){const ov=((S.ov[size]||{})[T.id])||{};doc.layers.forEach(L=>{const o=ov[L.id];if(o)Object.assign(L,o)})}return doc}
-function ensureCdoc(size){if(!S.cdoc[size]){const d=simpleDoc(size,dataFor(curP()));d.layers.forEach(L=>{if(!L.id)L.id=uid()});S.cdoc[size]=clone(d)}return S.cdoc[size]}
+function ensureCdoc(size){if(!S.cdoc[size]){const d=simpleDoc(size,dataFor(curP()));d.layers.forEach(L=>{if(!L.id)L.id=uid()});S.cdoc[size]=clone(d);markBase(size,d)}return S.cdoc[size]}
+/* Simple to Creative: Creative starts from what Simple shows. If the Simple design changed since the Creative copy was made
+   (template, colors, moved or resized parts, stickers, photos), rebuild it from Simple and keep what was added in Creative. */
+const CB=()=>S.cbase||(S.cbase={});
+const simpleSig=size=>JSON.stringify(simpleDoc(size,dataFor(curP())));
+const isAdded=id=>/^n[0-9a-z]{10,}$/.test(id||'');
+function markBase(size,d){CB()[size]={sig:simpleSig(size),ids:d.layers.map(L=>L.id),bg:JSON.stringify(d.bg||null),fx:JSON.stringify(d.fx||null)}}
+function syncFromSimple(){Object.keys(S.cdoc).forEach(size=>{const old=S.cdoc[size],b=CB()[size];if(!old)return;if(b&&b.sig===simpleSig(size))return;
+  const ids=b?new Set(b.ids):null;const extra=old.layers.filter(L=>ids?!ids.has(L.id):isAdded(L.id));
+  const d=clone(simpleDoc(size,dataFor(curP())));d.layers.forEach(L=>{if(!L.id)L.id=uid()});
+  const keepBg=b?JSON.stringify(old.bg||null)!==b.bg:false,keepFx=b?JSON.stringify(old.fx||null)!==b.fx:false;
+  const base={sig:simpleSig(size),ids:d.layers.map(L=>L.id),bg:JSON.stringify(d.bg||null),fx:JSON.stringify(d.fx||null)};
+  if(keepBg)d.bg=old.bg;if(keepFx)d.fx=old.fx;d.layers=d.layers.concat(clone(extra));S.cdoc[size]=d;CB()[size]=base})}
+function settleBase(){Object.keys(S.cdoc).forEach(size=>{const b=CB()[size];if(b)b.sig=simpleSig(size);else if(S.cdoc[size]){const d=S.cdoc[size];CB()[size]={sig:simpleSig(size),ids:d.layers.filter(L=>!isAdded(L.id)).map(L=>L.id),bg:JSON.stringify(d.bg||null),fx:JSON.stringify(d.fx||null)}}})}
 function docFor(size,D,forExport){if(S.mode==='creative'){if(S.cdoc[size])return S.cdoc[size];if(!forExport)return ensureCdoc(size)}return simpleDoc(size,D)}
 
 /* ---------- undo ---------- */
@@ -615,7 +628,7 @@ function buildSticks(){const w=$('sticks');w.innerHTML='';[['auto',t('stickAuto'
 $('stickTxt').addEventListener('input',()=>{S.stickTxt=$('stickTxt').value;save();draw();thumbsSoon()});
 
 /* ---------- modes and sizes ---------- */
-function setMode(m){if(m==='creative')ensureCdoc(S.size);S.mode=m;sel=null;pan=false;drawerK=null;save();refreshMode();draw()}
+function setMode(m){if(m===S.mode)return;if(m==='creative'){const b=hstate();syncFromSimple();ensureCdoc(S.size);commit(b)}else settleBase();S.mode=m;sel=null;pan=false;drawerK=null;save();refreshMode();draw()}
 function refreshMode(){$('app').dataset.mode=S.mode;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
   $('tip').textContent=S.mode==='simple'?t('tipS'):t('tipC');placeSel();buildCtx();buildProps();buildLayers();buildDrawer();buildSlots();if(S.mode==='simple')buildTpls()}
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
