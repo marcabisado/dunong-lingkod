@@ -120,19 +120,40 @@ const SHP={
  divS:{ln:1,f:(w,h)=>{const p=new Path2D();const d=h*.45;p.moveTo(-w/2,0);p.lineTo(-d*1.6,0);p.moveTo(d*1.6,0);p.lineTo(w/2,0);p.addPath(starP(5,1,.42,d*2,d*2));return p},fill:1},
  arrowL:{ln:1,f:(w,h)=>{const p=new Path2D();const d=h*.4;p.moveTo(-w/2,0);p.quadraticCurveTo(0,-h*.35,w/2-d*.2,0);p.moveTo(w/2-d*1.3,-d*.7);p.lineTo(w/2,0);p.lineTo(w/2-d*1.4,d*.5);return p}},
  /* decor (filled clusters) */
- confetti:{multi:1},sparks:{multi:1},bunting:{multi:1},lights:{multi:1},parol:{multi:1},laurel:{multi:1},rays:{multi:1},dotgrid:{multi:1},halftone:{multi:1},swash:{multi:1},hearts:{multi:1},balloons:{multi:1},
+ balloon:{multi:1},gift:{multi:1},curl:{multi:1},cake:{multi:1},dotspray:{multi:1},confetti:{multi:1},sparks:{multi:1},bunting:{multi:1},lights:{multi:1},parol:{multi:1},laurel:{multi:1},rays:{multi:1},dotgrid:{multi:1},halftone:{multi:1},swash:{multi:1},hearts:{multi:1},balloons:{multi:1},
 };
 const SHAPE_CATS=[['basic',['round','rect','circle','squircle','pill','tri','rtri','diamond','pent','hex','oct','star','star5','star6','sparkle','burst','heart','plus','ring','half','arch','para','trap','arrow','chev','moon','drop','cloud','flower','blob']],
  ['badge',['seal','scallop','rosette','circle2','tag','ticket','label','ribbon','banner','stamp','shield','pennant','flag','note','tape','barcode']],
  ['bubble',['bub','bubO','think','shout']],
  ['frame',['fRect','fRound','fCircle','fArch','fDouble','fDash','fDots','fCorner','fDeco','fScallop','fPola','fFilm']],
  ['line',['line','dline','dash','dots','wave','squig','zig','loops','divD','divH','divS','divF','arrowL']],
- ['decor',['confetti','sparks','hearts','balloons','bunting','lights','parol','laurel','rays','dotgrid','halftone','swash','scrim']]];
+ ['decor',['balloon','gift','curl','cake','dotspray','confetti','sparks','hearts','balloons','bunting','lights','parol','laurel','rays','dotgrid','halftone','swash','scrim']]];
 const OLD_FILL={rect:1,round:1,circle:1,arch:1,heart:1,blob:1,star:1,hex:1};
 function palette(c,c2){return[c,c2||mixHex(c,'#ffffff',.5),mixHex(c,'#000000',.25),mixHex(c2||c,'#ffffff',.25)]}
 function decor(x,k,w,h,L){const c=hx(L.fill),c2=L.fill2?hx(L.fill2):null,P=palette(c,c2);seed(31+k.length);const m=Math.min(w,h);
   if(k==='confetti'){const cols=c2?[c,c2,mixHex(c,'#fff',.4),mixHex(c2,'#fff',.4)]:['#ff5d8f','#ffd23f','#3bceac','#5e60ce',c];for(let i=0;i<46;i++){x.save();const a=rnd()*TAU,r=Math.sqrt(rnd());x.translate(Math.cos(a)*r*w/2,Math.sin(a)*r*h/2);x.rotate(rnd()*TAU);x.fillStyle=cols[i%cols.length];const s=m*(.03+rnd()*.035);
       if(i%3===0){x.beginPath();x.arc(0,0,s*.45,0,TAU);x.fill()}else if(i%3===1)x.fillRect(-s,-s*.3,s*2,s*.6);else{x.beginPath();x.moveTo(-s*.7,0);x.quadraticCurveTo(0,-s,s*.7,0);x.lineWidth=s*.35;x.strokeStyle=x.fillStyle;x.stroke()}x.restore()}}
+  else if(k==='balloon'){/* one shiny balloon on a curly string */const rx=w*.46,ry=h*.36,cy=-h/2+ry;const g=x.createRadialGradient(-rx*.35,cy-ry*.4,m*.02,0,cy,ry*1.15);g.addColorStop(0,mixHex(c,'#ffffff',.65));g.addColorStop(.45,c);g.addColorStop(1,mixHex(c,'#000000',.35));
+    x.strokeStyle=c2||mixHex(c,'#000',.3);x.lineWidth=Math.max(1,m*.012);x.beginPath();x.moveTo(0,cy+ry*1.08);x.bezierCurveTo(w*.18,cy+ry+h*.12,-w*.18,cy+ry+h*.2,w*.04,h/2);x.stroke();
+    x.fillStyle=mixHex(c,'#000',.15);x.beginPath();x.moveTo(0,cy+ry*.96);x.lineTo(-rx*.13,cy+ry*1.12);x.lineTo(rx*.13,cy+ry*1.12);x.closePath();x.fill();
+    x.fillStyle=g;x.beginPath();x.moveTo(0,cy+ry);x.bezierCurveTo(rx*.7,cy+ry,rx*1.05,cy+ry*.2,rx,cy-ry*.2);x.bezierCurveTo(rx*.95,cy-ry*.85,rx*.5,cy-ry,0,cy-ry);x.bezierCurveTo(-rx*.5,cy-ry,-rx*.95,cy-ry*.85,-rx,cy-ry*.2);x.bezierCurveTo(-rx*1.05,cy+ry*.2,-rx*.7,cy+ry,0,cy+ry);x.fill();
+    x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(-rx*.42,cy-ry*.38,rx*.13,ry*.24,-.45,0,TAU);x.fill()}
+  else if(k==='gift'){/* a wrapped gift with a bow */const bw=w*.86,bh=h*.52,by=h/2-bh,lh=h*.13,rb=w*.13,dk=mixHex(c,'#000',.22),rc=c2||'#ffd23f';
+    x.fillStyle=c;x.fillRect(-bw/2,by,bw,bh);x.fillStyle=dk;x.fillRect(-bw/2,by,bw,bh*.12);x.fillStyle=mixHex(c,'#ffffff',.12);x.fillRect(-w/2,by-lh,w,lh);
+    x.fillStyle=rc;x.fillRect(-rb/2,by-lh,rb,bh+lh);x.fillRect(-w/2,by-lh*.62,w,lh*.36);
+    const loop=(sg)=>{x.beginPath();x.moveTo(0,by-lh);x.bezierCurveTo(sg*w*.42,by-lh-h*.34,sg*w*.5,by-lh-h*.02,0,by-lh);x.fill()};x.fillStyle=rc;loop(-1);loop(1);x.fillStyle=mixHex(rc,'#000',.2);x.beginPath();x.ellipse(0,by-lh,w*.07,h*.045,0,0,TAU);x.fill()}
+  else if(k==='curl'){/* a curled party streamer that twists as it falls */const turns=3.2,n=90,amp=w*.32,base=Math.max(2,w*.16);const pts=[];for(let i=0;i<=n;i++){const t=i/n,a=t*turns*TAU;pts.push([Math.sin(a)*amp*(1-t*.25),-h/2+t*h,Math.cos(a)])}
+    for(let i=0;i<n;i++){const[p0,p1]=[pts[i],pts[i+1]];const th=base*(.25+.75*Math.abs(p0[2]))/2;x.fillStyle=p0[2]>0?c:(c2||mixHex(c,'#000',.28));x.beginPath();x.moveTo(p0[0]-th*.35,p0[1]-th);x.lineTo(p1[0]-th*.35,p1[1]-th);x.lineTo(p1[0]+th*.35,p1[1]+th);x.lineTo(p0[0]+th*.35,p0[1]+th);x.closePath();x.fill()}}
+  else if(k==='cake'){/* a hand-drawn line cake with a candle */const lw=Math.max(1.5,m*.022);x.strokeStyle=c;x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';
+    const t1w=w*.84,t1h=h*.26,t1y=h/2-h*.06-t1h,t2w=w*.58,t2h=h*.22,t2y=t1y-t2h;
+    x.beginPath();x.ellipse(0,h/2-h*.05,w*.48,h*.045,0,0,TAU);x.stroke();
+    x.beginPath();x.rect(-t1w/2,t1y,t1w,t1h);x.stroke();x.beginPath();x.rect(-t2w/2,t2y,t2w,t2h);x.stroke();
+    const drip=(cw,y)=>{x.beginPath();x.moveTo(-cw/2,y);const k2=6;for(let i=0;i<k2;i++){const a=-cw/2+i*cw/k2;x.quadraticCurveTo(a+cw/k2*.25,y+h*(i%2?.05:.09),a+cw/k2*.5,y+h*.02);x.quadraticCurveTo(a+cw/k2*.75,y+h*.06,a+cw/k2,y)}x.stroke()};drip(t1w,t1y+t1h*.18);drip(t2w,t2y+t2h*.2);
+    for(let i=0;i<5;i++){x.beginPath();x.arc(-t1w*.36+i*t1w*.18,t1y+t1h*.68,lw*.9,0,TAU);x.stroke()}
+    const cw=w*.07,chh=h*.2,cy=t2y-chh;x.beginPath();x.rect(-cw/2,cy,cw,chh);x.stroke();x.beginPath();x.moveTo(-cw/2,cy+chh*.3);x.lineTo(cw/2,cy+chh*.1);x.moveTo(-cw/2,cy+chh*.7);x.lineTo(cw/2,cy+chh*.5);x.stroke();
+    if(c2){x.fillStyle=c2;x.beginPath();x.moveTo(0,cy-h*.02);x.bezierCurveTo(w*.06,cy-h*.06,w*.02,cy-h*.12,0,-h/2);x.bezierCurveTo(-w*.02,cy-h*.12,-w*.06,cy-h*.06,0,cy-h*.02);x.fill()}
+    x.beginPath();x.moveTo(0,cy-h*.02);x.bezierCurveTo(w*.06,cy-h*.06,w*.02,cy-h*.12,0,-h/2);x.bezierCurveTo(-w*.02,cy-h*.12,-w*.06,cy-h*.06,0,cy-h*.02);x.stroke()}
+  else if(k==='dotspray'){/* a spray of round dots in many sizes */seed(41);for(let i=0;i<70;i++){const a=rnd()*TAU,r=Math.pow(rnd(),.7);const px=Math.cos(a)*r*w/2,py=Math.sin(a)*r*h/2;x.fillStyle=c2&&i%3===0?c2:c;x.globalAlpha=.55+rnd()*.45;x.beginPath();x.arc(px,py,m*(.006+rnd()*rnd()*.03),0,TAU);x.fill()}x.globalAlpha=1}
   else if(k==='sparks'){[[0,0,.42],[-.32,-.28,.18],[.34,-.3,.14],[.3,.32,.2],[-.28,.3,.12]].forEach(([fx,fy,r],i)=>{x.fillStyle=i%2&&c2?c2:c;x.save();x.translate(fx*w,fy*h);x.fill(SHP.sparkle(m*r*2,m*r*2.4));x.restore()})}
   else if(k==='hearts'){[[0,0,.38],[-.3,-.25,.2],[.32,-.28,.16],[.3,.3,.22],[-.3,.3,.14]].forEach(([fx,fy,r],i)=>{x.save();x.translate(fx*w,fy*h);x.rotate((rnd()-.5)*.6);x.fillStyle=P[i%P.length];const s=m*r*2;x.scale(s/24,s/24);x.translate(-12,-12);x.fill(R.ICON.heart.p());x.restore()})}
   else if(k==='balloons'){[[-.22,-.1,.2],[.2,-.16,.22],[0,.02,.24]].forEach(([fx,fy,r],i)=>{const cx=fx*w,cy=fy*h-h*.1,rx=w*r*.8,ry=h*r;x.strokeStyle=mixHex(c,'#000',.35);x.lineWidth=m*.008;x.beginPath();x.moveTo(cx,cy+ry);x.quadraticCurveTo(cx+rx*.3,cy+ry+h*.2,0,h/2);x.stroke();

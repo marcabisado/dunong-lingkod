@@ -72,6 +72,7 @@ const TX={en:{
  saved:'Downloaded.',shared:'Shared.',noShare:'Sharing is not available in this browser. The card was downloaded instead.',zipping:n=>'Making '+n+' cards…',zipped:n=>n+' cards in the ZIP.',
  none2:'No one matches. Check the list or choose “Everyone on the list”.',of:(a,b)=>a+' of '+b,count:(n,m)=>n+(n===1?' card':' cards')+' from '+m+(m===1?' name':' names'),
  phLoading:'Loading the photo…',phOk:'Photo added. Drag it on the card to move it.',phBad:'Could not read that photo. Try a JPG or PNG, or take a screenshot of it.',
+ cutLoad:'Getting the cutout tool ready… {p}%',cutRun:'Cutting the person out of the photo…',cutDone:'Done! The person is cut out. Tap “🖌️ Fix by hand” to clean up the edges.',cutNone:'I could not find a person in this photo. You can erase the background by hand.',cHand:'🖌️ Fix by hand',cutHint:'✂️ Tap to cut out the person',sh_cut:'Cutout (no frame)',pOutline:'Outline',pPop:'Pop out of the frame',pBack:'Color behind',hbErase:'Erase',hbKeep:'Bring back',hbSize:'Brush',hbUndo:'↶ Undo',hbDone:'✓ Done',hbCancel:'Cancel',hbTip:'Paint over the parts to remove. Use “Bring back” for parts you erased by mistake.',
  bgLoading:'Erasing the background… (the first time takes a few seconds)',bgDone:'Background erased.',bgFail:'Could not erase the background here (no connection, or the browser is too old).',
  faceLoading:'Looking for the face… (the first time takes a few seconds)',faceDone:'Centered on the face.',faceNone:'No face found. Drag the photo inside the frame instead.',
  imported:(n,src)=>n+' names imported from '+src+'.',impNone:'No Name column was found. Add a header row with “Name”, or type the list by hand.',imgBig:'The photo is big, so it may not be kept for next time. Everything still works.',
@@ -110,6 +111,7 @@ tl:{
  saved:'Na-download.',shared:'Na-share.',noShare:'Hindi available ang Share sa browser na ito, kaya na-download na lang ang card.',zipping:n=>'Ginagawa ang '+n+' cards…',zipped:n=>n+' cards sa ZIP.',
  none2:'Walang tumugma. Tingnan ang listahan o piliin ang “Lahat ng nasa listahan”.',of:(a,b)=>a+' sa '+b,count:(n,m)=>n+' card mula sa '+m+' pangalan',
  phLoading:'Nilo-load ang photo…',phOk:'May photo na. I-drag sa card para ilipat.',phBad:'Hindi mabasa ang photo. Subukan ang JPG o PNG, o i-screenshot ito.',
+ cutLoad:'Inihahanda ang pang-cutout… {p}%',cutRun:'Ginugupit ang tao mula sa photo…',cutDone:'Ayan! Na-cutout na ang tao. I-tap ang “🖌️ Ayusin nang mano-mano” para linisin ang gilid.',cutNone:'Walang makitang tao sa photo. Puwede mong burahin ang background nang mano-mano.',cHand:'🖌️ Ayusin nang mano-mano',cutHint:'✂️ I-tap para i-cutout ang tao',sh_cut:'Cutout (walang frame)',pOutline:'Outline',pPop:'Lumabas sa frame',pBack:'Kulay sa likod',hbErase:'Burahin',hbKeep:'Ibalik',hbSize:'Laki ng brush',hbUndo:'↶ Ibalik ang huli',hbDone:'✓ Tapos',hbCancel:'Kanselahin',hbTip:'Pinturahan ang bahaging aalisin. Gamitin ang “Ibalik” kung may nabura nang mali.',
  bgLoading:'Binubura ang background… (ilang segundo sa unang beses)',bgDone:'Nabura ang background.',bgFail:'Hindi mabura ang background dito (walang connection, o luma ang browser).',
  faceLoading:'Hinahanap ang mukha… (ilang segundo sa unang beses)',faceDone:'Nakagitna na ang mukha.',faceNone:'Walang nakitang mukha. I-drag na lang ang photo sa loob ng frame.',
  imported:(n,src)=>n+' pangalan ang na-import mula sa '+src+'.',impNone:'Walang nakitang Name column. Maglagay ng header row na may “Name”, o i-type ang listahan.',imgBig:'Malaki ang photo kaya baka hindi ma-save para sa susunod. Gumagana pa rin ang lahat.',
@@ -175,7 +177,8 @@ function dataFor(p){
   const vc=verseCur();const verse=S.vmode==='none'?'':(S.verse||vc[0]),ref=S.vmode==='none'?'':(S.ref||vc[1]);
   const sub=p?subFor(p):S.sub;const label=S.label||defaultLabel(years);
   const now=new Date();const issue=(sub||now.toLocaleDateString(S.gmode==='en'?'en-PH':'fil-PH',{month:'long',year:'numeric'})).toUpperCase();
-  return{label,labelLow:label.toLocaleLowerCase(),name:boardName(nm||''),sub,msg:msg_,body,short:S.ps||firstSentence(body),ps:S.ps,verse,ref,from:S.from,fromby:S.from?'\u2014 '+S.from:'',org:S.org,issue,
+  const lw=String(label).trim().split(/\s+/),lab1=lw.length>1?lw[0]:label,lab2=lw.length>1?lw.slice(1).join(' '):'';
+  return{label,lab1,lab2,labelLow:label.toLocaleLowerCase(),name:boardName(nm||''),sub,msg:msg_,body,short:S.ps||firstSentence(body),ps:S.ps,verse,ref,from:S.from,fromby:S.from?'\u2014 '+S.from:'',org:S.org,issue,
     emoji:stickers(),n:photoCount(),hasVerse:!!verse,hasFrom:!!S.from,hasOrg:!!S.org,hasLogo:!!IMG.logo,credit:S.credit}}
 function fillName(s,p){let years='';if(S.occ==='anniv'&&p&&p.date&&p.date.y){years=t('th')(nextDate(p.date).getFullYear()-p.date.y)+' '}
   const nm=p?(p.nick||p.name):S.name;return String(s||'').replace(/\{name\}/g,nm||'').replace(/\{years\}/g,years).replace(/\s+,/g,',').replace(/ +/g,' ').trim()}
@@ -222,7 +225,7 @@ const WH=()=>SIZES[S.size];
 const U=()=>Math.min(...WH());
 function draw(){if(raf)return;raf=requestAnimationFrame(paint)}
 function paint(){raf=0;const[W,H]=WH();if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  D=dataFor(curP());doc=docFor(S.size,D);R.renderDoc(cctx,doc,W,H,D,IMG,{preview:true,addPhoto:t('addPhoto')});placeSel()}
+  D=dataFor(curP());doc=docFor(S.size,D);R.renderDoc(cctx,doc,W,H,D,IMG,{preview:true,addPhoto:t('addPhoto'),cutHint:t('cutHint')});placeSel()}
 function layerById(id,fromState){if(fromState){const d=S.mode==='creative'?S.cdoc[S.size]:null;return d?d.layers.find(l=>l.id===id):true}if(!doc)return null;return doc.layers.find(l=>l.id===id)}
 function scaleK(){return cv.getBoundingClientRect().width/WH()[0]}
 function placeSel(){const L=sel&&layerById(sel);if(!L||L.hidden){selEl.hidden=true;return}const k=scaleK();selEl.hidden=false;
@@ -243,7 +246,7 @@ function toCard(e){const r=cv.getBoundingClientRect();const[W,H]=WH();return[(e.
 function localPt(L,px,py){const a=-(L.rot||0)*Math.PI/180;const dx=px-L.x,dy=py-L.y;return[dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a)]}
 function selectable(L){if(L.hidden)return false;if(L.type==='shape'&&(L.k==='scrim'||L.k==='barcode'))return S.mode==='creative';if(L.type==='text'&&!String(R.resolve(L.text,D)).trim())return false;if(L.type==='photo'&&L.img==='logo'&&!IMG.logo)return false;return true}
 function hit(px,py){if(!doc)return null;const pad=U()*.008;for(const allowLocked of [false,true])for(let i=doc.layers.length-1;i>=0;i--){const L=doc.layers[i];if(!selectable(L)||(!allowLocked&&L.lock))continue;const[lx,ly]=localPt(L,px,py);if(Math.abs(lx)<=L.w/2+pad&&Math.abs(ly)<=L.h/2+pad)return L}return null}
-function innerWH(L){if(L.shape==='polaroid'||L.shape==='snap'){const b=Math.min(L.w,L.h)*.06;return[L.w-b*2,L.shape==='polaroid'?L.h-b-Math.min(L.w,L.h)*.2:L.h-b*2]}return[L.w,L.h]}
+function innerWH(L){if(L.pop&&L.shape!=='cut'&&R.cutOf(IMG,L.img))return[L.w,L.h*(1+R.POPX)];if(L.shape==='polaroid'||L.shape==='snap'){const b=Math.min(L.w,L.h)*.06;return[L.w-b*2,L.shape==='polaroid'?L.h-b-Math.min(L.w,L.h)*.2:L.h-b*2]}return[L.w,L.h]}
 function cropOf(L){const im=IMG[L.img];if(!im)return null;const[iw,ih]=innerWH(L);const[W,H]=WH();return R.cropFor(im,iw,ih,L.crop,Object.assign({full:iw*ih>W*H*.5},S.meta[L.img]))}
 const isFull=L=>L.type==='photo'&&L.w>=WH()[0]*.97&&L.h>=WH()[1]*.97;
 function snapL(L){return{x:L.x,y:L.y,w:L.w,h:L.h,rot:L.rot||0,fs:L.fs,crop:L.type==='photo'?cropOf(L):null}}
@@ -327,19 +330,19 @@ function buildCtx(){const c=$('ctx');c.innerHTML='';const L=sel&&layerById(sel);
         if(pan){const z=document.createElement('label');z.className='zoom';const cr=cropOf(L);z.innerHTML='<span>'+t('cZoom')+'</span>';const r=document.createElement('input');r.type='range';r.min=1;r.max=5;r.step=.01;r.value=cr?cr.z:1;let b=null;
           r.oninput=()=>{if(!b)b=hstate();const L2=layerById(sel);const c2=cropOf(L2);patch(L2.id,{crop:{z:+r.value,cx:c2.cx,cy:c2.cy}});draw()};r.onchange=()=>{commit(b);b=null};z.appendChild(r);c.appendChild(z)}
         ctxBtn(c,t('cFace'),()=>faceFocus(L.id,L.img));ctxBtn(c,t('cRot'),()=>rotImg(L.img));ctxBtn(c,t('cMirror'),()=>patchAct(L.id,{fl:!L.fl}),!!L.fl);
-        ctxBtn(c,ORIG[L.img]?t('cRestore'):t('cErase'),()=>ORIG[L.img]?restoreBg(L.img):eraseBg(L.img))}}}
+        ctxBtn(c,ORIG[L.img]?t('cRestore'):t('cErase'),()=>ORIG[L.img]?restoreBg(L.img):eraseBg(L.img));ctxBtn(c,t('cHand'),()=>handErase(L.img))}}}
   if(L.type==='text'){ctxBtn(c,'✏️ '+t('cEdit'),()=>editText(L));ctxBtn(c,'A−',()=>patchAct(L.id,{fs:L.fs*.9,h:L.h*.9,w:L.w*.95}));ctxBtn(c,'A+',()=>patchAct(L.id,{fs:L.fs*1.1,h:L.h*1.1,w:L.w*1.05}))}
   if(S.mode==='simple'){ctxBtn(c,t('cHide'),()=>{patchAct(L.id,{hidden:true});setSel(null)});ctxBtn(c,t('cReset'),()=>resetLayer(L.id))}
   else{ctxBtn(c,t('cDup'),()=>dupLayer(L.id));ctxBtn(c,t('cFront'),()=>orderLayer(L.id,'front'));ctxBtn(c,'🗑 '+t('cDel'),()=>delLayer(L.id))}}
 /* photo size: grow or shrink the photo together with its frame, keeping it on the card; f=0 makes it as big as fits */
 function sizePhoto(id,f){const L=layerById(id);if(!L)return;const[W,H]=WH();const u=U();const a=(L.rot||0)*Math.PI/180,ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a));
-  const ex=(L.bw||0)+(L.ring||0)*1.7,ow=L.w+ex*2,oh=L.h+ex*2;const bw=ow*ca+oh*sa,bh=ow*sa+oh*ca,m=u*.03;const fit=Math.min((W-m*2)/bw,(H-m*2)/bh);
+  const ex=(L.bw||0)+(L.ring||0)*1.7+(L.ol?L.ol*Math.min(L.w,L.h):0),ow=L.w+ex*2,oh=L.h+ex*2;const bw=ow*ca+oh*sa,bh=ow*sa+oh*ca,m=u*.03;const fit=Math.min((W-m*2)/bw,(H-m*2)/bh);
   let k=f?f:fit;if(f>1)k=Math.min(k,Math.max(1,fit));k=Math.max(k,(u*.08)/Math.min(L.w,L.h));
   const w=L.w*k,h=L.h*k,ew=(bw*k)/2,eh=(bh*k)/2;const q={w:Math.round(w),h:Math.round(h)};
   q.x=Math.round(ew*2>=W?W/2:clamp(L.x,ew+m*(ew*2+m*2<=W?1:0),W-ew-m*(ew*2+m*2<=W?1:0)));q.y=Math.round(eh*2>=H?H/2:clamp(L.y,eh+m*(eh*2+m*2<=H?1:0),H-eh-m*(eh*2+m*2<=H?1:0)));
   if(L.bw)q.bw=L.bw*k;if(L.ring)q.ring=L.ring*k;patchAct(id,q);placeSel()}
 function resetLayer(id){act(()=>{const a=(S.ov[S.size]||{})[tplId()];if(a)delete a[id]});pan=false;buildCtx()}
-const FIELD={name:'name',sub:'sub',label:'label',labelLow:'label',msg:'greet',body:'greet',short:null,ps:'ps',verse:'verse',ref:'ref',from:'from',fromby:'from',org:'org',issue:'sub'};
+const FIELD={name:'name',sub:'sub',label:'label',lab1:'label',lab2:'label',labelLow:'label',msg:'greet',body:'greet',short:null,ps:'ps',verse:'verse',ref:'ref',from:'from',fromby:'from',org:'org',issue:'sub'};
 function fieldsOf(L){const out=[];String(L.text||'').replace(/\{(\w+)\}/g,(m,k)=>{let f=FIELD[k];if(k==='short')f=S.ps?'ps':'greet';if(f&&out.indexOf(f)<0)out.push(f);return m});return out}
 function editText(L){if(S.mode==='creative'){buildProps();const ta=$('props').querySelector('textarea,input[type=text]');if(ta){$('props').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>ta.focus({preventScroll:true}),350)}return}
   let f=fieldsOf(L)[0];if(!f)return;if(f==='name'&&S.many)f='list';const el=$(f);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{el.focus({preventScroll:true});try{el.select()}catch(e){}},350)}
@@ -365,7 +368,7 @@ function shapeDefaults(k){const[W,H]=WH(),u=U();const c=bgColors();const acc=R.l
   if(k==='fPola')Object.assign(base,{w:u*.45,h:u*.54,fill:'#ffffff',ssh:1});if(k==='fFilm')Object.assign(base,{w:u*.7,h:u*.3,fill:'#1d1a16'});
   if(/^(bub|bubO|think|shout)$/.test(k))Object.assign(base,{w:u*.42,h:u*.32,fill:'#ffffff',stroke:ink,sw:u*.008});
   if(/^(ribbon|label|ticket|tag|flag)$/.test(k))Object.assign(base,{w:u*.5,h:u*.15});if(k==='stamp')Object.assign(base,{w:u*.32,h:u*.4,fill:'#ffffff',ssh:1});if(k==='pill')Object.assign(base,{w:u*.45,h:u*.16});
-  if(k==='rosette')Object.assign(base,{w:u*.3,h:u*.4});if(/^(bunting|lights)$/.test(k))Object.assign(base,{w:u*.75,h:u*.18,fill:acc});if(k==='swash')Object.assign(base,{w:u*.5,h:u*.22});if(/^(laurel|parol|balloons|confetti|sparks|hearts)$/.test(k))Object.assign(base,{w:u*.36,h:u*.36});
+  if(k==='rosette')Object.assign(base,{w:u*.3,h:u*.4});if(/^(bunting|lights)$/.test(k))Object.assign(base,{w:u*.75,h:u*.18,fill:acc});if(k==='swash')Object.assign(base,{w:u*.5,h:u*.22});if(/^(laurel|parol|balloons|confetti|sparks|hearts)$/.test(k))Object.assign(base,{w:u*.36,h:u*.36});if(k==='balloon')Object.assign(base,{w:u*.2,h:u*.36});if(k==='gift')Object.assign(base,{w:u*.24,h:u*.28,fill2:'#ffd23f'});if(k==='curl')Object.assign(base,{w:u*.1,h:u*.42});if(k==='cake')Object.assign(base,{w:u*.36,h:u*.42,fill:ink,fill2:'#ffb703'});if(k==='dotspray')Object.assign(base,{w:u*.5,h:u*.3});
   if(k==='para'||k==='trap'||k==='arrow'||k==='chev')Object.assign(base,{w:u*.38,h:u*.24});
   return base}
 function addPhotoFromFile(f){const k='u'+Date.now().toString(36);loadFile(k,f,true)}
@@ -437,11 +440,13 @@ function buildProps(){const box=$('props');if(S.mode!=='creative'){box.hidden=tr
     prow(box,t('pSpacing'),slider(-.05,.4,.01,L.ls||0,v=>set({ls:v})));
     textExtras(box,L,set,setA,u)}
   if(L.type==='photo'&&L.img!=='logo'){
-    const sh=document.createElement('select');['rect','round','circle','arch','heart','blob','star','hex','polaroid','snap'].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=t('sh_'+k);if((L.shape||'rect')===k)o.selected=true;sh.appendChild(o)});
+    const sh=document.createElement('select');['cut','rect','round','circle','arch','heart','blob','star','hex','polaroid','snap'].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=t('sh_'+k);if((L.shape||'rect')===k)o.selected=true;sh.appendChild(o)});
     sh.onchange=()=>setA({shape:sh.value,crop:null});prow(box,t('pShape'),sh);
     const bw=document.createElement('div');bw.className='seg';bw.style.flexWrap='nowrap';bw.style.alignItems='center';const sl=slider(0,u*.04,1,L.bw||0,v=>set({bw:v,bc:L.bc||'#ffffff'}));sl.style.flex='1';bw.appendChild(sl);bw.appendChild(colorIn(L.bc||'#ffffff',v=>set({bc:v})));prow(box,t('pBorder'),bw);
     const fl=document.createElement('select');Object.keys(R.FILTERS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=t('f_'+k);if((L.flt||'none')===k)o.selected=true;fl.appendChild(o)});fl.onchange=()=>setA({flt:fl.value});prow(box,t('pFilter'),fl);
-    prow(box,t('pShadow'),seg([[0,t('off')],[1,t('on')]],L.sh?1:0,v=>setA({sh:v})))}
+    prow(box,t('pShadow'),seg([[0,t('off')],[1,t('on')]],L.sh?1:0,v=>setA({sh:v})));
+    if(R.cutOf(IMG,L.img)){const ol=document.createElement('div');ol.className='seg';ol.style.flexWrap='nowrap';ol.style.alignItems='center';const os=slider(0,.08,.002,L.ol||0,v=>set({ol:v,oc:L.oc||'#ffffff'}));os.style.flex='1';ol.appendChild(os);ol.appendChild(colorIn(L.oc||'#ffffff',v=>set({oc:v})));prow(box,t('pOutline'),ol);
+      if(L.shape!=='cut'&&L.shape!=='polaroid'&&L.shape!=='snap'){prow(box,t('pPop'),seg([[0,t('off')],[1,t('on')]],L.pop?1:0,v=>setA({pop:v,crop:null})));prow(box,t('pBack'),colorIn(L.bk||L.mc1||'#ffffff',v=>set({bk:v})))}}}
   if(L.type==='icon'&&!L.emo&&!(L.lib&&L.lib.k==='col'))prow(box,t('pColor'),colorIn(L.col,v=>set({col:v})));
   if(L.type==='icon')iconExtras(box,L,set,setA,u);
   if(L.type==='shape'&&!shapeExtras(box,L,set,setA,u)){if(L.k==='wave')prow(box,t('pColor'),colorIn(L.stroke,v=>set({stroke:v})));else prow(box,t('pFill'),colorIn(L.fill,v=>set({fill:v})))}
@@ -495,7 +500,7 @@ function iconDrawer(dr){const packs=PBX.LIB.packs;
   q.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{libQ=q.value;libN=72;chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));libGrid(box,pk[0])},260)};
   libGrid(box,pk[0]);
   const cr=document.createElement('p');cr.className='hint';cr.innerHTML=t('libCredit');dr.appendChild(cr)}
-const SHN={round:'Rounded square',rect:'Square',circle:'Circle',squircle:'Squircle',pill:'Pill',tri:'Triangle',rtri:'Right triangle',diamond:'Diamond',pent:'Pentagon',hex:'Hexagon',oct:'Octagon',star:'Star',star5:'Star 5',star6:'Star 6',sparkle:'Sparkle',burst:'Burst',heart:'Heart',plus:'Plus',ring:'Ring',half:'Half circle',arch:'Arch',para:'Parallelogram',trap:'Trapezoid',arrow:'Arrow',chev:'Chevron',moon:'Moon',drop:'Drop',cloud:'Cloud',flower:'Flower',blob:'Blob',seal:'Seal',scallop:'Scallop',rosette:'Rosette',circle2:'Double circle',tag:'Tag',ticket:'Ticket',label:'Label',ribbon:'Ribbon',banner:'Banner',stamp:'Stamp',shield:'Shield',pennant:'Pennant',flag:'Flag',note:'Note',tape:'Tape',barcode:'Barcode',bub:'Speech bubble',bubO:'Round bubble',think:'Thought bubble',shout:'Shout bubble',fRect:'Square frame',fRound:'Rounded frame',fCircle:'Circle frame',fArch:'Arch frame',fDouble:'Double frame',fDash:'Dashed frame',fDots:'Dotted frame',fCorner:'Corner frame',fDeco:'Deco frame',fScallop:'Scallop frame',fPola:'Polaroid',fFilm:'Film strip',line:'Line',dline:'Double line',dash:'Dashed line',dots:'Dotted line',wave:'Wave',squig:'Squiggle',zig:'Zigzag',loops:'Loops',divD:'Diamond divider',divH:'Heart divider',divS:'Star divider',divF:'Flourish divider',arrowL:'Long arrow',confetti:'Confetti',sparks:'Sparks',hearts:'Hearts',balloons:'Balloons',bunting:'Bunting',lights:'String lights',parol:'Parol',laurel:'Laurel',rays:'Rays',dotgrid:'Dot grid',halftone:'Halftone',swash:'Swash',scrim:'Shade'};
+const SHN={balloon:'Balloon',gift:'Gift',curl:'Curly streamer',cake:'Line cake',dotspray:'Dot spray',round:'Rounded square',rect:'Square',circle:'Circle',squircle:'Squircle',pill:'Pill',tri:'Triangle',rtri:'Right triangle',diamond:'Diamond',pent:'Pentagon',hex:'Hexagon',oct:'Octagon',star:'Star',star5:'Star 5',star6:'Star 6',sparkle:'Sparkle',burst:'Burst',heart:'Heart',plus:'Plus',ring:'Ring',half:'Half circle',arch:'Arch',para:'Parallelogram',trap:'Trapezoid',arrow:'Arrow',chev:'Chevron',moon:'Moon',drop:'Drop',cloud:'Cloud',flower:'Flower',blob:'Blob',seal:'Seal',scallop:'Scallop',rosette:'Rosette',circle2:'Double circle',tag:'Tag',ticket:'Ticket',label:'Label',ribbon:'Ribbon',banner:'Banner',stamp:'Stamp',shield:'Shield',pennant:'Pennant',flag:'Flag',note:'Note',tape:'Tape',barcode:'Barcode',bub:'Speech bubble',bubO:'Round bubble',think:'Thought bubble',shout:'Shout bubble',fRect:'Square frame',fRound:'Rounded frame',fCircle:'Circle frame',fArch:'Arch frame',fDouble:'Double frame',fDash:'Dashed frame',fDots:'Dotted frame',fCorner:'Corner frame',fDeco:'Deco frame',fScallop:'Scallop frame',fPola:'Polaroid',fFilm:'Film strip',line:'Line',dline:'Double line',dash:'Dashed line',dots:'Dotted line',wave:'Wave',squig:'Squiggle',zig:'Zigzag',loops:'Loops',divD:'Diamond divider',divH:'Heart divider',divS:'Star divider',divF:'Flourish divider',arrowL:'Long arrow',confetti:'Confetti',sparks:'Sparks',hearts:'Hearts',balloons:'Balloons',bunting:'Bunting',lights:'String lights',parol:'Parol',laurel:'Laurel',rays:'Rays',dotgrid:'Dot grid',halftone:'Halftone',swash:'Swash',scrim:'Shade'};
 function shapeDrawer(dr){dr.appendChild(chipRow(PBX.SHAPE_CATS.map(([c])=>[c,t('sc_'+c)]),shapeCat,c=>{shapeCat=c;buildDrawer()}));
   const g=document.createElement('div');g.className='grid big';(PBX.SHAPE_CATS.find(c=>c[0]===shapeCat)||PBX.SHAPE_CATS[0])[1].forEach(k=>{const b=document.createElement('button');b.type='button';b.title=SHN[k]||k;b.setAttribute('aria-label',b.title);const c=document.createElement('canvas');c.width=c.height=80;const x=c.getContext('2d');
     const L=shapeDefaults(k);const f=62/Math.max(L.w,L.h);try{R.drawLayer(x,Object.assign({},L,{x:40,y:40,rot:0,w:L.w*f,h:L.h*f,sw:L.sw?Math.max(1.5,L.sw*f):null,fill:k==='scrim'?'#333333':k==='tape'?'#c9b07a':L.fill}),{},{},{})}catch(e){}b.appendChild(c);b.onclick=()=>addLayer(shapeDefaults(k));g.appendChild(b)});dr.appendChild(g)}
@@ -572,20 +577,67 @@ function clearCrops(k){const id={p1:'ph1',p2:'ph2',p3:'ph3'}[k];if(id)Object.val
   Object.values(S.cdoc).forEach(d=>d.layers.forEach(L=>{if(L.img===k)delete L.crop}));save()}
 function removeImage(k){delete IMG[k];delete DATA[k];delete ORIG[k];delete S.meta[k];DB.del(k).catch(()=>{});DB.del(k+'_orig').catch(()=>{});save();buildSlots();draw();thumbsSoon();buildCtx()}
 function rotImg(k){const im=IMG[k];if(!im)return;const c=document.createElement('canvas');c.width=im.height;c.height=im.width;const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(Math.PI/2);x.drawImage(im,-im.width/2,-im.height/2);
-  const png=(DATA[k]||'').startsWith('data:image/png');setImage(k,png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.88),true)}
+  const png=(DATA[k]||'').startsWith('data:image/png');const wasCut=R.cutOf(IMG,k);setImage(k,png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.88),true).then(()=>{if(wasCut){S.meta[k]=Object.assign({},S.meta[k],{cut:1});save();draw();buildCtx()}})}
 let segP=null;
 function loadVision(){return import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10/vision_bundle.mjs').then(async m=>({m,files:await m.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10/wasm')}))}
 function loadSeg(){if(segP)return segP;segP=loadVision().then(({m,files})=>m.ImageSegmenter.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false}));segP.catch(()=>{segP=null});return segP}
-async function eraseBg(k){const im=IMG[k];if(!im)return;msg(t('bgLoading'));
-  try{const seg=await loadSeg();const max=1200,sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
-    const res=seg.segment(c);const cms=res.confidenceMasks;const mk=cms[cms.length-1];const mw=mk.width,mh=mk.height;let d=mk.getAsFloat32Array();
-    {const at=(u,v)=>d[Math.min(mh-1,Math.floor(v*mh))*mw+Math.min(mw-1,Math.floor(u*mw))];const ctr=(at(.5,.45)+at(.5,.6)+at(.45,.5)+at(.55,.5))/4,cor=(at(.03,.03)+at(.97,.03)+at(.03,.97)+at(.97,.97))/4;if(cor>ctr)d=d.map(v=>1-v)}
-    const mc=document.createElement('canvas');mc.width=mw;mc.height=mh;const mx=mc.getContext('2d');const md=mx.createImageData(mw,mh);for(let i=0;i<mw*mh;i++){let a=(d[i]-.25)/.5;a=a<0?0:a>1?1:a;md.data[i*4+3]=Math.round(a*255)}mx.putImageData(md,0,0);
-    const sm=document.createElement('canvas');sm.width=c.width;sm.height=c.height;const sx=sm.getContext('2d');sx.filter='blur(1.5px)';sx.drawImage(mc,0,0,c.width,c.height);
-    const id=x.getImageData(0,0,c.width,c.height),ma=sx.getImageData(0,0,c.width,c.height);for(let i=3;i<id.data.length;i+=4)id.data[i]=Math.round(id.data[i]*ma.data[i]/255);x.putImageData(id,0,0);
-    if(res.close)res.close();const orig=ORIG[k]||DATA[k];ORIG[k]=orig;DB.set(k+'_orig',orig).catch(()=>{});await setImage(k,c.toDataURL('image/png'),false);msg(t('bgDone'))}
-  catch(e){console.error(e);msg(t('bgFail'))}}
-async function restoreBg(k){const o=ORIG[k];if(!o)return;delete ORIG[k];DB.del(k+'_orig').catch(()=>{});await setImage(k,o,false)}
+/* cut the person out: MODNet portrait matting (Apache-2.0, lib/cut) on onnxruntime-web, loaded only when tapped;
+   falls back to MediaPipe's selfie segmenter, then to painting by hand */
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';let cutP=null,busyCut=0;
+function loadScript(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.crossOrigin='anonymous';e.onload=ok;e.onerror=()=>no(new Error('script'));document.head.appendChild(e)})}
+async function fetchBytes(url,size,on){const r=await fetch(url);if(!r.ok)throw new Error('http '+r.status);if(!r.body||!r.body.getReader)return new Uint8Array(await r.arrayBuffer());
+  const rd=r.body.getReader(),parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;on(Math.min(.99,got/size))}
+  const out=new Uint8Array(got);let o=0;parts.forEach(q=>{out.set(q,o);o+=q.length});return out}
+function loadCut(on){if(cutP)return cutP;cutP=(async()=>{if(!window.ort)await loadScript(ORT+'ort.wasm.min.js');ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=1;
+  const buf=await fetchBytes('lib/cut/modnet.onnx?v=1',6632188,on);return ort.InferenceSession.create(buf,{executionProviders:['wasm'],graphOptimizationLevel:'all'})})();cutP.catch(()=>{cutP=null});return cutP}
+async function modnetMask(sess,c){let s=512/Math.min(c.width,c.height);s=Math.min(s,1024/Math.max(c.width,c.height));
+  const w=Math.max(32,Math.round(c.width*s/32)*32),h=Math.max(32,Math.round(c.height*s/32)*32);const t0=document.createElement('canvas');t0.width=w;t0.height=h;const tx=t0.getContext('2d');tx.drawImage(c,0,0,w,h);
+  const px=tx.getImageData(0,0,w,h).data,n=w*h,f=new Float32Array(3*n);for(let i=0;i<n;i++){f[i]=px[i*4]/127.5-1;f[i+n]=px[i*4+1]/127.5-1;f[i+2*n]=px[i*4+2]/127.5-1}
+  const out=await sess.run({[sess.inputNames[0]]:new ort.Tensor('float32',f,[1,3,h,w])});const a=out[sess.outputNames[0]].data;
+  const md=tx.createImageData(w,h);for(let i=0;i<n;i++){let v=(a[i]-.04)/.92;v=v<0?0:v>1?1:v;md.data[i*4+3]=Math.round(v*255)}tx.clearRect(0,0,w,h);tx.putImageData(md,0,0);return t0}
+async function mpMask(c){const seg=await loadSeg();const res=seg.segment(c);const cms=res.confidenceMasks;const mk=cms[cms.length-1];const mw=mk.width,mh=mk.height;let d=mk.getAsFloat32Array();
+  {const at=(u,v)=>d[Math.min(mh-1,Math.floor(v*mh))*mw+Math.min(mw-1,Math.floor(u*mw))];const ctr=(at(.5,.45)+at(.5,.6)+at(.45,.5)+at(.55,.5))/4,cor=(at(.03,.03)+at(.97,.03)+at(.03,.97)+at(.97,.97))/4;if(cor>ctr)d=d.map(v=>1-v)}
+  const mc=document.createElement('canvas');mc.width=mw;mc.height=mh;const mx=mc.getContext('2d');const md=mx.createImageData(mw,mh);for(let i=0;i<mw*mh;i++){let a=(d[i]-.25)/.5;a=a<0?0:a>1?1:a;md.data[i*4+3]=Math.round(a*255)}mx.putImageData(md,0,0);if(res.close)res.close();return mc}
+function applyMask(c,mask){const sm=document.createElement('canvas');sm.width=c.width;sm.height=c.height;const sx=sm.getContext('2d');sx.imageSmoothingQuality='high';sx.filter='blur(.6px)';sx.drawImage(mask,0,0,c.width,c.height);
+  const x=c.getContext('2d');x.globalCompositeOperation='destination-in';x.drawImage(sm,0,0);x.globalCompositeOperation='source-over'}
+function alphaBox(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,W=c.width,H=c.height;let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0||(x1-x0)*(y1-y0)<W*H*.01)return null;const m=2;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(W-1,x1+m);y1=Math.min(H-1,y1+m);return{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}
+function imgFrom(url){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url})}
+/* keep only the person's box, remember where it sat in the original so the hand brush can line it up */
+async function finishCut(k,c){const b=alphaBox(c);if(!b)return false;const o=document.createElement('canvas');o.width=b.w;o.height=b.h;o.getContext('2d').drawImage(c,-b.x,-b.y);
+  if(!ORIG[k]){ORIG[k]=DATA[k];DB.set(k+'_orig',DATA[k]).catch(()=>{})}
+  const m=Object.assign({},S.meta[k],{cut:1,trim:{x:b.x,y:b.y,W:c.width,H:c.height}});delete m.face;S.meta[k]=m;clearCrops(k);
+  await setImage(k,o.toDataURL('image/png'),false);save();draw();buildProps();autoFace(k);return true}
+async function eraseBg(k){if(busyCut||!IMG[k])return;busyCut=1;
+  try{const src=ORIG[k]?await imgFrom(ORIG[k]):IMG[k];const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);
+    let mask=null;const say=p=>msg(t('cutLoad').replace('{p}',Math.round(p*100)));
+    try{say(0);const sess=await loadCut(say);msg(t('cutRun'));await new Promise(r=>setTimeout(r,40));mask=await modnetMask(sess,c)}catch(e){console.warn('cutout',e)}
+    if(!mask){try{msg(t('bgLoading'));mask=await mpMask(c)}catch(e){console.warn('segmenter',e)}}
+    if(!mask){msg(t('bgFail'));return}
+    applyMask(c,mask);if(!await finishCut(k,c)){msg(t('cutNone'));return}msg(t('cutDone'))}
+  catch(e){console.error(e);msg(t('bgFail'))}finally{busyCut=0}}
+async function restoreBg(k){const o=ORIG[k];if(!o)return;delete ORIG[k];DB.del(k+'_orig').catch(()=>{});
+  if(S.meta[k]){const m=Object.assign({},S.meta[k]);delete m.cut;delete m.trim;delete m.face;S.meta[k]=m}clearCrops(k);await setImage(k,o,false);save();buildProps();autoFace(k)}
+/* paint by hand: erase the background, or bring parts back from the original photo */
+async function handErase(k){if(!IMG[k]||$('hb'))return;const cur=IMG[k];const m=S.meta[k]||{};const tr=R.cutOf(IMG,k)&&m.trim;
+  const org=ORIG[k]?await imgFrom(ORIG[k]):cur;const W=tr?tr.W:org.width,H=tr?tr.H:org.height;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');if(tr)x.drawImage(cur,tr.x,tr.y);else x.drawImage(cur,0,0,W,H);
+  const ov=document.createElement('div');ov.id='hb';ov.className='hb';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<div class="hbbar"><p class="hbtip"></p><div class="hbrow"><div class="seg hbm"></div><label class="hbsz"><span></span><input type="range" min="0.01" max="0.2" step="0.005" value="0.06"></label></div><div class="hbrow"><button type="button" class="hbu"></button><button type="button" class="hbc"></button><button type="button" class="hbd"></button></div></div><div class="hbwrap"></div>';
+  ov.querySelector('.hbtip').textContent=t('hbTip');ov.querySelector('.hbsz span').textContent=t('hbSize');ov.querySelector('.hbu').textContent=t('hbUndo');ov.querySelector('.hbc').textContent=t('hbCancel');const done=ov.querySelector('.hbd');done.textContent=t('hbDone');done.className='hbd pri';
+  let mode='erase';const mb=ov.querySelector('.hbm');const setM=()=>{mb.innerHTML='';mb.appendChild(seg([['erase',t('hbErase')],['keep',t('hbKeep')]],mode,v=>{mode=v;setM()}))};setM();
+  ov.querySelector('.hbwrap').appendChild(c);document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const sz=ov.querySelector('.hbsz input');const undo=[];let last=null;
+  const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+  const dab=(px,py)=>{const rr=+sz.value*Math.min(W,H);x.save();x.beginPath();x.arc(px,py,rr,0,Math.PI*2);if(mode==='erase'){x.globalCompositeOperation='destination-out';x.fill()}else{x.clip();x.drawImage(org,0,0,W,H)}x.restore()};
+  const line=(a,b)=>{const rr=+sz.value*Math.min(W,H);const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/(rr*.3)));for(let i=1;i<=n;i++)dab(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n)};
+  c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);undo.push(x.getImageData(0,0,W,H));if(undo.length>5)undo.shift();last=pt(e);dab(...last)});
+  c.addEventListener('pointermove',e=>{if(!last)return;e.preventDefault();const p=pt(e);line(last,p);last=p});
+  const up=()=>{last=null};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  const close=()=>{ov.remove();document.body.style.overflow=''};
+  ov.querySelector('.hbu').onclick=()=>{const d=undo.pop();if(d)x.putImageData(d,0,0)};ov.querySelector('.hbc').onclick=close;
+  done.onclick=async()=>{close();if(!await finishCut(k,c))msg(t('cutNone'));else msg(t('bgDone'))}}
 let fdP=null;
 function loadFD(){if(fdP)return fdP;fdP=loadVision().then(({m,files})=>m.FaceDetector.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'},runningMode:'IMAGE',minDetectionConfidence:.5}));fdP.catch(()=>{fdP=null});return fdP}
 async function findFaces(k,heavy){const im=IMG[k];if(!im)return null;const c=document.createElement('canvas');const sc=Math.min(1,640/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
@@ -594,8 +646,8 @@ async function findFaces(k,heavy){const im=IMG[k];if(!im)return null;const c=doc
   if(!b.length)return null;const big=Math.max(...b.map(q=>q.h));b=b.filter(q=>q.h>big*.45);
   const x0=Math.min(...b.map(q=>q.x)),y0=Math.min(...b.map(q=>q.y)),x1=Math.max(...b.map(q=>q.x+q.w)),y1=Math.max(...b.map(q=>q.y+q.h));
   return{x:x0/c.width,y:y0/c.height,w:(x1-x0)/c.width,h:(y1-y0)/c.height,n:b.length}}
-async function autoFace(k){try{const f=await findFaces(k,false);if(f&&IMG[k]){S.meta[k]={face:f};save();draw();thumbsSoon()}}catch(e){}}
-async function faceFocus(id,k){msg(t('faceLoading'));try{const f=await findFaces(k,true);if(!f){msg(t('faceNone'));return}S.meta[k]={face:f};act(()=>patch(id,{crop:null}));msg(t('faceDone'))}catch(e){msg(t('faceNone'))}}
+async function autoFace(k){try{const f=await findFaces(k,false);if(f&&IMG[k]){S.meta[k]=Object.assign({},S.meta[k],{face:f});save();draw();thumbsSoon()}}catch(e){}}
+async function faceFocus(id,k){msg(t('faceLoading'));try{const f=await findFaces(k,true);if(!f){msg(t('faceNone'));return}S.meta[k]=Object.assign({},S.meta[k],{face:f});act(()=>patch(id,{crop:null}));msg(t('faceDone'))}catch(e){msg(t('faceNone'))}}
 
 /* ---------- photo slots in the panel ---------- */
 function slotEl(k,label,isLogo){const d=document.createElement('div');d.className='slot'+(isLogo?' logo':'')+(IMG[k]?' has':'');d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',label);

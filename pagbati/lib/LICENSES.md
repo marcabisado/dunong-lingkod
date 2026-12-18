@@ -20,6 +20,11 @@ Phosphor Icons (fill weight) by Phosphor Icons. MIT License. https://phosphorico
 Tabler Icons (filled) by Paweł Kuna. MIT License.
 Brand logos are left out.
 
+## Photo cutout (pagbati/lib/cut/)
+
+MODNet portrait matting by Zhanghan Ke and others. Apache License 2.0. https://github.com/ZHKKKe/MODNet
+The 8-bit ONNX copy is from Xenova/modnet on Hugging Face, unchanged. It runs in the browser on ONNX Runtime Web (MIT License, loaded from jsDelivr when someone taps "Erase background"). Full notice and license text: pagbati/lib/cut/LICENSE.md.
+
 ## MIT License text (applies to the three icon and sticker sets above, each with its own copyright holder)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
