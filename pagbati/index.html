@@ -173,6 +173,30 @@ h3.sub{font-size:15px;margin:16px 0 6px}
 </style>
 <!--lan--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "77a8cf904a3b4189ab30166551de8e02"}'></script><!--/lan-->
 <script src="/assets/agapay-lang.js"></script>
+<style>
+/* occasion groups */
+.occg{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.occg h4{margin:6px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.occg .chips{margin-top:4px}
+/* message picker */
+.pickbtn{margin-top:10px}
+.msgpick{margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 10px 10px;max-height:420px;overflow:auto}
+.msgpick h4{margin:10px 0 4px;font-size:13px;font-weight:700;color:var(--soft)}
+.msgpick button{display:block;width:100%;text-align:left;min-height:0;padding:9px 12px;margin:5px 0 0;border-radius:10px;font-size:14.5px;line-height:1.4;font-weight:400;white-space:normal}
+.msgpick button[aria-pressed=true]{border-color:var(--acd);box-shadow:inset 0 0 0 1px var(--acd);background:light-dark(#fbf3dd,#2c2412)}
+.msgpick button[aria-pressed=true]::before{content:"✓ ";font-weight:700;color:var(--acd)}
+/* tap-to-edit tip on the card */
+.hintpop{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(92%,400px);display:flex;gap:10px;align-items:flex-start;
+  padding:11px 44px 11px 13px;border-radius:14px;background:rgba(255,255,255,.96);color:#2b2414;box-shadow:0 6px 24px rgba(0,0,0,.28);
+  line-height:1.35;font-size:14px;z-index:6;pointer-events:none;animation:hpIn .35s ease-out both}
+.hintpop b{font-size:22px;line-height:1;flex:none}
+.hintpop p{margin:0}
+.hintpop button{pointer-events:auto;position:absolute;top:4px;right:4px;width:36px;min-height:36px;height:36px;padding:0;border-radius:50%;border:0;background:transparent;color:#2b2414;font-size:24px;line-height:1}
+.hintpop button:hover{background:rgba(0,0,0,.07)}
+@keyframes hpIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.hintpop{animation:none}}
+@media print{.hintpop{display:none!important}}
+</style>
 <style>html.embed .dbar,html.embed .dfol,html.embed header.top,html.embed .lfoot,html.embed #iab{display:none!important}html.embed body{padding-top:6px}</style>
 <style>.bxchips{flex-wrap:wrap;gap:6px}.bxchips button[aria-pressed=true],.bxs button[aria-pressed=true]{outline:3px solid var(--acc,#8a6516)}.bxs button span.e{font-size:20px}</style>
 </head>
@@ -212,6 +236,7 @@ h3.sub{font-size:15px;margin:16px 0 6px}
             <i class="h e" data-h="e"></i><i class="h s" data-h="s"></i><i class="h rot" data-h="rot"></i>
           </div>
         </div>
+        <div class="hintpop" id="hintpop" role="note" hidden><b aria-hidden="true">👆</b><p id="hintpopTxt"></p><button type="button" id="hintpopX" aria-label="Close tip">×</button></div>
       </div>
     </div>
     <div class="ctx" id="ctx" hidden></div>
@@ -239,7 +264,7 @@ h3.sub{font-size:15px;margin:16px 0 6px}
 
     <fieldset>
       <legend><span data-t="s1">Occasion</span></legend>
-      <div class="chips scroll" id="occ" role="group" aria-label="Occasion"></div>
+      <div class="occg" id="occ" role="group" aria-label="Occasion"></div>
     </fieldset>
 
     <fieldset data-m="simple" id="tplSet">
@@ -310,12 +335,14 @@ h3.sub{font-size:15px;margin:16px 0 6px}
       <input id="label" type="text" autocomplete="off">
       <label class="f" data-t="toneL">Message</label>
       <div class="chips" id="tone" role="group"><button type="button" data-tone="formal" data-t="toneFormal">Heartfelt</button><button type="button" data-tone="fun" data-t="toneFun">Fun</button><button type="button" data-tone="short" data-t="toneShort">Short</button><button type="button" id="another" data-t="another">🔄 Another one</button></div>
+      <button type="button" class="mini pickbtn" id="msgPickBtn" aria-expanded="false" aria-controls="msgPick"></button>
+      <div class="msgpick" id="msgPick" hidden></div>
       <textarea id="greet" aria-label="Greeting"></textarea>
       <div class="row"><button type="button" class="mini" id="greetTl" data-t="greetTl">Taglish</button><button type="button" class="mini" id="greetEn" data-t="greetEn">English</button></div>
       <label class="f" for="ps" data-t="psL">A personal line, just for them (optional)</label>
       <input id="ps" type="text" autocomplete="off" maxlength="140">
       <label class="f" for="verse" data-t="verseL">Bible verse</label>
-      <div class="row"><button type="button" class="mini" id="verseTl" data-t="verseTl">Ang Biblia 1905</button><button type="button" class="mini" id="verseEn" data-t="verseEn">KJV</button><button type="button" class="mini" id="verseNo" data-t="verseNo">No verse</button></div>
+      <div class="row"><button type="button" class="mini" id="verseTl" data-t="verseTl">Ang Biblia 1905</button><button type="button" class="mini" id="verseEn" data-t="verseEn">KJV</button><button type="button" class="mini" id="verseNo" data-t="verseNo">No verse</button><button type="button" class="mini" id="verseNext" data-t="verseNext">🔄 Another verse</button></div>
       <textarea id="verse" aria-label="Bible verse"></textarea>
       <input id="ref" type="text" autocomplete="off" aria-label="Verse reference">
     </fieldset>
@@ -400,9 +427,10 @@ h3.sub{font-size:15px;margin:16px 0 6px}
 
 <script src="/assets/import.js"></script>
 <script src="data.js?v=3"></script>
-<script src="render.js?v=3"></script>
+<script src="messages.js?v=1"></script>
+<script src="render.js?v=4"></script>
 <script src="lib/catalog.js?v=3"></script>
 <script src="more.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const {OCC,FUN,SHORT,STICK,BXS,BX_LABS,BX_TITLES,bxProf}=window.PB;
+const MORE=window.PB.MORE||{},VX=window.PB.VX||{},GROUPS=window.PB.GROUPS||[];
 const R=window.PBR;
 const SIZES={sq:[1080,1080],st:[1080,1920],wd:[1920,1080]};
 const KEY='pagbati-v2',OLDKEY='pagbati-v1',OLDIMG='pagbati-img';
@@ -14,7 +15,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------- state ---------- */
-const defaults=()=>({v:2,mode:'simple',occ:'bday',size:'sq',tpl:null,pal:0,name:'',sub:'',label:'',greet:'',gtone:'formal',gi:0,gmode:'tl',ps:'',verse:'',ref:'',vmode:'tl',
+const defaults=()=>({v:2,mode:'simple',occ:'bday',size:'sq',tpl:null,pal:0,name:'',sub:'',label:'',greet:'',gtone:'formal',gi:0,vi:0,gmode:'tl',ps:'',verse:'',ref:'',vmode:'tl',
   from:'',org:'',credit:true,stick:'auto',stickTxt:'',list:'',which:'month',many:false,ov:{},cdoc:{},meta:{},pre:'',suf:'',bxStyle:'',bxLab:''});
 const sample=()=>Object.assign(defaults(),{name:'Ana Reyes',from:'Ang inyong church family',org:'Born in Zion Community Church'});
 let S=null;
@@ -46,7 +47,8 @@ const TX={en:{
  sAdd:'Add to the card',aText:'Text',aPhoto:'Photo',aIcon:'Icons',aShape:'Shapes',aBg:'Background',aFx:'Effects',layersL:'Layers (top first)',crReset:'Start over from the template',
  s3:'Photos',phH:'Photos stay on your device. Tap a photo on the card to move it, then use Bigger, Smaller or As big as fits to resize it with its frame. Double-tap it to choose which part shows.',slotMain:'Main photo',slot2:'2nd photo',slot3:'3rd photo',slotLogo:'Add logo',slotMore:'Photo',addPhoto:'+ Add photo',rmPhoto:'Remove photo',
  s2:'Words',tabOne:'One card',tabMany:'Many cards from a list',nameL:'Name (or names)',nameP:'e.g. Ana Reyes · Juan and Maria Santos',subL:'Small line under the name (optional)',subP:'e.g. December 17 · 25 years · RN · Grade 6',
- labelL:'Heading',toneL:'Message',toneFormal:'Heartfelt',toneFun:'Fun',toneShort:'Short',another:'🔄 Another one',greetTl:'Taglish',greetEn:'English',
+ labelL:'Heading',toneL:'Message',toneFormal:'Heartfelt',toneFun:'Fun',toneShort:'Short',another:'🔄 Another one',pickOpen:n=>'📚 See all '+n+' messages',pickClose:'Hide the messages',pickName:'(name)',pickDone:'Message changed. You can still edit it below.',verseNext:'🔄 Another verse',occOther:'More',
+ hintTxt:'Tip: Tap any part of the card, like the photo, name or message, to move or resize it. Drag the corner dots to make it bigger or smaller.',hintX:'Close tip',greetTl:'Taglish',greetEn:'English',
  psL:'A personal line, just for them (optional)',psP:'P.S. Thank you for cooking every Sunday!',verseL:'Bible verse',verseTl:'Ang Biblia 1905',verseEn:'KJV',verseNo:'No verse',refP:'Verse reference',
  listL:'List: one person per line',listH:'Write “Name | date”, for example “Ana Reyes | Mar 14” or “Juan and Maria Santos | 2010-06-21”. For anniversaries, write the wedding year to show the number of years. You can also paste the whole table from the Members list in Google Sheets.',
  imp:'Import from Google Sheets or Excel',tplLink:'Free Members list template',whichL:'Make cards for',wAll:'Everyone on the list',wMonth:'This month',wNext:'The next 7 days',wNextM:'Next month',zipAll:'Download all (ZIP)',upcoming:'Upcoming',
@@ -83,7 +85,8 @@ tl:{
  sAdd:'Magdagdag sa card',aText:'Text',aPhoto:'Photo',aIcon:'Icons',aShape:'Shapes',aBg:'Background',aFx:'Effects',layersL:'Layers (pinakaitaas muna)',crReset:'Magsimula ulit mula sa template',
  s3:'Photos',phH:'Nananatili sa device mo ang photos. I-tap ang photo sa card para ilipat, tapos gamitin ang Palakihin, Paliitin o Pinakamalaki para baguhin ang laki nito kasama ang frame. I-double-tap para piliin kung aling bahagi ang lalabas.',slotMain:'Pangunahing photo',slot2:'Ika-2 photo',slot3:'Ika-3 photo',slotLogo:'Maglagay ng logo',slotMore:'Photo',addPhoto:'+ Maglagay ng photo',rmPhoto:'Alisin ang photo',
  s2:'Mga salita',tabOne:'Isang card',tabMany:'Maraming cards mula sa listahan',nameL:'Pangalan (o mga pangalan)',nameP:'hal. Ana Reyes · Juan at Maria Santos',subL:'Maliit na linya sa ilalim ng pangalan (optional)',subP:'hal. December 17 · 25 taon · RN · Grade 6',
- labelL:'Heading',toneL:'Mensahe',toneFormal:'Taos-puso',toneFun:'Masaya',toneShort:'Maikli',another:'🔄 Iba pa',greetTl:'Taglish',greetEn:'English',
+ labelL:'Heading',toneL:'Mensahe',toneFormal:'Taos-puso',toneFun:'Masaya',toneShort:'Maikli',another:'🔄 Iba pa',pickOpen:n=>'📚 Tingnan ang '+n+' mensahe',pickClose:'Itago ang mga mensahe',pickName:'(pangalan)',pickDone:'Napalitan ang mensahe. Puwede mo pa rin itong i-edit sa ibaba.',verseNext:'🔄 Ibang verse',occOther:'Iba pa',
+ hintTxt:'Tip: I-tap ang kahit anong bahagi ng card, gaya ng photo, pangalan o mensahe, para ilipat o i-resize. Hilahin ang mga tuldok sa kanto para palakihin o paliitin.',hintX:'Isara ang tip',greetTl:'Taglish',greetEn:'English',
  psL:'Isang personal na linya para sa kanila (optional)',psP:'P.S. Salamat sa pagluluto mo tuwing Linggo!',verseL:'Bible verse',verseTl:'Ang Biblia 1905',verseEn:'KJV',verseNo:'Walang verse',refP:'Reference ng verse',
  listL:'Listahan: isang tao bawat linya',listH:'Isulat ang “Pangalan | petsa”, halimbawa “Ana Reyes | Mar 14” o “Juan at Maria Santos | 2010-06-21”. Para sa anniversary, isama ang taon ng kasal para lumabas ang bilang ng taon. Puwede ring i-paste ang buong table mula sa Members list sa Google Sheets.',
  imp:'Mag-import mula sa Google Sheets o Excel',tplLink:'Libreng Members list template',whichL:'Gumawa ng cards para sa',wAll:'Lahat ng nasa listahan',wMonth:'Ngayong buwan',wNext:'Susunod na 7 araw',wNextM:'Susunod na buwan',zipAll:'I-download lahat (ZIP)',upcoming:'Paparating',
@@ -146,7 +149,18 @@ async function loadStoredImages(){
 const occ=id=>{const o=OCC.find(o=>o.id===id)||OCC[0];if(o.id!=='board'||!S.bxOn||!S.bxStyle)return o;
   const b=BXS.find(x=>x.id===S.bxStyle);if(!b)return o;return Object.assign({},o,{g:b.g,v:b.v,lab:S.bxLab?{en:S.bxLab,tl:S.bxLab}:b.lab})};
 const boardName=n=>S.occ==='board'&&n&&(S.pre||S.suf)?((S.pre?S.pre+' ':'')+n+(S.suf||'')):n;
-function greetDefault(){const o=occ(S.occ),l=S.gmode==='en'?'en':'tl';if(S.gtone==='fun'&&FUN[o.id]){const a=FUN[o.id][l];return a[((S.gi||0)%a.length+a.length)%a.length]}if(S.gtone==='short'&&SHORT[o.id])return SHORT[o.id][l==='en'?1:0];return o.g[l]}
+/* message library: each occasion has Heartfelt, Fun and Short lists (data.js first, then messages.js) */
+function greetList(tone,lang){const o=occ(S.occ),l=(lang||S.gmode)==='en'?'en':'tl',m=MORE[o.id]||{};const more=k=>((m[k]||{})[l])||[];
+  if(tone==='fun')return((FUN[o.id]||{})[l]||[]).concat(more('fun'));
+  if(tone==='short')return(SHORT[o.id]?[SHORT[o.id][l==='en'?1:0]]:[]).concat(more('short'));
+  return[o.g[l]].concat(OCC_NEW(o.id)?more('formal').slice(1):more('formal'))}
+const OCC_NEW=id=>!FUN[id]&&!SHORT[id]&&!!MORE[id];
+const curTone=()=>{const t0=S.gtone||'formal';return t0!=='formal'&&!greetList(t0).length?'formal':t0};
+const wrap=(i,n)=>((i%n)+n)%n;
+function greetDefault(){const a=greetList(curTone());return a[wrap(S.gi||0,a.length)]}
+/* Bible verses: the occasion's own verse first, then more from messages.js */
+function verseList(){const o=occ(S.occ);return[o.v].concat(VX[o.id]||[])}
+function verseCur(){const a=verseList(),vl=S.vmode==='en'?'en':'tl';const v=a[wrap(S.vi||0,a.length)];return v[vl]}
 function defaultLabel(years){const o=occ(S.occ),gl=S.gmode==='en'?'en':'tl';let l=(o.lab&&o.lab[gl])||'';if(years)l=gl==='en'?l.replace(/Anniversary/i,t('th')(years)+' Anniversary'):l.replace(/Anibersaryo/i,'Ika-'+years+' Anibersaryo');return l}
 function stickers(){const v=(S.stick||'auto');if(v==='none')return[];const str=v==='own'?(S.stickTxt||''):(STICK[S.occ]||'');
   return Array.from(str.replace(/\s+/g,'')).reduce((a,ch)=>{if(/\p{Extended_Pictographic}|\u200d/u.test(ch)&&!/\uFE0F/.test(ch)||ch==='\u200d')a.push(ch);else if(a.length&&/[\uFE0F\u200d]|\p{Emoji_Modifier}/u.test(ch))a[a.length-1]+=ch;return a},[]).slice(0,6)}
@@ -158,7 +172,7 @@ function dataFor(p){
   let years=0;if(S.occ==='anniv'&&p&&p.date&&p.date.y)years=nextDate(p.date).getFullYear()-p.date.y;
   const raw=S.greet||greetDefault();const msg_=greetFor(p,raw);const sp=splitGreet(raw,p);
   const body=sp.lab?fillName(sp.body,p):msg_;
-  const verse=S.vmode==='none'?'':(S.verse||o.v[vl][0]),ref=S.vmode==='none'?'':(S.ref||o.v[vl][1]);
+  const vc=verseCur();const verse=S.vmode==='none'?'':(S.verse||vc[0]),ref=S.vmode==='none'?'':(S.ref||vc[1]);
   const sub=p?subFor(p):S.sub;const label=S.label||defaultLabel(years);
   const now=new Date();const issue=(sub||now.toLocaleDateString(S.gmode==='en'?'en-PH':'fil-PH',{month:'long',year:'numeric'})).toUpperCase();
   return{label,labelLow:label.toLocaleLowerCase(),name:boardName(nm||''),sub,msg:msg_,body,short:S.ps||firstSentence(body),ps:S.ps,verse,ref,from:S.from,fromby:S.from?'\u2014 '+S.from:'',org:S.org,issue,
@@ -612,9 +626,13 @@ function refreshPanels(){buildCtx();buildProps();buildLayers()}
 
 /* ---------- occasion, board exam ---------- */
 function buildOcc(){buildBx();const w=$('occ');w.innerHTML='';
-  OCC.forEach(o=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+o.i+'</span><span>'+o[LANG]+'</span>';b.setAttribute('aria-pressed',String(S.occ===o.id));
-    b.onclick=()=>{S.occ=o.id;S.greet='';S.verse='';S.ref='';S.label='';S.gi=0;if(S.tpl&&!tplList().some(x=>x.id===S.tpl)){S.tpl=null;S.pal=0}sel=null;fillTexts();buildOcc();buildSticks();updCount();save();draw();buildCtx();if(S.mode==='simple')buildTpls();else buildLayers()};w.appendChild(b)});
-  const a=w.querySelector('[aria-pressed=true]');if(a&&a.scrollIntoView&&w.scrollWidth>w.clientWidth)w.scrollLeft+=a.getBoundingClientRect().left-w.getBoundingClientRect().left-w.clientWidth/2+a.clientWidth/2}
+  const used=new Set(),groups=GROUPS.map(g=>({lab:g[LANG],ids:g.ids.filter(id=>OCC.some(o=>o.id===id))}));groups.forEach(g=>g.ids.forEach(id=>used.add(id)));
+  const rest=OCC.filter(o=>!used.has(o.id)).map(o=>o.id);if(rest.length)groups.push({lab:groups.length?t('occOther'):'',ids:rest});
+  groups.forEach(g=>{if(!g.ids.length)return;if(g.lab){const h=document.createElement('h4');h.textContent=g.lab;w.appendChild(h)}
+    const row=document.createElement('div');row.className='chips scroll';w.appendChild(row);
+    g.ids.forEach(id=>{const o=OCC.find(x=>x.id===id);const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+o.i+'</span><span>'+o[LANG]+'</span>';b.setAttribute('aria-pressed',String(S.occ===o.id));
+    b.onclick=()=>{const sx=[...w.querySelectorAll('.chips')].map(r=>r.scrollLeft);S.occ=o.id;S.greet='';S.verse='';S.ref='';S.label='';S.gi=0;S.vi=0;if(S.tpl&&!tplList().some(x=>x.id===S.tpl)){S.tpl=null;S.pal=0}sel=null;fillTexts();buildOcc();[...w.querySelectorAll('.chips')].forEach((r,i)=>{r.scrollLeft=sx[i]||0});buildSticks();updCount();save();draw();buildCtx();if(S.mode==='simple')buildTpls();else buildLayers()};row.appendChild(b)})});
+  const a=w.querySelector('[aria-pressed=true]');if(a){const r=a.parentNode;if(r.scrollWidth>r.clientWidth)r.scrollLeft+=a.getBoundingClientRect().left-r.getBoundingClientRect().left-r.clientWidth/2+a.clientWidth/2}}
 function buildBx(){const on=S.bxOn&&S.occ==='board';$('bxset').hidden=!on;if(!on)return;
   const w=$('bxStyles');w.innerHTML='';BXS.forEach(b=>{const bt=document.createElement('button');bt.type='button';bt.textContent=b.i+' '+b[LANG];bt.setAttribute('aria-pressed',String(S.bxStyle===b.id));bt.onclick=()=>setBx(b.id);w.appendChild(bt)});
   const l=$('bxLabs');l.innerHTML='';[''].concat(BX_LABS).forEach(v=>{const bt=document.createElement('button');bt.type='button';bt.textContent=v||t('bxAuto');bt.setAttribute('aria-pressed',String((S.bxLab||'')===v));bt.onclick=()=>{S.bxLab=v;S.label='';buildBx();fillTexts();save();draw();thumbsSoon()};l.appendChild(bt)});
@@ -628,8 +646,9 @@ $('bxRand').onclick=()=>{const rest=BXS.filter(b=>b.id!==S.bxStyle);setBx(rest[M
 function fillTexts(){const o=occ(S.occ);
   ['name','sub','org','ps','from','label'].forEach(k=>{$(k).value=S[k]||''});$('list').value=S.list;$('which').value=S.which;
   $('label').placeholder=defaultLabel(0);$('greet').value=S.greet||greetDefault();
-  const vl=S.vmode==='en'?'en':'tl';if(S.vmode==='none'){$('verse').value=S.verse||'';$('ref').value=S.ref||''}else{$('verse').value=S.verse||o.v[vl][0];$('ref').value=S.ref||o.v[vl][1]}
-  document.querySelectorAll('#tone button[data-tone]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tone===(S.gtone||'formal'))));$('another').hidden=(S.gtone||'formal')!=='fun';
+  const vl=S.vmode==='en'?'en':'tl';if(S.vmode==='none'){$('verse').value=S.verse||'';$('ref').value=S.ref||''}else{const vc=verseCur();$('verse').value=S.verse||vc[0];$('ref').value=S.ref||vc[1]}
+  const ct=curTone();document.querySelectorAll('#tone button[data-tone]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.tone===ct));b.hidden=b.dataset.tone!=='formal'&&!greetList(b.dataset.tone).length});$('another').hidden=greetList(ct).length<2;
+  $('verseNext').hidden=S.vmode==='none'||verseList().length<2;buildMsgPick();
   $('greetTl').setAttribute('aria-pressed',String(S.gmode!=='en'));$('greetEn').setAttribute('aria-pressed',String(S.gmode==='en'));
   $('verseTl').setAttribute('aria-pressed',String(S.vmode==='tl'));$('verseEn').setAttribute('aria-pressed',String(S.vmode==='en'));$('verseNo').setAttribute('aria-pressed',String(S.vmode==='none'));
   $('verse').hidden=$('ref').hidden=S.vmode==='none';
@@ -644,6 +663,19 @@ $('another').onclick=()=>{S.gi=(S.gi||0)+1;S.greet='';fillTexts();wordsChanged()
 $('greetTl').onclick=()=>{S.gmode='tl';S.greet='';fillTexts();wordsChanged()};$('greetEn').onclick=()=>{S.gmode='en';S.greet='';fillTexts();wordsChanged()};
 $('verseEn').onclick=()=>{S.vmode='en';S.verse='';S.ref='';fillTexts();wordsChanged()};$('verseTl').onclick=()=>{S.vmode='tl';S.verse='';S.ref='';fillTexts();wordsChanged()};
 $('verseNo').onclick=()=>{S.vmode='none';S.verse='';S.ref='';fillTexts();wordsChanged()};
+$('verseNext').onclick=()=>{if(S.vmode==='none')S.vmode='tl';S.vi=(S.vi||0)+1;S.verse='';S.ref='';fillTexts();wordsChanged()};
+let pickOpen=false;
+function buildMsgPick(){const btn=$('msgPickBtn'),box=$('msgPick');const tones=[['formal','toneFormal'],['fun','toneFun'],['short','toneShort']];
+  const n=tones.reduce((a,[k])=>a+greetList(k).length,0);btn.textContent=pickOpen?t('pickClose'):t('pickOpen')(n);btn.setAttribute('aria-expanded',String(pickOpen));box.hidden=!pickOpen;if(!pickOpen){box.innerHTML='';return}
+  box.innerHTML='';const ct=curTone(),cur=S.greet?null:wrap(S.gi||0,greetList(ct).length),nm=S.name||t('pickName');
+  tones.forEach(([k,lab])=>{const a=greetList(k);if(!a.length)return;const h=document.createElement('h4');h.textContent=t(lab)+' · '+a.length;box.appendChild(h);
+    a.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g.replace(/\{name\}/g,nm).replace(/\{years\}/g,'');b.setAttribute('aria-pressed',String(k===ct&&i===cur));
+      b.onclick=()=>{S.gtone=k;S.gi=i;S.greet='';fillTexts();wordsChanged();msg(t('pickDone'))};box.appendChild(b)})})}
+$('msgPickBtn').onclick=()=>{pickOpen=!pickOpen;buildMsgPick();if(pickOpen)$('msgPick').scrollTop=0};
+/* tip on the card: tap any part to move or resize; stays closed once closed */
+const HINTK='pagbati-hint-closed';function hintClosed(){try{return localStorage.getItem(HINTK)==='1'}catch(e){return false}}
+function showHint(){$('hintpopTxt').textContent=t('hintTxt');$('hintpopX').setAttribute('aria-label',t('hintX'));$('hintpop').hidden=hintClosed()}
+$('hintpopX').onclick=()=>{$('hintpop').hidden=true;try{localStorage.setItem(HINTK,'1')}catch(e){}};
 $('credit').addEventListener('change',()=>{S.credit=$('credit').checked;save();draw()});
 $('tabOne').onclick=()=>{S.many=false;fillTexts();wordsChanged()};$('tabMany').onclick=()=>{S.many=true;fillTexts();updCount();renderUpcoming();wordsChanged()};
 $('blank').onclick=()=>{const keep={org:S.org,from:S.from,credit:S.credit,occ:S.occ,size:S.size,mode:S.mode,tpl:S.tpl,pal:S.pal,ov:S.ov,cdoc:S.cdoc,meta:S.meta,gmode:S.gmode,vmode:S.vmode,list:S.list,which:S.which};
@@ -698,7 +730,7 @@ function applyLang(){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
   document.documentElement.lang=LANG==='tl'?'fil':'en';
   if(inFrame&&!EMBED){$('iab').hidden=false;$('iabTxt').textContent=t('iab');$('iabCopy').textContent=t('iabBtn');$('iabCopy').onclick=()=>window.open(location.href,'_blank')}
-  fillTexts();buildOcc();buildSticks();buildSizes();refreshMode();updCount();renderUpcoming();draw()}
+  fillTexts();buildOcc();buildSticks();buildSizes();refreshMode();updCount();renderUpcoming();showHint();draw()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('pagbati-lang',LANG);localStorage.setItem('agapay-lang',LANG);window.AgapayLang&&AgapayLang.show(LANG)}catch(e){}applyLang()});
 
 /* ---------- export ---------- */

@@ -363,7 +363,7 @@ const ORDER={bday:'pop story y2k mag dump bold kawaii neon retro scrap clean ele
   promo:'mag bold story pop clean elegant y2k dump neon retro scrap kawaii verse',welcome:'pop story clean bold kawaii y2k dump scrap retro elegant verse mag neon',
   well:'clean verse kawaii pop scrap elegant story y2k retro dump bold mag neon',symp:'verse elegant clean',thanks:'pop clean story scrap bold elegant verse kawaii y2k dump retro mag neon',
   congrats:'mag pop story bold y2k dump neon retro elegant clean scrap kawaii verse'};
-function orderFor(occ){const s=(ORDER[occ]||ORDER.bday).split(' ');return s.map(id=>TPL.find(t=>t.id===id)).filter(Boolean)}
+function orderFor(occ){const s=(ORDER[occ]||(window.PB&&PB.ORDERX&&PB.ORDERX[occ])||ORDER.bday).split(' ');return s.map(id=>TPL.find(t=>t.id===id)).filter(Boolean)}
 function build(id,W,H,D,pal){const t=TPL.find(t=>t.id===id)||TPL[0];const c=pal||t.pals[0];const doc=t.build(W,H,D,c);
   /* a small line under the name (date, years, title) for templates that have no place for it */
   if(D.sub&&!doc.layers.some(l=>l.type==='text'&&/\{sub\}/.test(l.text))){const N=doc.layers.find(l=>l.id==='name');if(N){const u=Math.min(W,H);N.h*=.86;N.y-=u*.022;
