@@ -44,7 +44,7 @@ const TX={en:{
  bxT:'Board exam card',bxStyleL:'Style',bxLabL:'Heading',bxTitleL:'Title with the name',bxRand:'🎲 Another style',bxAuto:'Automatic',bxNone:'Name only',
  s1:'Occasion',sTpl:'Pick a look',surprise:'🎲 Surprise me',palL:'Colors',stickL:'Stickers',stickAuto:'Automatic',stickNone:'None',stickOwn:'My own',resetLay:'Reset this layout',toCreative:'✨ Edit freely in Creative',
  sAdd:'Add to the card',aText:'Text',aPhoto:'Photo',aIcon:'Icons',aShape:'Shapes',aBg:'Background',aFx:'Effects',layersL:'Layers (top first)',crReset:'Start over from the template',
- s3:'Photos',phH:'Photos stay on your device. Tap a photo on the card to move or resize it; double-tap it to choose which part shows.',slotMain:'Main photo',slot2:'2nd photo',slot3:'3rd photo',slotLogo:'Add logo',slotMore:'Photo',addPhoto:'+ Add photo',rmPhoto:'Remove photo',
+ s3:'Photos',phH:'Photos stay on your device. Tap a photo on the card to move it, then use Bigger, Smaller or As big as fits to resize it with its frame. Double-tap it to choose which part shows.',slotMain:'Main photo',slot2:'2nd photo',slot3:'3rd photo',slotLogo:'Add logo',slotMore:'Photo',addPhoto:'+ Add photo',rmPhoto:'Remove photo',
  s2:'Words',tabOne:'One card',tabMany:'Many cards from a list',nameL:'Name (or names)',nameP:'e.g. Ana Reyes · Juan and Maria Santos',subL:'Small line under the name (optional)',subP:'e.g. December 17 · 25 years · RN · Grade 6',
  labelL:'Heading',toneL:'Message',toneFormal:'Heartfelt',toneFun:'Fun',toneShort:'Short',another:'🔄 Another one',greetTl:'Taglish',greetEn:'English',
  psL:'A personal line, just for them (optional)',psP:'P.S. Thank you for cooking every Sunday!',verseL:'Bible verse',verseTl:'Ang Biblia 1905',verseEn:'KJV',verseNo:'No verse',refP:'Verse reference',
@@ -81,7 +81,7 @@ tl:{
  bxT:'Card para sa pumasa sa board exam',bxStyleL:'Estilo',bxLabL:'Heading',bxTitleL:'Titulo kasama ng pangalan',bxRand:'🎲 Ibang style',bxAuto:'Automatic',bxNone:'Pangalan lang',
  s1:'Okasyon',sTpl:'Pumili ng itsura',surprise:'🎲 Surprise me',palL:'Colors',stickL:'Stickers',stickAuto:'Automatic',stickNone:'Wala',stickOwn:'Sarili kong pili',resetLay:'Ibalik ang layout',toCreative:'✨ Malayang i-edit sa Creative',
  sAdd:'Magdagdag sa card',aText:'Text',aPhoto:'Photo',aIcon:'Icons',aShape:'Shapes',aBg:'Background',aFx:'Effects',layersL:'Layers (pinakaitaas muna)',crReset:'Magsimula ulit mula sa template',
- s3:'Photos',phH:'Nananatili sa device mo ang photos. I-tap ang photo sa card para ilipat o palakihin; i-double-tap para piliin kung aling bahagi ang lalabas.',slotMain:'Pangunahing photo',slot2:'Ika-2 photo',slot3:'Ika-3 photo',slotLogo:'Maglagay ng logo',slotMore:'Photo',addPhoto:'+ Maglagay ng photo',rmPhoto:'Alisin ang photo',
+ s3:'Photos',phH:'Nananatili sa device mo ang photos. I-tap ang photo sa card para ilipat, tapos gamitin ang Palakihin, Paliitin o Pinakamalaki para baguhin ang laki nito kasama ang frame. I-double-tap para piliin kung aling bahagi ang lalabas.',slotMain:'Pangunahing photo',slot2:'Ika-2 photo',slot3:'Ika-3 photo',slotLogo:'Maglagay ng logo',slotMore:'Photo',addPhoto:'+ Maglagay ng photo',rmPhoto:'Alisin ang photo',
  s2:'Mga salita',tabOne:'Isang card',tabMany:'Maraming cards mula sa listahan',nameL:'Pangalan (o mga pangalan)',nameP:'hal. Ana Reyes · Juan at Maria Santos',subL:'Maliit na linya sa ilalim ng pangalan (optional)',subP:'hal. December 17 · 25 taon · RN · Grade 6',
  labelL:'Heading',toneL:'Mensahe',toneFormal:'Taos-puso',toneFun:'Masaya',toneShort:'Maikli',another:'🔄 Iba pa',greetTl:'Taglish',greetEn:'English',
  psL:'Isang personal na linya para sa kanila (optional)',psP:'P.S. Salamat sa pagluluto mo tuwing Linggo!',verseL:'Bible verse',verseTl:'Ang Biblia 1905',verseEn:'KJV',verseNo:'Walang verse',refP:'Reference ng verse',
@@ -291,7 +291,7 @@ function buildCtx(){const c=$('ctx');c.innerHTML='';const L=sel&&layerById(sel);
   else{ctxBtn(c,t('cDup'),()=>dupLayer(L.id));ctxBtn(c,t('cFront'),()=>orderLayer(L.id,'front'));ctxBtn(c,'🗑 '+t('cDel'),()=>delLayer(L.id))}}
 /* photo size: grow or shrink the photo together with its frame, keeping it on the card; f=0 makes it as big as fits */
 function sizePhoto(id,f){const L=layerById(id);if(!L)return;const[W,H]=WH();const u=U();const a=(L.rot||0)*Math.PI/180,ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a));
-  const bw=L.w*ca+L.h*sa,bh=L.w*sa+L.h*ca,m=u*.03;const fit=Math.min((W-m*2)/bw,(H-m*2)/bh);
+  const ex=(L.bw||0)+(L.ring||0)*1.7,ow=L.w+ex*2,oh=L.h+ex*2;const bw=ow*ca+oh*sa,bh=ow*sa+oh*ca,m=u*.03;const fit=Math.min((W-m*2)/bw,(H-m*2)/bh);
   let k=f?f:fit;if(f>1)k=Math.min(k,Math.max(1,fit));k=Math.max(k,(u*.08)/Math.min(L.w,L.h));
   const w=L.w*k,h=L.h*k,ew=(bw*k)/2,eh=(bh*k)/2;const q={w:Math.round(w),h:Math.round(h)};
   q.x=Math.round(ew*2>=W?W/2:clamp(L.x,ew+m*(ew*2+m*2<=W?1:0),W-ew-m*(ew*2+m*2<=W?1:0)));q.y=Math.round(eh*2>=H?H/2:clamp(L.y,eh+m*(eh*2+m*2<=H?1:0),H-eh-m*(eh*2+m*2<=H?1:0)));
