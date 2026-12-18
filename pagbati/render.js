@@ -265,11 +265,11 @@ const TPL=[
     const nn=Math.min(p2.w,p2.h)*.95;L.push(T({id:'short',text:'{short}',x:p2.x,y:p2.y,w:nn*.8,h:nn*.8,fs:u*.045,font:'Caveat',fw:600,col:c[2],rot:4,lh:1.15}))}
   const tx=wd?.8*W:W/2,tw=wd?.36*W:.88*W;
   L.push(T({id:'lab',text:'{label}',x:wd?tx:W/2,y:pk(.085*H,.07*H,.18*H),w:wd?tw:.9*W,h:u*.11,fs:u*.07,font:'Permanent Marker',col:c[1],rot:-2}),
-   T({id:'name',text:'{name}',x:tx,y:pk(.72*H,.73*H,.42*H),w:tw,h:pk(u*.12,u*.16,u*.22),fs:u*.11,font:'Caveat',fw:700,col:c[2]}));
-  if(two)L.push(T({id:'short',text:'{short}',x:tx,y:pk(.815*H,.81*H,.6*H),w:tw*pk(.8,.95,.95),h:pk(u*.1,u*.13,u*.18),fs:u*.045,font:'Caveat',fw:500,col:c[2],lh:1.15}));
+   T({id:'name',text:'{name}',x:tx,y:pk(.72*H,.72*H,.42*H),w:tw,h:pk(u*.12,u*.16,u*.22),fs:u*.11,font:'Caveat',fw:700,col:c[2]}));
+  if(two)L.push(T({id:'short',text:'{short}',x:tx,y:pk(.815*H,.79*H,.6*H),w:tw*pk(.8,.95,.95),h:pk(u*.1,u*.12,u*.18),fs:u*.045,font:'Caveat',fw:500,col:c[2],lh:1.15}));
   L.push(I({id:'d1',ic:'heartline',x:pk(.08*W,.12*W,.06*W),y:pk(.64*H,.66*H,.12*H),w:u*.09,h:u*.09,col:c[1],sw:2,rot:-10}),I({id:'d2',ic:'starline',x:pk(.9*W,.9*W,.64*W),y:pk(.15*H,.1*H,.14*H),w:u*.08,h:u*.08,col:c[2],sw:1.6,rot:12}),
    I({id:'d3',ic:'swirl',x:pk(.9*W,.88*W,.94*W),y:pk(.7*H,.66*H,.8*H),w:u*.1,h:u*.1,col:c[1],sw:1.6}));
-  if(g.o==='st'&&D.hasVerse)L.push(T({id:'verse',text:'\u201c{verse}\u201d \u2014 {ref}',x:W/2,y:.865*H,w:.84*W,h:u*.13,fs:u*.042,font:'Caveat',fw:500,col:c[2],op:.85,lh:1.2}));
+  if(g.o==='st'&&D.hasVerse)L.push(T({id:'verse',text:'\u201c{verse}\u201d \u2014 {ref}',x:W/2,y:.868*H,w:.84*W,h:u*.13,fs:u*.042,font:'Caveat',fw:500,col:c[2],op:.85,lh:1.2}));
   return{bg:{k:'gridpaper',c1:c[0],c3:c[2]},layers:L.concat(foot(W,H,D,g,{y:pk(.91*H,.93*H,.82*H),x:tx,w:tw,col:c[1],orgCol:c[2]}))}}},
 {id:'clean',tl:'Clean Aesthetic',en:'Clean Aesthetic',pals:[['#f5efe6','#a47e5b','#3b3028'],['#eef0eb','#7a8b6f','#2f3a2a'],['#f6eef0','#b07d8a','#3d2a30'],['#eef2f6','#6d85a3','#24303f']],
  build(W,H,D,c){const g=geo(W,H),{u,pk}=g;const wd=g.o==='wd';const tx=wd?.66*W:W/2,tw=wd?.56*W:.84*W;
