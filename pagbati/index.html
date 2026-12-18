@@ -69,6 +69,7 @@ button.mini{min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px}
 .sel .rot{left:50%;top:-34px;cursor:grab;background:var(--sel)}.sel .rot::before{content:"";position:absolute;left:50%;top:20px;width:2px;height:14px;margin-left:-1px;background:var(--sel)}
 .sel.pan .h,.sel.lock .h{display:none}
 .sel.noside .e,.sel.noside .s{display:none}
+.sel.inset .nw{left:16px;top:16px}.sel.inset .ne{left:calc(100% - 16px);top:16px}.sel.inset .sw{left:16px;top:calc(100% - 16px)}.sel.inset .se{left:calc(100% - 16px);top:calc(100% - 16px)}.sel.inset .e{left:calc(100% - 12px)}.sel.inset .s{top:calc(100% - 12px)}.sel.inset .rot{top:22px}.sel.inset .rot::before{display:none}
 .guide{position:absolute;background:#ff3d8b;pointer-events:none}.gv{top:0;bottom:0;width:1px}.gh{left:0;right:0;height:1px}
 .ctx{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto 0;max-width:640px}
 .ctx button{min-height:40px;padding:4px 12px;font-size:14px;background:#fff;border-color:rgba(58,46,18,.2);color:#3a2e12;border-radius:999px}

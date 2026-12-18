@@ -55,7 +55,7 @@ const TX={en:{
  tipS:'Tap anything on the card to move it. Drag the corner dots to resize, the top dot to turn. Double-tap a photo to choose which part shows.',
  tipC:'Add text, photos, icons and shapes, then drag them anywhere. Corners resize, the top dot turns, and pinch works on phones.',
  cChange:'🖼️ Change photo',cAdd:'🖼️ Add photo',cAdjust:'✋ Move photo inside',cDone:'✓ Done',cFace:'🙂 Center the face',cRot:'↻ Turn',cMirror:'⇋ Mirror',cErase:'✂️ Erase background',cRestore:'↩ Bring background back',
- cEdit:'Edit words',cHide:'Hide',cReset:'Reset',cDup:'Duplicate',cFront:'Bring to front',cDel:'Delete',cZoom:'Zoom',
+ cEdit:'Edit words',cHide:'Hide',cReset:'Reset',cDup:'Duplicate',cFront:'Bring to front',cDel:'Delete',cZoom:'Zoom',cSmaller:'➖ Smaller',cBigger:'➕ Bigger',cMax:'⤢ As big as fits',
  wPhoto:'Photo',wText:'Text',wIcon:'Sticker',wShape:'Shape',wLogo:'Logo',
  hPan:'Drag to choose which part of the photo shows. Pinch or use Zoom to go closer.',hEmpty:'Tap the empty frame to add a photo.',
  pText:'Text',pLinked:f=>'This text follows the '+f+' box below. Type here or there.',pUnlink:'Type my own words instead',pFont:'Letters',pSize:'Size',pColor:'Color',pAlign:'Align',pStyle:'Style',pOutline:'Outline',pGlow:'Glow',pHigh:'Highlight',
@@ -92,7 +92,7 @@ tl:{
  tipS:'I-tap ang kahit ano sa card para ilipat. I-drag ang tuldok sa sulok para palakihin, ang tuldok sa itaas para iikot. I-double-tap ang photo para piliin kung aling bahagi ang lalabas.',
  tipC:'Magdagdag ng text, photos, icons at shapes, saka i-drag kahit saan. Sulok para palakihin, tuldok sa itaas para iikot, at puwedeng i-pinch sa phone.',
  cChange:'🖼️ Palitan ang photo',cAdd:'🖼️ Maglagay ng photo',cAdjust:'✋ Ilipat ang photo sa loob',cDone:'✓ Tapos na',cFace:'🙂 Igitna ang mukha',cRot:'↻ Iikot',cMirror:'⇋ I-mirror',cErase:'✂️ Burahin ang background',cRestore:'↩ Ibalik ang background',
- cEdit:'I-edit ang salita',cHide:'Itago',cReset:'Ibalik',cDup:'Doblehin',cFront:'Ilagay sa harap',cDel:'Burahin',cZoom:'Zoom',
+ cEdit:'I-edit ang salita',cHide:'Itago',cReset:'Ibalik',cDup:'Doblehin',cFront:'Ilagay sa harap',cDel:'Burahin',cZoom:'Zoom',cSmaller:'➖ Paliitin',cBigger:'➕ Palakihin',cMax:'⤢ Pinakamalaki',
  wPhoto:'Photo',wText:'Text',wIcon:'Sticker',wShape:'Shape',wLogo:'Logo',
  hPan:'I-drag para piliin kung aling bahagi ng photo ang lalabas. I-pinch o gamitin ang Zoom para lumapit.',hEmpty:'I-tap ang bakanteng frame para maglagay ng photo.',
  pText:'Text',pLinked:f=>'Sumusunod ang text na ito sa '+f+' sa ibaba. Mag-type dito o doon.',pUnlink:'Sarili kong salita ang ilalagay',pFont:'Letra',pSize:'Laki',pColor:'Kulay',pAlign:'Ayos',pStyle:'Estilo',pOutline:'Outline',pGlow:'Glow',pHigh:'Highlight',
@@ -185,7 +185,8 @@ function layerById(id,fromState){if(fromState){const d=S.mode==='creative'?S.cdo
 function scaleK(){return cv.getBoundingClientRect().width/WH()[0]}
 function placeSel(){const L=sel&&layerById(sel);if(!L||L.hidden){selEl.hidden=true;return}const k=scaleK();selEl.hidden=false;
   selEl.style.left=L.x*k+'px';selEl.style.top=L.y*k+'px';selEl.style.width=Math.max(8,L.w*k)+'px';selEl.style.height=Math.max(8,L.h*k)+'px';selEl.style.transform='translate(-50%,-50%) rotate('+(L.rot||0)+'deg)';
-  selEl.className='sel'+(pan?' pan':'')+(L.lock?' lock':'')+(L.type==='icon'?' noside':'')}
+  const cw=L.w*k,ch=L.h*k,cr=cv.getBoundingClientRect(),ex=L.x*k-cw/2<14||L.x*k+cw/2>cr.width-14||L.y*k-ch/2<14||L.y*k+ch/2>cr.height-14;
+  selEl.className='sel'+(pan?' pan':'')+(L.lock?' lock':'')+(L.type==='icon'?' noside':'')+(ex&&!L.rot?' inset':'')}
 window.addEventListener('resize',placeSel);
 
 /* changing one layer: Simple keeps the change as an override of the template; Creative changes the layer itself */
@@ -276,6 +277,7 @@ function layerName(L){if(L.type==='photo')return L.img==='logo'?t('wLogo'):t('wP
 function ctxBtn(c,label,fn,pressed){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;if(pressed!=null)b.setAttribute('aria-pressed',pressed?'true':'false');c.appendChild(b);return b}
 function buildCtx(){const c=$('ctx');c.innerHTML='';const L=sel&&layerById(sel);if(!L){c.hidden=true;return}c.hidden=false;
   const w=document.createElement('p');w.className='what';w.textContent=pan?t('hPan'):(L.type==='photo'&&!IMG[L.img]&&L.img!=='logo'?t('hEmpty'):layerName(L));c.appendChild(w);
+  if(L.type==='photo'&&!pan&&!isFull(L)){ctxBtn(c,t('cSmaller'),()=>sizePhoto(L.id,1/1.15));ctxBtn(c,t('cBigger'),()=>sizePhoto(L.id,1.15));ctxBtn(c,t('cMax'),()=>sizePhoto(L.id,0))}
   if(L.type==='photo'){
     if(L.img==='logo'){ctxBtn(c,t('cChange'),()=>pickFor('logo'))}
     else{ctxBtn(c,IMG[L.img]?t('cChange'):t('cAdd'),()=>pickFor(L.img));
@@ -287,6 +289,13 @@ function buildCtx(){const c=$('ctx');c.innerHTML='';const L=sel&&layerById(sel);
   if(L.type==='text'){ctxBtn(c,'✏️ '+t('cEdit'),()=>editText(L));ctxBtn(c,'A−',()=>patchAct(L.id,{fs:L.fs*.9,h:L.h*.9,w:L.w*.95}));ctxBtn(c,'A+',()=>patchAct(L.id,{fs:L.fs*1.1,h:L.h*1.1,w:L.w*1.05}))}
   if(S.mode==='simple'){ctxBtn(c,t('cHide'),()=>{patchAct(L.id,{hidden:true});setSel(null)});ctxBtn(c,t('cReset'),()=>resetLayer(L.id))}
   else{ctxBtn(c,t('cDup'),()=>dupLayer(L.id));ctxBtn(c,t('cFront'),()=>orderLayer(L.id,'front'));ctxBtn(c,'🗑 '+t('cDel'),()=>delLayer(L.id))}}
+/* photo size: grow or shrink the photo together with its frame, keeping it on the card; f=0 makes it as big as fits */
+function sizePhoto(id,f){const L=layerById(id);if(!L)return;const[W,H]=WH();const u=U();const a=(L.rot||0)*Math.PI/180,ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a));
+  const bw=L.w*ca+L.h*sa,bh=L.w*sa+L.h*ca,m=u*.03;const fit=Math.min((W-m*2)/bw,(H-m*2)/bh);
+  let k=f?f:fit;if(f>1)k=Math.min(k,Math.max(1,fit));k=Math.max(k,(u*.08)/Math.min(L.w,L.h));
+  const w=L.w*k,h=L.h*k,ew=(bw*k)/2,eh=(bh*k)/2;const q={w:Math.round(w),h:Math.round(h)};
+  q.x=Math.round(ew*2>=W?W/2:clamp(L.x,ew+m*(ew*2+m*2<=W?1:0),W-ew-m*(ew*2+m*2<=W?1:0)));q.y=Math.round(eh*2>=H?H/2:clamp(L.y,eh+m*(eh*2+m*2<=H?1:0),H-eh-m*(eh*2+m*2<=H?1:0)));
+  if(L.bw)q.bw=L.bw*k;if(L.ring)q.ring=L.ring*k;patchAct(id,q);placeSel()}
 function resetLayer(id){act(()=>{const a=(S.ov[S.size]||{})[tplId()];if(a)delete a[id]});pan=false;buildCtx()}
 const FIELD={name:'name',sub:'sub',label:'label',labelLow:'label',msg:'greet',body:'greet',short:null,ps:'ps',verse:'verse',ref:'ref',from:'from',fromby:'from',org:'org',issue:'sub'};
 function fieldsOf(L){const out=[];String(L.text||'').replace(/\{(\w+)\}/g,(m,k)=>{let f=FIELD[k];if(k==='short')f=S.ps?'ps':'greet';if(f&&out.indexOf(f)<0)out.push(f);return m});return out}
