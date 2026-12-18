@@ -80,8 +80,32 @@ V = {
 
 PASTOR = {'n': 'Rev. Antonio Cruz', 't': 'Senior Pastor'}
 
+# Named presets for guides that show the maker in a frame: /certificate/?embed=1&preset=<name>
+GUIDE_PRESETS = {
+ 'christmas-awards': dict(
+  values=dict(title='Certificate of Award', pres='This certificate is proudly awarded to',
+   ach='as {2} during our Christmas Fellowship 2026',
+   extra=kjv('Glory to God in the highest, and on earth peace, good will toward men.', 'Luke 2:14'),
+   names='Juan Dela Cruz | Best in Christmas Costume\nMaria Santos | Most Creative Gift Wrapper\nJose Reyes | Best Noche Buena Dish',
+   border='christmas', bc='#1d5e34', bg='#fffdf7',
+   signers=[{'n': 'Rev. Antonio Cruz', 't': 'Senior Pastor'}, {'n': 'Ana Lopez', 't': 'Christmas Program Chair'}]),
+  st=dict(title={'c': '#a3201c'}, org={'c': '#1d5e34'}, name={'c': '#1d5e34'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#a3201c', 'w': 400, 'i': 1}),
+  extraLabel='Bible verse or greeting',
+  simple=[dict(k='ach', en='Event line', tl='Linya ng event'), dict(k='extra', en='Bible verse or greeting', tl='Bible verse o pagbati')],
+  detail=dict(en='Award', tl='Award', ph=dict(en='e.g. Best in Christmas Costume', tl='hal. Best in Christmas Costume')),
+  titleOpts=['Certificate of Award', 'Certificate of Recognition', 'Certificate of Appreciation', 'Sertipiko ng Parangal', 'Sertipiko ng Pagkilala'],
+  presOpts=['This certificate is proudly awarded to', 'This certificate is presented to', 'Ang sertipikong ito ay buong-galak na iginagawad kay'],
+  achOpts=['as {2} during our Christmas Fellowship 2026', 'for being named {2} at our Christmas Party 2026',
+   'in recognition of being {2} at our Christmas Program 2026',
+   'bilang {2} sa aming Christmas Fellowship 2026', 'sa pagkapanalo bilang {2} sa aming Christmas Party 2026'],
+  extraOpts=[kjv('Glory to God in the highest, and on earth peace, good will toward men.', 'Luke 2:14'),
+   kjv('For unto you is born this day in the city of David a Saviour, which is Christ the Lord.', 'Luke 2:11'),
+   kjv('Thanks be unto God for his unspeakable gift.', '2 Corinthians 9:15'),
+   'Merry Christmas and a blessed New Year!', 'Maligayang Pasko at Manigong Bagong Taon!']),
+}
+
 TYPES = [
- dict(slug='', path='certificate/', simple=[dict(k='title', en='Certificate title', tl='Pamagat ng certificate'), dict(k='ach', en='What is it for?', tl='Para saan ito?')], link='Generic Certificate', short='Any certificate', h1='Free Certificate Maker',
+ dict(slug='', path='certificate/', guides=GUIDE_PRESETS, simple=[dict(k='title', en='Certificate title', tl='Pamagat ng certificate'), dict(k='ach', en='What is it for?', tl='Para saan ito?')], link='Generic Certificate', short='Any certificate', h1='Free Certificate Maker',
   title='Free Certificate Maker for Churches and Schools · Dunong Agapay',
   desc='Free certificate maker for churches, schools and organizations. Type the names, add your logo and signers, then print or download one certificate per person.',
   intro='Fill in the details once, list the names, and get one certificate per person to print or download.',
@@ -301,7 +325,7 @@ COMMON_FAQ = [
  ('How do I make certificates for many people at once?', 'Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once.'),
  ('Can I reopen a certificate I made before?', 'Yes. Open a certificate PDF downloaded from this maker: it carries its design inside, so new certificates match the old ones. You can also save the design as a file or on your device. Pictures (PNG), screenshots and printed copies cannot be opened, so keep the PDF.'),
  ('Are the names and logo I enter uploaded anywhere?', 'No. Everything runs in your browser and stays on your device.'),
-  ('Which borders are available?', 'Ten border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars for kids, modern bands and simple line, each in any color, or no border.'),
+  ('Which borders are available?', 'Eleven border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars for kids, Christmas holly, modern bands and simple line, each in any color, or no border.'),
  ('Which paper sizes are available?', 'Letter (short bond, 11 \u00d7 8.5 in), A4, long bond (13 \u00d7 8.5 in) and half short bond (8.5 \u00d7 5.5 in), all in landscape. Half-size certificates can print two on one short bond sheet, ready to cut.'),
  ('Can I make 100 certificates at once?', 'Yes. Paste the names from Excel or Google Sheets, or import an Excel or CSV file, then download them all as one PDF or print them all.'),
 ]
@@ -361,7 +385,7 @@ def build(t):
   </div>
   <p><a href="/" style="color:var(--acd);font-weight:600"{tla(HOW_TL['more'])}>More free tools from Dunong Agapay \u203a</a></p>
 </section>'''
-    preset = {k: t[k] for k in ('slug', 'values', 'st', 'extraLabel', 'titleOpts', 'presOpts', 'achOpts', 'extraOpts', 'simple', 'detail') if k in t}
+    preset = {k: t[k] for k in ('slug', 'values', 'st', 'extraLabel', 'titleOpts', 'presOpts', 'achOpts', 'extraOpts', 'simple', 'detail', 'guides', 'tx') if k in t}
     preset['types'] = [{'href': '/' + (o.get('path') or 'certificate/' + o['slug'] + '/'), 'link': o['link'], 'slug': o['slug']} for o in TYPES]
     out = T
     out = out.replace('id="extraLab">Theme or verse line<', 'id="extraLab">' + e(t['extraLabel']) + ' (optional)<')
