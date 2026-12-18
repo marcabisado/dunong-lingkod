@@ -474,7 +474,7 @@ function refreshPanels(){buildCtx();buildProps();buildLayers()}
 function buildOcc(){buildBx();const w=$('occ');w.innerHTML='';
   OCC.forEach(o=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+o.i+'</span><span>'+o[LANG]+'</span>';b.setAttribute('aria-pressed',String(S.occ===o.id));
     b.onclick=()=>{S.occ=o.id;S.greet='';S.verse='';S.ref='';S.label='';S.gi=0;if(S.tpl&&!tplList().some(x=>x.id===S.tpl)){S.tpl=null;S.pal=0}sel=null;fillTexts();buildOcc();buildSticks();updCount();save();draw();buildCtx();if(S.mode==='simple')buildTpls();else buildLayers()};w.appendChild(b)});
-  const a=w.querySelector('[aria-pressed=true]');if(a&&a.scrollIntoView&&w.scrollWidth>w.clientWidth)w.scrollLeft=a.offsetLeft-w.clientWidth/2+a.clientWidth/2}
+  const a=w.querySelector('[aria-pressed=true]');if(a&&a.scrollIntoView&&w.scrollWidth>w.clientWidth)w.scrollLeft+=a.getBoundingClientRect().left-w.getBoundingClientRect().left-w.clientWidth/2+a.clientWidth/2}
 function buildBx(){const on=S.bxOn&&S.occ==='board';$('bxset').hidden=!on;if(!on)return;
   const w=$('bxStyles');w.innerHTML='';BXS.forEach(b=>{const bt=document.createElement('button');bt.type='button';bt.textContent=b.i+' '+b[LANG];bt.setAttribute('aria-pressed',String(S.bxStyle===b.id));bt.onclick=()=>setBx(b.id);w.appendChild(bt)});
   const l=$('bxLabs');l.innerHTML='';[''].concat(BX_LABS).forEach(v=>{const bt=document.createElement('button');bt.type='button';bt.textContent=v||t('bxAuto');bt.setAttribute('aria-pressed',String((S.bxLab||'')===v));bt.onclick=()=>{S.bxLab=v;S.label='';buildBx();fillTexts();save();draw();thumbsSoon()};l.appendChild(bt)});
