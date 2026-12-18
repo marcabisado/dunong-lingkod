@@ -28,15 +28,15 @@ def load(p): return json.load(open(p, encoding='utf-8'))
 
 # ---------- themed groups that cut across every pack (matched on name words) ----------
 THEMES = [
-  ('bday', 'Birthday & party', 'Kaarawan at party', 'cake cupcake birthday balloon balloons gift present confetti party partying popper candle candles champagne cocktail ribbon wrapped pinata fireworks firework sparkler sparkles sparkle tada crown dancing mirror cheers glass-full confetti-ball'),
+  ('bday', 'Birthday & party', 'Kaarawan at party', 'cake cupcake birthday balloon balloons gift present confetti party partying popper candle candles ribbon wrapped pinata fireworks firework sparkler sparkles sparkle tada crown dancing mirror confetti-ball'),
   ('love', 'Love & hearts', 'Pag-ibig', 'heart hearts love kiss kissing rose couple cupid valentine heartbeat bouquet hug cherish'),
   ('xmas', 'Christmas', 'Pasko', 'christmas santa snowman snowflake snow reindeer deer bell bells ornament candy mitten mittens scarf sled gingerbread fir holly mistletoe lantern fireplace gift star shooting-star'),
-  ('faith', 'Faith & church', 'Pananampalataya', 'cross church bible pray praying prayer folded dove angel halo chapel rosary worship peace rainbow sunrise candle book-open place-of-worship latin-cross'),
-  ('wed', 'Wedding', 'Kasal', 'ring rings wedding bride veil tuxedo bouquet dress champagne couple diamond gem dove church'),
+  ('faith', 'Faith & church', 'Pananampalataya', 'cross church bible pray praying prayer folded dove angel halo chapel rosary worship sunrise candle book-open place-of-worship latin-cross'),
+  ('wed', 'Wedding', 'Kasal', 'ring rings wedding bride veil tuxedo bouquet dress couple diamond gem dove church'),
   ('baby', 'Baby & family', 'Baby at pamilya', 'baby bottle teddy stroller carriage pacifier rattle pregnant feeding footprints crib family people-roof'),
   ('school', 'School & graduation', 'Paaralan at pagtatapos', 'school graduation mortarboard diploma certificate books notebook pencil backpack trophy medal award scroll microscope abacus teacher student'),
 ]
-THEME_SKIP = re.compile(r'^(cross-mark|bell-pepper|bellhop|jack-o|star-and-crescent|star-of-david|jewish|medical|chart|arrows|brand|ring-buoy|diamond-suit|diamond-with|large-|small-|love-hotel|shirt|anatomical|fish-cake|moon-cake|speech-balloon|thought-balloon|mirror$|reminder-ribbon|ribbon-health|pencil-ai|bell-school|school-bell|candle-holder|book-open-user)')
+THEME_SKIP = re.compile(r'^(dotted-six|place-of-worship|star-struck|cocktail|wine|beer|clinking|tumbler|sake|bottle-with|champagne|om$|yin-yang|wheel-of-dharma|menorah|peace|prayer-beads|khanda|atom|mosque|synagogue|shinto|hindu|kaaba|cross-mark|bell-pepper|bellhop|jack-o|star-and-crescent|star-of-david|jewish|medical|chart|arrows|brand|ring-buoy|diamond-suit|diamond-with|large-|small-|love-hotel|shirt|anatomical|fish-cake|moon-cake|speech-balloon|thought-balloon|mirror$|reminder-ribbon|ribbon-health|pencil-ai|bell-school|school-bell|candle-holder|book-open-user)')
 UI_WORDS = set('broken off crack minus x exclamation question search bolt cancel dashed code share check plus lock cog bluetooth wifi clock calendar dollar down up key pause pin z slash break discount bitcoin rate monitor filter settings link pointer navigation location map database device devices folder file mail message eye adjustments camera half dot dots edit'.split())
 
 def words(name): return set(name.split('-'))
@@ -219,7 +219,7 @@ def write_pack(pid, items, vb, kind):
     groups = {}
     for k, en, tl, keys in THEMES:
         ks = keys.split()
-        hits = [it for it in items.values() if theme_hits(re.sub(r'-(fill|filled)$', '', it[0]), ks, kind == 'col') and not THEME_SKIP.search(it[0])]
+        hits = [it for it in items.values() if theme_hits(re.sub(r'-(fill|filled)$', '', it[0]), ks, kind == 'col') and not THEME_SKIP.search(it[0].replace(' ', '-'))]
         if hits: groups[k] = hits
     for it in items.values():
         if it[3]: groups.setdefault(it[3], []).append(it)
