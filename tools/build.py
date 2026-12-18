@@ -76,6 +76,15 @@ V = {
  'ecc412': kjv('A threefold cord is not quickly broken.', 'Ecclesiastes 4:12'),
  'pr35': kjv('Trust in the LORD with all thine heart; and lean not unto thine own understanding.', 'Proverbs 3:5'),
  'mt514': kjv('Ye are the light of the world.', 'Matthew 5:14'),
+ 'php13': kjv('I thank my God upon every remembrance of you.', 'Philippians 1:3'),
+ 'th513': kjv('And to esteem them very highly in love for their work\u2019s sake.', '1 Thessalonians 5:13'),
+ 'heb137': kjv('Remember them which have the rule over you, who have spoken unto you the word of God.', 'Hebrews 13:7'),
+ 'col316': kjv('Let the word of Christ dwell in you richly in all wisdom.', 'Colossians 3:16'),
+ 'ps11911': kjv('Thy word have I hid in mine heart, that I might not sin against thee.', 'Psalm 119:11'),
+ 'tim414': kjv('Neglect not the gift that is in thee, which was given thee by prophecy, with the laying on of the hands of the presbytery.', '1 Timothy 4:14'),
+ 'tim42': kjv('Preach the word; be instant in season, out of season; reprove, rebuke, exhort with all longsuffering and doctrine.', '2 Timothy 4:2'),
+ 'act133': kjv('And when they had fasted and prayed, and laid their hands on them, they sent them away.', 'Acts 13:3'),
+ 'tim31': kjv('If a man desire the office of a bishop, he desireth a good work.', '1 Timothy 3:1'),
 }
 
 PASTOR = {'n': 'Rev. Antonio Cruz', 't': 'Senior Pastor'}
@@ -147,6 +156,20 @@ SEMINAR_GUIDES = {
    'has completed eight (8) hours of training on', 'ay matagumpay na nakatapos ng in-house training tungkol sa'],
   extraOpts=['Customer Service Excellence', 'Workplace Safety and First Aid', 'Food Safety and Sanitation', 'Basic Bookkeeping for Small Business'],
   tx=TX_COMPANY),
+ 'participation-tl': dict(
+  values=dict(title='Sertipiko ng Pakikilahok', pres='Ang sertipikong ito ay ipinagkakaloob kay',
+   ach='bilang pagkilala sa aktibong pakikilahok sa', extra='Seminar sa Pagpapatibay ng Pamilya 2026',
+   names='Juan Dela Cruz\nMaria Santos\nJose Reyes',
+   signers=[{'n': 'Ana Lopez', 't': 'Seminar Coordinator'}, PASTOR]),
+  extraLabel='Pamagat ng seminar o event',
+  simple=[dict(k='extra', en='Seminar or event title', tl='Pamagat ng seminar o event'), dict(k='ach', en='Participation line', tl='Linya ng pakikilahok')],
+  titleOpts=['Sertipiko ng Pakikilahok', 'Sertipiko ng Pagdalo', 'Certificate of Participation', 'Certificate of Attendance'],
+  presOpts=['Ang sertipikong ito ay ipinagkakaloob kay', 'Ito ay nagpapatunay na si', 'This certificate is awarded to'],
+  achOpts=['bilang pagkilala sa aktibong pakikilahok sa', 'sa pagdalo at buong-pusong pakikilahok sa',
+   'bilang pasasalamat sa pakikilahok bilang volunteer sa', 'sa matagumpay na pagtatapos ng', 'for actively participating in the'],
+  extraOpts=['Seminar sa Pagpapatibay ng Pamilya 2026', 'Community Outreach at Feeding Program 2026', 'Youth Camp 2026',
+   'Leadership Training 2026', 'Medical and Dental Mission 2026'],
+  tx=TX_HOST),
 }
 
 RECOGNITION_GUIDES = {
@@ -166,6 +189,21 @@ RECOGNITION_GUIDES = {
    'bilang {2} ngayong Disyembre 2026, bilang pagkilala sa mahusay na trabaho at malasakit'],
   extraOpts=['Year-End Recognition Night 2026', 'Company Anniversary 2026'],
   tx=TX_COMPANY),
+ 'recognition-tl': dict(
+  values=dict(title='Sertipiko ng Pagkilala', pres='Ang sertipikong ito ay ipinagkakaloob kay',
+   ach='bilang pagkilala sa pagkamit ng {2} sa Ikalawang Markahan ng Taong Panuruan 2026\u20132027', extra='',
+   names='Maria Santos | With Highest Honors\nPaolo Garcia | With High Honors\nLiza Tan | With Honors', bc='#b08d3c',
+   signers=[{'n': 'Ana Lopez', 't': 'Gurong Tagapayo'}, {'n': 'Dr. Ramon Cruz', 't': 'Punong-guro'}]),
+  extraLabel='Bible verse o event',
+  simple=[dict(k='ach', en='Award line', tl='Linya ng award')],
+  detail=dict(en='Award', tl='Award o karangalan', ph=dict(en='e.g. With Honors', tl='hal. With Honors')),
+  titleOpts=['Sertipiko ng Pagkilala', 'Sertipiko ng Karangalan', 'Certificate of Recognition'],
+  presOpts=['Ang sertipikong ito ay ipinagkakaloob kay', 'Ang sertipikong ito ay buong-pagmamalaking iginagawad kay', 'This certificate is awarded to'],
+  achOpts=['bilang pagkilala sa pagkamit ng {2} sa Ikalawang Markahan ng Taong Panuruan 2026\u20132027',
+   'bilang pagkilala sa pagiging {2} sa Taong Panuruan 2026\u20132027', 'bilang pagkilala sa natatanging husay sa {2}',
+   'bilang pagkilala sa pinakamalaking pag-unlad sa pagbasa', 'for earning {2} in the Second Quarter of School Year 2026\u20132027'],
+  extraOpts=['Araw ng Pagkilala 2027', V['col323'], V['pr35']],
+  tx=TX_SCHOOL),
 }
 
 APPRECIATION_GUIDES = {
@@ -219,6 +257,93 @@ APPRECIATION_GUIDES = {
   extraOpts=['Thank you for helping our learners.', 'Salamat sa inyong pagmamalasakit.',
    kjv('God loveth a cheerful giver.', '2 Corinthians 9:7')],
   tx=TX_GROUP),
+ 'church-thanks-tl': dict(
+  values=dict(title='Sertipiko ng Pasasalamat', pres='Ang sertipikong ito ay buong-pasasalamat na ipinagkakaloob kay',
+   ach='bilang pasasalamat sa inyong tapat na paglilingkod sa {2} ngayong 2026', extra=V['php13'],
+   names='Juan Dela Cruz | Music Ministry\nMaria Santos | Medical Mission\nJose Reyes | Christmas Outreach', bc='#2f6f6e',
+   signers=[PASTOR, {'n': 'Ana Lopez', 't': 'Church Secretary'}]),
+  extraLabel='Bible verse o event',
+  simple=[dict(k='ach', en='What are you thanking them for?', tl='Para saan ang pasasalamat?'), dict(k='extra', en='Bible verse or event', tl='Bible verse o event')],
+  detail=dict(en='Ministry or event', tl='Ministry o event', ph=dict(en='e.g. Music Ministry', tl='hal. Music Ministry')),
+  titleOpts=['Sertipiko ng Pasasalamat', 'Sertipiko ng Pagkilala', 'Certificate of Appreciation'],
+  presOpts=['Ang sertipikong ito ay buong-pasasalamat na ipinagkakaloob kay', 'Ang sertipikong ito ay ipinagkakaloob kay', 'This certificate is gratefully presented to'],
+  achOpts=['bilang pasasalamat sa inyong tapat na paglilingkod sa {2} ngayong 2026',
+   'bilang pasasalamat sa inyong bukas-palad na suporta sa {2}',
+   'bilang pasasalamat sa inyong oras, talento at pagmamalasakit sa {2}',
+   'bilang pasasalamat sa pagbabahagi ng Salita ng Diyos sa {2}',
+   'in grateful appreciation of your faithful service in the {2}'],
+  extraOpts=[V['php13'], V['gal69'], V['cor1558'], 'Salamat sa inyong paglilingkod!']),
+ 'pastor-appreciation': dict(
+  values=dict(title='Certificate of Appreciation', pres='This certificate is lovingly presented to',
+   ach='in grateful appreciation of your faithful preaching of the Word, your prayers, and your loving care for our church family',
+   extra=V['th513'], names='Ptr. Antonio Cruz', bc='#7a5c2e', border='classic',
+   signers=[{'n': 'Ramon Garcia', 't': 'Chairman, Church Council'}, {'n': 'Ana Lopez', 't': 'Church Secretary'}]),
+  st=dict(name={'c': '#5e4521'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#7a5c2e', 'w': 400, 'i': 1}),
+  extraLabel='Bible verse or event',
+  simple=[dict(k='ach', en='What are you thanking your pastor for?', tl='Para saan ang pasasalamat sa pastor?'), dict(k='extra', en='Bible verse or event', tl='Bible verse o event')],
+  titleOpts=['Certificate of Appreciation', 'Certificate of Gratitude', 'Certificate of Recognition', 'Sertipiko ng Pasasalamat'],
+  presOpts=['This certificate is lovingly presented to', 'With love and gratitude, this is presented to', 'Ang sertipikong ito ay buong-pagmamahal na ipinagkakaloob kay'],
+  achOpts=['in grateful appreciation of your faithful preaching of the Word, your prayers, and your loving care for our church family',
+   'for twelve years of faithful service as our pastor and shepherd',
+   'in grateful appreciation of you and your family\u2019s faithful labor in the Lord among us',
+   'bilang pasasalamat sa inyong tapat na pangangaral ng Salita ng Diyos, sa inyong mga panalangin, at sa inyong pag-aalaga sa aming church family'],
+  extraOpts=[V['th513'], V['heb137'], V['php13'], 'Pastor Appreciation Sunday \u00b7 October 2027']),
+}
+
+VBS_GUIDES = {
+ 'vbs-awards': dict(
+  values=dict(title='Certificate of Achievement', pres='This certificate is proudly presented to',
+   ach='as our {2} in Vacation Bible School 2027', extra='Shine Bright: Jesus, the Light of the World',
+   names='Ana Reyes | Memory Verse Champion\nCarlo Mendoza | Most Helpful Camper\nBea Villanueva | Perfect Attendance Awardee',
+   signers=[{'n': 'Ana Lopez', 't': 'VBS Director'}, PASTOR]),
+  extraLabel='VBS theme',
+  simple=[dict(k='extra', en='VBS theme', tl='Tema ng VBS'), dict(k='ach', en='Award line', tl='Linya ng award')],
+  detail=dict(en='Award', tl='Award', ph=dict(en='e.g. Memory Verse Champion', tl='hal. Memory Verse Champion')),
+  titleOpts=['Certificate of Achievement', 'Certificate of Award', 'Certificate of Completion', 'Certificate of Perfect Attendance', 'Sertipiko ng Parangal'],
+  presOpts=['This certificate is proudly presented to', 'This certificate is awarded to', 'Ang sertipikong ito ay buong-galak na iginagawad kay'],
+  achOpts=['as our {2} in Vacation Bible School 2027', 'for being named {2} in Vacation Bible School 2027',
+   'for joyfully completing Vacation Bible School 2027', 'bilang {2} sa aming Vacation Bible School 2027'],
+  extraOpts=['Shine Bright: Jesus, the Light of the World', 'God\u2019s Big Family', 'Jesus, Our Good Shepherd']),
+}
+
+SUNDAY_SCHOOL_GUIDES = {
+ 'sunday-school-awards': dict(
+  values=dict(title='Certificate of Achievement', pres='This certificate is presented to',
+   ach='in recognition of {2} in Sunday School for the year 2026', extra=V['ps11911'],
+   names='Ana Reyes | perfect attendance\nCarlo Mendoza | memorizing 52 Bible verses\nBea Villanueva | faithful service as class helper',
+   signers=[{'n': 'Ana Lopez', 't': 'Sunday School Superintendent'}, PASTOR]),
+  extraLabel='Bible verse',
+  simple=[dict(k='ach', en='Award line', tl='Linya ng award'), dict(k='title', en='Certificate title', tl='Pamagat ng certificate')],
+  detail=dict(en='What for', tl='Para saan', ph=dict(en='e.g. perfect attendance', tl='hal. perfect attendance')),
+  titleOpts=['Certificate of Achievement', 'Certificate of Recognition', 'Certificate of Perfect Attendance', 'Certificate of Promotion', 'Sertipiko ng Pagkilala'],
+  presOpts=['This certificate is presented to', 'This certificate is proudly presented to', 'Ang sertipikong ito ay ipinagkakaloob kay'],
+  achOpts=['in recognition of {2} in Sunday School for the year 2026', 'for {2} in Sunday School this year',
+   'bilang pagkilala sa {2} sa Sunday School ngayong 2026'],
+  extraOpts=[V['ps11911'], V['pr226'], V['ps1221'], V['ps119']]),
+}
+
+BIBLE_CLASS_GUIDES = {
+ 'bible-study-completion': dict(
+  values=dict(title='Certificate of Completion', pres='This certificate is proudly presented to',
+   ach='for faithfully completing the 12-week Bible study on the Gospel of John', extra=V['tim215'],
+   names='Juan Dela Cruz\nMaria Santos\nJose Reyes',
+   signers=[{'n': 'Ana Lopez', 't': 'Bible Study Leader'}, PASTOR]),
+  extraLabel='Bible verse',
+  titleOpts=['Certificate of Completion', 'Certificate of Graduation', 'Sertipiko ng Pagtatapos'],
+  presOpts=['This certificate is proudly presented to', 'This is to certify that', 'Ang sertipikong ito ay ipinagkakaloob kay'],
+  achOpts=['for faithfully completing the 12-week Bible study on the Gospel of John', 'for completing the 13 lessons of our Discipleship Course',
+   'for completing the New Believers\u2019 Class', 'for completing the Basic Bible Doctrines Class',
+   'sa tapat na pagtatapos ng 12-linggong Bible study sa Ebanghelyo ni Juan', 'sa pagtatapos ng aming Discipleship Course'],
+  extraOpts=[V['tim215'], V['col316'], V['ps119'], V['ps11911']]),
+}
+
+ORDINATION = dict(title='Certificate of Ordination', pres='This is to certify that',
+   ach='having been examined and found qualified, was set apart and ordained to the Gospel Ministry by prayer and the laying on of hands',
+   extra=V['tim414'], names='Daniel Reyes', border='classic', bc='#1f3b57',
+   signers=[{'n': 'Rev. Samuel Garcia', 't': 'Chairman, Ordaining Council'}, PASTOR, {'n': 'Ana Lopez', 't': 'Church Clerk'}])
+ORDINATION_GUIDES = {
+ 'ordination': dict(values=ORDINATION,
+  simple=[dict(k='ach', en='Ordination line', tl='Linya ng ordinasyon'), dict(k='extra', en='Bible verse', tl='Bible verse')]),
 }
 
 TYPES = [
@@ -271,7 +396,7 @@ TYPES = [
   extraOpts=[V['sam127'], V['pr226'], V['mk1014']],
   faq=[('How do I put different parents on each certificate?', 'Type each child as \u201cChild\u2019s name | Parents\u2019 names\u201d, one per line. The {2} in the achievement line is replaced by the parents for each child.')]),
 
- dict(slug='bible-class-graduation-certificate', simple=[dict(k='ach', en='Which class or course?', tl='Anong class o course?')], old='bible-class', link='Bible Class Graduation Certificate', short='Bible class graduation', h1='Bible Class Graduation Certificate Maker',
+ dict(slug='bible-class-graduation-certificate', guides=BIBLE_CLASS_GUIDES, simple=[dict(k='ach', en='Which class or course?', tl='Anong class o course?')], old='bible-class', link='Bible Class Graduation Certificate', short='Bible class graduation', h1='Bible Class Graduation Certificate Maker',
   title='Free Bible Class Graduation Certificate Maker · Dunong Agapay',
   desc='Make Bible class, Bible study and discipleship graduation certificates for free. Type your graduates\u2019 names, the course and a Bible verse, then print or download.',
   intro='Make graduation and completion certificates for your Bible class, Bible study or discipleship course graduates.',
@@ -288,7 +413,7 @@ TYPES = [
   extraOpts=[V['tim215'], V['ps119'], V['pr35']],
   faq=[('Can I use it for a discipleship or new believers\u2019 class?', 'Yes. Pick one of the ready-made lines or type the exact name of your course in the achievement line.')]),
 
- dict(slug='vbs-certificate', simple=[dict(k='extra', en='VBS theme', tl='Tema ng VBS'), dict(k='ach', en='What is it for?', tl='Para saan ito?')], old='vbs', link='VBS Certificate', short='VBS', h1='VBS Certificate Maker',
+ dict(slug='vbs-certificate', guides=VBS_GUIDES, simple=[dict(k='extra', en='VBS theme', tl='Tema ng VBS'), dict(k='ach', en='What is it for?', tl='Para saan ito?')], old='vbs', link='VBS Certificate', short='VBS', h1='VBS Certificate Maker',
   title='Free VBS Certificate Maker (Vacation Bible School) · Dunong Agapay',
   desc='Make Vacation Bible School certificates for every child and teacher, with your VBS theme on its own colorful line. Free, print or download as PDF.',
   intro='Make Vacation Bible School certificates for every child, with your VBS theme on its own line that you can style.',
@@ -310,7 +435,7 @@ TYPES = [
   faq=[('Can I change the font and color of the VBS theme?', 'Yes. The VBS theme is its own line. Open \u201cFonts, sizes and colors\u201d and change the VBS theme row to any font, size and color, separately from the rest.'),
        ('Can I make certificates for VBS teachers too?', 'Yes. Choose \u201cCertificate of Appreciation\u201d as the title and \u201cfor faithfully serving as a VBS teacher\u201d as the achievement, then list the teachers\u2019 names.')]),
 
- dict(slug='sunday-school-certificate', simple=[dict(k='title', en='Certificate title', tl='Pamagat ng certificate')], detail=dict(en='Class', tl='Klase', ph=dict(en='e.g. Primary', tl='hal. Primary')), old='sunday-school', link='Sunday School Certificate', short='Sunday school', h1='Sunday School Certificate Maker',
+ dict(slug='sunday-school-certificate', guides=SUNDAY_SCHOOL_GUIDES, simple=[dict(k='title', en='Certificate title', tl='Pamagat ng certificate')], detail=dict(en='Class', tl='Klase', ph=dict(en='e.g. Primary', tl='hal. Primary')), old='sunday-school', link='Sunday School Certificate', short='Sunday school', h1='Sunday School Certificate Maker',
   title='Free Sunday School Certificate Maker (Promotion and Attendance) · Dunong Agapay',
   desc='Make Sunday School promotion and attendance certificates for free, with each child\u2019s class on the certificate. Print or download as PDF.',
   intro='Make Sunday School promotion, attendance and achievement certificates, with each child\u2019s class filled in for you.',
@@ -433,6 +558,23 @@ TYPES = [
    'ay pinag-isa sa Banal na Pag-aasawa sa harap ng Diyos at ng mga saksi'],
   extraOpts=[V['mk109'], V['ecc412']],
   faq=[('Is this the official marriage certificate?', 'No. It is a keepsake from the church. The official marriage certificate is the one filed with the Local Civil Registrar.')]),
+ dict(slug='ordination-certificate', guides=ORDINATION_GUIDES, simple=[dict(k='ach', en='Ordination line', tl='Linya ng ordinasyon'), dict(k='extra', en='Bible verse', tl='Bible verse')], link='Ordination Certificate', short='Ordination', h1='Ordination Certificate Maker',
+  title='Free Ordination Certificate Maker (Certificate of Ordination) · Dunong Agapay',
+  desc='Make a Certificate of Ordination for a pastor or deacon, with a Bible verse, your church logo and the ordaining council\u2019s signatures. Free, print or download as PDF.',
+  intro='Make a Certificate of Ordination for a pastor or deacon, signed by the ordaining council and the senior pastor.',
+  about='Give the newly ordained minister a certificate to frame on the day of the ordination service. The wording says that the candidate was examined, found qualified and set apart to the Gospel Ministry by prayer and the laying on of hands, with a verse such as 1 Timothy 4:14 and up to four signers. Change the wording to match your church or fellowship, and use the deacon line for deacons.',
+  values=ORDINATION,
+  st=dict(name={'c': '#1f3b57'}, title={'c': '#1f3b57'}, extra={'f': 'EB Garamond', 's': 14, 'c': '#3d5a78', 'w': 400, 'i': 1}),
+  extraLabel='Bible verse',
+  titleOpts=['Certificate of Ordination', 'Ordination Certificate', 'Sertipiko ng Ordinasyon'],
+  presOpts=['This is to certify that', 'Be it known that', 'Ito ay nagpapatunay na si'],
+  achOpts=['having been examined and found qualified, was set apart and ordained to the Gospel Ministry by prayer and the laying on of hands',
+   'having given evidence of a call of God to the ministry, was publicly ordained to the Gospel Ministry by this church',
+   'was ordained as Deacon of this church by prayer and the laying on of hands',
+   'matapos suriin at mapatunayang karapat-dapat, ay itinalaga at inordenahan sa Ministeryo ng Ebanghelyo sa pamamagitan ng panalangin at pagpapatong ng mga kamay'],
+  extraOpts=[V['tim414'], V['tim42'], V['act133'], V['tim31']],
+  faq=[('Is this the same as the papers for the PSA (CRASM)?', 'No. This is the certificate given at the ordination service. For a pastor\u2019s registration as a solemnizing officer, the PSA asks for separate church papers, which the free CRASM Document Maker on this site prepares.'),
+       ('Can I make one for a deacon?', 'Yes. Pick the deacon line in the wording list, or type your own.')]),
 ]
 
 COMMON_FAQ = [
@@ -539,7 +681,7 @@ open('privacy/index.html', 'w', encoding='utf-8').write(pv)
 
 # home page and hand-written tool pages: footer and analytics between markers
 import re as _re
-for page in ['index.html', 'raffle/index.html', 'scheduler/index.html', 'id/index.html', 'crasm/index.html', 'change-of-venue/index.html', 'sermon-slides/index.html', 'register/index.html', 'templates/index.html', 'guides/index.html', 'guides/online-registration/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html', 'guides/christmas-party-awards-certificate/index.html', 'guides/en/christmas-party-awards-certificate/index.html', 'guides/resource-speaker-certificate/index.html', 'guides/en/resource-speaker-certificate/index.html', 'guides/employee-of-the-month-certificate/index.html', 'guides/en/employee-of-the-month-certificate/index.html', 'guides/company-training-certificate/index.html', 'guides/en/company-training-certificate/index.html', 'guides/teachers-day-certificate-of-appreciation/index.html', 'guides/en/teachers-day-certificate-of-appreciation/index.html', 'guides/volunteer-certificate-of-appreciation/index.html', 'guides/en/volunteer-certificate-of-appreciation/index.html', 'guides/sponsor-donor-certificate-of-appreciation/index.html', 'guides/en/sponsor-donor-certificate-of-appreciation/index.html', 'guides/sermon-verse-slides/index.html', 'guides/lyrics-and-chords-app/index.html', 'guides/how-to-transpose-chords/index.html', 'guides/worship-without-tv/index.html', 'guides/awitan-team/index.html', 'guides/awitan-team-setup/index.html', 'guides/awitan-team-links/index.html', 'guides/awitan-faq/index.html', 'guides/en/awitan-faq/index.html', 'guides/en/awitan-team-links/index.html', 'guides/awitan-lineup-sync/index.html', 'guides/awitan-livestream-worship/index.html', 'guides/en/awitan-team/index.html', 'guides/en/awitan-team-setup/index.html', 'guides/en/awitan-lineup-sync/index.html', 'guides/en/awitan-livestream-worship/index.html', 'guides/en/worship-without-tv/index.html', 'guides/church-tv-lyrics/index.html', 'guides/awitan-presenter/index.html', 'guides/quelea-openlp-alternative/index.html', 'guides/en/church-tv-lyrics/index.html', 'guides/en/awitan-presenter/index.html', 'guides/en/quelea-openlp-alternative/index.html', 'songs/index.html', 'presenter/index.html', 'bible-illustrations/index.html', 'bible-illustrations/genesis/index.html'] + sorted(__import__('glob').glob('guides/**/index.html', recursive=True)):
+for page in ['index.html', 'raffle/index.html', 'scheduler/index.html', 'id/index.html', 'crasm/index.html', 'change-of-venue/index.html', 'sermon-slides/index.html', 'register/index.html', 'templates/index.html', 'guides/index.html', 'guides/online-registration/index.html', 'guides/church-christmas-raffle/index.html', 'guides/certificate-wording/index.html', 'guides/christmas-party-awards-certificate/index.html', 'guides/en/christmas-party-awards-certificate/index.html', 'guides/resource-speaker-certificate/index.html', 'guides/en/resource-speaker-certificate/index.html', 'guides/employee-of-the-month-certificate/index.html', 'guides/en/employee-of-the-month-certificate/index.html', 'guides/company-training-certificate/index.html', 'guides/en/company-training-certificate/index.html', 'guides/teachers-day-certificate-of-appreciation/index.html', 'guides/en/teachers-day-certificate-of-appreciation/index.html', 'guides/volunteer-certificate-of-appreciation/index.html', 'guides/en/volunteer-certificate-of-appreciation/index.html', 'guides/sponsor-donor-certificate-of-appreciation/index.html', 'guides/en/sponsor-donor-certificate-of-appreciation/index.html', 'guides/certificate-of-appreciation-tagalog/index.html', 'guides/en/certificate-of-appreciation-tagalog/index.html', 'guides/certificate-of-participation-tagalog/index.html', 'guides/en/certificate-of-participation-tagalog/index.html', 'guides/certificate-of-recognition-tagalog/index.html', 'guides/en/certificate-of-recognition-tagalog/index.html', 'guides/vbs-awards-certificate/index.html', 'guides/en/vbs-awards-certificate/index.html', 'guides/sunday-school-year-end-awards/index.html', 'guides/en/sunday-school-year-end-awards/index.html', 'guides/bible-study-certificate-of-completion/index.html', 'guides/en/bible-study-certificate-of-completion/index.html', 'guides/pastor-appreciation-certificate/index.html', 'guides/en/pastor-appreciation-certificate/index.html', 'guides/ordination-certificate-guide/index.html', 'guides/en/ordination-certificate-guide/index.html', 'guides/sermon-verse-slides/index.html', 'guides/lyrics-and-chords-app/index.html', 'guides/how-to-transpose-chords/index.html', 'guides/worship-without-tv/index.html', 'guides/awitan-team/index.html', 'guides/awitan-team-setup/index.html', 'guides/awitan-team-links/index.html', 'guides/awitan-faq/index.html', 'guides/en/awitan-faq/index.html', 'guides/en/awitan-team-links/index.html', 'guides/awitan-lineup-sync/index.html', 'guides/awitan-livestream-worship/index.html', 'guides/en/awitan-team/index.html', 'guides/en/awitan-team-setup/index.html', 'guides/en/awitan-lineup-sync/index.html', 'guides/en/awitan-livestream-worship/index.html', 'guides/en/worship-without-tv/index.html', 'guides/church-tv-lyrics/index.html', 'guides/awitan-presenter/index.html', 'guides/quelea-openlp-alternative/index.html', 'guides/en/church-tv-lyrics/index.html', 'guides/en/awitan-presenter/index.html', 'guides/en/quelea-openlp-alternative/index.html', 'songs/index.html', 'presenter/index.html', 'bible-illustrations/index.html', 'bible-illustrations/genesis/index.html'] + sorted(__import__('glob').glob('guides/**/index.html', recursive=True)):
     hp = open(page, encoding='utf-8').read()
     hp = _re.sub(r'<!--lfoot-->.*?<!--/lfoot-->', lambda m: '<!--lfoot-->' + footer() + '<!--/lfoot-->', hp, flags=_re.S)
     hp = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + '<!--/lan-->', hp, flags=_re.S)
@@ -586,7 +728,7 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
     + f'  <url><loc>{B}/templates/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/</loc><lastmod>{TODAY}</lastmod></url>\n'
     + f'  <url><loc>{B}/bible-illustrations/genesis/</loc><lastmod>{TODAY}</lastmod></url>\n'
-    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['crasm-solemnizing-officer/', 'en/crasm-solemnizing-officer/', 'wedding-philippines-guide/', 'en/wedding-philippines-guide/', 'wedding-timeline/', 'en/wedding-timeline/', 'marriage-license-requirements/', 'en/marriage-license-requirements/', 'wedding-checklist/', 'en/wedding-checklist/', 'civil-wedding-philippines/', 'en/civil-wedding-philippines/', 'church-wedding-requirements/', 'en/church-wedding-requirements/', 'after-the-wedding/', 'en/after-the-wedding/', 'wedding-faq-philippines/', 'en/wedding-faq-philippines/', 'en/lyrics-and-chords-app/', 'en/church-christmas-raffle/', 'en/how-to-transpose-chords/', 'en/certificate-wording/', 'en/online-registration/', 'en/sermon-verse-slides/', 'outage-notice/', 'en/outage-notice/', 'mobile-data/', 'en/mobile-data/', 'how-to/', 'en/how-to/', 'add-song-with-chords/', 'en/add-song-with-chords/', 'import-songs-pdf-word/', 'en/import-songs-pdf-word/', 'screenshot-to-lyrics-chords/', 'en/screenshot-to-lyrics-chords/', 'make-worship-lineup/', 'en/make-worship-lineup/', 'send-lineup-to-group-chat/', 'en/send-lineup-to-group-chat/', 'attach-pdf-chord-chart/', 'en/attach-pdf-chord-chart/', 'free-hymns-with-chords/', 'en/free-hymns-with-chords/', 'backup-restore-songs/', 'en/backup-restore-songs/', 'restore-deleted-song/', 'en/restore-deleted-song/', 'print-song-sheet-pdf/', 'en/print-song-sheet-pdf/', 'add-announcements-church-tv/', 'en/add-announcements-church-tv/', 'countdown-timer-church-tv/', 'en/countdown-timer-church-tv/', 'show-videos-pdf-on-church-tv/', 'en/show-videos-pdf-on-church-tv/', 'show-bible-verse-on-tv/', 'en/show-bible-verse-on-tv/', 'stage-screen-for-musicians/', 'en/stage-screen-for-musicians/', 'loop-announcements-before-service/', 'en/loop-announcements-before-service/', 'send-sermon-slides-to-presenter/', 'en/send-sermon-slides-to-presenter/', 'nkjv-verse-slides/', 'en/nkjv-verse-slides/', 'sermon-slides-powerpoint/', 'en/sermon-slides-powerpoint/', 'start-worship-singers-musicians/', 'en/start-worship-singers-musicians/', 'fix-lyric-live-church-tv/', 'en/fix-lyric-live-church-tv/', 'church-tv-look-and-logo/', 'en/church-tv-look-and-logo/', 'phones-follow-tv-qr-code/', 'en/phones-follow-tv-qr-code/', 'scrolling-notice-church-tv/', 'en/scrolling-notice-church-tv/', 'lecture-bible-class-slides/', 'en/lecture-bible-class-slides/', 'two-bible-versions-slides/', 'en/two-bible-versions-slides/', 'present-sermon-slides-clicker/', 'en/present-sermon-slides-clicker/', 'simple-full-mode-settings/', 'en/simple-full-mode-settings/', 'song-order-sections/', 'en/song-order-sections/', 'share-song-link/', 'en/share-song-link/', 'share-songs-another-church/', 'en/share-songs-another-church/', 'awitan-song-sheet-google-sheets/', 'en/awitan-song-sheet-google-sheets/', 'report-problem-song/', 'en/report-problem-song/', 'search-filter-sort-songs/', 'en/search-filter-sort-songs/', 'duplicate-song-copy-lyrics-chordpro/', 'en/duplicate-song-copy-lyrics-chordpro/', 'editor-link-card-your-name/', 'en/editor-link-card-your-name/', 'renew-turn-off-team-link/', 'en/renew-turn-off-team-link/', 'empty-library-delete-team/', 'en/empty-library-delete-team/', 'lead-group-follow-leader/', 'en/lead-group-follow-leader/', 'black-hide-text-church-tv/', 'en/black-hide-text-church-tv/', 'presenter-keyboard-shortcuts-clicker/', 'en/presenter-keyboard-shortcuts-clicker/', 'slide-transitions-church-tv/', 'en/slide-transitions-church-tv/', 'sermon-slides-library-presenter/', 'en/sermon-slides-library-presenter/', 'switch-team-library-presenter/', 'en/switch-team-library-presenter/', 'sermon-main-points-bold/', 'en/sermon-main-points-bold/', 'add-verse-main-point-by-hand/', 'en/add-verse-main-point-by-hand/', 'sermon-slide-look-title-slide/', 'en/sermon-slide-look-title-slide/', 'save-bibles-offline/', 'en/save-bibles-offline/', 'who-is-serving-lineup/', 'en/who-is-serving-lineup/', 'announce-new-lineup/', 'en/announce-new-lineup/', 'my-schedule-this-is-me/', 'en/my-schedule-this-is-me/', 'full-schedule-awitan/', 'en/full-schedule-awitan/', 'add-serving-dates-calendar/', 'en/add-serving-dates-calendar/', 'chord-diagrams-numbers-capo/', 'en/chord-diagrams-numbers-capo/', 'takda-save-schedule-team/', 'en/takda-save-schedule-team/', 'takda-draft-publish/', 'en/takda-draft-publish/', 'obs-lyrics-overlay/', 'en/obs-lyrics-overlay/', 'install-apps/', 'en/install-apps/', 'which-app/', 'en/which-app/', 'worship-service-suite/', 'en/worship-service-suite/', 'whats-new/', 'en/whats-new/', 'awitan-presenter-faq/', 'en/awitan-presenter-faq/', 'pangaral-faq/', 'en/pangaral-faq/', 'worship-workflows/', 'en/worship-workflows/', 'worship-team-schedule/', 'en/worship-team-schedule/', 'volunteer-burnout/', 'en/volunteer-burnout/'] + ['', 'church-christmas-raffle/', 'certificate-wording/', 'christmas-party-awards-certificate/', 'en/christmas-party-awards-certificate/', 'resource-speaker-certificate/', 'en/resource-speaker-certificate/', 'employee-of-the-month-certificate/', 'en/employee-of-the-month-certificate/', 'company-training-certificate/', 'en/company-training-certificate/', 'teachers-day-certificate-of-appreciation/', 'en/teachers-day-certificate-of-appreciation/', 'volunteer-certificate-of-appreciation/', 'en/volunteer-certificate-of-appreciation/', 'sponsor-donor-certificate-of-appreciation/', 'en/sponsor-donor-certificate-of-appreciation/', 'online-registration/', 'sermon-verse-slides/', 'lyrics-and-chords-app/', 'how-to-transpose-chords/', 'worship-without-tv/', 'awitan-team/', 'awitan-team-setup/', 'awitan-team-links/', 'awitan-faq/', 'en/awitan-faq/', 'en/awitan-team-links/', 'awitan-lineup-sync/', 'awitan-livestream-worship/', 'en/awitan-team/', 'en/awitan-team-setup/', 'en/awitan-lineup-sync/', 'en/awitan-livestream-worship/', 'en/worship-without-tv/', 'church-tv-lyrics/', 'awitan-presenter/', 'quelea-openlp-alternative/', 'en/church-tv-lyrics/', 'en/awitan-presenter/', 'en/quelea-openlp-alternative/'])
+    + ''.join(f'  <url><loc>{B}/guides/{g}</loc><lastmod>{TODAY}</lastmod></url>\n' for g in ['crasm-solemnizing-officer/', 'en/crasm-solemnizing-officer/', 'wedding-philippines-guide/', 'en/wedding-philippines-guide/', 'wedding-timeline/', 'en/wedding-timeline/', 'marriage-license-requirements/', 'en/marriage-license-requirements/', 'wedding-checklist/', 'en/wedding-checklist/', 'civil-wedding-philippines/', 'en/civil-wedding-philippines/', 'church-wedding-requirements/', 'en/church-wedding-requirements/', 'after-the-wedding/', 'en/after-the-wedding/', 'wedding-faq-philippines/', 'en/wedding-faq-philippines/', 'en/lyrics-and-chords-app/', 'en/church-christmas-raffle/', 'en/how-to-transpose-chords/', 'en/certificate-wording/', 'en/online-registration/', 'en/sermon-verse-slides/', 'outage-notice/', 'en/outage-notice/', 'mobile-data/', 'en/mobile-data/', 'how-to/', 'en/how-to/', 'add-song-with-chords/', 'en/add-song-with-chords/', 'import-songs-pdf-word/', 'en/import-songs-pdf-word/', 'screenshot-to-lyrics-chords/', 'en/screenshot-to-lyrics-chords/', 'make-worship-lineup/', 'en/make-worship-lineup/', 'send-lineup-to-group-chat/', 'en/send-lineup-to-group-chat/', 'attach-pdf-chord-chart/', 'en/attach-pdf-chord-chart/', 'free-hymns-with-chords/', 'en/free-hymns-with-chords/', 'backup-restore-songs/', 'en/backup-restore-songs/', 'restore-deleted-song/', 'en/restore-deleted-song/', 'print-song-sheet-pdf/', 'en/print-song-sheet-pdf/', 'add-announcements-church-tv/', 'en/add-announcements-church-tv/', 'countdown-timer-church-tv/', 'en/countdown-timer-church-tv/', 'show-videos-pdf-on-church-tv/', 'en/show-videos-pdf-on-church-tv/', 'show-bible-verse-on-tv/', 'en/show-bible-verse-on-tv/', 'stage-screen-for-musicians/', 'en/stage-screen-for-musicians/', 'loop-announcements-before-service/', 'en/loop-announcements-before-service/', 'send-sermon-slides-to-presenter/', 'en/send-sermon-slides-to-presenter/', 'nkjv-verse-slides/', 'en/nkjv-verse-slides/', 'sermon-slides-powerpoint/', 'en/sermon-slides-powerpoint/', 'start-worship-singers-musicians/', 'en/start-worship-singers-musicians/', 'fix-lyric-live-church-tv/', 'en/fix-lyric-live-church-tv/', 'church-tv-look-and-logo/', 'en/church-tv-look-and-logo/', 'phones-follow-tv-qr-code/', 'en/phones-follow-tv-qr-code/', 'scrolling-notice-church-tv/', 'en/scrolling-notice-church-tv/', 'lecture-bible-class-slides/', 'en/lecture-bible-class-slides/', 'two-bible-versions-slides/', 'en/two-bible-versions-slides/', 'present-sermon-slides-clicker/', 'en/present-sermon-slides-clicker/', 'simple-full-mode-settings/', 'en/simple-full-mode-settings/', 'song-order-sections/', 'en/song-order-sections/', 'share-song-link/', 'en/share-song-link/', 'share-songs-another-church/', 'en/share-songs-another-church/', 'awitan-song-sheet-google-sheets/', 'en/awitan-song-sheet-google-sheets/', 'report-problem-song/', 'en/report-problem-song/', 'search-filter-sort-songs/', 'en/search-filter-sort-songs/', 'duplicate-song-copy-lyrics-chordpro/', 'en/duplicate-song-copy-lyrics-chordpro/', 'editor-link-card-your-name/', 'en/editor-link-card-your-name/', 'renew-turn-off-team-link/', 'en/renew-turn-off-team-link/', 'empty-library-delete-team/', 'en/empty-library-delete-team/', 'lead-group-follow-leader/', 'en/lead-group-follow-leader/', 'black-hide-text-church-tv/', 'en/black-hide-text-church-tv/', 'presenter-keyboard-shortcuts-clicker/', 'en/presenter-keyboard-shortcuts-clicker/', 'slide-transitions-church-tv/', 'en/slide-transitions-church-tv/', 'sermon-slides-library-presenter/', 'en/sermon-slides-library-presenter/', 'switch-team-library-presenter/', 'en/switch-team-library-presenter/', 'sermon-main-points-bold/', 'en/sermon-main-points-bold/', 'add-verse-main-point-by-hand/', 'en/add-verse-main-point-by-hand/', 'sermon-slide-look-title-slide/', 'en/sermon-slide-look-title-slide/', 'save-bibles-offline/', 'en/save-bibles-offline/', 'who-is-serving-lineup/', 'en/who-is-serving-lineup/', 'announce-new-lineup/', 'en/announce-new-lineup/', 'my-schedule-this-is-me/', 'en/my-schedule-this-is-me/', 'full-schedule-awitan/', 'en/full-schedule-awitan/', 'add-serving-dates-calendar/', 'en/add-serving-dates-calendar/', 'chord-diagrams-numbers-capo/', 'en/chord-diagrams-numbers-capo/', 'takda-save-schedule-team/', 'en/takda-save-schedule-team/', 'takda-draft-publish/', 'en/takda-draft-publish/', 'obs-lyrics-overlay/', 'en/obs-lyrics-overlay/', 'install-apps/', 'en/install-apps/', 'which-app/', 'en/which-app/', 'worship-service-suite/', 'en/worship-service-suite/', 'whats-new/', 'en/whats-new/', 'awitan-presenter-faq/', 'en/awitan-presenter-faq/', 'pangaral-faq/', 'en/pangaral-faq/', 'worship-workflows/', 'en/worship-workflows/', 'worship-team-schedule/', 'en/worship-team-schedule/', 'volunteer-burnout/', 'en/volunteer-burnout/'] + ['', 'church-christmas-raffle/', 'certificate-wording/', 'christmas-party-awards-certificate/', 'en/christmas-party-awards-certificate/', 'resource-speaker-certificate/', 'en/resource-speaker-certificate/', 'employee-of-the-month-certificate/', 'en/employee-of-the-month-certificate/', 'company-training-certificate/', 'en/company-training-certificate/', 'teachers-day-certificate-of-appreciation/', 'en/teachers-day-certificate-of-appreciation/', 'volunteer-certificate-of-appreciation/', 'en/volunteer-certificate-of-appreciation/', 'sponsor-donor-certificate-of-appreciation/', 'en/sponsor-donor-certificate-of-appreciation/', 'certificate-of-appreciation-tagalog/', 'en/certificate-of-appreciation-tagalog/', 'certificate-of-participation-tagalog/', 'en/certificate-of-participation-tagalog/', 'certificate-of-recognition-tagalog/', 'en/certificate-of-recognition-tagalog/', 'vbs-awards-certificate/', 'en/vbs-awards-certificate/', 'sunday-school-year-end-awards/', 'en/sunday-school-year-end-awards/', 'bible-study-certificate-of-completion/', 'en/bible-study-certificate-of-completion/', 'pastor-appreciation-certificate/', 'en/pastor-appreciation-certificate/', 'ordination-certificate-guide/', 'en/ordination-certificate-guide/', 'online-registration/', 'sermon-verse-slides/', 'lyrics-and-chords-app/', 'how-to-transpose-chords/', 'worship-without-tv/', 'awitan-team/', 'awitan-team-setup/', 'awitan-team-links/', 'awitan-faq/', 'en/awitan-faq/', 'en/awitan-team-links/', 'awitan-lineup-sync/', 'awitan-livestream-worship/', 'en/awitan-team/', 'en/awitan-team-setup/', 'en/awitan-lineup-sync/', 'en/awitan-livestream-worship/', 'en/worship-without-tv/', 'church-tv-lyrics/', 'awitan-presenter/', 'quelea-openlp-alternative/', 'en/church-tv-lyrics/', 'en/awitan-presenter/', 'en/quelea-openlp-alternative/'])
     + ''.join(f'  <url><loc>{url(t)}</loc><lastmod>{TODAY}</lastmod></url>\n' for t in TYPES) + '</urlset>\n')
 json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), 'name': t['link'], 'h1': t['h1']} for t in TYPES],
           open('tools/types.json', 'w'), ensure_ascii=False, indent=1)
