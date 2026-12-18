@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Pagbati: Greeting Card Maker","alternateName":"Pagbati","url":"https://agapay.dunong.org/pagbati/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","inLanguage":["en","tl"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Free greeting card maker for churches: birthday, wedding anniversary, board exam, graduation, new baby, welcome, get well, sympathy and thank-you cards with a photo, Bible verse and logo. Exports square, Story and TV sizes. No sign-up.","author":{"@type":"Organization","name":"Dunong","url":"https://dunong.org"},"featureList":["12 occasion templates","Taglish and English greetings","Bible verse on every card","1 or 2 photos with frames","Backgrounds, fonts and colors","Facebook square, Story and 16:9 TV sizes","Batch cards from a members list","Upcoming birthdays and anniversaries"]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Pagbati post the card to our Facebook Page or Group by itself?","acceptedAnswer":{"@type":"Answer","text":"No. Facebook does not let outside apps post to personal profiles, and posting to Groups is very limited. Pagbati makes the picture; you post it, or schedule it ahead in Meta Business Suite for a Page."}},{"@type":"Question","name":"Where are the photos stored?","acceptedAnswer":{"@type":"Answer","text":"Only in your browser. Nothing is uploaded to a server."}},{"@type":"Question","name":"Is Pagbati free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no sign-up and no watermark except a small Made by Dunong credit you can turn off."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&family=Montserrat:wght@600;800&family=Lora:ital,wght@0,500;1,500&family=Cinzel:wght@700&family=Fredoka:wght@600;700&family=Poppins:wght@500;700&family=Great+Vibes&family=Pacifico&family=Bebas+Neue&family=Dancing+Script:wght@700&display=swap">
+<link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&family=Montserrat:wght@600;800&family=Lora:ital,wght@0,500;1,500&family=Cinzel:wght@700&family=Fredoka:wght@600;700&family=Poppins:wght@500;700&family=Great+Vibes&family=Pacifico&family=Bebas+Neue&family=Dancing+Script:wght@700&family=Bangers&family=Baloo+2:wght@700;800&display=swap">
 <style>
 /* VOICE: a warm, simple card shop for the church office; the card is the star.
    IDEA: the greeting card lies on the gold mat, the little order form beside it.
@@ -183,6 +183,8 @@ details .in{padding:8px 0 14px}
         <textarea id="greet"></textarea>
         <p class="hint" data-t="greetH">{name} becomes the name above; {years} becomes “25th ” on anniversaries when the list has the wedding year.</p>
         <div class="row" style="margin-top:8px"><button type="button" id="greetTl" data-t="greetTl">Taglish greeting</button><button type="button" id="greetEn" data-t="greetEn">English greeting</button></div>
+        <label class="f" data-t="toneL">Tone</label>
+        <div class="seg" id="tone" role="group"><button type="button" data-tone="formal" data-t="toneFormal">Heartfelt</button><button type="button" data-tone="fun" data-t="toneFun">Fun</button><button type="button" data-tone="short" data-t="toneShort">Short</button><button type="button" id="another" data-t="another">🎲 Another one</button></div>
         <label class="f" for="verse" data-t="verseL">Bible verse</label>
         <textarea id="verse"></textarea>
         <label class="f" for="ref" data-t="refL">Verse reference</label>
@@ -223,7 +225,9 @@ details .in{padding:8px 0 14px}
           <label class="drop" id="dropP2"><img id="p2img" alt="" hidden><span id="p2txt"></span><input type="file" id="p2" accept="image/*"></label>
         </div>
       </div>
-      <div class="row"><button type="button" id="rmP1" hidden data-t="rm1">Remove photo</button><button type="button" id="rmP2" hidden data-t="rm2">Remove second photo</button></div>
+      <div class="row" id="ptools1" hidden><button type="button" id="rotP1" data-t="rot">↻ Rotate</button><button type="button" id="flipP1" data-t="flip">Mirror</button><button type="button" id="bgP1" data-t="bgErase">✂️ Erase background</button><button type="button" id="undoP1" hidden data-t="bgRestore">Bring background back</button><button type="button" id="rmP1" data-t="rm1">Remove photo</button></div>
+      <div class="row" id="ptools2" hidden><button type="button" id="rotP2" data-t="rot2">↻ Rotate 2nd</button><button type="button" id="bgP2" data-t="bgErase2">✂️ Erase 2nd background</button><button type="button" id="undoP2" hidden data-t="bgRestore2">Bring 2nd background back</button><button type="button" id="rmP2" data-t="rm2">Remove second photo</button></div>
+      <p class="hint" data-t="bgH">Erase background works best on a head-and-shoulders photo with one person. It runs on your device; the first time it downloads a small model (about 1 MB).</p>
       <label class="f" data-t="frameL">Photo frame</label>
       <div class="seg" id="frame" role="group"></div>
       <label class="f" for="zoom" data-t="zoomL">Zoom</label>
@@ -232,6 +236,9 @@ details .in{padding:8px 0 14px}
 
     <fieldset>
       <legend><b>4</b><span data-t="s4">Design</span></legend>
+      <label class="f" data-t="styleL">Quick style</label>
+      <div class="seg" id="styles" role="group"><button type="button" data-style="fun" data-t="styFun">🎉 Masaya</button><button type="button" data-style="simple" data-t="stySimple">Simple</button><button type="button" data-style="elegant" data-t="styElegant">Elegant</button><button type="button" data-style="kids" data-t="styKids">🧒 Kids</button></div>
+      <p class="hint" data-t="styleH">One tap sets the background, colors, letters, stickers and greeting tone. Change anything after.</p>
       <label class="f" data-t="bgL">Background</label>
       <div class="opts" id="bgs" role="group"></div>
       <label class="f" data-t="colorL">Colors</label>
@@ -246,6 +253,9 @@ details .in{padding:8px 0 14px}
       <div class="opts fonts" id="fonts" role="group"></div>
       <label class="f" for="scale" data-t="scaleL">Text size</label>
       <input type="range" id="scale" min="0.75" max="1.3" step="0.01" value="1">
+      <label class="f" data-t="stickL">Stickers</label>
+      <div class="seg" id="sticks" role="group"></div>
+      <input id="stickTxt" type="text" autocomplete="off" placeholder="🎂🎈🎉" style="margin-top:8px" aria-label="Your own stickers">
     </fieldset>
 
     <fieldset>
@@ -371,6 +381,9 @@ const OCC=[
   g:{tl:'Congratulations, {name}! Kasama mong nagagalak ang buong church family. Sa Diyos ang papuri!',en:'Congratulations, {name}! Your whole church family rejoices with you. To God be the glory!'},
   v:{en:['Grant thee according to thine own heart, and fulfil all thy counsel.','Psalm 20:4'],tl:['Pagkalooban ka nawa ng nasa ng iyong puso, at tuparin ang lahat ng iyong payo.','Awit 20:4']}}
 ];
+const FUN={"bday": {"tl": ["Happy birthday, {name}! Isang taon na naman ng pagiging paborito ng Panginoon (at ng church kitchen). Kain tayo! 🎂", "HBD, {name}! Dagdag taon, dagdag wisdom, dagdag blessing. Ang kulang na lang: cake. 🎉", "Happy birthday, {name}! Hindi ka tumatanda, nagle-level up ka lang. God bless sa bagong level!", "Happy birthday, {name}! Ang buong church family, nagkakaisa sa isang bagay ngayong araw: kailangan mong mag-blowout. 😊"], "en": ["Happy birthday, {name}! Another year of being the Lord’s favorite (and the church kitchen’s). Let’s eat! 🎂", "HBD, {name}! More years, more wisdom, more blessings. All that’s missing is cake. 🎉", "Happy birthday, {name}! You’re not getting older, you’re leveling up. God bless the new level!", "Happy birthday, {name}! The whole church family agrees on one thing today: you owe us a blowout. 😊"]}, "anniv": {"tl": ["Happy {years}anniversary, {name}! Hindi pa rin kayo nagsasawa sa isa’t isa. Grabe, grace of God talaga! 💍", "Happy anniversary, {name}! Proof na ang pag-ibig na nakatatag kay Cristo ay walang expiration date. 💕", "Happy anniversary, {name}! Patuloy na kumapit sa isa’t isa at sa Panginoon. Kain na rin tayo!"], "en": ["Happy {years}anniversary, {name}! Still not tired of each other. That’s the grace of God right there! 💍", "Happy anniversary, {name}! Proof that love built on Christ has no expiration date. 💕", "Happy anniversary, {name}! Keep holding on to each other and to the Lord. And let’s eat!"]}, "board": {"tl": ["Congratulations, {name}! Pumasa ka! Pahinga ka muna, tapos mamaya, libre mo. 🎓", "Congrats, {name}! Sinagot ng Panginoon ang lahat ng “Lord, please” mo habang nagre-review. Proud kami!", "Board passer na si {name}! Bagong titulo, parehong puso para sa Diyos. Praise God!"], "en": ["Congratulations, {name}! You passed! Rest first, then later, your treat. 🎓", "Congrats, {name}! The Lord answered every “Lord, please” you prayed while reviewing. We are proud!", "{name} is a board passer! New title, same heart for God. Praise God!"]}, "grad": {"tl": ["Congrats, Graduate {name}! Tapos na ang puyat; simula na ng mas malaking adventure kasama ang Panginoon. 🎉", "Congratulations, {name}! Wala nang assignment, pero may mission pa rin: ipakita si Jesus saan ka man pumunta.", "Graduate na si {name}! Salamat sa Diyos, salamat sa magulang, at salamat sa kape. 🎓"], "en": ["Congrats, Graduate {name}! The late nights are over; the bigger adventure with the Lord begins. 🎉", "Congratulations, {name}! No more homework, but there is still a mission: show Jesus wherever you go.", "{name} has graduated! Thanks to God, thanks to the parents, and thanks to coffee. 🎓"]}, "baby": {"tl": ["Welcome, Baby {name}! Dagdag na naman ang boses sa children’s choir. Praise God! 👶", "Congrats, {name}! May bagong pinakamaliit na member ang church, at handa na ang lahat maging yaya. 🍼"], "en": ["Welcome, Baby {name}! One more voice for the children’s choir. Praise God! 👶", "Congrats, {name}! The church has a new smallest member, and everyone is ready to babysit. 🍼"]}, "bapt": {"tl": ["Congratulations, {name}! Welcome sa Team Jesus. Walang bench warmer dito, lahat naglalaro. 🕊️", "Congrats, {name}! Bagong simula, bagong pamilya, parehong Panginoon na nagmamahal sa ’yo."], "en": ["Congratulations, {name}! Welcome to Team Jesus. No bench warmers here, everyone plays. 🕊️", "Congrats, {name}! A new beginning, a new family, the same Lord who loves you."]}, "promo": {"tl": ["Congrats sa bagong trabaho, {name}! Dasal namin: mabait na boss, masarap na pantry, at liwanag ka sa office. 💼", "Promoted! Congrats, {name}! Nakikita ng Panginoon ang tapat mong paggawa. Libre mo na ang merienda. 😊"], "en": ["Congrats on the new job, {name}! Our prayer: a kind boss, a good pantry, and you shining in the office. 💼", "Promoted! Congrats, {name}! The Lord sees your faithful work. Snacks are on you now. 😊"]}, "welcome": {"tl": ["Welcome, {name}! Dito, walang stranger, agad kang pamilya. Umupo ka na sa harap, hindi nangangagat ang pastor. 🤝", "Welcome sa pamilya, {name}! Libre ang upuan, libre ang kape, libre ang pagmamahal ng Panginoon."], "en": ["Welcome, {name}! No strangers here, you are family right away. Sit in front, the pastor doesn’t bite. 🤝", "Welcome to the family, {name}! Free seat, free coffee, and the free love of the Lord."]}, "well": {"tl": ["Get well soon, {name}! Hindi kumpleto ang Sunday kung wala ka. Kulang ang tawanan. Ipinapanalangin ka namin! 🌿", "Pagaling ka agad, {name}! Nagre-reserve na kami ng upuan mo. Kasama ka namin sa panalangin."], "en": ["Get well soon, {name}! Sunday isn’t complete without you. Not enough laughter. We are praying for you! 🌿", "Get well quick, {name}! We are saving your seat. You are in our prayers."]}, "thanks": {"tl": ["Salamat, {name}! Kung may awards ang paglilingkod, ikaw ang MVP ngayong taon. Pagpalain ka ng Panginoon! 🙏", "Maraming salamat, {name}! Nakikita ng Panginoon ang bawat ginagawa mo, pati ang hindi nakikita ng iba."], "en": ["Thank you, {name}! If serving had awards, you would be this year’s MVP. God bless you! 🙏", "Thank you so much, {name}! The Lord sees everything you do, even what nobody else sees."]}, "congrats": {"tl": ["Congratulations, {name}! Naka-level up ka na naman. Sa Diyos ang papuri, sa ’yo ang libre. ⭐", "Congrats, {name}! Nagkakaingay ang church family dahil sa ’yo. Praise God!"], "en": ["Congratulations, {name}! You leveled up again. To God be the glory, and the treat is on you. ⭐", "Congrats, {name}! The whole church family is cheering for you. Praise God!"]}};
+const SHORT={"bday": ["Happy birthday, {name}! God bless you! 🎂", "Happy birthday, {name}! God bless you! 🎂"], "anniv": ["Happy {years}anniversary, {name}! 💍", "Happy {years}anniversary, {name}! 💍"], "board": ["Congratulations, {name}! Pasado! 🎓", "Congratulations, {name}! You passed! 🎓"], "grad": ["Congratulations, Graduate {name}! 🎉", "Congratulations, Graduate {name}! 🎉"], "baby": ["Welcome, Baby {name}! 👶", "Welcome, Baby {name}! 👶"], "bapt": ["Congratulations, {name}! God bless you! 🕊️", "Congratulations, {name}! God bless you! 🕊️"], "promo": ["Congratulations, {name}! 💼", "Congratulations, {name}! 💼"], "welcome": ["Welcome sa pamilya, {name}! 🤝", "Welcome to the family, {name}! 🤝"], "well": ["Pagaling ka agad, {name}! 🌿", "Get well soon, {name}! 🌿"], "symp": ["Nakikiramay kami, {name}.", "Our deepest sympathy, {name}."], "thanks": ["Maraming salamat, {name}! 🙏", "Thank you, {name}! 🙏"], "congrats": ["Congratulations, {name}! ⭐", "Congratulations, {name}! ⭐"]};
+const STICK={"bday": "🎂🎈🎉", "anniv": "💍💕", "board": "🎓⭐", "grad": "🎓🎉", "baby": "👶🍼", "bapt": "🕊️✨", "promo": "💼⭐", "welcome": "🤝✨", "well": "🌿💐", "symp": "", "thanks": "🙏💛", "congrats": "⭐🎉"};
 /* ---------- board exam styles (shown when opened from balita.dunong.org board exam pages: ?occ=board&bx=1) ---------- */
 const BXS=[
  {id:'classic',i:'🎓',tl:'Klasik',en:'Classic',lab:{en:'Congratulations',tl:'Congratulations'},bg:'rays',c:['#1f3b57','#e3c786'],font:0,
@@ -405,12 +418,12 @@ const occ=id=>{const o=OCC.find(o=>o.id===id)||OCC[0];if(o.id!=='board'||typeof 
 const boardName=n=>S.occ==='board'&&S.bxOn&&n?((S.pre?S.pre+' ':'')+n+(S.suf||'')):n;
 
 /* ---------- design options ---------- */
-const BGS=['solid','grad','rays','dots','confetti','floral','stars','bokeh','paper','band'];
-const PAL=[['#1f3b57','#e3c786'],['#14563c','#f2e3b5'],['#5e1a3e','#f0c6d8'],['#b3202c','#f9e1c6'],['#8a6516','#fff6dc'],['#1f7a7a','#dff6f2'],['#2b2414','#e3c786'],['#d9661f','#fff0e0'],['#ffffff','#e3c786'],['#f6ecd2','#8a6516']];
-const FONTS=[['Playfair Display','Outfit'],['Montserrat','Lora'],['Cinzel','Outfit'],['Great Vibes','Montserrat'],['Pacifico','Poppins'],['Fredoka','Poppins'],['Bebas Neue','Outfit'],['Dancing Script','Lora']];
+const BGS=['solid','grad','rays','dots','confetti','floral','stars','bokeh','paper','band','party','balloons','burst','stripes','polka','hearts'];
+const PAL=[['#1f3b57','#e3c786'],['#14563c','#f2e3b5'],['#5e1a3e','#f0c6d8'],['#b3202c','#f9e1c6'],['#8a6516','#fff6dc'],['#1f7a7a','#dff6f2'],['#2b2414','#e3c786'],['#d9661f','#fff0e0'],['#ffffff','#e3c786'],['#f6ecd2','#8a6516'],['#ff5e7e','#fff0f3'],['#2d9cdb','#fff7d6'],['#7b3fe4','#ffe66d'],['#ff8c42','#fffbe6']];
+const FONTS=[['Playfair Display','Outfit'],['Montserrat','Lora'],['Cinzel','Outfit'],['Great Vibes','Montserrat'],['Pacifico','Poppins'],['Fredoka','Poppins'],['Bebas Neue','Outfit'],['Dancing Script','Lora'],['Bangers','Poppins'],['Baloo 2','Poppins']];
 const FRAMES=['circle','round','square','full','none'];
 
-const sample=()=>({occ:'bday',size:'sq',name:'Ana Reyes',sub:'',greet:'',verse:'',ref:'',vmode:'tl',gmode:'tl',bg:'grad',c1:'#1f3b57',c2:'#e3c786',ink:'auto',font:0,scale:1,frame:'circle',zoom:1,px:0,py:0,org:'Born in Zion Community Church',credit:true,list:'',which:'month',mode:'one'});
+const sample=()=>({occ:'bday',size:'sq',name:'Ana Reyes',sub:'',greet:'',verse:'',ref:'',vmode:'tl',gmode:'tl',bg:'grad',c1:'#1f3b57',c2:'#e3c786',ink:'auto',font:0,scale:1,frame:'circle',zoom:1,px:0,py:0,org:'Born in Zion Community Church',credit:true,list:'',which:'month',mode:'one',gtone:'formal',gi:0,stick:'auto',stickTxt:''});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign(sample(),S||{});
 /* Link prefill (e.g. from balita.dunong.org board exam pages): ?occ=board&name=..&sub=..&from=..&lang=tl&embed=1 */
@@ -429,7 +442,7 @@ const saveImgs=()=>{try{localStorage.setItem(IKEY,JSON.stringify(ID))}catch(e){m
 const msg=s=>{$('msg').textContent=s};
 
 /* ---------- interface text ---------- */
-const TX={en:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome and sympathy cards for your church members, with a photo, a Bible verse and your logo. Download and post on Facebook, Messenger or the church TV.',ns1:'No sign-up',ns2:'No account',ns3:'Photos stay on your device',
+const TX={en:{toneL:'Tone',toneFormal:'Heartfelt',toneFun:'Fun',toneShort:'Short',another:'🎲 Another one',rot:'↻ Rotate',rot2:'↻ Rotate 2nd',flip:'Mirror',bgErase:'✂️ Erase background',bgErase2:'✂️ Erase 2nd background',bgRestore:'Bring background back',bgRestore2:'Bring 2nd background back',bgH:'Erase background works best on a head-and-shoulders photo with one person. It runs on your device; the first time it downloads a small model (about 1 MB).',phLoading:'Loading the photo…',phOk:'Photo added. Drag it on the card to move it.',phBad:'Could not read that photo. Try a JPG or PNG, or take a screenshot of it and choose the screenshot.',bgLoading:'Erasing the background… (first time takes a few seconds)',bgDone:'Background erased. Change the background colour or press Bring background back.',bgFail:'Could not erase the background here (no connection, or the browser is too old). The photo is unchanged.',styleL:'Quick style',styFun:'🎉 Fun',stySimple:'Simple',styElegant:'Elegant',styKids:'🧒 Kids',styleH:'One tap sets the background, colors, letters, stickers and greeting tone. Change anything after.',stickL:'Stickers',stickAuto:'Match the occasion',stickNone:'None',stickOwn:'My own',b_party:'Party',b_balloons:'Balloons',b_burst:'Burst',b_stripes:'Stripes',b_polka:'Polka',b_hearts:'Hearts',h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome and sympathy cards for your church members, with a photo, a Bible verse and your logo. Download and post on Facebook, Messenger or the church TV.',ns1:'No sign-up',ns2:'No account',ns3:'Photos stay on your device',
  szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'Drag the photo on the card to move it. Use the Zoom slider to resize it.',dl:'Download this card',share:'Share',dlAll:'All 3 sizes (ZIP)',print:'Print',printing:'Opening print…',bxT:'Board exam card',bxStyleL:'Style',bxLabL:'Heading',bxTitleL:'Title with the name',bxNone:'None',bxAuto:'From style',bxH:'Pick a style to change the message, Bible verse, colors and letters all at once. You can still edit everything below.',bxRand:'🎲 Another style',
  s1:'Occasion',occH:'Each occasion loads a greeting and a Bible verse. You can change any of them below.',
  s2:'Who and what',tabOne:'One card',tabMany:'Many cards from a list',nameL:'Name (or names)',nameP:'e.g. Ana Reyes · Juan and Maria Santos',subL:'Small line under the name (optional)',subP:'e.g. December 17 · 25 years · RN · Grade 6',greetL:'Greeting',greetH:'{name} becomes the name above; {years} becomes “25th ” on anniversaries when the list has the wedding year.',greetTl:'Taglish greeting',greetEn:'English greeting',verseL:'Bible verse',refL:'Verse reference',verseEn:'KJV',verseTl:'Ang Biblia 1905',verseNo:'No verse',
@@ -440,7 +453,7 @@ const TX={en:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, bo
  s5:'Your church or organization',orgL:'Name (shown at the bottom)',orgP:'e.g. Grace Bible Church',logoL:'Logo (optional)',logoRm:'Remove logo',logoNo:'Tap to upload a logo, or drop an image here.',logoYes:'Logo added. Tap to change.',credit:'Show a small “Made with Pagbati · dunong.org” line',blank:'Start blank',sample:'Load sample',keep:'Your entries, logo and photos stay on this device, so they are still here next time.',
  saved:'Downloaded.',shared:'Shared.',noShare:'Sharing is not available in this browser. Download the card instead.',zipping:n=>'Making '+n+' cards…',zipped:n=>n+' cards in the ZIP.',none:'No one matches. Check the list or choose “Everyone on the list”.',of:(a,b)=>a+' of '+b,count:(n,m)=>n+(n===1?' card':' cards')+' from '+m+(m===1?' person':' people'),imported:(n,src)=>n+' names imported from '+src+'.',impNone:'No Name column was found. Add a header row with “Name”, and “Birthday” or “Anniversary”.',imgBig:'The photo is big, so it may not be kept for next time. Everything still works.',noDate:'no date',today:'Today!',days:n=>n===1?'tomorrow':'in '+n+' days',years:n=>n+(n===1?' year':' years'),th:n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])},
  fallback:{bday:'Happy birthday!',anniv:'Happy anniversary!'}},
-tl:{h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome at sympathy cards para sa church members, may photo, Bible verse at logo ninyo. I-download at i-post sa Facebook, Messenger o sa TV ng church.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Nasa device mo lang ang photos',
+tl:{toneL:'Tono',toneFormal:'Taos-puso',toneFun:'Masaya',toneShort:'Maikli',another:'🎲 Iba naman',rot:'↻ I-rotate',rot2:'↻ I-rotate ang 2nd',flip:'Mirror',bgErase:'✂️ Burahin ang background',bgErase2:'✂️ Burahin ang 2nd background',bgRestore:'Ibalik ang background',bgRestore2:'Ibalik ang 2nd background',bgH:'Pinakamaganda ang Burahin ang background sa photo na isang tao, ulo hanggang balikat. Sa device mo ito tumatakbo; sa unang gamit, magda-download ng maliit na model (mga 1 MB).',phLoading:'Nilo-load ang photo…',phOk:'May photo na. I-drag sa card para ilipat.',phBad:'Hindi mabasa ang photo. Subukan ang JPG o PNG, o i-screenshot ito at piliin ang screenshot.',bgLoading:'Binubura ang background… (ilang segundo sa unang beses)',bgDone:'Nabura ang background. Palitan ang kulay ng background o pindutin ang Ibalik ang background.',bgFail:'Hindi mabura ang background dito (walang connection, o luma ang browser). Hindi nagbago ang photo.',styleL:'Mabilisang style',styFun:'🎉 Masaya',stySimple:'Simple',styElegant:'Elegant',styKids:'🧒 Bata',styleH:'Isang tap para sa background, colors, letra, stickers at tono ng greeting. Baguhin ang kahit ano pagkatapos.',stickL:'Stickers',stickAuto:'Bagay sa okasyon',stickNone:'Wala',stickOwn:'Sarili ko',b_party:'Party',b_balloons:'Balloons',b_burst:'Burst',b_stripes:'Stripes',b_polka:'Polka',b_hearts:'Hearts',h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome at sympathy cards para sa church members, may photo, Bible verse at logo ninyo. I-download at i-post sa Facebook, Messenger o sa TV ng church.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Nasa device mo lang ang photos',
  szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',tipDrag:'I-drag ang photo sa card para ilipat. Gamitin ang Zoom para lakihan o liitan.',dl:'I-download ang card',share:'I-share',dlAll:'Lahat ng 3 sizes (ZIP)',print:'I-print',printing:'Binubuksan ang print…',bxT:'Card para sa pumasa sa board exam',bxStyleL:'Estilo',bxLabL:'Pamagat sa itaas',bxTitleL:'Titulo kasama ng pangalan',bxNone:'Wala',bxAuto:'Ayon sa estilo',bxH:'Pumili ng estilo para mapalitan nang sabay ang mensahe, Bible verse, kulay at letra. Puwede mo pa ring baguhin lahat sa ibaba.',bxRand:'🎲 Ibang estilo',
  s1:'Okasyon',occH:'May kasamang greeting at Bible verse ang bawat okasyon. Puwede mong baguhin ang alinman sa ibaba.',
  s2:'Kanino at ano',tabOne:'Isang card',tabMany:'Maraming cards mula sa listahan',nameL:'Pangalan (o mga pangalan)',nameP:'hal. Ana Reyes · Juan at Maria Santos',subL:'Maliit na linya sa ilalim ng pangalan (optional)',subP:'hal. December 17 · 25 taon · RN · Grade 6',greetL:'Greeting',greetH:'Ang {name} ay magiging pangalan sa itaas; ang {years} ay magiging “25th ” sa anniversary kapag may taon ng kasal sa listahan.',greetTl:'Taglish na greeting',greetEn:'English na greeting',verseL:'Bible verse',refL:'Reference ng verse',verseEn:'KJV',verseTl:'Ang Biblia 1905',verseNo:'Walang verse',
@@ -485,7 +498,7 @@ function buildOcc(){
   try{buildBx()}catch(e){}
   const w=$('occ');w.innerHTML='';
   OCC.forEach(o=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+o.i+'</span><span>'+o[LANG]+'</span>';b.setAttribute('aria-pressed',S.occ===o.id);
-    b.onclick=()=>{S.occ=o.id;S.greet='';S.verse='';S.ref='';fillTexts();buildOcc();updCount();save();schedule()};w.appendChild(b)});
+    b.onclick=()=>{S.occ=o.id;S.greet='';S.verse='';S.ref='';S.gi=0;fillTexts();buildOcc();buildOpts();updCount();save();schedule()};w.appendChild(b)});
 }
 function buildOpts(){
   const bg=$('bgs');bg.innerHTML='';
@@ -501,6 +514,12 @@ function buildOpts(){
   document.querySelectorAll('#ink button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.ink===S.ink);b.onclick=()=>{S.ink=b.dataset.ink;buildOpts();save();schedule()}});
   document.querySelectorAll('.sizes button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.size===S.size);b.onclick=()=>{S.size=b.dataset.size;buildOpts();save();schedule()}});
   $('scale').value=S.scale;$('zoom').value=S.zoom;$('credit').checked=S.credit;
+  document.querySelectorAll('#tone button[data-tone]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tone===(S.gtone||'formal'));b.onclick=()=>{S.gtone=b.dataset.tone;S.gi=0;S.greet='';fillTexts();buildOpts();save();schedule()}});
+  $('another').hidden=(S.gtone||'formal')!=='fun';
+  document.querySelectorAll('#styles button').forEach(b=>{b.setAttribute('aria-pressed',S.style===b.dataset.style);b.onclick=()=>applyStyle(b.dataset.style)});
+  const sk=$('sticks');sk.innerHTML='';[['auto',t('stickAuto')+' '+(STICK[S.occ]||'')],['none',t('stickNone')],['own',t('stickOwn')]].forEach(([id,lab])=>{const b=document.createElement('button');b.type='button';b.textContent=lab.trim();b.setAttribute('aria-pressed',(S.stick||'auto')===id);b.onclick=()=>{S.stick=id;buildOpts();save();schedule();if(id==='own')$('stickTxt').focus()};sk.appendChild(b)});
+  $('stickTxt').hidden=(S.stick||'auto')!=='own';$('stickTxt').value=S.stickTxt||'';
+  $('ptools1').hidden=!ID.p1;$('ptools2').hidden=!ID.p2;$('undoP1').hidden=!ORIG.p1;$('undoP2').hidden=!ORIG.p2;
   $('tabOne').setAttribute('aria-pressed',S.mode==='one');$('tabMany').setAttribute('aria-pressed',S.mode==='many');
   $('one').hidden=S.mode!=='one';$('many').hidden=S.mode!=='many';
 }
@@ -508,10 +527,11 @@ function refreshDrops(){
   [['p1','p1img','p1txt','rmP1','phNo','phYes'],['p2','p2img','p2txt','rmP2','phNo','phYes'],['logo','logoImg','logoTxt','rmLogo','logoNo','logoYes']].forEach(([k,im,tx,rm,no,yes])=>{
     const has=!!ID[k];$(im).hidden=!has;if(has)$(im).src=ID[k];$(tx).textContent=t(has?yes:no);$(rm).hidden=!has});
 }
+function greetDefault(){const o=occ(S.occ),l=S.gmode==='en'?'en':'tl';if(S.gtone==='fun'&&FUN[o.id]){const a=FUN[o.id][l];return a[((S.gi||0)%a.length+a.length)%a.length]}if(S.gtone==='short'&&SHORT[o.id])return SHORT[o.id][l==='en'?1:0];return o.g[l]}
 function fillTexts(){
   const o=occ(S.occ);
   $('name').value=S.name;$('sub').value=S.sub;$('org').value=S.org;$('list').value=S.list;$('which').value=S.which;
-  $('greet').value=S.greet||o.g[S.gmode==='en'?'en':'tl'];
+  $('greet').value=S.greet||greetDefault();
   if(S.vmode==='none'){$('verse').value=S.verse||'';$('ref').value=S.ref||''}
   else{$('verse').value=S.verse||o.v[S.vmode==='en'?'en':'tl'][0];$('ref').value=S.ref||o.v[S.vmode==='en'?'en':'tl'][1]}
 }
@@ -540,15 +560,50 @@ $('nextP').onclick=()=>{if(batch.length){bi=(bi+1)%batch.length;updPos();schedul
 $('blank').onclick=()=>{const k=sample();S=Object.assign(k,{org:S.org,credit:S.credit,c1:S.c1,c2:S.c2,bg:S.bg,font:S.font,name:'',occ:S.occ});fillTexts();buildOcc();buildOpts();save();schedule()};
 $('sample').onclick=()=>{S=Object.assign(sample(),{org:S.org||sample().org});fillTexts();buildOcc();buildOpts();save();schedule()};
 
+function applyStyle(id){
+  S.style=id;
+  if(id==='fun'){S.bg='party';S.c1='#ff5e7e';S.c2='#fff0f3';S.font=9;S.stick='auto';S.gtone=S.occ==='symp'?'formal':'fun';S.gi=0}
+  else if(id==='kids'){S.bg='balloons';S.c1='#2d9cdb';S.c2='#fff7d6';S.font=5;S.stick='auto';S.gtone=S.occ==='symp'?'formal':'short'}
+  else if(id==='elegant'){S.bg='paper';S.c1='#2b2414';S.c2='#e3c786';S.font=0;S.stick='none';S.gtone='formal'}
+  else{S.bg='grad';S.c1='#1f3b57';S.c2='#e3c786';S.font=1;S.stick='none';S.gtone='formal'}
+  S.greet='';S.ink='auto';fillTexts();buildOpts();save();schedule();
+}
+$('another').onclick=()=>{S.gi=(S.gi||0)+1;S.greet='';fillTexts();save();schedule()};
+$('stickTxt').addEventListener('input',()=>{S.stickTxt=$('stickTxt').value;save();schedule()});
+function stickers(){const v=(S.stick||'auto');if(v==='none')return[];const str=v==='own'?(S.stickTxt||''):(STICK[S.occ]||'');return Array.from(str.replace(/\s+/g,'')).reduce((a,ch)=>{if(/\p{Extended_Pictographic}|\u200d/u.test(ch)&&!/\uFE0F/.test(ch)||ch==='\u200d')a.push(ch);else if(a.length&&/[\uFE0F\u200d]|\p{Emoji_Modifier}/u.test(ch))a[a.length-1]+=ch;return a},[]).slice(0,6)}
+
 /* images */
-function loadFile(k,f){if(!f||!/^image\//.test(f.type))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const max=k==='logo'?800:1600,sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-  ID[k]=k==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.88);const im2=new Image();im2.onload=()=>{IM[k]=im2;if(k==='p1'){S.px=0;S.py=0;S.zoom=1;$('zoom').value=1}refreshDrops();saveImgs();schedule()};im2.src=ID[k]};im.src=r.result};r.readAsDataURL(f)}
+let ORIG={p1:null,p2:null};
+function setImg(k,dataUrl,reset,done){ID[k]=dataUrl;const im=new Image();im.onload=()=>{IM[k]=im;if(reset&&k==='p1'){S.px=0;S.py=0;S.zoom=1;$('zoom').value=1}refreshDrops();buildOpts();saveImgs();schedule();if(done)done()};im.src=dataUrl}
+async function decode(f){let bmp=null;try{if(window.createImageBitmap)bmp=await createImageBitmap(f)}catch(e){bmp=null}
+  if(!bmp)bmp=await new Promise((ok,no)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};im.src=u});return bmp}
+async function loadFile(k,f){if(!f)return;const ok=/^image\//.test(f.type||'')||/\.(jpe?g|png|gif|webp|bmp|heic|heif|avif)$/i.test(f.name||'')||!f.type;if(!ok)return msg(t('phBad'));
+  msg(t('phLoading'));let bmp;try{bmp=await decode(f)}catch(e){return msg(t('phBad'))}
+  const max=k==='logo'?800:1600,sc=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
+  if(ORIG[k]!==undefined)ORIG[k]=null;setImg(k,k==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.88),true,()=>msg(t('phOk')))}
+function transformImg(k,rot,flip){const im=IM[k];if(!im)return;const c=document.createElement('canvas');const sw=rot?im.height:im.width,sh=rot?im.width:im.height;c.width=sw;c.height=sh;const x=c.getContext('2d');x.translate(sw/2,sh/2);if(rot)x.rotate(Math.PI/2);if(flip)x.scale(-1,1);x.drawImage(im,-im.width/2,-im.height/2);
+  const png=ID[k]&&ID[k].startsWith('data:image/png');if(ORIG[k]){const o=new Image();o.onload=()=>{const c2=document.createElement('canvas');const w2=rot?o.height:o.width,h2=rot?o.width:o.height;c2.width=w2;c2.height=h2;const y=c2.getContext('2d');y.translate(w2/2,h2/2);if(rot)y.rotate(Math.PI/2);if(flip)y.scale(-1,1);y.drawImage(o,-o.width/2,-o.height/2);ORIG[k]=c2.toDataURL('image/jpeg',.88)};o.src=ORIG[k]}
+  setImg(k,png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.88),false)}
+let segP=null;
+function loadSeg(){if(segP)return segP;segP=(async()=>{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10';const m=await import(V+'/vision_bundle.mjs');const files=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+  return m.ImageSegmenter.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false})})();segP.catch(()=>{segP=null});return segP}
+async function eraseBg(k){const im=IM[k];if(!im)return;msg(t('bgLoading'));
+  try{const seg=await loadSeg();const max=1200,sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
+    const res=seg.segment(c);const cms=res.confidenceMasks;const mk=cms[cms.length-1];const mw=mk.width,mh=mk.height;let d=mk.getAsFloat32Array();{const at=(u,v)=>d[Math.min(mh-1,Math.floor(v*mh))*mw+Math.min(mw-1,Math.floor(u*mw))];const ctr=(at(.5,.45)+at(.5,.6)+at(.45,.5)+at(.55,.5))/4,cor=(at(.03,.03)+at(.97,.03)+at(.03,.97)+at(.97,.97))/4;if(ctr<cor){d=Float32Array.from(d,v=>1-v)}}
+    const mc=document.createElement('canvas');mc.width=mw;mc.height=mh;const mx=mc.getContext('2d');const md=mx.createImageData(mw,mh);for(let i=0;i<mw*mh;i++){let a=(d[i]-.25)/.5;a=a<0?0:a>1?1:a;md.data[i*4]=md.data[i*4+1]=md.data[i*4+2]=0;md.data[i*4+3]=Math.round(a*255)}mx.putImageData(md,0,0);
+    const sm=document.createElement('canvas');sm.width=c.width;sm.height=c.height;const sx=sm.getContext('2d');sx.filter='blur(1.5px)';sx.drawImage(mc,0,0,c.width,c.height);
+    const id=x.getImageData(0,0,c.width,c.height),ma=sx.getImageData(0,0,c.width,c.height);for(let i=3;i<id.data.length;i+=4)id.data[i]=Math.round(id.data[i]*ma.data[i]/255);x.putImageData(id,0,0);
+    if(res.close)res.close();if(!ORIG[k])ORIG[k]=ID[k];setImg(k,c.toDataURL('image/png'),false,()=>msg(t('bgDone')))}
+  catch(e){console.error(e);msg(t('bgFail'))}}
+$('rotP1').onclick=()=>transformImg('p1',true,false);$('flipP1').onclick=()=>transformImg('p1',false,true);$('rotP2').onclick=()=>transformImg('p2',true,false);
+$('bgP1').onclick=()=>eraseBg('p1');$('bgP2').onclick=()=>eraseBg('p2');
+$('undoP1').onclick=()=>{if(ORIG.p1){const o=ORIG.p1;ORIG.p1=null;setImg('p1',o,false)}};$('undoP2').onclick=()=>{if(ORIG.p2){const o=ORIG.p2;ORIG.p2=null;setImg('p2',o,false)}};
 [['p1','dropP1'],['p2','dropP2'],['logo','dropL']].forEach(([k,d])=>{$(k).addEventListener('change',e=>loadFile(k,e.target.files[0]));const el=$(d);
   el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});el.addEventListener('dragleave',()=>el.classList.remove('over'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');loadFile(k,e.dataTransfer.files[0])})});
-$('rmP1').onclick=()=>{ID.p1=null;IM.p1=null;refreshDrops();saveImgs();schedule()};
-$('rmP2').onclick=()=>{ID.p2=null;IM.p2=null;refreshDrops();saveImgs();schedule()};
+$('rmP1').onclick=()=>{ID.p1=null;IM.p1=null;ORIG.p1=null;refreshDrops();buildOpts();saveImgs();schedule()};
+$('rmP2').onclick=()=>{ID.p2=null;IM.p2=null;ORIG.p2=null;refreshDrops();buildOpts();saveImgs();schedule()};
 $('rmLogo').onclick=()=>{ID.logo=null;IM.logo=null;refreshDrops();saveImgs();schedule()};
-try{const d=JSON.parse(localStorage.getItem(IKEY));if(d)['p1','p2','logo'].forEach(k=>{if(d[k]){ID[k]=d[k];const im=new Image();im.onload=()=>{IM[k]=im;schedule()};im.src=d[k]}})}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(IKEY));if(d)['p1','p2','logo'].forEach(k=>{if(d[k]){ID[k]=d[k];const im=new Image();im.onload=()=>{IM[k]=im;buildOpts();schedule()};im.src=d[k]}})}catch(e){}
 
 /* drag the photo on the card */
 {const c=$('card');let dr=null;
@@ -619,7 +674,7 @@ function subFor(p){
   return ds;
 }
 function greetFor(p){
-  const o=occ(S.occ);let g=S.greet||o.g[S.gmode==='en'?'en':'tl'];
+  const o=occ(S.occ);let g=S.greet||greetDefault();
   let years='';if(S.occ==='anniv'&&p&&p.date&&p.date.y){const y=nextDate(p.date).getFullYear()-p.date.y;years=t('th')(y)+' '}
   const nm=p?(p.nick||p.name):S.name;
   return g.replace(/\{name\}/g,nm||'').replace(/\{years\}/g,years).replace(/\s+,/g,',').replace(/ +/g,' ');
@@ -654,6 +709,14 @@ function drawBG(x,W,H,bg,c1,c2,thumb){
     branch(-m*.02,H*.12,.45,5);branch(W+m*.02,H*.9,Math.PI+.45,5);branch(W*.98,-m*.02,2.2,4);branch(W*.02,H*1.02,-1,4)}
   else if(bg==='stars'){x.fillStyle=c2;for(let i=0;i<(thumb?25:90);i++){const cx=rnd()*W,cy=rnd()*H,r=m*(.003+rnd()*.012);x.globalAlpha=.35+rnd()*.6;x.beginPath();for(let k=0;k<8;k++){const rr=k%2?r*.35:r,aa=k*Math.PI/4;x.lineTo(cx+Math.cos(aa)*rr,cy+Math.sin(aa)*rr)}x.closePath();x.fill()}x.globalAlpha=1}
   else if(bg==='bokeh'){for(let i=0;i<(thumb?12:34);i++){const cx=rnd()*W,cy=rnd()*H,r=m*(.04+rnd()*.14);const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,alpha(c2,.5));g.addColorStop(1,alpha(c2,0));x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}}
+  else if(bg==='party'){const cols=[c2,'#ffffff',mix(c2,'#ffffff',.5),mix(c1,'#ffffff',.6)];x.lineWidth=m*.006;x.lineCap='round';for(let i=0;i<5;i++){x.strokeStyle=cols[i%4];x.globalAlpha=.4;x.beginPath();let sx=rnd()*W,sy=-m*.05;x.moveTo(sx,sy);for(let k=1;k<=4;k++){x.quadraticCurveTo(sx+(k%2?m*.1:-m*.1),sy+m*.09*(k-.5),sx,sy+m*.18*k)}x.stroke()}x.globalAlpha=1;
+    for(let i=0;i<90;i++){x.save();x.translate(rnd()*W,rnd()*H);x.rotate(rnd()*6.3);x.fillStyle=cols[(rnd()*4)|0];x.globalAlpha=.35+rnd()*.4;const w=m*(.01+rnd()*.018);x.fillRect(-w,-w*.45,w*2.2,w*.9);x.restore()}}
+  else if(bg==='balloons'){const cols=[c2,mix(c2,'#ffffff',.45),mix(c1,'#ffffff',.55),'#ffffff'];for(let i=0;i<9;i++){const side=i%2?W:0,bx=side+(rnd()*2-1)*m*.16,by=rnd()*H,r=m*(.04+rnd()*.04);x.strokeStyle=alpha('#ffffff',.5);x.lineWidth=m*.003;x.beginPath();x.moveTo(bx,by+r*1.15);x.quadraticCurveTo(bx+r*.5,by+r*2.2,bx-r*.2,by+r*3.4);x.stroke();
+    x.fillStyle=cols[i%4];x.globalAlpha=.85;x.beginPath();x.ellipse(bx,by,r*.82,r,0,0,7);x.fill();x.beginPath();x.moveTo(bx-r*.12,by+r*1.02);x.lineTo(bx+r*.12,by+r*1.02);x.lineTo(bx,by+r*1.18);x.closePath();x.fill();x.fillStyle=alpha('#ffffff',.45);x.beginPath();x.ellipse(bx-r*.3,by-r*.4,r*.18,r*.28,-.5,0,7);x.fill();x.globalAlpha=1}}
+  else if(bg==='burst'){x.save();x.translate(W/2,H*.45);for(let i=0;i<32;i++){x.fillStyle=i%2?alpha(c2,.32):'transparent';x.beginPath();x.moveTo(0,0);x.arc(0,0,m*1.7,i*Math.PI/16,(i+1)*Math.PI/16);x.fill()}x.restore();x.fillStyle=alpha(c2,.5);const s=m*.035;for(let yy=0;yy<H*.28;yy+=s)for(let xx=0;xx<W*.28;xx+=s){const r=m*.009*(1-(xx/W+yy/H)*1.6);if(r>0){x.beginPath();x.arc(xx+s/2,yy+s/2,r,0,7);x.fill();x.beginPath();x.arc(W-xx-s/2,H-yy-s/2,r,0,7);x.fill()}}}
+  else if(bg==='stripes'){x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/5);x.fillStyle=alpha(c2,.14);const s=m*.11;for(let i=-20;i<20;i++)x.fillRect(i*s*2,-m*2,s,m*4);x.restore()}
+  else if(bg==='polka'){x.fillStyle=alpha(c2,.2);const s=m*.16;for(let yy=s/2;yy<H+s;yy+=s)for(let xx=((yy/s)|0)%2?s:s/2;xx<W+s;xx+=s){x.beginPath();x.arc(xx,yy,m*.045,0,7);x.fill()}}
+  else if(bg==='hearts'){x.fillStyle=alpha(c2,.26);for(let i=0;i<(thumb?10:38);i++){const cx=rnd()*W,cy=rnd()*H,r=m*(.012+rnd()*.03);x.save();x.translate(cx,cy);x.rotate((rnd()-.5)*.8);x.beginPath();x.moveTo(0,r);x.bezierCurveTo(-r*1.6,-r*.3,-r*.7,-r*1.4,0,-r*.5);x.bezierCurveTo(r*.7,-r*1.4,r*1.6,-r*.3,0,r);x.fill();x.restore()}}
   else if(bg==='paper'){x.fillStyle='#fbf4e4';x.fillRect(0,0,W,H);const p=m*.045;x.strokeStyle=c1;x.lineWidth=m*.006;x.strokeRect(p,p,W-2*p,H-2*p);x.lineWidth=m*.002;x.strokeRect(p*1.35,p*1.35,W-2.7*p,H-2.7*p);x.fillStyle=c2;[[p,p],[W-p,p],[p,H-p],[W-p,H-p]].forEach(([cx,cy])=>{x.beginPath();x.arc(cx,cy,m*.016,0,7);x.fill()})}
   else if(bg==='band'){x.fillStyle=c2;x.fillRect(0,0,W,H*.22);x.fillStyle=c1;x.fillRect(0,H*.22,W,H*.78);x.fillStyle=alpha('#ffffff',.08);x.fillRect(0,H*.22,W,m*.012)}
 }
@@ -680,6 +743,9 @@ function render(c,size,p){
   const lab=o.lab[LANG];
   const pad=m*.07;
   /* layout: photo block + text block */
+  {const st=stickers();if(st.length){const sz=m*.11;x.save();x.globalAlpha=1;x.fillStyle='#000';x.font=sz+'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';
+    const spots=wide?[[pad*1.1,pad*1.1,-.3],[W-pad*1.1,pad*1.1,.3],[pad*1.1,H-pad*1.2,.25],[W-pad*1.1,H-pad*1.2,-.25]]:tall?[[pad*1.1,pad*1.1,-.3],[W-pad*1.1,pad*1.1,.3],[pad*1.0,H*.5,.2],[W-pad*1.0,H*.5,-.2],[pad*1.1,H-pad*1.6,.25],[W-pad*1.1,H-pad*1.6,-.25]]:[[pad*1.1,pad*1.1,-.3],[W-pad*1.1,pad*1.1,.3],[pad*1.1,H-pad*1.5,.25],[W-pad*1.1,H-pad*1.5,-.25]];
+    spots.forEach((sp,i)=>{x.save();x.translate(sp[0],sp[1]);x.rotate(sp[2]);x.fillText(st[i%st.length],0,0);x.restore()});x.restore()}}
   const hasP=S.frame!=='none'&&(IM.p1||IM.p2);
   let tx0=pad,tw=W-2*pad,ty=pad*1.1,textCenter=true;
   if(hasP){
