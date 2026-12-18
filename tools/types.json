@@ -5,6 +5,16 @@
   "h1": "Free Certificate Maker"
  },
  {
+  "href": "/certificate/certificate-of-participation/",
+  "name": "Certificate of Participation",
+  "h1": "Certificate of Participation Maker"
+ },
+ {
+  "href": "/certificate/certificate-of-completion/",
+  "name": "Certificate of Completion",
+  "h1": "Certificate of Completion Maker"
+ },
+ {
   "href": "/certificate/baptismal-certificate/",
   "name": "Baptismal Certificate",
   "h1": "Baptismal Certificate Maker"

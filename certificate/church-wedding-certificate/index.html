@@ -4,16 +4,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786">
+<link rel="icon" href="/favicon.ico?v=dl" sizes="48x48"><link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=dl"><meta name="theme-color" content="#e3c786"><link rel="manifest" href="/certificate/manifest.webmanifest">
 <script>try{if(new URLSearchParams(location.search).get('embed')==='1'){document.documentElement.dataset.embed='1';document.documentElement.dataset.mode='simple'}else document.documentElement.dataset.mode=localStorage.getItem('certmaker-mode')||'simple'}catch(e){document.documentElement.dataset.mode='simple'}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Church Wedding Certificate Maker (Holy Matrimony Keepsake) | Dunong Agapay</title>
+<title>Free Church Wedding Certificate Maker (Holy Matrimony, Kasal) | Dunong Agapay</title>
 <meta name="description" content="Make a keepsake Certificate of Holy Matrimony for couples married in your church, with a Bible verse, the solemnizing officer and witnesses. Free.">
 <link rel="canonical" href="https://agapay.dunong.org/certificate/church-wedding-certificate/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dunong Agapay">
 <meta property="og:title" content="Church Wedding Certificate Maker (Keepsake): free, one certificate per name">
-<meta property="og:description" content="Make a keepsake Certificate of Holy Matrimony for couples married in your church, with a Bible verse, the solemnizing officer and witnesses. Free. No sign-up needed.">
+<meta property="og:description" content="Make a keepsake Certificate of Holy Matrimony for couples married in your church, with a Bible verse, the solemnizing officer and witnesses. Free. Libre at walang sign-up, sa English o Tagalog.">
 <meta property="og:url" content="https://agapay.dunong.org/certificate/church-wedding-certificate/">
 <meta property="og:image" content="https://agapay.dunong.org/certificate/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -163,6 +163,20 @@ textarea.sm-in{min-height:240px;line-height:1.55;resize:vertical}
 .sm-types{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sm-types a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px 10px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;line-height:1.2;background:var(--card)}
 .sm-types a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sm-types a{flex-direction:column;gap:8px;padding:8px 8px 10px;justify-content:flex-start}
+.sm-th{display:block;width:100%;aspect-ratio:792/612;background:#fff;border-radius:6px;box-shadow:0 4px 12px -8px rgba(58,46,18,.6);object-fit:contain}
+@media(min-width:600px){.sm-types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sm-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.sm-looks button{display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:6px 6px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.sm-looks button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.sm-looks button:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
+.sm-live{display:none}
+.sm-livecap{margin:0 0 8px;font-weight:600}
+@media(min-width:1080px){html:not([data-embed]) #simple{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:40px;align-items:start}
+  html:not([data-embed]) #simple>*:not(.sm-live){grid-column:1}
+  html:not([data-embed]) .sm-live{display:block;grid-column:2;grid-row:1/span 12;position:sticky;top:16px}
+  html[data-smstep="4"]:not([data-embed]) #simple{display:block;max-width:760px}
+  html[data-smstep="4"] .sm-live{display:none!important}}
 .sm-open{margin-top:24px;padding:16px;border:2px solid var(--ac);border-radius:16px;background:var(--card)}
 .sm-open p{margin:0 0 10px}.sm-note{font-size:15px;color:var(--ink);margin-top:10px!important}
 .sm-rowhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px;gap:8px;font-weight:600;font-size:15px;color:var(--soft)}
@@ -318,9 +332,15 @@ html[data-embed] #embFull{display:inline-block}
   <div class="sm-step" data-step="4">
     <h2 data-t="s4">Check and download</h2>
     <p class="sm-p" data-t="s4p">Check the certificate, then download them all as one PDF.</p>
-    <div class="sm-prev"><canvas id="smcv" role="img" aria-label="Certificate preview"></canvas></div>
+    <div class="sm-prev"><canvas data-pv="1" id="smcv" role="img" aria-label="Certificate preview"></canvas></div>
     <div class="sm-nav"><button type="button" class="sm-btn" id="smPrev" aria-label="Previous">‹</button><span id="smWho"></span><button type="button" class="sm-btn" id="smNext" aria-label="Next">›</button></div>
     <div class="sm-one"><button type="button" class="sm-btn" id="smDlOne" data-t="dlOne">Download this one (PDF)</button><button type="button" class="sm-btn" id="smPrintOne" data-t="printOne" data-tl="I-print ito">Print this one</button></div>
+    <p class="sm-l" id="smLookL" data-t="look">Look</p>
+    <div class="sm-looks" id="smLooks" role="group" aria-labelledby="smLookL">
+      <button type="button" data-look="classic" aria-pressed="false"><img class="sm-th" alt=""><span data-t="lkClassic">Classic</span></button>
+      <button type="button" data-look="kids" aria-pressed="false"><img class="sm-th" alt=""><span data-t="lkKids">For kids</span></button>
+      <button type="button" data-look="modern" aria-pressed="false"><img class="sm-th" alt=""><span data-t="lkModern">Modern</span></button>
+    </div>
     <label class="sm-l" for="smPaper" data-t="paper">Paper size</label>
     <select id="smPaper" class="sm-in">
       <option value="letter" data-t="pLetter">Short bond (Letter, 11 × 8.5 in)</option>
@@ -344,8 +364,15 @@ html[data-embed] #embFull{display:inline-block}
   </div>
 
   <p class="sm-msg" id="smMsg" aria-live="polite"></p>
+  <p class="sm-full" id="smInstallP" hidden><button type="button" class="sm-link" id="smInstall" data-t="install">Install the Certificate Maker on this device (works offline)</button></p>
   <p class="sm-full"><button type="button" class="sm-link" id="toFull" data-t="full">More options: fonts, borders, Excel import (full editor)</button><a class="sm-link" id="embFull" target="_top" href="./" data-t="embFull">Open the full Certificate Maker</a></p>
   <p class="emb-credit"><a href="https://dunong.org/" target="_blank" rel="noopener" data-t="embBy">Made by Dunong</a></p>
+
+  <aside class="sm-live" aria-label="Preview">
+    <p class="sm-livecap" data-t="liveCap">Your certificate</p>
+    <div class="sm-prev"><canvas id="smlv" data-pv="1" role="img" aria-label="Certificate preview"></canvas></div>
+    <p class="sm-note" data-t="liveNote">It changes as you type.</p>
+  </aside>
 
   <div class="sm-bar">
     <button type="button" class="sm-btn" id="smBack" data-t="back">Back</button>
@@ -355,16 +382,16 @@ html[data-embed] #embFull{display:inline-block}
 
   <div class="sm-ov" id="smOv" hidden role="dialog" aria-modal="true" aria-label="Certificate preview">
     <div class="sm-ovbox">
-      <canvas id="smov"></canvas>
+      <canvas data-pv="1" id="smov"></canvas>
       <button type="button" class="sm-btn sm-go" id="smOvClose" data-t="close">Close</button>
     </div>
   </div>
 </section>
 <div class="fullbar"><span data-t="fullNow">Full editor</span><button type="button" class="sm-link" id="toSimple" data-t="toSimple">Back to Simple mode</button></div>
-<nav class="tpl" aria-label="Certificate templates"><span data-tl="Pumili ng template">Choose a template</span><ul><li><a href="/certificate/" data-tl="Pangkalahatang Certificate">Generic Certificate</a></li><li><a href="/certificate/baptismal-certificate/" data-tl="Certificate ng Binyag">Baptismal Certificate</a></li><li><a href="/certificate/child-dedication-certificate/" data-tl="Certificate ng Child Dedication">Child Dedication Certificate</a></li><li><a href="/certificate/bible-class-graduation-certificate/" data-tl="Certificate ng Bible Class Graduation">Bible Class Graduation Certificate</a></li><li><a href="/certificate/vbs-certificate/" data-tl="Certificate ng VBS">VBS Certificate</a></li><li><a href="/certificate/sunday-school-certificate/" data-tl="Certificate ng Sunday School">Sunday School Certificate</a></li><li><a href="/certificate/certificate-of-appreciation/" data-tl="Certificate of Appreciation">Certificate of Appreciation</a></li><li><a href="/certificate/church-membership-certificate/" data-tl="Certificate ng Church Membership">Church Membership Certificate</a></li><li><a href="/certificate/seminar-certificate/" data-tl="Certificate ng Seminar at Training">Seminar and Training Certificate</a></li><li><a href="/certificate/certificate-of-recognition/" data-tl="Certificate of Recognition">Certificate of Recognition</a></li><li><a href="/certificate/perfect-attendance-certificate/" data-tl="Certificate ng Perfect Attendance">Perfect Attendance Certificate</a></li><li><a href="/certificate/church-wedding-certificate/" aria-current="page" data-tl="Certificate ng Church Wedding">Church Wedding Certificate</a></li><li><a href="/certificate/ordination-certificate/" data-tl="Certificate ng Ordination">Ordination Certificate</a></li></ul></nav>
+<nav class="tpl" aria-label="Certificate templates"><span data-tl="Pumili ng template">Choose a template</span><ul><li><a href="/certificate/" data-tl="Pangkalahatang Certificate">Generic Certificate</a></li><li><a href="/certificate/certificate-of-participation/" data-tl="Certificate of Participation">Certificate of Participation</a></li><li><a href="/certificate/certificate-of-completion/" data-tl="Certificate of Completion">Certificate of Completion</a></li><li><a href="/certificate/baptismal-certificate/" data-tl="Certificate ng Binyag">Baptismal Certificate</a></li><li><a href="/certificate/child-dedication-certificate/" data-tl="Certificate ng Child Dedication">Child Dedication Certificate</a></li><li><a href="/certificate/bible-class-graduation-certificate/" data-tl="Certificate ng Bible Class Graduation">Bible Class Graduation Certificate</a></li><li><a href="/certificate/vbs-certificate/" data-tl="Certificate ng VBS">VBS Certificate</a></li><li><a href="/certificate/sunday-school-certificate/" data-tl="Certificate ng Sunday School">Sunday School Certificate</a></li><li><a href="/certificate/certificate-of-appreciation/" data-tl="Certificate of Appreciation">Certificate of Appreciation</a></li><li><a href="/certificate/church-membership-certificate/" data-tl="Certificate ng Church Membership">Church Membership Certificate</a></li><li><a href="/certificate/seminar-certificate/" data-tl="Certificate ng Seminar at Training">Seminar and Training Certificate</a></li><li><a href="/certificate/certificate-of-recognition/" data-tl="Certificate of Recognition">Certificate of Recognition</a></li><li><a href="/certificate/perfect-attendance-certificate/" data-tl="Certificate ng Perfect Attendance">Perfect Attendance Certificate</a></li><li><a href="/certificate/church-wedding-certificate/" aria-current="page" data-tl="Certificate ng Church Wedding">Church Wedding Certificate</a></li><li><a href="/certificate/ordination-certificate/" data-tl="Certificate ng Ordination">Ordination Certificate</a></li></ul></nav>
 <main class="wrap">
   <section class="pv" aria-label="Preview">
-    <div class="stage"><canvas id="cv" role="img" aria-label="Certificate preview"></canvas></div>
+    <div class="stage"><canvas data-pv="1" id="cv" role="img" aria-label="Certificate preview"></canvas></div>
     <div class="nav">
       <button type="button" id="prev" data-tl="‹ Nakaraan">‹ Previous</button>
       <span id="count" aria-live="polite">1 of 1</span>
@@ -459,6 +486,7 @@ html[data-embed] #embFull{display:inline-block}
       <legend data-tl="&lt;b&gt;7&lt;/b&gt;Papel at border"><b>7</b>Paper and border</legend>
       <div class="pair">
         <label class="f"><span data-tl="Laki ng papel (landscape)">Paper size (landscape)</span><select id="paper" data-k="paper"><option value="letter">Letter / short bond (11 × 8.5 in)</option><option value="a4">A4 (297 × 210 mm)</option><option value="long">Long bond (13 × 8.5 in)</option><option value="half">Half short bond (8.5 × 5.5 in)</option></select></label>
+        <label class="f"><span data-tl="Itsura">Look</span><select id="look"><option value="classic" data-tl="Classic">Classic</option><option value="kids" data-tl="Pambata">For kids</option><option value="modern">Modern</option></select></label>
         <label class="f"><span data-tl="Border (11 estilo)">Border (11 styles)</span><select id="border" data-k="border"><option value="ornate">Classic with corners</option><option value="classic">Classic double line</option><option value="laurel">Laurel leaves</option><option value="deco">Art deco corners</option><option value="ribbons">Corner ribbons</option><option value="rounded">Rounded frame</option><option value="wavy">Wavy frame</option><option value="stars">Stars (for kids)</option><option value="christmas">Christmas holly</option><option value="modern">Modern bands</option><option value="simple">Simple line</option><option value="none">No border</option></select></label>
         <label class="f"><span data-tl="Kulay ng border">Border color</span><input type="color" id="bc" data-k="bc" style="height:44px;width:100%"></label>
         <label class="f"><span data-tl="Kulay ng papel">Paper color</span><input type="color" id="bg" data-k="bg" style="height:44px;width:100%"></label>
@@ -533,18 +561,18 @@ html[data-embed] #embFull{display:inline-block}
       <p data-tl="I-type o i-paste ang mga pangalan, isa bawat linya. May sariling certificate ang bawat pangalan, at puwede mong i-download lahat bilang isang PDF o i-print lahat nang sabay.">Type or paste the names, one per line. Each name gets its own certificate, and you can download them all as one PDF or print them all at once.</p>
       <h3 data-tl="Puwede ko bang buksan ulit ang certificate na ginawa ko dati?">Can I reopen a certificate I made before?</h3>
       <p data-tl="Oo. Buksan ang certificate PDF na na-download mula sa maker na ito: nasa loob nito ang design, kaya tugma ang bagong certificates sa dati. Puwede ring i-save ang design bilang file o sa device mo. Hindi mabubuksan ang pictures (PNG), screenshots at printed copies, kaya itago ang PDF.">Yes. Open a certificate PDF downloaded from this maker: it carries its design inside, so new certificates match the old ones. You can also save the design as a file or on your device. Pictures (PNG), screenshots and printed copies cannot be opened, so keep the PDF.</p>
-      <h3 data-tl="Ina-upload ba kung saan ang mga pangalan at logo na inilalagay ko?">Can the certificates show our signatures?</h3>
-      <p data-tl="Hindi. Tumatakbo ang lahat sa browser mo at nananatili sa device mo.">Yes. Each signer can upload a photo of their signature on white paper, or sign with a finger on the phone screen. The paper background is removed automatically, and the signature appears on every certificate.</p>
-      <h3 data-tl="Anong borders ang mayroon?">Can each certificate have its own number?</h3>
-      <p data-tl="Labing-isang border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars para sa mga bata, Christmas holly, modern bands at simple line, sa kahit anong kulay, o walang border.">Yes. Turn on certificate numbers to print a number like BIZCC-2026-BAP-001 on each one, then download the register, an Excel-ready list of every number, name, date and signer, for your church records. On another phone or computer, open that register or a past certificate PDF and the numbers carry on where you stopped.</p>
-      <h3 data-tl="Anong paper sizes ang mayroon?">Are the names and logo I enter uploaded anywhere?</h3>
-      <p data-tl="Letter (short bond, 11 × 8.5 in), A4, long bond (13 × 8.5 in) at half short bond (8.5 × 5.5 in), lahat landscape. Puwedeng i-print nang dalawa sa isang short bond ang half-size certificates, handang gupitin.">No. Everything runs in your browser and stays on your device.</p>
-      <h3 data-tl="Puwede ba akong gumawa ng 100 certificates nang sabay?">Which borders are available?</h3>
-      <p data-tl="Oo. I-paste ang mga pangalan mula sa Excel o Google Sheets, o mag-import ng Excel o CSV file, tapos i-download lahat bilang isang PDF o i-print lahat.">Eleven border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars for kids, Christmas holly, modern bands and simple line, each in any color, or no border.</p>
-      <h3 data-tl="Which paper sizes are available?">Which paper sizes are available?</h3>
-      <p data-tl="Letter (short bond, 11 × 8.5 in), A4, long bond (13 × 8.5 in) and half short bond (8.5 × 5.5 in), all in landscape. Half-size certificates can print two on one short bond sheet, ready to cut.">Letter (short bond, 11 × 8.5 in), A4, long bond (13 × 8.5 in) and half short bond (8.5 × 5.5 in), all in landscape. Half-size certificates can print two on one short bond sheet, ready to cut.</p>
-      <h3 data-tl="Can I make 100 certificates at once?">Can I make 100 certificates at once?</h3>
-      <p data-tl="Yes. Paste the names from Excel or Google Sheets, or import an Excel or CSV file, then download them all as one PDF or print them all.">Yes. Paste the names from Excel or Google Sheets, or import an Excel or CSV file, then download them all as one PDF or print them all.</p>
+      <h3 data-tl="Puwede bang lumabas ang mga pirma namin sa certificates?">Can the certificates show our signatures?</h3>
+      <p data-tl="Oo. Puwedeng mag-upload ang bawat pipirma ng litrato ng pirma niya sa puting papel, o pumirma gamit ang daliri sa screen ng phone. Kusang natatanggal ang background ng papel, at lalabas ang pirma sa bawat certificate.">Yes. Each signer can upload a photo of their signature on white paper, or sign with a finger on the phone screen. The paper background is removed automatically, and the signature appears on every certificate.</p>
+      <h3 data-tl="Puwede bang may sariling numero ang bawat certificate?">Can each certificate have its own number?</h3>
+      <p data-tl="Oo. I-on ang certificate numbers para may numerong gaya ng BIZCC-2026-BAP-001 sa bawat isa, tapos i-download ang register, isang listahang puwedeng buksan sa Excel na may bawat numero, pangalan, petsa at pipirma, para sa records ninyo. Sa ibang phone o computer, buksan ang register na iyon o isang lumang certificate PDF at itutuloy ang numbering kung saan ka huminto.">Yes. Turn on certificate numbers to print a number like BIZCC-2026-BAP-001 on each one, then download the register, an Excel-ready list of every number, name, date and signer, for your church records. On another phone or computer, open that register or a past certificate PDF and the numbers carry on where you stopped.</p>
+      <h3 data-tl="Ina-upload ba kung saan ang mga pangalan at logo na inilalagay ko?">Are the names and logo I enter uploaded anywhere?</h3>
+      <p data-tl="Hindi. Tumatakbo ang lahat sa browser mo at nananatili sa device mo.">No. Everything runs in your browser and stays on your device.</p>
+      <h3 data-tl="Anong borders ang mayroon?">Which borders are available?</h3>
+      <p data-tl="Labing-isang border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars para sa mga bata, Christmas holly, modern bands at simple line, sa kahit anong kulay, o walang border.">Eleven border styles: classic with corners, classic double line, laurel leaves, art deco corners, corner ribbons, rounded frame, wavy frame, stars for kids, Christmas holly, modern bands and simple line, each in any color, or no border.</p>
+      <h3 data-tl="Anong paper sizes ang mayroon?">Which paper sizes are available?</h3>
+      <p data-tl="Letter (short bond, 11 × 8.5 in), A4, long bond (13 × 8.5 in) at half short bond (8.5 × 5.5 in), lahat landscape. Puwedeng i-print nang dalawa sa isang short bond ang half-size certificates, handang gupitin.">Letter (short bond, 11 × 8.5 in), A4, long bond (13 × 8.5 in) and half short bond (8.5 × 5.5 in), all in landscape. Half-size certificates can print two on one short bond sheet, ready to cut.</p>
+      <h3 data-tl="Puwede ba akong gumawa ng 100 certificates nang sabay?">Can I make 100 certificates at once?</h3>
+      <p data-tl="Oo. I-paste ang mga pangalan mula sa Excel o Google Sheets, o mag-import ng Excel o CSV file, tapos i-download lahat bilang isang PDF o i-print lahat.">Yes. Paste the names from Excel or Google Sheets, or import an Excel or CSV file, then download them all as one PDF or print them all.</p>
     </div>
   </div>
   <p><a href="/" style="color:var(--acd);font-weight:600" data-tl="Iba pang libreng tools mula sa Dunong Agapay ›">More free tools from Dunong Agapay ›</a></p>
@@ -557,7 +585,7 @@ html[data-embed] #embFull{display:inline-block}
 </div></div>
 <div id="printArea"></div>
 
-<script>window.CERT_PRESET={"slug": "church-wedding-certificate", "values": {"title": "Certificate of Holy Matrimony", "pres": "This certifies that", "ach": "were united in Holy Matrimony before God and these witnesses", "extra": "“What therefore God hath joined together, let not man put asunder.”\nMark 10:9 (KJV)", "names": "Juan Dela Cruz and Maria Santos", "border": "ornate", "bc": "#b08d3c", "dfmt": "on", "signers": [{"n": "Rev. Antonio Cruz", "t": "Solemnizing Officer"}, {"n": "Ana Lopez", "t": "Witness"}, {"n": "Ramon Garcia", "t": "Witness"}]}, "st": {"name": {"s": 46}, "extra": {"f": "EB Garamond", "s": 14, "c": "#8a6a1f", "w": 400, "i": 1}}, "extraLabel": "Bible verse", "titleOpts": ["Certificate of Holy Matrimony", "Certificate of Marriage", "Wedding Certificate"], "presOpts": ["This certifies that", "This is to certify that"], "achOpts": ["were united in Holy Matrimony before God and these witnesses", "were joined together in Holy Matrimony according to the ordinance of God", "ay pinag-isa sa Banal na Pag-aasawa sa harap ng Diyos at ng mga saksi"], "extraOpts": ["“What therefore God hath joined together, let not man put asunder.”\nMark 10:9 (KJV)", "“A threefold cord is not quickly broken.”\nEcclesiastes 4:12 (KJV)"], "types": [{"href": "/certificate/", "link": "Generic Certificate", "slug": ""}, {"href": "/certificate/baptismal-certificate/", "link": "Baptismal Certificate", "slug": "baptismal-certificate"}, {"href": "/certificate/child-dedication-certificate/", "link": "Child Dedication Certificate", "slug": "child-dedication-certificate"}, {"href": "/certificate/bible-class-graduation-certificate/", "link": "Bible Class Graduation Certificate", "slug": "bible-class-graduation-certificate"}, {"href": "/certificate/vbs-certificate/", "link": "VBS Certificate", "slug": "vbs-certificate"}, {"href": "/certificate/sunday-school-certificate/", "link": "Sunday School Certificate", "slug": "sunday-school-certificate"}, {"href": "/certificate/certificate-of-appreciation/", "link": "Certificate of Appreciation", "slug": "certificate-of-appreciation"}, {"href": "/certificate/church-membership-certificate/", "link": "Church Membership Certificate", "slug": "church-membership-certificate"}, {"href": "/certificate/seminar-certificate/", "link": "Seminar and Training Certificate", "slug": "seminar-certificate"}, {"href": "/certificate/certificate-of-recognition/", "link": "Certificate of Recognition", "slug": "certificate-of-recognition"}, {"href": "/certificate/perfect-attendance-certificate/", "link": "Perfect Attendance Certificate", "slug": "perfect-attendance-certificate"}, {"href": "/certificate/church-wedding-certificate/", "link": "Church Wedding Certificate", "slug": "church-wedding-certificate"}, {"href": "/certificate/ordination-certificate/", "link": "Ordination Certificate", "slug": "ordination-certificate"}]};</script>
+<script>window.CERT_PRESET={"slug": "church-wedding-certificate", "values": {"title": "Certificate of Holy Matrimony", "pres": "This certifies that", "ach": "were united in Holy Matrimony before God and these witnesses", "extra": "“What therefore God hath joined together, let not man put asunder.”\nMark 10:9 (KJV)", "names": "Juan Dela Cruz and Maria Santos", "border": "ornate", "bc": "#b08d3c", "dfmt": "on", "signers": [{"n": "Rev. Antonio Cruz", "t": "Solemnizing Officer"}, {"n": "Ana Lopez", "t": "Witness"}, {"n": "Ramon Garcia", "t": "Witness"}]}, "st": {"name": {"s": 46}, "extra": {"f": "EB Garamond", "s": 14, "c": "#8a6a1f", "w": 400, "i": 1}}, "extraLabel": "Bible verse", "titleOpts": ["Certificate of Holy Matrimony", "Certificate of Marriage", "Wedding Certificate"], "presOpts": ["This certifies that", "This is to certify that"], "achOpts": ["were united in Holy Matrimony before God and these witnesses", "were joined together in Holy Matrimony according to the ordinance of God", "ay pinag-isa sa Banal na Pag-aasawa sa harap ng Diyos at ng mga saksi"], "extraOpts": ["“What therefore God hath joined together, let not man put asunder.”\nMark 10:9 (KJV)", "“A threefold cord is not quickly broken.”\nEcclesiastes 4:12 (KJV)"], "types": [{"href": "/certificate/", "link": "Generic Certificate", "ltl": "Pangkalahatang Certificate", "slug": "", "v": {}, "s": {}, "d": ""}, {"href": "/certificate/certificate-of-participation/", "link": "Certificate of Participation", "ltl": "Certificate of Participation", "slug": "certificate-of-participation", "v": {"title": "Certificate of Participation", "pres": "This certificate is presented to", "ach": "for active participation in the", "extra": "Youth Camp 2026", "bc": "#5a3e8f", "border": "deco", "signers": [{"n": "Ana Lopez", "t": "Event Coordinator"}, {"n": "Jose Ramos", "t": "President"}]}, "s": {"extra": {"f": "Montserrat", "s": 22, "c": "#5a3e8f", "w": 700, "i": 0}, "title": {"c": "#3d2a63"}, "name": {"c": "#5a3e8f"}}, "d": ""}, {"href": "/certificate/certificate-of-completion/", "link": "Certificate of Completion", "ltl": "Certificate of Completion", "slug": "certificate-of-completion", "v": {"title": "Certificate of Completion", "pres": "This is to certify that", "ach": "has successfully completed the", "extra": "Basic Computer Literacy Course", "bc": "#1d5e34", "border": "laurel", "signers": [{"n": "Ana Lopez", "t": "Course Facilitator"}, {"n": "Jose Ramos", "t": "Program Director"}]}, "s": {"extra": {"f": "Playfair Display", "s": 22, "c": "#1d5e34", "w": 700, "i": 0}, "title": {"c": "#1d5e34"}, "name": {"c": "#7a5a12"}}, "d": ""}, {"href": "/certificate/baptismal-certificate/", "link": "Baptismal Certificate", "ltl": "Certificate ng Binyag", "slug": "baptismal-certificate", "v": {"title": "Certificate of Baptism", "pres": "This is to certify that", "ach": "was baptized in water in the name of the Father, and of the Son, and of the Holy Spirit, upon confession of faith in the Lord Jesus Christ", "extra": "“For as many of you as have been baptized into Christ have put on Christ.”\nGalatians 3:27 (KJV)", "border": "classic", "bc": "#3d6e8f", "signers": [{"n": "Rev. Antonio Cruz", "t": "Officiating Minister"}, {"n": "Ana Lopez", "t": "Church Secretary"}]}, "s": {"name": {"c": "#2a5b7d"}, "extra": {"f": "EB Garamond", "s": 14, "c": "#3d6e8f", "w": 400, "i": 1}, "title": {"c": "#1f3b57"}}, "d": ""}, {"href": "/certificate/child-dedication-certificate/", "link": "Child Dedication Certificate", "ltl": "Certificate ng Child Dedication", "slug": "child-dedication-certificate", "v": {"title": "Certificate of Child Dedication", "pres": "This certifies that", "ach": "was presented and dedicated to the Lord by the parents, {2}, who promised to raise this child in the nurture and admonition of the Lord", "extra": "“For this child I prayed; and the LORD hath given me my petition which I asked of him.”\n1 Samuel 1:27 (KJV)", "names": "Gabriel Santos | Mark and Joy Santos\nSofia Reyes | Paolo and Grace Reyes\nElijah Cruz | Daniel and Ruth Cruz", "border": "ornate", "bc": "#c48b9f", "signers": [{"n": "Rev. Antonio Cruz", "t": "Officiating Minister"}]}, "s": {"name": {"c": "#9b5a72"}, "title": {"c": "#6b4a5a"}, "org": {"c": "#6b4a5a"}, "sn": {"c": "#6b4a5a"}, "extra": {"f": "EB Garamond", "s": 14, "c": "#9b5a72", "w": 400, "i": 1}}, "d": "Mark and Joy Santos"}, {"href": "/certificate/bible-class-graduation-certificate/", "link": "Bible Class Graduation Certificate", "ltl": "Certificate ng Bible Class Graduation", "slug": "bible-class-graduation-certificate", "v": {"title": "Certificate of Completion", "pres": "This certificate is proudly presented to", "ach": "for faithfully completing the Bible Class on the Book of Jeremiah", "extra": "“Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.”\n2 Timothy 2:15 (KJV)", "bc": "#7a5c2e", "signers": [{"n": "Ana Lopez", "t": "Bible Class Teacher"}, {"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "s": {"extra": {"f": "EB Garamond", "s": 14, "c": "#7a5c2e", "w": 400, "i": 1}}, "d": ""}, {"href": "/certificate/vbs-certificate/", "link": "VBS Certificate", "ltl": "Certificate ng VBS", "slug": "vbs-certificate", "v": {"title": "Certificate of Completion", "pres": "This certificate is proudly presented to", "ach": "for joyfully completing Vacation Bible School 2026", "extra": "Shine Bright: Jesus, the Light of the World", "border": "modern", "bc": "#f2a23a", "paper": "half", "signers": [{"n": "Ana Lopez", "t": "VBS Director"}, {"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "s": {"name": {"f": "Dancing Script", "s": 54, "c": "#1f6f8b", "w": 700}, "title": {"f": "Baloo 2", "s": 38, "c": "#1f6f8b", "w": 800}, "org": {"f": "Baloo 2", "c": "#1f6f8b", "w": 600}, "extra": {"f": "Baloo 2", "s": 26, "c": "#e0601f", "w": 800, "i": 0}, "pres": {"f": "Nunito", "s": 14, "i": 0}, "ach": {"f": "Nunito", "s": 16, "w": 600}, "given": {"f": "Nunito", "i": 0}, "sn": {"f": "Nunito", "c": "#1f6f8b", "w": 800}, "st": {"f": "Nunito"}}, "d": ""}, {"href": "/certificate/sunday-school-certificate/", "link": "Sunday School Certificate", "ltl": "Certificate ng Sunday School", "slug": "sunday-school-certificate", "v": {"title": "Certificate of Promotion", "pres": "This certifies that", "ach": "has faithfully completed the {2} class of our Sunday School and is hereby promoted to the next class", "extra": "“Train up a child in the way he should go: and when he is old, he will not depart from it.”\nProverbs 22:6 (KJV)", "names": "Ana Reyes | Beginners\nCarlo Mendoza | Primary\nBea Villanueva | Juniors", "bc": "#4f8a3c", "signers": [{"n": "Ana Lopez", "t": "Sunday School Superintendent"}, {"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "s": {"name": {"c": "#3c6e2e"}, "extra": {"f": "EB Garamond", "s": 14, "c": "#4f8a3c", "w": 400, "i": 1}}, "d": "Primary"}, {"href": "/certificate/certificate-of-appreciation/", "link": "Certificate of Appreciation", "ltl": "Certificate of Appreciation", "slug": "certificate-of-appreciation", "v": {"title": "Certificate of Appreciation", "pres": "This certificate is gratefully presented to", "ach": "in grateful appreciation of your faithful service and generous support to the ministry", "extra": "“And let us not be weary in well doing: for in due season we shall reap, if we faint not.”\nGalatians 6:9 (KJV)", "bc": "#2f6f6e", "signers": [{"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "s": {"name": {"c": "#2f6f6e"}, "extra": {"f": "EB Garamond", "s": 14, "c": "#2f6f6e", "w": 400, "i": 1}}, "d": ""}, {"href": "/certificate/church-membership-certificate/", "link": "Church Membership Certificate", "ltl": "Certificate ng Church Membership", "slug": "church-membership-certificate", "v": {"title": "Certificate of Membership", "pres": "This certifies that", "ach": "has been received as a member of this church, having confessed faith in the Lord Jesus Christ and agreed to walk in fellowship with this congregation", "extra": "“Now therefore ye are no more strangers and foreigners, but fellowcitizens with the saints, and of the household of God.”\nEphesians 2:19 (KJV)", "border": "classic", "bc": "#5b4a8a", "signers": [{"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}, {"n": "Ana Lopez", "t": "Church Clerk"}]}, "s": {"name": {"c": "#5b4a8a"}, "extra": {"f": "EB Garamond", "s": 14, "c": "#5b4a8a", "w": 400, "i": 1}}, "d": ""}, {"href": "/certificate/seminar-certificate/", "link": "Seminar and Training Certificate", "ltl": "Certificate ng Seminar at Training", "slug": "seminar-certificate", "v": {"title": "Certificate of Participation", "pres": "This certificate is awarded to", "ach": "for actively participating in the", "extra": "Teachers’ Training Seminar 2026", "bc": "#1f5f8b", "border": "simple", "signers": [{"n": "Ana Lopez", "t": "Seminar Coordinator"}, {"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "s": {"extra": {"f": "Montserrat", "s": 22, "c": "#1f5f8b", "w": 700, "i": 0}, "name": {"c": "#1f3b57"}}, "d": ""}, {"href": "/certificate/certificate-of-recognition/", "link": "Certificate of Recognition", "ltl": "Certificate of Recognition", "slug": "certificate-of-recognition", "v": {"title": "Certificate of Recognition", "pres": "This certificate is awarded to", "ach": "for earning {2} in the First Quarter of School Year 2026–2027", "extra": "", "names": "Maria Santos | With Highest Honors\nPaolo Garcia | With High Honors\nLiza Tan | With Honors", "bc": "#b08d3c", "signers": [{"n": "Ana Lopez", "t": "Class Adviser"}, {"n": "Dr. Ramon Cruz", "t": "School Principal"}]}, "s": {}, "d": "With Honors"}, {"href": "/certificate/perfect-attendance-certificate/", "link": "Perfect Attendance Certificate", "ltl": "Certificate ng Perfect Attendance", "slug": "perfect-attendance-certificate", "v": {"title": "Certificate of Perfect Attendance", "pres": "This certificate is presented to", "ach": "for perfect attendance in Sunday School for the year 2026", "extra": "“I was glad when they said unto me, Let us go into the house of the LORD.”\nPsalm 122:1 (KJV)", "bc": "#c0563b", "signers": [{"n": "Ana Lopez", "t": "Sunday School Superintendent"}, {"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}]}, "s": {"name": {"c": "#a3442c"}, "extra": {"f": "EB Garamond", "s": 14, "c": "#a3442c", "w": 400, "i": 1}}, "d": ""}, {"href": "/certificate/church-wedding-certificate/", "link": "Church Wedding Certificate", "ltl": "Certificate ng Church Wedding", "slug": "church-wedding-certificate", "v": {"title": "Certificate of Holy Matrimony", "pres": "This certifies that", "ach": "were united in Holy Matrimony before God and these witnesses", "extra": "“What therefore God hath joined together, let not man put asunder.”\nMark 10:9 (KJV)", "names": "Juan Dela Cruz and Maria Santos", "border": "ornate", "bc": "#b08d3c", "dfmt": "on", "signers": [{"n": "Rev. Antonio Cruz", "t": "Solemnizing Officer"}, {"n": "Ana Lopez", "t": "Witness"}, {"n": "Ramon Garcia", "t": "Witness"}]}, "s": {"name": {"s": 46}, "extra": {"f": "EB Garamond", "s": 14, "c": "#8a6a1f", "w": 400, "i": 1}}, "d": ""}, {"href": "/certificate/ordination-certificate/", "link": "Ordination Certificate", "ltl": "Certificate ng Ordination", "slug": "ordination-certificate", "v": {"title": "Certificate of Ordination", "pres": "This is to certify that", "ach": "having been examined and found qualified, was set apart and ordained to the Gospel Ministry by prayer and the laying on of hands", "extra": "“Neglect not the gift that is in thee, which was given thee by prophecy, with the laying on of the hands of the presbytery.”\n1 Timothy 4:14 (KJV)", "names": "Daniel Reyes", "border": "classic", "bc": "#1f3b57", "signers": [{"n": "Rev. Samuel Garcia", "t": "Chairman, Ordaining Council"}, {"n": "Rev. Antonio Cruz", "t": "Senior Pastor"}, {"n": "Ana Lopez", "t": "Church Clerk"}]}, "s": {"name": {"c": "#1f3b57"}, "title": {"c": "#1f3b57"}, "extra": {"f": "EB Garamond", "s": 14, "c": "#3d5a78", "w": 400, "i": 1}}, "d": ""}]};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="/assets/import.js"></script>
 <script>
@@ -585,13 +613,14 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const GEN={titleOpts:['Certificate of Achievement','Certificate of Completion','Certificate of Appreciation','Certificate of Recognition','Certificate of Participation','Certificate of Attendance','Certificate of Excellence','Certificate of Award','Sertipiko ng Pagkilala','Sertipiko ng Pagtatapos'],presOpts:['This certificate is proudly presented to','This certificate is awarded to','This is to certify that','In grateful recognition, this is presented to','Ang sertipikong ito ay ipinagkakaloob kay'],achOpts:['for successfully completing the Reading Fluency Program','for outstanding performance and dedication','for perfect attendance','for faithfully completing Vacation Bible School','for faithful service and dedication to the ministry','in recognition of exemplary leadership','for active participation in the seminar-workshop','for memorizing Scripture with excellence','for graduating with honors','has successfully completed the course requirements'],extraOpts:[]};
 const opt=k=>PRESET[k]&&PRESET[k].length?PRESET[k]:GEN[k];
 const P0=PRESET.values||{};
-const sample=()=>Object.assign({names:'Juan Dela Cruz\nMaria Clara Santos\nJose Miguel Reyes',title:'Certificate of Achievement',pres:'This certificate is proudly presented to',ach:'for successfully completing the Reading Fluency Program',extra:'',org:'Born in Zion Community Church',date:today(),dfmt:'day',place:'Quezon City',signers:[{n:'Rev. Antonio Cruz',t:'Senior Pastor'},{n:'Ana Lopez',t:'Program Coordinator'}],paper:'letter',twoUp:true,border:'ornate',bc:'#b08d3c',bg:'#ffffff'},clone(P0),{st:clone(DEF)});
+const sample0=()=>({names:'Juan Dela Cruz\nMaria Clara Santos\nJose Miguel Reyes',title:'Certificate of Achievement',pres:'This certificate is proudly presented to',ach:'for outstanding performance and dedication',extra:'',org:'Grace Bible Church',date:today(),dfmt:'day',place:'Quezon City',signers:[{n:'Rev. Antonio Cruz',t:'Senior Pastor'},{n:'Ana Lopez',t:'Program Coordinator'}],paper:'letter',twoUp:true,border:'ornate',bc:'#b08d3c',bg:'#ffffff',layout:'classic'});
+const sample=()=>Object.assign(sample0(),clone(P0),{st:clone(DEF)});
 
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.st){S=sample();S.names='';S.signers=S.signers.map(g=>({n:'',t:g.t}))}
+if(!S||!S.st){S=sample();S.names='';S.org='';S.place='';S.signers=S.signers.map(g=>({n:'',t:g.t}))}
 for(const k in DEF)if(!S.st[k])S.st[k]=clone(DEF[k]);for(const k in S.st)norm(S.st[k]);
 if(S.extra==null)S.extra=P0.extra||'';if(!S.num)S.num={on:false,prefix:'',start:1,digits:3};if(S.twoUp==null)S.twoUp=true;
-let logoImg=null,logoData=null,idx=0,tm;
+let logoImg=null,logoData=null,idx=0,tm,PV=false;
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -679,30 +708,50 @@ function wrap(ctx,str,maxW){
   return out;
 }
 
+/* looks: Classic (borders only), For kids (confetti) and Modern (color panel, text on the left) */
+function kidsArt(ctx,W,H,P){
+  const C=['#ef5b5b','#ffc93c','#4caf50','#4d96ff','#9b5de5','#ff8fab'];let sd=7;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+  ctx.save();[[0,0],[W,0],[W,H],[0,H]].forEach(([x,y],i)=>{ctx.globalAlpha=.12;ctx.fillStyle=C[i];ctx.beginPath();ctx.arc(x,y,P(130),0,Math.PI*2);ctx.fill()});
+  ctx.globalAlpha=.9;
+  for(let i=0;i<64;i++){const e=rnd()*4|0,t=rnd(),d=P(44+rnd()*28);let x,y;
+    if(e===0||e===2){const u=t<.5?t*.4:.8+(t-.5)*.4;x=u*W;y=e?H-d:d}else{x=e===1?W-d:d;y=(.12+t*.76)*H}
+    const s=P(2.4+rnd()*4.2),k=i%3;ctx.fillStyle=C[i%C.length];ctx.save();ctx.translate(x,y);ctx.rotate(rnd()*6.3);
+    if(k===0){ctx.beginPath();ctx.arc(0,0,s,0,Math.PI*2);ctx.fill()}else if(k===1)ctx.fillRect(-s,-s*.45,s*2,s*.9);
+    else{ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(s,s);ctx.lineTo(-s,s);ctx.closePath();ctx.fill()}ctx.restore()}
+  ctx.restore()}
+function modernArt(ctx,W,H,P){
+  const pw=W*.2;ctx.save();ctx.fillStyle=S.bc;ctx.fillRect(0,0,pw,H);
+  ctx.globalAlpha=.14;ctx.fillStyle='#ffffff';[[pw*.2,H*.18,P(70)],[pw*.9,H*.55,P(46)],[pw*.3,H*.9,P(90)]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()});
+  ctx.globalAlpha=.35;ctx.fillStyle=S.bc;ctx.fillRect(pw+P(8),0,P(3),H);ctx.restore()}
+function orgPh(){try{return tx('orgPv')}catch(e){return 'Your church, school or organization'}}
 function render(ctx,W,H,lineIn,P,ni){
   const pp=parts(lineIn),name=pp[0],cx=W/2,st=S.st;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
   ctx.fillStyle=S.bg;ctx.fillRect(0,0,W,H);
+  const MOD=S.layout==='modern',X=MOD?W*.27:cx,MW=f=>W*(MOD?Math.min(f,.66):f);
+  if(S.layout==='kids')kidsArt(ctx,W,H,P);
+  if(MOD)modernArt(ctx,W,H,P);
   border(ctx,W,H,P);
-  ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.textAlign=MOD?'left':'center';ctx.textBaseline='alphabetic';
   const B=[];
   if(logoImg){const r=logoImg.width/logoImg.height;let h=H*.12,w=h*r;if(w>W*.35){w=W*.35;h=w/r}
-    B.push({h:h+P(8),d:t=>ctx.drawImage(logoImg,cx-w/2,t,w,h)})}
-  const line=(k,str,maxW,gap)=>{if(!str)return;const s=P(st[k].s);
-    B.push({h:s*1.25+gap,d:t=>{const f=fit(ctx,k,str,maxW,P);ctx.fillStyle=st[k].c;ctx.fillText(str,cx,t+s*.95+(s-f)*.3)}})};
-  line('org',S.org.trim(),W*.8,P(10));
-  line('title',fill(S.title,pp).trim(),W*.8,P(6));
-  line('pres',S.pres.trim(),W*.75,P(4));
+    B.push({h:h+P(8),d:t=>ctx.drawImage(logoImg,MOD?X:cx-w/2,t,w,h)})}
+  const line=(k,str,maxW,gap,al)=>{if(!str)return;const s=P(st[k].s);
+    B.push({h:s*1.25+gap,d:t=>{const f=fit(ctx,k,str,maxW,P);ctx.fillStyle=st[k].c;if(al)ctx.globalAlpha=al;ctx.fillText(str,X,t+s*.95+(s-f)*.3);ctx.globalAlpha=1}})};
+  if(S.org.trim())line('org',S.org.trim(),MW(.8),P(10));
+  else if(PV)line('org',orgPh(),MW(.8),P(10),.35);
+  line('title',fill(S.title,pp).trim(),MW(.8),P(6));
+  line('pres',S.pres.trim(),MW(.75),P(4));
   {const s=P(st.name.s),nm=name||'Recipient Name';
-   B.push({h:s*1.3+P(16),d:t=>{const f=fit(ctx,'name',nm,W*.72,P);ctx.fillStyle=st.name.c;ctx.globalAlpha=name?1:.35;
-     const by=t+s*1.02;ctx.fillText(nm,cx,by-(s-f)*.2);ctx.globalAlpha=1;
-     const lw=Math.min(Math.max(ctx.measureText(nm).width+P(70),W*.35),W*.66);
-     ctx.strokeStyle=S.bc;ctx.lineWidth=P(1);ctx.beginPath();ctx.moveTo(cx-lw/2,by+P(10));ctx.lineTo(cx+lw/2,by+P(10));ctx.stroke()}})}
+   B.push({h:s*1.3+P(16),d:t=>{const f=fit(ctx,'name',nm,MW(.72),P);ctx.fillStyle=st.name.c;ctx.globalAlpha=name?1:.35;
+     const by=t+s*1.02;ctx.fillText(nm,X,by-(s-f)*.2);ctx.globalAlpha=1;
+     const lw=Math.min(Math.max(ctx.measureText(nm).width+P(70),W*.35),W*.66),lx=MOD?X:cx-lw/2;
+     ctx.strokeStyle=S.bc;ctx.lineWidth=P(1);ctx.beginPath();ctx.moveTo(lx,by+P(10));ctx.lineTo(lx+lw,by+P(10));ctx.stroke()}})}
   const para=(k,txt,maxW,mx,gap)=>{if(!txt)return;const s=P(st[k].s);ctx.font=font(k,s);const ls=wrap(ctx,txt,maxW).slice(0,mx);
-    B.push({h:ls.length*s*1.35+gap,d:t=>{ctx.font=font(k,s);ctx.fillStyle=st[k].c;ls.forEach((l,i)=>ctx.fillText(l,cx,t+s*1.05+i*s*1.35))}})};
-  para('ach',fill(S.ach,pp).trim(),W*.7,4,P(8));
-  para('extra',fill(S.extra||'',pp).trim(),W*.68,5,P(8));
-  line('given',given(),W*.8,0);
+    B.push({h:ls.length*s*1.35+gap,d:t=>{ctx.font=font(k,s);ctx.fillStyle=st[k].c;ls.forEach((l,i)=>ctx.fillText(l,X,t+s*1.05+i*s*1.35))}})};
+  para('ach',fill(S.ach,pp).trim(),MW(.7),4,P(8));
+  para('extra',fill(S.extra||'',pp).trim(),MW(.68),5,P(8));
+  line('given',given(),MW(.8),0);
 
   const sg=S.signers.filter(x=>x.n.trim()||x.t.trim()||x.sig),anySig=sg.some(x=>sigImg(x.sig));
   const lineY=H*.785;
@@ -711,7 +760,8 @@ function render(ctx,W,H,lineIn,P,ni){
   let y=top+Math.max(0,(bottom-top-total)/2);
   for(const b of B){b.d(y);y+=b.h}
 
-  if(sg.length){const n=sg.length,colW=W*.78/n,x0=W*.11;
+  ctx.textAlign='center';
+  if(sg.length){const n=sg.length,colW=W*(MOD?.66:.78)/n,x0=MOD?X:W*.11;
     sg.forEach((g,i)=>{const x=x0+colW*(i+.5),lw=Math.min(colW*.8,W*.28);
       const im=sigImg(g.sig);if(im){const mw=Math.min(colW*.72,W*.24),mh=P(50);let w=mw,h=w*im.naturalHeight/im.naturalWidth;if(h>mh){h=mh;w=h*im.naturalWidth/im.naturalHeight}ctx.drawImage(im,x-w/2,lineY-h+P(9),w,h)}
       ctx.strokeStyle=st.sn.c;ctx.globalAlpha=.7;ctx.lineWidth=P(1);ctx.beginPath();ctx.moveTo(x-lw/2,lineY);ctx.lineTo(x+lw/2,lineY);ctx.stroke();ctx.globalAlpha=1;
@@ -720,10 +770,24 @@ function render(ctx,W,H,lineIn,P,ni){
       if(g.t.trim()){const s=P(st.st.s);ctx.font=font('st',s);ctx.fillStyle=st.st.c;
         wrap(ctx,g.t.trim(),colW*.92).slice(0,3).forEach(l=>{yy+=s*1.3;ctx.fillText(l,x,yy)})}
     })}
-  if(S.num&&S.num.on&&ni!=null){const s=P(8.5);ctx.save();ctx.textAlign='left';ctx.font=font('st',s);ctx.fillStyle=st.st.c;ctx.globalAlpha=.85;ctx.fillText(ntx('label')+' '+numFor(ni),P(46),H-P(40));ctx.restore()}
+  if(S.num&&S.num.on&&ni!=null){const s=P(8.5);ctx.save();ctx.textAlign='left';ctx.font=font('st',s);ctx.fillStyle=st.st.c;ctx.globalAlpha=.85;ctx.fillText(ntx('label')+' '+numFor(ni),MOD?X:P(46),H-P(40));ctx.restore()}
 }
 
-function draw(canvas,name,ni){const[W,H,p]=dims();canvas.width=W;canvas.height=H;const k=W/p[0]*Math.min(p[0]/792,p[1]/612),P=v=>v*k;render(canvas.getContext('2d'),W,H,name,P,ni)}
+function draw(canvas,name,ni){const[W,H,p]=dims();canvas.width=W;canvas.height=H;const k=W/p[0]*Math.min(p[0]/792,p[1]/612),P=v=>v*k;PV=!!canvas.dataset.pv;try{render(canvas.getContext('2d'),W,H,name,P,ni)}finally{PV=false}}
+/* a small picture of any design, for the step 1 cards and the look buttons */
+function drawWith(cv,state,line,w){const sv=S,lg=logoImg;S=state;logoImg=null;
+  try{const p=PAPER[S.paper]||PAPER.letter,W=w,H=Math.round(w*p[1]/p[0]),k=W/p[0]*Math.min(p[0]/792,p[1]/612),P=v=>v*k;cv.width=W;cv.height=H;render(cv.getContext('2d'),W,H,line,P,null)}
+  finally{S=sv;logoImg=lg}}
+const fontsOf=st=>Promise.all(Object.keys(st).map(k=>{const o=st[k];return document.fonts.load((o.i?'italic ':'')+o.w+' 20px "'+o.f+'"').catch(()=>0)}));
+function mkSt(o){const r={};for(const k in DEF0)r[k]=norm(Object.assign(clone(DEF0[k]),(o||{})[k]||{}));return r}
+function mkLook(o){const r={};for(const k in DEF)r[k]=norm(Object.assign(clone(DEF[k]),o[k]||{}));return r}
+const LOOKS={
+  classic:()=>({layout:'classic',border:P0.border||'ornate',bc:P0.bc||'#b08d3c',bg:P0.bg||'#ffffff',st:clone(DEF)}),
+  kids:()=>({layout:'kids',border:'stars',bc:'#4d96ff',bg:'#fffdf4',st:mkLook({org:{f:'Fredoka',w:600,c:'#3a7bd5',i:0},title:{f:'Luckiest Guy',w:400,c:'#ef5b5b',i:0},pres:{f:'Nunito',w:600,c:'#5a5a5a',i:0},name:{f:'Pacifico',w:400,c:'#7b4fa8',i:0,s:46},ach:{f:'Nunito',w:600,c:'#333333',i:0},extra:{f:'Fredoka',w:500,c:'#2a9d8f',i:0},given:{f:'Nunito',w:600,c:'#5a5a5a',i:0},sn:{f:'Fredoka',w:600,c:'#3a7bd5',i:0},st:{f:'Nunito',w:600,c:'#5a5a5a',i:0}})}),
+  modern:()=>({layout:'modern',border:'none',bc:'#14386c',bg:'#ffffff',st:mkLook({org:{f:'Montserrat',w:700,c:'#14386c',i:0,s:15},title:{f:'Montserrat',w:800,c:'#14386c',i:0,s:32},pres:{f:'Lato',w:400,c:'#555555',i:0},name:{f:'Playfair Display',w:700,c:'#1f2937',i:0,s:46},ach:{f:'Lato',w:400,c:'#333333',i:0},extra:{f:'Lato',w:700,c:'#b5362b',i:0},given:{f:'Lato',w:400,c:'#555555',i:0},sn:{f:'Montserrat',w:600,c:'#14386c',i:0},st:{f:'Lato',w:400,c:'#555555',i:0}})})};
+function applyLook(v){if(!LOOKS[v])return;Object.assign(S,LOOKS[v]());save();try{fillForm();syncSel()}catch(e){}schedule();lookUI()}
+function lookUI(){const v=S.layout||'classic';document.querySelectorAll('#smLooks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===v));const l=document.getElementById('look');if(l)l.value=v}
+async function lookThumbs(){const l=names()[idx]||'Juan Dela Cruz';for(const b of document.querySelectorAll('#smLooks button')){const st=Object.assign(clone(S),LOOKS[b.dataset.look]());await fontsOf(st.st);const c=document.createElement('canvas');drawWith(c,st,l,360);b.querySelector('img').src=c.toDataURL('image/png')}}
 
 async function refresh(){
   const list=names();
@@ -792,7 +856,7 @@ $('form').addEventListener('change',e=>{const t=e.target,k=t.dataset.fill;if(k&&
 $('form').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){S.signers.splice(+r.dataset.rm,1);renderSigners();schedule()}});
 $('addSg').onclick=()=>{if(S.signers.length<4){S.signers.push({n:'',t:''});renderSigners();schedule();document.querySelector('[data-si="'+(S.signers.length-1)+'"]').focus()}};
 $('rsStyles').onclick=()=>{S.st=clone(DEF);renderStyles();schedule()};
-$('blank').onclick=()=>{const keep={st:S.st,paper:S.paper,border:S.border,bc:S.bc,bg:S.bg,title:S.title,pres:S.pres,ach:S.ach,extra:S.extra,dfmt:S.dfmt};S=Object.assign(sample(),{names:'',org:'',place:'',signers:[{n:'',t:''}],date:today()},keep);setLogo(null);idx=0;fillForm();syncSel();schedule();msg('Cleared names, organization, place and signers. Your wording and design were kept.')};
+$('blank').onclick=()=>{const keep={st:S.st,paper:S.paper,border:S.border,bc:S.bc,bg:S.bg,layout:S.layout,title:S.title,pres:S.pres,ach:S.ach,extra:S.extra,dfmt:S.dfmt};S=Object.assign(sample(),{names:'',org:'',place:'',signers:[{n:'',t:''}],date:today()},keep);setLogo(null);idx=0;fillForm();syncSel();schedule();msg('Cleared names, organization, place and signers. Your wording and design were kept.')};
 $('sample').onclick=()=>{S=sample();idx=0;fillForm();syncSel();schedule();msg('Sample loaded.')};
 $('prev').onclick=()=>{if(idx>0){idx--;refresh()}};
 $('next').onclick=()=>{if(idx<names().length-1){idx++;refresh()}};
@@ -805,7 +869,7 @@ const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0
 function packDesign(){return {app:'dunong-certificate',v:1,template:PRESET.slug||'',saved:today(),S:clone(S),logo:logoData||null}}
 function loadDesign(d,label){
   if(!d||d.app!=='dunong-certificate'||!d.S||typeof d.S!=='object')return msg('That file is not a design from this Certificate Maker.');
-  const keep=['names','title','pres','ach','extra','org','date','dfmt','place','signers','paper','border','bc','bg','twoUp','st'];
+  const keep=['names','title','pres','ach','extra','org','date','dfmt','place','signers','paper','border','bc','bg','layout','twoUp','st'];
   const n=sample();keep.forEach(k=>{if(d.S[k]!=null)n[k]=d.S[k]});
   if(!Array.isArray(n.signers)||!n.signers.length)n.signers=[{n:'',t:''}];
   n.signers=n.signers.slice(0,4).map(g=>({n:String(g&&g.n||''),t:String(g&&g.t||''),sig:g&&typeof g.sig==='string'&&SIGRX.test(g.sig)&&g.sig.length<400000?g.sig:''}));n.num=d.S.num;
@@ -1074,6 +1138,8 @@ const TX={
   needName:'Mag-type muna ng kahit isang pangalan.',count:n=>n+' pangalan, tig-iisang certificate',of:(i,n)=>i+' sa '+n,again2:'Na-clear na ang mga pangalan. I-type ang susunod na batch.',namesPh:'Juan Dela Cruz\nMaria Santos\nJose Reyes',rowPh:'Buong pangalan',rm:'Alisin',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Walang password na kailangang tandaan'}};
 let LANG='en';try{LANG=window.AgapayLang?AgapayLang.get():(localStorage.getItem('certmaker-lang')==='en'?'en':'tl')}catch(e){}
 {const q=QS.get('lang');if(q==='en'||q==='tl')LANG=q}
+Object.assign(TX.en,{orgPv:'Your church, school or organization',look:'Look',lkClassic:'Classic',lkKids:'For kids',lkModern:'Modern',liveCap:'Your certificate',liveNote:'It changes as you type.',install:'Install the Certificate Maker on this device (works offline)'});
+Object.assign(TX.tl,{orgPv:'Pangalan ng church, school o organisasyon',look:'Itsura',lkClassic:'Classic',lkKids:'Pambata',lkModern:'Modern',liveCap:'Ang certificate mo',liveNote:'Nagbabago ito habang nagta-type ka.',install:'I-install ang Certificate Maker sa device na ito (gumagana kahit offline)'});
 TX.en.embFull='Open the full Certificate Maker';TX.tl.embFull='Buksan ang buong Certificate Maker';TX.en.embBy='Made by Dunong';TX.tl.embBy='Gawa ng Dunong';
 if(PRESET.tx)for(const l in PRESET.tx)if(TX[l])Object.assign(TX[l],PRESET.tx[l]);
 const tx=k=>TX[LANG][k]??TX.en[k];
@@ -1091,10 +1157,19 @@ function applyLang(){
   smFields();smSigners();smRows();smCount();smUpdateBar();
   $('smLogoBtn').textContent=tx(logoData?'logoChg':'logoBtn');
 }
-document.querySelectorAll('.sm-lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('certmaker-lang',LANG)}catch(e){}if(window.AgapayLang)AgapayLang.set(LANG);applyLang();try{renderSigners();renderStyles()}catch(x){}});
+document.querySelectorAll('.sm-lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('certmaker-lang',LANG)}catch(e){}if(window.AgapayLang)AgapayLang.set(LANG);applyLang();smTypesUI();try{renderSigners();renderStyles()}catch(x){}schedule()});
 
 /* step 1: templates */
-$('smTypes').innerHTML=(PRESET.types||[]).map(o=>'<li><a href="'+o.href+(EMB?'?embed=1&lang='+LANG:'')+'#names"'+(o.slug===(PRESET.slug||'')?' aria-current="page"':'')+'>'+o.link+'</a></li>').join('');
+const THUMBS={};
+function smTypesUI(){$('smTypes').innerHTML=(PRESET.types||[]).map(o=>'<li><a href="'+o.href+(EMB?'?embed=1&lang='+LANG:'')+'#names"'+(o.slug===(PRESET.slug||'')?' aria-current="page"':'')+'><img class="sm-th" alt="" data-ts="'+esc(o.slug)+'"'+(THUMBS[o.slug]?' src="'+THUMBS[o.slug]+'"':'')+'><span>'+esc(LANG==='tl'&&o.ltl?o.ltl:o.link)+'</span></a></li>').join('')}
+let thumbsOn=false;
+async function smThumbs(){if(thumbsOn)return;thumbsOn=true;
+  for(const o of PRESET.types||[]){if(THUMBS[o.slug])continue;
+    const st=Object.assign(sample0(),clone(o.v||{}),{st:mkSt(o.s)});await fontsOf(st.st);
+    const c=document.createElement('canvas');drawWith(c,st,'Juan Dela Cruz'+(o.d?'|'+o.d:''),360);THUMBS[o.slug]=c.toDataURL('image/png');
+    const im=document.querySelector('#smTypes img[data-ts="'+CSS.escape(o.slug)+'"]');if(im)im.src=THUMBS[o.slug];
+    await new Promise(r=>setTimeout(r,0))}}
+smTypesUI();
 $('smOpen').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)$('openFile').onchange({target:{files:[f],value:''}})};
 
 /* step 2: names */
@@ -1141,6 +1216,8 @@ $('smAddSg').onclick=()=>{if(S.signers.length<4){S.signers.push({n:'',t:''});smS
 
 /* step 4 */
 $('smPaper').onchange=e=>{S.paper=e.target.value;schedule();smStep4()};
+document.querySelectorAll('#smLooks button').forEach(b=>b.onclick=()=>applyLook(b.dataset.look));
+$('look').onchange=e=>applyLook(e.target.value);
 $('smTwo').onchange=e=>{S.twoUp=e.target.checked;schedule()};
 $('smPrev').onclick=()=>{if(idx>0){idx--;refresh()}};
 $('smNext').onclick=()=>{if(idx<names().length-1){idx++;refresh()}};
@@ -1155,7 +1232,9 @@ function smPreview(){
   const l=names();
   if(step===4){draw($('smcv'),l[idx]||'',idx);$('smWho').textContent=l.length?nameOf(l[idx])+'  ('+tx('of')(idx+1,l.length)+')':'';$('smPrev').disabled=idx<=0;$('smNext').disabled=idx>=l.length-1}
   if(!$('smOv').hidden)draw($('smov'),l[idx]||'',idx);
+  if(step<4&&getComputedStyle($('smlv').closest('.sm-live')).display!=='none')draw($('smlv'),l[idx]||'',idx);
 }
+addEventListener('resize',()=>{clearTimeout(window.__lvT);window.__lvT=setTimeout(smPreview,150)});
 $('smSee').onclick=()=>{$('smOv').hidden=false;if(EMB)toParent({type:'dunong-cert-scroll'});draw($('smov'),names()[idx]||'',idx);$('smOvClose').focus()};
 $('smOvClose').onclick=()=>{$('smOv').hidden=true;$('smSee').focus()};
 $('smOv').addEventListener('click',e=>{if(e.target===$('smOv'))$('smOvClose').click()});
@@ -1174,7 +1253,9 @@ function smGo(n,first){
   document.querySelectorAll('.sm-dots li').forEach(li=>{const d=+li.dataset.d;li.toggleAttribute('aria-current',d===step);if(d===step)li.setAttribute('aria-current','step');li.classList.toggle('done',d<step)});
   if(step===2){smNamesArea.hidden=!!DETAIL;$('smRows').hidden=!DETAIL;if(DETAIL)smRows();else smNamesArea.value=S.names;smCount()}
   if(step===3){$('smOrg').value=S.org||'';$('smPlace').value=S.place||'';$('smDate').value=S.date||'';smFields();smSigners();smLogoUI()}
-  if(step===4){smStep4()}
+  if(step===1)smThumbs();
+  if(step===4){smStep4();lookUI();lookThumbs()}
+  document.documentElement.dataset.smstep=step;
   smUpdateBar();smPreview();$('smMsg').textContent='';
   if(first)return;
   const h=document.querySelector('.sm-step.on h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
@@ -1205,6 +1286,13 @@ if(EMB&&inFrame){const post=()=>toParent({type:'dunong-cert-height',h:Math.ceil(
   if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);addEventListener('load',post);post()}
 {const a=document.querySelector('.tpl a[aria-current]'),u=a&&a.closest('ul');if(u&&u.scrollWidth>u.clientWidth)u.scrollLeft=a.offsetLeft-u.offsetLeft-(u.clientWidth-a.offsetWidth)/2}
 document.fonts.ready.then(refresh);
+lookUI();
+/* works offline once opened, and can be installed like an app */
+if(!EMB&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/certificate/sw.js',{scope:'/certificate/'}).catch(()=>{}));
+let instEv=null;
+if(!EMB)addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('smInstallP').hidden=false});
+$('smInstall').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('smInstallP').hidden=true};
+addEventListener('appinstalled',()=>{$('smInstallP').hidden=true});
 }
 </script>
 <section class="tplx" aria-labelledby="tplx-h"><style>.tplx{padding:clamp(20px,3vw,32px) max(4vw,16px);border-top:1px solid rgba(127,140,150,.28);font:16px/1.5 Outfit,system-ui,sans-serif;color:inherit}.tplx-in{max-width:1100px;margin:0 auto;display:flex;gap:18px 22px;align-items:flex-start;padding:20px 22px;border-radius:18px;border:2px solid #e3c786;background:rgba(227,199,134,.12)}.tplx-ic{width:64px;height:64px;flex:none}.tplx-t{flex:1}.tplx h2{margin:0 0 4px;font-size:clamp(21px,2.6vw,26px);line-height:1.15}.tplx p{margin:0;opacity:.88;max-width:62ch}.tplx-b{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}.tplx-b a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:999px;background:#e3c786;color:#2b2414!important;font-weight:700;text-decoration:none}.tplx-b a:hover{background:#ecd59f}.tplx-b a span{font-weight:500;opacity:.8}.tplx .tplx-s{font-size:14px}.tplx .tplx-s a{color:inherit;font-weight:600}@media(max-width:560px){.tplx-in{flex-direction:column}}@media print{.tplx{display:none!important}}</style><div class="tplx-in"><svg class="tplx-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#e3c786"/><rect x="16" y="11" width="32" height="42" rx="4" fill="#fff"/><rect x="16" y="11" width="32" height="10" rx="4" fill="#1f7a4d"/><rect x="16" y="17" width="32" height="4" fill="#1f7a4d"/><path d="M16 29h32M16 37h32M16 45h32M27 21v32M38 21v32" stroke="#9fc9b0" stroke-width="1.6"/><path d="M44 44l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.4-4.4 2.4.8-5-3.6-3.5 5-.7z" fill="#3a2e12" stroke="#fff" stroke-width="1.2"/></svg><div class="tplx-t"><h2 id="tplx-h" data-tl="Libreng Google Sheets templates">Free Google Sheets templates</h2><p data-tl="Handang listahan para sa registration, attendance, IDs, certificates at raffles. Gumawa ng sariling kopya sa isang click. Tugma ang columns sa bawat tool ng Dunong Agapay, kaya diretsong maii-import ang napunang listahan sa ID Maker, Certificate Maker at Raffle Draw Maker.">Ready-made lists for registration, attendance, IDs, certificates and raffles. Make your own copy in one click. The columns match every Dunong Agapay tool, so a filled-in list imports straight into the ID Maker, Certificate Maker and Raffle Draw Maker.</p><div class="tplx-b"><a href="https://docs.google.com/spreadsheets/d/1VmdnEQUWjoCFvv0hmo4AIvjUkwkFSkllcPqyFBEWg3k/copy" target="_blank" rel="noopener" data-tl="Listahan ng mga bata <span>Gumawa ng kopya</span>">Children’s list <span>Make a copy</span></a><a href="https://docs.google.com/spreadsheets/d/1cbCTpXYni8UplKbNfSMRym94KPZOOqMV4hsBKtI75o8/copy" target="_blank" rel="noopener" data-tl="Pangkalahatang listahan, lahat ng edad <span>Gumawa ng kopya</span>">General list, all ages <span>Make a copy</span></a></div><p class="tplx-s"><a href="/templates/" data-tl="Paano gamitin">How to use them</a> · Excel: <a href="/register/templates/registration-list-children.xlsx" download data-tl="mga bata">children</a>, <a href="/register/templates/registration-list-general.xlsx" download data-tl="pangkalahatan">general</a></p></div></div></section>
