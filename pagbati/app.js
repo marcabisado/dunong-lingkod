@@ -594,7 +594,17 @@ async function modnetMask(sess,c){let s=512/Math.min(c.width,c.height);s=Math.mi
   const w=Math.max(32,Math.round(c.width*s/32)*32),h=Math.max(32,Math.round(c.height*s/32)*32);const t0=document.createElement('canvas');t0.width=w;t0.height=h;const tx=t0.getContext('2d');tx.drawImage(c,0,0,w,h);
   const px=tx.getImageData(0,0,w,h).data,n=w*h,f=new Float32Array(3*n);for(let i=0;i<n;i++){f[i]=px[i*4]/127.5-1;f[i+n]=px[i*4+1]/127.5-1;f[i+2*n]=px[i*4+2]/127.5-1}
   const out=await sess.run({[sess.inputNames[0]]:new ort.Tensor('float32',f,[1,3,h,w])});const a=out[sess.outputNames[0]].data;
-  const md=tx.createImageData(w,h);for(let i=0;i<n;i++){let v=(a[i]-.04)/.92;v=v<0?0:v>1?1:v;md.data[i*4+3]=Math.round(v*255)}tx.clearRect(0,0,w,h);tx.putImageData(md,0,0);return t0}
+  const al=new Uint8Array(n);for(let i=0;i<n;i++){let v=(a[i]-.04)/.92;v=v<0?0:v>1?1:v;al[i]=Math.round(v*255)}keepMain(al,w,h);
+  const md=tx.createImageData(w,h);for(let i=0;i<n;i++)md.data[i*4+3]=al[i];tx.clearRect(0,0,w,h);tx.putImageData(md,0,0);return t0}
+/* drop stray bits (a lamp, a far-off face) that are not joined to the main person */
+function keepMain(al,w,h){const n=w*h,T=140,lab=new Int32Array(n),st=new Int32Array(n),sz=[0];let k=0;
+  for(let i=0;i<n;i++){if(al[i]<T||lab[i])continue;k++;let t=0,c=0;st[t++]=i;lab[i]=k;while(t){const j=st[--t];c++;const x=j%w;
+    if(x>0&&!lab[j-1]&&al[j-1]>=T){lab[j-1]=k;st[t++]=j-1}if(x<w-1&&!lab[j+1]&&al[j+1]>=T){lab[j+1]=k;st[t++]=j+1}
+    if(j>=w&&!lab[j-w]&&al[j-w]>=T){lab[j-w]=k;st[t++]=j-w}if(j<n-w&&!lab[j+w]&&al[j+w]>=T){lab[j+w]=k;st[t++]=j+w}}sz.push(c)}
+  if(!k)return;const big=Math.max(...sz);const keep=new Uint8Array(n);for(let i=0;i<n;i++)if(lab[i]&&sz[lab[i]]>=big*.25)keep[i]=1;
+  /* let soft edges (hair) stay only near what is kept */
+  const r=Math.max(4,Math.round(Math.min(w,h)/40));let d=keep;for(let p=0;p<r;p++){const e=d.slice();for(let i=0;i<n;i++)if(!d[i]){const x=i%w;if((x>0&&d[i-1])||(x<w-1&&d[i+1])||(i>=w&&d[i-w])||(i<n-w&&d[i+w]))e[i]=1}d=e}
+  for(let i=0;i<n;i++)if(!d[i]||(al[i]>=T&&!keep[i]))al[i]=0}
 async function mpMask(c){const seg=await loadSeg();const res=seg.segment(c);const cms=res.confidenceMasks;const mk=cms[cms.length-1];const mw=mk.width,mh=mk.height;let d=mk.getAsFloat32Array();
   {const at=(u,v)=>d[Math.min(mh-1,Math.floor(v*mh))*mw+Math.min(mw-1,Math.floor(u*mw))];const ctr=(at(.5,.45)+at(.5,.6)+at(.45,.5)+at(.55,.5))/4,cor=(at(.03,.03)+at(.97,.03)+at(.03,.97)+at(.97,.97))/4;if(cor>ctr)d=d.map(v=>1-v)}
   const mc=document.createElement('canvas');mc.width=mw;mc.height=mh;const mx=mc.getContext('2d');const md=mx.createImageData(mw,mh);for(let i=0;i<mw*mh;i++){let a=(d[i]-.25)/.5;a=a<0?0:a>1?1:a;md.data[i*4+3]=Math.round(a*255)}mx.putImageData(md,0,0);if(res.close)res.close();return mc}
