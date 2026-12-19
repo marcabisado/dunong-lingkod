@@ -164,7 +164,7 @@ const T=(k,...a)=>{const v=(TX[LANG]||TX.en)[k];return typeof v==='function'?v(.
 
 /* ---------------- settings on this laptop ---------------- */
 const PKEY='presenter-prefs';
-const P=Object.assign({src:'',set:{},theme:{...A.DEF_THEME},lines:4,songInfo:true,logo:'',name:'',media:[],extras:[],notice:'',recent:[],ver:'kjv',vps:0,helpSeen:false,follow:false,cdMin:5,cdLabel:''},JSON.parse(localStorage.getItem(PKEY)||'{}'));
+const P=Object.assign({src:'',set:{},theme:{...A.DEF_THEME},lines:4,songInfo:true,logo:'',name:'',media:[],extras:[],notice:'',recent:[],ver:'bsb',vps:0,helpSeen:false,follow:false,cdMin:5,cdLabel:''},JSON.parse(localStorage.getItem(PKEY)||'{}'));
 P.theme={...A.DEF_THEME,...P.theme};if(!P.cuts||typeof P.cuts!=='object')P.cuts={};if(P.theme.fade===false&&!P.theme.transSet){P.theme.trans='cut'}delete P.theme.fade;if(P.vol==null)P.vol=1;
 const saveP=debounce(()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}},200);
 let TEAMS=[];try{TEAMS=JSON.parse(localStorage.getItem('presenter-teams')||'[]')}catch(e){}
@@ -579,7 +579,7 @@ John|Juan|3|john joh jhn jn juan
 Jude|Judas||jude jud jd judas
 Revelation|Pahayag||revelation revelations rev re rv pahayag apocalipsis`;
 const BOOKS=BK.split('\n').map(l=>{const [en,tl,n,al]=l.split('|');return {en,tl,n:+n||0,al:al.split(' ').map(a=>a.replace(/_/g,' '))}});
-const VERS={kjv:{name:'KJV',file:'kjv',tl:false},bsb:{name:'BSB',file:'bsb',tl:false},abtag:{name:'Ang Biblia 1905',file:'abtag1905',tl:true}};
+const VERS={bsb:{name:'BSB',long:'BSB · Berean Standard Bible',file:'bsb',tl:false},kjv:{name:'KJV',long:'KJV · King James Version',file:'kjv',tl:false},msb:{name:'MSB',long:'MSB · Majority Standard Bible',file:'msb',tl:false},web:{name:'WEB',long:'WEB · World English Bible',file:'web',tl:false},abtag:{name:'Ang Biblia 1905',file:'abtag1905',tl:true},asd:{name:'ASD',long:'ASD · Ang Salita ng Diyos',file:'asd',tl:true},ulb:{name:'ULB',long:'ULB · Tagalog Unlocked Literal Bible',file:'tglulb',tl:true}};
 const BIB={};
 function getBible(v){const f=VERS[v].file;return BIB[f]||(BIB[f]=fetch('/sermon-slides/bibles/'+f+'.json').then(r=>{if(!r.ok)throw new Error('http');return r.json()}).catch(e=>{delete BIB[f];throw e}))}
 function parseRef(s){
@@ -598,7 +598,8 @@ async function bibleItem(refText,ver){
   const bib=await getBible(ver);const book=bib[r.b];if(!book||!book[r.ch-1])throw new Error('ref');
   const vs=[];
   for(let c=r.ch;c<=r.ch2;c++){const chap=book[c-1];if(!chap)break;const a=c===r.ch?(r.v1||1):1,z=c===r.ch2?(r.v2||chap.length):chap.length;
-    for(let v=a;v<=Math.min(z,chap.length);v++)if(chap[v-1])vs.push({c,n:v,t:String(chap[v-1]).replace(/\s+/g,' ').trim()})}
+    /* "\u0001" = this Bible prints the verse together with the one before it */
+    for(let v=a;v<=Math.min(z,chap.length);v++){let k=v;if(chap[k-1]==='\u0001'){if(vs.length&&vs[vs.length-1].c===c)continue;while(k>1&&chap[k-1]==='\u0001')k--}if(chap[k-1]&&chap[k-1]!=='\u0001')vs.push({c,n:v,t:String(chap[k-1]).replace(/\s+/g,' ').trim()})}}
   if(!vs.length)throw new Error('ref');
   const tl=VERS[ver].tl,bn=bookName(r.b,tl);
   const refOf=a=>{const f=a[0],l=a[a.length-1];return bn+' '+f.c+':'+f.n+(l!==f?(l.c!==f.c?'–'+l.c+':'+l.n:'–'+l.n):'')+' ('+VERS[ver].name+')'};
@@ -863,7 +864,7 @@ function drawSongList(){
 }
 function drawBible(box){
   box.innerHTML=`<form id="bf" class="card"><label>${T('ref')}<input id="bref" placeholder="${esc(T('refPh'))}" autocomplete="off" value="${esc(P.lastRef||'')}"></label>
-    <div class="g2" style="margin-top:8px"><label>${T('version')}<select id="bver">${Object.entries(VERS).map(([k,v])=>`<option value="${k}"${k===P.ver?' selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+    <div class="g2" style="margin-top:8px"><label>${T('version')}<select id="bver">${Object.entries(VERS).map(([k,v])=>`<option value="${k}"${k===P.ver?' selected':''}>${esc(v.long||v.name)}</option>`).join('')}</select></label>
     <label>${T('versesPer')}<select id="bvps">${[0,1,2,3,4].map(n=>`<option value="${n}"${n===+P.vps?' selected':''}>${n||T('auto')}</option>`).join('')}</select></label></div>
     <div class="row" style="margin-top:10px"><button class="btn gold">${T('showVerses')}</button><span class="soft" id="bmsg"></span></div></form>
     ${P.recent.length?`<div class="sec-h">${T('recent')}</div><ul class="list" id="brec">${P.recent.map((r,i)=>`<li data-i="${i}"><span class="t"><b>${esc(r.title)}</b></span><button class="btn sm go" data-go="1">▶</button></li>`).join('')}</ul>`:''}`;

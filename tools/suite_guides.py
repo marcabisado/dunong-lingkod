@@ -288,7 +288,7 @@ NEW_EN=f'''
 <h3>📺 Awitan Presenter: lyrics on the church TV</h3>
 <ul>
 <li>Shows the lineup from Awitan on the TV, and takes in changes from the worship team within seconds, even on the slide that is on the TV.</li>
-<li>Bible verses (KJV, Berean Standard Bible, Ang Biblia 1905), announcements, countdown, scrolling notice, logo screen and black screen.</li>
+<li>Bible verses (BSB, KJV, MSB, WEB, Ang Biblia 1905, Ang Salita ng Diyos), announcements, countdown, scrolling notice, logo screen and black screen.</li>
 <li>Media tab: PDF slides from PowerPoint, Google Slides or Canva, photos and videos with sound, kept on the laptop and working offline.</li>
 <li>Stage screen for singers and band, with chords in the lineup’s key, the next part and messages from the media table.</li>
 <li>📱 Phones: the lineup link and a QR code, which can be shown on the TV. Phones follow the TV, songs and sermon slides alike.</li>
@@ -298,7 +298,7 @@ NEW_EN=f'''
 <h3>📖 Pangaral: sermon verse slides</h3>
 <ul>
 <li>Upload a sermon (Word, PDF, OpenDocument or text) and every Bible verse becomes a slide, in order. Bold main points get their own slides.</li>
-<li>KJV, Berean Standard Bible and Ang Biblia 1905 built in, or two versions on one slide. NKJV and other versions by typing the verses in italics in the sermon.</li>
+<li>BSB, KJV, MSB, WEB, Ang Biblia 1905 and Ang Salita ng Diyos built in, or two versions on one slide. NKJV and other versions by typing the verses in italics in the sermon.</li>
 <li>Teacher mode: big bold headers stay on top while the points and verses change below.</li>
 <li>Present on the TV, or download PowerPoint or PDF. Works offline.</li>
 <li>Send to Awitan Presenter: the slides join the worship team’s lineup and update when sent again. If the lineup already has slides made on another device, Pangaral asks whether to replace them.</li>
@@ -383,7 +383,7 @@ NEW_FIL=f'''
 <h3>📺 Awitan Presenter: lyrics sa TV ng church</h3>
 <ul>
 <li>Inilalabas sa TV ang lineup mula sa Awitan, at natatanggap ang changes ng worship team sa loob ng ilang segundo, kahit sa slide na nasa TV.</li>
-<li>Bible verses (KJV, Berean Standard Bible, Ang Biblia 1905), announcements, countdown, scrolling notice, logo screen at black screen.</li>
+<li>Bible verses (BSB, KJV, MSB, WEB, Ang Biblia 1905, Ang Salita ng Diyos), announcements, countdown, scrolling notice, logo screen at black screen.</li>
 <li>Media tab: PDF slides mula sa PowerPoint, Google Slides o Canva, photos at videos na may tunog, nakatago sa laptop at gumagana offline.</li>
 <li>Stage screen para sa singers at band, may chords sa key ng lineup, ang susunod na bahagi at messages mula sa media table.</li>
 <li>📱 Phones: ang lineup link at QR code, na puwedeng ilabas sa TV. Sumusunod sa TV ang phones, songs man o sermon slides.</li>
@@ -393,7 +393,7 @@ NEW_FIL=f'''
 <h3>📖 Pangaral: sermon verse slides</h3>
 <ul>
 <li>I-upload ang sermon (Word, PDF, OpenDocument o text) at magiging slide ang bawat Bible verse, ayon sa pagkakasunod. May sariling slide din ang naka-bold na main points.</li>
-<li>May KJV, Berean Standard Bible at Ang Biblia 1905, o dalawang version sa isang slide. Ang NKJV at ibang versions ay sa pag-type ng verses nang naka-italic sa sermon.</li>
+<li>May BSB, KJV, MSB, WEB, Ang Biblia 1905 at Ang Salita ng Diyos, o dalawang version sa isang slide. Ang NKJV at ibang versions ay sa pag-type ng verses nang naka-italic sa sermon.</li>
 <li>Teacher mode: nananatili sa itaas ang malalaking bold na headers habang nagpapalit sa ibaba ang points at verses.</li>
 <li>Ilabas sa TV, o i-download bilang PowerPoint o PDF. Gumagana offline.</li>
 <li>Ipadala sa Awitan Presenter: papasok ang slides sa lineup ng worship team at mag-a-update kapag ipinadala ulit. Kung may slides na ang lineup na ginawa sa ibang device, tatanungin ng Pangaral kung papalitan ito.</li>
@@ -542,7 +542,7 @@ WA=[
   ('English and Tagalog references (Juan 3:16, Mga Gawa 2:38)','English at Tagalog na references (Juan 3:16, Mga Gawa 2:38)','❌',('✅','typed one at a time','isa-isang tina-type'),('✅','found in the sermon','hinahanap sa sermon')),
   ('Slides for the bold main points','Slides para sa naka-bold na main points','❌','👁','✅'),
   ('Teacher mode','Teacher mode','❌','👁','✅'),
-  ('KJV, Berean Standard Bible, Ang Biblia 1905','KJV, Berean Standard Bible, Ang Biblia 1905','❌','✅','✅'),
+  ('BSB, KJV, MSB, WEB, Ang Biblia 1905, Ang Salita ng Diyos','BSB, KJV, MSB, WEB, Ang Biblia 1905, Ang Salita ng Diyos','❌','✅','✅'),
   ('Two versions on one slide','Dalawang version sa isang slide','❌','❌','✅'),
   ('NKJV or NIV (verses typed in the sermon)','NKJV o NIV (verses na naka-type sa sermon)','❌','👁','✅'),
   ('Download PowerPoint or PDF','I-download bilang PowerPoint o PDF','❌','❌','✅'),
@@ -973,7 +973,7 @@ DATA_EN=f"""
 <table class="tbl"><tr><th>What you do</th><th>Data used</th></tr>
 <tr><td>First open</td><td>about 2 MB, once: the letters for the slide styles and the PowerPoint and PDF makers</td></tr>
 <tr><td>Each open after that</td><td>about 1 KB</td></tr>
-<tr><td>A Bible version, the first time it is used</td><td>KJV or Berean Standard Bible about 1.2 MB, Ang Biblia 1905 about 1.3 MB, once each. “Save all 3 Bibles for offline” is about 4 MB in all.</td></tr>
+<tr><td>A Bible version, the first time it is used</td><td>About 1.2 to 1.4 MB for each version, once each. “Save all 7 Bibles for offline” is about 9 MB in all.</td></tr>
 <tr><td>Uploading the sermon, finding verses, making slides, PowerPoint and PDF downloads</td><td>none: it all happens on the device</td></tr>
 <tr><td>NKJV or other verses typed or pasted in italics</td><td>none</td></tr>
 <tr><td>Send to Awitan Presenter</td><td>about 5 KB for a 25-slide sermon</td></tr>
@@ -989,7 +989,7 @@ DATA_EN=f"""
 <h2 id="save">Ways to use even less</h2>
 <ul>
 <li><b>Open each app once on Wi-Fi</b> (at home or at church) before Sunday. That first open is the biggest download, and after it the app opens even without signal.</li>
-<li>In Pangaral, tap <b>Save all 3 Bibles for offline</b> on Wi-Fi.</li>
+<li>In Pangaral, tap <b>Save all 7 Bibles for offline</b> on Wi-Fi.</li>
 <li><b>Send the lineup link on Saturday</b>, so members open it on home Wi-Fi. On Sunday it opens from the saved copy and uses only a little data to follow the TV.</li>
 <li>Read the first screenshot of lyrics in Awitan on Wi-Fi, because the text reader downloads that first time.</li>
 <li>Members with very little data can read the words right in the group chat: the song leader pastes them with <b>Copy as text for Messenger</b> (lineup › ⋯).</li>
@@ -1045,7 +1045,7 @@ DATA_FIL=f"""
 <table class="tbl"><tr><th>Ginagawa mo</th><th>Data na nagagamit</th></tr>
 <tr><td>Unang bukas</td><td>mga 2 MB, isang beses: ang letters para sa itsura ng slides at ang gumagawa ng PowerPoint at PDF</td></tr>
 <tr><td>Bawat bukas pagkatapos noon</td><td>mga 1 KB</td></tr>
-<tr><td>Bible version, sa unang gamit nito</td><td>KJV o Berean Standard Bible mga 1.2 MB, Ang Biblia 1905 mga 1.3 MB, isang beses bawat isa. Mga 4 MB lahat ang “I-save ang 3 Bible para sa offline”.</td></tr>
+<tr><td>Bible version, sa unang gamit nito</td><td>Mga 1.2 hanggang 1.4 MB sa bawat version, isang beses bawat isa. Mga 9 MB lahat ang “I-save ang 7 Bible para sa offline”.</td></tr>
 <tr><td>Pag-upload ng sermon, paghanap ng verses, paggawa ng slides, pag-download ng PowerPoint at PDF</td><td>wala: sa device mismo ginagawa ang lahat</td></tr>
 <tr><td>NKJV o ibang verses na tinype o pinaste nang naka-italic</td><td>wala</td></tr>
 <tr><td>Ipadala sa Awitan Presenter</td><td>mga 5 KB para sa sermon na may 25 slides</td></tr>
@@ -1061,7 +1061,7 @@ DATA_FIL=f"""
 <h2 id="tipid">Paano pa makakatipid</h2>
 <ul>
 <li><b>Buksan nang isang beses ang bawat app sa Wi-Fi</b> (sa bahay o sa church) bago mag-Linggo. Ang unang bukas ang pinakamalaking download, at pagkatapos noon bumubukas na ang app kahit walang signal.</li>
-<li>Sa Pangaral, i-tap ang <b>I-save ang 3 Bible para sa offline</b> habang naka-Wi-Fi.</li>
+<li>Sa Pangaral, i-tap ang <b>I-save ang 7 Bible para sa offline</b> habang naka-Wi-Fi.</li>
 <li><b>Ipadala ang lineup link sa Sabado</b>, para mabuksan ito ng members sa Wi-Fi sa bahay. Sa Linggo, bubukas ito mula sa naka-save na kopya at kaunting data na lang ang gagamitin sa pagsunod sa TV.</li>
 <li>Basahin sa Wi-Fi ang unang screenshot ng lyrics sa Awitan, dahil sa unang beses nagda-download ang pambasa ng text.</li>
 <li>Puwedeng basahin ng members na kaunti lang ang data ang lyrics mismo sa group chat: ipe-paste ito ng song leader gamit ang <b>Kopyahin bilang text para sa Messenger</b> (lineup › ⋯).</li>
@@ -1209,13 +1209,13 @@ G_EN=[
  ('Does Pangaral use a lot of data?','Only the first time: about 2 MB for the app and about 1.2 MB for each Bible version you use. Reading the sermon, making the slides and downloading PowerPoint or PDF happen on the device and use none. Details: <a href="/guides/en/mobile-data/">How much mobile data the apps use</a>.'),
   ('How does Pangaral find the verses?','Upload the sermon (Word .docx, PDF, OpenDocument or text) or paste it. Pangaral reads references like “John 3:16”, “Juan 3:16-18” or “Rom. 8:28” and makes one slide per verse, in the order of the sermon. Check the list in step 2: untick a verse you won’t show, or fix a reference by typing over it.'),
   ('Can main points have their own slides?','Yes. Words in bold in your sermon each get a slide, in sermon order. In Teacher mode, big bold headers stay at the top while the points and verses under them change below.'),
-  ('Which Bible versions are built in?','The King James Version, the Berean Standard Bible and Ang Biblia 1905 (Tagalog). You can show two at once, for example English with Tagalog below it.'),
+  ('Which Bible versions are built in?','The Berean Standard Bible, the King James Version, the Majority Standard Bible and the World English Bible in English; Ang Biblia 1905, Ang Salita ng Diyos (modern Tagalog) and the Tagalog Unlocked Literal Bible in Tagalog. You can show two at once, for example English with Tagalog below it.'),
   ('How do we use the NKJV, NIV or another version?','Those versions are copyrighted, so they can’t be built into a free tool. Type or paste the verses in italics next to their references in your sermon, like “John 3:16 (NKJV) <i>For God so loved the world…</i>”. Those exact words go on the slides. For NKJV, the required copyright line is filled in for you on the last slide.'),
   ('Is my sermon uploaded anywhere?','No. The file is read inside your browser and stays on your device. Only when you tap “Send to Awitan Presenter” are the slides themselves sent to your team’s lineup.'),
  ]),
  ('Showing the slides','show',[
   ('How do I show the slides on the TV?','With a laptop connected to the TV, tap “TV screen”, drag the new window to the TV and make it full screen. Control the slides from the Pangaral page or with a clicker. You can also download PowerPoint or PDF.'),
-  ('Does it work without internet?','Yes, after it was opened once with internet on that device. Tap “Save all 3 Bibles for offline” so every version is ready.'),
+  ('Does it work without internet?','Yes, after it was opened once with internet on that device. Tap “Save all 7 Bibles for offline” so every version is ready.'),
   ('Can I install Pangaral on my phone or laptop?','Yes, from the browser, with no app store: Install as an app in step 4, or Add to Home Screen in Safari. Open it in Chrome or Safari, not inside Messenger. See <a href="/guides/en/install-apps/">How to install the apps</a>.'),
  ]),
  ('With Awitan and Awitan Presenter','together',[
@@ -1247,7 +1247,7 @@ G_FIL=[
  ]),
  ('Pagpapakita ng slides','show',[
   ('Paano ilalabas ang slides sa TV?','Sa laptop na nakakabit sa TV, i-tap ang “TV screen”, i-drag ang bagong window sa TV at gawing full screen. Kontrolin ang slides mula sa Pangaral page o gamit ang clicker. Puwede ring i-download bilang PowerPoint o PDF.'),
-  ('Gumagana ba kahit walang internet?','Oo, pagkatapos itong mabuksan nang isang beses nang may internet sa device na iyon. I-tap ang “I-save ang 3 Bible para sa offline” para handa ang bawat version.'),
+  ('Gumagana ba kahit walang internet?','Oo, pagkatapos itong mabuksan nang isang beses nang may internet sa device na iyon. I-tap ang “I-save ang 7 Bible para sa offline” para handa ang bawat version.'),
   ('Puwede bang i-install ang Pangaral sa phone o laptop ko?','Oo, mula sa browser, walang app store: I-install bilang app sa step 4, o Add to Home Screen sa Safari. Buksan ito sa Chrome o Safari, hindi sa loob ng Messenger. Tingnan ang <a href="/guides/install-apps/">Paano i-install ang apps</a>.'),
  ]),
  ('Kasama ang Awitan at Awitan Presenter','together',[

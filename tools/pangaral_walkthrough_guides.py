@@ -58,7 +58,7 @@ parts=[
  ]),
  ('slides', 'Make the slides look right', 'Ptr. Ramon', [
   ('first-lang', 'English, Tagalog, or both',
-   '<p>Under <b>3 Slides › Verses on the slides</b>, choose:</p><ul><li><b>English</b> (KJV or BSB)</li><li><b>English, with Tagalog below</b></li><li><b>Tagalog only</b> (Ang Biblia 1905)</li><li><b>Tagalog, with English below</b></li></ul>', 'Verses on the slides'),
+   '<p>Under <b>3 Slides › Verses on the slides</b>, choose:</p><ul><li><b>English</b> (BSB, KJV, MSB or WEB)</li><li><b>English, with Tagalog below</b></li><li><b>Tagalog only</b> (Ang Biblia 1905 or Ang Salita ng Diyos)</li><li><b>Tagalog, with English below</b></li></ul>', 'Verses on the slides'),
   ('first-title', 'The title slide',
    '<p>Keep <b>Add a title slide</b> ticked. The sermon title is filled in from your file. Type your name under <b>Preacher</b>, and the date if you like.</p>', 'Sermon title and preacher'),
   ('first-look', 'Choose the colors',
@@ -77,7 +77,7 @@ parts=[
 after=checklist(['Main points made bold in Word', 'Pangaral opened, Preacher chosen, sermon file picked', 'Verses checked in the list, one unticked or added if needed', 'English or Tagalog chosen', 'Title slide with your name', 'Colors chosen', 'PowerPoint or PDF downloaded, or sent to the lineup']),
 faq=[('Is my sermon uploaded to the internet?', 'No. Pangaral reads your file on your own laptop. Only when you send the slides to your team’s lineup are the slides shared with your team.'),
      ('Can I use the NKJV?', 'Yes, by typing or pasting the verse yourself. See the <a href="/guides/en/pangaral-walkthrough-own-version/">own Bible version walkthrough</a>.'),
-     ('Does it work without internet?', 'Yes, once the page has been opened with internet on this laptop. Click “Save all 3 Bibles for offline” to keep every Bible.')],
+     ('Does it work without internet?', 'Yes, once the page has been opened with internet on this laptop. Click “Save all 7 Bibles for offline” to keep every Bible.')],
 rel=[('/guides/en/sermon-verse-slides/', 'Sermon verse slides: how Pangaral works'), ('/guides/en/sermon-main-points-bold/', 'Main points from bold text'), ('/guides/en/sermon-slides-powerpoint/', 'Sermon slides as PowerPoint')]),
 dict(
 meta=dict(
@@ -113,7 +113,7 @@ parts=[
  ]),
  ('slides', 'Ayusin ang itsura ng slides', 'Ptr. Ramon', [
   ('first-lang', 'English, Tagalog, o pareho',
-   '<p>Sa <b>3 Slides › Verses sa slides</b>, piliin:</p><ul><li><b>English</b> (KJV o BSB)</li><li><b>English, may Tagalog sa ilalim</b></li><li><b>Tagalog lang</b> (Ang Biblia 1905)</li><li><b>Tagalog, may English sa ilalim</b></li></ul>', 'Verses sa slides'),
+   '<p>Sa <b>3 Slides › Verses sa slides</b>, piliin:</p><ul><li><b>English</b> (BSB, KJV, MSB o WEB)</li><li><b>English, may Tagalog sa ilalim</b></li><li><b>Tagalog lang</b> (Ang Biblia 1905 o Ang Salita ng Diyos)</li><li><b>Tagalog, may English sa ilalim</b></li></ul>', 'Verses sa slides'),
   ('first-title', 'Ang title slide',
    '<p>Hayaang naka-tsek ang <b>Magdagdag ng title slide</b>. Nakuha na mula sa file mo ang pamagat ng sermon. I-type ang pangalan mo sa <b>Mangangaral</b>, at ang petsa kung gusto mo.</p>', 'Pamagat ng sermon at mangangaral'),
   ('first-look', 'Pumili ng kulay',
@@ -132,7 +132,7 @@ parts=[
 after=checklist(['Naka-bold ang main points sa Word', 'Nabuksan ang Pangaral, napili ang Preacher at ang sermon file', 'Natingnan ang verses sa listahan, may inalis o idinagdag kung kailangan', 'Napili ang English o Tagalog', 'Title slide na may pangalan mo', 'Napili ang kulay', 'Na-download ang PowerPoint o PDF, o naipadala sa lineup']),
 faq=[('Naa-upload ba sa internet ang sermon ko?', 'Hindi. Sa laptop mo mismo binabasa ng Pangaral ang file mo. Kapag ipinadala mo lang ang slides sa lineup ng team, saka ito naibabahagi sa team mo.'),
      ('Puwede ko bang gamitin ang NKJV?', 'Oo, kung ikaw ang magta-type o magpe-paste ng verse. Tingnan ang <a href="/guides/pangaral-walkthrough-own-version/">walkthrough para sa sariling Bible version</a>.'),
-     ('Gumagana ba ito kahit walang internet?', 'Oo, kapag nabuksan na ang page nang may internet sa laptop na ito. I-click ang “I-save ang 3 Bible para sa offline” para maitago ang lahat ng Bible.')],
+     ('Gumagana ba ito kahit walang internet?', 'Oo, kapag nabuksan na ang page nang may internet sa laptop na ito. I-click ang “I-save ang 7 Bible para sa offline” para maitago ang lahat ng Bible.')],
 rel=[('/guides/sermon-verse-slides/', 'Sermon verse slides: paano gumagana ang Pangaral'), ('/guides/sermon-main-points-bold/', 'Main points mula sa naka-bold na text'), ('/guides/sermon-slides-powerpoint/', 'Sermon slides bilang PowerPoint')]))
 
 # =====================================================================
@@ -361,11 +361,11 @@ rel=[('/guides/lecture-bible-class-slides/', 'Lecture at Bible class slides'), (
 guide('pangaral-walkthrough-own-version', '✍️', 'own-italic', dict(
 meta=dict(
  title='Pangaral Walkthrough: Use the NKJV or Another Bible Version on Your Slides · Step by Step',
- desc='Pangaral has the KJV, BSB and Ang Biblia 1905 built in. For the NKJV, NIV, MBB or any other version, type the verse in italics in your sermon, or paste it in Pangaral, and add the version name and copyright line.',
+ desc='Pangaral has the BSB, KJV, MSB, WEB, Ang Biblia 1905 and Ang Salita ng Diyos built in. For the NKJV, NIV, MBB or any other version, type the verse in italics in your sermon, or paste it in Pangaral, and add the version name and copyright line.',
  h1='Walkthrough: use the NKJV or another Bible version on your slides',
  lead='Preach from your favorite version. You type or paste the verse once; Pangaral puts it on the slide.',
  intro=f'''<p class="story">Ptr. Ramon preaches from a version that is not built into Pangaral. He writes the verse words in italics right after the reference in his sermon. (This example uses the American Standard Version; it works the same for the NKJV.)</p>
-{who([('Who this is for','Pastors who preach from the NKJV, NIV, MBB or any other version'),('Built in','KJV, Berean Standard Bible and Ang Biblia 1905 (public domain)'),('Other versions','You type or paste the words; Pangaral adds the version name and copyright line on a last slide'),('Before this','<a href="/guides/en/pangaral-walkthrough-first-slides/">Your first sermon slides</a>')])}'''),
+{who([('Who this is for','Pastors who preach from the NKJV, NIV, MBB or any other version'),('Built in','BSB, KJV, MSB, WEB, Ang Biblia 1905 (public domain) and Ang Salita ng Diyos (open license)'),('Other versions','You type or paste the words; Pangaral adds the version name and copyright line on a last slide'),('Before this','<a href="/guides/en/pangaral-walkthrough-first-slides/">Your first sermon slides</a>')])}'''),
 parts=[
  ('italic', 'In your sermon file', 'Ptr. Ramon', [
   (None, 'Write the verse in italics after the reference',
@@ -391,11 +391,11 @@ rel=[('/guides/en/nkjv-verse-slides/', 'NKJV verse slides'), ('/guides/en/two-bi
 dict(
 meta=dict(
  title='Pangaral Walkthrough: Gamitin ang NKJV o Ibang Bible Version sa Slides Mo · Hakbang-hakbang',
- desc='May KJV, BSB at Ang Biblia 1905 na ang Pangaral. Para sa NKJV, NIV, MBB o kahit anong version, i-type ang verse nang naka-italic sa sermon mo, o i-paste sa Pangaral, at ilagay ang pangalan ng version at copyright line.',
+ desc='May BSB, KJV, MSB, WEB, Ang Biblia 1905 at Ang Salita ng Diyos na ang Pangaral. Para sa NKJV, NIV, MBB o kahit anong version, i-type ang verse nang naka-italic sa sermon mo, o i-paste sa Pangaral, at ilagay ang pangalan ng version at copyright line.',
  h1='Walkthrough: gamitin ang NKJV o ibang Bible version sa slides mo',
  lead='Mangaral mula sa paborito mong version. Isang beses mo lang ita-type o ipe-paste ang verse; ilalagay ito ng Pangaral sa slide.',
  intro=f'''<p class="story">Nangangaral si Ptr. Ramon mula sa version na wala sa Pangaral. Isinusulat niya ang mga salita ng verse nang naka-italic, kasunod mismo ng reference sa sermon niya. (American Standard Version ang halimbawa rito; pareho rin sa NKJV.)</p>
-{who([('Para kanino ito','Sa mga pastor na nangangaral mula sa NKJV, NIV, MBB o ibang version'),('Kasama na','KJV, Berean Standard Bible at Ang Biblia 1905 (public domain)'),('Ibang version','Ikaw ang magta-type o magpe-paste ng salita; ilalagay ng Pangaral ang pangalan ng version at copyright line sa huling slide'),('Bago ito','<a href="/guides/pangaral-walkthrough-first-slides/">Ang unang sermon slides mo</a>')])}'''),
+{who([('Para kanino ito','Sa mga pastor na nangangaral mula sa NKJV, NIV, MBB o ibang version'),('Kasama na','BSB, KJV, MSB, WEB, Ang Biblia 1905 (public domain) at Ang Salita ng Diyos (open license)'),('Ibang version','Ikaw ang magta-type o magpe-paste ng salita; ilalagay ng Pangaral ang pangalan ng version at copyright line sa huling slide'),('Bago ito','<a href="/guides/pangaral-walkthrough-first-slides/">Ang unang sermon slides mo</a>')])}'''),
 parts=[
  ('italic', 'Sa sermon file mo', 'Ptr. Ramon', [
   (None, 'Isulat ang verse nang naka-italic kasunod ng reference',

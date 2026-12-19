@@ -291,7 +291,7 @@ parts=[
  ]),
  ('word', 'Bible verses and the sermon', 'Bro. Ben', [
   ('sun-bible', 'Show a Bible verse',
-   f'<ol><li>Click the {U("Bible")} tab on the left.</li><li>Type the verse, for example <b>John 3:16-17</b> (Tagalog book names also work, like Juan or Awit).</li><li>Choose the version (KJV, BSB or Ang Biblia 1905).</li><li>Click {U("Show verses")}. The slides appear in the middle.</li></ol>', 'Bible tab: type the verse, then Show verses'),
+   f'<ol><li>Click the {U("Bible")} tab on the left.</li><li>Type the verse, for example <b>John 3:16-17</b> (Tagalog book names also work, like Juan or Awit).</li><li>Choose the version (BSB, KJV, MSB, WEB, Ang Biblia 1905 or Ang Salita ng Diyos).</li><li>Click {U("Show verses")}. The slides appear in the middle.</li></ol>', 'Bible tab: type the verse, then Show verses'),
   ('sun-bible-tv', 'Click the verse slide to show it',
    '<p>Click the first verse slide in the middle. The verse goes on the TV, with its reference.</p>'),
   ('sun-sermon', 'The pastor’s sermon slides',
@@ -353,7 +353,7 @@ parts=[
  ]),
  ('salita', 'Bible verses at ang sermon', 'Bro. Ben', [
   ('sun-bible', 'Magpakita ng Bible verse',
-   f'<ol><li>I-click ang {U("Bible")} tab sa kaliwa.</li><li>I-type ang verse, halimbawa <b>Juan 3:16-17</b> (gumagana rin ang English na pangalan ng libro, gaya ng John o Psalm).</li><li>Piliin ang version (KJV, BSB o Ang Biblia 1905).</li><li>I-click ang {U("Ipakita ang verses")}. Lalabas ang slides sa gitna.</li></ol>', 'Bible tab: i-type ang verse, tapos Ipakita ang verses'),
+   f'<ol><li>I-click ang {U("Bible")} tab sa kaliwa.</li><li>I-type ang verse, halimbawa <b>Juan 3:16-17</b> (gumagana rin ang English na pangalan ng libro, gaya ng John o Psalm).</li><li>Piliin ang version (BSB, KJV, MSB, WEB, Ang Biblia 1905 o Ang Salita ng Diyos).</li><li>I-click ang {U("Ipakita ang verses")}. Lalabas ang slides sa gitna.</li></ol>', 'Bible tab: i-type ang verse, tapos Ipakita ang verses'),
   ('sun-bible-tv', 'I-click ang verse slide para ipakita',
    '<p>I-click ang unang verse slide sa gitna. Lalabas sa TV ang verse, kasama ang reference nito.</p>'),
   ('sun-sermon', 'Ang sermon slides ng pastor',

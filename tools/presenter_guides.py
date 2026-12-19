@@ -284,7 +284,7 @@ page('awitan-presenter',
 <div class="feat">
 <div><span class="i">🎸</span><b>Stage screen</b><p>Para sa singers at band: chords sa key ng lineup, ang susunod na bahagi, orasan, at message mula sa media gaya ng “Ulitin ang chorus”.</p></div>
 <div><span class="i">📱</span><b>Lyrics sa phones</b><p>I-click ang 📱 Phones para sa lineup link at QR code. Puwede ring ilabas ang QR code sa TV para i-scan ng congregation. Makikita sa phone nila kung aling bahagi ang nasa TV.</p></div>
-<div><span class="i">📖</span><b>Bible verses</b><p>I-type ang Juan 3:16 o John 3:16-18. May KJV, Berean Standard Bible at Ang Biblia 1905.</p></div>
+<div><span class="i">📖</span><b>Bible verses</b><p>I-type ang Juan 3:16 o John 3:16-18. May BSB, KJV, MSB, WEB, Ang Biblia 1905 at Ang Salita ng Diyos.</p></div>
 <div><span class="i">🗒</span><b>Sermon slides</b><p>Nasa lineup kasama ng songs ang slides mula sa Pangaral, at lumalabas ito kung paano ito ginawa ng pastor.</p></div>
 <div><span class="i">⏱</span><b>Countdown at notices</b><p>Countdown bago ang service, announcement slides, pictures, at text na tumatakbo sa ibaba ng screen.</p></div>
 <div><span class="i">🎥</span><b>Lyrics sa livestream</b><p>Words sa ibaba ng camera sa OBS o vMix, kasabay ng TV, may sariling itsura. <a href="/guides/obs-lyrics-overlay/">Paano</a>.</p></div>
@@ -363,7 +363,7 @@ page('awitan-presenter',
 <div class="feat">
 <div><span class="i">🎸</span><b>Stage screen</b><p>For singers and band: chords in the lineup's key, the next part, a clock and messages from the media table like “Repeat chorus”.</p></div>
 <div><span class="i">📱</span><b>Lyrics on phones</b><p>Click 📱 Phones for the lineup link and a QR code. You can also put the QR code on the TV for the congregation to scan. Their phones show which part is on the TV.</p></div>
-<div><span class="i">📖</span><b>Bible verses</b><p>Type John 3:16 or Juan 3:16-18. KJV, Berean Standard Bible and Ang Biblia 1905 are built in.</p></div>
+<div><span class="i">📖</span><b>Bible verses</b><p>Type John 3:16 or Juan 3:16-18. BSB, KJV, MSB, WEB, Ang Biblia 1905 and Ang Salita ng Diyos are built in.</p></div>
 <div><span class="i">🗒</span><b>Sermon slides</b><p>Slides from Pangaral sit in the lineup with the songs and show exactly as the pastor made them.</p></div>
 <div><span class="i">⏱</span><b>Countdown and notices</b><p>A countdown before the service, announcement slides, pictures, and text that scrolls along the bottom of the screen.</p></div>
 <div><span class="i">🎥</span><b>Lyrics on the livestream</b><p>Words low on the camera picture in OBS or vMix, in step with the TV, with their own look. <a href="/guides/en/obs-lyrics-overlay/">How</a>.</p></div>
@@ -387,7 +387,7 @@ ROWS_FIL=[('Presyo','Libre','Libre (open source)','Libre (open source)','May bay
  ('Pagbabago mula sa phone ng song leader','✓ Lumalabas sa loob ng ilang segundo','Sa remote, kung nasa iisang network','Sa remote, kung nasa iisang network','Sa remote app at ibang tools'),
  ('Lyrics sa phones ng congregation','✓ Lineup link at QR code sa TV, sumusunod kahit saan may internet','✓ Mobile Lyrics, sa iisang network','Sa stage view sa browser, sa iisang network','Sa dagdag na tools'),
  ('Stage screen na may chords','✓','✓ Stage View','✓ Stage at Chord view','✓'),
- ('Bible','KJV, BSB, Ang Biblia 1905','Maraming version (puwedeng mag-import)','Maraming version (puwedeng mag-download o mag-import)','Maraming version (may bayad ang iba)'),
+ ('Bible','BSB, KJV, MSB, WEB, Ang Biblia 1905, Ang Salita ng Diyos','Maraming version (puwedeng mag-import)','Maraming version (puwedeng mag-download o mag-import)','Maraming version (may bayad ang iba)'),
  ('PowerPoint','I-save bilang PDF, saka idagdag (bawat page ay slide)','✓ (kailangan ng PowerPoint o LibreOffice)','✓ (kailangan ng PowerPoint o LibreOffice)','✓'),
  ('Video na may tunog','✓','✓','✓','✓'),
  ('Remote control mula sa phone','Wala pa','✓ Mobile Remote','✓ Web remote at apps','✓'),
@@ -398,7 +398,7 @@ ROWS_EN=[('Price','Free','Free (open source)','Free (open source)','Paid; subscr
  ('Changes from the song leader\'s phone','✓ Show up within seconds','Through the remote, on the same network','Through the remote, on the same network','Through the remote app and other tools'),
  ('Lyrics on the congregation\'s phones','✓ Lineup link and QR code on the TV, follows anywhere with internet','✓ Mobile Lyrics, on the same network','Through the browser stage view, on the same network','With extra tools'),
  ('Stage screen with chords','✓','✓ Stage View','✓ Stage and Chord views','✓'),
- ('Bible','KJV, BSB, Ang Biblia 1905','Many versions (can import)','Many versions (download or import)','Many versions (some paid)'),
+ ('Bible','BSB, KJV, MSB, WEB, Ang Biblia 1905, Ang Salita ng Diyos','Many versions (can import)','Many versions (download or import)','Many versions (some paid)'),
  ('PowerPoint','Save as PDF, then add it (each page is a slide)','✓ (needs PowerPoint or LibreOffice)','✓ (needs PowerPoint or LibreOffice)','✓'),
  ('Video with sound','✓','✓','✓','✓'),
  ('Remote control from a phone','Not yet','✓ Mobile Remote','✓ Web remote and apps','✓'),

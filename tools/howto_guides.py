@@ -491,7 +491,7 @@ guide('presenter', 'show-bible-verse-on-tv', 'show-bible-verse-on-tv', dict(
  cap='The Bible tab: “Juan 3:16-17” found and shown on the TV.',
  steps=[f'In Awitan Presenter, open the {U("Bible")} tab.',
         f'Type the reference in {U("Bible verses")}, in English or Tagalog: John 3:16-17, Juan 3:16, Awit 23.',
-        f'Choose the {U("Version")} (KJV, Berean Standard Bible or Ang Biblia 1905) and {U("Verses per slide")}.',
+        f'Choose the {U("Version")} (BSB, KJV, MSB, WEB, Ang Biblia 1905 or Ang Salita ng Diyos) and {U("Verses per slide")}.',
         f'Click {U("Show verses")}, click the first slide, then {U("▶ Show on TV")}. {U("Next ▶")} goes to the next verses.'],
  after='''<ul><li>The first time a version is used, it downloads once (about 1.2 MB). After that it works without internet.</li>
 <li>The verses you showed are kept under Recent, so you can show them again with one click.</li>
@@ -501,13 +501,13 @@ guide('presenter', 'show-bible-verse-on-tv', 'show-bible-verse-on-tv', dict(
  rel=[('/guides/en/sermon-verse-slides/','How to make Bible verse slides for the Sunday service'),('/guides/en/church-tv-lyrics/','How to put lyrics on the church TV')]),
 dict(
  title='Paano Ipakita ang Bible Verse sa TV ng Church (English o Tagalog) · Awitan Presenter',
- desc='I-type ang reference gaya ng John 3:16 o Juan 3:16 at ipakita sa TV ng church ang verses sa KJV, Berean Standard Bible o Ang Biblia 1905.',
+ desc='I-type ang reference gaya ng John 3:16 o Juan 3:16 at ipakita sa TV ng church ang verses sa BSB, KJV, MSB, WEB, Ang Biblia 1905 o Ang Salita ng Diyos.',
  h1='Paano ipakita ang Bible verse sa TV ng church',
  lead='I-type ang reference sa English o Tagalog, at handa na ang verses para sa TV.',
  cap='Ang Bible tab: nahanap at ipinakita sa TV ang “Juan 3:16-17”.',
  steps=[f'Sa Awitan Presenter, buksan ang {U("Bible")} tab.',
         f'I-type ang reference sa {U("Bible verses")}, sa English o Tagalog: John 3:16-17, Juan 3:16, Awit 23.',
-        f'Piliin ang {U("Version")} (KJV, Berean Standard Bible o Ang Biblia 1905) at ang {U("Verses bawat slide")}.',
+        f'Piliin ang {U("Version")} (BSB, KJV, MSB, WEB, Ang Biblia 1905 o Ang Salita ng Diyos) at ang {U("Verses bawat slide")}.',
         f'I-click ang {U("Ipakita ang verses")}, i-click ang unang slide, tapos {U("▶ Ilabas sa TV")}. Pupunta ang {U("Susunod ▶")} sa susunod na verses.'],
  after='''<ul><li>Sa unang gamit ng isang version, isang beses itong nagda-download (mga 1.2 MB). Pagkatapos noon, gumagana na ito kahit walang internet.</li>
 <li>Nakatabi sa Recent ang verses na ipinakita mo, para maipakita ulit sa isang click.</li>
@@ -631,7 +631,7 @@ guide('pangaral', 'nkjv-verse-slides', 'nkjv-verse-slides', dict(
         f'Click {U("Find the verses")}. The verse shows as “Italic text from your sermon (NKJV)” and its slide uses your words.',
         'Under “Your own Bible version (NKJV and others)”, check the version name and copyright line. For NKJV it is filled in for you, and it shows on the last slide.'],
  after='''<ul><li><b>Forgot a verse?</b> In the verse list, tap “Use my own text (NKJV and other versions)” under a verse and paste it there.</li>
-<li>Verses without italics come from the built-in version you choose (KJV, Berean Standard Bible or Ang Biblia 1905).</li>
+<li>Verses without italics come from the built-in version you choose (BSB, KJV, MSB, WEB, Ang Biblia 1905 or Ang Salita ng Diyos).</li>
 <li>The italic words show on the slide in regular letters.</li></ul>''',
  faq=[('Why aren’t NKJV and NIV built in?','They are copyrighted, so a free app cannot include their whole text. Pangaral only uses the verses you put in your sermon. The NKJV publisher lets churches quote a limited number of verses without written permission when its copyright line is shown, and Pangaral fills that line in for you. See <a href="/sermon-slides/copyright/">Bible versions and copyright lines</a>.'),
       ('Does it work with a pasted sermon from Google Docs?','Yes. Copy from Google Docs or Word and paste it: the italics come along. Or download it from Google Docs as Word (.docx) and upload that.')],
@@ -648,7 +648,7 @@ dict(
         f'I-click ang {U("Hanapin ang verses")}. Lalabas ang verse bilang text na naka-italic mula sa sermon (NKJV), at ang salita mo ang gagamitin ng slide nito.',
         'Sa “Sarili mong Bible version (NKJV at iba pa)”, suriin ang pangalan ng version at ang copyright line. Para sa NKJV, nakalagay na ito, at lalabas sa huling slide.'],
  after='''<ul><li><b>May nakalimutang verse?</b> Sa listahan ng verses, i-tap ang “Gamitin ang sarili kong text” sa ilalim ng verse at i-paste ito roon.</li>
-<li>Ang verses na walang italic ay kukunin sa built-in version na pipiliin mo (KJV, Berean Standard Bible o Ang Biblia 1905).</li>
+<li>Ang verses na walang italic ay kukunin sa built-in version na pipiliin mo (BSB, KJV, MSB, WEB, Ang Biblia 1905 o Ang Salita ng Diyos).</li>
 <li>Lumalabas sa slide ang naka-italic na salita sa regular na letters.</li></ul>''',
  faq=[('Bakit hindi built-in ang NKJV at NIV?','May copyright ang mga ito, kaya hindi maisasama ng libreng app ang buong text. Ang verses lang na inilagay mo sa sermon ang ginagamit ng Pangaral. Pinapayagan ng publisher ng NKJV ang churches na mag-quote ng limitadong bilang ng verses nang walang nakasulat na pahintulot basta ipinapakita ang copyright line nito, at si Pangaral na ang naglalagay ng line na iyon. Tingnan ang <a href="/sermon-slides/copyright/">Bible versions at copyright lines</a>.'),
       ('Gumagana ba sa sermon na pinaste mula sa Google Docs?','Oo. Kopyahin mula sa Google Docs o Word at i-paste: kasama ang italics. O i-download ito mula sa Google Docs bilang Word (.docx) at i-upload iyon.')],
@@ -942,7 +942,7 @@ dict(
         f'Sa step 3, {U("Verses sa slides")}, piliin ang {U("English, may Tagalog sa ilalim")}.',
         f'Sa {U("English version")}, piliin ang KJV o ang Berean Standard Bible. May NKJV o NIV na naka-italic sa sermon mo? Piliin na lang ang {U("Ang English verses sa sermon ko, may Tagalog sa ilalim")}.',
         'Nasa bawat verse slide na ang English, at mas maliit ang Tagalog sa ilalim. Ipakita o i-download ito.'],
- after='''<ul><li>Kasama na: KJV, Berean Standard Bible (modernong English) at Ang Biblia 1905 (Tagalog). Puwedeng nasa ilalim ng English ang Ang Biblia, o nasa ilalim ng Ang Biblia ang English (piliin ang “Tagalog, may English sa ilalim”).</li>
+ after='''<ul><li>Kasama na: Berean Standard Bible (modernong English), KJV, MSB, WEB, at sa Tagalog ang Ang Biblia 1905 at Ang Salita ng Diyos. Puwedeng nasa ilalim ng English ang Ang Biblia, o nasa ilalim ng Ang Biblia ang English (piliin ang “Tagalog, may English sa ilalim”).</li>
 <li>Lumiliit ang letters ng mahahabang verse kapag dalawa ang version. Tingnan ang preview.</li>
 <li>Para bumalik sa isang version, itakda sa None ang pangalawang version.</li></ul>''',
  faq=[('Puwede bang nasa itaas ang Tagalog?','Oo. Piliin ang Ang Biblia 1905 bilang Bible version at ang English version bilang pangalawa.'),
@@ -1664,34 +1664,34 @@ dict(
 
 guide('pangaral', 'save-bibles-offline', 'save-bibles-offline', dict(
  title='How to Use Pangaral Offline and Save the Bibles (No Internet) · How-To',
- desc='Make sermon slides with no internet: open Pangaral once online, then save all 3 Bibles (KJV, BSB, Ang Biblia 1905) for offline, about 4 MB.',
+ desc='Make sermon slides with no internet: open Pangaral once online, then save all 7 Bibles (BSB, KJV, MSB, WEB, Ang Biblia 1905, Ang Salita ng Diyos) for offline, about 9 MB.',
  h1='How to use Pangaral offline and save the Bibles',
  lead='No signal in the chapel or the province? Save the Bibles once, and Pangaral works with no internet.',
- cap='Use it without internet: Save all 3 Bibles for offline.',
+ cap='Use it without internet: Save all 7 Bibles for offline.',
  steps=['Open Pangaral once with internet. From then on it opens on this device even offline.',
         f'Scroll to {U("Use it without internet")} (step 4).',
-        f'Tap {U("Save all 3 Bibles for offline (about 4 MB)")}.',
-        'When it is done, it says “Ready offline: the app, King James Version, Berean Standard Bible, Ang Biblia 1905”. You can now make slides, present and download with no internet.'],
+        f'Tap {U("Save all 7 Bibles for offline (about 9 MB)")}.',
+        'When it is done, it says “Ready offline” with the name of each Bible. You can now make slides, present and download with no internet.'],
  after='''<ul><li>Do this on Wi-Fi, once per phone or laptop.</li>
 <li>Install Pangaral as an app (the button is in the same box) to open it from the home screen like any app.</li>
 <li>Sending slides to Awitan Presenter needs internet, unless Presenter is on the same laptop.</li></ul>''',
- faq=[('How much space does it take?','About 4 MB for the three Bibles.'),
+ faq=[('How much space does it take?','About 9 MB for the seven Bibles.'),
       ('Do I need to save them again after an update?','No. They stay saved. Pangaral gets its own updates the next time it is opened online.')],
  rel=[('/guides/en/mobile-data/','How much mobile data do the apps use?'),('/guides/en/sermon-verse-slides/','Pangaral: verse slides from your sermon')]),
 dict(
  title='Paano Gamitin ang Pangaral nang Offline at I-save ang Bibles (Walang Internet) · How-To',
- desc='Gumawa ng sermon slides kahit walang internet: buksan nang minsan ang Pangaral nang online, tapos i-save ang 3 Bible (KJV, BSB, Ang Biblia 1905) para sa offline, mga 4 MB.',
+ desc='Gumawa ng sermon slides kahit walang internet: buksan nang minsan ang Pangaral nang online, tapos i-save ang 7 Bible (BSB, KJV, MSB, WEB, Ang Biblia 1905, Ang Salita ng Diyos) para sa offline, mga 9 MB.',
  h1='Paano gamitin ang Pangaral nang offline at i-save ang Bibles',
  lead='Walang signal sa kapilya o sa probinsya? I-save nang minsan ang Bibles, at gagana ang Pangaral kahit walang internet.',
- cap='Gamitin kahit walang internet: I-save ang 3 Bible para sa offline.',
+ cap='Gamitin kahit walang internet: I-save ang 7 Bible para sa offline.',
  steps=['Buksan nang minsan ang Pangaral nang may internet. Mula noon, bubukas na ito sa device na ito kahit offline.',
         f'Mag-scroll sa {U("Gamitin kahit walang internet")} (step 4).',
-        f'I-tap ang {U("I-save ang 3 Bible para sa offline (mga 4 MB)")}.',
-        'Pagkatapos, sasabihin nito ang “Handa offline: ang app, King James Version, Berean Standard Bible, Ang Biblia 1905”. Puwede ka nang gumawa ng slides, magpakita at mag-download kahit walang internet.'],
+        f'I-tap ang {U("I-save ang 7 Bible para sa offline (mga 9 MB)")}.',
+        'Pagkatapos, sasabihin nito ang “Handa offline” kasama ang pangalan ng bawat Bible. Puwede ka nang gumawa ng slides, magpakita at mag-download kahit walang internet.'],
  after='''<ul><li>Gawin ito sa Wi-Fi, minsan bawat phone o laptop.</li>
 <li>I-install ang Pangaral bilang app (nasa parehong box ang button) para mabuksan ito mula sa home screen gaya ng ibang app.</li>
 <li>Kailangan ng internet para ipadala ang slides sa Awitan Presenter, maliban kung nasa parehong laptop ang Presenter.</li></ul>''',
- faq=[('Gaano kalaking space ang kailangan?','Mga 4 MB para sa tatlong Bible.'),
+ faq=[('Gaano kalaking space ang kailangan?','Mga 9 MB para sa pitong Bible.'),
       ('Kailangan ko bang i-save ulit pagkatapos ng update?','Hindi. Nananatili silang naka-save. Kusang nag-a-update ang Pangaral sa susunod na buksan ito nang online.')],
  rel=[('/guides/mobile-data/','Gaano karaming mobile data ang nagagamit ng apps?'),('/guides/sermon-verse-slides/','Pangaral: verse slides mula sa sermon mo')]))
 
