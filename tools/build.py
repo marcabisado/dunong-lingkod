@@ -746,6 +746,18 @@ for page in sorted(__import__('glob').glob('**/index.html', recursive=True)):
     nh = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + keep + '<!--/lan-->', hp, flags=_re.S)
     if nh != hp: open(page, 'w', encoding='utf-8').write(nh)
 
+# Awitan video guides (YouTube playlist "Awitan: Kumpletong Gabay"): a link near the top of every Awitan guide
+AWVID = 'https://www.youtube.com/playlist?list=PLByGIeCgDjRY'
+for page in sorted(__import__('glob').glob('guides/**/index.html', recursive=True)):
+    if not any(k in page for k in ('awitan', 'lyrics-and-chords-app', 'how-to-transpose-chords', 'worship-without-tv')) or 'presenter' in page: continue
+    hp = open(page, encoding='utf-8').read()
+    if '<!--awvid-->' in hp or '</h1>' not in hp: continue
+    en = '/en/' in page
+    box = ('<!--awvid--><p class="vidlink" style="margin:6px 0 14px;font-weight:600">▶ <a href="' + AWVID + '" target="_blank" rel="noopener">'
+           + ('Watch the video guides: Awitan: Kumpletong Gabay (15 short videos, in Taglish)' if en else 'Panoorin ang video guides: Awitan: Kumpletong Gabay (15 maiikling video)') + '</a></p>')
+    i = hp.index('</h1>') + 5
+    open(page, 'w', encoding='utf-8').write(hp[:i] + box + hp[i:])
+
 # share images: Awitan pages use the Awitan card, Presenter pages the Presenter card (not the Certificate Maker's)
 OGMAP = [(('presenter', 'church-tv-lyrics', 'quelea-openlp-alternative', 'obs-lyrics-overlay'), '/presenter/og.png'),
          (('awitan', 'songs/', 'lyrics-and-chords-app', 'how-to-transpose-chords', 'worship-without-tv'), '/songs/og.png')]
