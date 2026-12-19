@@ -1,0 +1,26 @@
+{
+ "packs": [
+  {
+   "id": "classic-hymns",
+   "title": "Classic Hymns",
+   "title_tl": "Classic Hymns",
+   "desc": "Well-loved public domain hymns with chords: Amazing Grace, It Is Well, Blessed Assurance and more.",
+   "desc_tl": "Minamahal na public domain hymns na may chords: Amazing Grace, It Is Well, Blessed Assurance at iba pa.",
+   "lang": "English",
+   "count": 65,
+   "updated": 1796688000000,
+   "added": 1797641506883
+  },
+  {
+   "id": "christmas-carols",
+   "title": "Christmas Carols",
+   "title_tl": "Christmas Carols",
+   "desc": "Public domain carols for the Christmas season, with chords: Joy to the World, Silent Night, The First Noel and more.",
+   "desc_tl": "Public domain carols para sa Pasko, may chords: Joy to the World, Silent Night, The First Noel at iba pa.",
+   "lang": "English",
+   "count": 13,
+   "updated": 1797641506883,
+   "added": 1797641506883
+  }
+ ]
+}
