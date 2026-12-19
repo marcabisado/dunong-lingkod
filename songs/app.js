@@ -28,7 +28,7 @@ songs:'Songs',sets:'Lineups',imp:'From files',team:'Our team',search:'Search son
  impT:'Add songs from files',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) from SongBook Pro, OnSong or other apps, text files, or a backup from this app. The lyrics and chords are read for you and placed in the editor so you can check them.',
  choose:'Choose files',drop:'or drop files here',pasteT:'Paste a song',pasteP:'Copy a song from a website, Word or Messenger (chords above the lyrics are fine) and paste it here.',readPaste:'Read pasted song',
  perPage:'One file has many songs (split by page, heading, or song number like “125. Title”)',reading:'Reading…',impOf:(i,n,f)=>'Imported song '+i+' of '+n+' · '+f,noText:'No text was found in this PDF (it may be a scan). It was saved as a PDF-only song you can still open and show.',
- teamGuide:'How Team works: setup, lineups, livestream (guide)',faqL:'FAQ',vidL:'▶ Video guides',teamT:'Team library',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and lineups, and every change shows up for the others. No sign-up, no password.',
+ wtL:'🧭 Step-by-step walkthroughs',wtHub:'🧭 Awitan walkthroughs: step by step for your role',wtCoord:'🧭 Walkthrough: set up your team songbook, step by step',wtStudy:'🧭 Walkthrough: make, send and lead a lineup',wtMusic:'🧭 Walkthrough for singers and musicians, step by step',wtGroup:'🧭 Walkthrough for cell group leaders, step by step',wtDoneP:'New to Awitan? Follow it with pictures of every screen:',teamGuide:'How Team works: setup, lineups, livestream (guide)',faqL:'FAQ',vidL:'▶ Video guides',teamT:'Team library',teamP:'A team link keeps one shared song library for your worship team. Everyone who opens the link on their phone, tablet or laptop sees the same songs and lineups, and every change shows up for the others. No sign-up, no password.',
  makeTeam:'Start our team library',teamName:'Team name',teamNameP:'e.g. Zion Worship Team',copyMine:'Copy the songs and lineups on this device into the team',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'All',lineupFor:'Lineup for',
 lockedSongs:'Songs are locked on this link. Your worship leader can add or change songs.',lockedSet:'This lineup belongs to another group or team. You can look at it, but not change it.',notAllowed:'Some changes were not allowed on this link and were put back.',
@@ -119,7 +119,7 @@ tl:{instM:'📲 Ilagay sa home screen',instT:'Ilagay sa home screen',instS:'Bubu
  impT:'Magdagdag ng songs mula sa file',impP:'PDF chord charts, ChordPro files (.cho, .chopro, .pro) mula sa SongBook Pro, OnSong o ibang app, text files, o backup mula sa app na ito. Kusang babasahin ang lyrics at chords at ilalagay sa editor para ma-check mo.',
  choose:'Pumili ng files',drop:'o i-drop ang files dito',pasteT:'Mag-paste ng song',pasteP:'Kopyahin ang song mula sa website, Word o Messenger (puwede ang chords sa itaas ng lyrics) at i-paste dito.',readPaste:'Basahin ang na-paste na song',
  perPage:'Maraming song sa isang file (hatiin bawat page, heading, o song number gaya ng “125. Title”)',reading:'Binabasa…',impOf:(i,n,f)=>'Na-import na song '+i+' sa '+n+' · '+f,noText:'Walang text sa PDF na ito (baka scan ito). Na-save ito bilang PDF-only song na puwede pa ring buksan at ipakita.',
- teamGuide:'Paano gumagana ang Team: setup, lineups, livestream (gabay)',faqL:'Mga tanong (FAQ)',vidL:'▶ Video guides',teamT:'Team library',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at lineups, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
+ wtL:'🧭 Hakbang-hakbang na walkthroughs',wtHub:'🧭 Awitan walkthroughs: hakbang-hakbang para sa tungkulin mo',wtCoord:'🧭 Walkthrough: i-setup ang songbook ng team, hakbang-hakbang',wtStudy:'🧭 Walkthrough: gumawa, magpadala at mag-lead ng lineup',wtMusic:'🧭 Walkthrough para sa singers at musicians, hakbang-hakbang',wtGroup:'🧭 Walkthrough para sa cell group leaders, hakbang-hakbang',wtDoneP:'Bago sa Awitan? Sundan ito, may picture ng bawat screen:',teamGuide:'Paano gumagana ang Team: setup, lineups, livestream (gabay)',faqL:'Mga tanong (FAQ)',vidL:'▶ Video guides',teamT:'Team library',teamP:'Sa team link, iisa ang song library ng buong worship team. Lahat ng magbubukas ng link sa phone, tablet o laptop ay makakakita ng parehong songs at lineups, at makikita ng iba ang bawat pagbabago. Walang sign-up, walang password.',
  makeTeam:'Simulan ang team library namin',teamName:'Pangalan ng team',teamNameP:'hal. Zion Worship Team',copyMine:'Kopyahin sa team ang songs at lineups na nasa device na ito',
  secWorship:'Worship team',secGroups:'Small groups',secGroup1:'Small group',allSec:'Lahat',lineupFor:'Lineup para sa',
 lockedSongs:'Naka-lock ang songs sa link na ito. Ang worship leader ang makakapagdagdag o makakapagbago ng songs.',lockedSet:'Lineup ito ng ibang grupo o team. Puwede mo itong tingnan, pero hindi baguhin.',notAllowed:'May changes na hindi pinapayagan sa link na ito, kaya ibinalik ang dati.',
@@ -419,7 +419,7 @@ function setupWizard(){
       <p><button class="btn wide" data-w="card">💾 ${T('cardBtn')}</button></p>${w0.cardSaved?`<p class="soft">✓ ${T('cardSaved','')}</p>`:''}
       <h2 class="wzsub">${T('wzInvT')}</h2><p>${T('wzInvP')}</p><p><button class="btn ghost wide" data-w="send">📤 ${T('wzInvBtn')}</button></p>${nav(true,false)}`}
     if(k==='done'){const tips=[role==='group'?T('wzTipGroup'):T('wzTipTeam'),T('wzTipFree')];if(!standalone)tips.push(ios?T('wzTipIos'):T('wzTipAndroid'));if(!made&&!wsMeta().team)tips.push(T('wzLaterNote'));
-      h=`<div class="wzlogo big">🎉</div><h1>${T('wz5T')}</h1><ul class="wztips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p><button class="btn wide" data-w="finish">${T('wzStart')}</button></p>`}
+      h=`<div class="wzlogo big">🎉</div><h1>${T('wz5T')}</h1><ul class="wztips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="soft">${T('wtDoneP')}</p>${(k=>wtBox(k,k?{coord:'wtCoord',music:'wtMusic',group:'wtGroup'}[k]:'wtHub'))(role==='team'?'coord':role==='group'?'group':role==='member'?'music':'')}<p><button class="btn wide" data-w="finish">${T('wzStart')}</button></p>`}
     box.innerHTML=`<div class="wzcard">${k!=='done'?`<button class="wzskip lnk" data-w="finish">${T('wzSkip')}</button>`:''}${h}</div>`;
     const f=$('input',box);if(f&&k!=='invite')setTimeout(()=>f.focus(),60);
   };
@@ -500,6 +500,9 @@ const slimDeck=d=>d?{id:d.id,type:d.type||'',title:d.title||'',spk:d.spk||'',dat
 /* lineup rows that are not songs: sermon slides from Pangaral, or an announcement, countdown or picture from the Presenter */
 const dIcon=(d,it)=>{const t=(d&&d.type)||(it&&it.t)||'';return t==='ann'?'📢':t==='cd'?'⏱':t==='pic'?'🖼':'📖'};
 /* ---------- who may change what: editor link (admin), worship team link (team), small group link (group) ---------- */
+const WTK={coord:'team-coordinator',study:'bible-study-leader',music:'musician',group:'cell-group-leader'};
+const wtURL=k=>`/guides/${LANG==='tl'?'':'en/'}awitan-walkthrough${k?'-'+WTK[k]:'s'}/`;
+const wtBox=(k,lab)=>`<p class="wtbox"><a href="${wtURL(k)}" target="_blank" rel="noopener">${T(lab||'wtHub')} ›</a></p>`;
 const ROLE=()=>{const w=wsMeta();return w&&w.team&&w.team.role||'admin'};
 const MYGRP=()=>{const w=wsMeta();return w&&w.team&&w.team.grp||''};
 const canSongs=()=>ROLE()!=='group';
@@ -909,7 +912,7 @@ function renderHeader(){
   const sel=$('#ws');sel.innerHTML=WSL.map(w=>`<option value="${esc(w.id)}"${w.id===CUR?' selected':''}>${esc(wsName(w))}</option>`).join('')+`<option value="__new">${esc(T('newTeamOpt'))}</option>`;
   $$('[data-t]').forEach(e=>{const t=T(e.dataset.t);if(t&&t!==e.dataset.t)e.textContent=t});
   {const it=$('.tabs a[data-tab=import]');if(it)it.hidden=!canSongs()}
-  {const fq=$('a[data-t=faqL]');if(fq)fq.href=LANG==='tl'?'/guides/awitan-faq/':'/guides/en/awitan-faq/'}
+  {const fq=$('a[data-t=faqL]');if(fq)fq.href=LANG==='tl'?'/guides/awitan-faq/':'/guides/en/awitan-faq/'}{const wq=$('a[data-t=wtL]');if(wq)wq.href=wtURL('')}
   const mb=$('[data-g=mode]');if(mb)mb.textContent=simple()?T('switchFull'):T('switchSimple');
   const lb=$('[data-g=langt]');if(lb)lb.textContent=LANG==='tl'?'🌐 English':'🌐 Tagalog';
   $$('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
@@ -1280,6 +1283,7 @@ function viewSets(v){
   <p class="trashlink">${!ARCH&&nArch?`<a href="#/sets" data-act="arch1">🗄 ${T('archT')} (${nArch})</a> `:''}${(n=>n&&!ARCH?`<a href="#/trash">🗑 ${T('trashT')} (${n})</a>`:'')(trashed().filter(x=>x[0]==='set').length)}</p>
   <ul class="list sets">${sets.length?(PG=pageSlice(sets,'perSets',LPAGE),LPAGE=PG.page,PG.items).map(row).join(''):`<li class="empty">${ARCH?T('archNone'):nArch?T('noCurSets'):T('noSets')}</li>`}</ul>${sets.length?pagerHTML(PG):''}
   ${!ARCH&&nArch&&sets.length>4?`<p class="trashlink"><a href="#/sets" data-act="arch1">🗄 ${T('archSee',nArch)}</a></p>`:''}`;
+  if(!ARCH)v.insertAdjacentHTML('beforeend',role==='group'?wtBox('group','wtGroup'):wtBox('study','wtStudy'));
   if($('#lper'))$('#lper').onchange=e=>{P.perSets=+e.target.value;saveP();LPAGE=0;viewSets(v)};
   if($('details.mine'))$('details.mine').ontoggle=e=>{MINEOPEN=e.target.open};
   if($('#crewme'))$('#crewme').onchange=e=>{const x=e.target.value;if(!x)return;setCrewMe(x==='-'?'':x);viewSets(v)};
@@ -2109,7 +2113,7 @@ function shareMsg(role,team,gname){return role==='group'?T('shareMsgGroup',team,
 async function viewTeam(v){
   const w=wsMeta();
   if(!w.team){
-    v.innerHTML=`<h2 class="vh">${T('teamT')}</h2><p class="lead">${T('teamP')}</p><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
+    v.innerHTML=`<h2 class="vh">${T('teamT')}</h2><p class="lead">${T('teamP')}</p>${wtBox('coord','wtCoord')}<p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
     <p class="impnote">${NEWTEAM?T('newTeamP'):T('teamHave')}</p>
     ${WSL.some(x=>x.team)?`<p>${T('teamMine')} ${WSL.filter(x=>x.team).map(x=>`<button class="btn sm" data-act="openws" data-id="${esc(x.id)}">${T('teamOpen')}: ${esc(wsName(x))}</button>`).join(' ')}</p>`:''}
     <form class="card" id="jn"><h3>${T('join')}</h3><p class="soft">${T('joinP')}</p><input name="l" placeholder="${SITE}/songs/#join=…"><p><button class="btn ghost">${T('joinBtn')}</button></p></form>
@@ -2135,7 +2139,7 @@ async function viewTeam(v){
     return;
   }
   const link=teamLink(w);
-  v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2><p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
+  v.innerHTML=`<h2 class="vh">${esc(w.name||'Team')}</h2>${(r=>r==='group'?wtBox('group','wtGroup'):r==='team'?wtBox('music','wtMusic'):wtBox('coord','wtCoord'))(ROLE())}<p><a href="/guides/${LANG==='tl'?'':'en/'}awitan-team/" target="_blank" rel="noopener">📖 ${T('teamGuide')}</a> · <a href="/guides/${LANG==='tl'?'':'en/'}awitan-faq/#team" target="_blank" rel="noopener">❓ ${T('faqL')}</a></p>
   ${followCard()}
   <section class="card"><h3>👋 ${T('nameT')}</h3><p class="soft small">${T('nameP')}</p>${P.myName?'':`<p class="impnote">🔒 ${heldN()?T('nameHeldN',heldN()):T('nameReq')}</p>`}<div class="linkbox"><input id="myn" maxlength="40" autocomplete="name" placeholder="${esc(T('nameEx'))}" value="${esc(P.myName||'')}" aria-label="${esc(T('nameT'))}"></div></section>
   ${ROLE()!=='admin'?`<p class="impnote">${ROLE()==='group'?T('roleGroupNote',grpName(MYGRP())):T('roleTeamNote')}</p>`:''}

@@ -763,6 +763,32 @@ for page in sorted(__import__('glob').glob('guides/**/index.html', recursive=Tru
     i = hp.index('</h1>') + 5
     open(page, 'w', encoding='utf-8').write(hp[:i] + box + hp[i:])
 
+# Awitan walkthroughs: a box near the top of every Awitan guide (and the suite guides) pointing to the step-by-step walkthroughs
+WT_PAGES = ('awitan', 'lyrics-and-chords-app', 'how-to-transpose-chords', 'worship-without-tv', 'how-to/', 'worship-workflows', 'worship-service-suite', 'which-app',
+            'install-apps', 'mobile-data', 'whats-new', 'add-song-with-chords', 'import-songs-pdf-word', 'screenshot-to-lyrics-chords', 'make-worship-lineup',
+            'send-lineup-to-group-chat', 'attach-pdf-chord-chart', 'free-hymns-with-chords', 'backup-restore-songs', 'restore-deleted-song', 'print-song-sheet-pdf',
+            'start-worship-singers-musicians', 'simple-full-mode-settings', 'song-order-sections', 'share-song-link', 'share-songs-another-church',
+            'report-problem-song', 'search-filter-sort-songs', 'duplicate-song-copy-lyrics-chordpro', 'editor-link-card-your-name', 'renew-turn-off-team-link',
+            'empty-library-delete-team', 'lead-group-follow-leader', 'who-is-serving-lineup', 'announce-new-lineup', 'my-schedule-this-is-me', 'full-schedule-awitan',
+            'add-serving-dates-calendar', 'chord-diagrams-numbers-capo', 'phones-follow-tv-qr-code')
+WT_ROLES = [('🧑‍💼', 'team-coordinator', 'Team coordinator', 'Team coordinator'), ('📖', 'bible-study-leader', 'Bible study song leader', 'Song leader ng Bible study'),
+            ('🎸', 'musician', 'Singers and musicians', 'Singers at musicians'), ('🙏', 'cell-group-leader', 'Cell group leader', 'Cell group leader')]
+WT_CSS = ('<style>.wtbox2{margin:4px 0 18px;border:2px solid #e3c786;border-radius:16px;padding:12px 16px;background:#fff6dc}.wtbox2 p{margin:0 0 8px;font-weight:700}'
+          '.wtbox2 a{display:inline-block;margin:0 6px 6px 0;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #e3c786;color:#2b2414;font-weight:600;text-decoration:none;font-size:15px}'
+          '.wtbox2 a:hover{background:#e3c786}.wtbox2 a.all{background:#2b2414;border-color:#2b2414;color:#fff}</style>')
+for page in sorted(__import__('glob').glob('guides/**/index.html', recursive=True)):
+    if 'awitan-walkthrough' in page or 'presenter' in page or not any(k in page for k in WT_PAGES): continue
+    hp = open(page, encoding='utf-8').read()
+    if '</h1>' not in hp: continue
+    en = '/en/' in page; pre = '/guides/en/' if en else '/guides/'
+    box = ('<!--awwt--><div class="wtbox2">' + WT_CSS + '<p>🧭 ' + ('New to Awitan? Follow the step-by-step walkthrough for your role:' if en else 'Bago sa Awitan? Sundan ang hakbang-hakbang na walkthrough para sa tungkulin mo:') + '</p>'
+           + ''.join(f'<a href="{pre}awitan-walkthrough-{s_}/">{ic} {e if en else t}</a>' for ic, s_, e, t in WT_ROLES)
+           + f'<a class="all" href="{pre}awitan-walkthroughs/">' + ('All walkthroughs ›' if en else 'Lahat ›') + '</a></div><!--/awwt-->')
+    hp = _re.sub(r'<!--awwt-->.*?<!--/awwt-->', '', hp, flags=_re.S)
+    m = _re.search(r'<!--awvid--><p class="vidlink".*?</p>', hp, flags=_re.S)
+    i = m.end() if m else hp.index('</h1>') + 5
+    open(page, 'w', encoding='utf-8').write(hp[:i] + box + hp[i:])
+
 # share images: Awitan pages use the Awitan card, Presenter pages the Presenter card (not the Certificate Maker's)
 OGMAP = [(('presenter', 'church-tv-lyrics', 'quelea-openlp-alternative', 'obs-lyrics-overlay'), '/presenter/og.png'),
          (('awitan', 'songs/', 'lyrics-and-chords-app', 'how-to-transpose-chords', 'worship-without-tv'), '/songs/og.png')]
