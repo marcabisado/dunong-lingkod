@@ -16,8 +16,9 @@ def make_team(name='Grace Community Church'):
     ch=[{'kind':'song','id':s['id'],'data':s,'updated':now} for s in songs]+[{'kind':'deck','id':'dk1','data':deck,'updated':now}]+[{'kind':'set','id':x['id'],'data':x,'updated':now} for x in sets]
     api(f"/api/t/{t['id']}/sync",t['key'],{'since':0,'changes':ch})
     return t,songs
+DSF=1
 def ctx(br,lang='en',mobile=True,w=None,h=None):
-    kw={'viewport':{'width':w or 390,'height':h or 844},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if mobile else {'viewport':{'width':w or 1366,'height':h or 768},'device_scale_factor':1}
+    kw={'viewport':{'width':w or 390,'height':h or 844},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if mobile else {'viewport':{'width':w or 1366,'height':h or 768},'device_scale_factor':DSF}
     c=br.new_context(**kw)
     c.add_init_script(f"try{{localStorage.setItem('agapay-lang','{lang}');localStorage.setItem('presenter-lang','{lang}')}}catch(e){{}}")
     def relay(r):

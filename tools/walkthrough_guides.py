@@ -70,7 +70,7 @@ LINK = '<a href="/songs/">agapay.dunong.org/songs</a>'
 guide('awitan-walkthrough-team-coordinator', '🧑‍💼', 'coord-team', dict(
 meta=dict(
  title='Awitan Walkthrough for the Worship Team Coordinator: Set Up Your Team Songbook · Step by Step',
- desc='From zero to a working team songbook: start the team, save the editor link, add, upload and edit songs, send the team links, and make and change lineups. 26 steps with a picture of each screen.',
+ desc='From zero to a working team songbook: start the team, save the editor link, add, upload and edit songs, send the team links, and make and change lineups. 27 steps with a picture of each screen.',
  h1='Walkthrough: the worship team coordinator sets up the team songbook',
  lead='Follow along with your phone in hand. Every step shows the exact screen you will see.',
  intro=f'''<p class="story">Kuya Jun coordinates the worship team of Grace Community Church. The songs live in a thick folder, in old Word files and in screenshots scattered across the group chat. He wants one songbook that every singer and musician has on their phone, always up to date. Here is everything he does, from the first tap to Sunday.</p>
@@ -130,7 +130,8 @@ parts=[
   ('coord-announce', 'Announce the new lineup to the team',
    f'<p>Tap {U("📣 Announce")}. Awitan writes the message for you: the lineup name, the date, each song with its key, and a link. Tap {U("💬 Messenger, Viber…")} or {U("Copy")} and send it to your worship team’s chat.</p>'),
   ('coord-send', 'Send the lyrics to the whole church',
-   f'<p>Tap {U("🔗 Send to group")}, then {U("Copy")} or {U("Share")}, and post the link in the church’s group chat. Members open the lyrics in big letters, with no app and no sign-up.</p><p>The link stays the same: change the lineup later and everyone sees the change.</p>'),
+   f'<p>Tap {U("🔗 Send to group")}, then {U("Copy")} or {U("Share")}, and post the link in the church’s group chat. Members open the lyrics in big letters, with no app and no sign-up.</p><p>The link stays the same: change the lineup later and everyone sees the change.</p>'),  (None, 'Show it on the church TV',
+   '<p>The same lineup can go on the church TV with Awitan Presenter, on the laptop connected to the TV. Copy the Presenter link from the Team tab (📺 Lyrics on the church TV) and send it to your media volunteer. Follow the <a href="/guides/en/presenter-walkthrough-first-setup/">first-time setup walkthrough</a> together, step by step.</p>'),
  ]),
  ('change', 'Change lineups later', [
   ('coord-dup', 'Edit, copy or move a lineup',
@@ -152,7 +153,7 @@ rel=[('/guides/en/awitan-team-links/', 'Team links: editor, worship team and sma
 dict(
 meta=dict(
  title='Awitan Walkthrough para sa Worship Team Coordinator: I-setup ang Songbook ng Team · Hakbang-hakbang',
- desc='Mula sa wala hanggang may gumaganang songbook ang team: simulan ang team, i-save ang editor link, magdagdag, mag-upload at mag-edit ng songs, ipadala ang team links, at gumawa at magbago ng lineups. 26 hakbang na may picture ng bawat screen.',
+ desc='Mula sa wala hanggang may gumaganang songbook ang team: simulan ang team, i-save ang editor link, magdagdag, mag-upload at mag-edit ng songs, ipadala ang team links, at gumawa at magbago ng lineups. 27 hakbang na may picture ng bawat screen.',
  h1='Walkthrough: ang worship team coordinator ay nagse-setup ng songbook ng team',
  lead='Sabayan ito habang hawak ang phone. Ipinapakita ng bawat hakbang ang mismong screen na makikita mo.',
  intro=f'''<p class="story">Si Kuya Jun ang coordinator ng worship team ng Grace Community Church. Nasa makapal na folder ang songs, nasa lumang Word files, at nakakalat ang screenshots sa group chat. Gusto niya ng iisang songbook na nasa phone ng bawat singer at musician, laging updated. Ito ang lahat ng ginagawa niya, mula sa unang tap hanggang Linggo.</p>
@@ -212,7 +213,8 @@ parts=[
   ('coord-announce', 'I-announce sa team ang bagong lineup',
    f'<p>I-tap ang {U("📣 I-announce")}. Isusulat ng Awitan ang message para sa iyo: pangalan ng lineup, petsa, bawat song at key nito, at link. I-tap ang {U("💬 Messenger, Viber…")} o {U("Copy")} at ipadala sa chat ng worship team.</p>'),
   ('coord-send', 'Ipadala ang lyrics sa buong church',
-   f'<p>I-tap ang {U("🔗 Ipadala sa grupo")}, tapos {U("Kopyahin")} o {U("I-share")}, at i-post ang link sa group chat ng church. Mabubuksan ng members ang lyrics sa malalaking letra, walang app at walang sign-up.</p><p>Hindi nagbabago ang link: baguhin man ang lineup mamaya, makikita ng lahat ang pagbabago.</p>'),
+   f'<p>I-tap ang {U("🔗 Ipadala sa grupo")}, tapos {U("Kopyahin")} o {U("I-share")}, at i-post ang link sa group chat ng church. Mabubuksan ng members ang lyrics sa malalaking letra, walang app at walang sign-up.</p><p>Hindi nagbabago ang link: baguhin man ang lineup mamaya, makikita ng lahat ang pagbabago.</p>'),  (None, 'Ipakita ito sa TV ng church',
+   '<p>Puwedeng ilabas ang parehong lineup sa TV ng church gamit ang Awitan Presenter, sa laptop na nakakabit sa TV. Kopyahin ang Presenter link mula sa Team tab (📺 Lyrics sa TV ng church) at ipadala sa media volunteer ninyo. Sundan nang magkasama ang <a href="/guides/presenter-walkthrough-first-setup/">walkthrough para sa first-time setup</a>, hakbang-hakbang.</p>'),
  ]),
  ('baguhin', 'Baguhin ang lineups mamaya', [
   ('coord-dup', 'I-edit, kopyahin o ilipat ang lineup',
@@ -505,8 +507,8 @@ for lang in ('en', 'fil'):
     body = CSS + (('<p>Pick the person you are. Each walkthrough follows one real situation from start to finish, with a picture of every screen, so you can follow along on your phone. Every step was checked in Awitan (version ' + VERSION + ').</p>') if EN else
                   ('<p>Piliin kung sino ka. Sinusundan ng bawat walkthrough ang isang totoong sitwasyon mula simula hanggang dulo, may picture ng bawat screen, kaya masasabayan mo ito sa phone. Sinubukan sa Awitan ang bawat hakbang (version ' + VERSION + ').</p>'))
     body += '<div class="scn">' + cards + '</div>'
-    body += ('<h2 id="order">Which one first?</h2><p>The coordinator starts the team and sends the links. Then singers and musicians join, and song leaders of Bible studies and cell groups make their own lineups. One task only? See the <a href="/guides/en/how-to/">how-to guides</a>.</p>' if EN else
-             '<h2 id="order">Alin ang uunahin?</h2><p>Ang coordinator ang magsisimula ng team at magpapadala ng links. Tapos sasali ang singers at musicians, at gagawa ng sariling lineups ang song leaders ng Bible studies at cell groups. Isang gawain lang? Tingnan ang <a href="/guides/how-to/">how-to guides</a>.</p>')
+    body += ('<h2 id="order">Which one first?</h2><p>The coordinator starts the team and sends the links. Then singers and musicians join, and song leaders of Bible studies and cell groups make their own lineups. One task only? See the <a href="/guides/en/how-to/">how-to guides</a>.</p><p>📺 <b>Showing the lyrics on the church TV?</b> The <a href="/guides/en/awitan-presenter-walkthroughs/">Awitan Presenter walkthroughs</a> go step by step from Awitan to the TV.</p>' if EN else
+             '<h2 id="order">Alin ang uunahin?</h2><p>Ang coordinator ang magsisimula ng team at magpapadala ng links. Tapos sasali ang singers at musicians, at gagawa ng sariling lineups ang song leaders ng Bible studies at cell groups. Isang gawain lang? Tingnan ang <a href="/guides/how-to/">how-to guides</a>.</p><p>📺 <b>Ilalabas ang lyrics sa TV ng church?</b> Hakbang-hakbang mula Awitan hanggang TV ang <a href="/guides/awitan-presenter-walkthroughs/">Awitan Presenter walkthroughs</a>.</p>')
     page('awitan-walkthroughs',
          'Awitan Walkthroughs: Step by Step for Coordinators, Song Leaders and Musicians' if EN else 'Awitan Walkthroughs: Hakbang-hakbang para sa Coordinators, Song Leaders at Musicians',
          'Four complete Awitan walkthroughs with a picture of every screen: set up the team songbook, lead songs at a Bible study, join as a singer or musician, and lead a cell group.' if EN else

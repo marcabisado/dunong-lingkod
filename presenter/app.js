@@ -69,6 +69,7 @@ const TX={en:{
   dim:'Darken the background',bgT:'Background',bgAdd:'+ Picture or video',bgColor:'Color',linesPer:'Lines per slide',whole:'Whole part',songInfo:'Song title and writer on the first slide',labelT:'Show the part name (Verse, Chorus)',fade:'Fade between slides',
   logoT:'Logo and church name',logoUp:'Upload logo',logoRm:'Remove logo',church:'Church name (shown on the logo screen)',done:'Done',
   joinT:'Add a team library',joinP:'Paste the team link from Awitan (Team and sharing page, "Team link"). It starts with agapay.dunong.org/songs/#join=',joinBtn:'Add',
+  wtL:'New to this? Follow the step-by-step walkthroughs, with a picture of every step',wtS:'From Awitan to the church TV, the Sunday service, announcements and more',wtT:'Step-by-step walkthroughs',
   helpT:'How to use Awitan Presenter',
   instT:'Install on home screen',instS:'Opens like an app in its own window, even offline',setHelp:'Settings and help',helpS:'Steps, keys and the clicker',
   instAnd:'In Chrome, tap ⋮ at the top right, then “Add to home screen” › “Install”. In Samsung Internet: ☰ › “Add page to” › “Home screen”.',
@@ -140,6 +141,7 @@ const TX={en:{
   dim:'Padilimin ang background',bgT:'Background',bgAdd:'+ Picture o video',bgColor:'Kulay',linesPer:'Lines bawat slide',whole:'Buong bahagi',songInfo:'Title at writer ng kanta sa unang slide',labelT:'Ipakita ang pangalan ng bahagi (Verse, Chorus)',fade:'Fade sa pagitan ng slides',
   logoT:'Logo at pangalan ng church',logoUp:'I-upload ang logo',logoRm:'Alisin ang logo',church:'Pangalan ng church (nasa logo screen)',done:'Tapos',
   joinT:'Magdagdag ng team library',joinP:'I-paste ang team link mula sa Awitan (Team and sharing page, "Team link"). Nagsisimula ito sa agapay.dunong.org/songs/#join=',joinBtn:'Idagdag',
+  wtL:'Bago rito? Sundan ang hakbang-hakbang na walkthroughs, may picture ng bawat hakbang',wtS:'Mula Awitan hanggang TV ng church, Sunday service, announcements at iba pa',wtT:'Hakbang-hakbang na walkthroughs',
   helpT:'Paano gamitin ang Awitan Presenter',
   instT:'Ilagay sa home screen',instS:'Bubukas na parang app sa sarili nitong window, kahit offline',setHelp:'Settings at tulong',helpS:'Steps, keys at clicker',
   instAnd:'Sa Chrome, pindutin ang ⋮ sa kanang itaas, tapos “Add to home screen” › “Install”. Sa Samsung Internet: ☰ › “Add page to” › “Home screen”.',
@@ -895,7 +897,7 @@ function drawMore(box){
     <label style="margin-top:6px">${T('cdLabel')}<input id="cdL" value="${esc(P.cdLabel||T('cdLabelDef'))}"></label><div class="row" style="margin-top:8px"><button class="btn sm gold" id="cdGo">▶ ${T('cdShow')}</button>${team?`<button class="btn sm" id="cdLn" title="${esc(T('addLnT'))}">${T('cdAdd')}</button>`:''}</div></div>
   <div class="card"><h3>📜 ${T('notice')}</h3><input id="ntx" placeholder="${esc(T('noticePh'))}" value="${esc(NOTICE.text||'')}"><div class="row" style="margin-top:8px"><button class="btn sm ${NOTICE.on?'red':'gold'}" id="ntGo">${NOTICE.on?T('noticeOff'):T('noticeOn')}</button></div></div>
   <div class="card"><ul class="list"><li data-blank="1"><span class="t"><b>${T('blank')}</b></span><button class="btn sm go" data-go="1">▶</button></li><li data-logo="1"><span class="t"><b>${T('logoS')}</b><small>L</small></span><button class="btn sm go" data-go="1">▶</button></li></ul></div>
-  <div class="card"><h3>⚙️ ${T('setHelp')}</h3><ul class="list"><li data-inst="1"><span class="t"><b>📲 ${T('instT')}</b><small>${T('instS')}</small></span><button class="btn sm" type="button" tabindex="-1" aria-hidden="true">›</button></li><li data-help="1"><span class="t"><b>❓ ${T('helpT')}</b><small>${T('helpS')}</small></span><button class="btn sm" type="button" tabindex="-1" aria-hidden="true">›</button></li></ul></div>`;
+  <div class="card"><h3>⚙️ ${T('setHelp')}</h3><ul class="list"><li><a class="t" href="/guides/${LANG==='tl'?'':'en/'}awitan-presenter-walkthroughs/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>🧭 ${T('wtT')}</b><small>${T('wtS')}</small></a></li><li data-inst="1"><span class="t"><b>📲 ${T('instT')}</b><small>${T('instS')}</small></span><button class="btn sm" type="button" tabindex="-1" aria-hidden="true">›</button></li><li data-help="1"><span class="t"><b>❓ ${T('helpT')}</b><small>${T('helpS')}</small></span><button class="btn sm" type="button" tabindex="-1" aria-hidden="true">›</button></li></ul></div>`;
   const drawDl=()=>{const ul=$('#dkl',box);if(!ul)return;const q=DQ.trim().toLowerCase();
     const L=dl.filter(d=>!q||[d.title,d.spk,d.date].join(' ').toLowerCase().includes(q));
     ul.innerHTML=L.length?L.map(d=>{const n=d.team?setsUsing(d.id).length:0;return `<li data-deck="${esc(d.id)}"><span class="t"><b>${esc(d.title||T('deck'))}</b><small>${esc([d.spk,d.date?fmtDate(d.date):'',T('deckSub',d.slides.length),n?T('inSets',n):''].filter(Boolean).join(' · '))}</small></span>${team?`<button class="ib" data-add="1" title="${esc(T('addLnT'))}" aria-label="${esc(T('addLnT'))}">＋</button>`:''}${delB('deck')}<button class="btn sm go" data-go="1">▶</button></li>`}).join(''):`<li class="empty" style="cursor:default">${esc(T('noDq'))}</li>`};
@@ -1435,6 +1437,7 @@ function installDlg(){
 function helpDlg(first){
   const en=LANG!=='tl';
   openDlg(`<h2>${T('helpT')}</h2>
+  <p class="wtbox"><a href="/guides/${LANG==='tl'?'':'en/'}awitan-presenter-walkthroughs/" target="_blank" rel="noopener">🧭 ${T('wtL')} ›</a></p>
   <ol class="steps">
   ${en?`<li><b>Connect the TV.</b> Plug in the HDMI cable. On Windows press <kbd>⊞ Win</kbd> + <kbd>P</kbd> and choose <b>Extend</b>. On a Mac: System Settings › Displays, and do not mirror.</li>
   <li><b>Choose the song library</b> at the top left. A team library made in Awitan on this laptop shows up by itself. On another laptop, choose "Add a team library" and paste the team link from Awitan.</li>
