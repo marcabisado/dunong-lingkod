@@ -313,6 +313,8 @@ from cert_guides_more import MORE  # resource speakers, offices, schools and non
 GUIDES += MORE
 from cert_guides_church import CHURCH  # church occasions, Tagalog wording and ordination
 GUIDES += CHURCH
+from cert_guides_types import TYPES_GUIDES  # guides for the Participation and Completion makers
+GUIDES += TYPES_GUIDES
 
 if __name__ == '__main__':
     for g in GUIDES:
