@@ -295,7 +295,7 @@ parts=[
   ('sun-bible-tv', 'Click the verse slide to show it',
    '<p>Click the first verse slide in the middle. The verse goes on the TV, with its reference.</p>'),
   ('sun-sermon', 'The pastor’s sermon slides',
-   '<p>If the pastor made slides in Pangaral, they are already in the lineup with a 📖. Go back to the {0} tab, click that row, then click each slide as the pastor reaches each point.</p>'.format(U('Lineup')), 'Sermon slides from Pangaral in the lineup'),
+   '<p>If the pastor made slides in Pangaral, they are already in the lineup with a 📖. Go back to the {0} tab, click that row, then click each slide as the pastor reaches each point.</p><p>Pastor not sending them yet? Show the pastor the <a href="/guides/en/pangaral-walkthrough-send-to-lineup/">Pangaral walkthrough for sending slides to the lineup</a>.</p>'.format(U('Lineup')), 'Sermon slides from Pangaral in the lineup'),
  ]),
  ('changes', 'When something changes', 'Bro. Ben', [
   ('sun-change', 'The worship leader changes the order',
@@ -357,7 +357,7 @@ parts=[
   ('sun-bible-tv', 'I-click ang verse slide para ipakita',
    '<p>I-click ang unang verse slide sa gitna. Lalabas sa TV ang verse, kasama ang reference nito.</p>'),
   ('sun-sermon', 'Ang sermon slides ng pastor',
-   '<p>Kung gumawa ang pastor ng slides sa Pangaral, nasa lineup na ito na may 📖. Bumalik sa {0} tab, i-click ang row na iyon, tapos i-click ang bawat slide habang naaabot ng pastor ang bawat punto.</p>'.format(U('Lineup')), 'Sermon slides mula sa Pangaral sa lineup'),
+   '<p>Kung gumawa ang pastor ng slides sa Pangaral, nasa lineup na ito na may 📖. Bumalik sa {0} tab, i-click ang row na iyon, tapos i-click ang bawat slide habang naaabot ng pastor ang bawat punto.</p><p>Hindi pa nagpapadala ang pastor? Ipakita sa kanya ang <a href="/guides/pangaral-walkthrough-send-to-lineup/">Pangaral walkthrough para sa pagpapadala ng slides sa lineup</a>.</p>'.format(U('Lineup')), 'Sermon slides mula sa Pangaral sa lineup'),
  ]),
  ('pagbabago', 'Kapag may nagbago', 'Bro. Ben', [
   ('sun-change', 'Binago ng worship leader ang ayos',
@@ -607,8 +607,8 @@ for lang in ('en', 'fil'):
     body = CSS + (('<p>Awitan Presenter shows your Awitan songs and lineups on the church TV. These walkthroughs go one small step at a time, with a picture of every screen and what you should see, so anyone can learn it. Every step was checked in the apps (version ' + VERSION + ').</p>') if EN else
                   ('<p>Ipinapakita ng Awitan Presenter ang songs at lineups ninyo sa Awitan sa TV ng church. Isa-isang maliit na hakbang ang mga walkthrough na ito, may picture ng bawat screen at kung ano ang dapat makita, para matutunan ito ng kahit sino. Sinubukan sa apps ang bawat hakbang (version ' + VERSION + ').</p>'))
     body += '<div class="scn">' + cards + '</div>'
-    body += ('<h2 id="order">Which one first?</h2><p>Start with <b>first-time setup</b>: it begins in Awitan, with the Presenter link from the Team tab. Then the <b>Sunday service</b>. The other three add more when you are ready. New to Awitan itself? Start with the <a href="/guides/en/awitan-walkthroughs/">Awitan walkthroughs</a>.</p>' if EN else
-             '<h2 id="order">Alin ang uunahin?</h2><p>Magsimula sa <b>first-time setup</b>: nagsisimula ito sa Awitan, sa Presenter link mula sa Team tab. Tapos ang <b>Sunday service</b>. Dagdag na lang ang tatlo pa kapag handa ka na. Bago pa lang sa Awitan mismo? Magsimula sa <a href="/guides/awitan-walkthroughs/">Awitan walkthroughs</a>.</p>')
+    body += ('<h2 id="order">Which one first?</h2><p>Start with <b>first-time setup</b>: it begins in Awitan, with the Presenter link from the Team tab. Then the <b>Sunday service</b>. The other three add more when you are ready. New to Awitan itself? Start with the <a href="/guides/en/awitan-walkthroughs/">Awitan walkthroughs</a>. For the pastor’s sermon slides, see the <a href="/guides/en/pangaral-walkthroughs/">Pangaral walkthroughs</a>.</p>' if EN else
+             '<h2 id="order">Alin ang uunahin?</h2><p>Magsimula sa <b>first-time setup</b>: nagsisimula ito sa Awitan, sa Presenter link mula sa Team tab. Tapos ang <b>Sunday service</b>. Dagdag na lang ang tatlo pa kapag handa ka na. Bago pa lang sa Awitan mismo? Magsimula sa <a href="/guides/awitan-walkthroughs/">Awitan walkthroughs</a>. Para sa sermon slides ng pastor, tingnan ang <a href="/guides/pangaral-walkthroughs/">Pangaral walkthroughs</a>.</p>')
     page('awitan-presenter-walkthroughs',
          'Awitan Presenter Walkthroughs: Step by Step for the Church TV, From Awitan to Sunday' if EN else 'Awitan Presenter Walkthroughs: Hakbang-hakbang para sa TV ng Church, Mula Awitan Hanggang Linggo',
          'Five beginner walkthroughs for Awitan Presenter with a picture of every step: connect Awitan to the church TV, run the Sunday service, announcements and countdown, stage screen, and phones that follow the TV.' if EN else
