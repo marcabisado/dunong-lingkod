@@ -746,15 +746,20 @@ for page in sorted(__import__('glob').glob('**/index.html', recursive=True)):
     nh = _re.sub(r'<!--lan-->.*?<!--/lan-->', lambda m: '<!--lan-->' + analytics() + keep + '<!--/lan-->', hp, flags=_re.S)
     if nh != hp: open(page, 'w', encoding='utf-8').write(nh)
 
-# Awitan video guides (YouTube playlist "Awitan: Kumpletong Gabay"): a link near the top of every Awitan guide
+# video guides on YouTube (Awitan, Awitan Presenter and Pangaral playlists): a link near the top of every Awitan and Presenter guide
 AWVID = 'https://www.youtube.com/playlist?list=PLByGIeCgDjRY'
+PRVID = 'https://www.youtube.com/playlist?list=PLQXrX4fT-Wyk'  # "Awitan Presenter: Kumpletong Gabay"
+PGVID = 'https://www.youtube.com/playlist?list=PLSMRom1BQ-xg'  # "Pangaral: Kumpletong Gabay"
+PANG_KEYS = ('pangaral', 'sermon-verse', 'lecture-bible-class', 'nkjv-verse', 'add-verse-main-point', 'present-sermon-slides', 'sermon-main-points', 'sermon-slide-look', 'two-bible-versions', 'show-bible-verse-on-tv', 'sermon-slides-powerpoint')
+PRES_KEYS = ('presenter', 'church-tv', 'quelea-openlp', 'obs-lyrics-overlay', 'scrolling-notice', 'countdown-timer-church', 'slide-transitions', 'show-videos-pdf', 'add-announcements-church-tv', 'black-hide-text')
 for page in sorted(__import__('glob').glob('guides/**/index.html', recursive=True)):
-    if not any(k in page for k in ('awitan', 'lyrics-and-chords-app', 'how-to-transpose-chords', 'worship-without-tv')) or 'presenter' in page: continue
+    pres = any(k in page for k in PRES_KEYS);pang = not pres and any(k in page for k in PANG_KEYS)
+    if not pres and not pang and not any(k in page for k in ('awitan', 'lyrics-and-chords-app', 'how-to-transpose-chords', 'worship-without-tv')): continue
     hp = open(page, encoding='utf-8').read()
     if '<!--awvid-->' in hp or '</h1>' not in hp: continue
-    en = '/en/' in page
-    box = ('<!--awvid--><p class="vidlink" style="margin:6px 0 14px;font-weight:600">▶ <a href="' + AWVID + '" target="_blank" rel="noopener">'
-           + ('Watch the video guides: Awitan: Kumpletong Gabay (15 short videos, in Taglish)' if en else 'Panoorin ang video guides: Awitan: Kumpletong Gabay (15 maiikling video)') + '</a></p>')
+    en = '/en/' in page;vurl,nm = (PRVID,'Awitan Presenter: Kumpletong Gabay') if pres else (PGVID,'Pangaral: Kumpletong Gabay') if pang else (AWVID,'Awitan: Kumpletong Gabay')
+    box = ('<!--awvid--><p class="vidlink" style="margin:6px 0 14px;font-weight:600">▶ <a href="' + vurl + '" target="_blank" rel="noopener">'
+           + ('Watch the video guides: ' + nm + ' (15 short videos, in Taglish)' if en else 'Panoorin ang video guides: ' + nm + ' (15 maiikling video)') + '</a></p>')
     i = hp.index('</h1>') + 5
     open(page, 'w', encoding='utf-8').write(hp[:i] + box + hp[i:])
 
