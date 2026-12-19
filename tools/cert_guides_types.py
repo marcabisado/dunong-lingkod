@@ -55,13 +55,13 @@ tl=dict(
 
 <h2 id="online">4. Para sa webinar o online event</h2>
 <p>Sa webinar, kadalasang e-certificate ang hinihintay ng participants. Kopyahin ang listahan ng pangalan mula sa registration o attendance sheet, i-paste sa maker, at i-download lahat bilang isang PDF para sa records ninyo.</p>
-<p>Para sa isang tao lang, buksan ang buong Certificate Maker, piliin ang pangalan niya, at pindutin ang “Ito lang (PDF)” o “Ito lang (larawan, PNG).” Ang file na iyon ang ise-send ninyo sa email o chat niya.</p>
+<p>Para sa isang tao lang, pumunta sa huling step, pindutin ang ‹ o › hanggang lumabas ang pangalan niya, at pindutin ang “I-download ang isang ito (PDF).” Ang file na iyon ang ise-send ninyo sa email o chat niya. Kung picture ang kailangan, may “Ito lang (larawan, PNG)” sa buong Certificate Maker.</p>
 <p>Isulat lang ang pangalan ng dumalo talaga. Kung may attendance check kayo, gamitin ito bago gumawa ng certificates.</p>
 
 <h2 id="tips">5. Mabilis na tips bago mag-print</h2>
 <ul>
 <li>Ipa-check sa adviser o coach ang spelling ng bawat pangalan bago mag-print.</li>
-<li>Para makatipid sa papel, piliin ang half short bond sa huling step para dalawa ang kasya sa isang papel.</li>
+<li>Para makatipid sa papel, piliin ang “Kalahating short bond” sa huling step, tapos ang “Dalawa sa isang short bond, tapos gupitin sa gitna.”</li>
 <li>Pirmahan na bago ang awarding para maibigay agad.</li>
 <li>Itago ang PDF. Sa susunod na taon, buksan ito sa Certificate Maker para pareho ang design at palitan na lang ang names.</li>
 </ul>
@@ -112,13 +112,13 @@ en=dict(
 
 <h2 id="online">4. For a webinar or online event</h2>
 <p>After a webinar, participants usually wait for an e-certificate. Copy the list of names from your registration or attendance sheet, paste it into the maker, and download them all as one PDF for your records.</p>
-<p>For one person only, open the full Certificate Maker, pick their name and tap “This one (PDF)” or “This one (picture, PNG).” That is the file you send to their email or chat.</p>
+<p>For one person only, go to the last step, tap ‹ or › until their name shows, and tap “Download this one (PDF).” That is the file you send to their email or chat. If you need a picture instead, the full Certificate Maker has “This one (picture, PNG).”</p>
 <p>Only list people who actually attended. If you took attendance, check it before you make the certificates.</p>
 
 <h2 id="tips">5. Quick tips before printing</h2>
 <ul>
 <li>Have the adviser or coach check the spelling of every name before printing.</li>
-<li>To save paper, choose half short bond in the last step, so two fit on one sheet.</li>
+<li>To save paper, choose “Half short bond” in the last step, then “Print 2 on one short bond sheet, then cut in half.”</li>
 <li>Get the signatures before the awarding so you can hand them out right away.</li>
 <li>Keep the PDF. Next year, open it in the Certificate Maker to get the same design and just change the names.</li>
 </ul>
@@ -180,8 +180,8 @@ tl=dict(
 <p>Sabi naman ng Ecclesiastes 7:8, “Better is the end of a thing than the beginning thereof.”[[ecc78]] Magandang ilagay ang verse na ito sa graduation program o sa mensahe ninyo sa awarding.</p>
 
 <h2 id="numero">5. Lagyan ng certificate number</h2>
-<p>Sa buong Certificate Maker, i-on ang “Certificate numbers” para may sariling numero ang bawat certificate. Pagkatapos, i-download ang register, isang listahang nabubuksan sa Excel na may numero, pangalan, petsa at pipirma ng bawat certificate.</p>
-<p>Kapag may nagtanong kung totoo ang isang certificate, hanapin lang ang numero sa register. Sa susunod na batch, buksan ang register para tuloy-tuloy ang numbering.</p>
+<p>Sa huling step, i-check ang “Lagyan ng numero ang bawat certificate” para may sariling numero ang bawat isa. Pagkatapos, pindutin ang “I-download ang listahan (Excel),” isang listahan na may numero, pangalan, petsa at pipirma ng bawat certificate.</p>
+<p>Kapag may nagtanong kung totoo ang isang certificate, hanapin lang ang numero sa listahang iyon. Sa susunod na batch, gamitin ang “Ituloy mula sa register file” para tuloy-tuloy ang numbering.</p>
 
 <h2 id="tesda">6. Hindi ito kapalit ng TESDA National Certificate</h2>
 <p>Patunay ang certificate ninyo na natapos ng tao ang sarili ninyong programa. Iba ang TESDA National Certificate (NC): ayon sa TESDA, ibinibigay ito kapag napatunayan ng tao sa assessment na kaya niya ang lahat ng units of competency ng isang qualification.[[tesda]] Kaya huwag isulat ang “National Certificate” o “NC II” sa certificate ninyo. Para sa training ng staff ng kumpanya, basahin ang <a href="/guides/company-training-certificate/">gabay sa certificate of training</a>.</p>
@@ -189,7 +189,7 @@ tl=dict(
 ''',
  faq=[('Ano ang Tagalog ng “Certificate of Completion”?', '“Sertipiko ng Pagtatapos.” Puwede ring “Katibayan ng Pagtatapos.”'),
       ('Kailangan bang isulat ang bilang ng oras?', 'Hindi palagi. Pero kung binibilang ng programa ninyo ang oras o session, makakatulong ito sa magpapakita ng certificate sa school o trabaho.'),
-      ('Puwede bang lagyan ng sariling numero ang bawat certificate?', 'Oo. I-on ang “Certificate numbers” sa buong Certificate Maker, at i-download ang register para sa records ninyo.'),
+      ('Puwede bang lagyan ng sariling numero ang bawat certificate?', 'Oo. Sa huling step, i-check ang “Lagyan ng numero ang bawat certificate,” at i-download ang listahan para sa records ninyo.'),
       ('Ano ang pagkakaiba ng completion at participation?', 'Ang completion ay para sa nakatapos ng buong course o programa. Ang participation ay para sa sumali sa isang event o aktibidad.'),
       faq_free(True), faq_private(True)]),
 en=dict(
@@ -237,8 +237,8 @@ en=dict(
 <p>Ecclesiastes 7:8 says, “Better is the end of a thing than the beginning thereof.”[[ecc78]] It is a good verse for the closing program or your message at the awarding.</p>
 
 <h2 id="number">5. Add certificate numbers</h2>
-<p>In the full Certificate Maker, turn on “Certificate numbers” so every certificate gets its own number. Then download the register, a list that opens in Excel with the number, name, date and signers of every certificate.</p>
-<p>If someone asks whether a certificate is real, look up its number in the register. For the next batch, open the register so the numbers carry on.</p>
+<p>In the last step, tick “Put a certificate number on each certificate” so every certificate gets its own number. Then tap “Download register (Excel),” a list with the number, name, date and signers of every certificate.</p>
+<p>If someone asks whether a certificate is real, look up its number in the register. For the next batch, use “Continue from a register file” so the numbers carry on.</p>
 
 <h2 id="tesda">6. It is not a TESDA National Certificate</h2>
 <p>Your certificate shows that a person finished your own program. A TESDA National Certificate (NC) is different: TESDA says it is issued when a person shows, through assessment, competence in all the units of competency of a qualification.[[tesda]] So don’t write “National Certificate” or “NC II” on your certificate. For staff training at a company, read the <a href="/guides/en/company-training-certificate/">certificate of training guide</a>.</p>
@@ -246,7 +246,7 @@ en=dict(
 ''',
  faq=[('What is “Certificate of Completion” in Tagalog?', '“Sertipiko ng Pagtatapos.” You can also use “Katibayan ng Pagtatapos.”'),
       ('Do I have to write the number of hours?', 'Not always. But if your program counts hours or sessions, it helps whoever shows the certificate to a school or employer.'),
-      ('Can each certificate have its own number?', 'Yes. Turn on “Certificate numbers” in the full Certificate Maker, and download the register for your records.'),
+      ('Can each certificate have its own number?', 'Yes. In the last step, tick “Put a certificate number on each certificate,” and download the register for your records.'),
       ('What is the difference between completion and participation?', 'Completion is for those who finished a whole course or program. Participation is for those who took part in an event or activity.'),
       faq_free(False), faq_private(False)]))
 
