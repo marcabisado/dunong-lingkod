@@ -223,7 +223,7 @@ def apply(html, strand):
     if FAMILY not in html and 'http-equiv="refresh"' not in html and bar.search(html):
         # A page without the strip that already has the bar opted in (Agapay's Pagbati app):
         # keep its bar where it is and only refresh it.
-        return bar.sub(lambda m: block(strand), html, count=1)
+        return _search(bar.sub(lambda m: block(strand), html, count=1), strand)
     html = re.sub(bar.pattern + r"\n?", "", html, flags=re.S)
     if FAMILY not in html or 'http-equiv="refresh"' in html:
         return html
@@ -234,7 +234,16 @@ def apply(html, strand):
     m = re.search(r"<body\b[^>]*>", html, re.I)
     if not m:
         return html
-    return html[:m.end()] + "\n" + block(strand) + "\n" + html[m.end():].lstrip("\n")
+    return _search(html[:m.end()] + "\n" + block(strand) + "\n" + html[m.end():].lstrip("\n"), strand)
+
+
+def _search(html, strand):
+    """The 🔍 Hanap button at the right end of the bar; see dunong_search.py (skips live apps)."""
+    try:
+        import dunong_search
+    except ImportError:
+        return html
+    return dunong_search.apply(html, strand)
 
 
 def apply_all(root, strand, skip=()):
@@ -263,6 +272,13 @@ def apply_all(root, strand, skip=()):
             dunong_follow = None
         if dunong_follow:
             dunong_follow.apply_all(root, strand)
+    # The search button in the bar: removed again on live apps (WSS, games, Akay…); see dunong_search.py.
+    try:
+        import dunong_search
+    except ImportError:
+        dunong_search = None
+    if dunong_search:
+        dunong_search.apply_all(root, strand)
     return n
 
 
