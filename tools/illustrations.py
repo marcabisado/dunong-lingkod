@@ -122,7 +122,7 @@ GENESIS = [
   'Elderly Sarah laughing with joy while holding baby Isaac'),
  (30, 'hagar-and-ishmael-saved', 'Hagar and Ishmael Are Saved', 'Genesis 21:14–19',
   'Naubusan ng tubig sina Hagar at Ismael sa disyerto. Ipinakita ng Diyos kay Hagar ang isang balon.', '',
-  'An angel showing Hagar a well in the desert, a boy resting nearby'),
+  'An angel pointing Hagar to a spring of water in the desert while young Ishmael rests nearby'),
  (31, 'god-will-provide-a-lamb', 'God Will Provide a Lamb', 'Genesis 22:1–14',
   'Sinubok ng Diyos ang pananampalataya ni Abraham. Sa bundok, nagbigay ang Diyos ng tupang ihahandog kapalit ni Isaac.',
   'Si Jesus ang Korderong namatay kapalit natin.',
