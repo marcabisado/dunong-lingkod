@@ -243,8 +243,205 @@ GENESIS_EN = {
 }
 assert set(GENESIS_EN) == {s[0] for s in GENESIS}
 
+# Exodus: (no., slug, title, reference, Taglish caption, Taglish gospel hint, alt text)
+EXODUS = [
+ (1, 'slaves-in-egypt', 'Slaves in Egypt', 'Exodus 1:8–14',
+  'Ginawang alipin ng bagong Faraon ang mga Israelita. Pinagawa sila ng ladrilyo at pinahirapan sa trabaho.',
+  'Nakikita ng Diyos ang paghihirap ng Kanyang bayan (Exodo 3:7).',
+  'Hebrew slaves making mud bricks under an Egyptian taskmaster, light from heaven shining on them'),
+ (2, 'baby-moses-in-the-basket', 'Baby Moses in the Basket', 'Exodus 2:1–4',
+  'Itinago ng nanay ni Moises ang sanggol sa isang basket at inilagay sa gitna ng mga talahib sa ilog. Binantayan siya ng ate niyang si Miriam.', '',
+  'A mother placing baby Moses in a basket among the reeds while his sister Miriam watches'),
+ (3, 'pharaohs-daughter-finds-moses', 'Pharaoh’s Daughter Finds Moses', 'Exodus 2:5–10',
+  'Nakita ng anak ni Faraon ang sanggol at naawa siya. Tinawag ni Miriam ang sarili nilang nanay para alagaan si Moises.',
+  'Iniingatan ng Diyos ang Kanyang mga anak.',
+  'Pharaoh’s daughter lifting baby Moses from the basket as Miriam steps forward'),
+ (4, 'moses-helps-at-the-well', 'Moses Helps at the Well', 'Exodus 2:15–17',
+  'Tumakas si Moises papuntang Midian. Sa isang balon, ipinagtanggol niya ang pitong magkakapatid na babae at pinainom ang mga tupa nila.', '',
+  'Moses defending shepherd sisters at a well and watering their sheep'),
+ (5, 'the-burning-bush', 'The Burning Bush', 'Exodus 3:1–6',
+  'Nakita ni Moises ang isang halamang nagliliyab pero hindi natutupok. Sinabi ng Diyos, “Hubarin mo ang iyong sandalyas, dahil banal ang lupang tinatapakan mo.”', '',
+  'Barefoot Moses kneeling before a bush on fire that does not burn up'),
+ (6, 'staff-becomes-a-snake', 'The Staff Becomes a Snake', 'Exodus 4:1–5',
+  'Inutusan ng Diyos si Moises na ihagis ang tungkod niya. Naging ahas ito! Nang hawakan niya ang buntot, naging tungkod ulit ito.', '',
+  'Startled Moses jumping back from his staff that has turned into a snake'),
+ (7, 'let-my-people-go', '“Let My People Go!”', 'Exodus 5:1–2',
+  'Humarap sina Moises at Aaron kay Faraon at sinabi, “Ito ang sabi ng Panginoon: Payagan mong umalis ang bayan Ko.” Pero tumanggi si Faraon.', '',
+  'Moses and Aaron standing boldly before Pharaoh on his throne'),
+ (8, 'bricks-without-straw', 'Bricks Without Straw', 'Exodus 5:6–19',
+  'Nagalit si Faraon. Hindi na niya binigyan ng dayami ang mga alipin, pero kailangan pa rin nilang gumawa ng parehong dami ng ladrilyo.', '',
+  'Tired Hebrew workers gathering stubble in a field, some looking up to heaven in prayer'),
+ (9, 'aarons-staff-swallows-the-others', 'Aaron’s Staff Swallows the Others', 'Exodus 7:10–12',
+  'Naging ahas ang tungkod ni Aaron. Ginaya ito ng mga salamangkero ni Faraon, pero nilamon ng ahas ni Aaron ang mga ahas nila.',
+  'Mas makapangyarihan ang Diyos kaysa sa lahat.',
+  'Aaron’s snake swallowing the magicians’ snakes before Pharaoh'),
+ (10, 'the-nile-turns-red', 'The Nile Turns Red', 'Exodus 7:19–21',
+  'Iniunat ni Aaron ang tungkod niya sa ilog, at naging dugo ang tubig ng Nilo. Namatay ang mga isda at hindi na mainom ang tubig.', '',
+  'Aaron holding his staff over the Nile as the water turns deep red'),
+ (11, 'frogs-everywhere', 'Frogs Everywhere', 'Exodus 8:1–6',
+  'Lumabas ang napakaraming palaka mula sa ilog at pumasok sa mga bahay, sa mga higaan at pati sa palasyo ni Faraon!', '',
+  'Frogs all over Pharaoh’s palace while servants try to shoo them away'),
+ (12, 'gnats-and-flies', 'Gnats and Flies', 'Exodus 8:16–24',
+  'Pinuno ng Diyos ng niknik at langaw ang Ehipto. Pero walang langaw sa Goshen, kung saan nakatira ang bayan ng Diyos.',
+  'Iniingatan ng Diyos ang Kanyang bayan.',
+  'Egyptians swatting swarms of gnats and flies while the land of Goshen stays clear'),
+ (13, 'hail-and-fire', 'Hail and Fire', 'Exodus 9:22–26',
+  'Bumagsak ang malalaking yelo at kidlat sa buong Ehipto. Sa Goshen lamang walang bumagsak na yelo.', '',
+  'Hail and lightning striking Egypt while Goshen stays sunny and peaceful'),
+ (14, 'locusts', 'Locusts', 'Exodus 10:12–15',
+  'Dumating ang napakaraming balang at kinain ang lahat ng halaman at bunga na natira sa Ehipto.', '',
+  'A huge cloud of locusts darkening the sky over the fields of Egypt'),
+ (15, 'darkness-light-in-goshen', 'Darkness, but Light in Goshen', 'Exodus 10:21–23',
+  'Tatlong araw na binalot ng makapal na dilim ang Ehipto. Pero may liwanag sa mga tahanan ng mga Israelita.',
+  'Si Jesus ang Liwanag ng sanlibutan (Juan 8:12).',
+  'Egypt in deep darkness while Hebrew homes glow with warm light'),
+ (16, 'the-passover', 'The Passover', 'Exodus 12:1–13',
+  'Pinahiran ng mga pamilya ng dugo ng kordero ang hamba ng kanilang pinto. Nang makita ng Diyos ang dugo, nilampasan Niya ang bahay na iyon.',
+  'Si Jesus ang ating Korderong Pampaskuwa (1 Corinto 5:7).',
+  'A father marking the doorframe while his family waits, ready with staffs and bread'),
+ (17, 'leaving-egypt', 'Leaving Egypt', 'Exodus 12:31–36',
+  'Sa wakas, pinaalis ni Faraon ang mga Israelita. Masayang lumabas ng Ehipto ang bayan ng Diyos, sa pangunguna ni Moises.',
+  'Pinalalaya tayo ni Jesus mula sa pagkaalipin sa kasalanan.',
+  'A joyful crowd of Israelites marching out of Egypt at dawn with Moses leading'),
+ (18, 'pillar-of-cloud-and-fire', 'The Pillar of Cloud and Fire', 'Exodus 13:21–22',
+  'Ginabayan ng Diyos ang Kanyang bayan: haligi ng ulap sa araw, at haligi ng apoy sa gabi.',
+  'Ginagabayan tayo ng Diyos.',
+  'A pillar of cloud leading the people by day and a pillar of fire over their tents by night'),
+ (19, 'trapped-at-the-red-sea', 'Trapped at the Red Sea', 'Exodus 14:10–14',
+  'Hinabol sila ng hukbo ni Faraon hanggang sa Dagat na Pula. Natakot ang mga tao, pero sinabi ni Moises, “Huwag kayong matakot. Ang Panginoon ang lalaban para sa inyo.”',
+  'Kasama natin ang Diyos sa bawat laban.',
+  'Israelite families at the shore of the Red Sea, dust from Pharaoh’s chariots behind, Moses calming them'),
+ (20, 'the-sea-parts', 'The Sea Parts', 'Exodus 14:21–22',
+  'Iniunat ni Moises ang kanyang kamay sa dagat. Buong gabing nagpadala ang Diyos ng malakas na hangin hanggang mahati ang tubig.', '',
+  'Moses with his staff stretched out as the sea splits into two tall walls of water'),
+ (21, 'walking-on-dry-ground', 'Walking on Dry Ground', 'Exodus 14:22, 29',
+  'Tumawid ang mga Israelita sa gitna ng dagat sa tuyong lupa, may pader ng tubig sa kanan at sa kaliwa nila.',
+  'Gumagawa ang Diyos ng daan para iligtas tayo.',
+  'Families walking on dry ground between two walls of water'),
+ (22, 'miriams-song', 'Miriam’s Song', 'Exodus 15:1, 20–21',
+  'Pagkatawid, umawit at sumayaw si Miriam at ang mga babae, may hawak na tamburin, para purihin ang Diyos.',
+  'Pinupuri natin ang Diyos dahil iniligtas Niya tayo.',
+  'Miriam and the women dancing with tambourines on the far shore of the sea'),
+ (23, 'bitter-water-made-sweet', 'Bitter Water Made Sweet', 'Exodus 15:23–25',
+  'Mapait ang tubig sa Mara at hindi mainom. Itinuro ng Diyos kay Moises ang isang kahoy, at nang ihagis niya ito sa tubig, tumamis ang tubig.',
+  'Ginagawang matamis ng krus ni Jesus ang mapait.',
+  'Moses throwing a piece of wood into a pool as the water sparkles and turns sweet'),
+ (24, 'manna-from-heaven', 'Manna from Heaven', 'Exodus 16:13–18',
+  'Tuwing umaga, nagbigay ang Diyos ng manna, parang puting butil na tinapay mula sa langit. Kumuha ang bawat pamilya ng sapat para sa isang araw.',
+  'Si Jesus ang Tinapay ng Buhay (Juan 6:35).',
+  'Families gathering white flakes of manna from the ground at sunrise'),
+ (25, 'quail-in-the-camp', 'Quail in the Camp', 'Exodus 16:11–13',
+  'Kinagabihan, dumating ang napakaraming pugo at tinakpan ang buong kampo. May karne nang makakain ang bayan ng Diyos!',
+  'Ibinibigay ng Diyos ang ating mga pangangailangan.',
+  'Quail landing all over the camp while children laugh'),
+ (26, 'water-from-the-rock', 'Water from the Rock', 'Exodus 17:5–6',
+  'Walang tubig ang mga tao. Inutusan ng Diyos si Moises na hampasin ang bato, at bumulwak ang tubig mula rito.',
+  'Si Cristo ang Bato na nagbibigay ng buhay (1 Corinto 10:4).',
+  'Moses striking a rock with his staff as water gushes out'),
+ (27, 'holding-up-moses-arms', 'Holding Up Moses’ Arms', 'Exodus 17:10–13',
+  'Habang nakataas ang mga kamay ni Moises, nananalo ang Israel sa labanan. Nang mapagod siya, hinawakan nina Aaron at Hur ang mga kamay niya hanggang lumubog ang araw.',
+  'Nagtutulungan tayo sa panalangin.',
+  'Aaron and Hur holding up Moses’ tired arms on a hilltop'),
+ (28, 'jethros-wise-advice', 'Jethro’s Wise Advice', 'Exodus 18:13–24',
+  'Buong araw na inaayos ni Moises ang mga problema ng mga tao. Pinayuhan siya ng biyenan niyang si Jetro na pumili ng ibang mamumuno para tumulong sa kanya.', '',
+  'Jethro giving advice to a tired Moses surrounded by people waiting'),
+ (29, 'god-comes-down-on-sinai', 'God Comes Down on Mount Sinai', 'Exodus 19:16–20',
+  'Bumaba ang Diyos sa Bundok Sinai na may kulog, kidlat, makapal na ulap at apoy. Nanginig ang mga tao sa takot at paghanga.',
+  'Banal ang Diyos.',
+  'Mount Sinai wrapped in cloud, fire and lightning while the people watch in awe'),
+ (30, 'the-ten-commandments', 'The Ten Commandments', 'Exodus 20:1–17; 31:18',
+  'Ibinigay ng Diyos ang Sampung Utos at isinulat ang mga ito sa dalawang tapyas na bato.',
+  'Banal at mabuti ang kautusan ng Diyos (Roma 7:12).',
+  'Moses holding two stone tablets in a glowing cloud'),
+ (31, 'the-golden-calf', 'The Golden Calf', 'Exodus 32:1–6',
+  'Nainip ang mga tao sa paghihintay kay Moises. Gumawa si Aaron ng gintong guya, at sinamba ito ng mga tao.', '',
+  'People bowing around a golden calf while a worried Aaron stands beside it'),
+ (32, 'moses-breaks-the-tablets', 'Moses Breaks the Tablets', 'Exodus 32:19',
+  'Nang makita ni Moises ang gintong guya at ang pagsasayaw, nagalit siya at ibinagsak ang mga tapyas na bato hanggang mabasag.',
+  'Seryoso sa Diyos ang kasalanan.',
+  'Moses lifting the stone tablets to throw them down at the foot of the mountain'),
+ (33, 'moses-prays-for-the-people', 'Moses Prays for the People', 'Exodus 32:11–14, 30–32',
+  'Nagmakaawa si Moises sa Diyos na patawarin ang bayan, kahit siya pa ang mabura sa aklat ng Diyos.',
+  'Si Jesus ang namamagitan sa atin at sa Diyos (1 Timoteo 2:5).',
+  'Moses kneeling with arms lifted in prayer above the camp'),
+ (34, 'moses-sees-gods-glory', 'Moses Sees God’s Glory', 'Exodus 33:18–23',
+  'Hiniling ni Moises na makita ang kaluwalhatian ng Diyos. Inilagay siya ng Diyos sa siwang ng bato habang dumaraan ang Kanyang kaluwalhatian.',
+  'Mabuti ang Diyos.',
+  'Moses sheltering in the cleft of a rock as bright glory passes by'),
+ (35, 'moses-shining-face', 'Moses’ Shining Face', 'Exodus 34:29–35',
+  'Pagbaba ni Moises mula sa bundok, nagniningning ang mukha niya dahil nakipag-usap siya sa Diyos. Namangha ang mga tao.',
+  'Binabago tayo kapag kasama natin ang Diyos (2 Corinto 3:18).',
+  'Moses coming down the mountain with a glowing face while the people stare in amazement'),
+ (36, 'joyful-giving', 'Joyful Giving', 'Exodus 35:20–29; 36:5–7',
+  'Masayang nagdala ang mga tao ng ginto, tela at iba pang handog para sa tabernakulo, hanggang sobra-sobra na ang naibigay.',
+  'Mahal ng Diyos ang masayang nagbibigay (2 Corinto 9:7).',
+  'People joyfully piling up gifts of gold and cloth until there is more than enough'),
+ (37, 'building-the-tabernacle', 'Building the Tabernacle', 'Exodus 31:1–5; 36:8',
+  'Binigyan ng Diyos si Bezalel at ang iba pang manggagawa ng galing para gawin ang tabernakulo mula sa ginto, kahoy at magagandang tela.',
+  'Gamitin natin ang ating mga kakayahan para sa Diyos.',
+  'Bezalel and workers crafting gold, wood and colorful curtains for the tabernacle'),
+ (38, 'ark-of-the-covenant', 'The Ark of the Covenant', 'Exodus 25:10–22',
+  'Ipinagawa ng Diyos ang Kaban ng Tipan, isang kahong balot ng ginto na may dalawang kerubin sa ibabaw ng takip.',
+  'Itinuturo ng luklukan ng awa si Jesus, na nagdadala sa atin ng awa ng Diyos.',
+  'The golden Ark of the Covenant with two cherubim, behind the tabernacle curtain'),
+ (39, 'aaron-the-high-priest', 'Aaron the High Priest', 'Exodus 28:1–43',
+  'Pinili ng Diyos si Aaron bilang punong pari. Nagsuot siya ng espesyal na kasuotan, may baluti sa dibdib na may labindalawang bato para sa labindalawang lipi ng Israel.',
+  'Si Jesus ang ating Punong Pari (Hebreo 4:14).',
+  'Aaron in his high priest’s robe, ephod, breastpiece of twelve stones and turban'),
+ (40, 'gods-glory-fills-the-tabernacle', 'God’s Glory Fills the Tabernacle', 'Exodus 40:34–38',
+  'Nang matapos ang tabernakulo, tinakpan ito ng ulap at napuno ito ng kaluwalhatian ng Diyos. Kasama ng Diyos ang Kanyang bayan.',
+  'Si Jesus ang Diyos na kasama natin (Juan 1:14).',
+  'The glory cloud settling on the tabernacle while the people worship'),
+]
+
+EXODUS_EN = {
+ 1: ('A new Pharaoh made the Israelites slaves. He forced them to make bricks and work very hard.', 'God sees the suffering of His people (Exodus 3:7).'),
+ 2: ('Moses’ mother hid her baby in a basket among the reeds by the river. His big sister Miriam watched over him.', ''),
+ 3: ('Pharaoh’s daughter found the baby and felt sorry for him. Miriam brought their own mother to take care of Moses.', 'God protects His children.'),
+ 4: ('Moses ran away to Midian. At a well, he stood up for seven sisters and watered their sheep.', ''),
+ 5: ('Moses saw a bush on fire that did not burn up. God said, “Take off your sandals, for you are standing on holy ground.”', ''),
+ 6: ('God told Moses to throw down his staff. It became a snake! When he caught it by the tail, it turned back into a staff.', ''),
+ 7: ('Moses and Aaron stood before Pharaoh and said, “This is what the Lord says: Let My people go.” But Pharaoh refused.', ''),
+ 8: ('Pharaoh got angry. He stopped giving the slaves straw, but they still had to make just as many bricks.', ''),
+ 9: ('Aaron’s staff became a snake. Pharaoh’s magicians copied it, but Aaron’s snake swallowed up their snakes.', 'God’s power is greater than any other.'),
+ 10: ('Aaron stretched his staff over the river, and the water of the Nile turned to blood. The fish died and no one could drink the water.', ''),
+ 11: ('Huge numbers of frogs came up from the river and into the houses, the beds and even Pharaoh’s palace!', ''),
+ 12: ('God filled Egypt with gnats and flies. But there were no flies in Goshen, where God’s people lived.', 'God protects His people.'),
+ 13: ('Huge hailstones and lightning fell all over Egypt. Only in Goshen was there no hail.', ''),
+ 14: ('A huge swarm of locusts came and ate every plant and fruit left in Egypt.', ''),
+ 15: ('Thick darkness covered Egypt for three days. But all the Israelites had light in their homes.', 'Jesus is the Light of the world (John 8:12).'),
+ 16: ('Families put the blood of a lamb on their doorframes. When God saw the blood, He passed over that house.', 'Jesus is our Passover Lamb (1 Corinthians 5:7).'),
+ 17: ('At last Pharaoh let the Israelites go. God’s people marched joyfully out of Egypt, with Moses leading them.', 'Jesus sets us free from slavery to sin.'),
+ 18: ('God led His people with a pillar of cloud by day and a pillar of fire by night.', 'God guides us.'),
+ 19: ('Pharaoh’s army chased them to the Red Sea. The people were afraid, but Moses said, “Do not be afraid. The Lord will fight for you.”', 'God is with us in every battle.'),
+ 20: ('Moses stretched out his hand over the sea. All night God sent a strong wind that split the water in two.', ''),
+ 21: ('The Israelites crossed through the sea on dry ground, with walls of water on their right and on their left.', 'God makes a way to save us.'),
+ 22: ('Safe on the other side, Miriam and the women sang and danced with tambourines to praise God.', 'We praise God because He saved us.'),
+ 23: ('The water at Marah was too bitter to drink. God showed Moses a piece of wood, and when he threw it into the water, the water became sweet.', 'Jesus’ cross turns what is bitter into something sweet.'),
+ 24: ('Every morning God sent manna, white flakes of bread from heaven. Each family gathered just enough for the day.', 'Jesus is the Bread of Life (John 6:35).'),
+ 25: ('That evening, quail came and covered the whole camp. God’s people had meat to eat!', 'God provides what we need.'),
+ 26: ('The people had no water. God told Moses to strike the rock, and water gushed out of it.', 'Christ is the Rock who gives life (1 Corinthians 10:4).'),
+ 27: ('While Moses held up his hands, Israel won the battle. When he got tired, Aaron and Hur held up his arms until sunset.', 'We help each other through prayer.'),
+ 28: ('Moses spent all day settling the people’s problems. His father-in-law Jethro advised him to choose other leaders to help him.', ''),
+ 29: ('God came down on Mount Sinai with thunder, lightning, a thick cloud and fire. The people trembled in awe.', 'God is holy.'),
+ 30: ('God gave the Ten Commandments and wrote them on two tablets of stone.', 'God’s law is holy and good (Romans 7:12).'),
+ 31: ('The people grew tired of waiting for Moses. Aaron made a golden calf, and the people worshiped it.', ''),
+ 32: ('When Moses saw the golden calf and the dancing, he was so angry that he threw down the stone tablets and broke them.', 'Sin is serious to God.'),
+ 33: ('Moses begged God to forgive the people, even offering to be blotted out of God’s book himself.', 'Jesus stands between us and God (1 Timothy 2:5).'),
+ 34: ('Moses asked to see God’s glory. God put him in a gap in the rock while His glory passed by.', 'God is good.'),
+ 35: ('When Moses came down the mountain, his face shone because he had been talking with God. The people were amazed.', 'Being with God changes us (2 Corinthians 3:18).'),
+ 36: ('The people gladly brought gold, cloth and other gifts for the tabernacle, until there was more than enough.', 'God loves a cheerful giver (2 Corinthians 9:7).'),
+ 37: ('God gave Bezalel and the other workers skill to build the tabernacle from gold, wood and beautiful cloth.', 'We use our gifts for God.'),
+ 38: ('God had them make the Ark of the Covenant, a chest covered with gold, with two cherubim on its cover.', 'The mercy seat points to Jesus, who brings us God’s mercy.'),
+ 39: ('God chose Aaron to be the high priest. He wore special clothes, with a breastpiece of twelve stones for the twelve tribes of Israel.', 'Jesus is our High Priest (Hebrews 4:14).'),
+ 40: ('When the tabernacle was finished, the cloud covered it and God’s glory filled it. God was with His people.', 'Jesus is God with us (John 1:14).'),
+}
+assert set(EXODUS_EN) == {s[0] for s in EXODUS}
+
 BOOKS = [dict(slug='genesis', name='Genesis', scenes=GENESIS, en=GENESIS_EN,
-              blurb=('From Creation to Joseph: 49 stories.', 'Mula sa paglikha hanggang kay Jose: 49 na kuwento.'))]
+              blurb=('From Creation to Joseph: 49 stories.', 'Mula sa paglikha hanggang kay Jose: 49 na kuwento.')),
+         dict(slug='exodus', name='Exodus', scenes=EXODUS, en=EXODUS_EN,
+              blurb=('From slavery in Egypt to God’s glory in the tabernacle: 40 stories.', 'Mula sa pagkaalipin sa Ehipto hanggang sa kaluwalhatian ng Diyos sa tabernakulo: 40 na kuwento.'))]
 
 
 E = lambda s: html.escape(s, quote=True)
@@ -362,9 +559,14 @@ def book_page(bk):
         (have if os.path.exists(f'{img}/{fname(slug, s)}.jpg') else soon).append(s)
     for s in have:
         thumb(f'{img}/{fname(slug, s)}.jpg', f'{img}/{fname(slug, s)}.webp', 720)
+    if not have:  # no pictures yet: the hub lists it as coming soon, no page
+        return dict(slug=slug, name=bk['name'], blurb=bk['blurb'], n=0, total=len(bk['scenes']), cov=None)
     cover = f'{img}/{slug}-00-cover.jpg'
     if os.path.exists(cover):
         thumb(cover, f'{img}/{slug}-00-cover.webp', 1000)
+        cov = f'{slug}-00-cover'
+    else:
+        cov = fname(slug, have[0])
     zname = f'{slug}-bible-illustrations-dunong.zip'
     with zipfile.ZipFile(f'{d}/{zname}', 'w', zipfile.ZIP_STORED) as z:
         for f in ([cover] if os.path.exists(cover) else []) + [f'{img}/{fname(slug, s)}.jpg' for s in have]:
@@ -389,7 +591,7 @@ def book_page(bk):
             {"@type": "ListItem", "position": 2, "name": "Free Bible Illustrations for Kids", "item": B + '/bible-illustrations/'},
             {"@type": "ListItem", "position": 3, "name": bk['name'], "item": url}]}], ensure_ascii=False)
     o = HEAD.format(title=E(title), desc=E(desc), url=url, ogt=E(f'Free Bible Illustrations for Kids: {bk["name"]}'),
-                    img=f'{B}/{cover}', ld=ld.replace('</', '<\\/'), css=CSS)
+                    img=f'{B}/{img}/{cov}.jpg', ld=ld.replace('</', '<\\/'), css=CSS)
     o += f'''<header class="hero">
  <div class="nav"><a href="/bible-illustrations/">‹ Free Bible Illustrations</a><a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></div>
  <div class="hin"><div>
@@ -399,7 +601,7 @@ def book_page(bk):
  {T(f"Colorful pictures of the stories in {E(bk['name'])}, each with its Bible verse and a short story to read to the children. Download them free for Sunday School, VBS, Bible class or family devotions.",
     f"Mga makukulay na larawan ng mga kuwento sa {E(bk['name'])}, may Bible verse at maikling kuwento sa ilalim ng bawat isa. I-download nang libre at gamitin sa Sunday School, VBS, Bible class o family devotion.", 'p')}
  <div class="acts"><a class="btn" href="{zname}" download>{DL_ICON} {T(f"Download all ({n} pictures, ZIP)", f"I-download lahat ({n} larawan, ZIP)")}</a><span class="note">{zmb:.0f} MB · {T("No sign-up", "Walang sign-up")}</span></div>
- </div><img src="img/{slug}-00-cover.webp" width="1000" height="558" alt="{COVER_ALT}"></div>
+ </div><img src="img/{cov}.webp" width="1000" height="558" alt="{COVER_ALT if cov.endswith("-00-cover") else E(have[0][6])}"></div>
 </header>
 <main><div class="wrap">
 <h2 id="pictures">{T(f"{n} of {total} pictures", f"{n} sa {total} na larawan")}</h2>
@@ -438,7 +640,7 @@ def book_page(bk):
     o += TAIL
     os.makedirs(d, exist_ok=True)
     open(f'{d}/index.html', 'w', encoding='utf-8').write(o)
-    return dict(slug=slug, name=bk['name'], blurb=bk['blurb'], n=n, total=total)
+    return dict(slug=slug, name=bk['name'], blurb=bk['blurb'], n=n, total=total, cov=cov)
 
 
 def hub(info):
@@ -452,8 +654,9 @@ def hub(info):
                          {"@type": "Question", "name": "Are the Bible illustrations really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No payment, no sign-up and no watermark."}},
                          {"@type": "Question", "name": "Can I print them or use them in slides and worksheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can use them in Sunday School, VBS, Bible class, church, school and at home. Just do not sell the pictures."}}]}],
                     ensure_ascii=False)
-    first = info[0]
-    o = HEAD.format(title=E(title), desc=E(desc), url=url, ogt='Free Bible Illustrations for Kids', img=f'{B}/bible-illustrations/{first["slug"]}/img/{first["slug"]}-00-cover.jpg',
+    pub = [b for b in info if b['n']]
+    first = pub[0]
+    o = HEAD.format(title=E(title), desc=E(desc), url=url, ogt='Free Bible Illustrations for Kids', img=f'{B}/bible-illustrations/{first["slug"]}/img/{first["cov"]}.jpg',
                     ld=ld.replace('</', '<\\/'), css=CSS)
     o += f'''<header class="hero">
  <div class="nav"><a href="/">‹ Dunong Agapay</a><a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></div>
@@ -464,17 +667,20 @@ def hub(info):
  {T("Colorful pictures of Bible stories for Sunday School teachers, VBS workers and parents. Each picture comes with its Bible verse and a short story. Download them free, with no sign-up.",
     "Makukulay na larawan ng mga Bible story para sa Sunday School teachers, VBS workers at magulang. Bawat larawan ay may Bible verse at maikling kuwento. I-download nang libre, walang sign-up.", 'p')}
  <div class="acts"><a class="btn" href="/bible-illustrations/{first["slug"]}/">{T(f"See {E(first['name'])} ›", f"Tingnan ang {E(first['name'])} ›")}</a></div>
- </div><img src="/bible-illustrations/{first["slug"]}/img/{first["slug"]}-00-cover.webp" width="1000" height="558" alt="{COVER_ALT}"></div>
+ </div><img src="/bible-illustrations/{first["slug"]}/img/{first["cov"]}.webp" width="1000" height="558" alt="{COVER_ALT}"></div>
 </header>
 <main><div class="wrap">
 <h2>{T("Books of the Bible", "Mga aklat ng Biblia")}</h2>
 <div class="books">
 '''
-    for b in info:
-        o += (f'<a class="bk" href="/bible-illustrations/{b["slug"]}/"><img src="/bible-illustrations/{b["slug"]}/img/{b["slug"]}-00-cover.webp" width="1000" height="558" loading="lazy" alt="">'
+    for b in pub:
+        o += (f'<a class="bk" href="/bible-illustrations/{b["slug"]}/"><img src="/bible-illustrations/{b["slug"]}/img/{b["cov"]}.webp" width="1000" height="558" loading="lazy" alt="">'
               f'<div><h3>{E(b["name"])}</h3><p>{T(E(b["blurb"][0]) + f" {b["n"]} ready to download.", E(b["blurb"][1]) + f" {b["n"]} na ang puwedeng i-download.")}</p>'
               f'<span>{T("See the pictures ›", "Tingnan ang mga larawan ›")}</span></div></a>\n')
-    o += f'''<div class="bk ns"><div><h3>{T("Exodus and more", "Exodus at iba pa")}</h3><p>{T("More books of the Bible are coming.", "Susunod ang iba pang aklat ng Biblia.")}</p></div></div>
+    for b in info:
+        if not b['n']:
+            o += (f'<div class="bk ns"><div><h3>{E(b["name"])}</h3><p>{T(E(b["blurb"][0]) + " Coming soon.", E(b["blurb"][1]) + " Paparating na.")}</p></div></div>\n')
+    o += f'''<div class="bk ns"><div><h3>{T("More books", "Iba pang aklat")}</h3><p>{T("More books of the Bible are coming.", "Susunod ang iba pang aklat ng Biblia.")}</p></div></div>
 </div>
 <h2 id="use">{T("Terms of use", "Paalala sa paggamit")}</h2>
 <div class="ex"><ul class="en">
