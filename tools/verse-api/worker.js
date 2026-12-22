@@ -25,8 +25,12 @@ function cors(req) {
 function json(req, body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...cors(req), ...extra } });
 }
+/* The list of Bible IDs is kept for a week (in this worker and in Cloudflare's cache), so finding them does not spend the monthly API.Bible calls. */
+const IDS_KEY = 'https://verse-api.dunong.org/__ids';
 async function bibleIds(env) {
   if (ids && Date.now() - idsAt < 6 * 3600e3) return ids;
+  const edge = typeof caches !== 'undefined' && caches.default;
+  if (edge) { try { const hit = await edge.match(IDS_KEY); if (hit) { ids = await hit.json(); idsAt = Date.now(); return ids; } } catch (e) {} }
   const out = {};
   for (const k of Object.keys(WANT)) { const v = env['BIBLE_' + k.toUpperCase()]; if (v) out[k] = v; }
   if (Object.keys(out).length < Object.keys(WANT).length) {
@@ -40,7 +44,9 @@ async function bibleIds(env) {
       if (hit) out[k] = hit.id;
     }
   }
-  ids = out; idsAt = Date.now(); return out;
+  ids = out; idsAt = Date.now();
+  if (edge && Object.keys(out).length) { try { await edge.put(IDS_KEY, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=604800' } })); } catch (e) {} }
+  return out;
 }
 function clean(t) {
   return String(t || '').replace(/\[\d+\]/g, ' ').replace(/[\u00b6]/g, ' ').replace(/\s+/g, ' ').trim();

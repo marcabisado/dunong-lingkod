@@ -118,6 +118,13 @@ input[type=range]{width:100%;accent-color:#8a6a1f}
 #rvcanvas{display:block;width:100%;height:auto;border-radius:10px;cursor:pointer;background:var(--line)}
 #rvstage:fullscreen{background:#000;display:grid;place-items:center;margin:0}
 #rvstage:fullscreen #rvcanvas{width:auto;height:auto;max-width:100vw;max-height:100vh;border-radius:0}
+
+.samplenote{background:var(--gold);color:#2e2618;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:.9rem}
+.bkline{font-size:.84rem;color:var(--muted);margin:2px 0 10px}
+dialog#bk{border:1px solid var(--line);border-radius:16px;padding:22px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink);font:inherit}
+dialog#bk::backdrop{background:rgba(0,0,0,.45)}
+dialog#bk h2{font-size:1.1rem;margin:0 0 8px}
+dialog#bk p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
 footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
 </style>
 <header class="top">
@@ -143,17 +150,19 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
       <option value="series" data-tl="Sermon series: 6 na linggo">Sermon series: 6 weeks</option>
       <option value="blank" data-tl="Blangko: 4 na lesson">Blank: 4 lessons</option>
     </select>
-    <button type="button" class="btn main" id="plannew" data-tl="Gumawa ng bagong plan">Make a new plan</button>
-    <label class="btn" for="planopen" data-tl="Magbukas ng plan file">Open a plan file</label><input type="file" id="planopen" accept=".json,application/json" hidden>
+    <button type="button" class="btn main" id="plannew" data-tl="Gumawa ng sarili kong plan">Make my own plan</button>
+    <label class="btn" for="planopen" data-tl="Magbukas ng plan mula sa Excel file">Open a plan from an Excel file</label><input type="file" id="planopen" accept=".xlsx,.json" hidden>
   </div>
   <div id="planbody" hidden>
+    <p class="samplenote" id="samplenote" hidden data-tl="Sample VBS plan ito para makita mo kung paano gumagana ang mode. Pindutin ang Buksan sa kahit anong kahon para makita ang mga larawan nito. Kapag handa ka na, pumili ng klase ng plan sa itaas at pindutin ang &quot;Gumawa ng sarili kong plan&quot;.">This is a sample VBS plan so you can see what this mode does. Press Open on any box to see its images. When you are ready, choose a kind of plan above and press &ldquo;Make my own plan&rdquo;.</p>
     <div class="row">
       <select id="plansel" aria-label="Plan"></select>
       <input type="text" id="planname" aria-label="Plan name">
       <input type="text" id="rowword" aria-label="Word for each row" style="width:110px" title="Day, Week, Lesson...">
-      <button type="button" class="btn" id="plansave" data-tl="I-save ang plan sa file">Save plan to a file</button>
+      <button type="button" class="btn" id="plansave" data-tl="I-download bilang Excel">Download as Excel</button>
       <button type="button" class="btn" id="plandel" data-tl="Burahin ang plan">Delete plan</button>
     </div>
+    <p class="bkline" id="bkline"></p>
     <div class="gridwrap"><table id="pgrid"></table></div>
     <div class="row">
       <button type="button" class="btn" id="addrow" data-tl="+ Dagdag na row">+ Add a row</button>
@@ -325,6 +334,11 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
   <p class="note" id="credit"></p>
 </section>
 </div>
+<dialog id="bk" aria-labelledby="bkh">
+  <h2 id="bkh" data-tl="I-download ang kopya ng plan mo">Download a copy of your plan</h2>
+  <p data-tl="Naka-save ang plan sa device na ito lang. Mag-download ng Excel copy para hindi mawala kapag na-clear ang browser o napalitan ang phone, at para maipasa sa ibang teacher.">Your plan is saved on this device only. Download an Excel copy so it is not lost if the browser is cleared or the phone is replaced, and so you can pass it to another teacher.</p>
+  <div class="row"><button type="button" class="btn main" id="bkdl" data-tl="I-download bilang Excel">Download as Excel</button><button type="button" class="btn" id="bklater" data-tl="Mamaya na">Remind me later</button></div>
+</dialog>
 <footer><a class="made" href="https://dunong.org" target="_blank" rel="noopener">Made by Dunong</a></footer>
 </div>
 <!--lfoot--><footer class="lfoot" style="padding:22px max(4vw,16px);text-align:center;font-size:15px"><a href="/" style="font-weight:600">Dunong Agapay</a> · <a href="/guides/" style="font-weight:600" data-tl="Mga gabay">Guides</a> · <a href="/privacy/" style="font-weight:600">Privacy</a></footer><!--/lfoot-->
@@ -341,14 +355,16 @@ const TX={en:{dl:'Download',saved:'Saved: ',cancel:'Download cancelled.',dling:'
   sharing:'Preparing the images...',shared:'Shared.',noshare:'This browser cannot hand images to Facebook. The images were downloaded instead: open Facebook, start a post and add them as photos.',sharefail:'Sharing did not go through. You can download the images and add them to your post.',
   pct:n=>'about '+n+'% blank',open:'Open',easy:'Easy',medium:'Medium',hard:'Hard',delq:'Tap again to delete',del:'Delete plan',pempty:'No verses yet. Type a reference in a box first.',pmaking:n=>'Making image '+n+'...',
   pfill:(a,b)=>'Getting verse '+a+' of '+b+'...',pfilled:(a,b)=>a+' filled in'+(b?', '+b+' could not be found':'')+'.',pbad:'That file is not a verse plan.',padded:n=>'Added to the plan "'+n+'".',editing:'Editing: ',
-  rvempty:'No verses to review yet. Add verses to a plan first.',allg:'All groups',rvtitle:'Verses we have learned',rvtap:'Pick a random verse to begin'},
+  rvempty:'No verses to review yet. Add verses to a plan first.',allg:'All groups',rvtitle:'Verses we have learned',rvtap:'Pick a random verse to begin',
+  bknone:'Not downloaded yet. This plan is saved on this device only.',bkok:d=>'Excel copy downloaded '+d+'. No changes since then.',bkold:d=>'Changed since the Excel copy of '+d+'. Download it again.',xbad:'Could not read that Excel file. Use a file made by "Download as Excel".',xload:'Could not load the Excel tool. Check your internet and try again.',xopened:n=>'Opened the plan "'+n+'".'},
  tl:{dl:'I-download',saved:'Na-save: ',cancel:'Hindi itinuloy ang download.',dling:'Dina-download: ',zip:'Inihahanda ang ZIP...',badphoto:'Hindi mabasa ang photo na iyon. Subukan ang JPG o PNG.',
   loading:'Nilo-load ang Biblia. Ilang segundo ito sa unang beses...',noref:'Hindi ko mabasa ang reference. I-type nang ganito: Juan 3:16 o 1 Corinto 13:4-7.',nonet:'Hindi ma-load ang Bibliang iyon. I-check ang internet at subukan ulit.',got:'Nailagay ang verse: ',own:'I-paste o i-type ang verse sa ibaba, eksakto sa nakasulat sa Biblia mo.',noverse:'Wala ang verse na iyon sa version na ito. I-check ang chapter at verse.',fetching:'Kinukuha ang verse...',toomany:'Para sa NKJV, NIV at NLT, hanggang 10 verses lang sa isang kuha.',
   nsel:n=>n+' larawan ang napili.',none:'Lagyan muna ng check ang kahit isang larawan.',part:(a,b)=>'Part '+a+' ng '+b,week:'Week ',
   sharing:'Inihahanda ang mga larawan...',shared:'Na-share na.',noshare:'Hindi kayang ipasa ng browser na ito ang mga larawan sa Facebook. Na-download na lang ang mga ito: buksan ang Facebook, gumawa ng post at idagdag bilang photos.',sharefail:'Hindi natuloy ang pag-share. Puwede mong i-download ang mga larawan at idagdag sa post mo.',
   pct:n=>'mga '+n+'% ang blank',open:'Buksan',easy:'Easy',medium:'Medium',hard:'Hard',delq:'Pindutin ulit para burahin',del:'Burahin ang plan',pempty:'Wala pang verse. Mag-type muna ng reference sa isang kahon.',pmaking:n=>'Ginagawa ang larawan '+n+'...',
   pfill:(a,b)=>'Kinukuha ang verse '+a+' sa '+b+'...',pfilled:(a,b)=>a+' ang nailagay'+(b?', '+b+' ang hindi nahanap':'')+'.',pbad:'Hindi verse plan ang file na iyon.',padded:n=>'Naidagdag sa plan na "'+n+'".',editing:'Ine-edit: ',
-  rvempty:'Wala pang verse na mare-review. Magdagdag muna ng verse sa isang plan.',allg:'Lahat ng grupo',rvtitle:'Mga verse na natutunan natin',rvtap:'Pumili ng random verse para magsimula'}};
+  rvempty:'Wala pang verse na mare-review. Magdagdag muna ng verse sa isang plan.',allg:'Lahat ng grupo',rvtitle:'Mga verse na natutunan natin',rvtap:'Pumili ng random verse para magsimula',
+  bknone:'Hindi pa nada-download. Sa device na ito lang naka-save ang plan.',bkok:d=>'Na-download ang Excel copy noong '+d+'. Walang nabago mula noon.',bkold:d=>'May nabago mula sa Excel copy noong '+d+'. I-download ulit.',xbad:'Hindi mabasa ang Excel file na iyon. Gamitin ang file na galing sa "I-download bilang Excel".',xload:'Hindi ma-load ang Excel tool. I-check ang internet at subukan ulit.',xopened:n=>'Nabuksan ang plan na "'+n+'".'}};
 const t=k=>TX[lang()][k];
 const MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],tl:['Enero','Pebrero','Marso','Abril','Mayo','Hunyo','Hulyo','Agosto','Setyembre','Oktubre','Nobyembre','Disyembre']};
 
@@ -500,10 +516,15 @@ const VERSE_API='https://verse-api.dunong.org';
 const API_V={nkjv:{a:'NKJV',n:'New King James Version'},niv:{a:'NIV',n:'New International Version'},nlt:{a:'NLT',n:'New Living Translation'}};
 Object.keys(API_V).forEach(k=>{VERS[k]=Object.assign({api:true,tl:false,credit:''},API_V[k])});
 const USFM='GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
-let wantVer='';
+let wantVer='',hadVer=false;const SAMPLE_TEXT='I have hidden Your word in my heart that I might not sin against You.',SK='memory-verse-sample-v1';
+/* the opening sample verse in a licensed version is fetched once per device, then kept, to spare the API.Bible allowance */
+function sampleFor(k){if(openCell()||$("verse").value!==SAMPLE_TEXT||!parseRef($("ref").value))return;let c={};try{c=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
+  if(c[k]&&c[k].text){$("verse").value=c[k].text;VERS[k].credit=c[k].credit||'';showCredit();render();return}
+  lookup(k,$("ref").value).then(res=>{if(!res.text||verKey()!==k||$("verse").value!==SAMPLE_TEXT)return;$("verse").value=res.text;showCredit();render();try{c[k]={text:res.text,credit:VERS[k].credit};localStorage.setItem(SK,JSON.stringify(c))}catch(e){}})}
 fetch(VERSE_API+'/').then(r=>r.json()).then(j=>{const vs=(j&&j.ok&&j.versions||[]).filter(k=>API_V[k]);if(!vs.length)return;
   const g=document.createElement('optgroup');g.label='NKJV, NIV, NLT (internet)';vs.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=API_V[k].a+' \u00b7 '+API_V[k].n;g.append(o)});
-  $("ver").insertBefore(g,$("ver").querySelector('option[value=own]'));if(vs.includes(wantVer)){$("ver").value=wantVer;showCredit();render()}}).catch(()=>{});
+  $("ver").insertBefore(g,$("ver").querySelector('option[value=own]'));if(DB.plans.length&&mode==='plan')drawGrid();
+  const pick=vs.includes(wantVer)?wantVer:(!hadVer&&!openCell()&&vs.includes('nkjv')?'nkjv':'');if(pick&&!openCell()){$("ver").value=pick;prefVer=pick;showCredit();render();remember();sampleFor(pick)}else if(pick)prefVer=pick}).catch(()=>{});
 function track(tok){if(!tok)return;window.fumsData=window.fumsData||[];window.fums=window.fums||function(){window.fumsData.push(arguments)};
   if(!document.getElementById('fumsjs')){const sc=document.createElement('script');sc.id='fumsjs';sc.async=true;sc.src='https://pkg.api.bible/fumsV3.min.js';document.body.append(sc)}
   window.fums('trackView',tok)}
@@ -640,7 +661,7 @@ $("date").addEventListener("change",()=>{$("week").value=weekOf(theDate())});
 $("shuffle").addEventListener("click",()=>{$("seed").value=String(Math.floor(Math.random()*1e6)+1);$("seed").dispatchEvent(new Event("input",{bubbles:true}))});
 $("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{photo=im;bgKey="";$("nophoto").hidden=false;$("dimrow").hidden=false;render()};im.onerror=()=>say(t('badphoto'));im.src=URL.createObjectURL(f)});
 $("nophoto").addEventListener("click",()=>{photo=null;bgKey="";$("photo").value="";$("nophoto").hidden=true;$("dimrow").hidden=true;render()});
-document.addEventListener("agapaylang",()=>{showSel();if(cards.length)render();if(DB.plans.length){drawGrid();showCellNote()}if(mode==='review'){rvFill();rvDraw()}});
+document.addEventListener("agapaylang",()=>{showSel();if(cards.length)render();if(DB.plans.length){drawGrid();showCellNote();showBackup()}if(mode==='review'){rvFill();rvDraw()}});
 
 /* ---------- choosing, saving and sharing ---------- */
 function say(x){$("msg").textContent=x}
@@ -674,12 +695,14 @@ $("share").addEventListener("click",async()=>{const list=chosen();if(!list.lengt
 /* ---------- verse plans: rows are days, weeks or lessons; columns are groups. Saved on this device. ---------- */
 const PK='memory-verse-plans-v1';
 let DB={plans:[],cur:''},cell=null,mode='single';
-function loadDB(){try{const o=JSON.parse(localStorage.getItem(PK)||'null');if(o&&Array.isArray(o.plans))DB=o}catch(e){}}
+const SAMPLE={"name": "Sample VBS plan", "word": "Day", "cols": [{"name": "Primary", "ver": "bsb", "diff": "easy"}, {"name": "Middlers", "ver": "bsb", "diff": "easy"}, {"name": "Juniors", "ver": "bsb", "diff": "medium"}, {"name": "Teens", "ver": "bsb", "diff": "hard"}], "rows": [{"label": "Day 1", "cells": [{"ref": "Psalm 23:1", "text": "The LORD is my shepherd; I shall not want."}, {"ref": "Psalm 100:3", "text": "Know that the LORD is God. It is He who made us, and we are His; we are His people, and the sheep of His pasture."}, {"ref": "Psalm 23:1-2", "text": "The LORD is my shepherd; I shall not want. He makes me lie down in green pastures; He leads me beside quiet waters."}, {"ref": "Psalm 23:1-3", "text": "The LORD is my shepherd; I shall not want. He makes me lie down in green pastures; He leads me beside quiet waters. He restores my soul; He guides me in the paths of righteousness for the sake of His name."}]}, {"label": "Day 2", "cells": [{"ref": "John 10:11", "text": "I am the good shepherd. The good shepherd lays down His life for the sheep."}, {"ref": "John 10:14", "text": "I am the good shepherd. I know My sheep and My sheep know Me,"}, {"ref": "John 10:14-15", "text": "I am the good shepherd. I know My sheep and My sheep know Me, just as the Father knows Me and I know the Father. And I lay down My life for the sheep."}, {"ref": "John 10:27-28", "text": "My sheep listen to My voice; I know them, and they follow Me. I give them eternal life, and they will never perish. No one can snatch them out of My hand."}]}, {"label": "Day 3", "cells": [{"ref": "Luke 19:10", "text": "For the Son of Man came to seek and to save the lost."}, {"ref": "Isaiah 53:6", "text": "We all like sheep have gone astray, each one has turned to his own way; and the LORD has laid upon Him the iniquity of us all."}, {"ref": "Luke 15:7", "text": "In the same way, I tell you that there will be more joy in heaven over one sinner who repents than over ninety-nine righteous ones who do not need to repent."}, {"ref": "Romans 5:8", "text": "But God proves His love for us in this: While we were still sinners, Christ died for us."}]}, {"label": "Day 4", "cells": [{"ref": "John 14:15", "text": "If you love Me, you will keep My commandments."}, {"ref": "Proverbs 3:5", "text": "Trust in the LORD with all your heart, and lean not on your own understanding;"}, {"ref": "Proverbs 3:5-6", "text": "Trust in the LORD with all your heart, and lean not on your own understanding; in all your ways acknowledge Him, and He will make your paths straight."}, {"ref": "Psalm 119:9-11", "text": "How can a young man keep his way pure? By guarding it according to Your word. With all my heart I have sought You; do not let me stray from Your commandments. I have hidden Your word in my heart that I might not sin against You."}]}, {"label": "Day 5", "cells": [{"ref": "Mark 16:15", "text": "And He said to them, “Go into all the world and preach the gospel to every creature.”"}, {"ref": "Matthew 5:16", "text": "In the same way, let your light shine before men, that they may see your good deeds and glorify your Father in heaven."}, {"ref": "Matthew 28:19", "text": "Therefore go and make disciples of all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Spirit,"}, {"ref": "Matthew 28:19-20", "text": "Therefore go and make disciples of all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Spirit, and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age."}]}]};
+function loadDB(){try{const o=JSON.parse(localStorage.getItem(PK)||'null');if(o&&Array.isArray(o.plans))DB=o}catch(e){}
+  if(!DB.seeded){DB.seeded=true;if(!DB.plans.length){const pl=JSON.parse(JSON.stringify(SAMPLE));pl.id=uid();pl.sample=true;DB.plans.push(pl);DB.cur=pl.id}saveDB()}}
 function saveDB(){try{localStorage.setItem(PK,JSON.stringify(DB))}catch(e){}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const PRESETS={vbs:{name:'VBS',word:'Day',rows:5,cols:[['Primary','easy'],['Middlers','easy'],['Juniors','medium'],['Teens','hard']]},ss:{name:'Sunday School',word:'Week',rows:13,cols:[['Kids','easy'],['Youth','medium']]},
   weekly:{name:'Church memory verse',word:'Week',rows:52,cols:[['Church','medium']]},series:{name:'Sermon series',word:'Week',rows:6,cols:[['Church','medium']]},blank:{name:'My verse plan',word:'Lesson',rows:4,cols:[['Class','medium']]}};
-function defVer(){const k=verKey();return k==='own'?'bsb':k}
+function defVer(){return VERS[prefVer]&&[...$("ver").options].some(o=>o.value===prefVer)?prefVer:'bsb'}
 function newPlan(k,rows){const p=PRESETS[k]||PRESETS.blank,ver=defVer(),n=rows==null?p.rows:rows,pl={id:uid(),name:p.name,word:p.word,cols:p.cols.map(([nm,d])=>({name:nm,ver,diff:d})),rows:[]};
   for(let i=1;i<=n;i++)pl.rows.push({label:p.word+' '+i,cells:p.cols.map(()=>({ref:'',text:''}))});DB.plans.push(pl);DB.cur=pl.id;saveDB();return pl}
 function curPlan(){return DB.plans.find(p=>p.id===DB.cur)||DB.plans[0]||null}
@@ -689,7 +712,7 @@ function cellVer(ce,col){return ce.ver||col.ver}
 function pmsg(x){$("pmsg").textContent=x}
 function verOptions(sel,val){sel.textContent='';[...$("ver").querySelectorAll('option')].forEach(o=>{if(o.value==='own')return;const n=document.createElement('option');n.value=o.value;n.textContent=VERS[o.value]?VERS[o.value].a+(VERS[o.value].tl?' (Tagalog)':''):o.value;sel.append(n)});sel.value=val;if(sel.value!==val&&val){const n=document.createElement('option');n.value=val;n.textContent=VERS[val]?VERS[val].a:val;sel.append(n);sel.value=val}}
 function drawGrid(){const pl=curPlan();$("planbody").hidden=!pl;const sel=$("plansel");sel.textContent='';DB.plans.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;sel.append(o)});
-  if(!pl)return;sel.value=pl.id;$("planname").value=pl.name;$("rowword").value=pl.word;const tb=$("pgrid");tb.textContent='';
+  if(!pl)return;sel.value=pl.id;$("samplenote").hidden=!pl.sample;showBackup();$("planname").value=pl.name;$("rowword").value=pl.word;const tb=$("pgrid");tb.textContent='';
   const hr=tb.insertRow(),h0=document.createElement('th');hr.append(h0);
   pl.cols.forEach((col,c)=>{const th=document.createElement('th'),top=document.createElement('div');top.className='cellin';
     const nm=document.createElement('input');nm.type='text';nm.value=col.name;nm.setAttribute('aria-label','Group name');nm.addEventListener('input',()=>{col.name=nm.value;saveDB();showCellNote();if(openCell())queue()});top.append(nm);
@@ -706,9 +729,9 @@ function drawGrid(){const pl=curPlan();$("planbody").hidden=!pl;const sel=$("pla
       const ob=document.createElement('button');ob.type='button';ob.className='mini';ob.textContent=t('open');ob.addEventListener('click',()=>showCell(pl.id,r,c));w2.append(inp,ob);td.append(w2)})})}
 async function fillCell(pl,r,c){const ce=pl.rows[r].cells[c],k=cellVer(ce,pl.cols[c]);if(!ce.ref||k==='own')return false;const res=await lookup(k,ce.ref);if(res.text){ce.text=res.text;saveDB();return true}return false}
 function showCellNote(){const o=openCell();$("cellnote").hidden=!o;if(o)$("cellname").textContent=t('editing')+o.pl.name+' \u203a '+cellStamp(o.pl,o.row,o.col).replace(/\s+\u00b7\s+/,' \u203a ');layoutMode()}
-function showCell(pid,r,c){cell={pid,r,c};const o=openCell();if(!o){cell=null;return}const k=cellVer(o.ce,o.col);$("ref").value=o.ce.ref;$("ver").value=k;if($("ver").value!==k){$("ver").value='own';$("ownv").value=o.ce.own||''}
+function showCell(pid,r,c,quiet){cell={pid,r,c};const o=openCell();if(!o){cell=null;return}const k=cellVer(o.ce,o.col);$("ref").value=o.ce.ref;$("ver").value=k;if($("ver").value!==k){$("ver").value='own';$("ownv").value=o.ce.own||''}
   $("ownrow").hidden=verKey()!=='own';$("verse").value=o.ce.text||'';$("hint").checked=DIFF[o.col.diff].hint;$("gmsg").textContent='';showCredit();drawGrid();showCellNote();
-  if(!o.ce.text&&o.ce.ref)getVerse();else render();$("form").scrollIntoView({behavior:'smooth',block:'nearest'})}
+  if(!o.ce.text&&o.ce.ref)getVerse();else render();if(!quiet)$("form").scrollIntoView({behavior:'smooth',block:'nearest'})}
 function closeCell(){if(!cell)return;cell=null;showCellNote();drawGrid();render()}
 function syncCell(){const o=openCell();if(!o)return;o.ce.ref=$("ref").value.trim();o.ce.text=$("verse").value;if(verKey()==='own'){o.ce.ver='own';o.ce.own=$("ownv").value}saveDB();
   const td=$('pc-'+cell.r+'-'+cell.c);if(td){td.querySelector('input').value=o.ce.ref;td.classList.toggle('has',!!o.ce.text.trim())}}
@@ -724,19 +747,52 @@ let delT=0;$("plandel").addEventListener("click",()=>{const pl=curPlan();if(!pl)
 $("addrow").addEventListener("click",()=>{const pl=curPlan();if(!pl)return;pl.rows.push({label:pl.word+' '+(pl.rows.length+1),cells:pl.cols.map(()=>({ref:'',text:''}))});saveDB();drawGrid()});
 $("addcol").addEventListener("click",()=>{const pl=curPlan();if(!pl)return;pl.cols.push({name:'Group '+(pl.cols.length+1),ver:pl.cols[0]?pl.cols[0].ver:defVer(),diff:'medium'});pl.rows.forEach(r=>r.cells.push({ref:'',text:''}));saveDB();drawGrid()});
 $("fillall").addEventListener("click",async()=>{const pl=curPlan();if(!pl)return;const todo=[];pl.rows.forEach((row,r)=>row.cells.forEach((ce,c)=>{if(ce.ref&&!(ce.text&&ce.text.trim()))todo.push([r,c])}));let ok=0;
-  for(let i=0;i<todo.length;i++){pmsg(t('pfill')(i+1,todo.length));if(await fillCell(pl,todo[i][0],todo[i][1]))ok++}pmsg(t('pfilled')(ok,todo.length-ok));drawGrid()});
-$("plansave").addEventListener("click",()=>{const pl=curPlan();if(!pl)return;save((clean(pl.name)||'verse-plan')+'.json',new Blob([JSON.stringify({app:'dunong-memory-verse-plan',v:1,plan:pl},null,1)],{type:'application/json'}))});
-$("planopen").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),pl=o&&o.plan;if(!pl||!Array.isArray(pl.cols)||!Array.isArray(pl.rows)||!pl.cols.length)throw 0;
-    const good={id:uid(),name:String(pl.name||'Verse plan'),word:String(pl.word||'Day'),cols:pl.cols.map(c=>({name:String(c.name||''),ver:VERS[c.ver]?c.ver:'bsb',diff:DIFF[c.diff]?c.diff:'medium'})),rows:pl.rows.map(r=>({label:String(r.label||''),cells:pl.cols.map((_,i)=>{const ce=(r.cells||[])[i]||{},n={ref:String(ce.ref||''),text:String(ce.text||'')};if(ce.ver==='own'){n.ver='own';n.own=String(ce.own||'')}return n})}))};
-    closeCell();DB.plans.push(good);DB.cur=good.id;saveDB();drawGrid();pmsg('')}catch(err){pmsg(t('pbad'))}});
+  for(let i=0;i<todo.length;i++){pmsg(t('pfill')(i+1,todo.length));if(await fillCell(pl,todo[i][0],todo[i][1]))ok++}pmsg(t('pfilled')(ok,todo.length-ok));drawGrid();showBackup();remindSoon()});
+/* ---------- Excel copy of a plan, and the reminder to download it ---------- */
+function planSig(pl){const x=JSON.stringify([pl.name,pl.word,pl.cols,pl.rows]);let h=0;for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return x.length+':'+h}
+function filled(pl){let n=0;pl.rows.forEach(r=>r.cells.forEach(c=>{if(c.ref)n++}));return n}
+function isDirty(pl){return!!pl&&!pl.sample&&filled(pl)>0&&planSig(pl)!==pl.bsig}
+function niceDate(ms){const d=new Date(ms);return MONTHS[lang()][d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
+function showBackup(){const pl=curPlan(),e=$("bkline");if(!pl||pl.sample||!filled(pl)){e.textContent='';return}e.textContent=!pl.bat?t('bknone'):isDirty(pl)?t('bkold')(niceDate(pl.bat)):t('bkok')(niceDate(pl.bat))}
+let remT;function remindSoon(){clearTimeout(remT);remT=setTimeout(maybeRemind,20000)}
+function maybeRemind(){const pl=curPlan(),d=$("bk");if(!pl||d.open||!isDirty(pl)||filled(pl)<3||Date.now()-(pl.rat||0)<864e5)return;pl.rat=Date.now();saveDB();if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function closeBk(){const d=$("bk");if(d.close)d.close();else d.removeAttribute('open')}
+$("bklater").addEventListener("click",closeBk);$("bkdl").addEventListener("click",()=>{closeBk();exportXlsx()});
+$("planbox").addEventListener("input",()=>{showBackup();remindSoon()});$("planbox").addEventListener("change",()=>{showBackup();remindSoon()});
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)})}
+/* three sheets: Plan (the table), Verses (the words; licensed versions keep only the reference) and Setup (name, groups, versions, difficulty) */
+async function exportXlsx(){const pl=curPlan();if(!pl)return;try{await loadXLSX()}catch(e){return pmsg(t('xload'))}
+  const A=[[pl.word].concat(pl.cols.map(c=>c.name))];pl.rows.forEach(r=>A.push([r.label].concat(r.cells.map(c=>c.ref))));
+  const V=[['Row','Group','Reference','Version','Verse']];pl.rows.forEach(r=>r.cells.forEach((ce,i)=>{if(!ce.ref&&!ce.text)return;const k=cellVer(ce,pl.cols[i]),api=VERS[k]&&VERS[k].api;V.push([r.label,pl.cols[i].name,ce.ref,k==='own'?(ce.own||'own'):(VERS[k]?VERS[k].a:k),api?'':ce.text])}));
+  const S=[['Memory Verse Maker plan','agapay.dunong.org/memory-verse'],['Name',pl.name],['Row word',pl.word],[],['Group','Bible version','Difficulty']];pl.cols.forEach(c=>S.push([c.name,c.ver,c.diff]));
+  const wb=XLSX.utils.book_new(),w1=XLSX.utils.aoa_to_sheet(A),w2=XLSX.utils.aoa_to_sheet(V),w3=XLSX.utils.aoa_to_sheet(S);w1['!cols']=A[0].map((_,i)=>({wch:i?24:16}));w2['!cols']=[{wch:14},{wch:16},{wch:22},{wch:10},{wch:90}];w3['!cols']=[{wch:26},{wch:30},{wch:12}];
+  XLSX.utils.book_append_sheet(wb,w1,'Plan');XLSX.utils.book_append_sheet(wb,w2,'Verses');XLSX.utils.book_append_sheet(wb,w3,'Setup');
+  const d=new Date();save((clean(pl.name)||'verse-plan')+'_'+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  pl.bsig=planSig(pl);pl.bat=Date.now();saveDB();showBackup()}
+$("plansave").addEventListener("click",exportXlsx);
+function planFromSheets(wb){const get=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}):null,A=get('Plan')||get(wb.SheetNames[0]),V=get('Verses')||[],S=get('Setup')||[];
+  if(!A||A.length<2||A[0].length<2)throw 0;const str=x=>String(x==null?'':x).trim(),names=A[0].slice(1).map(str),set={};let name='',word=str(A[0][0])||'Day',inCols=false;
+  S.forEach(r=>{const k=str(r[0]);if(k==='Name')name=str(r[1]);else if(k==='Row word')word=str(r[1])||word;else if(k==='Group'){inCols=true}else if(inCols&&k)set[k]={ver:str(r[1]),diff:str(r[2])}});
+  const cols=names.map(n=>({name:n,ver:VERS[(set[n]||{}).ver]?set[n].ver:'bsb',diff:DIFF[(set[n]||{}).diff]?set[n].diff:'medium'})),txt={};
+  V.slice(1).forEach(r=>{txt[str(r[0])+'\u0001'+str(r[1])+'\u0001'+str(r[2])]={ver:str(r[3]),text:str(r[4])}});
+  const rows=A.slice(1).filter(r=>r.some(x=>str(x))).map(r=>({label:str(r[0]),cells:names.map((n,i)=>{const ref=str(r[i+1]),v=txt[str(r[0])+'\u0001'+n+'\u0001'+ref]||{},ce={ref,text:v.text||''};
+    if(v.ver&&ref){const k=Object.keys(VERS).find(x=>VERS[x].a===v.ver);if(k&&k!==cols[i].ver)ce.ver=k;else if(!k){ce.ver='own';ce.own=v.ver==='own'?'':v.ver}}return ce})}));
+  return{id:uid(),name:name||'Verse plan',word,cols,rows}}
+$("planopen").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let good;
+  try{if(/\.json$/i.test(f.name)){const o=JSON.parse(await f.text()),pl=o&&o.plan;if(!pl||!Array.isArray(pl.cols)||!Array.isArray(pl.rows)||!pl.cols.length)throw 0;
+      good={id:uid(),name:String(pl.name||'Verse plan'),word:String(pl.word||'Day'),cols:pl.cols.map(c=>({name:String(c.name||''),ver:VERS[c.ver]?c.ver:'bsb',diff:DIFF[c.diff]?c.diff:'medium'})),rows:pl.rows.map(r=>({label:String(r.label||''),cells:pl.cols.map((_,i)=>{const ce=(r.cells||[])[i]||{},n={ref:String(ce.ref||''),text:String(ce.text||'')};if(ce.ver==='own'){n.ver='own';n.own=String(ce.own||'')}return n})}))}}
+    else{try{await loadXLSX()}catch(err){return pmsg(t('xload'))}good=planFromSheets(XLSX.read(await f.arrayBuffer(),{type:'array'}))}}
+  catch(err){return pmsg(t('xbad'))}
+  closeCell();DB.plans.push(good);DB.cur=good.id;good.bsig=planSig(good);good.bat=Date.now();saveDB();drawGrid();pmsg(t('xopened')(good.name));
+  const todo=[];good.rows.forEach((row,r)=>row.cells.forEach((ce,c)=>{if(ce.ref&&!ce.text)todo.push([r,c])}));for(const [r,c] of todo)await fillCell(good,r,c);if(todo.length){good.bsig=planSig(good);saveDB();drawGrid()}});
 $("planzip").addEventListener("click",async()=>{const pl=curPlan();if(!pl||!window.JSZip)return;const jobs=[];pl.rows.forEach(row=>row.cells.forEach((ce,c)=>{if(ce.text&&ce.text.trim())jobs.push({row,ce,col:pl.cols[c]})}));if(!jobs.length)return pmsg(t('pempty'));
   const z=new JSZip(),cv=document.createElement('canvas');let done=0;
   for(const j of jobs){const lv=levelsFor(j.col.diff),k=cellVer(j.ce,j.col),st=state({tokens:tokenize(j.ce.text),ref:labelFor(j.ce.ref,k,j.ce.own),credit:IMG_CREDIT[k]||'',stamp:cellStamp(pl,j.row,j.col),hint:DIFF[j.col.diff].hint});
     const G=planPage(st),order=blankOrder(st.tokens,st.seed),dir=(clean(j.row.label)||'row')+(pl.cols.length>1?'/'+(clean(j.col.name)||'group'):'');cv.width=st.W;cv.height=st.H;
     for(let li=0;li<lv.length;li++)for(let p=0;p<G.parts.length;p++){draw(cv,st,G,p,blankSet(order,lv[li].frac));const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
       z.file(dir+'/'+(clean(st.ref)||'verse')+'_'+(li+1)+'-'+lv[li].key+(G.parts.length>1?'-part-'+(p+1):'')+'.png',blob);pmsg(t('pmaking')(++done))}}
-  pmsg(t('zip'));save((clean(pl.name)||'verse-plan')+'.zip',await z.generateAsync({type:'blob'}));pmsg('')});
-$("toplan").addEventListener("click",()=>{if(!$("verse").value.trim())return;let pl=curPlan();if(!pl){pl=newPlan('weekly',0);pl.name=lang()==='tl'?'Mga verse ko':'My verses';saveDB()}
+  pmsg(t('zip'));save((clean(pl.name)||'verse-plan')+'.zip',await z.generateAsync({type:'blob'}));pmsg('');setTimeout(maybeRemind,1500)});
+$("toplan").addEventListener("click",()=>{if(!$("verse").value.trim())return;let pl=curPlan();if(pl&&pl.sample)pl=DB.plans.find(x=>!x.sample)||null;if(!pl){pl=newPlan('weekly',0);pl.name=lang()==='tl'?'Mga verse ko':'My verses'}DB.cur=pl.id;saveDB();
   const k=verKey(),ce={ref:$("ref").value.trim(),text:$("verse").value};if(k!==pl.cols[0].ver){ce.ver=k==='own'?'own':k;if(k==='own')ce.own=$("ownv").value}
   const st=$("stamp").value,lab=st==='none'||!stampText()?pl.word+' '+(pl.rows.length+1):stampText().replace(/\s+\u00b7\s+/,', ');
   pl.rows.push({label:lab,cells:pl.cols.map((_,i)=>i?{ref:'',text:''}:ce)});saveDB();drawGrid();$("gmsg").textContent=t('padded')(pl.name)});
@@ -745,7 +801,7 @@ $("toplan").addEventListener("click",()=>{if(!$("verse").value.trim())return;let
 function layoutMode(){const o=!!openCell();$("planbox").hidden=mode!=='plan';$("reviewbox").hidden=mode!=='review';$("versefields").hidden=mode==='review'||(mode==='plan'&&!o);
   $("toplanrow").hidden=mode!=='single';$("cardsarea").hidden=mode==='review'||(mode==='plan'&&!o);$("opennote").hidden=!(mode==='plan'&&!o);
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false'))}
-function setMode(m){if(m!=='plan'&&cell){cell=null;showCellNote();cardSig=''}mode=m;layoutMode();if(m==='plan')drawGrid();if(m==='review'){rvFill();if(!rv.cur)rvNext();else rvDraw()}else render()}
+function setMode(m){if(mode==='plan'&&m!=='plan')maybeRemind();if(m!=='plan'&&cell){cell=null;showCellNote();cardSig=''}mode=m;layoutMode();if(m==='plan'){drawGrid();const pl=curPlan();if(pl&&pl.sample&&!cell&&pl.rows[0]&&pl.rows[0].cells[2])showCell(pl.id,0,2,true)}if(m==='review'){rvFill();if(!rv.cur)rvNext();else rvDraw()}else render()}
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 
 /* ---------- review: a random earlier verse, with as many blanks as you choose ---------- */
@@ -786,9 +842,12 @@ $("rvdl").addEventListener("click",async()=>{const pl=DB.plans.find(p=>p.id===$(
 
 /* ---------- settings stay on this device ---------- */
 const KEEP=['ver','ownv','heading','church','stamp','font','tsize','split','hint'],LSK='memory-verse-v1';
-function remember(){try{const o={};KEEP.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value});['theme','layout','size'].forEach(n=>o[n]=document.querySelector('input[name='+n+']:checked').value);localStorage.setItem(LSK,JSON.stringify(o))}catch(e){}}
+let prefVer='bsb';
+/* while a box of a plan is open, the form's version and clue belong to that box, so they are not kept as the user's own choice */
+function remember(){try{const o={},inCell=!!openCell();let old={};try{old=JSON.parse(localStorage.getItem(LSK)||'{}')||{}}catch(e){}
+  KEEP.forEach(k=>{const e=$(k);if(inCell&&(k==='ver'||k==='ownv'||k==='hint')){if(k in old)o[k]=old[k];return}o[k]=e.type==='checkbox'?e.checked:e.value});if(!inCell)prefVer=verKey();['theme','layout','size'].forEach(n=>o[n]=document.querySelector('input[name='+n+']:checked').value);localStorage.setItem(LSK,JSON.stringify(o))}catch(e){}}
 function recall(){try{const o=JSON.parse(localStorage.getItem(LSK)||'null');if(!o)return;
-  KEEP.forEach(k=>{if(!(k in o))return;const e=$(k);if(e.type==='checkbox')e.checked=!!o[k];else if(k==='ver'){if([...e.options].some(x=>x.value===o[k]))e.value=o[k];else wantVer=o[k]}else e.value=o[k]});
+  hadVer='ver' in o;if(o.ver)prefVer=o.ver;KEEP.forEach(k=>{if(!(k in o))return;const e=$(k);if(e.type==='checkbox')e.checked=!!o[k];else if(k==='ver'){if([...e.options].some(x=>x.value===o[k]))e.value=o[k];else wantVer=o[k]}else e.value=o[k]});
   ['theme','layout','size'].forEach(n=>{const e=[...document.querySelectorAll('input[name='+n+']')].find(x=>x.value===o[n]);if(e)e.checked=true})}catch(e){}}
 {const d=new Date();$("date").value=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());$("week").value=weekOf(d)}
 recall();loadDB();layoutMode();$("ownrow").hidden=verKey()!=='own';showCredit();
