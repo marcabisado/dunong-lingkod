@@ -54,11 +54,13 @@ add('classic-hymns',{'title':'Classic Hymns','title_tl':'Classic Hymns','desc':'
 # 2. Christmas Carols: the Christmas hymns built in, plus more carols
 sys.path.insert(0,here);import carols  # noqa
 X=[s for s in H if 'Christmas' in s.get('tags','')]
+HC=json.load(open(os.path.join(root,'tools','hymns','hymnal_chords.json'),encoding='utf-8'))
 for x in carols.NEW:
     lid=('pd-'+slug(x['title']))[:40]
     if any(s['id']==lid for s in X):continue
-    X.append(dict(id=lid,title=x['title'],artist=x['words'],key=x['key'],capo=0,tempo=x['tempo'],time=x['time'],tags=x['tags']+', public domain',lang='English',rights='pd',
-        credit=f"Words: {x['words']}. Music: {x['music']}. Public domain.",body=x['body']+'\n'))
+    hc=HC.get(x['title'])  # chords from a public domain four-part setting (tools/hymns/rebuild)
+    X.append(dict(id=lid,title=x['title'],artist=x['words'],key=hc['key'] if hc else x['key'],capo=0,tempo=x['tempo'],time=hc['time'] if hc else x['time'],tags=x['tags']+', public domain',lang='English',rights='pd',
+        credit=f"Words: {x['words']}. Music: {x['music']}. Public domain."+(f" Chords from the four-part harmony in {hc['source']}." if hc else ''),body=hc['body'] if hc else x['body']+'\n'))
 add('christmas-carols',{'title':'Christmas Carols','title_tl':'Christmas Carols','desc':'Public domain carols for the Christmas season, with chords: Joy to the World, Silent Night, The First Noel and more.','desc_tl':'Public domain carols para sa Pasko, may chords: Joy to the World, Silent Night, The First Noel at iba pa.','lang':'English'},X,None)
 
 # 3+. Any Awitan file dropped in tools/packs/src/
