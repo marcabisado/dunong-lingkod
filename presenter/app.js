@@ -1265,7 +1265,15 @@ function drawPreview(){
   $('#pvTitle').innerHTML=esc(itemTitle(it))+(sub?`<small>${esc(sub)}</small>`:'');$('#goLive').disabled=!PV.slides.length;
   box.innerHTML=PV.slides.map((s,i)=>slideCard(s,i,{})).join('')||`<div class="empty" style="grid-column:1/-1">${it.type==='deck'?esc(T('deckGone')):'—'}</div>`;fillImgs(box,PV.slides);setAr();
 }
-function drawLive(){
+/* the shared install invite (/assets/install-card.js): in the empty Live pane on the laptop only, after a slide has been shown once, and never while something is live */
+let ICARD=null;
+const LAPTOP=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installCard(){if(!window.DunongInstall||!LAPTOP)return;
+  if(LV&&!P.wentLive){P.wentLive=true;saveP()}
+  if(!ICARD){ICARD=DunongInstall({box:$('#icard'),app:'Awitan Presenter',icon:'/presenter/awitan-presenter-icon-192.png',key:'presenter',inApp:false,lang:()=>LANG,when:()=>!!P.wentLive&&!LV,
+    why:{tl:'May sarili itong window at icon, at bubukas kahit walang internet sa church.',en:'It gets its own window and icon, and opens even with no internet at church.'}})}
+  else ICARD.draw()}
+function drawLive(){ installCard();
   const box=$('#lv');
   if(!LV){drawLiveSize();box._slides=null;box.innerHTML=`<div class="empty" style="grid-column:1/-1">${T('emptyLv')}</div>`;$('#lvTitle').textContent='';$('#nextItem').hidden=true;return}
   const it=LV.item;let sub='';if(it.type==='song'){const s=D.songs[it.song]||{};const k=it.setKey||s.key;sub=[k?T('key')+' '+k:'',it.setId&&it.idx>=0?(it.idx+1)+'/'+lineupItems(D.sets[it.setId]).length:''].filter(Boolean).join(' · ')}

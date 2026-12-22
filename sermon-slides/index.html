@@ -151,7 +151,7 @@ ol.items{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .reset:hover{background:light-dark(#fadbd6,#4a1d19)!important}
 @media(prefers-reduced-motion:reduce){.fold>summary::after{transition:none}}
 .own h3{margin:0;font-size:15.5px}
-.iab{margin:0 max(4vw,16px) 12px;padding:12px 14px;border:2px solid var(--ac);border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.iab p{margin:0;flex:1 1 260px}
+#icard{margin:12px 0 0}#icard .dinst{margin:0}.iab{margin:0 max(4vw,16px) 12px;padding:12px 14px;border:2px solid var(--ac);border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.iab p{margin:0;flex:1 1 260px}
 .about{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line);max-width:1240px}
 .about h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
 .about h3{font-size:18px;margin:22px 0 4px}
@@ -203,6 +203,7 @@ body.tv #stage .hud{display:none}
       <button type="button" id="pdf" data-t="pdf">Download PDF</button>
       <button type="button" id="awBtn" class="awb" aria-expanded="false" aria-controls="awp"><span aria-hidden="true">🎵</span> <span data-t="awBtn">Send to Awitan Presenter</span></button>
     </div>
+<div id="icard" hidden></div>
     <div class="awp" id="awp" hidden>
       <p data-t="awH">Send these slides to your worship team’s lineup in Awitan. Whoever runs Awitan Presenter on the church laptop shows them with the songs. If you fix something later, send them again and they update there.</p>
       <div id="awTeamBox">
@@ -417,6 +418,7 @@ body.tv #stage .hud{display:none}
 <div id="stage" hidden><canvas id="stc"></canvas><div class="tvwait" id="tvWait" hidden></div><div class="hud"><button type="button" id="hPrev">‹</button><button type="button" id="hBlack">B</button><button type="button" id="hNext">›</button><button type="button" id="hExit">✕</button></div></div>
 
 <script src="/sermon-slides/render.js?v=1"></script>
+<script src="/assets/install-card.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1379,7 +1381,14 @@ function buildSlides(){
 /* ---------- preview ---------- */
 const pv=$('pvc'),pvx=pv.getContext('2d');
 function sizeCanvas(cv,w){const W=BW();cv.width=w;cv.height=Math.round(w*BH/W)}
-function draw(){
+/* the shared home-screen invite (/assets/install-card.js): when someone comes back to a sermon, or after presenting or downloading; it never pops in while they type, nor on the TV page */
+let ICARD=null,ICOK=S.items.length>0;
+function installCard(){if(!window.DunongInstall||TVMODE)return;
+  if(!ICARD)ICARD=DunongInstall({box:$('icard'),app:'Pangaral',icon:'/sermon-slides/pangaral-icon-192.png',key:'pangaral',inApp:false,lang:()=>LANG,when:()=>ICOK&&S.items.length>0,
+    why:{tl:'Isang tap na lang ang slides mo, kahit walang internet sa church.',en:'Your slides are one tap away, even with no internet at church.'},
+    iosNote:{tl:'Sa iPhone, hindi lilipat ang sermon na ginawa mo rito sa Safari. Gawin ang susunod sa loob ng na-install na app.',en:'On iPhone, a sermon you made here in Safari does not move over. Make the next one inside the installed app.'}});
+  else ICARD.draw()}
+function draw(){ installCard();
   sizeCanvas(pv,960);
   idx=Math.max(0,Math.min(idx,slides.length-1));
   drawSlide(pvx,slides[idx]||null,960/BW());
@@ -1430,7 +1439,7 @@ function present(){
   stageOpen=true;$('stage').hidden=false;black=false;drawStage();tmrStart();
   const el=$('stage');try{(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)}catch(e){}
 }
-function stopPresent(){stageOpen=false;$('stage').hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function stopPresent(){ICOK=true;installCard();stageOpen=false;$('stage').hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 $('present').onclick=present;
 $('hPrev').onclick=e=>{e.stopPropagation();go(-1)};$('hNext').onclick=e=>{e.stopPropagation();go(1)};
 $('hBlack').onclick=e=>{e.stopPropagation();black=!black;draw()};$('hExit').onclick=e=>{e.stopPropagation();stopPresent()};
@@ -1475,7 +1484,7 @@ $('tvBtn').onclick=()=>{
 const INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent||'');
 function iabUI(){if(!INAPP)return;$('iab').hidden=false;$('iabTxt').textContent=t('iab')[0];$('iabCopy').textContent=t('iab')[1]}
 $('iabCopy').onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);msg(t('iab')[2])}catch(e){msg(u)}};
-function saveFile(name,blob){
+function saveFile(name,blob){ICOK=true;installCard();
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),8000);msg(INAPP?t('iab')[0]:t('saved')(name));
 }

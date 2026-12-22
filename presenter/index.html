@@ -50,6 +50,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5
 .brand svg{width:30px;height:30px;flex:none}.brand small{display:block;font-size:11px;color:var(--soft);font-weight:600;line-height:1}
 .top select{width:auto;flex:0 1 230px;min-width:120px;max-width:230px;min-height:34px;padding:3px 8px;font-weight:600}
 .top .sp{flex:1 1 0}
+#icard{padding:10px 10px 0}#icard .dinst{margin:0}
 .netbar{padding:6px 12px 6px 14px;font-size:13.5px;line-height:1.4;background:var(--top);color:var(--ink);border-bottom:1px solid var(--line);border-left:5px solid #c98a12}
 .sync{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);white-space:nowrap;background:none;border:0;cursor:pointer}
 .sync::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--ok)}
@@ -241,7 +242,7 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
     </div>
     <div class="vbar" id="vbar" hidden><button class="btn sm" id="vPlay" type="button">▶</button><button class="btn sm" id="vRestart" type="button" title="From the start">⏮</button><input type="range" id="vSeek" min="0" max="1" step="0.1" value="0" aria-label="Position"><span id="vTime" class="soft">0:00 / 0:00</span><button class="btn sm" id="vLoop" type="button" aria-pressed="false" title="Repeat">🔁</button><label class="vvol" title="Volume">🔊<input type="range" id="vVol" min="0" max="100" value="100" aria-label="Volume"></label></div>
     <div class="ph"><span class="tag live" data-t="live">LIVE</span><h2 id="lvTitle"></h2><span class="lvsz" id="lvSize" hidden><button class="btn sm" id="szDn" type="button" title="Smaller (− key)">A−</button><b id="lvSzV">100%</b><button class="btn sm" id="szUp" type="button" title="Bigger (+ key)">A+</button></span><span class="lpb"><button class="btn sm" id="loopBtn" type="button" aria-pressed="false" title="Loop">⟳</button><button class="btn sm" id="loopSet" type="button" title="Loop settings">▾</button></span><button class="btn sm" id="nextItem" type="button" hidden><span data-t="nextItem">Next song</span> ⏭</button></div>
-    <div class="scroll"><div class="slides" id="lv"></div></div>
+    <div class="scroll"><div id="icard" hidden></div><div class="slides" id="lv"></div></div>
     <form class="stagebar" id="stageForm"><input id="stageMsg" maxlength="80" data-tp="stageMsg" placeholder="Message to singers (stage screen)"><button class="btn sm" data-t="send">Send</button><button class="btn sm" type="button" id="stageClr" data-t="clearMsg">Clear</button></form>
   </section>
 </main>
@@ -315,7 +316,8 @@ table.keys td{padding:3px 10px 3px 0;vertical-align:top}
 <script src="/songs/core.js?v=p3wd"></script>
 <script src="/sermon-slides/render.js?v=1"></script>
 <script src="/presenter/screen.js?v=p16"></script>
-<script src="/presenter/app.js?v=p33bv"></script>
+<script src="/assets/install-card.js"></script>
+<script src="/presenter/app.js?v=p33ic"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/presenter/sw.js').catch(()=>{}));</script>
 </body>
 </html>
