@@ -140,7 +140,8 @@ def analyse(p):
             if best is None or sc>best[0]:best=(sc,names[rr]+('' if q=='7' else q))
         return best[1]
     res=[(t,simple(c)) for t,c in res]
-    win=bar/2 if a in(4,6,12) or (a==2 and b==2) else bl if a in(3,9) and b!=8 or a==9 else bar   # triple time: one chord per beat at most
+    win=bar/2 if a in(4,6,12) or (a==2 and b==2) else bar
+    triple=a in(3,9)
     wstart=lambda t:t-((t-pk)%win)
     out2=[];i=0
     while i<len(res):
@@ -152,7 +153,9 @@ def analyse(p):
         major=max(cnt,key=lambda c:(cnt[c],-[cc for _,cc in grp].index(c))) if cnt else None
         nxt=res[j][1] if j<len(res) else None
         last=grp[-1][1]
-        if last and nxt and last!=major and cadence(last,nxt) and nxt!=last:
+        dg=lambda c:(PC[root(c)]-tpc)%12 if c else None
+        vi=lambda c,n:dg(c)==7 and dg(n)==0     # V(7) going home to I
+        if last and nxt and last!=major and cadence(last,nxt) and nxt!=last and (not triple or vi(last,nxt)):
             k=len(grp)-1
             while k>0 and grp[k-1][1]==last:k-=1
             if k==0:out2+=grp
@@ -162,6 +165,8 @@ def analyse(p):
                     if c:fc[c]=fc.get(c,0)+1
                 fm=max(fc,key=lambda c:(fc[c],-[cc for _,cc in first].index(c))) if fc else major
                 out2+=[(t,fm) for t,_ in first]+[(t,last) for t,_ in grp[k:]]
+        elif triple and last and nxt and last!=major and len(grp)>=3 and grp[-2][1]!=last and vi(last,nxt):
+            out2+=[(t,major) for t,_ in grp[:-1]]+[grp[-1]]   # 3/4: a IV or V on the last beat of the bar is kept
         else:out2+=[(t,major) for t,_ in grp]
         i=j
     res=out2
