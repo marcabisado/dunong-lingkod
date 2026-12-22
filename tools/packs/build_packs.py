@@ -55,10 +55,15 @@ add('classic-hymns',{'title':'Classic Hymns','title_tl':'Classic Hymns','desc':'
 sys.path.insert(0,here);import carols  # noqa
 X=[s for s in H if 'Christmas' in s.get('tags','')]
 HC=json.load(open(os.path.join(root,'tools','hymns','hymnal_chords.json'),encoding='utf-8'))
+import chordpro_carols;CP=chordpro_carols.chords()  # noqa: E401
 for x in carols.NEW:
     lid=('pd-'+slug(x['title']))[:40]
     if any(s['id']==lid for s in X):continue
     hc=HC.get(x['title'])  # chords from a public domain four-part setting (tools/hymns/rebuild)
+    cp=CP.get(x['title'])  # preferred: chords from openly licensed ChordPro collections (vendor/)
+    if cp:
+        X.append(dict(id=lid,title=x['title'],artist=x['words'],key=cp['key'],capo=0,tempo=x['tempo'],time=cp['time'] or x['time'],tags=x['tags']+', public domain',lang='English',rights='pd',
+            credit=f"Words: {x['words']}. Music: {x['music']}. Public domain. "+cp['credit'],body=cp['body'],**({'flow':cp['flow']} if cp['flow'] else {})));continue
     X.append(dict(id=lid,title=x['title'],artist=x['words'],key=hc['key'] if hc else x['key'],capo=0,tempo=x['tempo'],time=hc['time'] if hc else x['time'],tags=x['tags']+', public domain',lang='English',rights='pd',
         credit=f"Words: {x['words']}. Music: {x['music']}. Public domain."+(f" Chords from the four-part harmony in {hc['source']}." if hc else ''),body=hc['body'] if hc else x['body']+'\n'))
 add('christmas-carols',{'title':'Christmas Carols','title_tl':'Christmas Carols','desc':'Public domain carols for the Christmas season, with chords: Joy to the World, Silent Night, The First Noel and more.','desc_tl':'Public domain carols para sa Pasko, may chords: Joy to the World, Silent Night, The First Noel at iba pa.','lang':'English'},X,None)
