@@ -53,7 +53,7 @@ button,input,textarea{font:inherit;color:inherit}
   <h1>Memory Verse Maker</h1>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-ag-lang="tl">Tagalog</button><button type="button" data-ag-lang="en">English</button></div>
 </header>
-<p class="lead" data-tl="I-type ang reference ng memory verse ng linggo at pumili ng Bible version. Gagawa ito ng 4 na larawan: ang buong verse at 3 version na padami nang padami ang blanks. Walang sign-up, walang account, at hindi umaalis sa device mo ang verse.">Type the reference of the week's memory verse and pick a Bible version. You get 4 images: the full verse and 3 versions with more and more blanks. No sign-up, no account, and the verse never leaves your device.</p>
+<p class="lead" data-tl="I-type ang reference ng memory verse ng linggo at pumili ng Bible version. Gagawa ito ng 4 na larawan: ang buong verse at 3 version na padami nang padami ang blanks. Walang sign-up at walang account.">Type the reference of the week's memory verse and pick a Bible version. You get 4 images: the full verse and 3 versions with more and more blanks. No sign-up and no account.</p>
 
 <div class="grid">
 
@@ -194,9 +194,9 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
 const $ = id => document.getElementById(id);
 const lang=()=>(window.AgapayLang&&AgapayLang.now()==='tl')?'tl':'en';
 const TX={en:{dl:'Download',saved:'Saved: ',cancel:'Download cancelled.',nodl:'Could not download here. Try opening the page in a computer browser.',dling:'Downloading: ',zip:'Preparing the ZIP...',badphoto:'That photo could not be read. Try a JPG or PNG.',
-  loading:'Loading the Bible. The first time takes a few seconds...',noref:'I could not read that reference. Type it like John 3:16 or 1 Corinthians 13:4-7.',nonet:'Could not load that Bible. Check your internet and try again.',got:'Verse filled in: ',own:'Paste or type the verse below, exactly as your Bible has it.',noverse:'That verse is not in this version. Check the chapter and verse.'},
+  loading:'Loading the Bible. The first time takes a few seconds...',noref:'I could not read that reference. Type it like John 3:16 or 1 Corinthians 13:4-7.',nonet:'Could not load that Bible. Check your internet and try again.',got:'Verse filled in: ',own:'Paste or type the verse below, exactly as your Bible has it.',noverse:'That verse is not in this version. Check the chapter and verse.',fetching:'Getting the verse...',toomany:'For NKJV, NIV and NLT, get 10 verses or fewer at a time.'},
  tl:{dl:'I-download',saved:'Na-save: ',cancel:'Hindi itinuloy ang download.',nodl:'Hindi ma-download dito. Subukang buksan ang page sa browser ng computer.',dling:'Dina-download: ',zip:'Inihahanda ang ZIP...',badphoto:'Hindi mabasa ang photo na iyon. Subukan ang JPG o PNG.',
-  loading:'Nilo-load ang Biblia. Ilang segundo ito sa unang beses...',noref:'Hindi ko mabasa ang reference. I-type nang ganito: Juan 3:16 o 1 Corinto 13:4-7.',nonet:'Hindi ma-load ang Bibliang iyon. I-check ang internet at subukan ulit.',got:'Nailagay ang verse: ',own:'I-paste o i-type ang verse sa ibaba, eksakto sa nakasulat sa Biblia mo.',noverse:'Wala ang verse na iyon sa version na ito. I-check ang chapter at verse.'}};
+  loading:'Nilo-load ang Biblia. Ilang segundo ito sa unang beses...',noref:'Hindi ko mabasa ang reference. I-type nang ganito: Juan 3:16 o 1 Corinto 13:4-7.',nonet:'Hindi ma-load ang Bibliang iyon. I-check ang internet at subukan ulit.',got:'Nailagay ang verse: ',own:'I-paste o i-type ang verse sa ibaba, eksakto sa nakasulat sa Biblia mo.',noverse:'Wala ang verse na iyon sa version na ito. I-check ang chapter at verse.',fetching:'Kinukuha ang verse...',toomany:'Para sa NKJV, NIV at NLT, hanggang 10 verses lang sa isang kuha.'}};
 const t=k=>TX[lang()][k];
 /* Bible versions and book names: the same list and files as Pangaral (/sermon-slides/) */
 const VERS={
@@ -286,6 +286,24 @@ function parseRef(raw){const s=raw.replace(/\(.*?\)/g,' ').trim().toLowerCase().
 function refName(r,isTl){const k=BOOKS[r.b];return(k.n?k.n+' ':'')+(isTl?k.tl:k.en)+' '+r.c+':'+r.v1+(r.v2>r.v1?'-'+r.v2:'')}
 const bibles={};
 async function bible(f){if(!bibles[f]){const r=await fetch('/sermon-slides/bibles/'+f+'.json');if(!r.ok)throw new Error('http');bibles[f]=await r.json()}return bibles[f]}
+/* NKJV, NIV, NLT: fetched one verse at a time from API.Bible through our Worker (tools/verse-api). They show only when the Worker answers. */
+const VERSE_API='https://verse-api.dunong.org';
+const API_V={nkjv:{a:'NKJV',n:'New King James Version'},niv:{a:'NIV',n:'New International Version'},nlt:{a:'NLT',n:'New Living Translation'}};
+Object.keys(API_V).forEach(k=>{VERS[k]=Object.assign({api:true,tl:false,credit:''},API_V[k])});
+const USFM='GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
+fetch(VERSE_API+'/').then(r=>r.json()).then(j=>{const vs=(j&&j.ok&&j.versions||[]).filter(k=>API_V[k]);if(!vs.length)return;
+  const g=document.createElement('optgroup');g.label='NKJV, NIV, NLT (internet)';vs.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=API_V[k].a+' \u00b7 '+API_V[k].n;g.append(o)});
+  $("ver").insertBefore(g,$("ver").querySelector('option[value=own]'))}).catch(()=>{});
+function track(tok){if(!tok)return;window.fumsData=window.fumsData||[];window.fums=window.fums||function(){window.fumsData.push(arguments)};
+  if(!document.getElementById('fumsjs')){const sc=document.createElement('script');sc.id='fumsjs';sc.async=true;sc.src='https://pkg.api.bible/fumsV3.min.js';document.body.append(sc)}
+  window.fums('trackView',tok)}
+async function getApi(k,r,my){if(r.v2-r.v1>9){$("gmsg").textContent=t('toomany');return}
+  $("gmsg").textContent=t('fetching');const id=USFM[r.b]+'.'+r.c+'.'+r.v1+(r.v2>r.v1?'-'+USFM[r.b]+'.'+r.c+'.'+r.v2:'');
+  try{const res=await fetch(VERSE_API+'/v?ver='+k+'&ref='+id);const j=await res.json();if(my!==getJob)return;
+    if(res.status===404||(res.ok&&!j.text)){$("gmsg").textContent=t('noverse');return}
+    if(!res.ok){$("gmsg").textContent=t('nonet');return}
+    $("verse").value=j.text;VERS[k].credit=j.copyright||'';showCredit();track(j.fumsToken);$("gmsg").textContent=t('got')+VERS[k].n+'.';render()}
+  catch(e){if(my===getJob)$("gmsg").textContent=t('nonet')}}
 function verKey(){return $("ver").value}
 function refLabel(){const k=verKey(),raw=$("ref").value.trim(),r=parseRef(raw);const ab=k==='own'?$("ownv").value.trim():VERS[k].a;
   const base=r?refName(r,k!=='own'&&VERS[k].tl):raw.replace(/\s*\(.*?\)\s*$/,'');return base?(ab?base+' ('+ab+')':base):''}
@@ -293,13 +311,14 @@ let getJob=0;
 async function getVerse(){const k=verKey(),my=++getJob;$("ownrow").hidden=k!=='own';showCredit();
   if(k==='own'){$("gmsg").textContent=t('own');render();return}
   const r=parseRef($("ref").value);if(!r){$("gmsg").textContent=t('noref');render();return}
+  if(VERS[k].api)return getApi(k,r,my);
   $("gmsg").textContent=t('loading');
   try{const B=await bible(VERS[k].f);if(my!==getJob)return;const ch=(B[r.b]||[])[r.c-1];
     const out=ch?ch.slice(r.v1-1,r.v2).filter(x=>x&&x!=='\u0001'):[];
     if(!out.length){$("gmsg").textContent=t('noverse');return}
     $("verse").value=out.join(' ');$("gmsg").textContent=t('got')+VERS[k].n+'.';render()}
   catch(e){if(my===getJob)$("gmsg").textContent=t('nonet')}}
-function showCredit(){const k=verKey();$("credit").textContent=k==='own'?'':VERS[k].credit}
+function showCredit(){const k=verKey();$("credit").textContent=k==='own'?'':(VERS[k].api?(VERS[k].credit?VERS[k].credit+' ':'')+'Text from API.Bible.':VERS[k].credit)}
 
 /* ---------- helpers ---------- */
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
