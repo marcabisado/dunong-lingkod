@@ -117,6 +117,54 @@ def analyse(p):
             nx=res[j+1][1] if j+1<len(res) else None
             if nx and strong(res[j+1][0]) and cadence(res[i][1],nx):continue
             res[i]=(res[i][0],res[i-1][1])
+    # SIMPLE CHORDS (what church songbooks print): only the main chords of the key, at most one chord per half bar
+    # (per bar in 3/4, 3/8, 9/8 and 2/4), keeping the dominant just before a cadence
+    names=NAMES_F if flat else NAMES_S
+    if not minor:main={0:'',5:'',7:'7',9:'m',2:'m'}          # I IV V7 vi ii
+    else:main={0:'m',5:'m',7:'7',3:'',8:'',10:''}            # i iv V7 III VI VII
+    TONES={'':(0,4,7),'m':(0,3,7),'7':(0,4,7,10),'dim':(0,3,6)}
+    def pcs(c):
+        r=PC[root(c)];q=c[len(root(c)):];q=q if q in TONES else ''
+        return {(r+i)%12 for i in TONES[q]},r
+    def simple(c):
+        if not c:return c
+        tones,r=pcs(c);deg=(r-tpc)%12
+        if deg in main:
+            q=main[deg]
+            if deg==7:q='7' if c.endswith('7') else ''      # V stays V, V7 stays V7
+            return names[r]+q
+        best=None
+        for d,q in main.items():
+            rr=(tpc+d)%12;tt={(rr+i)%12 for i in TONES[q if q!='7' else '']}
+            sc=len(tones&tt)+(0.5 if rr in tones else 0)+{0:.3,7:.2,5:.1}.get(d,0)
+            if best is None or sc>best[0]:best=(sc,names[rr]+('' if q=='7' else q))
+        return best[1]
+    res=[(t,simple(c)) for t,c in res]
+    win=bar/2 if a in(4,6,12) or (a==2 and b==2) else bl if a in(3,9) and b!=8 or a==9 else bar   # triple time: one chord per beat at most
+    wstart=lambda t:t-((t-pk)%win)
+    out2=[];i=0
+    while i<len(res):
+        ws=wstart(res[i][0]);j=i
+        while j<len(res) and wstart(res[j][0])==ws:j+=1
+        grp=res[i:j];cnt={}
+        for _,c in grp:
+            if c:cnt[c]=cnt.get(c,0)+1
+        major=max(cnt,key=lambda c:(cnt[c],-[cc for _,cc in grp].index(c))) if cnt else None
+        nxt=res[j][1] if j<len(res) else None
+        last=grp[-1][1]
+        if last and nxt and last!=major and cadence(last,nxt) and nxt!=last:
+            k=len(grp)-1
+            while k>0 and grp[k-1][1]==last:k-=1
+            if k==0:out2+=grp
+            else:
+                first=grp[:k];fc={}
+                for _,c in first:
+                    if c:fc[c]=fc.get(c,0)+1
+                fm=max(fc,key=lambda c:(fc[c],-[cc for _,cc in first].index(c))) if fc else major
+                out2+=[(t,fm) for t,_ in first]+[(t,last) for t,_ in grp[k:]]
+        else:out2+=[(t,major) for t,_ in grp]
+        i=j
+    res=out2
     # a chord and its 7th on neighbouring beats are one chord: named once, as the 7th if it has one
     i=0
     while i<len(res):
@@ -194,12 +242,17 @@ def render(path_abc,path_txt):
             for j,(sl,we,t) in enumerate(seq):
                 if t is None:txt+=sl+(' ' if we else '');continue
                 c=chord_at(an,t)
+                if c and j==0 and c==prev:
+                    # pickup notes at the start of a line, with the chord changing within a beat: no chord over the pickup
+                    soon=next((tt for *_,tt in seq[1:] if tt is not None and tt-t<=bl and chord_at(an,tt)!=c),None)
+                    if soon is not None:c=None
                 if c and (c!=prev or j==0):txt+=f'[{c}]';prev=c
                 txt+=sl
                 tn=next((tt for *_,tt in seq[j+1:] if tt is not None),nxt)
                 if tn is not None:
                     held=[ch for bt,ch in an if t<bt<tn and ch]
-                    if held and held[-1]!=prev:txt+=f'[{held[-1]}]';prev=held[-1]
+                    # a change while this syllable is held: shown here only if the next syllable would not show it anyway
+                    if held and held[-1]!=prev and chord_at(an,tn)!=held[-1]:txt+=f'[{held[-1]}]';prev=held[-1]
                 txt+=' ' if we else ''
             out.append(re.sub(r'\s+$','',txt).replace('  ',' '))
             if si!=1:li+=1;si=1   # next line starts on the next melody line
