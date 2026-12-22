@@ -880,6 +880,8 @@ function render(){
   document.body.classList.toggle('playing',na==='play');
   if(na!=='play'&&pa==='play'&&fsEl()&&fsEl()===document.documentElement)try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}document.body.classList.toggle('pbars',na==='play'&&PBARS);
   route=r;renderView(r);keepAwake(r[0]==='play');
+  if((na==='set'||na==='play')&&!P.sawSet){P.sawSet=1;saveP()}
+  installCard();
   if(fsEl())$$('[data-act=full]').forEach(b=>{b.classList.add('on');b.title=T('fsExit')});
   if(na==='play'&&!P.barsHint){P.barsHint=1;saveP();setTimeout(()=>toast(T('barsHint'),6000),600)}
   if(moved){const back=LISTOF[pa]===na&&SCR[na]>0;SCRBACK=back?Date.now():0;
@@ -2280,6 +2282,16 @@ function installDialog(){
     :(ios?io+and+pc:mob?and+io+pc:pc+and+io)+`<p class="soft">${T('instAfter','Awitan')}</p><p class="soft">${T('instIosNote')}</p><p class="soft">${T('instNone')}</p>`;
   modal(`<h2>📲 ${T('instT')}</h2>${body}<p><a href="${LANG==='tl'?'/guides/install-apps/':'/guides/en/install-apps/'}" target="_blank" rel="noopener">${T('instHelp')}</a></p><div class="row end"><button class="btn" data-a="ok">${T('done')}</button></div>`);
   $('#dlg [data-a=ok]').onclick=closeModal}
+/* The install invite all Dunong apps share (/assets/install-card.js). It waits until Awitan has helped: a team is joined, or a
+   lineup was opened. Only on the song and lineup lists, never in the worship view. Messenger and Facebook have their own notice (inAppNote). */
+let ICARD=null;
+function installCard(){
+  if(!window.DunongInstall)return;
+  if(!ICARD)ICARD=DunongInstall({box:$('#icard'),app:'Awitan',icon:'/songs/awitan-icon-192.png',key:'awitan',inApp:false,lang:()=>LANG,
+    when:()=>['songs','sets','set'].includes((route&&route[0])||'songs')&&!LEAD&&!!(P.sawSet||WSL.some(w=>w.team)),
+    why:{tl:'Isang tap na lang ang songs at lineup, kahit walang signal sa church.',en:'Your songs and lineup are one tap away, even with no signal at church.'},
+    iosNote:{tl:'Sa iPhone, sumali ulit sa team sa loob ng na-install na app: i-paste ang team link sa tab na Team.',en:'On iPhone, join your team again inside the installed app: paste the team link in the Team tab.'}});
+  else ICARD.draw()}
 function setLang(l){LANG=l==='tl'?'tl':'en';try{localStorage.setItem('songs-lang',LANG);localStorage.setItem('agapay-lang',LANG);window.AgapayLang&&AgapayLang.show(LANG)}catch(e){}renderHeader();render()}
 
 /* ---------------- start ---------------- */

@@ -202,17 +202,17 @@ INTRO_FAQ_FIL+=[
 ]
 page('worship-service-suite',
  'Worship Service Suite: Paano Gamitin Nang Sabay ang Awitan, Awitan Presenter at Pangaral · Gabay',
- 'Tatlong libreng app para sa worship service: sermon na kusang nagiging slides, lineup na pinapatakbo mula sa phone ng leader, lyrics sa TV, sa livestream (OBS) at sa phones. Walang install, walang account. Simulan dito.',
+ 'Tatlong libreng app para sa worship service: sermon na kusang nagiging slides, lineup na pinapatakbo mula sa phone ng leader, lyrics sa TV, sa livestream (OBS) at sa phones. Walang kailangang i-install, walang account. Simulan dito.',
  'Worship Service Suite: simulan dito',
- 'Mula sa sermon ng pastor at phone ng worship leader, diretso sa TV, sa livestream at sa phone ng bawat member. Walang install, walang account, libre. Unahin ang Awitan.',
+ 'Mula sa sermon ng pastor at phone ng worship leader, diretso sa TV, sa livestream at sa phone ng bawat member. Walang kailangang i-install, walang account, libre. Unahin ang Awitan.',
  'Gabay · Worship Service Suite · Version '+VERSION,
  [('bakit','Bakit iba ito'),('mag-isa','Kahit mag-isa'),('sama-sama','Kapag magkakasama'),('una','Simulan sa Awitan'),('tungkulin','Sino ang gagawa ng ano'),('walang-signal','Walang signal?'),('version','Versions'),('faq','FAQ')],
  INTRO_FIL,INTRO_FAQ_FIL,lang='fil',ser=cta(False))
 page('worship-service-suite',
  'Worship Service Suite: How Awitan, Awitan Presenter and Pangaral Work Together · Guide',
- 'Three free apps for the worship service: the sermon turns itself into slides, the leader’s phone runs the lineup, and lyrics show on the TV, the livestream (OBS) and phones. No install, no accounts. Start here.',
+ 'Three free apps for the worship service: the sermon turns itself into slides, the leader’s phone runs the lineup, and lyrics show on the TV, the livestream (OBS) and phones. Nothing you have to install, no accounts. Start here.',
  'Worship Service Suite: start here',
- 'From the pastor’s sermon and the worship leader’s phone, straight to the TV, the livestream and every member’s phone. No install, no accounts, free. Start with Awitan.',
+ 'From the pastor’s sermon and the worship leader’s phone, straight to the TV, the livestream and every member’s phone. Nothing you have to install, no accounts, free. Start with Awitan.',
  'Guide · Worship Service Suite · Version '+VERSION,
  [('why','What makes it different'),('alone','On its own'),('together','Together'),('first','Start with Awitan'),('roles','Who does what'),('nosignal','No signal?'),('version','Versions'),('faq','FAQ')],
  INTRO_EN,INTRO_FAQ_EN,lang='en',ser=cta(True))
