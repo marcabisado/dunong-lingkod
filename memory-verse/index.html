@@ -88,6 +88,36 @@ input[type=range]{width:100%;accent-color:#8a6a1f}
 .msg{color:var(--gold-d);font-size:.85rem;min-height:1.3em;margin-top:6px}
 .sel{font-size:.85rem;color:var(--muted);margin-bottom:10px}
 .sel button{border:0;background:none;color:var(--gold-d);font-weight:600;cursor:pointer;padding:0 2px;text-decoration:underline}
+
+.modes{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.mode{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:.92rem;cursor:pointer}
+.mode[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:600}
+#planbox{margin-bottom:20px}
+#planbox .row{margin-bottom:10px}
+#planbox select,#planbox input[type=text]{width:auto;min-width:0;padding:8px 10px}
+.gridwrap{overflow-x:auto;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px}
+#pgrid{border-collapse:collapse;width:100%;font-size:.86rem}
+#pgrid th,#pgrid td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px;vertical-align:top;min-width:150px}
+#pgrid th:first-child,#pgrid td:first-child{min-width:120px;background:var(--bg)}
+#pgrid th{background:var(--bg);text-align:left}
+#pgrid input[type=text],#pgrid select{width:100%;padding:6px 8px;border-radius:8px;font-size:.84rem}
+#pgrid th select{margin-top:4px}
+#pgrid .cellin{display:flex;gap:4px}
+#pgrid .cellin button{flex:none}
+#pgrid td.has input{border-color:#6aa56a;background:rgba(106,165,106,.12)}
+#pgrid td.open{outline:2px solid var(--gold-d);outline-offset:-2px}
+.xbtn{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;padding:2px 6px}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 8px;font-size:.78rem;cursor:pointer}
+.cellnote{background:var(--gold);color:#2e2618;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.88rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cellnote button{border:0;background:none;text-decoration:underline;cursor:pointer;color:inherit;font-weight:600}
+#reviewbox .row{margin-bottom:10px}
+#reviewbox label{font-size:.85rem;font-weight:600;display:flex;flex-direction:column;gap:4px}
+#reviewbox label.check{flex-direction:row;font-weight:400;align-self:flex-end;padding-bottom:9px}
+#reviewbox select{width:auto;padding:8px 10px}
+#rvstage{margin:6px 0 12px}
+#rvcanvas{display:block;width:100%;height:auto;border-radius:10px;cursor:pointer;background:var(--line)}
+#rvstage:fullscreen{background:#000;display:grid;place-items:center;margin:0}
+#rvstage:fullscreen #rvcanvas{width:auto;height:auto;max-width:100vw;max-height:100vh;border-radius:0}
 footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
 </style>
 <header class="top">
@@ -97,8 +127,49 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
 </header>
 <p class="lead" data-tl="I-type ang reference ng memory verse ng linggo at pumili ng Bible version. Gagawa ito ng 5 larawan: ang buong verse, 3 version na padami nang padami ang blanks, at isang reference lang ang natitira. Walang sign-up at walang account.">Type the reference of the week's memory verse and pick a Bible version. You get 5 images: the full verse, 3 versions with more and more blanks, and one with only the reference left. No sign-up and no account.</p>
 
+<div class="modes" role="group" aria-label="Mode">
+  <button type="button" class="mode" data-mode="single" aria-pressed="true" data-tl="Isang verse">One verse</button>
+  <button type="button" class="mode" data-mode="plan" aria-pressed="false" data-tl="Verse plan (VBS, Sunday School, series)">Verse plan (VBS, Sunday School, series)</button>
+  <button type="button" class="mode" data-mode="review" aria-pressed="false" data-tl="Review: random verse">Review: random verse</button>
+</div>
+
+<section class="panel" id="planbox" hidden>
+  <p class="lead" style="margin-bottom:12px" data-tl="Ilagay ang lahat ng verse ng isang VBS, quarter o series sa isang table: bawat row ay isang araw, linggo o lesson, at bawat column ay isang grupo. Naka-save ito sa device na ito, kaya makikita mo pa rin ang mga nakaraang verse.">Put every verse of a VBS, quarter or series in one table: each row is a day, week or lesson, and each column is a group. It is saved on this device, so earlier verses stay here.</p>
+  <div class="row">
+    <select id="preset" aria-label="Kind of plan">
+      <option value="vbs" data-tl="VBS: 5 araw, 4 na level">VBS: 5 days, 4 levels</option>
+      <option value="ss" data-tl="Sunday School: 13 linggo, 2 grupo">Sunday School: 13 weeks, 2 groups</option>
+      <option value="weekly" data-tl="Memory verse ng church: 52 linggo">Church memory verse: 52 weeks</option>
+      <option value="series" data-tl="Sermon series: 6 na linggo">Sermon series: 6 weeks</option>
+      <option value="blank" data-tl="Blangko: 4 na lesson">Blank: 4 lessons</option>
+    </select>
+    <button type="button" class="btn main" id="plannew" data-tl="Gumawa ng bagong plan">Make a new plan</button>
+    <label class="btn" for="planopen" data-tl="Magbukas ng plan file">Open a plan file</label><input type="file" id="planopen" accept=".json,application/json" hidden>
+  </div>
+  <div id="planbody" hidden>
+    <div class="row">
+      <select id="plansel" aria-label="Plan"></select>
+      <input type="text" id="planname" aria-label="Plan name">
+      <input type="text" id="rowword" aria-label="Word for each row" style="width:110px" title="Day, Week, Lesson...">
+      <button type="button" class="btn" id="plansave" data-tl="I-save ang plan sa file">Save plan to a file</button>
+      <button type="button" class="btn" id="plandel" data-tl="Burahin ang plan">Delete plan</button>
+    </div>
+    <div class="gridwrap"><table id="pgrid"></table></div>
+    <div class="row">
+      <button type="button" class="btn" id="addrow" data-tl="+ Dagdag na row">+ Add a row</button>
+      <button type="button" class="btn" id="addcol" data-tl="+ Dagdag na grupo">+ Add a group</button>
+      <button type="button" class="btn" id="fillall" data-tl="Kunin lahat ng verse">Fill in all the verses</button>
+      <button type="button" class="btn main" id="planzip" data-tl="I-download ang buong plan (ZIP)">Download the whole plan (ZIP)</button>
+    </div>
+    <p class="note" style="margin-top:4px" data-tl="I-type ang reference sa bawat kahon, tapos pindutin ang Buksan para makita ang mga larawan nito. Easy: kaunting blanks at may unang letra. Hard: maraming blanks hanggang reference na lang.">Type a reference in each box, then press Open to see its images. Easy: few blanks with first letters. Hard: many blanks, down to reference only.</p>
+  </div>
+  <p class="msg" id="pmsg" role="status"></p>
+</section>
+
 <div class="grid">
 <form class="panel" id="form" autocomplete="off">
+  <p class="cellnote" id="cellnote" hidden><span id="cellname"></span><button type="button" id="cellclose" data-tl="Isara">Close</button></p>
+  <div id="versefields">
   <div class="f">
     <label for="ref" data-tl="Reference">Reference</label>
     <input type="text" id="ref" value="Psalm 119:11" placeholder="John 3:16">
@@ -134,6 +205,10 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
   </div>
   <div class="f">
     <label class="check"><input type="checkbox" id="split" checked><span data-tl="Hatiin sa 2 o higit pang larawan ang napakahabang verse, para malaki pa rin ang letra">Split a very long verse into 2 or more images, so the letters stay big</span></label>
+  </div>
+  <div class="row" id="toplanrow" style="margin-bottom:4px">
+    <button type="button" class="btn" id="toplan" data-tl="Idagdag ang verse na ito sa plan ko">Add this verse to my plan</button>
+  </div>
   </div>
 
   <h3 data-tl="Mga salita sa larawan">Words on the image</h3>
@@ -211,6 +286,28 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
 </form>
 
 <section class="out">
+  <div class="panel" id="reviewbox" hidden>
+    <div class="row">
+      <label><span data-tl="Plan">Plan</span><select id="rvplan"></select></label>
+      <label><span data-tl="Grupo">Group</span><select id="rvcol"></select></label>
+      <label><span data-tl="Hanggang">Up to</span><select id="rvrow"></select></label>
+      <label><span>Blanks</span><select id="rvfrac"><option value="0" data-tl="Wala (buong verse)">None (full verse)</option><option value="0.25" data-tl="Kaunti">A few</option><option value="0.5" selected data-tl="Kalahati">Half</option><option value="0.8" data-tl="Halos lahat">Most</option><option value="1" data-tl="Lahat (reference lang)">All (reference only)</option></select></label>
+      <label class="check"><input type="checkbox" id="rvhint"><span data-tl="May unang letra">First letters</span></label>
+    </div>
+    <div id="rvstage"><canvas id="rvcanvas" role="img" aria-label="Review verse"></canvas></div>
+    <div class="row">
+      <button type="button" class="btn main" id="rvnext" data-tl="Pumili ng random verse">Pick a random verse</button>
+      <button type="button" class="btn" id="rvans" data-tl="Ipakita ang sagot">Show the answer</button>
+      <button type="button" class="btn" id="rvlist" data-tl="Listahan ng mga verse">List of the verses</button>
+      <button type="button" class="btn" id="rvfull" data-tl="Full screen">Full screen</button>
+      <button type="button" class="btn" id="rvdl" data-tl="I-download ang larawang ito">Download this image</button>
+    </div>
+    <p class="msg" id="rvmsg" role="status"></p>
+    <p class="note" data-tl="Pindutin ang larawan: unang pindot, lalabas ang sagot; susunod na pindot, bagong random verse. Gumagana rin ito sa full screen sa TV ng church.">Tap the image: the first tap shows the answer, the next tap picks a new random verse. This also works in full screen on the church TV.</p>
+  </div>
+  <div id="outcards">
+  <p class="note" id="opennote" hidden data-tl="Pindutin ang Buksan sa isang kahon ng plan para makita ang mga larawan nito dito.">Press Open on a box in the plan to see its images here.</p>
+  <div id="cardsarea">
   <div class="bar">
     <h2 data-tl="Mga larawan para sa buong linggo">Images for the whole week</h2>
     <div class="row">
@@ -223,6 +320,8 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
   <p class="msg" id="msg" role="status"></p>
   <p class="row" id="fbhelp" hidden><a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener" data-tl="Buksan ang Facebook">Open Facebook</a></p>
   <p class="note" data-tl="Tip: lagyan ng check ang mga larawang gusto mo, tapos i-share o i-download. I-post ang buong verse sa Linggo, tapos isang blank version kada isa o dalawang araw.">Tip: tick the images you want, then share or download them. Post the full verse on Sunday, then one blank version every day or two.</p>
+  </div>
+  </div>
   <p class="note" id="credit"></p>
 </section>
 </div>
@@ -239,11 +338,17 @@ const lang=()=>(window.AgapayLang&&AgapayLang.now()==='tl')?'tl':'en';
 const TX={en:{dl:'Download',saved:'Saved: ',cancel:'Download cancelled.',dling:'Downloading: ',zip:'Preparing the ZIP...',badphoto:'That photo could not be read. Try a JPG or PNG.',
   loading:'Loading the Bible. The first time takes a few seconds...',noref:'I could not read that reference. Type it like John 3:16 or 1 Corinthians 13:4-7.',nonet:'Could not load that Bible. Check your internet and try again.',got:'Verse filled in: ',own:'Paste or type the verse below, exactly as your Bible has it.',noverse:'That verse is not in this version. Check the chapter and verse.',fetching:'Getting the verse...',toomany:'For NKJV, NIV and NLT, get 10 verses or fewer at a time.',
   nsel:n=>n+(n===1?' image selected.':' images selected.'),none:'Tick at least one image first.',part:(a,b)=>'Part '+a+' of '+b,week:'Week ',
-  sharing:'Preparing the images...',shared:'Shared.',noshare:'This browser cannot hand images to Facebook. The images were downloaded instead: open Facebook, start a post and add them as photos.',sharefail:'Sharing did not go through. You can download the images and add them to your post.'},
+  sharing:'Preparing the images...',shared:'Shared.',noshare:'This browser cannot hand images to Facebook. The images were downloaded instead: open Facebook, start a post and add them as photos.',sharefail:'Sharing did not go through. You can download the images and add them to your post.',
+  pct:n=>'about '+n+'% blank',open:'Open',easy:'Easy',medium:'Medium',hard:'Hard',delq:'Tap again to delete',del:'Delete plan',pempty:'No verses yet. Type a reference in a box first.',pmaking:n=>'Making image '+n+'...',
+  pfill:(a,b)=>'Getting verse '+a+' of '+b+'...',pfilled:(a,b)=>a+' filled in'+(b?', '+b+' could not be found':'')+'.',pbad:'That file is not a verse plan.',padded:n=>'Added to the plan "'+n+'".',editing:'Editing: ',
+  rvempty:'No verses to review yet. Add verses to a plan first.',allg:'All groups',rvtitle:'Verses we have learned',rvtap:'Pick a random verse to begin'},
  tl:{dl:'I-download',saved:'Na-save: ',cancel:'Hindi itinuloy ang download.',dling:'Dina-download: ',zip:'Inihahanda ang ZIP...',badphoto:'Hindi mabasa ang photo na iyon. Subukan ang JPG o PNG.',
   loading:'Nilo-load ang Biblia. Ilang segundo ito sa unang beses...',noref:'Hindi ko mabasa ang reference. I-type nang ganito: Juan 3:16 o 1 Corinto 13:4-7.',nonet:'Hindi ma-load ang Bibliang iyon. I-check ang internet at subukan ulit.',got:'Nailagay ang verse: ',own:'I-paste o i-type ang verse sa ibaba, eksakto sa nakasulat sa Biblia mo.',noverse:'Wala ang verse na iyon sa version na ito. I-check ang chapter at verse.',fetching:'Kinukuha ang verse...',toomany:'Para sa NKJV, NIV at NLT, hanggang 10 verses lang sa isang kuha.',
   nsel:n=>n+' larawan ang napili.',none:'Lagyan muna ng check ang kahit isang larawan.',part:(a,b)=>'Part '+a+' ng '+b,week:'Week ',
-  sharing:'Inihahanda ang mga larawan...',shared:'Na-share na.',noshare:'Hindi kayang ipasa ng browser na ito ang mga larawan sa Facebook. Na-download na lang ang mga ito: buksan ang Facebook, gumawa ng post at idagdag bilang photos.',sharefail:'Hindi natuloy ang pag-share. Puwede mong i-download ang mga larawan at idagdag sa post mo.'}};
+  sharing:'Inihahanda ang mga larawan...',shared:'Na-share na.',noshare:'Hindi kayang ipasa ng browser na ito ang mga larawan sa Facebook. Na-download na lang ang mga ito: buksan ang Facebook, gumawa ng post at idagdag bilang photos.',sharefail:'Hindi natuloy ang pag-share. Puwede mong i-download ang mga larawan at idagdag sa post mo.',
+  pct:n=>'mga '+n+'% ang blank',open:'Buksan',easy:'Easy',medium:'Medium',hard:'Hard',delq:'Pindutin ulit para burahin',del:'Burahin ang plan',pempty:'Wala pang verse. Mag-type muna ng reference sa isang kahon.',pmaking:n=>'Ginagawa ang larawan '+n+'...',
+  pfill:(a,b)=>'Kinukuha ang verse '+a+' sa '+b+'...',pfilled:(a,b)=>a+' ang nailagay'+(b?', '+b+' ang hindi nahanap':'')+'.',pbad:'Hindi verse plan ang file na iyon.',padded:n=>'Naidagdag sa plan na "'+n+'".',editing:'Ine-edit: ',
+  rvempty:'Wala pang verse na mare-review. Magdagdag muna ng verse sa isang plan.',allg:'Lahat ng grupo',rvtitle:'Mga verse na natutunan natin',rvtap:'Pumili ng random verse para magsimula'}};
 const t=k=>TX[lang()][k];
 const MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],tl:['Enero','Pebrero','Marso','Abril','Mayo','Hunyo','Hulyo','Agosto','Setyembre','Oktubre','Nobyembre','Disyembre']};
 
@@ -402,32 +507,31 @@ fetch(VERSE_API+'/').then(r=>r.json()).then(j=>{const vs=(j&&j.ok&&j.versions||[
 function track(tok){if(!tok)return;window.fumsData=window.fumsData||[];window.fums=window.fums||function(){window.fumsData.push(arguments)};
   if(!document.getElementById('fumsjs')){const sc=document.createElement('script');sc.id='fumsjs';sc.async=true;sc.src='https://pkg.api.bible/fumsV3.min.js';document.body.append(sc)}
   window.fums('trackView',tok)}
-async function getApi(k,r,my){if(r.v2-r.v1>9){$("gmsg").textContent=t('toomany');return}
-  $("gmsg").textContent=t('fetching');const id=USFM[r.b]+'.'+r.c+'.'+r.v1+(r.v2>r.v1?'-'+USFM[r.b]+'.'+r.c+'.'+r.v2:'');
-  try{const res=await fetch(VERSE_API+'/v?ver='+k+'&ref='+id);const j=await res.json();if(my!==getJob)return;
-    if(res.status===404||(res.ok&&!j.text)){$("gmsg").textContent=t('noverse');return}
-    if(!res.ok){$("gmsg").textContent=t('nonet');return}
-    $("verse").value=j.text;VERS[k].credit=j.copyright||'';showCredit();track(j.fumsToken);$("gmsg").textContent=t('got')+VERS[k].n+'.';render()}
-  catch(e){if(my===getJob)$("gmsg").textContent=t('nonet')}}
+/* one lookup for the form and for plans: {text} or {err} where err is a key of TX */
+async function lookup(k,raw){if(k==='own'||!VERS[k])return{err:'own'};const r=parseRef(raw);if(!r)return{err:'noref'};
+  if(VERS[k].api){if(r.v2-r.v1>9)return{err:'toomany'};const id=USFM[r.b]+'.'+r.c+'.'+r.v1+(r.v2>r.v1?'-'+USFM[r.b]+'.'+r.c+'.'+r.v2:'');
+    try{const res=await fetch(VERSE_API+'/v?ver='+k+'&ref='+id);const j=await res.json();if(res.status===404||(res.ok&&!j.text))return{err:'noverse'};if(!res.ok)return{err:'nonet'};
+      VERS[k].credit=j.copyright||'';track(j.fumsToken);return{text:j.text}}catch(e){return{err:'nonet'}}}
+  try{const B=await bible(VERS[k].f),ch=(B[r.b]||[])[r.c-1],out=ch?ch.slice(r.v1-1,r.v2).filter(x=>x&&x!=='\u0001'):[];return out.length?{text:out.join(' ')}:{err:'noverse'}}catch(e){return{err:'nonet'}}}
 function verKey(){return $("ver").value}
-function refLabel(){const k=verKey(),raw=$("ref").value.trim(),r=parseRef(raw);const ab=k==='own'?$("ownv").value.trim():VERS[k].a;
-  const base=r?refName(r,k!=='own'&&VERS[k].tl):raw.replace(/\s*\(.*?\)\s*$/,'');return base?(ab?base+' ('+ab+')':base):''}
+function labelFor(raw,k,own){raw=(raw||'').trim();const r=parseRef(raw),ab=(k==='own'||!VERS[k])?(own||'').trim():VERS[k].a;
+  const base=r?refName(r,k!=='own'&&VERS[k]&&VERS[k].tl):raw.replace(/\s*\(.*?\)\s*$/,'');return base?(ab?base+' ('+ab+')':base):''}
+function refLabel(){return labelFor($("ref").value,verKey(),$("ownv").value)}
 let getJob=0;
 async function getVerse(){const k=verKey(),my=++getJob;$("ownrow").hidden=k!=='own';showCredit();
-  if(k==='own'){$("gmsg").textContent=t('own');render();return}
-  const r=parseRef($("ref").value);if(!r){$("gmsg").textContent=t('noref');render();return}
-  if(VERS[k].api)return getApi(k,r,my);
-  $("gmsg").textContent=t('loading');
-  try{const B=await bible(VERS[k].f);if(my!==getJob)return;const ch=(B[r.b]||[])[r.c-1];
-    const out=ch?ch.slice(r.v1-1,r.v2).filter(x=>x&&x!=='\u0001'):[];
-    if(!out.length){$("gmsg").textContent=t('noverse');return}
-    $("verse").value=out.join(' ');$("gmsg").textContent=t('got')+VERS[k].n+'.';render()}
-  catch(e){if(my===getJob)$("gmsg").textContent=t('nonet')}}
+  if(k==='own'){$("gmsg").textContent=t('own');syncCell();render();return}
+  $("gmsg").textContent=t(VERS[k].api?'fetching':'loading');const res=await lookup(k,$("ref").value);if(my!==getJob)return;
+  if(res.err){$("gmsg").textContent=t(res.err);syncCell();render();return}
+  $("verse").value=res.text;showCredit();$("gmsg").textContent=t('got')+VERS[k].n+'.';syncCell();render()}
 function showCredit(){const k=verKey();$("credit").textContent=k==='own'?'':(VERS[k].api?(VERS[k].credit?VERS[k].credit+' ':'')+'Text from API.Bible.':VERS[k].credit)}
 
 /* ---------- blanks ---------- */
 const STOP=new Set("ang ng mga sa at ay na si ni kay ko mo ka ako siya niya nila kami tayo sila ito iyan iyon the of and to in is for a an that with be are was his her your my our their not but as by on it he she we you they i me him them us have has had will shall might may from this into unto upon all who whom which were been also then than there when what so or".split(" "));
-const LEVELS=[{key:"full",label:"Full verse",days:"Sunday",tl:["Buong verse","Linggo"],frac:0},{key:"blanks-1",label:"Level 1: a few blanks",days:"Monday and Tuesday",tl:["Level 1: kaunting blanks","Lunes at Martes"],frac:.25},{key:"blanks-2",label:"Level 2: half",days:"Wednesday and Thursday",tl:["Level 2: kalahati","Miyerkules at Huwebes"],frac:.5},{key:"blanks-3",label:"Level 3: almost all",days:"Friday",tl:["Level 3: halos lahat","Biyernes"],frac:.8},{key:"reference-only",label:"Reference only: all blank",days:"Saturday",tl:["Reference lang: blank lahat","Sabado"],frac:1}];
+const LEVELS=[{key:"full",label:"Full verse",days:"Sunday",tl:["Buong verse","Linggo"],frac:0},{key:"blanks-1",label:"Level 1",days:"Monday and Tuesday",tl:["Level 1","Lunes at Martes"],frac:.25},{key:"blanks-2",label:"Level 2",days:"Wednesday and Thursday",tl:["Level 2","Miyerkules at Huwebes"],frac:.5},{key:"blanks-3",label:"Level 3",days:"Friday",tl:["Level 3","Biyernes"],frac:.8},{key:"reference-only",label:"Reference only",days:"Saturday",tl:["Reference lang","Sabado"],frac:1}];
+/* a plan's groups can be easier or harder than the usual five images */
+const DIFF={easy:{fr:[0,.15,.3,.5],hint:true},medium:{fr:[0,.25,.5,.8,1],hint:false},hard:{fr:[0,.5,.8,1],hint:false}};
+function levelsFor(diff){const d=DIFF[diff]||DIFF.medium;return d.fr.map((f,i)=>Object.assign({},f===0?LEVELS[0]:f>=1?LEVELS[4]:LEVELS[Math.min(3,i)],{frac:f}))}
+function activeLevels(){const o=openCell();return o?levelsFor(o.col.diff):LEVELS}
 function tokenize(text){return text.trim().split(/\s+/).filter(Boolean).map(w=>{const m=w.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u);return{pre:m[1],core:m[2],post:m[3]}})}
 function blankOrder(tokens,seed){const r=rng(seed*7919+13);const idx=tokens.map((t,i)=>i).filter(i=>tokens[i].core);
   const strong=idx.filter(i=>tokens[i].core.length>=4&&!STOP.has(tokens[i].core.toLowerCase()));const weak=idx.filter(i=>!strong.includes(i));
@@ -464,7 +568,7 @@ function background(theme,W,H){const key=[theme.id,W,H,photo?photo.src.length+":
   bgCache=cv;bgKey=key;return cv}
 function spaced(c,text,x,y,gap,left){const chars=[...text],ws=chars.map(ch=>c.measureText(ch).width);const w=ws.reduce((a,b)=>a+b,0)+gap*(chars.length-1);let cx=left?x:x-w/2;c.textAlign="left";chars.forEach((ch,i)=>{c.fillText(ch,cx,y);cx+=ws[i]+gap});return w}
 /* works out the page once for all five images: where things go, the text size, and the parts of a long verse */
-function plan(st){const{W,H,theme:T}=st,s=Math.min(W,H)/1080,c=scratch.getContext("2d");
+function planPage(st){const{W,H,theme:T}=st,s=Math.min(W,H)/1080,c=scratch.getContext("2d");
   const m=(90+(photo?0:T.topPad||0))*s,reserve=photo?.03:T.reserve;let top=m;const G={s,m};
   if(st.heading){G.hy=m+34*s;top=G.hy+60*s}
   if(st.stamp){G.sy=st.heading?G.hy+66*s:m+30*s;top=G.sy+38*s}
@@ -509,34 +613,34 @@ Object.keys(FONTS).forEach(k=>{const o=document.createElement("option");o.value=
 function pad2(n){return String(n).padStart(2,'0')}
 function theDate(){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec($("date").value);return m?new Date(+m[1],+m[2]-1,+m[3]):new Date()}
 function weekOf(d){const j=new Date(d.getFullYear(),0,1);return Math.floor((Math.round((d-j)/864e5)+j.getDay())/7)+1}
-function stampText(){const k=$("stamp").value;if(k==='none')return'';const d=theDate(),wk=t('week')+($("week").value||weekOf(d)),dt=MONTHS[lang()][d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+function stampText(){const o=openCell();if(o)return cellStamp(o.pl,o.row,o.col);const k=$("stamp").value;if(k==='none')return'';const d=theDate(),wk=t('week')+($("week").value||weekOf(d)),dt=MONTHS[lang()][d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
   return k==='week'?wk:k==='date'?dt:wk+'  \u00b7  '+dt}
-function state(){const [W,H]=document.querySelector("input[name=size]:checked").value.split("x").map(Number);
-  return{W,H,theme:THEMES.find(x=>x.id===document.querySelector("input[name=theme]:checked").value),layout:document.querySelector("input[name=layout]:checked").value,font:$("font").value,tsize:+$("tsize").value||1,
+function state(over){const [W,H]=document.querySelector("input[name=size]:checked").value.split("x").map(Number);
+  return Object.assign({W,H,theme:THEMES.find(x=>x.id===document.querySelector("input[name=theme]:checked").value),layout:document.querySelector("input[name=layout]:checked").value,font:$("font").value,tsize:+$("tsize").value||1,
     tokens:tokenize($("verse").value),split:$("split").checked,stamp:stampText(),
-    ref:refLabel(),credit:IMG_CREDIT[verKey()]||"",heading:$("heading").value.trim(),church:$("church").value.trim(),hint:$("hint").checked,seed:+$("seed").value||1}}
-let cards=[],renderN=0;
-function buildCards(nParts){$("cards").textContent='';cards=[];LEVELS.forEach((lv,li)=>{for(let p=0;p<nParts;p++){
+    ref:refLabel(),credit:IMG_CREDIT[verKey()]||"",heading:$("heading").value.trim(),church:$("church").value.trim(),hint:$("hint").checked,seed:+$("seed").value||1},over||{})}
+let cards=[],renderN=0,cardSig='';
+function buildCards(nParts,levels){const inPlan=!!openCell();$("cards").textContent='';cards=[];levels.forEach((lv,li)=>{for(let p=0;p<nParts;p++){
   const card=document.createElement("div");card.className="card";const cv=document.createElement("canvas");cv.setAttribute("role","img");cv.setAttribute("aria-label",lv.label);
   const meta=document.createElement("div");meta.className="meta";const pick=document.createElement("input");pick.type="checkbox";pick.checked=true;pick.setAttribute("aria-label","Select");pick.addEventListener("change",showSel);
   const txt=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");b.textContent=lv.label;b.setAttribute("data-tl",lv.tl[0]);
-  if(nParts>1){sm.textContent=TX.en.part(p+1,nParts)+' \u00b7 '+lv.days;sm.setAttribute("data-tl",TX.tl.part(p+1,nParts)+' \u00b7 '+lv.tl[1])}else{sm.textContent=lv.days;sm.setAttribute("data-tl",lv.tl[1])}
+  const pc=Math.round(lv.frac*100),bits=L=>[nParts>1?TX[L].part(p+1,nParts):'',pc>0&&pc<100?TX[L].pct(pc):'',inPlan?'':(L==='tl'?lv.tl[1]:lv.days)].filter(Boolean).join(' \u00b7 ');sm.textContent=bits('en');sm.setAttribute("data-tl",bits('tl'));
   txt.append(b,sm);const btn=document.createElement("button");btn.type="button";btn.className="btn";btn.textContent="Download";btn.setAttribute("data-tl","I-download");
   const me={lv,li,p,cv,pick};btn.addEventListener("click",async()=>save(fileName(me,nParts),await png(me)));
   meta.append(pick,txt,btn);card.append(cv,meta);$("cards").append(card);cards.push(me)}});
   window.AgapayLang&&AgapayLang.show(AgapayLang.now());showSel()}
-function render(){const st=state();if(!st.tokens.length)st.tokens=tokenize("...");const G=plan(st),n=G.parts.length;if(cards.length!==LEVELS.length*n)buildCards(n);
+function render(){const st=state();if(!st.tokens.length)st.tokens=tokenize("...");const G=planPage(st),n=G.parts.length,lv=activeLevels(),sig=lv.map(l=>l.key).join()+'|'+n+'|'+(openCell()?1:0);if(sig!==cardSig){cardSig=sig;buildCards(n,lv)}
   const order=blankOrder(st.tokens,st.seed);renderN++;
   for(const cd of cards){const cv=cd.cv;if(cv.width!==st.W||cv.height!==st.H){cv.width=st.W;cv.height=st.H}draw(cv,st,G,cd.p,blankSet(order,cd.lv.frac))}}
 const png=cd=>new Promise(r=>cd.cv.toBlob(r,"image/png"));
-let timer;function queue(){clearTimeout(timer);timer=setTimeout(()=>{render();remember()},60)}
+let timer;function queue(){clearTimeout(timer);timer=setTimeout(()=>{render();remember();if(mode==='review')rvDraw()},60)}
 $("form").addEventListener("input",queue);$("form").addEventListener("change",queue);$("form").addEventListener("submit",e=>e.preventDefault());
-$("get").addEventListener("click",getVerse);$("ver").addEventListener("change",getVerse);$("ref").addEventListener("change",getVerse);$("ref").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();getVerse()}});
+$("get").addEventListener("click",getVerse);$("ver").addEventListener("change",verChanged);$("ver").addEventListener("change",getVerse);$("verse").addEventListener("input",syncCell);$("ref").addEventListener("change",getVerse);$("ref").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();getVerse()}});
 $("date").addEventListener("change",()=>{$("week").value=weekOf(theDate())});
 $("shuffle").addEventListener("click",()=>{$("seed").value=String(Math.floor(Math.random()*1e6)+1);$("seed").dispatchEvent(new Event("input",{bubbles:true}))});
 $("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{photo=im;bgKey="";$("nophoto").hidden=false;$("dimrow").hidden=false;render()};im.onerror=()=>say(t('badphoto'));im.src=URL.createObjectURL(f)});
 $("nophoto").addEventListener("click",()=>{photo=null;bgKey="";$("photo").value="";$("nophoto").hidden=true;$("dimrow").hidden=true;render()});
-document.addEventListener("agapaylang",()=>{showSel();if($("stamp").value!=='none'&&cards.length)render()});
+document.addEventListener("agapaylang",()=>{showSel();if(cards.length)render();if(DB.plans.length){drawGrid();showCellNote()}if(mode==='review'){rvFill();rvDraw()}});
 
 /* ---------- choosing, saving and sharing ---------- */
 function say(x){$("msg").textContent=x}
@@ -546,10 +650,10 @@ $("selall").addEventListener("click",()=>{cards.forEach(c=>c.pick.checked=true);
 $("selnone").addEventListener("click",()=>{cards.forEach(c=>c.pick.checked=false);showSel()});
 function clean(x){return x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 /* file names carry the date, the week number and the verse: 2026-12-22_Week-52_John-3-16-NKJV_2-blanks-1.png */
-function baseName(){const d=theDate();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'_Week-'+pad2($("week").value||weekOf(d))+'_'+(clean(refLabel())||'Memory-Verse')}
+function baseName(){const o=openCell();if(o)return[clean(o.pl.name),clean(o.row.label),o.pl.cols.length>1?clean(o.col.name):'',clean(refLabel())||'Verse'].filter(Boolean).join('_');const d=theDate();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'_Week-'+pad2($("week").value||weekOf(d))+'_'+(clean(refLabel())||'Memory-Verse')}
 function fileName(cd,nParts){return baseName()+'_'+(cd.li+1)+'-'+cd.lv.key+(nParts>1?'-part-'+(cd.p+1):'')+'.png'}
 function save(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say(t('dling')+name)}
-async function files(list){const n=cards.length/LEVELS.length,out=[];for(const cd of list)out.push(new File([await png(cd)],fileName(cd,n),{type:"image/png"}));return out}
+async function files(list){const n=cards.length/activeLevels().length,out=[];for(const cd of list)out.push(new File([await png(cd)],fileName(cd,n),{type:"image/png"}));return out}
 async function downloadList(list){if(!list.length)return say(t('none'));const fs=await files(list);
   if(fs.length===1||!window.JSZip){for(const f of fs){save(f.name,f);await new Promise(r=>setTimeout(r,350))}return}
   say(t('zip'));const z=new JSZip();fs.forEach(f=>z.file(f.name,f));save(baseName()+'.zip',await z.generateAsync({type:"blob"}))}
@@ -567,6 +671,119 @@ $("share").addEventListener("click",async()=>{const list=chosen();if(!list.lengt
     await downloadList(list);say(t('noshare'));$("fbhelp").hidden=false}
   catch(e){if(e&&e.name==='AbortError')return say('');say(t('sharefail'));$("fbhelp").hidden=false}});
 
+/* ---------- verse plans: rows are days, weeks or lessons; columns are groups. Saved on this device. ---------- */
+const PK='memory-verse-plans-v1';
+let DB={plans:[],cur:''},cell=null,mode='single';
+function loadDB(){try{const o=JSON.parse(localStorage.getItem(PK)||'null');if(o&&Array.isArray(o.plans))DB=o}catch(e){}}
+function saveDB(){try{localStorage.setItem(PK,JSON.stringify(DB))}catch(e){}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const PRESETS={vbs:{name:'VBS',word:'Day',rows:5,cols:[['Primary','easy'],['Middlers','easy'],['Juniors','medium'],['Teens','hard']]},ss:{name:'Sunday School',word:'Week',rows:13,cols:[['Kids','easy'],['Youth','medium']]},
+  weekly:{name:'Church memory verse',word:'Week',rows:52,cols:[['Church','medium']]},series:{name:'Sermon series',word:'Week',rows:6,cols:[['Church','medium']]},blank:{name:'My verse plan',word:'Lesson',rows:4,cols:[['Class','medium']]}};
+function defVer(){const k=verKey();return k==='own'?'bsb':k}
+function newPlan(k,rows){const p=PRESETS[k]||PRESETS.blank,ver=defVer(),n=rows==null?p.rows:rows,pl={id:uid(),name:p.name,word:p.word,cols:p.cols.map(([nm,d])=>({name:nm,ver,diff:d})),rows:[]};
+  for(let i=1;i<=n;i++)pl.rows.push({label:p.word+' '+i,cells:p.cols.map(()=>({ref:'',text:''}))});DB.plans.push(pl);DB.cur=pl.id;saveDB();return pl}
+function curPlan(){return DB.plans.find(p=>p.id===DB.cur)||DB.plans[0]||null}
+function openCell(){if(!cell)return null;const pl=DB.plans.find(p=>p.id===cell.pid),row=pl&&pl.rows[cell.r],ce=row&&row.cells[cell.c];return ce?{pl,row,ce,col:pl.cols[cell.c]}:null}
+function cellStamp(pl,row,col){return row.label+(pl.cols.length>1?'  \u00b7  '+col.name:'')}
+function cellVer(ce,col){return ce.ver||col.ver}
+function pmsg(x){$("pmsg").textContent=x}
+function verOptions(sel,val){sel.textContent='';[...$("ver").querySelectorAll('option')].forEach(o=>{if(o.value==='own')return;const n=document.createElement('option');n.value=o.value;n.textContent=VERS[o.value]?VERS[o.value].a+(VERS[o.value].tl?' (Tagalog)':''):o.value;sel.append(n)});sel.value=val;if(sel.value!==val&&val){const n=document.createElement('option');n.value=val;n.textContent=VERS[val]?VERS[val].a:val;sel.append(n);sel.value=val}}
+function drawGrid(){const pl=curPlan();$("planbody").hidden=!pl;const sel=$("plansel");sel.textContent='';DB.plans.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;sel.append(o)});
+  if(!pl)return;sel.value=pl.id;$("planname").value=pl.name;$("rowword").value=pl.word;const tb=$("pgrid");tb.textContent='';
+  const hr=tb.insertRow(),h0=document.createElement('th');hr.append(h0);
+  pl.cols.forEach((col,c)=>{const th=document.createElement('th'),top=document.createElement('div');top.className='cellin';
+    const nm=document.createElement('input');nm.type='text';nm.value=col.name;nm.setAttribute('aria-label','Group name');nm.addEventListener('input',()=>{col.name=nm.value;saveDB();showCellNote();if(openCell())queue()});top.append(nm);
+    if(pl.cols.length>1){const x=document.createElement('button');x.type='button';x.className='xbtn';x.textContent='\u00d7';x.setAttribute('aria-label','Remove group');x.addEventListener('click',()=>{if(cell&&cell.pid===pl.id)closeCell();pl.cols.splice(c,1);pl.rows.forEach(r=>r.cells.splice(c,1));saveDB();drawGrid()});top.append(x)}
+    const vs=document.createElement('select');vs.setAttribute('aria-label','Bible version');verOptions(vs,col.ver);vs.addEventListener('change',()=>{col.ver=vs.value;pl.rows.forEach(r=>{const ce=r.cells[c];if(!ce.ver)ce.text=''});saveDB();const o=openCell();if(o&&o.col===col){$("ver").value=col.ver;getVerse()}drawGrid()});
+    const ds=document.createElement('select');ds.setAttribute('aria-label','Difficulty');['easy','medium','hard'].forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=t(d);ds.append(o)});ds.value=col.diff;ds.addEventListener('change',()=>{col.diff=ds.value;saveDB();const o=openCell();if(o&&o.col===col){$("hint").checked=DIFF[col.diff].hint;render()}});
+    th.append(top,vs,ds);hr.append(th)});
+  pl.rows.forEach((row,r)=>{const tr=tb.insertRow(),td0=tr.insertCell(),w=document.createElement('div');w.className='cellin';
+    const lb=document.createElement('input');lb.type='text';lb.value=row.label;lb.setAttribute('aria-label','Row label');lb.addEventListener('input',()=>{row.label=lb.value;saveDB();showCellNote();if(openCell())queue()});
+    const x=document.createElement('button');x.type='button';x.className='xbtn';x.textContent='\u00d7';x.setAttribute('aria-label','Remove row');x.addEventListener('click',()=>{if(cell&&cell.pid===pl.id)closeCell();pl.rows.splice(r,1);saveDB();drawGrid()});w.append(lb,x);td0.append(w);
+    row.cells.forEach((ce,c)=>{const td=tr.insertCell(),w2=document.createElement('div');w2.className='cellin';td.id='pc-'+r+'-'+c;if(ce.text&&ce.text.trim())td.classList.add('has');if(cell&&cell.pid===pl.id&&cell.r===r&&cell.c===c)td.classList.add('open');
+      const inp=document.createElement('input');inp.type='text';inp.value=ce.ref;inp.placeholder='John 3:16';inp.setAttribute('aria-label',row.label+' '+pl.cols[c].name);
+      inp.addEventListener('change',async()=>{ce.ref=inp.value.trim();ce.text='';delete ce.ver;saveDB();td.classList.remove('has');const o=openCell();if(o&&o.ce===ce){$("ref").value=ce.ref;$("ver").value=pl.cols[c].ver;getVerse()}else{await fillCell(pl,r,c);if(ce.text)td.classList.add('has')}});
+      const ob=document.createElement('button');ob.type='button';ob.className='mini';ob.textContent=t('open');ob.addEventListener('click',()=>showCell(pl.id,r,c));w2.append(inp,ob);td.append(w2)})})}
+async function fillCell(pl,r,c){const ce=pl.rows[r].cells[c],k=cellVer(ce,pl.cols[c]);if(!ce.ref||k==='own')return false;const res=await lookup(k,ce.ref);if(res.text){ce.text=res.text;saveDB();return true}return false}
+function showCellNote(){const o=openCell();$("cellnote").hidden=!o;if(o)$("cellname").textContent=t('editing')+o.pl.name+' \u203a '+cellStamp(o.pl,o.row,o.col).replace(/\s+\u00b7\s+/,' \u203a ');layoutMode()}
+function showCell(pid,r,c){cell={pid,r,c};const o=openCell();if(!o){cell=null;return}const k=cellVer(o.ce,o.col);$("ref").value=o.ce.ref;$("ver").value=k;if($("ver").value!==k){$("ver").value='own';$("ownv").value=o.ce.own||''}
+  $("ownrow").hidden=verKey()!=='own';$("verse").value=o.ce.text||'';$("hint").checked=DIFF[o.col.diff].hint;$("gmsg").textContent='';showCredit();drawGrid();showCellNote();
+  if(!o.ce.text&&o.ce.ref)getVerse();else render();$("form").scrollIntoView({behavior:'smooth',block:'nearest'})}
+function closeCell(){if(!cell)return;cell=null;showCellNote();drawGrid();render()}
+function syncCell(){const o=openCell();if(!o)return;o.ce.ref=$("ref").value.trim();o.ce.text=$("verse").value;if(verKey()==='own'){o.ce.ver='own';o.ce.own=$("ownv").value}saveDB();
+  const td=$('pc-'+cell.r+'-'+cell.c);if(td){td.querySelector('input').value=o.ce.ref;td.classList.toggle('has',!!o.ce.text.trim())}}
+function verChanged(){const o=openCell();if(!o)return;const k=verKey();if(k==='own'){o.ce.ver='own'}else{delete o.ce.ver;delete o.ce.own;if(o.col.ver!==k){o.col.ver=k;o.pl.rows.forEach(r=>{const ce=r.cells[cell.c];if(!ce.ver&&ce!==o.ce)ce.text=''})}}saveDB();drawGrid()}
+$("ref").addEventListener("input",()=>{const o=openCell();if(o){o.ce.ref=$("ref").value.trim();saveDB()}});$("ownv").addEventListener("input",syncCell);
+$("cellclose").addEventListener("click",closeCell);
+$("plannew").addEventListener("click",()=>{closeCell();newPlan($("preset").value);drawGrid();pmsg('')});
+$("plansel").addEventListener("change",()=>{closeCell();DB.cur=$("plansel").value;saveDB();drawGrid()});
+$("planname").addEventListener("input",()=>{const pl=curPlan();if(!pl)return;pl.name=$("planname").value;saveDB();const o=$("plansel").selectedOptions[0];if(o)o.textContent=pl.name;showCellNote()});
+$("rowword").addEventListener("change",()=>{const pl=curPlan();if(!pl)return;const old=pl.word,nw=$("rowword").value.trim()||old;pl.rows.forEach(r=>{const m=r.label.match(/^(.*?)\s+(\d+)$/);if(m&&m[1]===old)r.label=nw+' '+m[2]});pl.word=nw;saveDB();drawGrid();if(openCell()){showCellNote();render()}});
+let delT=0;$("plandel").addEventListener("click",()=>{const pl=curPlan();if(!pl)return;const b=$("plandel");if(Date.now()-delT>4000){delT=Date.now();b.textContent=t('delq');setTimeout(()=>{b.textContent=t('del')},4000);return}
+  delT=0;b.textContent=t('del');closeCell();DB.plans=DB.plans.filter(p=>p!==pl);DB.cur=DB.plans[0]?DB.plans[0].id:'';saveDB();drawGrid()});
+$("addrow").addEventListener("click",()=>{const pl=curPlan();if(!pl)return;pl.rows.push({label:pl.word+' '+(pl.rows.length+1),cells:pl.cols.map(()=>({ref:'',text:''}))});saveDB();drawGrid()});
+$("addcol").addEventListener("click",()=>{const pl=curPlan();if(!pl)return;pl.cols.push({name:'Group '+(pl.cols.length+1),ver:pl.cols[0]?pl.cols[0].ver:defVer(),diff:'medium'});pl.rows.forEach(r=>r.cells.push({ref:'',text:''}));saveDB();drawGrid()});
+$("fillall").addEventListener("click",async()=>{const pl=curPlan();if(!pl)return;const todo=[];pl.rows.forEach((row,r)=>row.cells.forEach((ce,c)=>{if(ce.ref&&!(ce.text&&ce.text.trim()))todo.push([r,c])}));let ok=0;
+  for(let i=0;i<todo.length;i++){pmsg(t('pfill')(i+1,todo.length));if(await fillCell(pl,todo[i][0],todo[i][1]))ok++}pmsg(t('pfilled')(ok,todo.length-ok));drawGrid()});
+$("plansave").addEventListener("click",()=>{const pl=curPlan();if(!pl)return;save((clean(pl.name)||'verse-plan')+'.json',new Blob([JSON.stringify({app:'dunong-memory-verse-plan',v:1,plan:pl},null,1)],{type:'application/json'}))});
+$("planopen").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),pl=o&&o.plan;if(!pl||!Array.isArray(pl.cols)||!Array.isArray(pl.rows)||!pl.cols.length)throw 0;
+    const good={id:uid(),name:String(pl.name||'Verse plan'),word:String(pl.word||'Day'),cols:pl.cols.map(c=>({name:String(c.name||''),ver:VERS[c.ver]?c.ver:'bsb',diff:DIFF[c.diff]?c.diff:'medium'})),rows:pl.rows.map(r=>({label:String(r.label||''),cells:pl.cols.map((_,i)=>{const ce=(r.cells||[])[i]||{},n={ref:String(ce.ref||''),text:String(ce.text||'')};if(ce.ver==='own'){n.ver='own';n.own=String(ce.own||'')}return n})}))};
+    closeCell();DB.plans.push(good);DB.cur=good.id;saveDB();drawGrid();pmsg('')}catch(err){pmsg(t('pbad'))}});
+$("planzip").addEventListener("click",async()=>{const pl=curPlan();if(!pl||!window.JSZip)return;const jobs=[];pl.rows.forEach(row=>row.cells.forEach((ce,c)=>{if(ce.text&&ce.text.trim())jobs.push({row,ce,col:pl.cols[c]})}));if(!jobs.length)return pmsg(t('pempty'));
+  const z=new JSZip(),cv=document.createElement('canvas');let done=0;
+  for(const j of jobs){const lv=levelsFor(j.col.diff),k=cellVer(j.ce,j.col),st=state({tokens:tokenize(j.ce.text),ref:labelFor(j.ce.ref,k,j.ce.own),credit:IMG_CREDIT[k]||'',stamp:cellStamp(pl,j.row,j.col),hint:DIFF[j.col.diff].hint});
+    const G=planPage(st),order=blankOrder(st.tokens,st.seed),dir=(clean(j.row.label)||'row')+(pl.cols.length>1?'/'+(clean(j.col.name)||'group'):'');cv.width=st.W;cv.height=st.H;
+    for(let li=0;li<lv.length;li++)for(let p=0;p<G.parts.length;p++){draw(cv,st,G,p,blankSet(order,lv[li].frac));const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+      z.file(dir+'/'+(clean(st.ref)||'verse')+'_'+(li+1)+'-'+lv[li].key+(G.parts.length>1?'-part-'+(p+1):'')+'.png',blob);pmsg(t('pmaking')(++done))}}
+  pmsg(t('zip'));save((clean(pl.name)||'verse-plan')+'.zip',await z.generateAsync({type:'blob'}));pmsg('')});
+$("toplan").addEventListener("click",()=>{if(!$("verse").value.trim())return;let pl=curPlan();if(!pl){pl=newPlan('weekly',0);pl.name=lang()==='tl'?'Mga verse ko':'My verses';saveDB()}
+  const k=verKey(),ce={ref:$("ref").value.trim(),text:$("verse").value};if(k!==pl.cols[0].ver){ce.ver=k==='own'?'own':k;if(k==='own')ce.own=$("ownv").value}
+  const st=$("stamp").value,lab=st==='none'||!stampText()?pl.word+' '+(pl.rows.length+1):stampText().replace(/\s+\u00b7\s+/,', ');
+  pl.rows.push({label:lab,cells:pl.cols.map((_,i)=>i?{ref:'',text:''}:ce)});saveDB();drawGrid();$("gmsg").textContent=t('padded')(pl.name)});
+
+/* ---------- the three modes ---------- */
+function layoutMode(){const o=!!openCell();$("planbox").hidden=mode!=='plan';$("reviewbox").hidden=mode!=='review';$("versefields").hidden=mode==='review'||(mode==='plan'&&!o);
+  $("toplanrow").hidden=mode!=='single';$("cardsarea").hidden=mode==='review'||(mode==='plan'&&!o);$("opennote").hidden=!(mode==='plan'&&!o);
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false'))}
+function setMode(m){if(m!=='plan'&&cell){cell=null;showCellNote();cardSig=''}mode=m;layoutMode();if(m==='plan')drawGrid();if(m==='review'){rvFill();if(!rv.cur)rvNext();else rvDraw()}else render()}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+
+/* ---------- review: a random earlier verse, with as many blanks as you choose ---------- */
+let rv={deck:[],i:-1,cur:null,ans:false,list:false,seed:1,key:''};
+function rvmsg(x){$("rvmsg").textContent=x}
+function rvFill(){const ps=$("rvplan"),keep=ps.value;ps.textContent='';DB.plans.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;ps.append(o)});ps.value=keep&&DB.plans.some(p=>p.id===keep)?keep:(curPlan()?curPlan().id:'');rvFillPlan()}
+function rvFillPlan(){const pl=DB.plans.find(p=>p.id===$("rvplan").value),cs=$("rvcol"),rs=$("rvrow"),kc=cs.value,kr=rs.value;cs.textContent='';rs.textContent='';
+  const a=document.createElement('option');a.value='all';a.textContent=t('allg');cs.append(a);if(!pl)return;
+  pl.cols.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.name;cs.append(o)});pl.rows.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.label;rs.append(o)});
+  cs.value=[...cs.options].some(o=>o.value===kc)?kc:'all';rs.value=[...rs.options].some(o=>o.value===kr)?kr:String(pl.rows.length-1)}
+function rvPool(){const pl=DB.plans.find(p=>p.id===$("rvplan").value);if(!pl)return[];const c=$("rvcol").value,up=+$("rvrow").value,out=[];
+  pl.rows.forEach((row,r)=>{if(r>up)return;row.cells.forEach((ce,ci)=>{if((c==='all'||+c===ci)&&ce.text&&ce.text.trim())out.push({pl,row,ce,col:pl.cols[ci]})})});return out}
+function rvNext(){const pool=rvPool(),key=$("rvplan").value+'|'+$("rvcol").value+'|'+$("rvrow").value+'|'+pool.length;rv.list=false;rv.ans=false;
+  if(!pool.length){rv.cur=null;rvmsg(t('rvempty'));rvDraw();return}rvmsg('');
+  if(key!==rv.key||rv.i+1>=rv.deck.length){const last=rv.cur&&rv.cur.ce;let d=shuffled(pool,Math.random);if(d.length>1&&d[0].ce===last)d.push(d.shift());rv.deck=d;rv.i=-1;rv.key=key}
+  rv.i++;rv.cur=rv.deck[rv.i];rv.seed=1+Math.floor(Math.random()*1e6);rvDraw()}
+function rvState(j,over){const k=cellVer(j.ce,j.col);return state(Object.assign({tokens:tokenize(j.ce.text),ref:labelFor(j.ce.ref,k,j.ce.own),credit:IMG_CREDIT[k]||'',stamp:cellStamp(j.pl,j.row,j.col),hint:$("rvhint").checked,seed:rv.seed,split:false},over||{}))}
+function rvDraw(){const cv=$("rvcanvas"),base=state();cv.width=base.W;cv.height=base.H;$("rvans").textContent=rv.ans?(lang()==='tl'?'Itago ang sagot':'Hide the answer'):(lang()==='tl'?'Ipakita ang sagot':'Show the answer');
+  if(rv.list)return rvList(cv,base);
+  if(!rv.cur){const st=state({tokens:tokenize(t('rvtap')),ref:'',credit:'',stamp:'',split:false});draw(cv,st,planPage(st),0,new Set());return}
+  const st=rvState(rv.cur);draw(cv,st,planPage(st),0,blankSet(blankOrder(st.tokens,st.seed),rv.ans?0:+$("rvfrac").value))}
+function rvList(cv,base){const pool=rvPool(),seen=new Set(),items=[];pool.forEach(j=>{const s2=j.row.label+':  '+labelFor(j.ce.ref,cellVer(j.ce,j.col),j.ce.own);if(!seen.has(s2)){seen.add(s2);items.push(s2)}});
+  const st=state({tokens:tokenize('.'),ref:'',credit:'',stamp:'',heading:t('rvtitle'),split:false}),G=planPage(st),c=cv.getContext('2d'),W=cv.width,H=cv.height,s=G.s,T=st.theme;
+  draw(cv,Object.assign({},st,{tokens:[]}),Object.assign({},G,{parts:[{a:0,b:0,L:{fs:10,lines:[],lh:10,sp:0,h:0}}]}),0,new Set());
+  if(!items.length)return;const cols=items.length>9?2:1,per=Math.ceil(items.length/cols),boxH=G.boxH,colW=(W-2*G.side)/cols;let fs=Math.min(46*s,boxH/(per*1.55));
+  c.font=`600 ${fs}px ${SANS}`;const wmax=Math.max(...items.map(x=>c.measureText(x).width));if(wmax>colW-20*s)fs*=(colW-20*s)/wmax;c.font=`600 ${fs}px ${SANS}`;
+  c.fillStyle=photo?'#fff':T.ink;c.textAlign='left';c.textBaseline='alphabetic';const y0=G.top+(boxH-per*fs*1.55)/2+fs;
+  items.forEach((x,i)=>c.fillText(x,G.side+Math.floor(i/per)*colW,y0+(i%per)*fs*1.55))}
+function rvTap(){if(rv.list){rv.list=false;return rvDraw()}if(!rv.cur)return rvNext();if(!rv.ans&&+$("rvfrac").value>0){rv.ans=true;return rvDraw()}rvNext()}
+$("rvnext").addEventListener("click",rvNext);$("rvcanvas").addEventListener("click",rvTap);
+$("rvans").addEventListener("click",()=>{if(!rv.cur)return;rv.list=false;rv.ans=!rv.ans;rvDraw()});
+$("rvlist").addEventListener("click",()=>{rv.list=!rv.list;rvDraw()});
+$("rvplan").addEventListener("change",()=>{rvFillPlan();rvNext()});["rvcol","rvrow"].forEach(i=>$(i).addEventListener("change",rvNext));["rvfrac","rvhint"].forEach(i=>$(i).addEventListener("change",()=>{rv.ans=false;rvDraw()}));
+$("rvfull").addEventListener("click",()=>{const e=$("rvstage");try{(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(err){}});
+document.addEventListener("keydown",e=>{if(mode==='review'&&(document.fullscreenElement||document.webkitFullscreenElement)&&(e.key===' '||e.key==='ArrowRight'||e.key==='Enter')){e.preventDefault();rvTap()}});
+$("rvdl").addEventListener("click",async()=>{const pl=DB.plans.find(p=>p.id===$("rvplan").value),nm=(pl?clean(pl.name)+'_':'')+'review_'+(rv.list?'list':rv.cur?clean(labelFor(rv.cur.ce.ref,cellVer(rv.cur.ce,rv.cur.col),rv.cur.ce.own)):'verse')+'.png';
+  save(nm,await new Promise(r=>$("rvcanvas").toBlob(r,'image/png')))});
+
 /* ---------- settings stay on this device ---------- */
 const KEEP=['ver','ownv','heading','church','stamp','font','tsize','split','hint'],LSK='memory-verse-v1';
 function remember(){try{const o={};KEEP.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value});['theme','layout','size'].forEach(n=>o[n]=document.querySelector('input[name='+n+']:checked').value);localStorage.setItem(LSK,JSON.stringify(o))}catch(e){}}
@@ -574,7 +791,7 @@ function recall(){try{const o=JSON.parse(localStorage.getItem(LSK)||'null');if(!
   KEEP.forEach(k=>{if(!(k in o))return;const e=$(k);if(e.type==='checkbox')e.checked=!!o[k];else if(k==='ver'){if([...e.options].some(x=>x.value===o[k]))e.value=o[k];else wantVer=o[k]}else e.value=o[k]});
   ['theme','layout','size'].forEach(n=>{const e=[...document.querySelectorAll('input[name='+n+']')].find(x=>x.value===o[n]);if(e)e.checked=true})}catch(e){}}
 {const d=new Date();$("date").value=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());$("week").value=weekOf(d)}
-recall();$("ownrow").hidden=verKey()!=='own';showCredit();
+recall();loadDB();layoutMode();$("ownrow").hidden=verKey()!=='own';showCredit();
 (document.fonts&&document.fonts.ready?Promise.all(Object.values(FONTS).map(f=>document.fonts.load(f.w+' 40px '+f.css.split(',')[0]).catch(()=>{})).concat(document.fonts.load('500 40px Poppins').catch(()=>{}))):Promise.resolve()).then(()=>{render();warmSoon()},render);
 window.AgapayLang&&AgapayLang.show(AgapayLang.get());
 </script>
