@@ -101,8 +101,10 @@ input[type=range]{width:100%;accent-color:#8a6a1f}
 #pgrid th:first-child,#pgrid td:first-child{min-width:120px;background:var(--bg)}
 #pgrid th{background:var(--bg);text-align:left}
 #pgrid input[type=text],#pgrid select{width:100%;padding:6px 8px;border-radius:8px;font-size:.84rem}
-#pgrid th select{margin-top:4px}
 #pgrid .cellin{display:flex;gap:4px}
+#pgrid td:not(:first-child) .cellin{flex-wrap:wrap}
+#pgrid td:not(:first-child) .cellin input{flex:1 1 110px;min-width:0;width:auto}
+#pgrid .cellin .mini{white-space:nowrap}
 #pgrid .cellin button{flex:none}
 #pgrid td.has input{border-color:#6aa56a;background:rgba(106,165,106,.12)}
 #pgrid td.open{outline:2px solid var(--gold-d);outline-offset:-2px}
@@ -119,6 +121,16 @@ input[type=range]{width:100%;accent-color:#8a6a1f}
 #rvstage:fullscreen{background:#000;display:grid;place-items:center;margin:0}
 #rvstage:fullscreen #rvcanvas{width:auto;height:auto;max-width:100vw;max-height:100vh;border-radius:0}
 
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.stepn{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2e2618;font-weight:700;display:grid;place-items:center;font-size:.95rem}
+.panel .step h3{margin:2px 0 8px;padding:0;border:0;font-size:1.02rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.step p{font-size:.88rem;color:var(--muted);margin:0 0 10px;max-width:75ch}
+.step .samplenote{color:#2e2618;margin-top:6px;max-width:none}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600}
+.hintline{font-size:.82rem;color:var(--muted);padding-bottom:9px}
+#pgrid .cap{display:block;font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:6px 0 2px}
+#pgrid th .cap:first-child{margin-top:0}
+.btn.quiet{border-color:transparent;background:none;color:var(--muted);text-decoration:underline;margin-left:auto}
 .samplenote{background:var(--gold);color:#2e2618;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:.9rem}
 .bkline{font-size:.84rem;color:var(--muted);margin:2px 0 10px}
 dialog#bk{border:1px solid var(--line);border-radius:16px;padding:22px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink);font:inherit}
@@ -141,38 +153,65 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
 </div>
 
 <section class="panel" id="planbox" hidden>
-  <p class="lead" style="margin-bottom:12px" data-tl="Ilagay ang lahat ng verse ng isang VBS, quarter o series sa isang table: bawat row ay isang araw, linggo o lesson, at bawat column ay isang grupo. Naka-save ito sa device na ito, kaya makikita mo pa rin ang mga nakaraang verse.">Put every verse of a VBS, quarter or series in one table: each row is a day, week or lesson, and each column is a group. It is saved on this device, so earlier verses stay here.</p>
-  <div class="row">
-    <select id="preset" aria-label="Kind of plan">
-      <option value="vbs" data-tl="VBS: 5 araw, 4 na level">VBS: 5 days, 4 levels</option>
-      <option value="ss" data-tl="Sunday School: 13 linggo, 2 grupo">Sunday School: 13 weeks, 2 groups</option>
-      <option value="weekly" data-tl="Memory verse ng church: 52 linggo">Church memory verse: 52 weeks</option>
-      <option value="series" data-tl="Sermon series: 6 na linggo">Sermon series: 6 weeks</option>
-      <option value="blank" data-tl="Blangko: 4 na lesson">Blank: 4 lessons</option>
-    </select>
-    <button type="button" class="btn main" id="plannew" data-tl="Gumawa ng sarili kong plan">Make my own plan</button>
-    <label class="btn" for="planopen" data-tl="Magbukas ng plan mula sa Excel file">Open a plan from an Excel file</label><input type="file" id="planopen" accept=".xlsx,.json" hidden>
-  </div>
-  <div id="planbody" hidden>
-    <p class="samplenote" id="samplenote" hidden data-tl="Sample VBS plan ito para makita mo kung paano gumagana ang mode. Pindutin ang Buksan sa kahit anong kahon para makita ang mga larawan nito. Kapag handa ka na, pumili ng klase ng plan sa itaas at pindutin ang &quot;Gumawa ng sarili kong plan&quot;.">This is a sample VBS plan so you can see what this mode does. Press Open on any box to see its images. When you are ready, choose a kind of plan above and press &ldquo;Make my own plan&rdquo;.</p>
-    <div class="row">
-      <select id="plansel" aria-label="Plan"></select>
-      <input type="text" id="planname" aria-label="Plan name">
-      <input type="text" id="rowword" aria-label="Word for each row" style="width:110px" title="Day, Week, Lesson...">
-      <button type="button" class="btn" id="plansave" data-tl="I-download bilang Excel">Download as Excel</button>
-      <button type="button" class="btn" id="plandel" data-tl="Burahin ang plan">Delete plan</button>
+  <p class="lead" style="margin-bottom:4px" data-tl="Dito mo ilalagay ang lahat ng memory verse ng isang VBS, quarter, series o buong taon. Sundan lang ang 5 hakbang. Kusa itong naka-save sa device na ito.">Keep all the memory verses of a VBS, a quarter, a series or a whole year here. Just follow the 5 steps. It saves by itself on this device.</p>
+
+  <div class="step"><span class="stepn">1</span><div>
+    <h3 data-tl="Pumili ng plan, o gumawa ng bago">Pick a plan, or start a new one</h3>
+    <div class="row" id="planpick">
+      <label class="fl"><span data-tl="Plan na ginagawa mo ngayon">The plan you are working on</span><select id="plansel"></select></label>
     </div>
-    <p class="bkline" id="bkline"></p>
+    <div class="row" style="align-items:flex-end">
+      <label class="fl"><span data-tl="Gumawa ng bago: anong klase?">Start a new one: what kind?</span>
+      <select id="preset">
+        <option value="vbs" data-tl="VBS: 5 araw, 4 na level">VBS: 5 days, 4 levels</option>
+        <option value="ss" data-tl="Sunday School: 13 linggo, 2 grupo">Sunday School: 13 weeks, 2 groups</option>
+        <option value="weekly" data-tl="Memory verse ng church: 52 linggo">Church memory verse: 52 weeks</option>
+        <option value="series" data-tl="Sermon series: 6 na linggo">Sermon series: 6 weeks</option>
+        <option value="blank" data-tl="Blangko: 4 na lesson">Blank: 4 lessons</option>
+      </select></label>
+      <button type="button" class="btn main" id="plannew" data-tl="Gumawa ng sarili kong plan">Make my own plan</button>
+      <label class="btn" for="planopen" data-tl="Magbukas ng plan mula sa Excel file">Open a plan from an Excel file</label><input type="file" id="planopen" accept=".xlsx,.json" hidden>
+    </div>
+    <p class="samplenote" id="samplenote" hidden data-tl="Sample VBS plan ang nakabukas ngayon, para makita mo kung paano ito gumagana. Subukan ang mga hakbang sa ibaba. Kapag handa ka na, pumili ng klase ng plan at pindutin ang &quot;Gumawa ng sarili kong plan&quot;.">A sample VBS plan is open now, so you can see how this works. Try the steps below on it. When you are ready, choose a kind of plan and press &ldquo;Make my own plan&rdquo;.</p>
+  </div></div>
+
+  <div id="planbody" hidden>
+  <div class="step"><span class="stepn">2</span><div>
+    <h3 data-tl="Pangalanan ang plan">Name your plan</h3>
+    <div class="row" style="align-items:flex-end">
+      <label class="fl"><span data-tl="Pangalan ng plan">Plan name</span><input type="text" id="planname" placeholder="VBS 2027"></label>
+      <label class="fl"><span data-tl="Ang bawat row ay isang...">Each row is a...</span><input type="text" id="rowword" style="width:130px" placeholder="Day"></label>
+      <span class="hintline" data-tl="Halimbawa: Day, Week, Lesson, Session">For example: Day, Week, Lesson, Session</span>
+    </div>
+  </div></div>
+
+  <div class="step"><span class="stepn">3</span><div>
+    <h3 data-tl="I-type ang mga reference">Type the references</h3>
+    <p data-tl="Isang reference sa bawat kahon, tulad ng John 3:16 o Awit 23:1-3. Kusang kukunin ang verse, at magiging berde ang kahon kapag nakuha na. Sa itaas ng bawat column: pangalan ng grupo, Bible version nito, at kung gaano karami ang blanks.">One reference in each box, like John 3:16 or Psalm 23:1-3. The verse is fetched for you, and the box turns green when it has it. At the top of each column: the group's name, its Bible version, and how many blanks it gets.</p>
     <div class="gridwrap"><table id="pgrid"></table></div>
     <div class="row">
       <button type="button" class="btn" id="addrow" data-tl="+ Dagdag na row">+ Add a row</button>
       <button type="button" class="btn" id="addcol" data-tl="+ Dagdag na grupo">+ Add a group</button>
-      <button type="button" class="btn" id="fillall" data-tl="Kunin lahat ng verse">Fill in all the verses</button>
-      <button type="button" class="btn main" id="planzip" data-tl="I-download ang buong plan (ZIP)">Download the whole plan (ZIP)</button>
+      <button type="button" class="btn" id="fillall" data-tl="May kahon na hindi berde? Kunin ulit ang mga verse">A box is not green? Get the verses again</button>
     </div>
-    <p class="note" style="margin-top:4px" data-tl="I-type ang reference sa bawat kahon, tapos pindutin ang Buksan para makita ang mga larawan nito. Easy: kaunting blanks at may unang letra. Hard: maraming blanks hanggang reference na lang.">Type a reference in each box, then press Open to see its images. Easy: few blanks with first letters. Hard: many blanks, down to reference only.</p>
+  </div></div>
+
+  <div class="step"><span class="stepn">4</span><div>
+    <h3 data-tl="Kunin ang mga larawan">Get the images</h3>
+    <p data-tl="Pindutin ang &quot;Ipakita&quot; sa tabi ng kahit anong reference para makita ang mga larawan nito sa ibaba ng page, kung saan puwede mo itong i-download o i-share. O kunin ang lahat ng larawan ng buong plan sa isang file:">Press &ldquo;Show images&rdquo; beside any reference to see its images further down this page, where you can download or share them. Or get every image of the whole plan in one file:</p>
+    <div class="row"><button type="button" class="btn main" id="planzip" data-tl="I-download lahat ng larawan (ZIP)">Download all the images (ZIP)</button></div>
+    <p class="msg" id="pmsg" role="status"></p>
+  </div></div>
+
+  <div class="step"><span class="stepn">5</span><div>
+    <h3 data-tl="Mag-ingat ng kopya">Keep a copy</h3>
+    <p data-tl="Sa device na ito lang naka-save ang plan. Mag-download ng Excel copy para may backup ka, o para maipasa sa ibang teacher. Mabubuksan ulit ito gamit ang &quot;Magbukas ng plan mula sa Excel file&quot; sa hakbang 1.">The plan is saved on this device only. Download an Excel copy as a backup, or to pass to another teacher. It opens again with &ldquo;Open a plan from an Excel file&rdquo; in step 1.</p>
+    <p class="bkline" id="bkline"></p>
+    <div class="row"><button type="button" class="btn main" id="plansave" data-tl="I-download bilang Excel">Download as Excel</button>
+      <button type="button" class="btn quiet" id="plandel" data-tl="Burahin ang plan na ito">Delete this plan</button></div>
+  </div></div>
   </div>
-  <p class="msg" id="pmsg" role="status"></p>
+  <p class="msg" id="pmsg0" role="status"></p>
 </section>
 
 <div class="grid">
@@ -315,7 +354,7 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
     <p class="note" data-tl="Pindutin ang larawan: unang pindot, lalabas ang sagot; susunod na pindot, bagong random verse. Gumagana rin ito sa full screen sa TV ng church.">Tap the image: the first tap shows the answer, the next tap picks a new random verse. This also works in full screen on the church TV.</p>
   </div>
   <div id="outcards">
-  <p class="note" id="opennote" hidden data-tl="Pindutin ang Buksan sa isang kahon ng plan para makita ang mga larawan nito dito.">Press Open on a box in the plan to see its images here.</p>
+  <p class="note" id="opennote" hidden data-tl="Pindutin ang &quot;Ipakita&quot; sa tabi ng isang reference sa plan para lumabas dito ang mga larawan nito.">Press &ldquo;Show images&rdquo; beside a reference in the plan, and its images appear here.</p>
   <div id="cardsarea">
   <div class="bar">
     <h2 data-tl="Mga larawan para sa buong linggo">Images for the whole week</h2>
@@ -353,7 +392,7 @@ const TX={en:{dl:'Download',saved:'Saved: ',cancel:'Download cancelled.',dling:'
   loading:'Loading the Bible. The first time takes a few seconds...',noref:'I could not read that reference. Type it like John 3:16 or 1 Corinthians 13:4-7.',nonet:'Could not load that Bible. Check your internet and try again.',got:'Verse filled in: ',own:'Paste or type the verse below, exactly as your Bible has it.',noverse:'That verse is not in this version. Check the chapter and verse.',fetching:'Getting the verse...',toomany:'For NKJV, NIV and NLT, get 10 verses or fewer at a time.',
   nsel:n=>n+(n===1?' image selected.':' images selected.'),none:'Tick at least one image first.',part:(a,b)=>'Part '+a+' of '+b,week:'Week ',
   sharing:'Preparing the images...',shared:'Shared.',noshare:'This browser cannot hand images to Facebook. The images were downloaded instead: open Facebook, start a post and add them as photos.',sharefail:'Sharing did not go through. You can download the images and add them to your post.',
-  pct:n=>'about '+n+'% blank',open:'Open',easy:'Easy',medium:'Medium',hard:'Hard',delq:'Tap again to delete',del:'Delete plan',pempty:'No verses yet. Type a reference in a box first.',pmaking:n=>'Making image '+n+'...',
+  pct:n=>'about '+n+'% blank',open:'Show images',easy:'Easy: few blanks, with first letters',medium:'Medium: the usual 5 images',hard:'Hard: many blanks, then reference only',gname:'Group name',gver:'Bible version',gdiff:'Blanks',rname:'Row name',delq:'Tap again to delete',del:'Delete this plan',pempty:'No verses yet. Type a reference in a box first.',pmaking:n=>'Making image '+n+'...',
   pfill:(a,b)=>'Getting verse '+a+' of '+b+'...',pfilled:(a,b)=>a+' filled in'+(b?', '+b+' could not be found':'')+'.',pbad:'That file is not a verse plan.',padded:n=>'Added to the plan "'+n+'".',editing:'Editing: ',
   rvempty:'No verses to review yet. Add verses to a plan first.',allg:'All groups',rvtitle:'Verses we have learned',rvtap:'Pick a random verse to begin',
   bknone:'Not downloaded yet. This plan is saved on this device only.',bkok:d=>'Excel copy downloaded '+d+'. No changes since then.',bkold:d=>'Changed since the Excel copy of '+d+'. Download it again.',xbad:'Could not read that Excel file. Use a file made by "Download as Excel".',xload:'Could not load the Excel tool. Check your internet and try again.',xopened:n=>'Opened the plan "'+n+'".'},
@@ -361,7 +400,7 @@ const TX={en:{dl:'Download',saved:'Saved: ',cancel:'Download cancelled.',dling:'
   loading:'Nilo-load ang Biblia. Ilang segundo ito sa unang beses...',noref:'Hindi ko mabasa ang reference. I-type nang ganito: Juan 3:16 o 1 Corinto 13:4-7.',nonet:'Hindi ma-load ang Bibliang iyon. I-check ang internet at subukan ulit.',got:'Nailagay ang verse: ',own:'I-paste o i-type ang verse sa ibaba, eksakto sa nakasulat sa Biblia mo.',noverse:'Wala ang verse na iyon sa version na ito. I-check ang chapter at verse.',fetching:'Kinukuha ang verse...',toomany:'Para sa NKJV, NIV at NLT, hanggang 10 verses lang sa isang kuha.',
   nsel:n=>n+' larawan ang napili.',none:'Lagyan muna ng check ang kahit isang larawan.',part:(a,b)=>'Part '+a+' ng '+b,week:'Week ',
   sharing:'Inihahanda ang mga larawan...',shared:'Na-share na.',noshare:'Hindi kayang ipasa ng browser na ito ang mga larawan sa Facebook. Na-download na lang ang mga ito: buksan ang Facebook, gumawa ng post at idagdag bilang photos.',sharefail:'Hindi natuloy ang pag-share. Puwede mong i-download ang mga larawan at idagdag sa post mo.',
-  pct:n=>'mga '+n+'% ang blank',open:'Buksan',easy:'Easy',medium:'Medium',hard:'Hard',delq:'Pindutin ulit para burahin',del:'Burahin ang plan',pempty:'Wala pang verse. Mag-type muna ng reference sa isang kahon.',pmaking:n=>'Ginagawa ang larawan '+n+'...',
+  pct:n=>'mga '+n+'% ang blank',open:'Ipakita',easy:'Easy: kaunting blanks, may unang letra',medium:'Medium: ang karaniwang 5 larawan',hard:'Hard: maraming blanks, tapos reference lang',gname:'Pangalan ng grupo',gver:'Bible version',gdiff:'Blanks',rname:'Pangalan ng row',delq:'Pindutin ulit para burahin',del:'Burahin ang plan na ito',pempty:'Wala pang verse. Mag-type muna ng reference sa isang kahon.',pmaking:n=>'Ginagawa ang larawan '+n+'...',
   pfill:(a,b)=>'Kinukuha ang verse '+a+' sa '+b+'...',pfilled:(a,b)=>a+' ang nailagay'+(b?', '+b+' ang hindi nahanap':'')+'.',pbad:'Hindi verse plan ang file na iyon.',padded:n=>'Naidagdag sa plan na "'+n+'".',editing:'Ine-edit: ',
   rvempty:'Wala pang verse na mare-review. Magdagdag muna ng verse sa isang plan.',allg:'Lahat ng grupo',rvtitle:'Mga verse na natutunan natin',rvtap:'Pumili ng random verse para magsimula',
   bknone:'Hindi pa nada-download. Sa device na ito lang naka-save ang plan.',bkok:d=>'Na-download ang Excel copy noong '+d+'. Walang nabago mula noon.',bkold:d=>'May nabago mula sa Excel copy noong '+d+'. I-download ulit.',xbad:'Hindi mabasa ang Excel file na iyon. Gamitin ang file na galing sa "I-download bilang Excel".',xload:'Hindi ma-load ang Excel tool. I-check ang internet at subukan ulit.',xopened:n=>'Nabuksan ang plan na "'+n+'".'}};
@@ -709,17 +748,17 @@ function curPlan(){return DB.plans.find(p=>p.id===DB.cur)||DB.plans[0]||null}
 function openCell(){if(!cell)return null;const pl=DB.plans.find(p=>p.id===cell.pid),row=pl&&pl.rows[cell.r],ce=row&&row.cells[cell.c];return ce?{pl,row,ce,col:pl.cols[cell.c]}:null}
 function cellStamp(pl,row,col){return row.label+(pl.cols.length>1?'  \u00b7  '+col.name:'')}
 function cellVer(ce,col){return ce.ver||col.ver}
-function pmsg(x){$("pmsg").textContent=x}
+function pmsg(x){$("pmsg").textContent=x;$("pmsg0").textContent=curPlan()?'':x}
 function verOptions(sel,val){sel.textContent='';[...$("ver").querySelectorAll('option')].forEach(o=>{if(o.value==='own')return;const n=document.createElement('option');n.value=o.value;n.textContent=VERS[o.value]?VERS[o.value].a+(VERS[o.value].tl?' (Tagalog)':''):o.value;sel.append(n)});sel.value=val;if(sel.value!==val&&val){const n=document.createElement('option');n.value=val;n.textContent=VERS[val]?VERS[val].a:val;sel.append(n);sel.value=val}}
-function drawGrid(){const pl=curPlan();$("planbody").hidden=!pl;const sel=$("plansel");sel.textContent='';DB.plans.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;sel.append(o)});
+function drawGrid(){const pl=curPlan();$("planbody").hidden=!pl;if(!pl)$("planpick").hidden=true;const sel=$("plansel");sel.textContent='';DB.plans.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;sel.append(o)});
   if(!pl)return;sel.value=pl.id;$("samplenote").hidden=!pl.sample;showBackup();$("planname").value=pl.name;$("rowword").value=pl.word;const tb=$("pgrid");tb.textContent='';
-  const hr=tb.insertRow(),h0=document.createElement('th');hr.append(h0);
+  const cap=k=>{const e=document.createElement('span');e.className='cap';e.textContent=t(k);return e};const hr=tb.insertRow(),h0=document.createElement('th');h0.append(cap('rname'));hr.append(h0);$("planpick").hidden=DB.plans.length<2;
   pl.cols.forEach((col,c)=>{const th=document.createElement('th'),top=document.createElement('div');top.className='cellin';
     const nm=document.createElement('input');nm.type='text';nm.value=col.name;nm.setAttribute('aria-label','Group name');nm.addEventListener('input',()=>{col.name=nm.value;saveDB();showCellNote();if(openCell())queue()});top.append(nm);
     if(pl.cols.length>1){const x=document.createElement('button');x.type='button';x.className='xbtn';x.textContent='\u00d7';x.setAttribute('aria-label','Remove group');x.addEventListener('click',()=>{if(cell&&cell.pid===pl.id)closeCell();pl.cols.splice(c,1);pl.rows.forEach(r=>r.cells.splice(c,1));saveDB();drawGrid()});top.append(x)}
     const vs=document.createElement('select');vs.setAttribute('aria-label','Bible version');verOptions(vs,col.ver);vs.addEventListener('change',()=>{col.ver=vs.value;pl.rows.forEach(r=>{const ce=r.cells[c];if(!ce.ver)ce.text=''});saveDB();const o=openCell();if(o&&o.col===col){$("ver").value=col.ver;getVerse()}drawGrid()});
     const ds=document.createElement('select');ds.setAttribute('aria-label','Difficulty');['easy','medium','hard'].forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=t(d);ds.append(o)});ds.value=col.diff;ds.addEventListener('change',()=>{col.diff=ds.value;saveDB();const o=openCell();if(o&&o.col===col){$("hint").checked=DIFF[col.diff].hint;render()}});
-    th.append(top,vs,ds);hr.append(th)});
+    th.append(cap('gname'),top,cap('gver'),vs,cap('gdiff'),ds);hr.append(th)});
   pl.rows.forEach((row,r)=>{const tr=tb.insertRow(),td0=tr.insertCell(),w=document.createElement('div');w.className='cellin';
     const lb=document.createElement('input');lb.type='text';lb.value=row.label;lb.setAttribute('aria-label','Row label');lb.addEventListener('input',()=>{row.label=lb.value;saveDB();showCellNote();if(openCell())queue()});
     const x=document.createElement('button');x.type='button';x.className='xbtn';x.textContent='\u00d7';x.setAttribute('aria-label','Remove row');x.addEventListener('click',()=>{if(cell&&cell.pid===pl.id)closeCell();pl.rows.splice(r,1);saveDB();drawGrid()});w.append(lb,x);td0.append(w);
