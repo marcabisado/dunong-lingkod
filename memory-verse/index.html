@@ -174,6 +174,10 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
       <button type="button" class="btn main" id="plannew" data-tl="Gumawa ng sarili kong plan">Make my own plan</button>
       <label class="btn" for="planopen" data-tl="Magbukas ng plan mula sa Excel file">Open a plan from an Excel file</label><input type="file" id="planopen" accept=".xlsx,.json" hidden>
     </div>
+    <div class="row" style="margin-top:2px">
+      <span class="hintline" style="padding:0" data-tl="Mas gusto mo sa Excel o Google Sheets mag-type? Kunin ang template ng klaseng pinili mo, sagutan, tapos buksan dito.">Prefer typing in Excel or Google Sheets? Get the template for the kind you chose, fill it in, then open it here.</span>
+      <button type="button" class="btn" id="plantpl" data-tl="I-download ang Excel template">Download an Excel template</button>
+    </div>
     <p class="samplenote" id="samplenote" hidden data-tl="Sample VBS plan ang nakabukas ngayon, para makita mo kung paano ito gumagana. Subukan ang mga hakbang sa ibaba. Kapag handa ka na, pumili ng klase ng plan at pindutin ang &quot;Gumawa ng sarili kong plan&quot;.">A sample VBS plan is open now, so you can see how this works. Try the steps below on it. When you are ready, choose a kind of plan and press &ldquo;Make my own plan&rdquo;.</p>
   </div></div>
 
@@ -405,7 +409,7 @@ const TX={en:{dl:'Download',saved:'Saved: ',cancel:'Download cancelled.',dling:'
   pct:n=>'about '+n+'% blank',open:'Show images',easy:'Easy: few blanks, with first letters',medium:'Medium: the usual 5 images',hard:'Hard: many blanks, then reference only',gname:'Group name',gver:'Bible version',gdiff:'Blanks',rname:'Row name',delq:'Tap again to delete',del:'Delete this plan',pempty:'No verses yet. Type a reference in a box first.',pmaking:n=>'Making image '+n+'...',
   pfill:(a,b)=>'Getting verse '+a+' of '+b+'...',pfilled:(a,b)=>a+' filled in'+(b?', '+b+' could not be found':'')+'.',pbad:'That file is not a verse plan.',padded:n=>'Added to the plan "'+n+'".',editing:'Editing: ',
   rvempty:'No verses to review yet. Add verses to a plan first.',allg:'All groups',rvtitle:'Verses we have learned',rvtap:'Pick a random verse to begin',
-  bknone:'Not downloaded yet. This plan is saved on this device only.',bkok:d=>'Excel copy downloaded '+d+'. No changes since then.',bkold:d=>'Changed since the Excel copy of '+d+'. Download it again.',xbad:'Could not read that Excel file. Use a file made by "Download as Excel".',xload:'Could not load the Excel tool. Check your internet and try again.',xopened:n=>'Opened the plan "'+n+'".'},
+  bknone:'Not downloaded yet. This plan is saved on this device only.',bkok:d=>'Excel copy downloaded '+d+'. No changes since then.',bkold:d=>'Changed since the Excel copy of '+d+'. Download it again.',xbad:'Could not read that Excel file. Use a file made by "Download as Excel".',xload:'Could not load the Excel tool. Check your internet and try again.',xopened:n=>'Opened the plan "'+n+'".',xfix:n=>' Changed while opening ('+n+'): ',xmiss:n=>' '+n+(n===1?' reference was':' references were')+' not found: check the boxes that are not green.',tplok:'Template downloaded. Fill in the sheet named Plan, save it as .xlsx, then open it here.'},
  tl:{dl:'I-download',saved:'Na-save: ',cancel:'Hindi itinuloy ang download.',dling:'Dina-download: ',zip:'Inihahanda ang ZIP...',badphoto:'Hindi mabasa ang photo na iyon. Subukan ang JPG o PNG.',
   loading:'Nilo-load ang Biblia. Ilang segundo ito sa unang beses...',noref:'Hindi ko mabasa ang reference. I-type nang ganito: Juan 3:16 o 1 Corinto 13:4-7.',nonet:'Hindi ma-load ang Bibliang iyon. I-check ang internet at subukan ulit.',got:'Nailagay ang verse: ',own:'I-paste o i-type ang verse sa ibaba, eksakto sa nakasulat sa Biblia mo.',noverse:'Wala ang verse na iyon sa version na ito. I-check ang chapter at verse.',fetching:'Kinukuha ang verse...',toomany:'Para sa NKJV, NIV at NLT, hanggang 10 verses lang sa isang kuha.',
   nsel:n=>n+' larawan ang napili.',none:'Lagyan muna ng check ang kahit isang larawan.',part:(a,b)=>'Part '+a+' ng '+b,week:'Week ',
@@ -413,7 +417,7 @@ const TX={en:{dl:'Download',saved:'Saved: ',cancel:'Download cancelled.',dling:'
   pct:n=>'mga '+n+'% ang blank',open:'Ipakita',easy:'Easy: kaunting blanks, may unang letra',medium:'Medium: ang karaniwang 5 larawan',hard:'Hard: maraming blanks, tapos reference lang',gname:'Pangalan ng grupo',gver:'Bible version',gdiff:'Blanks',rname:'Pangalan ng row',delq:'Pindutin ulit para burahin',del:'Burahin ang plan na ito',pempty:'Wala pang verse. Mag-type muna ng reference sa isang kahon.',pmaking:n=>'Ginagawa ang larawan '+n+'...',
   pfill:(a,b)=>'Kinukuha ang verse '+a+' sa '+b+'...',pfilled:(a,b)=>a+' ang nailagay'+(b?', '+b+' ang hindi nahanap':'')+'.',pbad:'Hindi verse plan ang file na iyon.',padded:n=>'Naidagdag sa plan na "'+n+'".',editing:'Ine-edit: ',
   rvempty:'Wala pang verse na mare-review. Magdagdag muna ng verse sa isang plan.',allg:'Lahat ng grupo',rvtitle:'Mga verse na natutunan natin',rvtap:'Pumili ng random verse para magsimula',
-  bknone:'Hindi pa nada-download. Sa device na ito lang naka-save ang plan.',bkok:d=>'Na-download ang Excel copy noong '+d+'. Walang nabago mula noon.',bkold:d=>'May nabago mula sa Excel copy noong '+d+'. I-download ulit.',xbad:'Hindi mabasa ang Excel file na iyon. Gamitin ang file na galing sa "I-download bilang Excel".',xload:'Hindi ma-load ang Excel tool. I-check ang internet at subukan ulit.',xopened:n=>'Nabuksan ang plan na "'+n+'".'}};
+  bknone:'Hindi pa nada-download. Sa device na ito lang naka-save ang plan.',bkok:d=>'Na-download ang Excel copy noong '+d+'. Walang nabago mula noon.',bkold:d=>'May nabago mula sa Excel copy noong '+d+'. I-download ulit.',xbad:'Hindi mabasa ang Excel file na iyon. Gamitin ang file na galing sa "I-download bilang Excel".',xload:'Hindi ma-load ang Excel tool. I-check ang internet at subukan ulit.',xopened:n=>'Nabuksan ang plan na "'+n+'".',xfix:n=>' May binago habang binubuksan ('+n+'): ',xmiss:n=>' '+n+' reference ang hindi nahanap: tingnan ang mga kahon na hindi berde.',tplok:'Na-download ang template. Sagutan ang sheet na Plan, i-save bilang .xlsx, tapos buksan dito.'}};
 const t=k=>TX[lang()][k];
 const MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],tl:['Enero','Pebrero','Marso','Abril','Mayo','Hunyo','Hulyo','Agosto','Setyembre','Oktubre','Nobyembre','Disyembre']};
 
@@ -819,21 +823,49 @@ async function exportXlsx(){const pl=curPlan();if(!pl)return;try{await loadXLSX(
   const d=new Date();save((clean(pl.name)||'verse-plan')+'_'+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
   pl.bsig=planSig(pl);pl.bat=Date.now();saveDB();showBackup()}
 $("plansave").addEventListener("click",exportXlsx);
-function planFromSheets(wb){const get=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}):null,A=get('Plan')||get(wb.SheetNames[0]),V=get('Verses')||[],S=get('Setup')||[];
-  if(!A||A.length<2||A[0].length<2)throw 0;const str=x=>String(x==null?'':x).trim(),names=A[0].slice(1).map(str),set={};let name='',word=str(A[0][0])||'Day',inCols=false;
-  S.forEach(r=>{const k=str(r[0]);if(k==='Name')name=str(r[1]);else if(k==='Row word')word=str(r[1])||word;else if(k==='Group'){inCols=true}else if(inCols&&k)set[k]={ver:str(r[1]),diff:str(r[2])}});
-  const cols=names.map(n=>({name:n,ver:VERS[(set[n]||{}).ver]?set[n].ver:'bsb',diff:DIFF[(set[n]||{}).diff]?set[n].diff:'medium'})),txt={};
-  V.slice(1).forEach(r=>{txt[str(r[0])+'\u0001'+str(r[1])+'\u0001'+str(r[2])]={ver:str(r[3]),text:str(r[4])}});
-  const rows=A.slice(1).filter(r=>r.some(x=>str(x))).map(r=>({label:str(r[0]),cells:names.map((n,i)=>{const ref=str(r[i+1]),v=txt[str(r[0])+'\u0001'+n+'\u0001'+ref]||{},ce={ref,text:v.text||''};
-    if(v.ver&&ref){const k=Object.keys(VERS).find(x=>VERS[x].a===v.ver);if(k&&k!==cols[i].ver)ce.ver=k;else if(!k){ce.ver='own';ce.own=v.ver==='own'?'':v.ver}}return ce})}));
-  return{id:uid(),name:name||'Verse plan',word,cols,rows}}
-$("planopen").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let good;
+/* reads a plan back from Excel, however the teacher changed it: added rows or groups, typed BSB or bsb, left the examples in */
+function planFromSheets(wb){const sheet=n=>{const k=wb.SheetNames.find(x=>x.trim().toLowerCase()===n);return k?XLSX.utils.sheet_to_json(wb.Sheets[k],{header:1,defval:''}):null};
+  const other=wb.SheetNames.find(x=>!/^(paano gamitin|how to use|setup|verses)$/i.test(x.trim())),A=sheet('plan')||(other?XLSX.utils.sheet_to_json(wb.Sheets[other],{header:1,defval:''}):null),V=sheet('verses')||[],S=sheet('setup')||[];
+  if(!A||A.length<2||A[0].length<2)throw 0;const str=x=>String(x==null?'':x).trim(),low=x=>str(x).toLowerCase(),notes=[],set={},isEx=x=>/halimbawa|example/i.test(x);
+  let name='',word=str(A[0][0])||'Day',inCols=false;
+  S.forEach(r=>{const k=low(r[0]);if(k==='name')name=str(r[1]);else if(k==='row word')word=str(r[1])||word;else if(k==='group'){inCols=true}else if(inCols&&k)set[k]={ver:str(r[1]),diff:low(r[2])}});
+  const verOf=x=>{const v=low(x);return Object.keys(VERS).find(k=>k===v||VERS[k].a.toLowerCase()===v||VERS[k].n.toLowerCase()===v)||''};
+  const idx=[];A[0].forEach((h,i)=>{if(i&&str(h))idx.push(i)});if(!idx.length)throw 0;
+  const cols=idx.map(i=>{const n=str(A[0][i]),st=set[n.toLowerCase()]||{},d=defVer();let ver=verOf(st.ver),diff=DIFF[st.diff]?st.diff:'';
+    if(st.ver&&!ver)notes.push(n+': '+st.ver+' \u2192 '+VERS[d].a);if(st.diff&&!diff)notes.push(n+': '+st.diff+' \u2192 medium');return{name:n,ver:ver||d,diff:diff||'medium'}}),txt={};
+  V.slice(1).forEach(r=>{txt[low(r[0])+'\u0001'+low(r[1])+'\u0001'+low(r[2])]={ver:str(r[3]),text:str(r[4])}});
+  const rows=[];A.slice(1).forEach(r=>{if(!idx.some(i=>str(r[i]))&&!str(r[0]))return;const label=str(r[0])||word+' '+(rows.length+1);
+    rows.push({label,cells:idx.map((i,c)=>{let ref=str(r[i]);if(isEx(ref))ref='';const v=txt[label.toLowerCase()+'\u0001'+cols[c].name.toLowerCase()+'\u0001'+ref.toLowerCase()]||{},ce={ref,text:ref?(v.text||''):''};
+      if(v.ver&&ref){const k=verOf(v.ver);if(k&&k!==cols[c].ver)ce.ver=k;else if(!k){ce.ver='own';ce.own=v.ver==='own'?'':v.ver}}return ce})})});
+  if(!rows.length)throw 0;return{plan:{id:uid(),name:name||'Verse plan',word,cols,rows},notes}}
+/* a blank plan of the chosen kind, with a how-to sheet in Taglish; boxes marked "halimbawa" are skipped when the file is opened */
+async function templateXlsx(){try{await loadXLSX()}catch(e){return pmsg(t('xload'))}const k=$("preset").value,p=PRESETS[k]||PRESETS.blank,ver=defVer();
+  const A=[[p.word].concat(p.cols.map(c=>c[0]))];for(let i=1;i<=p.rows;i++)A.push([p.word+' '+i].concat(p.cols.map((_,c)=>i===1?(c?'Awit 23:1-3':'John 3:16')+' (halimbawa, palitan ito)':'')));
+  const S=[['Memory Verse Maker plan','agapay.dunong.org/memory-verse'],['Name',p.name],['Row word',p.word],[],['Group','Bible version','Difficulty']];p.cols.forEach(c=>S.push([c[0],ver,c[1]]));
+  const H=[['Memory Verse Maker: Excel template para sa verse plan'],['agapay.dunong.org/memory-verse'],[],['PAANO GAMITIN'],
+    ['1. Pumunta sa sheet na "Plan". Bawat row ay isang araw, linggo o lesson. Bawat column ay isang grupo.'],
+    ['2. I-type ang reference sa bawat kahon, tulad ng John 3:16 o Awit 23:1-3. Reference lang ang kailangan: ang app na ang kukuha ng verse.'],
+    ['3. Palitan ang mga kahon na may "(halimbawa)". Hindi isasama ng app ang kahon na may salitang "halimbawa".'],
+    ['4. Puwede mong palitan ang pangalan ng rows (column A) at ng bawat grupo (row 1). Puwede ka ring magdagdag ng rows, o ng bagong column para sa bagong grupo.'],
+    ['5. Sa sheet na "Setup": ang pangalan ng plan, at para sa bawat grupo, ang Bible version at ang dami ng blanks. Kapag pinalitan mo ang pangalan ng grupo sa Plan, palitan din dito.'],
+    ['6. I-save ang file bilang Excel (.xlsx). Sa Google Sheets: File > Download > Microsoft Excel (.xlsx).'],
+    ['7. Buksan ang agapay.dunong.org/memory-verse, piliin ang "Verse plan", at pindutin ang "Magbukas ng plan mula sa Excel file".'],
+    [],['BIBLE VERSION (i-type ang code sa Setup)'],['Code','Version']];
+  Object.keys(VERS).forEach(v=>H.push([v,VERS[v].n+' ('+VERS[v].a+')'+(VERS[v].api?': kailangan ng internet':'')]));
+  H.push([],['DAMI NG BLANKS (i-type ang salita sa Setup)'],['easy','Kaunting blanks, at may unang letra ang bawat blank. Bagay sa maliliit na bata.'],['medium','Ang karaniwang 5 larawan: buong verse, 3 level ng blanks, at reference lang.'],['hard','Maraming blanks agad, tapos reference lang. Bagay sa teens at adults.']);
+  const wb=XLSX.utils.book_new(),w0=XLSX.utils.aoa_to_sheet(H),w1=XLSX.utils.aoa_to_sheet(A),w3=XLSX.utils.aoa_to_sheet(S);w0['!cols']=[{wch:14},{wch:110}];w1['!cols']=A[0].map((_,i)=>({wch:i?34:16}));w3['!cols']=[{wch:26},{wch:30},{wch:12}];
+  if(w0['A1'])w0['!merges']=[4,5,6,7,8,9,10].map(r=>({s:{r,c:0},e:{r,c:1}})).concat([{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}]);
+  XLSX.utils.book_append_sheet(wb,w0,'Paano gamitin');XLSX.utils.book_append_sheet(wb,w1,'Plan');XLSX.utils.book_append_sheet(wb,w3,'Setup');
+  save('Memory-Verse-Plan-template_'+(clean(p.name)||'plan')+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));pmsg(t('tplok'))}
+$("plantpl").addEventListener("click",templateXlsx);
+$("planopen").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let good,notes=[];
   try{if(/\.json$/i.test(f.name)){const o=JSON.parse(await f.text()),pl=o&&o.plan;if(!pl||!Array.isArray(pl.cols)||!Array.isArray(pl.rows)||!pl.cols.length)throw 0;
       good={id:uid(),name:String(pl.name||'Verse plan'),word:String(pl.word||'Day'),cols:pl.cols.map(c=>({name:String(c.name||''),ver:VERS[c.ver]?c.ver:'bsb',diff:DIFF[c.diff]?c.diff:'medium'})),rows:pl.rows.map(r=>({label:String(r.label||''),cells:pl.cols.map((_,i)=>{const ce=(r.cells||[])[i]||{},n={ref:String(ce.ref||''),text:String(ce.text||'')};if(ce.ver==='own'){n.ver='own';n.own=String(ce.own||'')}return n})}))}}
-    else{try{await loadXLSX()}catch(err){return pmsg(t('xload'))}good=planFromSheets(XLSX.read(await f.arrayBuffer(),{type:'array'}))}}
+    else{try{await loadXLSX()}catch(err){return pmsg(t('xload'))}const got=planFromSheets(XLSX.read(await f.arrayBuffer(),{type:'array'}));good=got.plan;notes=got.notes}}
   catch(err){return pmsg(t('xbad'))}
   closeCell();DB.plans.push(good);DB.cur=good.id;good.bsig=planSig(good);good.bat=Date.now();saveDB();drawGrid();pmsg(t('xopened')(good.name));
-  const todo=[];good.rows.forEach((row,r)=>row.cells.forEach((ce,c)=>{if(ce.ref&&!ce.text)todo.push([r,c])}));for(const [r,c] of todo)await fillCell(good,r,c);if(todo.length){good.bsig=planSig(good);saveDB();drawGrid()}});
+  const todo=[];good.rows.forEach((row,r)=>row.cells.forEach((ce,c)=>{if(ce.ref&&!ce.text)todo.push([r,c])}));let miss=0;for(const [r,c] of todo){if(!(await fillCell(good,r,c)))miss++}if(todo.length){good.bsig=planSig(good);saveDB();drawGrid()}
+  pmsg(t('xopened')(good.name)+(notes.length?t('xfix')(notes.length)+notes.join('; ')+'.':'')+(miss?t('xmiss')(miss):''))});
 $("planzip").addEventListener("click",async()=>{const pl=curPlan();if(!pl||!window.JSZip)return;const jobs=[];pl.rows.forEach(row=>row.cells.forEach((ce,c)=>{if(ce.text&&ce.text.trim())jobs.push({row,ce,col:pl.cols[c]})}));if(!jobs.length)return pmsg(t('pempty'));
   const z=new JSZip(),cv=document.createElement('canvas');let done=0;
   for(const j of jobs){const lv=levelsFor(j.col.diff),k=cellVer(j.ce,j.col),st=state({tokens:tokenize(j.ce.text),ref:labelFor(j.ce.ref,k,j.ce.own),credit:IMG_CREDIT[k]||'',stamp:cellStamp(pl,j.row,j.col),hint:DIFF[j.col.diff].hint});
