@@ -3,7 +3,7 @@ Run: python3 tools/hymns/build_hymns.py"""
 import json,re,os,sys
 here=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,here)
 import h1,h2,h3,h4  # noqa: F401  (each adds to h1.H)
-UPDATED=1797956605000  # bump when the hymns change, so "Update available" shows for people who added them
+UPDATED=1797984188000  # bump when the hymns change, so "Update available" shows for people who added them
 slug=lambda t:re.sub(r'-+','-',re.sub(r'[^a-z0-9]+','-',t.lower())).strip('-')
 CH=re.compile(r'^[A-G](#|b)?(m|maj7|m7|7|sus4|sus2|dim|aug|add9|6)?(/[A-G](#|b)?)?$')
 HC=json.load(open(os.path.join(here,'hymnal_chords.json'),encoding='utf-8'))
@@ -17,6 +17,9 @@ for x in h1.H:
     body,key,tm=(hc['body'],hc['key'],hc['time']) if hc else (x['body']+'\n',x['key'],x['time'])
     credit=f"Words: {x['words']}. Music: {x['music']}. Public domain."+(f" Chords from the four-part harmony in {hc['source']}." if hc else '')
     flow=''
+    # no chords for the hymns until a trusted, openly licensed chord source is found: lyrics only
+    body=re.sub(r'\[[^\]]*\]','',body);body=re.sub(r'[ \t]+\n','\n',re.sub(r'  +',' ',body))
+    credit=f"Words: {x['words']}. Music: {x['music']}. Public domain."
     cp=CP.get(x['title'])
     if cp:
         body,key,tm,flow=cp['body'],cp['key'],cp['time'] or x['time'],cp['flow']

@@ -49,7 +49,7 @@ def add(pid,meta,songs,prefix):
 
 # 1. Classic Hymns: the hymns built into Awitan (same ids, so people who have them see ✓)
 H=json.load(open(os.path.join(root,'songs','hymns.json')))['songs']
-add('classic-hymns',{'title':'Classic Hymns','title_tl':'Classic Hymns','desc':'Well-loved public domain hymns with chords: Amazing Grace, It Is Well, Blessed Assurance and more.','desc_tl':'Minamahal na public domain hymns na may chords: Amazing Grace, It Is Well, Blessed Assurance at iba pa.','lang':'English'},H,None)
+add('classic-hymns',{'title':'Classic Hymns','title_tl':'Classic Hymns','desc':'Well-loved public domain hymns (lyrics; the Christmas hymns have chords): Amazing Grace, It Is Well, Blessed Assurance and more.','desc_tl':'Minamahal na public domain hymns (lyrics; may chords ang Christmas hymns): Amazing Grace, It Is Well, Blessed Assurance at iba pa.','lang':'English'},H,None)
 
 # 2. Christmas Carols: the Christmas hymns built in, plus more carols
 sys.path.insert(0,here);import carols  # noqa
