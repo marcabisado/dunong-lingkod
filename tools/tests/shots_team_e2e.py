@@ -1,7 +1,7 @@
 """Shot List Maker team links: two or more phones on one event, against the real worker running on this computer.
 
 Run from the repo root:  python3 tools/tests/shots_team_e2e.py [folder for screenshots]
-Needs Playwright with Chromium, and wrangler (npx wrangler, or its path in WRANGLER)."""
+Run one at a time (runs share wrangler's temp folder). Needs Playwright with Chromium, and wrangler (npx wrangler, or its path in WRANGLER)."""
 import functools, http.server, json, os, re, shutil, signal, socket, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
 from playwright.sync_api import sync_playwright
 
