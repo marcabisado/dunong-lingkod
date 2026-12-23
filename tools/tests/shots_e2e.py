@@ -20,8 +20,8 @@ XSS = '<img src=x onerror="window.HACK=1">"\'&'
 
 idx, sw = (open(os.path.join(ROOT, 'shots', f), encoding='utf-8').read() for f in ('index.html', 'sw.js'))
 ver = re.search(r"VERSION='([^']+)'", sw).group(1)
-ok('sw.js and index.html have the same version', re.findall(r'/shots/\w+\.js\?v=([^"]+)"', idx) == [ver] * 3)
-words = ''.join(open(os.path.join(ROOT, 'shots', f), encoding='utf-8').read() for f in ('app.js', 'index.html', 'templates.js'))
+ok('sw.js and index.html have the same version', re.findall(r'/shots/\w+\.js\?v=([^"]+)"', idx) == [ver] * 4)
+words = ''.join(open(os.path.join(ROOT, 'shots', f), encoding='utf-8').read() for f in ('app.js', 'index.html', 'templates.js', 'store.js'))
 ok('no "mga" before an English plural', set(re.findall(r'\bmga ([A-Za-z-]+s)\b', words, re.I)) <= {'speakers'}, re.findall(r'\bmga [A-Za-z-]+s\b', words, re.I))  # "speakers" = the rule's own example
 
 with sync_playwright() as p:

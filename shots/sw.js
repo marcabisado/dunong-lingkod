@@ -1,8 +1,8 @@
 /* Shot List Maker offline support (Dunong Agapay). Made by Dunong.
-   When index.html, app.js, store.js or templates.js changes: bump VERSION here AND the ?v= in index.html (same value). */
-const VERSION='2026-12-23a';
+   When index.html, app.js, store.js, model.js or templates.js changes: bump VERSION here AND the ?v= in index.html (same value). */
+const VERSION='2026-12-24a';
 const CORE='shots-core-'+VERSION,RT='shots-saved-v1',V='?v='+VERSION;
-const FILES=['/shots/','/shots/templates.js'+V,'/shots/store.js'+V,'/shots/app.js'+V,'/assets/agapay-lang.js','/favicon.ico?v=dl','/favicon.svg?v=dl'];
+const FILES=['/shots/','/shots/templates.js'+V,'/shots/model.js'+V,'/shots/store.js'+V,'/shots/app.js'+V,'/assets/agapay-lang.js','/favicon.ico?v=dl','/favicon.svg?v=dl'];
 const CDN=['fonts.googleapis.com','fonts.gstatic.com'];
 /* all or nothing, so an offline page never mixes old and new files */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CORE).then(c=>Promise.all(FILES.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()))});

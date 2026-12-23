@@ -1,0 +1,19 @@
+# Shot List Maker team server. Setup steps: README.md in this folder.
+name = "shots-api"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+routes = [{ pattern = "shots-api.dunong.org", custom_domain = true }]
+
+[[durable_objects.bindings]]
+name = "EVENTS"
+class_name = "ShotEvent"
+
+[[durable_objects.bindings]]
+name = "RATE"
+class_name = "ShotRate"
+
+# Never edit or remove a migration that was already deployed; add a new one.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ShotEvent", "ShotRate"]
