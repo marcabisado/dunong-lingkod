@@ -1,0 +1,40 @@
+/* Dunong Agapay · Church Office family: Pagbati, Certificate Maker, ID Maker, Memory Verse Maker.
+   One look for the four tools: the same header, the same "Church Office" strip, the same step numbers and buttons.
+   Loaded after each app's own styles. Made by Dunong (https://dunong.org). */
+
+/* header: back link, "Made by Dunong", title, one-line intro, language switch, no-sign-up chips */
+header.top{position:relative;padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+header.top h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+header.top>p{margin:0;color:var(--soft);flex:1 1 320px;max-width:none}
+header.top .back{flex-basis:100%;color:var(--acd);font-weight:600;text-decoration:none;font-size:15px}
+header.top .back:hover{text-decoration:underline;text-underline-offset:3px}
+header.top .made{position:absolute;top:24px;right:max(4vw,16px);font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}
+header.top .lang,header.top .sm-lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;align-self:center;margin:0}
+header.top .lang button,header.top .sm-lang button{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:15px;background:transparent;color:var(--ink);cursor:pointer;font-weight:500}
+header.top .lang button[aria-pressed=true],header.top .sm-lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+header.top .lang button:focus-visible,header.top .sm-lang button:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
+.nosign{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;flex-basis:100%}
+.nosign li{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:light-dark(#f6ecd2,#3a2f18);color:light-dark(#4a3a12,#f4e6c2);font-weight:600;font-size:14.5px;border:1px solid light-dark(#e3c786,#6b5523)}
+.nosign li::before{content:'\2713';font-weight:800;color:light-dark(#2f7a3a,#8fd39a)}
+
+/* the "Church Office" strip: the four tools, the one you are in filled in */
+.office-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex-basis:100%;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.office-nav .office-k{display:inline-flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--soft);margin-right:4px}
+.office-nav .office-k svg{width:18px;height:18px;flex:none}
+.office-nav a{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.3}
+.office-nav a:hover{background:light-dark(#f6ecd2,#3a2f18)}
+.office-nav a[aria-current]{background:light-dark(#3a2e12,#e3c786);color:light-dark(#fff,#2b2414);border-color:light-dark(#3a2e12,#e3c786);font-weight:600}
+.office-nav a:focus-visible{outline:3px solid var(--acd);outline-offset:2px}
+.office-nav .office-list{margin-left:auto;border-style:dashed;color:var(--acd)}
+.office-nav .office-list:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.office-nav .office-list{margin-left:0}}
+
+/* steps: a gold number, then the step name */
+legend b,.stepn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#2b2414;font-size:14px;font-weight:700;font-style:normal;flex:none}
+
+/* the in-app-browser notice (Facebook, Messenger) */
+.iab{margin:0 max(4vw,16px) 12px;padding:12px 14px;border:2px solid var(--ac);border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.iab p{margin:0;flex:1 1 260px}
+
+html[data-embed] .office-nav,html.embed .office-nav{display:none!important}
+@media print{header.top,.office-nav,.iab{display:none!important}}

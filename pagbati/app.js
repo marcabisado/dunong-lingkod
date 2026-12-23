@@ -40,7 +40,7 @@ const msg=s=>{$('msg').textContent=s||''};
 
 /* ---------- interface text ---------- */
 const TX={en:{
- h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome and sympathy cards for your church members, with a photo, a Bible verse and your logo. Download and post on Facebook, Messenger or the church TV.',ns1:'No sign-up',ns2:'No account',ns3:'Photos stay on your device',
+ h1:'Pagbati: Free Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome and sympathy cards for your church members, with a photo, a Bible verse and your logo. Download and post on Facebook, Messenger or the church TV.',ns1:'No sign-up',ns2:'No account',ns3:'Photos stay on your device',
  mSimple:'Simple',mCreative:'Creative',szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',dl:'Download this card',share:'Share',dlAll:'All 3 sizes (ZIP)',print:'Print',printing:'Opening print…',
  bxT:'Board exam card',bxStyleL:'Style',bxLabL:'Heading',bxTitleL:'Title with the name',bxRand:'🎲 Another style',bxAuto:'Automatic',bxNone:'Name only',
  s1:'Occasion',sTpl:'Pick a look',catBest:'⭐ Best for this',catAll:'All',catL:'Look categories',surprise:'🎲 Surprise me',palL:'Colors',stickL:'Stickers',stickAuto:'Automatic',stickNone:'None',stickOwn:'My own',resetLay:'Reset this layout',toCreative:'✨ Edit freely in Creative',
@@ -79,7 +79,7 @@ const TX={en:{
  noDate:'no date',today:'Today!',days:n=>n===1?'tomorrow':'in '+n+' days',years:n=>n+(n===1?' year':' years'),th:n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])},
  undone:'Undone.',iab:'This tool is inside another page. Open it in full for a bigger card.',iabBtn:'Open in full'},
 tl:{
- h1:'Pagbati: Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome at sympathy cards para sa church members, may photo, Bible verse at logo ninyo. I-download at i-post sa Facebook, Messenger o sa TV ng church.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Nasa device mo lang ang photos',
+ h1:'Pagbati: Libreng Greeting Card Maker',intro:'Birthday, anniversary, board exam, graduation, welcome at sympathy cards para sa church members, may photo, Bible verse at logo ninyo. I-download at i-post sa Facebook, Messenger o sa TV ng church.',ns1:'Walang sign-up',ns2:'Walang account',ns3:'Nasa device mo lang ang photos',
  mSimple:'Simple',mCreative:'Creative',szSq:'Square · FB post',szSt:'Story · 9:16',szWd:'TV · 16:9',dl:'I-download ang card',share:'I-share',dlAll:'Lahat ng 3 sizes (ZIP)',print:'I-print',printing:'Binubuksan ang print…',
  bxT:'Card para sa pumasa sa board exam',bxStyleL:'Estilo',bxLabL:'Heading',bxTitleL:'Titulo kasama ng pangalan',bxRand:'🎲 Ibang style',bxAuto:'Automatic',bxNone:'Pangalan lang',
  s1:'Okasyon',sTpl:'Pumili ng itsura',catBest:'⭐ Bagay dito',catAll:'Lahat',catL:'Mga uri ng itsura',surprise:'🎲 Surprise me',palL:'Colors',stickL:'Stickers',stickAuto:'Automatic',stickNone:'Wala',stickOwn:'Sarili kong pili',resetLay:'Ibalik ang layout',toCreative:'✨ Malayang i-edit sa Creative',

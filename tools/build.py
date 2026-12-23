@@ -886,4 +886,7 @@ json.dump([{'href': '/' + (t.get('path') or 'certificate/' + t['slug'] + '/'), '
 # Dunong bar (lamp + strand name) at the top of every page with the Dunong strip, hand-written tools included
 import dunong_bar
 dunong_bar.apply_all('.', 'agapay', skip=('tools/',))
+# Church Office strip (Pagbati, Certificate Maker, ID Maker, Memory Verse Maker link to each other); see church_office.py
+import church_office
+church_office.apply_all('.')
 print('built', len(TYPES))
