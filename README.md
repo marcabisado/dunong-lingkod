@@ -53,14 +53,16 @@ Awitan, Awitan Presenter and Pangaral each have a "📲 Install on home screen" 
 
 ## Shot List Maker
 
-`shots/` is a hand-written Taglish app for church media teams (no build step for its content). Phase 1: one phone, no server.
+`shots/` is a hand-written Taglish app for church media teams (no build step for its content). An event stays on the phone until someone makes a team link; then the team's phones share it live.
 
-- `shots/index.html`: page, styles and search text. `shots/templates.js`: eight event templates plus Blank, data only (Node can `require` it, for the guide pages later). `shots/store.js`: the only file that reads or saves data; every call returns a Promise and saves a small patch, so a shared database can go behind the same calls. `shots/app.js`: the screens.
-- Routes: `#/` (Mga event ko), `#/new`, `#/new/TYPE` (template already chosen, for guide buttons), `#/e/ID` (checklist), `#/e/ID/edit`, `#/e/ID/record`, `#/e/ID/dup`.
-- Data on the device: localStorage `shots-index` (event ids) and `shots-e-<id>` (one event with its shots). Limits (300 shots, 200 characters per title, 500 per note, links https:// only) are enforced in `store.js`.
-- Offline: `shots/sw.js` (scope `/shots/`). **When you change index.html, app.js, store.js or templates.js, bump `VERSION` in `sw.js` and the `?v=` in `index.html` to the same value.**
+- `shots/index.html`: page, styles and search text. `shots/templates.js`: eight event templates plus Blank, data only (Node can `require` it, for the guide pages later). `shots/model.js`: the rules for events and changes, used by the page and the server. `shots/store.js`: the only file that saves data or talks to the server. `shots/app.js`: the screens.
+- Team server: `tools/shots-api/` (Cloudflare Worker + Durable Objects, `https://shots-api.dunong.org`). Setup steps and how it keeps data are in its README. It redeploys from `main` by itself, so a merged change to `model.js` changes the page and the server together.
+- Routes: `#/` (Mga event ko), `#/new`, `#/new/TYPE` (template already chosen, for guide buttons), `#/e/ID` (checklist), `#/e/ID/edit`, `/record`, `/share`, `/dup`, `#/t/ID/KEY` (team link), `#/v/ID/KEY` (view-only link).
+- Data on the device: localStorage `shots-index`, `shots-e-<id>` (event), `shots-r-<id>` (key and unsent changes of a shared event), `shots-me` (first name), `shots-kids`.
+- Offline: `shots/sw.js` (scope `/shots/`). **When you change index.html, app.js, store.js, model.js or templates.js, bump `VERSION` in `sw.js` and the `?v=` in `index.html` to the same value.**
+- Checklist rows must keep their height when ticked, so a teammate's tick never moves the shot someone is about to tap.
 - Wording: Taglish only. When an English word is plural, no "mga" before it.
-- Test: `python3 tools/tests/shots_e2e.py` (needs Playwright; starts its own server).
+- Tests: `python3 tools/tests/shots_e2e.py` (one phone) and `python3 tools/tests/shots_team_e2e.py` (several phones and the real worker, needs wrangler).
 
 `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`. Share image: `ONLY=shots python3 tools/og_images.py`.
 
