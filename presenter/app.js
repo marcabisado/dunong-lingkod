@@ -315,7 +315,10 @@ function refreshItem(it){
 }
 
 /* ---------------- lineups ---------------- */
-const liveSets=()=>Object.values(D.sets).filter(s=>s&&!s.deleted&&s.id);
+/* private Awitan lineups show only where Awitan on this browser may see them: its maker's device, or a team member who opened its link */
+const AWP=()=>{try{return JSON.parse(localStorage.getItem('songs-prefs')||'{}')}catch(e){return {}}};
+const seePriv=s=>{if(!s.priv)return true;const p=AWP();return !!(p.dev&&s.cbyd===p.dev||p.privSeen&&p.privSeen[s.id])};
+const liveSets=()=>Object.values(D.sets).filter(s=>s&&!s.deleted&&s.id&&seePriv(s));
 const lineupItems=st=>st&&!st.deleted?(st.items||[]).filter(i=>i&&(i.deck||D.songs[i.song]&&!D.songs[i.song].deleted)):[];
 /* changing a lineup from the Presenter: saved like Awitan does (the whole lineup, newest wins) and sent at once */
 const canEditSets=()=>SRC&&!SRC.local;
