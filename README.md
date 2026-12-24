@@ -51,6 +51,19 @@ Awitan, Awitan Presenter and Pangaral each have a "📲 Install on home screen" 
 
 `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.
 
+## Shot List Maker
+
+`shots/` is a hand-written Taglish app for church media teams (no build step for its content). Phase 1: one phone, no server.
+
+- `shots/index.html`: page, styles and search text. `shots/templates.js`: eight event templates plus Blank, data only (Node can `require` it, for the guide pages later). `shots/store.js`: the only file that reads or saves data; every call returns a Promise and saves a small patch, so a shared database can go behind the same calls. `shots/app.js`: the screens.
+- Routes: `#/` (Mga event ko), `#/new`, `#/new/TYPE` (template already chosen, for guide buttons), `#/e/ID` (checklist), `#/e/ID/edit`, `#/e/ID/record`, `#/e/ID/dup`.
+- Data on the device: localStorage `shots-index` (event ids) and `shots-e-<id>` (one event with its shots). Limits (300 shots, 200 characters per title, 500 per note, links https:// only) are enforced in `store.js`.
+- Offline: `shots/sw.js` (scope `/shots/`). **When you change index.html, app.js, store.js or templates.js, bump `VERSION` in `sw.js` and the `?v=` in `index.html` to the same value.**
+- Wording: Taglish only. When an English word is plural, no "mga" before it.
+- Test: `python3 tools/tests/shots_e2e.py` (needs Playwright; starts its own server).
+
+`tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`. Share image: `ONLY=shots python3 tools/og_images.py`.
+
 ## ID Maker
 
 `id/index.html` is one hand-written page, like the Raffle Draw Maker. Names go one per line; `Name | Level` (or two pasted Excel columns) gives a person their own level. It fits as many IDs as it can on Letter, Long bond (8.5 × 13) or A4, turning the page sideways when more fit, and draws dashed cut lines or edge marks. The PDF puts each ID in at 300 dpi with vector cut lines. It reuses the Certificate Maker's saved logo if no ID logo is set. `tools/build.py` fills its footer and analytics markers and lists it in `sitemap.xml`.

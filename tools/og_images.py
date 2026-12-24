@@ -45,6 +45,13 @@ TOOLS = {
    <div style="display:flex;gap:10px;justify-content:center;font-size:20px;font-weight:600">
     <span style="background:#f3ecdb;border-radius:10px;padding:6px 12px">Adults</span><span style="background:#f3ecdb;border-radius:10px;padding:6px 12px">Youth</span><span style="background:#f3ecdb;border-radius:10px;padding:6px 12px">Children</span></div>
    <div class="btn">🥁 Draw next winner</div></div></div>"""),
+"shots": dict(icon="📸", name="Shot List", sub="Maker",
+  lead="Libreng shot list para sa church media team",
+  chips=["8 uri ng event", "May tip bawat shot", "Sa phone", "Walang sign-up"],
+  right="""<div class="card"><div class="hd">⛪ Sunday Service</div><div class="bd">
+   <div style="font-size:22px;font-weight:700">3 must-have ang kulang pa</div>
+   <div style="height:16px;border-radius:9px;background:#ece2c9;margin:10px 0 16px"><div style="height:16px;width:72%;border-radius:9px;background:#2f7a3a"></div></div>
+   """ + "".join(f"""<div style="display:flex;gap:14px;align-items:center;border:2px solid {'#2f7a3a' if d else '#e8dcc0'};background:{'#eaf5ea' if d else '#fff'};border-radius:14px;padding:12px;margin-top:10px;font-size:21px;font-weight:600;line-height:1.2"><span style="flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;border:3px solid {'#2f7a3a' if d else '#8d8064'};background:{'#2f7a3a' if d else '#fff'}">{'✓' if d else ''}</span>{t}</div>""" for d,t in [(1,"Greeters sa pinto"),(1,"Worship team habang kumakanta"),(0,"Preacher na may bukas na Bible"),(0,"Group photo ng lahat")]) + "</div></div>"),
 "id": dict(icon="🪪", name="ID Maker", sub="Name IDs to print",
   lead="Free name IDs for VBS, Sunday School and events",
   chips=["Your logo", "Grade or level", "Letter, Long or A4", "Cut lines"],
